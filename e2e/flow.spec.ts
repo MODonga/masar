@@ -13,20 +13,40 @@ async function newUser(page: Page) {
   await page.fill('input[name=name]', 'محمد')
   await page.fill('input[name=email]', email)
   await page.fill('input[name=password]', password)
+  await hydrated(page, 'form:has(input[name=email])')
   await page.click('button.btn')
   await page.waitForURL('**/', { timeout: 30000 })
   return email
 }
 
+// React attaches its props/fiber keys to a DOM node only once it has hydrated it. Waiting for that
+// key is a real readiness check for a clickable server-action form, unlike a sleep or networkidle.
+async function hydrated(page: Page, selector = 'form') {
+  await page.waitForFunction((sel) => {
+    const el = document.querySelector(sel)
+    return !!el && Object.keys(el).some(k => k.startsWith('__reactProps$') || k.startsWith('__reactFiber$'))
+  }, selector)
+  // Two animation frames: the node is attached and the browser has painted it, so the next click
+  // lands on the element React is listening to rather than one it is about to replace.
+  await page.evaluate(() => new Promise<void>(r => requestAnimationFrame(() => requestAnimationFrame(() => r()))))
+}
+
 async function startTrack(page: Page, slug: string) {
   await page.goto(`/tracks/${slug}`)
   const btn = page.getByRole('button', { name: 'ابدأ المجال ده' })
-  if (await btn.count()) { await btn.click(); await page.waitForURL(`**/tracks/${slug}`) }
+  if (await btn.count()) {
+    await hydrated(page, 'form:has(input[name=slug])')
+    await btn.click()
+    // The enroll form only renders while the learner is not enrolled, so its disappearance is the
+    // server having committed the enrollment.
+    await expect(btn).toHaveCount(0)
+  }
 }
 
 // Answers the drawn test. `wrong` answers that many questions with a deliberately different option.
 async function takeTest(page: Page, slug: string, order: number, wrong = 0) {
   await page.goto(`/tracks/${slug}/${order}/test`)
+  await hydrated(page, 'ol.quiz')
   const items = page.locator('ol.quiz > li')
   const n = await items.count()
   expect(n).toBe(20)
@@ -40,7 +60,9 @@ async function takeTest(page: Page, slug: string, order: number, wrong = 0) {
     await page.locator(`input[name="a${i}"][value="${pick}"]`).check()
   }
   await page.getByRole('button', { name: 'سلّم الاختبار' }).click()
-  await page.waitForURL(new RegExp(`/tracks/${slug}/${order}$`))
+  // submitTest returns a result and the form navigates client-side; the phase heading is the proof.
+  await page.waitForURL(new RegExp(`/tracks/${slug}/${order}$`), { timeout: 30000 })
+  await expect(page.getByText(/أعلى نتيجة:/)).toBeVisible({ timeout: 30000 })
 }
 
 test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phase 2 unlocks', async ({ page }) => {
@@ -59,11 +81,14 @@ test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phas
   await expect(page.getByText('المحطة دي مقفولة')).toBeVisible()
   await expect(page.locator('details.lesson')).toHaveCount(0)
   await page.goto('/tracks/backend/1')
+  await hydrated(page, '.topics form')
   await page.locator('.topics button').first().click()
   await expect(page.locator('.topics li.done')).toHaveCount(1)
+  await hydrated(page, '.topics form')
   await page.locator('.topics button').nth(1).click()
   await expect(page.locator('.topics li.done')).toHaveCount(2)
   await page.fill('input[name=repoUrl]', 'https://github.com/example/phase1')
+  await hydrated(page, 'form:has(input[name=repoUrl])')
   await page.getByRole('button', { name: 'احفظ اللينك' }).click()
   await expect(page.getByText('اللينك اتحفظ')).toBeVisible()
   await takeTest(page, 'backend', 1)

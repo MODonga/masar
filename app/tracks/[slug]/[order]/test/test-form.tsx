@@ -1,9 +1,16 @@
 'use client'
-import { useActionState } from 'react'
+import { useActionState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { submitTest } from '../../../../actions'
 type Q = { id: string; prompt: string; options: string[] }
 export default function TestForm({ phaseId, slug, order, questions }: { phaseId: string; slug: string; order: number; questions: Q[] }) {
-  const [s, a, pending] = useActionState(submitTest, null as { error?: string } | null)
+  const [s, a, pending] = useActionState(submitTest, null as { error?: string; ok?: string } | null)
+  const router = useRouter()
+  useEffect(() => {
+    if (!s?.ok) return
+    router.push(`/tracks/${slug}/${order}`)
+    router.refresh()
+  }, [s, slug, order, router])
   return (<form action={a} className="stack">
     <input type="hidden" name="phaseId" value={phaseId} />
     <input type="hidden" name="slug" value={slug} />

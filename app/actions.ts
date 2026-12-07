@@ -138,6 +138,8 @@ export async function submitTest(_: unknown, fd: FormData) {
     if (m === 'QUESTIONS_MISMATCH') return { error: 'الاختبار اللي اتبعت مش مطابق للأسئلة اللي اتعرضت. أعد تحميل الصفحة و جرّب تاني.' }
     return { error: 'حصل خطأ' }
   }
-  // Land on the phase page, where the stored best score is the source of truth.
-  redirect('/tracks/' + String(fd.get('slug')) + '/' + String(fd.get('order')))
+  // The phase page (where the stored best score is the source of truth) is reached by the client
+  // navigating after it gets this result. A redirect from here was dropped by the client about one
+  // run in six (a 303 with x-action-redirect and no navigation), so the form owns the navigation.
+  return { ok: 'اتصحح' }
 }
