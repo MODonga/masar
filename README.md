@@ -72,6 +72,8 @@ npx playwright test  # 8 اختبارات رحلة المتعلم كاملة (ب
 - `.github/workflows/ci.yml` — `npm ci` → lint → `tsc --noEmit` → `vitest` → `prisma db push` → seed → `next build` → `playwright test`، و بيرفع تقرير Playwright لو فشل حاجة.
 - `.github/workflows/lessons.yml` — بيشغّل الدروس اللي محتاجة سيرفر حقيقي جوه GitHub Actions: Redis 8 و MongoDB 8.0 و Odoo 18 (على PostgreSQL 16) كـ service containers، و بيعيد تشغيل 23 درس (`scripts/verify-engines.mjs`) و يقارن المخرج المسجّل بالمخرج الجديد. أي اختلاف بيرجّع exit 1 فالـ job بيفشل، مش بيسجل بس.
 
+**حدود التحقق بالرقم:** الـ CI بيعيد تشغيل **23 درس من 611** (Redis و MongoDB و Odoo). الـ **588** الباقيين (php, js, ts, sql, python, bash, react, csharp) بيتحققوا محليًا بـ `handoff/verify_part.mjs` بس — مفيش job ليهم على GitHub لحد الآن. فمش صح يقال إن المنصة "متحققة بالكامل في CI".
+
 ### لو درس فشل في Actions
 
 1. افتح تبويب Actions → الـ run اللي عليه علامة حمراء → job `engines` → خطوة **Re-run every engine lesson and compare with the recorded output**.
