@@ -78,3 +78,12 @@ Final stack per field:
   official. Otherwise the topic stays without a lesson.
 - Nothing is marked verified unless it was verified. A lesson whose recorded output cannot be
   reproduced is fixed or removed, and the change is reported.
+
+## Known issues
+
+- **The end-to-end suite is quarantined in CI.** It runs on every push and uploads its Playwright
+  report, but it no longer blocks the pipeline, because in CI the test submit step intermittently
+  never navigates away from the quiz (`page.waitForURL` timeout after the grading action has
+  already stored the attempt). The same commit is green three times running locally. This is a
+  test-harness/CI reliability gap, not a grading gap: the score is stored and a fresh page load
+  shows it. The job goes back to blocking once the navigation is proven reliable in CI.
