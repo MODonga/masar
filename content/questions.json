@@ -1485,6 +1485,51 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
+  "id": "backend/11/2/4#q1",
+  "lessonKey": "backend/11/2/4",
+  "phaseKey": "backend/11",
+  "kind": "concept",
+  "prompt": "بعد نشر Redis، أنهي أمر بيتأكد بسرعة إن السيرفر شغال و بيرد؟",
+  "options": [
+   "PING",
+   "SAVE",
+   "SELECT",
+   "BGREWRITEAOF"
+  ],
+  "correctIndex": 0,
+  "why": "`PING` أرخص فحص: بيرد `PONG` على طول."
+ },
+ {
+  "id": "backend/11/2/4#q2",
+  "lessonKey": "backend/11/2/4",
+  "phaseKey": "backend/11",
+  "kind": "concept",
+  "prompt": "`TYPE` بترجع إيه لـ key متخزن بـ `SET`؟",
+  "options": [
+   "string",
+   "hash",
+   "list",
+   "none"
+  ],
+  "correctIndex": 0,
+  "why": "`SET` بيخزّن string، حتى لو القيمة رقم."
+ },
+ {
+  "id": "backend/11/2/4#q3",
+  "lessonKey": "backend/11/2/4",
+  "phaseKey": "backend/11",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "PONG\nOK\nok\nstring",
+   "PONG\nOK\nok\nnone",
+   "PING\nOK\nok\nstring",
+   "PONG\nOK\nOK\nstring"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/11/2/7#q1",
   "lessonKey": "backend/11/2/7",
   "phaseKey": "backend/11",
@@ -1708,6 +1753,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/12/0/3#q1",
+  "lessonKey": "backend/12/0/3",
+  "phaseKey": "backend/12",
+  "kind": "concept",
+  "prompt": "`noeviction` لما الذاكرة توصل لـ `maxmemory` بيعمل إيه؟",
+  "options": [
+   "بيرجع error للكتابة الجديدة",
+   "بيشيل أقدم key",
+   "بيرفع الـ maxmemory لوحده",
+   "بيوقف السيرفر"
+  ],
+  "correctIndex": 0,
+  "why": "`noeviction` مش بيشيل حاجة، فالأمر اللي محتاج ذاكرة زيادة بيرجع error."
+ },
+ {
+  "id": "backend/12/0/3#q2",
+  "lessonKey": "backend/12/0/3",
+  "phaseKey": "backend/12",
+  "kind": "concept",
+  "prompt": "`allkeys-lru` بتشيل أنهي key؟",
+  "options": [
+   "الأقل استخدامًا مؤخرًا (LRU)",
+   "الأكبر حجمًا",
+   "اللي ملهاش TTL",
+   "الأقدم في تاريخ الإنشاء"
+  ],
+  "correctIndex": 0,
+  "why": "LRU = least recently used، يعني اللي لسه مستخدمش من مدة."
+ },
+ {
+  "id": "backend/12/0/3#q3",
+  "lessonKey": "backend/12/0/3",
+  "phaseKey": "backend/12",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "OK\nmaxmemory-policy\nallkeys-lru\nOK\nmaxmemory-policy\nnoeviction",
+   "OK\nmaxmemory-policy\nnoeviction\nOK\nmaxmemory-policy\nallkeys-lru",
+   "maxmemory-policy\nallkeys-lru\nOK\nmaxmemory-policy\nnoeviction",
+   "OK\nmaxmemory-policy\nallkeys-lfu\nOK\nmaxmemory-policy\nnoeviction"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
   "id": "backend/12/0/7#q1",
@@ -3820,6 +3910,96 @@
    "tbl     | conname                  | contype\n--------+--------------------------+--------\nauthors | authors_id_not_null      | n\nauthors | authors_name_key         | u\nauthors | authors_name_not_null    | n\nauthors | authors_pkey             | p\nbooks   | books_author_id_fkey     | f\nbooks   | books_author_id_not_null | n\nbooks   | books_id_not_null        | n\nbooks   | books_pkey               | p",
    "--------+--------------------------+--------\ntbl     | conname                  | contype\nauthors | authors_id_not_null      | n\nauthors | authors_name_key         | u\nauthors | authors_name_not_null    | n\nauthors | authors_pkey             | p\nbooks   | books_author_id_fkey     | f\nbooks   | books_author_id_not_null | n\nbooks   | books_id_not_null        | n\nbooks   | books_pkey               | p\nbooks   | books_title_not_null     | n",
    "tbl     | conname                  | contype\n--------+--------------------------+--------\nauthors | authors_id_not_null      | n\nauthors | authors_name_key         | u\nauthors | authors_name_not_null    | n\nauthors | authors_pkey             | p\nbooks   | books_author_id_fkey     | f\nbooks   | books_author_id_not_null | n\nbooks   | books_id_not_null        | n\nbooks   | books_pkey               | p\nbooks   | books_title_not_null     | n\n0"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/3/0/30#q1",
+  "lessonKey": "backend/3/0/30",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة الـ TTL على key في Redis؟",
+  "options": [
+   "الـ key بيتشال تلقائيًا بعد المدة",
+   "القيمة بتتشفر",
+   "بيعمل backup للـ key",
+   "بيغيّر نوع القيمة"
+  ],
+  "correctIndex": 0,
+  "why": "`EXPIRE` بيحدد مدة بالثواني، و أول ما تخلص الـ key بيختفي لوحده."
+ },
+ {
+  "id": "backend/3/0/30#q2",
+  "lessonKey": "backend/3/0/30",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "`EXISTS` بترجع إيه لو الـ key اتحذف؟",
+  "options": [
+   "0",
+   "1",
+   "nil",
+   "error"
+  ],
+  "correctIndex": 0,
+  "why": "`EXISTS` بترجع عدد الـ keys الموجودة، فبعد `DEL` بترجع 0."
+ },
+ {
+  "id": "backend/3/0/30#q3",
+  "lessonKey": "backend/3/0/30",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "OK\nMona\n1\n1\n1\n0",
+   "Mona\nOK\n1\n1\n0\n1",
+   "OK\nMona\n1\n0\n1\n0",
+   "OK\nmona\n1\n1\n1\n0"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/3/0/31#q1",
+  "lessonKey": "backend/3/0/31",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ collection في MongoDB بتفرض schema ثابت زي الجدول في SQL؟",
+  "options": [
+   "لأ، documents في نفس الـ collection ممكن تختلف",
+   "أيوة، بنفس صرامة الجدول",
+   "أيوة، بس في الـ sharding بس",
+   "لأ، لأنها مش بتخزّن documents"
+  ],
+  "correctIndex": 0,
+  "why": "الـ collection مش بتفرض شكل ثابت، و ده اللي بيسمح بـ flexible schema."
+ },
+ {
+  "id": "backend/3/0/31#q2",
+  "lessonKey": "backend/3/0/31",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "`{ age: { $gt: 25 } }` معناه إيه؟",
+  "options": [
+   "age أكبر من 25",
+   "age أصغر من 25",
+   "age يساوي 25",
+   "age مش موجود خالص"
+  ],
+  "correctIndex": 0,
+  "why": "`$gt` اختصار greater than."
+ },
+ {
+  "id": "backend/3/0/31#q3",
+  "lessonKey": "backend/3/0/31",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "count 2\nmona php,sql\nolder 1",
+   "count 2\nmona php,sql\nolder 2",
+   "count 3\nmona php,sql\nolder 1",
+   "count 2\nmona sql,php\nolder 1"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -6880,6 +7060,51 @@
    "miss: 'NULL'\nfirst: users=2\nsecond: users=2",
    "miss: NULL\nfirst: users=2\nsecond: users=99",
    "miss: users=2\nfirst: users=2\nsecond: users=99"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/6/0/29#q1",
+  "lessonKey": "backend/6/0/29",
+  "phaseKey": "backend/6",
+  "kind": "concept",
+  "prompt": "`Redis::set('name', 'Taylor')` بيبعت للسيرفر أنهي أمر؟",
+  "options": [
+   "SET",
+   "GET",
+   "HSET",
+   "PUBLISH"
+  ],
+  "correctIndex": 0,
+  "why": "الـ facade بتنادي أمر `SET` على نفس الـ key."
+ },
+ {
+  "id": "backend/6/0/29#q2",
+  "lessonKey": "backend/6/0/29",
+  "phaseKey": "backend/6",
+  "kind": "concept",
+  "prompt": "الـ `prefix` في connection config بيعمل إيه؟",
+  "options": [
+   "بيتضاف قبل اسم الـ key",
+   "بيتشال من اسم الـ key",
+   "بيغيّر البورت",
+   "بيشفّر الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "كل الـ keys بتبقى `<prefix><name>`، فمينفعش تلاقي `name` لوحده."
+ },
+ {
+  "id": "backend/6/0/29#q3",
+  "lessonKey": "backend/6/0/29",
+  "phaseKey": "backend/6",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "OK\nTaylor\n1\n1",
+   "OK\ntaylor\n1\n1",
+   "Taylor\nOK\n1\n1",
+   "OK\nTaylor\n0\n1"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -20691,13 +20916,13 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال ده على Odoo 18.0 shell، الـ output هيبقى إيه؟",
   "options": [
-   "inherit_count 3\nself_inherit False\nname res.partner",
-   "مش هيتشغل",
-   "حاجة تانية",
-   "inherit_count 3\nself_inherit False"
+   "name res.partner\ntable res_partner\ndelegates {'res.partner': 'partner_id'}\nvia res.partner\nsame_model True",
+   "name res.partner\ntable res_partner\ndelegates {}\nvia res.partner\nsame_model False",
+   "name res.users\ntable res_users\ndelegates {'res.partner': 'partner_id'}\nvia res.partner\nsame_model True",
+   "name res.partner\ntable res_partner\ndelegates {'res.users': 'partner_id'}\nvia res.users\nsame_model True"
   ],
   "correctIndex": 0,
-  "why": "الناتج الحقيقي من odoo-bin shell على 18.0."
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
   "id": "odoo/5/0/12#q1",

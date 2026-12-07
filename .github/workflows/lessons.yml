@@ -1,0 +1,105 @@
+name: lesson-engines
+
+# Every lesson whose example needs a live server is re-run here, against real
+# services, and compared with the output recorded in content/lessons.json.
+# A mismatch exits 1, so the job fails instead of only logging.
+#
+#   redis  : lessons with lang "redis"      (Redis 8 service container)
+#   mongo  : lessons with lang "mongo"      (MongoDB 8.0 service container)
+#   odoo   : Odoo 18 lessons that ran in `odoo shell`, and the XML-RPC ones
+#            (Odoo 18 container wired to the postgres service)
+#
+# Lessons in php/sql/js/ts/react/python/bash/csharp do not need a service and
+# are checked by the `ci` workflow.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      odoo:
+        image: odoo:18
+        env:
+          HOST: postgres
+          USER: odoo
+          PASSWORD: odoo
+        ports:
+          - 8070:8069
+        options: >-
+          --health-cmd "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8069/web/login')\""
+          --health-interval 15s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Install mongosh on the runner
+        run: npm install -g mongosh
+
+      - name: Create the Odoo database and set the admin password
+        run: |
+          set -euo pipefail
+          ID="${{ job.services.odoo.id }}"
+          docker exec "$ID" odoo -d masar -i base --stop-after-init --without-demo=all --no-http \
+            --db_host=postgres --db_user=odoo --db_password=odoo --log-level=warn
+          printf "%s\n" \
+            "env['res.users'].browse(2).password = 'masar_api_pw'" \
+            "env.cr.commit()" \
+            | docker exec -i "$ID" odoo shell -d masar --no-http \
+                --db_host=postgres --db_user=odoo --db_password=odoo --log-level=warn
+
+      - name: Re-run every engine lesson and compare with the recorded output
+        env:
+          REDIS_ADDR: 127.0.0.1:6379
+          MONGO_URI: mongodb://127.0.0.1:27017
+          PYTHON_BIN: python3
+          ODOO_SHELL: >-
+            docker exec -i ${{ job.services.odoo.id }} odoo shell -d masar --no-http
+            --db_host=postgres --db_user=odoo --db_password=odoo --log-level=warn
+        run: node scripts/verify-engines.mjs --require-all

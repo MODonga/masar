@@ -608,7 +608,7 @@
    "kind": "official-docs",
    "pageTitle": "Redis",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-07"
   },
   {
    "slug": "laravel-rate-limiting",
@@ -659,6 +659,26 @@
    "pageTitle": "Designing the infrastructure persistence layer - .NET | Microsoft Learn",
    "httpStatus": 200,
    "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "redis-develop",
+   "name": "Redis: Develop with Redis",
+   "url": "https://redis.io/docs/latest/develop/",
+   "version": "Redis 8",
+   "kind": "official-docs",
+   "pageTitle": "Develop with Redis",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "slug": "mongo-intro",
+   "name": "MongoDB: Introduction",
+   "url": "https://www.mongodb.com/docs/manual/introduction/",
+   "version": "MongoDB 8.0",
+   "kind": "official-docs",
+   "pageTitle": "What is MongoDB? An Overview of the Database - Database Manual - MongoDB Docs",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-07"
   }
  ],
  "phases": [
@@ -2494,6 +2514,69 @@
    "estMinutes": 30,
    "status": "published",
    "checkedAt": "2026-12-06"
+  },
+  {
+   "key": "backend/3/0/30",
+   "trackSlug": "backend",
+   "phaseOrder": 3,
+   "topic": "Redis للتخزين المؤقت وإدارة البيانات المؤقتة",
+   "sourceSlug": "redis-develop",
+   "lang": "redis",
+   "explanation": "Redis مخزن key/value بياناته في الـ memory، بتخزّن قيمة تحت اسم (key) و ترجّعها في خطوة واحدة بدل ما تسأل الداتابيز كل مرة.\nالـ TTL بيحدد مدة الصلاحية بالثواني، فأول ما الوقت يخلص الـ key بيختفي لوحده، و ده اللي بيمنع الـ cache إنه يفضل قديم.",
+   "code": "SET user:1:name \"Mona\"\nGET user:1:name\nEXPIRE user:1:name 60\nEXISTS user:1:name\nDEL user:1:name\nEXISTS user:1:name",
+   "expected": "OK\nMona\n1\n1\n1\n0\n",
+   "exercise": "خزّن key اسمه `user:2:name` بالقيمة `Ali`، حدد له 30 ثانية بـ `EXPIRE`، و اطبع `EXISTS` قبل الحذف و بعده.",
+   "passCheck": [
+    "الـ `GET` بيرجع نفس القيمة اللي اتخزنت",
+    "`EXISTS` بترجع 0 بعد `DEL`"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-07",
+   "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+   "executedAt": "2026-12-07"
+  },
+  {
+   "key": "backend/3/0/31",
+   "trackSlug": "backend",
+   "phaseOrder": 3,
+   "topic": "MongoDB لفهم قواعد البيانات غير العلائقية ومتى تكون مناسبة",
+   "sourceSlug": "mongo-intro",
+   "lang": "mongo",
+   "explanation": "MongoDB بيخزّن documents بصيغة JSON-like جوه collections، و الـ collection مش بتفرض schema ثابت زي الجدول في SQL.\nعشان كده documents في نفس الـ collection ممكن يختلف شكلها، و بتسأل بـ filter زي `{ age: { $gt: 25 } }` بدل `WHERE`.",
+   "code": "const d = db.getSiblingDB('masar_demo');\nd.users.drop();\nd.users.insertMany([\n  { name: 'Mona', age: 24, tags: ['php', 'sql'] },\n  { name: 'Ali', age: 31, tags: ['js'] },\n]);\nprint('count', d.users.countDocuments());\nprint('mona', d.users.findOne({ name: 'Mona' }).tags.join(','));\nprint('older', d.users.countDocuments({ age: { $gt: 25 } }));",
+   "expected": "count 2\nmona php,sql\nolder 1\n",
+   "exercise": "ضيف document تالت باسم `Sara` و عمرها 28، و اطبع عدد اللي أعمارهم أكبر من 25 بعد الإضافة.",
+   "passCheck": [
+    "عدد الـ documents المطبوع 2",
+    "الـ filter ب `$gt` بيرجع 1"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-07",
+   "executedWith": "MongoDB 8.0.38 (mongod + mongosh)",
+   "executedAt": "2026-12-07"
+  },
+  {
+   "key": "backend/6/0/29",
+   "trackSlug": "backend",
+   "phaseOrder": 6,
+   "topic": "Redis",
+   "sourceSlug": "laravel-redis",
+   "lang": "redis",
+   "explanation": "Laravel بيوصل Redis بالـ facade: `Redis::set('name', 'Taylor')` و `Redis::get('name')`، و تحت الكواليس ده أمر `SET` و `GET` على نفس السيرفر.\nالـ connection config فيه `prefix`، فلو ظابطه هتلاقي الـ key في Redis بالشكل `<prefix>name` بدل `name`.",
+   "code": "SET name \"Taylor\"\nGET name\nEXISTS name\nDEL name",
+   "expected": "OK\nTaylor\n1\n1\n",
+   "exercise": "خزّن `user:profile:15` بالقيمة `Mona` بالأمر `SET` و اقراها بـ `GET`، زي ما `Redis::get('user:profile:15')` بيعمل.",
+   "passCheck": [
+    "`SET` رجّع `OK`",
+    "`GET` رجّع نفس القيمة اللي اتخزنت"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-07",
+   "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+   "executedAt": "2026-12-07"
   }
  ],
  "questions": [
@@ -6003,6 +6086,141 @@
     "lazy queries: 50\neager queries: 2\nsaved queries: 48",
     "lazy queries: 51\neager queries: 51\nsaved queries: 0",
     "lazy queries: 2\neager queries: 2\nsaved queries: 0"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "backend/3/0/30#q1",
+   "lessonKey": "backend/3/0/30",
+   "phaseKey": "backend/3",
+   "kind": "concept",
+   "prompt": "إيه فايدة الـ TTL على key في Redis؟",
+   "options": [
+    "الـ key بيتشال تلقائيًا بعد المدة",
+    "القيمة بتتشفر",
+    "بيعمل backup للـ key",
+    "بيغيّر نوع القيمة"
+   ],
+   "correctIndex": 0,
+   "why": "`EXPIRE` بيحدد مدة بالثواني، و أول ما تخلص الـ key بيختفي لوحده."
+  },
+  {
+   "id": "backend/3/0/30#q2",
+   "lessonKey": "backend/3/0/30",
+   "phaseKey": "backend/3",
+   "kind": "concept",
+   "prompt": "`EXISTS` بترجع إيه لو الـ key اتحذف؟",
+   "options": [
+    "0",
+    "1",
+    "nil",
+    "error"
+   ],
+   "correctIndex": 0,
+   "why": "`EXISTS` بترجع عدد الـ keys الموجودة، فبعد `DEL` بترجع 0."
+  },
+  {
+   "id": "backend/3/0/30#q3",
+   "lessonKey": "backend/3/0/30",
+   "phaseKey": "backend/3",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "OK\nMona\n1\n1\n1\n0",
+    "Mona\nOK\n1\n1\n0\n1",
+    "OK\nMona\n1\n0\n1\n0",
+    "OK\nmona\n1\n1\n1\n0"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "backend/3/0/31#q1",
+   "lessonKey": "backend/3/0/31",
+   "phaseKey": "backend/3",
+   "kind": "concept",
+   "prompt": "الـ collection في MongoDB بتفرض schema ثابت زي الجدول في SQL؟",
+   "options": [
+    "لأ، documents في نفس الـ collection ممكن تختلف",
+    "أيوة، بنفس صرامة الجدول",
+    "أيوة، بس في الـ sharding بس",
+    "لأ، لأنها مش بتخزّن documents"
+   ],
+   "correctIndex": 0,
+   "why": "الـ collection مش بتفرض شكل ثابت، و ده اللي بيسمح بـ flexible schema."
+  },
+  {
+   "id": "backend/3/0/31#q2",
+   "lessonKey": "backend/3/0/31",
+   "phaseKey": "backend/3",
+   "kind": "concept",
+   "prompt": "`{ age: { $gt: 25 } }` معناه إيه؟",
+   "options": [
+    "age أكبر من 25",
+    "age أصغر من 25",
+    "age يساوي 25",
+    "age مش موجود خالص"
+   ],
+   "correctIndex": 0,
+   "why": "`$gt` اختصار greater than."
+  },
+  {
+   "id": "backend/3/0/31#q3",
+   "lessonKey": "backend/3/0/31",
+   "phaseKey": "backend/3",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "count 2\nmona php,sql\nolder 1",
+    "count 2\nmona php,sql\nolder 2",
+    "count 3\nmona php,sql\nolder 1",
+    "count 2\nmona sql,php\nolder 1"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "backend/6/0/29#q1",
+   "lessonKey": "backend/6/0/29",
+   "phaseKey": "backend/6",
+   "kind": "concept",
+   "prompt": "`Redis::set('name', 'Taylor')` بيبعت للسيرفر أنهي أمر؟",
+   "options": [
+    "SET",
+    "GET",
+    "HSET",
+    "PUBLISH"
+   ],
+   "correctIndex": 0,
+   "why": "الـ facade بتنادي أمر `SET` على نفس الـ key."
+  },
+  {
+   "id": "backend/6/0/29#q2",
+   "lessonKey": "backend/6/0/29",
+   "phaseKey": "backend/6",
+   "kind": "concept",
+   "prompt": "الـ `prefix` في connection config بيعمل إيه؟",
+   "options": [
+    "بيتضاف قبل اسم الـ key",
+    "بيتشال من اسم الـ key",
+    "بيغيّر البورت",
+    "بيشفّر الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "كل الـ keys بتبقى `<prefix><name>`، فمينفعش تلاقي `name` لوحده."
+  },
+  {
+   "id": "backend/6/0/29#q3",
+   "lessonKey": "backend/6/0/29",
+   "phaseKey": "backend/6",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "OK\nTaylor\n1\n1",
+    "OK\ntaylor\n1\n1",
+    "Taylor\nOK\n1\n1",
+    "OK\nTaylor\n0\n1"
    ],
    "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

@@ -1188,7 +1188,7 @@
    "kind": "official-docs",
    "pageTitle": "ORM API — Odoo 18.0 documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-07"
   },
   {
    "slug": "od-owl",
@@ -6351,8 +6351,8 @@
    "topic": "Search Domains",
    "sourceSlug": "od-orm",
    "lang": "python",
-   "explanation": "Odoo 18.0 LTS. الـ domain قايمة شروط زي [('name', '=', 'X')]، و search بترجع recordset بالمتطابق بس.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-   "code": "Partner = env['res.partner']\nfound = Partner.search([('name', '=', 'Mona Test')])\nprint('count', len(found))\nprint('name', found[0].name)\nnone = Partner.search([('name', '=', 'Nobody Here')])\nprint('empty', len(none))",
+   "explanation": "الـ domain قايمة شروط زي `[('name', '=', 'X')]`، و `search` بترجع recordset بالمتطابق بس، مش كل الـ records.\nلو مفيش تطابق بترجع recordset فاضي طوله 0، فبتقدر تتأكد إن الـ filter شغال صح.",
+   "code": "Partner = env['res.partner']\np = Partner.create({'name': 'Mona Test'})\nfound = Partner.search([('name', '=', 'Mona Test')])\nprint('count', len(found))\nprint('name', found[0].name)\nnone = Partner.search([('name', '=', 'Nobody Here')])\nprint('empty', len(none))",
    "expected": "count 1\nname Mona Test\nempty 0\n",
    "exercise": "غيّر الشرط لـ ilike '%Test%' و اطبع العدد.",
    "passCheck": [
@@ -6361,7 +6361,7 @@
    ],
    "estMinutes": 35,
    "status": "published",
-   "checkedAt": "2026-12-06",
+   "checkedAt": "2026-12-07",
    "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
    "executedAt": "2026-12-07"
   },
@@ -6372,8 +6372,8 @@
    "topic": "Recordsets & Chaining",
    "sourceSlug": "od-orm",
    "lang": "python",
-   "explanation": "Odoo 18.0 LTS. الـ recordset قايمة records بتشتغل عليها كلها مرة واحدة، و mapped بتسحب حقل كقايمة.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-   "code": "Partner = env['res.partner']\nrecs = Partner.search([('name', '=', 'Mona Test')], limit=1)\nprint('len', len(recs))\nprint('mapped', recs.mapped('name'))\nprint('browse', Partner.browse(recs.id).name)",
+   "explanation": "الـ recordset قايمة records بتشتغل عليها كلها مرة واحدة، و `mapped` بتسحب حقل كقايمة من كل الـ records.\n`browse` بترجع recordset من id، فبتقدر تكمل شغل على نفس الـ record من غير search تاني.",
+   "code": "Partner = env['res.partner']\np = Partner.create({'name': 'Mona Test'})\nrecs = Partner.search([('name', '=', 'Mona Test')], limit=1)\nprint('len', len(recs))\nprint('mapped', recs.mapped('name'))\nprint('browse', Partner.browse(recs.id).name)",
    "expected": "len 1\nmapped ['Mona Test']\nbrowse Mona Test\n",
    "exercise": "اطبع mapped('city') للـ recordset و شوف القايمة.",
    "passCheck": [
@@ -6382,7 +6382,7 @@
    ],
    "estMinutes": 35,
    "status": "published",
-   "checkedAt": "2026-12-06",
+   "checkedAt": "2026-12-07",
    "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
    "executedAt": "2026-12-07"
   },
@@ -6582,19 +6582,19 @@
    "topic": "Model Inheritance (_inherit)",
    "sourceSlug": "od-orm",
    "lang": "python",
-   "explanation": "Odoo 18.0 LTS. الوراثة (_inherit) بتوسّع موديل موجود أو تضيف سلوكه لموديل جديد من غير ما تكرر الكود.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-   "code": "Partner = env['res.partner']\nprint('inherit_count', len(Partner._inherit))\nprint('self_inherit', 'res.partner' in Partner._inherit)\nprint('name', Partner._name)",
-   "expected": "inherit_count 3\nself_inherit False\nname res.partner\n",
-   "exercise": "اطبع _inherit لموديل res.users و قارن.",
+   "explanation": "الوراثة في Odoo نوعين: `_inherit` بتوسّع نفس الموديل و نفس الجدول، فـ `_name` و `_table` مبيتغيروش مهما زادت الموديولات اللي بتورث فيه.\nو `_inherits` (بالـ s) تفويض: الموديل بيعتمد على موديل تاني عن طريق many2one، فالحقول بتيجي من هناك.",
+   "code": "Partner = env['res.partner']\nUsers = env['res.users']\nprint('name', Partner._name)\nprint('table', Partner._table)\nprint('delegates', Users._inherits)\nprint('via', Users._fields['partner_id'].comodel_name)\nprint('same_model', Users._inherits['res.partner'] == 'partner_id')",
+   "expected": "name res.partner\ntable res_partner\ndelegates {'res.partner': 'partner_id'}\nvia res.partner\nsame_model True\n",
+   "exercise": "اطبع `env['res.users']._table` و قارنه بـ `res_partner`: ليه الجدولين مختلفين رغم إن `_inherits` بيورث من `res.partner`؟",
    "passCheck": [
-    "عدد الوراثات مطبوع",
-    "وجود res.partner في _inherit متأكد منه"
+    "`_name` و `_table` مطبوعين زي ما هما متعرّفين",
+    "خريطة الـ delegation مطبوعة زي ما هي متعرّفة"
    ],
    "estMinutes": 30,
-   "status": "draft",
-   "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "status": "published",
+   "checkedAt": "2026-12-07",
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "data-engineering/8/0/0",
@@ -6771,18 +6771,18 @@
    "topic": "Search Domains over the API",
    "sourceSlug": "od-api",
    "lang": "python",
-   "explanation": "Odoo 18.0 LTS. الـ domain بيتكتب زي الـ ORM بالظبط، و search_read بترجع الحقول اللي تطلبها بس.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-   "code": "import xmlrpc.client\nURL, DB, PW = 'http://127.0.0.1:8070', 'masar', 'masar_api_pw'\ncommon = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/common')\nuid = common.authenticate(DB, 'admin', PW, {})\nmodels = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/object')\nrows = models.execute_kw(DB, uid, PW, 'res.partner', 'search_read',\n                         [[['name', '=', 'Mona Test']]],\n                         {'fields': ['name', 'city'], 'limit': 1})\nprint('rows', len(rows))\nprint('keys', sorted(rows[0]))\nprint('city', rows[0]['city'])",
+   "explanation": "الـ XML-RPC بيدي أي لغة تكلّم Odoo: بتعمل authenticate و بتاخد uid، و بعدها كل نداء بيتبعت على /xmlrpc/2/object باسم الموديل و الميثود.\n`search_read` بترجع الحقول المطلوبة على طول في نداء واحد بدل search ثم read، و `fields` بتحدد الأعمدة.",
+   "code": "import xmlrpc.client\nURL, DB, PW = 'http://127.0.0.1:8070', 'masar', 'masar_api_pw'\ncommon = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/common')\nuid = common.authenticate(DB, 'admin', PW, {})\nmodels = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/object')\npid = models.execute_kw(DB, uid, PW, 'res.partner', 'create',\n                        [{'name': 'Mona Test', 'city': 'Giza'}])\nrows = models.execute_kw(DB, uid, PW, 'res.partner', 'search_read',\n                         [[['id', '=', pid]]],\n                         {'fields': ['name', 'city'], 'limit': 1})\nprint('rows', len(rows))\nprint('keys', sorted(rows[0]))\nprint('city', rows[0]['city'])\nmodels.execute_kw(DB, uid, PW, 'res.partner', 'unlink', [[pid]])",
    "expected": "rows 1\nkeys ['city', 'id', 'name']\ncity Giza\n",
-   "exercise": "غيّر الـ domain لـ [['name', 'ilike', 'Mona']] و اطبع عدد الصفوف.",
+   "exercise": "اعمل record بموديل `res.partner` عن طريق الـ API، اقرا `name` بتاعه بـ `read`، و امسحه في الآخر.",
    "passCheck": [
     "صف واحد رجع",
     "مفاتيح الصف هي الحقول المطلوبة"
    ],
    "estMinutes": 35,
    "status": "published",
-   "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 server (odoo-bin, PostgreSQL 16.4) over XML-RPC, port 8070 (owner re-run)",
+   "checkedAt": "2026-12-07",
+   "executedWith": "Odoo 18.0 server 8070 + PostgreSQL 16.4 (owner re-run)",
    "executedAt": "2026-12-07"
   }
  ],
@@ -10604,13 +10604,13 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال ده على Odoo 18.0 shell، الـ output هيبقى إيه؟",
    "options": [
-    "inherit_count 3\nself_inherit False\nname res.partner",
-    "مش هيتشغل",
-    "حاجة تانية",
-    "inherit_count 3\nself_inherit False"
+    "name res.partner\ntable res_partner\ndelegates {'res.partner': 'partner_id'}\nvia res.partner\nsame_model True",
+    "name res.partner\ntable res_partner\ndelegates {}\nvia res.partner\nsame_model False",
+    "name res.users\ntable res_users\ndelegates {'res.partner': 'partner_id'}\nvia res.partner\nsame_model True",
+    "name res.partner\ntable res_partner\ndelegates {'res.users': 'partner_id'}\nvia res.users\nsame_model True"
    ],
    "correctIndex": 0,
-   "why": "الناتج الحقيقي من odoo-bin shell على 18.0."
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
    "id": "data-engineering/8/0/0#q1",

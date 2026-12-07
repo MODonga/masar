@@ -627,6 +627,27 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "backend/11/2/4",
+  "trackSlug": "backend",
+  "phaseOrder": 11,
+  "topic": "Redis",
+  "sourceSlug": "d-redis",
+  "lang": "redis",
+  "explanation": "في السيرفر Redis بيشتغل process مستقلة، و أول حاجة تتأكد منها بعد النشر إنه بيرد على `PING` بـ `PONG`.\nبعد كده بتكتب key و تقراه، و `TYPE` بيقولك نوع الـ value اللي متخزن فعلاً.",
+  "code": "PING\nSET deploy:health \"ok\"\nGET deploy:health\nTYPE deploy:health",
+  "expected": "PONG\nOK\nok\nstring\n",
+  "exercise": "اعمل `HSET deploy:info role cache` و اطبع `TYPE deploy:info`، و قارن الناتج بـ `TYPE` بتاع الـ key اللي فوق.",
+  "passCheck": [
+   "`PING` بيرجع `PONG`",
+   "`TYPE` بيرجع `string` للـ key اللي اتخزن بـ `SET`"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-07",
+  "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+  "executedAt": "2026-12-07"
+ },
+ {
   "key": "backend/11/2/7",
   "trackSlug": "backend",
   "phaseOrder": 11,
@@ -720,6 +741,27 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/12/0/3",
+  "trackSlug": "backend",
+  "phaseOrder": 12,
+  "topic": "Redis Internals Basics",
+  "sourceSlug": "p-evict",
+  "lang": "redis",
+  "explanation": "لما الذاكرة توصل لـ `maxmemory`، Redis بيطبّق `maxmemory-policy`: `noeviction` بيرجع error للكتابة، و `allkeys-lru` بيشيل الـ key الأقل استخدامًا مؤخرًا.\nالـ policy بتتغير على السيرفر الشغال بأمر `CONFIG SET` من غير restart، و بتتقرأ بـ `CONFIG GET`.",
+  "code": "CONFIG SET maxmemory-policy allkeys-lru\nCONFIG GET maxmemory-policy\nCONFIG SET maxmemory-policy noeviction\nCONFIG GET maxmemory-policy",
+  "expected": "OK\nmaxmemory-policy\nallkeys-lru\nOK\nmaxmemory-policy\nnoeviction\n",
+  "exercise": "غيّر الـ policy لـ `allkeys-lfu` و اقراها بـ `CONFIG GET`، و رجّعها `noeviction` في الآخر.",
+  "passCheck": [
+   "`CONFIG SET` بيرجع `OK`",
+   "`CONFIG GET` بيرجع الـ policy الجديدة بعد التغيير"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-07",
+  "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+  "executedAt": "2026-12-07"
  },
  {
   "key": "backend/12/0/7",
@@ -1613,6 +1655,48 @@
   "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/3/0/30",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "Redis للتخزين المؤقت وإدارة البيانات المؤقتة",
+  "sourceSlug": "redis-develop",
+  "lang": "redis",
+  "explanation": "Redis مخزن key/value بياناته في الـ memory، بتخزّن قيمة تحت اسم (key) و ترجّعها في خطوة واحدة بدل ما تسأل الداتابيز كل مرة.\nالـ TTL بيحدد مدة الصلاحية بالثواني، فأول ما الوقت يخلص الـ key بيختفي لوحده، و ده اللي بيمنع الـ cache إنه يفضل قديم.",
+  "code": "SET user:1:name \"Mona\"\nGET user:1:name\nEXPIRE user:1:name 60\nEXISTS user:1:name\nDEL user:1:name\nEXISTS user:1:name",
+  "expected": "OK\nMona\n1\n1\n1\n0\n",
+  "exercise": "خزّن key اسمه `user:2:name` بالقيمة `Ali`، حدد له 30 ثانية بـ `EXPIRE`، و اطبع `EXISTS` قبل الحذف و بعده.",
+  "passCheck": [
+   "الـ `GET` بيرجع نفس القيمة اللي اتخزنت",
+   "`EXISTS` بترجع 0 بعد `DEL`"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-07",
+  "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+  "executedAt": "2026-12-07"
+ },
+ {
+  "key": "backend/3/0/31",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "MongoDB لفهم قواعد البيانات غير العلائقية ومتى تكون مناسبة",
+  "sourceSlug": "mongo-intro",
+  "lang": "mongo",
+  "explanation": "MongoDB بيخزّن documents بصيغة JSON-like جوه collections، و الـ collection مش بتفرض schema ثابت زي الجدول في SQL.\nعشان كده documents في نفس الـ collection ممكن يختلف شكلها، و بتسأل بـ filter زي `{ age: { $gt: 25 } }` بدل `WHERE`.",
+  "code": "const d = db.getSiblingDB('masar_demo');\nd.users.drop();\nd.users.insertMany([\n  { name: 'Mona', age: 24, tags: ['php', 'sql'] },\n  { name: 'Ali', age: 31, tags: ['js'] },\n]);\nprint('count', d.users.countDocuments());\nprint('mona', d.users.findOne({ name: 'Mona' }).tags.join(','));\nprint('older', d.users.countDocuments({ age: { $gt: 25 } }));",
+  "expected": "count 2\nmona php,sql\nolder 1\n",
+  "exercise": "ضيف document تالت باسم `Sara` و عمرها 28، و اطبع عدد اللي أعمارهم أكبر من 25 بعد الإضافة.",
+  "passCheck": [
+   "عدد الـ documents المطبوع 2",
+   "الـ filter ب `$gt` بيرجع 1"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-07",
+  "executedWith": "MongoDB 8.0.38 (mongod + mongosh)",
+  "executedAt": "2026-12-07"
  },
  {
   "key": "backend/3/0/4",
@@ -2905,6 +2989,27 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/29",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Redis",
+  "sourceSlug": "laravel-redis",
+  "lang": "redis",
+  "explanation": "Laravel بيوصل Redis بالـ facade: `Redis::set('name', 'Taylor')` و `Redis::get('name')`، و تحت الكواليس ده أمر `SET` و `GET` على نفس السيرفر.\nالـ connection config فيه `prefix`، فلو ظابطه هتلاقي الـ key في Redis بالشكل `<prefix>name` بدل `name`.",
+  "code": "SET name \"Taylor\"\nGET name\nEXISTS name\nDEL name",
+  "expected": "OK\nTaylor\n1\n1\n",
+  "exercise": "خزّن `user:profile:15` بالقيمة `Mona` بالأمر `SET` و اقراها بـ `GET`، زي ما `Redis::get('user:profile:15')` بيعمل.",
+  "passCheck": [
+   "`SET` رجّع `OK`",
+   "`GET` رجّع نفس القيمة اللي اتخزنت"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-07",
+  "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+  "executedAt": "2026-12-07"
  },
  {
   "key": "backend/6/0/3",
@@ -9342,18 +9447,18 @@
   "topic": "Search Domains over the API",
   "sourceSlug": "od-api",
   "lang": "python",
-  "explanation": "Odoo 18.0 LTS. الـ domain بيتكتب زي الـ ORM بالظبط، و search_read بترجع الحقول اللي تطلبها بس.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-  "code": "import xmlrpc.client\nURL, DB, PW = 'http://127.0.0.1:8070', 'masar', 'masar_api_pw'\ncommon = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/common')\nuid = common.authenticate(DB, 'admin', PW, {})\nmodels = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/object')\nrows = models.execute_kw(DB, uid, PW, 'res.partner', 'search_read',\n                         [[['name', '=', 'Mona Test']]],\n                         {'fields': ['name', 'city'], 'limit': 1})\nprint('rows', len(rows))\nprint('keys', sorted(rows[0]))\nprint('city', rows[0]['city'])",
+  "explanation": "الـ XML-RPC بيدي أي لغة تكلّم Odoo: بتعمل authenticate و بتاخد uid، و بعدها كل نداء بيتبعت على /xmlrpc/2/object باسم الموديل و الميثود.\n`search_read` بترجع الحقول المطلوبة على طول في نداء واحد بدل search ثم read، و `fields` بتحدد الأعمدة.",
+  "code": "import xmlrpc.client\nURL, DB, PW = 'http://127.0.0.1:8070', 'masar', 'masar_api_pw'\ncommon = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/common')\nuid = common.authenticate(DB, 'admin', PW, {})\nmodels = xmlrpc.client.ServerProxy(URL + '/xmlrpc/2/object')\npid = models.execute_kw(DB, uid, PW, 'res.partner', 'create',\n                        [{'name': 'Mona Test', 'city': 'Giza'}])\nrows = models.execute_kw(DB, uid, PW, 'res.partner', 'search_read',\n                         [[['id', '=', pid]]],\n                         {'fields': ['name', 'city'], 'limit': 1})\nprint('rows', len(rows))\nprint('keys', sorted(rows[0]))\nprint('city', rows[0]['city'])\nmodels.execute_kw(DB, uid, PW, 'res.partner', 'unlink', [[pid]])",
   "expected": "rows 1\nkeys ['city', 'id', 'name']\ncity Giza\n",
-  "exercise": "غيّر الـ domain لـ [['name', 'ilike', 'Mona']] و اطبع عدد الصفوف.",
+  "exercise": "اعمل record بموديل `res.partner` عن طريق الـ API، اقرا `name` بتاعه بـ `read`، و امسحه في الآخر.",
   "passCheck": [
    "صف واحد رجع",
    "مفاتيح الصف هي الحقول المطلوبة"
   ],
   "estMinutes": 35,
   "status": "published",
-  "checkedAt": "2026-12-06",
-  "executedWith": "Odoo 18.0 server (odoo-bin, PostgreSQL 16.4) over XML-RPC, port 8070 (owner re-run)",
+  "checkedAt": "2026-12-07",
+  "executedWith": "Odoo 18.0 server 8070 + PostgreSQL 16.4 (owner re-run)",
   "executedAt": "2026-12-07"
  },
  {
@@ -9603,19 +9708,19 @@
   "topic": "Model Inheritance (_inherit)",
   "sourceSlug": "od-orm",
   "lang": "python",
-  "explanation": "Odoo 18.0 LTS. الوراثة (_inherit) بتوسّع موديل موجود أو تضيف سلوكه لموديل جديد من غير ما تكرر الكود.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-  "code": "Partner = env['res.partner']\nprint('inherit_count', len(Partner._inherit))\nprint('self_inherit', 'res.partner' in Partner._inherit)\nprint('name', Partner._name)",
-  "expected": "inherit_count 3\nself_inherit False\nname res.partner\n",
-  "exercise": "اطبع _inherit لموديل res.users و قارن.",
+  "explanation": "الوراثة في Odoo نوعين: `_inherit` بتوسّع نفس الموديل و نفس الجدول، فـ `_name` و `_table` مبيتغيروش مهما زادت الموديولات اللي بتورث فيه.\nو `_inherits` (بالـ s) تفويض: الموديل بيعتمد على موديل تاني عن طريق many2one، فالحقول بتيجي من هناك.",
+  "code": "Partner = env['res.partner']\nUsers = env['res.users']\nprint('name', Partner._name)\nprint('table', Partner._table)\nprint('delegates', Users._inherits)\nprint('via', Users._fields['partner_id'].comodel_name)\nprint('same_model', Users._inherits['res.partner'] == 'partner_id')",
+  "expected": "name res.partner\ntable res_partner\ndelegates {'res.partner': 'partner_id'}\nvia res.partner\nsame_model True\n",
+  "exercise": "اطبع `env['res.users']._table` و قارنه بـ `res_partner`: ليه الجدولين مختلفين رغم إن `_inherits` بيورث من `res.partner`؟",
   "passCheck": [
-   "عدد الوراثات مطبوع",
-   "وجود res.partner في _inherit متأكد منه"
+   "`_name` و `_table` مطبوعين زي ما هما متعرّفين",
+   "خريطة الـ delegation مطبوعة زي ما هي متعرّفة"
   ],
   "estMinutes": 30,
-  "status": "draft",
-  "checkedAt": "2026-12-06",
-  "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-  "executedAt": "2026-12-06"
+  "status": "published",
+  "checkedAt": "2026-12-07",
+  "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+  "executedAt": "2026-12-07"
  },
  {
   "key": "odoo/5/0/12",
@@ -9750,8 +9855,8 @@
   "topic": "Search Domains",
   "sourceSlug": "od-orm",
   "lang": "python",
-  "explanation": "Odoo 18.0 LTS. الـ domain قايمة شروط زي [('name', '=', 'X')]، و search بترجع recordset بالمتطابق بس.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-  "code": "Partner = env['res.partner']\nfound = Partner.search([('name', '=', 'Mona Test')])\nprint('count', len(found))\nprint('name', found[0].name)\nnone = Partner.search([('name', '=', 'Nobody Here')])\nprint('empty', len(none))",
+  "explanation": "الـ domain قايمة شروط زي `[('name', '=', 'X')]`، و `search` بترجع recordset بالمتطابق بس، مش كل الـ records.\nلو مفيش تطابق بترجع recordset فاضي طوله 0، فبتقدر تتأكد إن الـ filter شغال صح.",
+  "code": "Partner = env['res.partner']\np = Partner.create({'name': 'Mona Test'})\nfound = Partner.search([('name', '=', 'Mona Test')])\nprint('count', len(found))\nprint('name', found[0].name)\nnone = Partner.search([('name', '=', 'Nobody Here')])\nprint('empty', len(none))",
   "expected": "count 1\nname Mona Test\nempty 0\n",
   "exercise": "غيّر الشرط لـ ilike '%Test%' و اطبع العدد.",
   "passCheck": [
@@ -9760,7 +9865,7 @@
   ],
   "estMinutes": 35,
   "status": "published",
-  "checkedAt": "2026-12-06",
+  "checkedAt": "2026-12-07",
   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
   "executedAt": "2026-12-07"
  },
@@ -9771,8 +9876,8 @@
   "topic": "Recordsets & Chaining",
   "sourceSlug": "od-orm",
   "lang": "python",
-  "explanation": "Odoo 18.0 LTS. الـ recordset قايمة records بتشتغل عليها كلها مرة واحدة، و mapped بتسحب حقل كقايمة.\nملاحظة: Odoo 20.0 هو الأحدث، و الدرس ده متشغّل و متسجّل على 18.0 LTS.",
-  "code": "Partner = env['res.partner']\nrecs = Partner.search([('name', '=', 'Mona Test')], limit=1)\nprint('len', len(recs))\nprint('mapped', recs.mapped('name'))\nprint('browse', Partner.browse(recs.id).name)",
+  "explanation": "الـ recordset قايمة records بتشتغل عليها كلها مرة واحدة، و `mapped` بتسحب حقل كقايمة من كل الـ records.\n`browse` بترجع recordset من id، فبتقدر تكمل شغل على نفس الـ record من غير search تاني.",
+  "code": "Partner = env['res.partner']\np = Partner.create({'name': 'Mona Test'})\nrecs = Partner.search([('name', '=', 'Mona Test')], limit=1)\nprint('len', len(recs))\nprint('mapped', recs.mapped('name'))\nprint('browse', Partner.browse(recs.id).name)",
   "expected": "len 1\nmapped ['Mona Test']\nbrowse Mona Test\n",
   "exercise": "اطبع mapped('city') للـ recordset و شوف القايمة.",
   "passCheck": [
@@ -9781,7 +9886,7 @@
   ],
   "estMinutes": 35,
   "status": "published",
-  "checkedAt": "2026-12-06",
+  "checkedAt": "2026-12-07",
   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
   "executedAt": "2026-12-07"
  },

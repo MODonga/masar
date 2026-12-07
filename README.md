@@ -19,8 +19,8 @@ npx next dev
 ```bash
 npm run lint         # eslint (0 errors)
 npx tsc --noEmit     # فحص الأنواع
-npx vitest run       # 32 اختبار: المحتوى، سلامة المراجع، التصحيح، الجلسات والباسورد
-npx playwright test  # 7 اختبارات رحلة المتعلم كاملة (بيشغّل السيرفر لوحده على 3100)
+npx vitest run       # 37 اختبار في 7 ملفات: المحتوى، سلامة المراجع، التصحيح، الجلسات و الباسورد، تحديد المحاولات
+npx playwright test  # 8 اختبارات رحلة المتعلم كاملة (بيشغّل السيرفر لوحده على 3100)
 ```
 
 ## اللي جوه
@@ -51,9 +51,11 @@ npx playwright test  # 7 اختبارات رحلة المتعلم كاملة (ب
 | Bash | bash في مجلد مؤقت |
 | C# | dotnet 9.0.321 |
 | Spark | pyspark 4.2.1 + Temurin JRE 17 |
+| Redis | Redis 8.12.1 مبني من السورس (`redis-server` + `redis-cli --raw`) |
+| MongoDB | MongoDB 8.0.38 (`mongod` + `mongosh` 8.0.38) |
 | Odoo | Odoo 18.0 (فرع 18.0) على PostgreSQL 16.4، عن طريق `odoo shell` و XML-RPC على 8070 |
 
-الأدوات اللي مش موجودة (Redis, MongoDB, Docker) مالهاش دروس: المواضيع موجودة بمصادرها الرسمية بس، و ده مقصود لحد ما يبقى فيه مشغّل حقيقي.
+اللي لسه من غير مشغّل: Docker و Unity و أدوات مشابهة. المواضيع دي موجودة بمصادرها الرسمية بدون درس، لحد ما يبقى فيه مشغّل حقيقي.
 
 ## الأمان
 
@@ -65,8 +67,19 @@ npx playwright test  # 7 اختبارات رحلة المتعلم كاملة (ب
 
 ## الـ CI
 
-`.github/workflows/ci.yml` بيشغّل على كل push و PR: `npm ci` → lint → `tsc --noEmit` → `vitest` → `prisma db push` → seed → `next build` → `playwright test`، و بيرفع تقرير Playwright لو فشل حاجة.
+فيه workflowين، و الاتنين بيشتغلوا على كل push و PR:
+
+- `.github/workflows/ci.yml` — `npm ci` → lint → `tsc --noEmit` → `vitest` → `prisma db push` → seed → `next build` → `playwright test`، و بيرفع تقرير Playwright لو فشل حاجة.
+- `.github/workflows/lessons.yml` — بيشغّل الدروس اللي محتاجة سيرفر حقيقي جوه GitHub Actions: Redis 8 و MongoDB 8.0 و Odoo 18 (على PostgreSQL 16) كـ service containers، و بيعيد تشغيل 23 درس (`scripts/verify-engines.mjs`) و يقارن المخرج المسجّل بالمخرج الجديد. أي اختلاف بيرجّع exit 1 فالـ job بيفشل، مش بيسجل بس.
+
+### لو درس فشل في Actions
+
+1. افتح تبويب Actions → الـ run اللي عليه علامة حمراء → job `engines` → خطوة **Re-run every engine lesson and compare with the recorded output**.
+2. في اللوج، كل درس ليه سطر: `ok <key> <engine>` لو مطابق، و `FAIL <key> <engine>` لو لأ.
+3. تحت الجدول فيه بلوك `MISMATCH <key>` فيه سطرين: `recorded` (اللي في `content/lessons.json`) و `fresh` (اللي السيرفر طلعه دلوقتي)، و الفرق بينهم هو اللي بيتصلّح.
+4. لو الرسالة `SKIP <key> (engine not configured)` يبقى الـ env مش متظبط (`REDIS_ADDR` / `MONGO_URI` / `ODOO_SHELL`)، و مع `--require-all` ده بيفشل الـ job كمان.
+5. بعد التصليح: عدّل الدرس في `content-src/parts/*.json`، شغّل `python3 content-src/merge_parts.py`، و جرّب محليًا بنفس الـ env، و بعدين ارفع.
 
 ## حالة المحتوى
 
-11 مجال، 134 مرحلة، 877 مصدر، 606 درس، 1818 سؤال. كل درس مخرجه المسجّل جه من تشغيل حقيقي: 605 درس أعاد المشروع تشغيلهم هنا، و درس واحد حالته draft (Model Inheritance في Odoo) لأن مخرجاته بتتغير حسب الموديولات المتثبتة. الدروس اللي مش متحققة هنا بتظهر في المنصة بشارة واضحة. مش كل مرحلة عندها دروس لكل مواضيعها: المواضيع اللي مفيش لها محرك قابل للتشغيل (Redis, MongoDB, Unity, Docker, و أدوات مشابهة) موجودة بمواضيعها و مصادرها الرسمية بدون درس.
+11 مجال، 134 مرحلة، 877 مصدر، 611 درس، 1833 سؤال. كل درس مخرجه المسجّل جه من تشغيل حقيقي، و 611 كلهم published — مفيش درس draft. منهم 23 درس بيتشغّلوا على سيرفرات حقيقية (Redis 8.12.1، MongoDB 8.0.38، Odoo 18.0 + PostgreSQL 16.4) و بيتعاد تشغيلهم في CI على GitHub Actions. مش كل مرحلة عندها دروس لكل مواضيعها: المواضيع اللي مفيش لها محرك قابل للتشغيل (Docker, Unity, و أدوات مشابهة) موجودة بمواضيعها و مصادرها الرسمية بدون درس.

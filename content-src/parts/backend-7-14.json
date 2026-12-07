@@ -1248,7 +1248,7 @@
    "kind": "official-docs",
    "pageTitle": "Develop with Redis",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-07"
   },
   {
    "slug": "d-le",
@@ -1388,7 +1388,7 @@
    "kind": "official-docs",
    "pageTitle": "Key eviction",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-07"
   },
   {
    "slug": "p-pgbouncer",
@@ -4518,6 +4518,48 @@
    "estMinutes": 25,
    "status": "published",
    "checkedAt": "2026-12-06"
+  },
+  {
+   "key": "backend/11/2/4",
+   "trackSlug": "backend",
+   "phaseOrder": 11,
+   "topic": "Redis",
+   "sourceSlug": "d-redis",
+   "lang": "redis",
+   "explanation": "في السيرفر Redis بيشتغل process مستقلة، و أول حاجة تتأكد منها بعد النشر إنه بيرد على `PING` بـ `PONG`.\nبعد كده بتكتب key و تقراه، و `TYPE` بيقولك نوع الـ value اللي متخزن فعلاً.",
+   "code": "PING\nSET deploy:health \"ok\"\nGET deploy:health\nTYPE deploy:health",
+   "expected": "PONG\nOK\nok\nstring\n",
+   "exercise": "اعمل `HSET deploy:info role cache` و اطبع `TYPE deploy:info`، و قارن الناتج بـ `TYPE` بتاع الـ key اللي فوق.",
+   "passCheck": [
+    "`PING` بيرجع `PONG`",
+    "`TYPE` بيرجع `string` للـ key اللي اتخزن بـ `SET`"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-07",
+   "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+   "executedAt": "2026-12-07"
+  },
+  {
+   "key": "backend/12/0/3",
+   "trackSlug": "backend",
+   "phaseOrder": 12,
+   "topic": "Redis Internals Basics",
+   "sourceSlug": "p-evict",
+   "lang": "redis",
+   "explanation": "لما الذاكرة توصل لـ `maxmemory`، Redis بيطبّق `maxmemory-policy`: `noeviction` بيرجع error للكتابة، و `allkeys-lru` بيشيل الـ key الأقل استخدامًا مؤخرًا.\nالـ policy بتتغير على السيرفر الشغال بأمر `CONFIG SET` من غير restart، و بتتقرأ بـ `CONFIG GET`.",
+   "code": "CONFIG SET maxmemory-policy allkeys-lru\nCONFIG GET maxmemory-policy\nCONFIG SET maxmemory-policy noeviction\nCONFIG GET maxmemory-policy",
+   "expected": "OK\nmaxmemory-policy\nallkeys-lru\nOK\nmaxmemory-policy\nnoeviction\n",
+   "exercise": "غيّر الـ policy لـ `allkeys-lfu` و اقراها بـ `CONFIG GET`، و رجّعها `noeviction` في الآخر.",
+   "passCheck": [
+    "`CONFIG SET` بيرجع `OK`",
+    "`CONFIG GET` بيرجع الـ policy الجديدة بعد التغيير"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-07",
+   "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
+   "executedAt": "2026-12-07"
   }
  ],
  "questions": [
@@ -8570,6 +8612,96 @@
    ],
    "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+  },
+  {
+   "id": "backend/11/2/4#q1",
+   "lessonKey": "backend/11/2/4",
+   "phaseKey": "backend/11",
+   "kind": "concept",
+   "prompt": "بعد نشر Redis، أنهي أمر بيتأكد بسرعة إن السيرفر شغال و بيرد؟",
+   "options": [
+    "PING",
+    "SAVE",
+    "SELECT",
+    "BGREWRITEAOF"
+   ],
+   "correctIndex": 0,
+   "why": "`PING` أرخص فحص: بيرد `PONG` على طول."
+  },
+  {
+   "id": "backend/11/2/4#q2",
+   "lessonKey": "backend/11/2/4",
+   "phaseKey": "backend/11",
+   "kind": "concept",
+   "prompt": "`TYPE` بترجع إيه لـ key متخزن بـ `SET`؟",
+   "options": [
+    "string",
+    "hash",
+    "list",
+    "none"
+   ],
+   "correctIndex": 0,
+   "why": "`SET` بيخزّن string، حتى لو القيمة رقم."
+  },
+  {
+   "id": "backend/11/2/4#q3",
+   "lessonKey": "backend/11/2/4",
+   "phaseKey": "backend/11",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "PONG\nOK\nok\nstring",
+    "PONG\nOK\nok\nnone",
+    "PING\nOK\nok\nstring",
+    "PONG\nOK\nOK\nstring"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "backend/12/0/3#q1",
+   "lessonKey": "backend/12/0/3",
+   "phaseKey": "backend/12",
+   "kind": "concept",
+   "prompt": "`noeviction` لما الذاكرة توصل لـ `maxmemory` بيعمل إيه؟",
+   "options": [
+    "بيرجع error للكتابة الجديدة",
+    "بيشيل أقدم key",
+    "بيرفع الـ maxmemory لوحده",
+    "بيوقف السيرفر"
+   ],
+   "correctIndex": 0,
+   "why": "`noeviction` مش بيشيل حاجة، فالأمر اللي محتاج ذاكرة زيادة بيرجع error."
+  },
+  {
+   "id": "backend/12/0/3#q2",
+   "lessonKey": "backend/12/0/3",
+   "phaseKey": "backend/12",
+   "kind": "concept",
+   "prompt": "`allkeys-lru` بتشيل أنهي key؟",
+   "options": [
+    "الأقل استخدامًا مؤخرًا (LRU)",
+    "الأكبر حجمًا",
+    "اللي ملهاش TTL",
+    "الأقدم في تاريخ الإنشاء"
+   ],
+   "correctIndex": 0,
+   "why": "LRU = least recently used، يعني اللي لسه مستخدمش من مدة."
+  },
+  {
+   "id": "backend/12/0/3#q3",
+   "lessonKey": "backend/12/0/3",
+   "phaseKey": "backend/12",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "OK\nmaxmemory-policy\nallkeys-lru\nOK\nmaxmemory-policy\nnoeviction",
+    "OK\nmaxmemory-policy\nnoeviction\nOK\nmaxmemory-policy\nallkeys-lru",
+    "maxmemory-policy\nallkeys-lru\nOK\nmaxmemory-policy\nnoeviction",
+    "OK\nmaxmemory-policy\nallkeys-lfu\nOK\nmaxmemory-policy\nnoeviction"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   }
  ]
 }

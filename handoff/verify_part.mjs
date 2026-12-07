@@ -52,7 +52,7 @@ for (const l of lessons) {
   else if (Number(l.key.split('/')[1]) !== l.phaseOrder) fail('lesson ' + l.key, 'phaseOrder ' + l.phaseOrder + ' does not match the key')
   if (!['published', 'draft'].includes(l.status)) fail('lesson ' + l.key, 'status must be published or draft')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checkedAt ?? '')) fail('lesson ' + l.key, 'checkedAt must be YYYY-MM-DD')
-  if (!['php', 'sql', 'js', 'ts', 'react', 'python', 'bash', 'csharp'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, python, bash or csharp')
+  if (!['php', 'sql', 'js', 'ts', 'react', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, python, bash, csharp, redis or mongo')
   if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
   if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
   if (!l.exercise || l.exercise.length < 20) fail('lesson ' + l.key, 'exercise too short')
@@ -268,6 +268,8 @@ for (const l of lessons) {
 
 const drafts = lessons.filter(l => l.status === 'draft')
 if (drafts.length) console.log('\n' + drafts.length + ' drafts skipped: not re-runnable here (' + drafts.map(l => l.key).join(', ') + ')')
+const engineLessons = lessons.filter(l => ['redis', 'mongo'].includes(l.lang) && l.status === 'published')
+for (const l of engineLessons) console.log('engine', l.key, '(' + l.lang + ') -> needs a live server: run scripts/verify-engines.mjs in the repo')
 if (write) { fs.writeFileSync(file, JSON.stringify(part, null, 1) + '\n'); console.log('written back:', file) }
 console.log('\n' + sources.length + ' sources, ' + itemByKey.size + ' topics, ' + lessons.length + ' lessons, ' + questions.length + ' questions, ' + bad + ' problems')
 process.exit(bad ? 1 : 0)

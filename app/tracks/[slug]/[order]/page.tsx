@@ -42,7 +42,7 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
           {(() => { const l = lessons.get(key); if (!l) return null; const pc: string[] = JSON.parse(l.passCheck)
             return (<details className="lesson"><summary>الدرس ({l.estMinutes} دقيقة){l.status === 'draft' && <span className="draftnote"> اتنفذت على جهاز المؤلف، مش متحقق تلقائيًا</span>}</summary>
               <p className="exp">{l.explanation}</p>
-              <p className="lbl">المثال{l.lang === "sql" ? " (SQL)" : l.lang === "js" ? " (JavaScript)" : l.lang === "ts" ? " (TypeScript)" : l.lang === "python" ? " (Python)" : l.lang === "bash" ? " (Bash)" : l.lang === "react" ? " (React)" : l.lang === "csharp" ? " (C#)" : " (PHP)"}:</p><pre className="code"><code>{l.code}</code></pre>
+              <p className="lbl">المثال{l.lang === "sql" ? " (SQL)" : l.lang === "js" ? " (JavaScript)" : l.lang === "ts" ? " (TypeScript)" : l.lang === "python" ? " (Python)" : l.lang === "bash" ? " (Bash)" : l.lang === "react" ? " (React)" : l.lang === "csharp" ? " (C#)" : l.lang === "redis" ? " (Redis CLI)" : l.lang === "mongo" ? " (MongoDB Shell)" : " (PHP)"}:</p><pre className="code"><code>{l.code}</code></pre>
               <p className="lbl">المتوقع من التشغيل (شغّلناه فعلاً):</p><pre className="out">{l.expected}</pre>
               <p className="lbl">التمرين:</p><p className="exp">{l.exercise}</p>
               <p className="lbl">تعرف إنك فهمت لما:</p><ul className="pass">{pc.map((x, i) => <li key={i}>{x}</li>)}</ul>
