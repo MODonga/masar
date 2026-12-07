@@ -10,7 +10,7 @@
   ],
   "topics": [
    {
-    "title": "الموضوعات المطلوبة",
+    "title": "Programming & Computer Science Fundamentals",
     "items": [
      {
       "name": "Programming Fundamentals",
@@ -152,7 +152,7 @@
   ],
   "topics": [
    {
-    "title": "الموضوعات",
+    "title": "PHP Professional Development",
     "items": [
      {
       "name": "PHP Type System",
@@ -271,7 +271,7 @@
   ],
   "topics": [
    {
-    "title": "الموضوعات",
+    "title": "Databases & SQL Engineering",
     "items": [
      {
       "name": "Database Concepts",

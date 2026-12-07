@@ -9,3 +9,7 @@ prisma/dev.db
 tmp_*.mjs
 tmp_*.py
 .DS_Store
+test-results/
+playwright-report/
+.eslintcache
+*.tsbuildinfo

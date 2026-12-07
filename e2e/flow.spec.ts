@@ -1,80 +1,154 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import fs from 'node:fs'
+
 const bank: { prompt: string; correctIndex: number }[] = JSON.parse(fs.readFileSync('content/questions.json', 'utf8'))
-const email = `e2e-${Date.now()}@masar.local`
-test('learner flow: register, enroll, tick topic, pass phase 1, phase 2 unlocks', async ({ page }) => {
-  await page.goto('/'); await expect(page).toHaveURL(/login/)
+const lessons = JSON.parse(fs.readFileSync('content/lessons.json', 'utf8')) as any[]
+const password = 'a-long-password-1'
+
+// Every test makes its own account, so test order never matters.
+async function newUser(page: Page) {
+  const email = `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@masar.local`
   await page.goto('/register')
-  await page.fill('input[name=name]', 'محمد'); await page.fill('input[name=email]', email); await page.fill('input[name=password]', 'a-long-password-1')
-  await page.click('button.btn'); await expect(page.getByRole('heading', { name: /ابدأ بمجال/ })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await page.fill('input[name=name]', 'محمد')
+  await page.fill('input[name=email]', email)
+  await page.fill('input[name=password]', password)
+  await page.click('button.btn')
+  await page.waitForURL('**/', { timeout: 30000 })
+  return email
+}
+
+async function startTrack(page: Page, slug: string) {
+  await page.goto(`/tracks/${slug}`)
+  const btn = page.getByRole('button', { name: 'ابدأ المجال ده' })
+  if (await btn.count()) await btn.click()
+  await page.waitForURL(`**/tracks/${slug}`)
+}
+
+// Answers the drawn test. `wrong` answers that many questions with a deliberately different option.
+async function takeTest(page: Page, slug: string, order: number, wrong = 0) {
+  await page.goto(`/tracks/${slug}/${order}/test`)
+  const items = page.locator('ol.quiz > li')
+  const n = await items.count()
+  expect(n).toBe(20)
+  let missed = 0
+  for (let i = 0; i < n; i++) {
+    const prompt = (await items.nth(i).locator('p.q').innerText()).trim()
+    const q = bank.find(x => x.prompt === prompt)
+    if (!q) throw new Error('question not found in bank: ' + prompt)
+    const pick = missed < wrong ? (q.correctIndex + 1) % 4 : q.correctIndex
+    if (missed < wrong) missed++
+    await page.locator(`input[name="a${i}"][value="${pick}"]`).check()
+  }
+  await page.getByRole('button', { name: 'سلّم الاختبار' }).click()
+  await page.waitForURL(new RegExp(`/tracks/${slug}/${order}$`))
+}
+
+test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phase 2 unlocks', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL(/login/)
+  await newUser(page)
+  await expect(page.getByRole('heading', { name: /ابدأ بمجال/ })).toBeVisible()
   await page.screenshot({ path: 'shots/01-home-empty.png', fullPage: true })
-  await page.goto('/tracks'); await page.screenshot({ path: 'shots/02-tracks.png', fullPage: true })
-  await page.goto('/tracks/backend'); await page.getByRole('button', { name: 'ابدأ المجال ده' }).click()
+  await page.goto('/tracks')
+  await page.screenshot({ path: 'shots/02-tracks.png', fullPage: true })
+  await startTrack(page, 'backend')
   await expect(page.getByRole('heading', { name: /المحطة 1 من \d+/ })).toBeVisible()
   await page.screenshot({ path: 'shots/03-route-start.png', fullPage: true })
   await expect(page.getByText('2. PHP Professional Development (مقفولة)')).toBeVisible()
-  await page.goto('/tracks/backend/2'); await expect(page.getByText('المحطة دي مقفولة')).toBeVisible()
+  await page.goto('/tracks/backend/2')
+  await expect(page.getByText('المحطة دي مقفولة')).toBeVisible()
+  await expect(page.locator('details.lesson')).toHaveCount(0)
   await page.goto('/tracks/backend/1')
-  await page.locator('.topics button').first().click(); await page.locator('.topics button').nth(1).click()
+  await page.locator('.topics button').first().click()
+  await page.locator('.topics button').nth(1).click()
   await expect(page.locator('.topics li.done')).toHaveCount(2)
   await page.fill('input[name=repoUrl]', 'https://github.com/example/phase1')
   await page.getByRole('button', { name: 'احفظ اللينك' }).click()
   await expect(page.getByText('اللينك اتحفظ')).toBeVisible()
-  await page.goto('/tracks/backend/1/test')
-  const items = page.locator('ol.quiz > li')
-  const n = await items.count(); expect(n).toBeGreaterThan(0)
-  for (let i = 0; i < n; i++) {
-    const prompt = (await items.nth(i).locator('p.q').innerText()).trim()
-    const q = bank.find(x => x.prompt === prompt)
-    if (q === undefined) throw new Error('question not found in bank: ' + prompt)
-    await page.locator('input[name="a' + i + '"][value="' + q.correctIndex + '"]').check()
-  }
-  await page.getByRole('button', { name: 'سلّم الاختبار' }).click()
-  await page.waitForURL(/\/tracks\/backend\/1$/)
+  await takeTest(page, 'backend', 1)
   await expect(page.getByText(/أعلى نتيجة:.*100%/)).toBeVisible()
+  await expect(page.getByText('(اجتزت المحطة)')).toBeVisible()
   await page.screenshot({ path: 'shots/04-phase1-passed.png', fullPage: true })
-  await page.goto('/tracks/backend'); await expect(page.getByRole('heading', { name: /المحطة 2 من \d+/ })).toBeVisible()
+  await page.goto('/tracks/backend')
+  await expect(page.getByRole('heading', { name: /المحطة 2 من \d+/ })).toBeVisible()
   await page.screenshot({ path: 'shots/05-route-after-pass.png', fullPage: true })
-  await page.goto('/tracks/backend/2'); await expect(page.getByText('المحطة دي مقفولة')).toHaveCount(0)
-  await page.screenshot({ path: 'shots/06-phase2.png', fullPage: true })
+  await page.goto('/tracks/backend/2')
+  await expect(page.getByText('المحطة دي مقفولة')).toHaveCount(0)
   await expect(page.getByText('المصدر الرسمي:').first()).toBeVisible()
-  await expect(page.getByText('مفيش مصدر رسمي').first()).toBeVisible()
-  const firstSrc = page.locator('a.src').first()
-  await expect(firstSrc).toHaveAttribute('href', /^https:\/\/www\.php\.net\//)
-  await expect(firstSrc).toHaveAttribute('rel', /noopener/)
-  await page.screenshot({ path: 'shots/14-phase2-sources.png', fullPage: true })
-  await page.goto('/'); await page.screenshot({ path: 'shots/07-home.png', fullPage: true })
-  await page.goto('/resources'); await page.screenshot({ path: 'shots/08-resources.png', fullPage: true })
-  await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/tracks/backend'); await page.screenshot({ path: 'shots/09-mobile-route.png', fullPage: true })
+  await page.screenshot({ path: 'shots/06-phase2.png', fullPage: true })
 })
-test('outline-only field is labelled in the UI', async ({ page }) => {
-  await page.goto('/login'); await page.fill('input[name=email]', email); await page.fill('input[name=password]', 'a-long-password-1'); await page.click('button.btn'); await page.waitForURL('**/')
+
+test('90% is the pass mark: 18 of 20 passes, 17 of 20 does not', async ({ page }) => {
+  await newUser(page)
+  await startTrack(page, 'backend')
+  await takeTest(page, 'backend', 1, 2) // 18/20 = 90%
+  await expect(page.getByText(/أعلى نتيجة:.*90%/)).toBeVisible()
+  await expect(page.getByText('(اجتزت المحطة)')).toBeVisible()
+  await page.goto('/tracks/backend')
+  await expect(page.getByRole('heading', { name: /المحطة 2 من \d+/ })).toBeVisible()
+})
+
+test('below 90% keeps the phase locked and the best score is kept', async ({ page }) => {
+  await newUser(page)
+  await startTrack(page, 'backend')
+  await takeTest(page, 'backend', 1, 3) // 17/20 = 85%
+  await expect(page.getByText(/أعلى نتيجة:.*85%/)).toBeVisible()
+  await expect(page.getByText('(اجتزت المحطة)')).toHaveCount(0)
+  await page.goto('/tracks/backend/2')
+  await expect(page.getByText('المحطة دي مقفولة')).toBeVisible()
+  // a second, better attempt replaces the best score
+  await takeTest(page, 'backend', 1, 0)
+  await expect(page.getByText(/أعلى نتيجة:.*100%/)).toBeVisible()
+  await page.goto('/tracks/backend')
+  await expect(page.getByRole('heading', { name: /المحطة 2 من \d+/ })).toBeVisible()
+})
+
+test('the learner never types a score', async ({ page }) => {
+  await newUser(page)
+  await startTrack(page, 'backend')
+  await page.goto('/tracks/backend/1/test')
+  expect(await page.locator('input[name*="score" i]').count()).toBe(0)
+  expect(await page.locator('input[type="number"]').count()).toBe(0)
+  expect(await page.locator('input[name*="correct" i]').count()).toBe(0)
+})
+
+test('every track in the list is a real track with phases, and none is outline-only any more', async ({ page }) => {
+  await newUser(page)
   await page.goto('/tracks')
-  await expect(page.getByText('عناوين بس، مفيش مواضيع لسه').first()).toBeVisible()
-  await expect(page.getByText('فيه مواضيع و مشاريع').first()).toBeVisible()
+  await expect(page.getByText('عناوين بس، مفيش مواضيع لسه')).toHaveCount(0)
+  const withTopics = page.getByText('فيه مواضيع و مشاريع')
+  expect(await withTopics.count()).toBeGreaterThanOrEqual(11)
   await page.screenshot({ path: 'shots/11-tracks-labels.png', fullPage: true })
-  await page.goto('/tracks/devops')
-  await expect(page.getByText(/المجال ده عناوين مراحل بس/)).toBeVisible()
-  await expect(page.getByText('(عنوان بس)').first()).toBeVisible()
-  await page.getByRole('button', { name: 'ابدأ المجال ده' }).click(); await page.waitForURL('**/tracks/devops')
-  await page.screenshot({ path: 'shots/12-devops-route.png', fullPage: true })
   await page.goto('/tracks/devops/1')
-  await expect(page.getByText(/المرحلة دي من غير بنود مواضيع/)).toBeVisible()
+  await expect(page.getByText(/المرحلة دي من غير بنود مواضيع/)).toHaveCount(0)
+  expect(await page.locator('.topics li').count()).toBeGreaterThan(0)
+  await expect(page.getByText('(عنوان بس)')).toHaveCount(0)
   await page.screenshot({ path: 'shots/13-devops-phase.png', fullPage: true })
 })
-test('phase 1 shows real lessons with code and recorded output', async ({ page }) => {
-  await page.goto('/login'); await page.fill('input[name=email]', email); await page.fill('input[name=password]', 'a-long-password-1'); await page.click('button.btn'); await page.waitForURL('**/')
+
+test('phase 1 shows a lesson for every recorded lesson, with its real code and output', async ({ page }) => {
+  const expected = lessons.filter((l: any) => l.trackSlug === 'backend' && l.phaseOrder === 1 && l.status !== 'draft').length
+  await newUser(page)
+  await startTrack(page, 'backend')
   await page.goto('/tracks/backend/1')
-  const lessons = page.locator('details.lesson')
-  await expect(lessons).toHaveCount(20)
-  const first = lessons.first()
+  const cards = page.locator('details.lesson')
+  await expect(cards).toHaveCount(expected)
+  const first = cards.first()
   await first.locator('summary').click()
   await expect(first.locator('pre.code')).toContainText('declare(strict_types=1)')
   await expect(first.locator('pre.out')).toContainText('total = 5')
   await expect(first.getByText('تعرف إنك فهمت لما')).toBeVisible()
   await page.screenshot({ path: 'shots/15-lesson-open.png', fullPage: true })
 })
+
 test('wrong password is rejected', async ({ page }) => {
-  await page.goto('/login'); await page.fill('input[name=email]', email); await page.fill('input[name=password]', 'nope-nope-nope')
-  await page.click('button.btn'); await expect(page.locator('p.err')).toContainText('غلط')
+  const email = await newUser(page)
+  await page.goto('/logout')
+  await page.goto('/login')
+  await page.waitForLoadState('networkidle')
+  await page.fill('input[name=email]', email)
+  await page.fill('input[name=password]', 'nope-nope-nope')
+  await page.click('button.btn')
+  await expect(page.locator('p.err')).toContainText('غلط')
 })

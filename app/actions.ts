@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { hashPassword, verifyPassword, validPassword } from '@/lib/auth'
 import { setSession, clearSession, requireUser } from '@/lib/session'
-import { saveRepoUrl, gradePhaseTest, trackState } from '@/lib/progress'
+import { saveRepoUrl, gradePhaseTest } from '@/lib/progress'
 
 const creds = z.object({ email: z.string().email(), password: z.string() })
 export async function register(_: unknown, fd: FormData) {
@@ -32,7 +32,9 @@ export async function enroll(fd: FormData) {
 export async function toggleTopic(fd: FormData) {
   const u = await requireUser(); const phaseId = String(fd.get('phaseId')), key = String(fd.get('key'))
   const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId: u.id, phaseId } } })
-  const set = new Set<string>(JSON.parse(row?.topicsDone ?? '[]')); set.has(key) ? set.delete(key) : set.add(key)
+  const set = new Set<string>(JSON.parse(row?.topicsDone ?? '[]'))
+  if (set.has(key)) set.delete(key)
+  else set.add(key)
   const topicsDone = JSON.stringify([...set])
   await db.phaseProgress.upsert({ where: { userId_phaseId: { userId: u.id, phaseId } }, create: { userId: u.id, phaseId, topicsDone }, update: { topicsDone } })
   revalidatePath('/', 'layout')

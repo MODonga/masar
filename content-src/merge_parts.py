@@ -202,8 +202,44 @@ for ph in acc['phases']:
     pt.sort(key=lambda e: e['order'])
     field_phase_count += 1
 
+# A phase with a single topic group is titled like the phase: a stray generic heading
+# ('الموضوعات') under the phase title is noise in the UI.
+GENERIC_GROUP_TITLES = {'الموضوعات', 'الموضوعات المطلوبة', 'Topics', 'topics'}
+def normalise_group_titles(phase_obj, phase_title):
+    topics = phase_obj.get('topics') or []
+    if topics and topics[0].get('title') in GENERIC_GROUP_TITLES and phase_title:
+        topics[0]['title'] = phase_title
+
+for p in backend:
+    normalise_group_titles(p, p.get('title'))
+for f in by_title.values():
+    for entry in f.get('phaseTopics') or []:
+        title = next((t for o, t in f['phases'] if o == entry['order']), '')
+        normalise_group_titles(entry, title)
+
 json.dump(backend, open('content/backend.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 json.dump(list(by_title.values()), open('content/fields.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+
+# The registry holds exactly the sources the content uses: anything a part registered but no topic
+# points at is dropped here (it stays recorded in that part file, which is committed).
+used_slugs = set()
+for p in backend:
+    for g in p.get('topics') or []:
+        for it in g.get('items') or []:
+            if it.get('source'):
+                used_slugs.add(it['source'])
+for f in by_title.values():
+    for entry in f.get('phaseTopics') or []:
+        for g in entry.get('topics') or []:
+            for it in g.get('items') or []:
+                if it.get('source'):
+                    used_slugs.add(it['source'])
+orphans = sorted(s['slug'] for s in by_slug.values() if s['slug'] not in used_slugs)
+if orphans:
+    for o in orphans:
+        del by_slug[o]
+    json.dump(sorted(by_slug.values(), key=lambda s: s['slug']), open('content/sources.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print('note: dropped %d registered source(s) no topic points at: %s' % (len(orphans), ', '.join(orphans[:6]) + ('...' if len(orphans) > 6 else '')))
 
 print('merged from %d part files: %d sources, %d lessons, %d questions, %d backend phases, %d field phases, %d fields'
       % (len(parts), len(sources), len(lessons), len(questions), len(acc['phases']) - field_phase_count, field_phase_count, len(acc['fields'])))

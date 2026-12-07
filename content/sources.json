@@ -5450,16 +5450,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "pg-schemas",
-  "name": "PostgreSQL 19: Schemas",
-  "url": "https://www.postgresql.org/docs/19/ddl-schemas.html",
-  "version": "PostgreSQL 19",
-  "kind": "official-docs",
-  "pageTitle": "PostgreSQL: Documentation: 19: 5.11. Schemas",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "pg-select",
   "name": "PostgreSQL 19: SELECT",
   "url": "https://www.postgresql.org/docs/19/sql-select.html",
@@ -5550,16 +5540,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "php-autoload",
-  "name": "PHP Manual: Autoloading Classes",
-  "url": "https://www.php.net/manual/en/language.oop5.autoload.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Autoloading Classes - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "php-basic-syntax",
   "name": "PHP Manual: Basic syntax",
   "url": "https://www.php.net/manual/en/language.basic-syntax.php",
@@ -5590,16 +5570,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "php-cookies",
-  "name": "PHP Manual: Cookies",
-  "url": "https://www.php.net/manual/en/features.cookies.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Cookies - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "php-enums",
   "name": "PHP Manual: Enumerations",
   "url": "https://www.php.net/manual/en/language.enumerations.php",
@@ -5616,16 +5586,6 @@
   "version": "PHP 8.4",
   "kind": "official-docs",
   "pageTitle": "PHP: Error Handling - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-error-handling-throwable",
-  "name": "PHP Manual: Throwable",
-  "url": "https://www.php.net/manual/en/language.error-handling.throwable.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Throwable errors - Manual",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -5686,36 +5646,6 @@
   "version": "PHP 8.4",
   "kind": "official-docs",
   "pageTitle": "PHP: Object Interfaces - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-magic",
-  "name": "PHP Manual: Magic Methods",
-  "url": "https://www.php.net/manual/en/language.oop5.magic.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Magic Methods - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-migration80",
-  "name": "PHP Manual: New Features (8.0)",
-  "url": "https://www.php.net/manual/en/migration80.new-features.php",
-  "version": "PHP 8.0",
-  "kind": "official-docs",
-  "pageTitle": "PHP: New Features - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-migration81",
-  "name": "PHP Manual: New Features (8.1)",
-  "url": "https://www.php.net/manual/en/migration81.new-features.php",
-  "version": "PHP 8.1",
-  "kind": "official-docs",
-  "pageTitle": "PHP: New Features - Manual",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -5840,42 +5770,12 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "php-splstack",
-  "name": "PHP Manual: SplStack",
-  "url": "https://www.php.net/manual/en/class.splstack.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: SplStack - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-static",
-  "name": "PHP Manual: Static Keyword",
-  "url": "https://www.php.net/manual/en/language.oop5.static.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Static Keyword - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "php-streams",
   "name": "PHP Manual: Streams",
   "url": "https://www.php.net/manual/en/book.stream.php",
   "version": "PHP 8.4",
   "kind": "official-docs",
   "pageTitle": "PHP: Streams - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-string",
-  "name": "PHP Manual: Strings",
-  "url": "https://www.php.net/manual/en/language.types.string.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Strings - Manual",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -5910,42 +5810,12 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "php-usort",
-  "name": "PHP Manual: usort",
-  "url": "https://www.php.net/manual/en/function.usort.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: usort - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-variable-scope",
-  "name": "PHP Manual: Variable scope",
-  "url": "https://www.php.net/manual/en/language.variables.scope.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Variable scope - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "php-visibility",
   "name": "PHP Manual: Visibility",
   "url": "https://www.php.net/manual/en/language.oop5.visibility.php",
   "version": "PHP 8.4",
   "kind": "official-docs",
   "pageTitle": "PHP: Visibility - Manual",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "php-wrappers",
-  "name": "PHP Manual: Protocols and Wrappers",
-  "url": "https://www.php.net/manual/en/wrappers.php",
-  "version": "PHP 8.4",
-  "kind": "official-docs",
-  "pageTitle": "PHP: Supported Protocols and Wrappers - Manual",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -6026,26 +5896,6 @@
   "version": "PSR-12",
   "kind": "official-docs",
   "pageTitle": "PSR-12: Extended Coding Style - PHP-FIG",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "psr-4",
-  "name": "PSR-4: Autoloader",
-  "url": "https://www.php-fig.org/psr/psr-4/",
-  "version": "PSR-4",
-  "kind": "official-docs",
-  "pageTitle": "PSR-4: Autoloader - PHP-FIG",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "psr-overview",
-  "name": "PHP-FIG: PHP Standards Recommendations",
-  "url": "https://www.php-fig.org/psr/",
-  "version": "current",
-  "kind": "official-docs",
-  "pageTitle": "PHP Standards Recommendations - PHP-FIG",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -6620,16 +6470,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "react-lifecycle",
-  "name": "Lifecycle of Reactive Effects – React",
-  "url": "https://react.dev/learn/lifecycle-of-reactive-effects",
-  "version": "live page",
-  "kind": "official-docs",
-  "pageTitle": "Lifecycle of Reactive Effects – React",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "react-lists",
   "name": "Rendering Lists – React",
   "url": "https://react.dev/learn/rendering-lists",
@@ -6656,16 +6496,6 @@
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "memo – React",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "react-no-effect",
-  "name": "You Might Not Need an Effect – React",
-  "url": "https://react.dev/learn/you-might-not-need-an-effect",
-  "version": "live page",
-  "kind": "official-docs",
-  "pageTitle": "You Might Not Need an Effect – React",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -7120,16 +6950,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "rfc1035",
-  "name": "RFC 1035: Domain names - implementation and specification",
-  "url": "https://www.rfc-editor.org/info/rfc1035",
-  "version": "RFC 1035",
-  "kind": "official-standard",
-  "pageTitle": "RFC 1035: Domain names - implementation and specification | RFC Editor",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "rfc6265",
   "name": "RFC 6265: HTTP State Management Mechanism",
   "url": "https://www.rfc-editor.org/info/rfc6265",
@@ -7190,32 +7010,12 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "rfc768",
-  "name": "RFC 768: User Datagram Protocol",
-  "url": "https://www.rfc-editor.org/info/rfc768",
-  "version": "RFC 768",
-  "kind": "official-standard",
-  "pageTitle": "RFC 768: User Datagram Protocol | RFC Editor",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "rfc791",
   "name": "RFC 791: Internet Protocol",
   "url": "https://www.rfc-editor.org/info/rfc791",
   "version": "RFC 791",
   "kind": "official-standard",
   "pageTitle": "RFC 791: Internet Protocol | RFC Editor",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "rfc8200",
-  "name": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
-  "url": "https://www.rfc-editor.org/info/rfc8200",
-  "version": "RFC 8200",
-  "kind": "official-standard",
-  "pageTitle": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification | RFC Editor",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -7780,16 +7580,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "s-dotnet-arch",
-  "name": "Microsoft Learn: Common web application architectures",
-  "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
-  "version": "Microsoft Learn",
-  "kind": "official-docs",
-  "pageTitle": "Common web application architectures - .NET | Microsoft Learn",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "s-mit-ds",
   "name": "MIT 6.5840 Distributed Systems (course home page)",
   "url": "https://pdos.csail.mit.edu/6.824/",
@@ -8146,16 +7936,6 @@
   "version": "GitHub Docs",
   "kind": "official-docs",
   "pageTitle": "Pull request reviews",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "t-larastan",
-  "name": "Larastan repository README (PHP tool)",
-  "url": "https://github.com/larastan/larastan",
-  "version": "Larastan README",
-  "kind": "official-docs",
-  "pageTitle": "larastan/larastan",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
@@ -8740,16 +8520,6 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "slug": "w3c-xml",
-  "name": "W3C: Extensible Markup Language (XML) 1.0 (Fifth Edition)",
-  "url": "https://www.w3.org/TR/xml/",
-  "version": "XML 1.0 Fifth Edition",
-  "kind": "official-standard",
-  "pageTitle": "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
   "slug": "wai-apg",
   "name": "ARIA Authoring Practices Guide | APG | WAI | W3C",
   "url": "https://www.w3.org/WAI/ARIA/apg/",
@@ -8836,16 +8606,6 @@
   "version": "live page",
   "kind": "official-standard",
   "pageTitle": "Understanding Success Criterion 2.5.8: Target Size (Minimum) | WAI | W3C",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06"
- },
- {
-  "slug": "wai-tutorials",
-  "name": "Tutorials | Web Accessibility Initiative (WAI) | W3C",
-  "url": "https://www.w3.org/WAI/tutorials/",
-  "version": "live page",
-  "kind": "official-standard",
-  "pageTitle": "Tutorials | Web Accessibility Initiative (WAI) | W3C",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
  },
