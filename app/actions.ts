@@ -88,20 +88,22 @@ export async function enroll(fd: FormData) {
   redirect(`/tracks/${slug}`)
 }
 
-// Used as a plain <form action>, so it returns void. A refusal lands back on the phase page with a code.
-export async function toggleTopic(fd: FormData): Promise<void> {
+// Returns its result; the client form re-fetches the route on success, because a revalidatePath in a
+// void action was leaving the page showing the old ticks (the write landed, the render did not).
+export async function toggleTopic(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
   const u = await requireUser(); const phaseId = String(fd.get('phaseId')), key = String(fd.get('key'))
   const done = String(fd.get('done')) === '1'
-  const back = `/tracks/${String(fd.get('slug'))}/${String(fd.get('order'))}`
-  if (await hit('toggleTopic', ACTION_LIMIT)) redirect(back + '?err=limit')
+  if (await hit('toggleTopic', ACTION_LIMIT)) return { error: 'محاولات كتير، استنى شوية' }
   try { await setTopicDone(db, u.id, phaseId, key, done) }
   catch (e) {
     const m = (e as Error).message
     await logSecurityEvent(db, 'write_refused', 'toggleTopic:' + m, await clientIp())
-    const code = m === 'PHASE_LOCKED' ? 'locked' : m === 'NOT_ENROLLED' ? 'enroll' : m === 'BAD_TOPIC' ? 'topic' : 'error'
-    redirect(back + '?err=' + code)
+    const code = m === 'PHASE_LOCKED' ? 'المحطة دي لسه مقفولة' : m === 'NOT_ENROLLED' ? 'سجّل في المجال الأول' : m === 'BAD_TOPIC' ? 'الموضوع ده مش موجود في المحطة' : 'حصل خطأ، جرّب تاني'
+    return { error: code }
   }
   revalidatePath('/', 'layout')
+  // The tick is written; the form asks the router to re-fetch this route so the new state renders.
+  return { ok: 'تم' }
 }
 
 export async function saveRepo(_: unknown, fd: FormData) {

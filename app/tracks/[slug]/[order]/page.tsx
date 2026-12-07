@@ -5,8 +5,8 @@ import { requireUser } from '@/lib/session'
 import { trackState, topicTicks } from '@/lib/progress'
 import { PASS_PERCENT, TEST_SIZE, passed } from '@/lib/grading'
 import { mixed } from '@/lib/bidi'
-import { toggleTopic } from '../../../actions'
 import RepoForm from './repo-form'
+import TopicForm from './topic-form'
 export const dynamic = 'force-dynamic'
 type Item = { name: string; source: string | null }
 type Group = { title: string; items: Item[] }
@@ -38,7 +38,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
       <p className="muted num">المواضيع: {items.length}{withSource === items.length ? '، كلهم جنبهم لينك مصدر رسمي اتأكدنا منه.' : `، ${withSource} منهم جنبهم لينك مصدر رسمي اتأكدنا منه، و ${items.length - withSource} من غير مصدر رسمي.`}</p>
       {groups.map((g, gi) => (<section key={gi} aria-label={g.title}>{g.title !== p.title && <h2>{g.title}</h2>}<ul className="topics">{g.items.map((it, ii) => { const key = `${gi}:${ii}`; const d = done.has(key); const s = it.source ? src.get(it.source) : undefined
         return (<li key={key} className={d ? 'done' : ''}>
-          <form action={toggleTopic}><input type="hidden" name="phaseId" value={p.id} /><input type="hidden" name="slug" value={slug} /><input type="hidden" name="order" value={String(p.order)} /><input type="hidden" name="done" value={d ? "0" : "1"} /><input type="hidden" name="key" value={key} /><button type="submit" disabled={!open} aria-pressed={d}>{d ? '✔' : '◻'} {it.name}</button></form>
+          <TopicForm phaseId={p.id} k={key} done={d} open={open} label={it.name} />
           {s ? <a className="src" href={s.url} target="_blank" rel="noopener noreferrer" title={`آخر تحقق: ${s.checkedAt.toISOString().slice(0, 10)}`}>
               <span className="muted">{s.kind === "official-docs" || s.kind === "official-standard" ? "المصدر الرسمي:" : s.kind === "university-course" ? "مصدر جامعي:" : s.kind === "industry-practice" ? "مصدر ممارسة صناعية (مش معيار رسمي):" : "مصدر موثوق:"}</span> <bdi>{s.name}</bdi> <bdi className="src-date">{s.checkedAt.toISOString().slice(0, 10)}</bdi></a>
              : <span className="src">مفيش مصدر رسمي</span>}

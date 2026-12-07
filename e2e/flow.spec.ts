@@ -84,9 +84,14 @@ test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phas
   await hydrated(page, '.topics form')
   await page.locator('.topics button').first().click()
   await expect(page.locator('.topics li.done')).toHaveCount(1)
+  // Reload between ticks: the tick that was just written must survive a fresh render, and the next
+  // click must not race the refresh the previous tick triggers.
+  await page.goto('/tracks/backend/1')
+  await expect(page.locator('.topics li.done')).toHaveCount(1)
   await hydrated(page, '.topics form')
   await page.locator('.topics button').nth(1).click()
   await expect(page.locator('.topics li.done')).toHaveCount(2)
+  await page.goto('/tracks/backend/1')
   await page.fill('input[name=repoUrl]', 'https://github.com/example/phase1')
   await hydrated(page, 'form:has(input[name=repoUrl])')
   await page.getByRole('button', { name: 'احفظ اللينك' }).click()
