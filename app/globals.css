@@ -315,10 +315,13 @@ ol.quiz > li:before {
 .q { grid-column: 2; grid-row: 1; font-weight: 700; font-size: 17px; line-height: 1.6; margin: 0 0 var(--s-3); color: var(--ink) }
 ol.quiz > li > label, ol.quiz > li > p:not(.q), ol.quiz > li > .err { grid-column: 1 / -1 }
 .opt {
-  display: flex; gap: var(--s-3); align-items: center; font-weight: 400; font-size: 15px;
+  display: flex; gap: var(--s-3); align-items: flex-start; flex-wrap: nowrap;
+  font-weight: 400; font-size: 15px; line-height: 1.7;
   padding: var(--s-2) var(--s-3); border-radius: var(--r-md); cursor: pointer; min-height: 44px;
   transition: background var(--dur-state) var(--ease-state);
 }
+.opt > span { min-width: 0; flex: 1 1 auto; overflow-wrap: break-word }
+.opt input { flex: none; margin-top: 6px }
 .opt:hover { background: var(--paper-soft) }
 .opt input { accent-color: var(--pine); margin-top: 5px; width: 18px; height: 18px }
 
@@ -353,11 +356,15 @@ ol.quiz > li > label, ol.quiz > li > p:not(.q), ol.quiz > li > .err { grid-colum
 .ring { flex: none; transform: rotate(-90deg) }
 .ring-track { fill: none; stroke: var(--pine-tint); stroke-width: 6 }
 .ring-fill { fill: none; stroke: var(--pine); stroke-width: 6; stroke-linecap: round }
-.trk-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100% }
+.home-list { display: grid; gap: var(--s-4); max-width: 720px }
+.trk-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100% }
+.trk-top h2 { margin: 0; min-width: 0 }
+.ring-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); flex: none }
+.trk > .of { margin: 0; width: 100% }
 .trk > .cur-box { width: 100% }
 .trk-head .ring + div { min-width: 0 }
-.trk-head .pct { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums }
-.trk-head .of { color: var(--ink-2); font-size: 14px }
+.ring-wrap .pct { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1 }
+.of { color: var(--ink-2); font-size: 14px }
 
 /* the lesson summary holds at the top of the viewport while its body scrolls under it */
 .lesson summary { position: sticky; top: 64px; z-index: 3; background: var(--surface); border-radius: var(--r-md) }
