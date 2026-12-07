@@ -1,0 +1,14 @@
+/* shadcn/ui Theme — extracted from http://localhost:3100/login */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 214 18% 92%;
+    --foreground: 217 41% 10%;
+    --primary: 231 81% 52%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 214 18% 92%;
+    --muted-foreground: 0 0% 0%;
+    --border: 214 18% 92%;
+  }
+}

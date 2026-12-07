@@ -1,0 +1,12 @@
+[
+ {"kind":"video-tip","trackSlug":"ui-design","title":"5 أدوات تخلي تصميم مواقع الـ AI احترافي","source":"TikTok @3bdalr7man_ai-style tip video (Dec 3, 2026)","verified":true,
+  "body":{"points":["frontend-design (anthropics/skills): يدي الموديل اتجاه تصميم واضح","Web Design Guidelines (vercel-labs/web-interface-guidelines): مراجعة الكود على قواعد الواجهات","Awesome Design MD (VoltAgent/awesome-design-md): ملفات design system جاهزة","Image to Code (google-labs-code/stitch-skills): من صورة موقع لكود","Playwright MCP (microsoft/playwright-mcp): المتصفح يختبر الصفحة بنفسه"],"note":"أسماء الريبوهات اتأكدت من المحادثة، مش من فحص الريبوهات نفسها."}},
+ {"kind":"video-tip","trackSlug":"ui-design","title":"أدوات إضافية لتصميم بذوق (10 أدوات متأكد منها)","source":"TikTok video, Dec 4, 2026","verified":false,
+  "body":{"points":["قائمة 10 أدوات من GitHub لتحسين شكل المواقع المتولدة بالـ AI","اتشال Taste Skill (الفيديو بالغ في عدد نجومه) و Transitions.dev (ترخيص مقيد)"],"note":"قائمة الأدوات العشرة بالتفصيل في سجل المحادثة، هتتنقل هنا بعد المراجعة."}},
+ {"kind":"video-tip","trackSlug":"ui-design","title":"تناسق الألوان (color harmony)","source":"TikTok link, Dec 4, 2026 13:27","verified":false,
+  "body":{"points":["الطلب: استخدام ألوان أحلى و البحث في تناسق الألوان","المحتوى لسه ما اتذاكرش"],"note":"الفيديو ده لسه محتاج مراجعة قبل ما يتعرض."}},
+ {"kind":"checklist","trackSlug":"pentesting","title":"قايمة 20 نقطة أمان للموقع","source":"TikTok @ahmednassertech, Tech Tips #08 (Dec 3, 2026)","verified":false,
+  "body":{"points":[],"note":"اتذاكر من الشرايح بس من غير صوت، و القايمة الكاملة في التعليقات ومقدرتش أقراها. هتتكمل لما نوصل للقايمة."}},
+ {"kind":"video-tip","trackSlug":"backend","title":"Backend Developer Roadmap (فيديوهك)","source":"Mohamed's own video, Nov 28, 2026","verified":true,"body":{"points":["Hook + 10 stages + outro، بيتربط بمراحل المنهج"],"note":""}},
+ {"kind":"video-tip","trackSlug":"backend","title":"N+1 و Eager Loading (فيديوهك)","source":"Mohamed's own video, Nov 27-28, 2026","verified":true,"body":{"points":["مثال users/posts بأسلوب Facebook","يرتبط بمرحلة Databases و Performance"],"note":""}}
+]

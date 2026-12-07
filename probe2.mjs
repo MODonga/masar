@@ -1,0 +1,17 @@
+import { PGlite } from '@electric-sql/pglite'
+const db = await PGlite.create()
+async function t(name, fn) { try { const r = await fn(); console.log('OK  ', name, '=>', JSON.stringify(r).slice(0,160)) } catch (e) { console.log('FAIL', name, '=>', e.message.slice(0,120)) } }
+await db.exec(`create table t(id int primary key, v int); insert into t select g, g*10 from generate_series(1,500) g;`)
+await t('window', async () => (await db.query('select id, v, row_number() over (order by v desc) rn, sum(v) over () tot from t order by id limit 3')).rows)
+await t('view', async () => { await db.exec('create view v1 as select id from t where v > 4900'); return (await db.query('select count(*) c from v1')).rows })
+await t('procedure', async () => { await db.exec(`create procedure bump(x int) language plpgsql as $$ begin update t set v = v + x where id = 1; end $$;`); await db.exec('call bump(5)'); return (await db.query('select v from t where id=1')).rows })
+await t('copy', async () => (await db.query("copy (select id from t order by id limit 2) to stdout with (format csv)")))
+await t('xmin', async () => (await db.query('select xmin::text x from t where id=1')).rows)
+await t('explain_analyze', async () => (await db.query('explain (analyze, costs off, timing off) select * from t where id=42')).rows)
+await t('savepoint', async () => { await db.exec('begin; insert into t values (9999, 1); savepoint s; insert into t values (9999, 2); rollback to s; commit;'); return (await db.query('select count(*) c from t where id=9999')).rows })
+await t('isolation', async () => (await db.query('show transaction_isolation')).rows)
+await t('set_iso', async () => { await db.exec('begin isolation level repeatable read'); const r = (await db.query('show transaction_isolation')).rows; await db.exec('commit'); return r })
+await t('locks', async () => (await db.query("select locktype, mode from pg_locks where pid = pg_backend_pid() limit 3")).rows)
+await t('index_scan', async () => { await db.exec('create index t_v_idx on t(v); set enable_seqscan=off;'); return (await db.query('explain select * from t where v = 500')).rows })
+await t('version', async () => (await db.query('select current_setting($$server_version$$) v')).rows)
+await db.close()

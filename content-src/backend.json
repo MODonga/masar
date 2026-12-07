@@ -1,0 +1,607 @@
+[
+ {
+  "order": 1,
+  "title": "Programming & Computer Science Fundamentals",
+  "month": "الشهر 1",
+  "intro": [
+   "بناء الأساس الهندسي",
+   "قبل ما تكون Backend Developer لازم تكون Software Developer فاهم البرمجة نفسها.",
+   "لغة التطبيق الأساسية: PHP، مع تعلم المفاهيم بطريقة قابلة للنقل إلى أي لغة أخرى."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات المطلوبة",
+    "items": [
+     "Programming Fundamentals",
+     "Variables & Data Types",
+     "Operators & Expressions",
+     "Conditions & Loops",
+     "Functions & Scope",
+     "Arrays & Strings",
+     "Error Handling",
+     "Object-Oriented Programming",
+     "Classes & Objects",
+     "Encapsulation",
+     "Inheritance",
+     "Polymorphism",
+     "Abstraction",
+     "Interfaces",
+     "Composition",
+     "Data Structures",
+     "Arrays & Linked Lists",
+     "Stacks & Queues",
+     "Hash Tables",
+     "Trees & Graphs",
+     "Sets & Maps",
+     "Algorithms",
+     "Searching & Sorting",
+     "Recursion",
+     "Big O Notation",
+     "Time & Space Complexity",
+     "Problem Solving",
+     "تحليل المشكلة",
+     "تقسيمها إلى خطوات",
+     "اختيار الحل المناسب",
+     "تحليل كفاءة الحل"
+    ]
+   }
+  ],
+  "project": "بناء مجموعة أدوات برمجية صغيرة بنفسك، تشمل Data Structures وAlgorithms، مع اختبارات لكل جزء.",
+  "criteria": "تقدر تحل مسائل برمجية متوسطة وتشرح تعقيد الحل، وتكتب كود منظم من غير الاعتماد على Framework."
+ },
+ {
+  "order": 2,
+  "title": "PHP Professional Development",
+  "month": "الشهر 2",
+  "intro": [
+   "إتقان لغة العمل الأساسية",
+   "مش هنكتفي بمعرفة Syntax اللغة."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "PHP Type System",
+     "Strict Types",
+     "Functions & Closures",
+     "Anonymous Functions",
+     "Namespaces & Autoloading",
+     "Traits & Interfaces",
+     "Exceptions",
+     "Enums",
+     "Generators",
+     "Attributes",
+     "Composer & PSR Standards",
+     "Dependency Management",
+     "PHP Memory Management",
+     "PHP Sessions & Cookies",
+     "File Handling",
+     "Streams",
+     "Reflection",
+     "PHP 8.x Features"
+    ]
+   },
+   {
+    "title": "مفاهيم متقدمة",
+    "items": [
+     "SOLID Principles",
+     "Clean Code",
+     "Design Patterns",
+     "Dependency Injection",
+     "Separation of Concerns"
+    ]
+   }
+  ],
+  "project": "بناء تطبيق PHP بدون Framework، فيه Authentication وDatabase Layer وValidation وLogging.",
+  "criteria": "تقدر تفهم وتكتب تطبيق PHP منظم وقابل للتوسع قبل استخدام Laravel."
+ },
+ {
+  "order": 3,
+  "title": "Databases & SQL Engineering",
+  "month": "الشهر 3",
+  "intro": [
+   "إدارة البيانات باحتراف",
+   "دي من أهم مراحل الرحلة كلها.",
+   "أولًا: Database Fundamentals",
+   "ثانيًا: SQL",
+   "ثالثًا: Database Engineering",
+   "رابعًا: قواعد بيانات أخرى"
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "Database Concepts",
+     "Relational Database Model",
+     "Tables, Rows, Columns",
+     "Primary & Foreign Keys",
+     "Relationships",
+     "Normalization 1NF, 2NF, 3NF",
+     "ERD & Schema Design",
+     "SELECT, INSERT, UPDATE, DELETE",
+     "Joins بأنواعها",
+     "Subqueries",
+     "CTEs",
+     "Aggregate Functions",
+     "Window Functions",
+     "Views",
+     "Stored Procedures",
+     "Constraints",
+     "Indexes",
+     "Composite Indexes",
+     "Query Execution Plans",
+     "Query Optimization",
+     "Transactions",
+     "ACID Properties",
+     "Isolation Levels",
+     "Deadlocks",
+     "Locks",
+     "MVCC",
+     "Database Replication",
+     "Backup & Recovery",
+     "Migrations",
+     "PostgreSQL بعمق",
+     "Redis للتخزين المؤقت وإدارة البيانات المؤقتة",
+     "MongoDB لفهم قواعد البيانات غير العلائقية ومتى تكون مناسبة"
+    ]
+   }
+  ],
+  "project": "تصميم قاعدة بيانات لنظام تجارة إلكترونية، مع عمليات الطلبات والمخزون والمدفوعات، واختبار سلامة البيانات والأداء.",
+  "criteria": "تقدر تصمم Database من متطلبات تجارية، وتكتشف الاستعلامات البطيئة وتحسنها، وتتعامل مع مشاكل التزامن."
+ },
+ {
+  "order": 4,
+  "title": "Networking & Web Fundamentals",
+  "month": "الشهر 4",
+  "intro": [
+   "فهم الإنترنت من الداخل",
+   "لازم تعرف إيه اللي بيحصل من لحظة ما المستخدم يضغط على زرار لحد ما السيرفر يرجع له النتيجة."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "How the Internet Works",
+     "Client–Server Architecture",
+     "DNS",
+     "IP Addresses",
+     "TCP & UDP",
+     "TCP Handshake",
+     "HTTP & HTTPS",
+     "HTTP Methods",
+     "HTTP Status Codes",
+     "Request & Response Headers",
+     "Cookies & Sessions",
+     "TLS/SSL",
+     "WebSockets",
+     "REST Architecture",
+     "JSON & XML",
+     "CORS",
+     "Reverse Proxy",
+     "Load Balancing",
+     "CDN",
+     "Browser–Server Communication"
+    ]
+   },
+   {
+    "title": "أدوات عملية",
+    "items": [
+     "Postman",
+     "cURL",
+     "Browser DevTools",
+     "Wireshark",
+     "Nginx"
+    ]
+   }
+  ],
+  "project": "بناء HTTP Server مبسط، ثم REST API بسيط من غير Framework لفهم دورة الطلب والاستجابة.",
+  "criteria": "تقدر تتبع طلب HTTP وتشرح انتقاله من المتصفح إلى التطبيق وقاعدة البيانات ثم رجوع الاستجابة."
+ },
+ {
+  "order": 5,
+  "title": "Backend Architecture & API Development",
+  "month": "الشهر 5",
+  "intro": [
+   "بناء الأنظمة الخلفية",
+   "هنا تبدأ تفكر كمهندس Backend، مش مجرد شخص بيكتب Controllers."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "Backend Architecture",
+     "Monolithic Architecture",
+     "Layered Architecture",
+     "MVC",
+     "RESTful API Design",
+     "API Versioning",
+     "Request Validation",
+     "Error Handling",
+     "Pagination",
+     "Filtering & Sorting",
+     "File Uploads",
+     "API Documentation",
+     "Rate Limiting",
+     "Idempotency",
+     "Webhooks",
+     "Authentication",
+     "Authorization",
+     "RBAC & Permissions",
+     "Session-Based Authentication",
+     "JWT",
+     "OAuth 2.0",
+     "OpenID Connect"
+    ]
+   },
+   {
+    "title": "التطبيق العملي",
+    "items": [
+     "بناء API باستخدام PHP",
+     "بناء API باستخدام Laravel",
+     "التعامل مع Next.js كعميل للـ API، من غير استخدام Blade",
+     "توثيق API باستخدام OpenAPI/Swagger"
+    ]
+   }
+  ],
+  "project": "نظام إدارة مستخدمين وصلاحيات ومهام، يدعم عدة أدوار وواجهات API موثقة.",
+  "criteria": "تقدر تستلم متطلبات تطبيق وتحولها إلى API Design واضح، ثم تنفذه بشكل منظم وآمن."
+ },
+ {
+  "order": 6,
+  "title": "Laravel Professional Engineering",
+  "month": "الشهر 6",
+  "intro": [
+   "التخصص الأساسي",
+   "هنا هننتقل من معرفة Laravel إلى إتقانه في بناء أنظمة حقيقية."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات الأساسية",
+    "items": [
+     "Laravel Application Lifecycle",
+     "Service Container",
+     "Service Providers",
+     "Routing",
+     "Middleware",
+     "Controllers",
+     "Form Requests",
+     "Validation",
+     "Eloquent ORM",
+     "Relationships",
+     "Query Builder",
+     "API Resources",
+     "Policies & Gates",
+     "Authentication",
+     "Authorization",
+     "Events & Listeners",
+     "Notifications",
+     "Mail",
+     "File Storage",
+     "Configuration",
+     "Environment Variables",
+     "Logging",
+     "Exception Handling"
+    ]
+   },
+   {
+    "title": "الموضوعات المتقدمة",
+    "items": [
+     "Queues & Jobs",
+     "Events Architecture",
+     "Database Transactions",
+     "Job Batching",
+     "Scheduling",
+     "Cache",
+     "Redis",
+     "Locks",
+     "Rate Limiting",
+     "Custom Artisan Commands",
+     "Service Classes",
+     "Repository Pattern عند وجود مبرر",
+     "Testing",
+     "Laravel Performance Optimization"
+    ]
+   }
+  ],
+  "project": "نظام إدارة تجاري متكامل باستخدام Laravel REST API وNext.js.",
+  "criteria": "تقدر تبني تطبيق Laravel منظم، تختار الأدوات المناسبة، وتشرح سبب كل قرار معماري."
+ },
+ {
+  "order": 7,
+  "title": "Security Engineering",
+  "month": "الشهر 7",
+  "intro": [
+   "تأمين الأنظمة",
+   "دي مرحلة مهمة جدًا، خصوصًا إنك مهتم بمجال Bug Bounty."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "OWASP Top 10",
+     "SQL Injection",
+     "XSS",
+     "CSRF",
+     "SSRF",
+     "IDOR / Broken Access Control",
+     "Authentication Vulnerabilities",
+     "Authorization Vulnerabilities",
+     "Session Security",
+     "Password Hashing",
+     "Secure File Uploads",
+     "API Security",
+     "CORS Security",
+     "Rate Limiting",
+     "Secrets Management",
+     "Encryption",
+     "Input Validation",
+     "Output Encoding",
+     "Security Headers",
+     "Dependency Vulnerabilities",
+     "Logging & Auditing"
+    ]
+   },
+   {
+    "title": "أدوات",
+    "items": [
+     "Burp Suite",
+     "OWASP ZAP",
+     "Composer Audit",
+     "SAST / Dependency Scanning"
+    ]
+   }
+  ],
+  "project": "تطبيق Backend به ثغرات مقصودة داخل بيئة محلية، ثم إصلاحها وكتابة تقرير أمني لكل ثغرة.",
+  "criteria": "تقدر تحدد التهديدات، وتختبر تطبيقك، وتمنع الثغرات الشائعة وتشرح سبب الحماية."
+ },
+ {
+  "order": 8,
+  "title": "Testing & Software Quality",
+  "month": "الشهر 8",
+  "intro": [
+   "ضمان جودة البرمجيات"
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "Testing Fundamentals",
+     "Unit Testing",
+     "Integration Testing",
+     "Feature Testing",
+     "API Testing",
+     "End-to-End Testing",
+     "Test Driven Development",
+     "Mocking & Stubbing",
+     "Test Fixtures",
+     "Factories",
+     "Database Testing",
+     "Regression Testing",
+     "Code Coverage",
+     "Static Analysis",
+     "Code Review",
+     "Refactoring"
+    ]
+   },
+   {
+    "title": "الأدوات",
+    "items": [
+     "PHPUnit",
+     "Pest",
+     "Laravel Testing",
+     "Mockery",
+     "PHPStan أو Larastan",
+     "Playwright لاختبار تكامل النظام من جهة المستخدم"
+    ]
+   }
+  ],
+  "project": "إضافة اختبارات شاملة لنظام التجارة، تشمل المستخدمين والطلبات والمدفوعات والمخزون والصلاحيات.",
+  "criteria": "تقدر تكتشف الأخطاء قبل وصولها للمستخدم، وتعدل الكود من غير الخوف من كسر وظائف موجودة."
+ },
+ {
+  "order": 9,
+  "title": "DevOps & Deployment",
+  "month": "الشهر 9",
+  "intro": [
+   "تشغيل المشاريع على أرض الواقع",
+   "Building a CI/CD pipeline with GitHub Actions is not just about automation. It is about enforcing discipline, ensuring security, and… | Hemant Sawant](https://images.openai.com/static-rsc-4/EzPL96NOj8z2OJbgi_NgbAMnh5X4wufjxm4eqJCQnLfEtUI_Sbq10zqz1zZ44PURV9DjDF6mIV_5oicFvpNyFTs5m08vJ9DDe5-suxl1DAHUnYOEdtAOmGZjCoHxJLjrIavmKmK9cUSCEcn4zb7tYgCLU9b3nwRUeYChlCGWohe4gYjd1AlIQFbQR93Gu0P6?purpose=fullsize)",
+   "دي المرحلة اللي هتخليك تخرج من بيئة التطوير المحلية إلى تشغيل أنظمة حقيقية."
+  ],
+  "topics": [
+   {
+    "title": "Linux",
+    "items": [
+     "Filesystem",
+     "Permissions",
+     "Users & Groups",
+     "Processes",
+     "Services",
+     "Shell Scripting",
+     "SSH",
+     "System Monitoring",
+     "Logs"
+    ]
+   },
+   {
+    "title": "Docker",
+    "items": [
+     "Images & Containers",
+     "Dockerfile",
+     "Docker Compose",
+     "Networks",
+     "Volumes",
+     "Container Security",
+     "Multi-stage Builds"
+    ]
+   },
+   {
+    "title": "Deployment",
+    "items": [
+     "VPS",
+     "Nginx",
+     "PHP-FPM",
+     "MySQL/PostgreSQL",
+     "Redis",
+     "SSL Certificates",
+     "Domain & DNS",
+     "Environment Configuration",
+     "Production Logs",
+     "Backups",
+     "Zero-downtime Deployment basics"
+    ]
+   },
+   {
+    "title": "CI/CD",
+    "items": [
+     "GitHub Actions",
+     "Automated Tests",
+     "Build Pipelines",
+     "Deployment Pipelines",
+     "Rollbacks",
+     "Environment Separation"
+    ]
+   }
+  ],
+  "project": "نشر نظام Laravel كامل على VPS باستخدام Docker، وربطه بقاعدة البيانات وRedis وNginx، وإنشاء CI/CD Pipeline.",
+  "criteria": "تقدر تنشر مشروع من الصفر، تراقبه، تعمل Backup، وتتعامل مع الأعطال الأساسية بنفسك."
+ },
+ {
+  "order": 10,
+  "title": "Performance & Scalability",
+  "month": "الشهر 10",
+  "intro": [
+   "هندسة الأداء والتوسع",
+   "هنا تبدأ تفهم إزاي النظام يتعامل مع عدد مستخدمين وطلبات أكبر."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "Performance Profiling",
+     "Query Optimization",
+     "Caching Strategies",
+     "Redis Internals Basics",
+     "Database Connection Pooling",
+     "Queue Workers",
+     "Background Processing",
+     "Concurrency",
+     "Race Conditions",
+     "Distributed Locks",
+     "Horizontal & Vertical Scaling",
+     "Load Balancing",
+     "Database Replication",
+     "Read/Write Splitting",
+     "Message Brokers",
+     "RabbitMQ أو Kafka fundamentals",
+     "Microservices Fundamentals",
+     "Event-Driven Architecture",
+     "CAP Theorem",
+     "Eventual Consistency",
+     "Fault Tolerance",
+     "Resilience Patterns"
+    ]
+   }
+  ],
+  "project": "تحسين نظام الطلبات ليتعامل مع عمليات متزامنة، واختبار سيناريوهات الضغط والمخزون والتزامن.",
+  "criteria": "تقدر تحدد عنق الزجاجة، وتقترح حلًا مناسبًا وتقيس التحسن بدل الاعتماد على التخمين."
+ },
+ {
+  "order": 11,
+  "title": "System Design",
+  "month": "الشهر 11",
+  "intro": [
+   "تصميم الأنظمة الاحترافية"
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     "Requirements Engineering",
+     "Functional & Non-functional Requirements",
+     "High-Level Design",
+     "Low-Level Design",
+     "Database Architecture",
+     "API Architecture",
+     "Component Design",
+     "Design Patterns",
+     "SOLID",
+     "Clean Architecture",
+     "Domain-Driven Design Fundamentals",
+     "Modular Monolith",
+     "Microservices Trade-offs",
+     "Distributed Systems",
+     "Scalability",
+     "Reliability",
+     "Availability",
+     "Observability",
+     "Logging, Metrics & Tracing",
+     "Monitoring & Alerting"
+    ]
+   },
+   {
+    "title": "أنظمة تتعلم تصميمها",
+    "items": [
+     "URL Shortener",
+     "E-commerce Platform",
+     "Ride Booking System",
+     "Notification System",
+     "Chat Application",
+     "Payment Processing System",
+     "Inventory Management System"
+    ]
+   }
+  ],
+  "project": "",
+  "criteria": "تقدر تستقبل متطلبات نظام غير مألوف، وتحولها إلى تصميم هندسي وتشرح المفاضلات والمخاطر."
+ },
+ {
+  "order": 12,
+  "title": "Professional Portfolio & Job Readiness",
+  "month": "الشهر 12",
+  "intro": [
+   "الاستعداد لسوق العمل",
+   "مش هنعتبر إنك محترف لمجرد إنك خلصت الكورسات.",
+   "لازم تثبت إنك تقدر تشتغل."
+  ],
+  "topics": [
+   {
+    "title": "المطلوب",
+    "items": [
+     "Git & GitHub Advanced Workflows",
+     "Branching Strategies",
+     "Pull Requests",
+     "Code Review",
+     "Technical Documentation",
+     "API Documentation",
+     "Project README",
+     "Clean Architecture",
+     "Professional Communication",
+     "Agile & Scrum Fundamentals",
+     "Task Estimation",
+     "Debugging Production Issues",
+     "Technical Interviews",
+     "Backend Coding Challenges",
+     "SQL Interviews",
+     "System Design Interviews"
+    ]
+   },
+   {
+    "title": "المخرجات النهائية",
+    "items": [
+     "3 مشاريع قوية بدل 15 مشروعًا بسيطًا",
+     "GitHub منظم",
+     "مشاريع منشورة ومتاح اختبارها",
+     "Documentation واضحة",
+     "API Documentation",
+     "Tests",
+     "CI/CD",
+     "Portfolio احترافي",
+     "CV وLinkedIn موجهين لوظائف Backend",
+     "استعداد لمقابلات Junior Backend Developer"
+    ]
+   }
+  ],
+  "project": "",
+  "criteria": ""
+ }
+]

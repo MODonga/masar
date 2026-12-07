@@ -1,0 +1,9 @@
+import { db } from '@/lib/db'
+import { requireUser } from '@/lib/session'
+export const dynamic = 'force-dynamic'
+export default async function Resources() {
+  await requireUser(); const rs = await db.resource.findMany({ orderBy: { trackSlug: 'asc' } })
+  return (<><h1>مصادر من الفيديوهات</h1><p className="muted">اللي مكتوب عليه "لسه ما اتراجعش" مش مؤكد.</p>
+    {rs.map(r => { const b = JSON.parse(r.body) as { points: string[]; note: string }; return (<section key={r.id} className="trk"><h2>{r.title}</h2>
+      <p className="muted">{r.source} {r.verified ? '' : '(لسه ما اتراجعش)'}</p>{b.points.length > 0 && <ul>{b.points.map(x => <li key={x}>{x}</li>)}</ul>}{b.note && <p>{b.note}</p>}</section>) })}</>)
+}

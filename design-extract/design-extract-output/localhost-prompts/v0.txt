@@ -1,0 +1,16 @@
+Build a auth page with this exact visual language.
+COLORS:
+  #000000
+  #0f1724
+  #ffffff
+  #e8ebef
+  #2340e8
+FONTS: [object Object]
+SPACING: 4, 8, 10, 12, 14, 18, 20, 22
+RADIUS: (none)
+SHADOWS: (none)
+MATERIAL LANGUAGE: flat
+VOICE: Tone: neutral · Headings: all-lowercase
+SECTIONS (in order):
+- hero — heading: "دخول"
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

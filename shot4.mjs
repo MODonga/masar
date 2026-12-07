@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test'
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
+const p = await b.newPage({ viewport: { width: 1280, height: 1100 } })
+await p.goto('http://localhost:3100/register')
+await p.fill('input[name=name]', 'م'); await p.fill('input[name=email]', `s4-${Date.now()}@masar.local`); await p.fill('input[name=password]', 'a-long-password-1'); await p.click('button.btn'); await p.waitForURL('http://localhost:3100/')
+await p.goto('http://localhost:3100/tracks/backend'); await p.getByRole('button', { name: 'ابدأ المجال ده' }).click(); await p.waitForURL(/tracks\/backend$/)
+await p.goto('http://localhost:3100/tracks/backend/3')
+await p.screenshot({ path: 'shots/19-phase3-sources.png' })
+const srcs = await p.locator('a.src').count(); const none = await p.getByText('مفيش مصدر رسمي').count()
+console.log('phase3 source links:', srcs, '| no-source labels:', none)
+await b.close()

@@ -1,0 +1,93 @@
+{
+  "pageIntent": {
+    "type": "auth",
+    "confidence": 0.95,
+    "path": "/login",
+    "title": "مسار",
+    "description": "طريقك من أول سطر كود لأول شغل",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "auth",
+        "weight": 0.95
+      }
+    ],
+    "alternates": [],
+    "needsSmart": false
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 82.390625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "مسار\nدخول\nحساب جديد"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 64,
+          "y": 31,
+          "w": 151.078125,
+          "h": 30.59375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "دخول\nحساب جديد"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "main",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.85,
+        "heading": "دخول",
+        "bounds": {
+          "x": 90,
+          "y": 82.390625,
+          "w": 1100,
+          "h": 387.96875
+        },
+        "buttonCount": 1,
+        "cardCount": 0,
+        "slots": {
+          "heading": "دخول",
+          "ctaCount": 1,
+          "lede": "دخول\nالإيميل\nالباسورد\nادخل"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 2,
+      "hero": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "hero"
+    ]
+  }
+}

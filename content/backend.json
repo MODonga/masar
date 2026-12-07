@@ -1,0 +1,1851 @@
+[
+ {
+  "order": 1,
+  "title": "Programming & Computer Science Fundamentals",
+  "month": "الشهر 1",
+  "intro": [
+   "بناء الأساس الهندسي",
+   "قبل ما تكون Backend Developer لازم تكون Software Developer فاهم البرمجة نفسها.",
+   "لغة التطبيق الأساسية: PHP، مع تعلم المفاهيم بطريقة قابلة للنقل إلى أي لغة أخرى."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات المطلوبة",
+    "items": [
+     {
+      "name": "Programming Fundamentals",
+      "source": "php-basic-syntax"
+     },
+     {
+      "name": "Variables & Data Types",
+      "source": "php-types"
+     },
+     {
+      "name": "Operators & Expressions",
+      "source": "php-operators"
+     },
+     {
+      "name": "Conditions & Loops",
+      "source": "php-control-structures"
+     },
+     {
+      "name": "Functions & Scope",
+      "source": "php-functions"
+     },
+     {
+      "name": "Arrays & Strings",
+      "source": "php-array"
+     },
+     {
+      "name": "Error Handling",
+      "source": "php-error-handling"
+     },
+     {
+      "name": "Object-Oriented Programming",
+      "source": "php-oop"
+     },
+     {
+      "name": "Classes & Objects",
+      "source": "php-oop-basics"
+     },
+     {
+      "name": "Encapsulation",
+      "source": "php-visibility"
+     },
+     {
+      "name": "Inheritance",
+      "source": "php-inheritance"
+     },
+     {
+      "name": "Polymorphism",
+      "source": "php-interfaces"
+     },
+     {
+      "name": "Abstraction",
+      "source": "php-abstract"
+     },
+     {
+      "name": "Interfaces",
+      "source": "php-interfaces"
+     },
+     {
+      "name": "Composition",
+      "source": null
+     },
+     {
+      "name": "Data Structures",
+      "source": "php-spl"
+     },
+     {
+      "name": "Arrays & Linked Lists",
+      "source": "php-spldoublylinkedlist"
+     },
+     {
+      "name": "Stacks & Queues",
+      "source": "php-splqueue"
+     },
+     {
+      "name": "Hash Tables",
+      "source": "php-array"
+     },
+     {
+      "name": "Trees & Graphs",
+      "source": null
+     },
+     {
+      "name": "Sets & Maps",
+      "source": "php-splobjectstorage"
+     },
+     {
+      "name": "Algorithms",
+      "source": null
+     },
+     {
+      "name": "Searching & Sorting",
+      "source": "php-sort"
+     },
+     {
+      "name": "Recursion",
+      "source": null
+     },
+     {
+      "name": "Big O Notation",
+      "source": null
+     },
+     {
+      "name": "Time & Space Complexity",
+      "source": null
+     },
+     {
+      "name": "Problem Solving",
+      "source": null
+     },
+     {
+      "name": "تحليل المشكلة",
+      "source": null
+     },
+     {
+      "name": "تقسيمها إلى خطوات",
+      "source": null
+     },
+     {
+      "name": "اختيار الحل المناسب",
+      "source": null
+     },
+     {
+      "name": "تحليل كفاءة الحل",
+      "source": null
+     }
+    ]
+   }
+  ],
+  "project": "بناء مجموعة أدوات برمجية صغيرة بنفسك، تشمل Data Structures وAlgorithms، مع اختبارات لكل جزء.",
+  "criteria": "تقدر تحل مسائل برمجية متوسطة وتشرح تعقيد الحل، وتكتب كود منظم من غير الاعتماد على Framework."
+ },
+ {
+  "order": 2,
+  "title": "PHP Professional Development",
+  "month": "الشهر 2",
+  "intro": [
+   "إتقان لغة العمل الأساسية",
+   "مش هنكتفي بمعرفة Syntax اللغة."
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     {
+      "name": "PHP Type System",
+      "source": "php-types"
+     },
+     {
+      "name": "Strict Types",
+      "source": "php-type-declarations"
+     },
+     {
+      "name": "Functions & Closures",
+      "source": "php-functions"
+     },
+     {
+      "name": "Anonymous Functions",
+      "source": "php-closures"
+     },
+     {
+      "name": "Namespaces & Autoloading",
+      "source": "php-namespaces"
+     },
+     {
+      "name": "Traits & Interfaces",
+      "source": "php-traits"
+     },
+     {
+      "name": "Exceptions",
+      "source": "php-error-handling"
+     },
+     {
+      "name": "Enums",
+      "source": "php-enums"
+     },
+     {
+      "name": "Generators",
+      "source": "php-generators"
+     },
+     {
+      "name": "Attributes",
+      "source": "php-attributes"
+     },
+     {
+      "name": "Composer & PSR Standards",
+      "source": "composer-basic"
+     },
+     {
+      "name": "Dependency Management",
+      "source": "composer-versions"
+     },
+     {
+      "name": "PHP Memory Management",
+      "source": "php-gc"
+     },
+     {
+      "name": "PHP Sessions & Cookies",
+      "source": "php-sessions"
+     },
+     {
+      "name": "File Handling",
+      "source": "php-filesystem"
+     },
+     {
+      "name": "Streams",
+      "source": "php-streams"
+     },
+     {
+      "name": "Reflection",
+      "source": "php-reflection"
+     },
+     {
+      "name": "PHP 8.x Features",
+      "source": "php-migration82"
+     }
+    ]
+   },
+   {
+    "title": "مفاهيم متقدمة",
+    "items": [
+     {
+      "name": "SOLID Principles",
+      "source": null
+     },
+     {
+      "name": "Clean Code",
+      "source": "psr-12"
+     },
+     {
+      "name": "Design Patterns",
+      "source": null
+     },
+     {
+      "name": "Dependency Injection",
+      "source": "psr-11"
+     },
+     {
+      "name": "Separation of Concerns",
+      "source": null
+     }
+    ]
+   }
+  ],
+  "project": "بناء تطبيق PHP بدون Framework، فيه Authentication وDatabase Layer وValidation وLogging.",
+  "criteria": "تقدر تفهم وتكتب تطبيق PHP منظم وقابل للتوسع قبل استخدام Laravel."
+ },
+ {
+  "order": 3,
+  "title": "Databases & SQL Engineering",
+  "month": "الشهر 3",
+  "intro": [
+   "إدارة البيانات باحتراف",
+   "دي من أهم مراحل الرحلة كلها.",
+   "أولًا: Database Fundamentals",
+   "ثانيًا: SQL",
+   "ثالثًا: Database Engineering",
+   "رابعًا: قواعد بيانات أخرى"
+  ],
+  "topics": [
+   {
+    "title": "الموضوعات",
+    "items": [
+     {
+      "name": "Database Concepts",
+      "source": "pg-tutorial"
+     },
+     {
+      "name": "Relational Database Model",
+      "source": "pg-queries-overview"
+     },
+     {
+      "name": "Tables, Rows, Columns",
+      "source": "pg-ddl-basics"
+     },
+     {
+      "name": "Primary & Foreign Keys",
+      "source": "pg-constraints"
+     },
+     {
+      "name": "Relationships",
+      "source": "pg-fk"
+     },
+     {
+      "name": "Normalization 1NF, 2NF, 3NF",
+      "source": null
+     },
+     {
+      "name": "ERD & Schema Design",
+      "source": null
+     },
+     {
+      "name": "SELECT, INSERT, UPDATE, DELETE",
+      "source": "pg-select"
+     },
+     {
+      "name": "Joins بأنواعها",
+      "source": "pg-table-expr"
+     },
+     {
+      "name": "Subqueries",
+      "source": "pg-table-expr"
+     },
+     {
+      "name": "CTEs",
+      "source": "pg-cte"
+     },
+     {
+      "name": "Aggregate Functions",
+      "source": "pg-aggregate"
+     },
+     {
+      "name": "Window Functions",
+      "source": "pg-window"
+     },
+     {
+      "name": "Views",
+      "source": "pg-view"
+     },
+     {
+      "name": "Stored Procedures",
+      "source": "pg-procedure"
+     },
+     {
+      "name": "Constraints",
+      "source": "pg-constraints"
+     },
+     {
+      "name": "Indexes",
+      "source": "pg-indexes"
+     },
+     {
+      "name": "Composite Indexes",
+      "source": "pg-indexes-multicolumn"
+     },
+     {
+      "name": "Query Execution Plans",
+      "source": "pg-explain"
+     },
+     {
+      "name": "Query Optimization",
+      "source": "pg-performance"
+     },
+     {
+      "name": "Transactions",
+      "source": "pg-transactions"
+     },
+     {
+      "name": "ACID Properties",
+      "source": "pg-glossary"
+     },
+     {
+      "name": "Isolation Levels",
+      "source": "pg-isolation"
+     },
+     {
+      "name": "Deadlocks",
+      "source": "pg-locking"
+     },
+     {
+      "name": "Locks",
+      "source": "pg-locking"
+     },
+     {
+      "name": "MVCC",
+      "source": "pg-mvcc"
+     },
+     {
+      "name": "Database Replication",
+      "source": "pg-ha"
+     },
+     {
+      "name": "Backup & Recovery",
+      "source": "pg-backup"
+     },
+     {
+      "name": "Migrations",
+      "source": "pg-alter"
+     },
+     {
+      "name": "PostgreSQL بعمق",
+      "source": "pg-intro"
+     },
+     {
+      "name": "Redis للتخزين المؤقت وإدارة البيانات المؤقتة",
+      "source": "redis-develop"
+     },
+     {
+      "name": "MongoDB لفهم قواعد البيانات غير العلائقية ومتى تكون مناسبة",
+      "source": "mongo-intro"
+     }
+    ]
+   }
+  ],
+  "project": "تصميم قاعدة بيانات لنظام تجارة إلكترونية، مع عمليات الطلبات والمخزون والمدفوعات، واختبار سلامة البيانات والأداء.",
+  "criteria": "تقدر تصمم Database من متطلبات تجارية، وتكتشف الاستعلامات البطيئة وتحسنها، وتتعامل مع مشاكل التزامن."
+ },
+ {
+  "order": 4,
+  "title": "Networking & Web Fundamentals",
+  "month": "الشهر 4",
+  "intro": [
+   "فهم الإنترنت من الداخل",
+   "لازم تعرف إيه اللي بيحصل من لحظة ما المستخدم يضغط على زرار لحد ما السيرفر يرجع له النتيجة."
+  ],
+  "topics": [
+   {
+    "title": "Networking & Web Fundamentals",
+    "items": [
+     {
+      "name": "How the Internet Works",
+      "source": "mdn-internet"
+     },
+     {
+      "name": "Client–Server Architecture",
+      "source": "mdn-client-server"
+     },
+     {
+      "name": "DNS",
+      "source": "rfc1034"
+     },
+     {
+      "name": "IP Addresses",
+      "source": "rfc791"
+     },
+     {
+      "name": "TCP & UDP",
+      "source": "rfc9293"
+     },
+     {
+      "name": "TCP Handshake",
+      "source": "rfc9293"
+     },
+     {
+      "name": "HTTP & HTTPS",
+      "source": "rfc9110"
+     },
+     {
+      "name": "HTTP Methods",
+      "source": "rfc9110"
+     },
+     {
+      "name": "HTTP Status Codes",
+      "source": "rfc9110"
+     },
+     {
+      "name": "Request & Response Headers",
+      "source": "rfc9110"
+     },
+     {
+      "name": "Cookies & Sessions",
+      "source": "rfc6265"
+     },
+     {
+      "name": "TLS/SSL",
+      "source": "rfc8446"
+     },
+     {
+      "name": "WebSockets",
+      "source": "rfc6455"
+     },
+     {
+      "name": "REST Architecture",
+      "source": "fielding-rest"
+     },
+     {
+      "name": "JSON & XML",
+      "source": "rfc8259"
+     },
+     {
+      "name": "CORS",
+      "source": "whatwg-fetch"
+     },
+     {
+      "name": "Reverse Proxy",
+      "source": "nginx-proxy"
+     },
+     {
+      "name": "Load Balancing",
+      "source": "nginx-lb"
+     },
+     {
+      "name": "CDN",
+      "source": "mdn-cdn"
+     },
+     {
+      "name": "Browser–Server Communication",
+      "source": "mdn-http-overview"
+     }
+    ]
+   }
+  ],
+  "project": "بناء HTTP Server مبسط، ثم REST API بسيط من غير Framework لفهم دورة الطلب والاستجابة.",
+  "criteria": "تقدر تتبع طلب HTTP وتشرح انتقاله من المتصفح إلى التطبيق وقاعدة البيانات ثم رجوع الاستجابة."
+ },
+ {
+  "order": 5,
+  "title": "Backend Architecture & API Development",
+  "month": "الشهر 5",
+  "intro": [
+   "بناء الأنظمة الخلفية",
+   "هنا تبدأ تفكر كمهندس Backend، مش مجرد شخص بيكتب Controllers."
+  ],
+  "topics": [
+   {
+    "title": "Backend Architecture & API Development",
+    "items": [
+     {
+      "name": "Backend Architecture",
+      "source": "ms-arch-styles"
+     },
+     {
+      "name": "Monolithic Architecture",
+      "source": "ms-common-web-app"
+     },
+     {
+      "name": "Layered Architecture",
+      "source": "ms-n-tier"
+     },
+     {
+      "name": "MVC",
+      "source": "mdn-mvc"
+     },
+     {
+      "name": "RESTful API Design",
+      "source": "ms-api-guidelines"
+     },
+     {
+      "name": "API Versioning",
+      "source": "aip-185"
+     },
+     {
+      "name": "Request Validation",
+      "source": "laravel-validation"
+     },
+     {
+      "name": "Error Handling",
+      "source": "rfc9457"
+     },
+     {
+      "name": "Pagination",
+      "source": "aip-158"
+     },
+     {
+      "name": "Filtering & Sorting",
+      "source": "aip-160"
+     },
+     {
+      "name": "File Uploads",
+      "source": "rfc7578"
+     },
+     {
+      "name": "API Documentation",
+      "source": "openapi"
+     },
+     {
+      "name": "Rate Limiting",
+      "source": "rfc6585"
+     },
+     {
+      "name": "Idempotency",
+      "source": "rfc9110"
+     },
+     {
+      "name": "Webhooks",
+      "source": "github-webhooks"
+     },
+     {
+      "name": "Authentication",
+      "source": "owasp-authn"
+     },
+     {
+      "name": "Authorization",
+      "source": "owasp-authz"
+     },
+     {
+      "name": "RBAC & Permissions",
+      "source": "nist-rbac"
+     },
+     {
+      "name": "Session-Based Authentication",
+      "source": "owasp-session"
+     },
+     {
+      "name": "JWT",
+      "source": "rfc7519"
+     },
+     {
+      "name": "OAuth 2.0",
+      "source": "rfc6749"
+     },
+     {
+      "name": "OpenID Connect",
+      "source": "oidc-core"
+     }
+    ]
+   }
+  ],
+  "project": "نظام إدارة مستخدمين وصلاحيات ومهام، يدعم عدة أدوار وواجهات API موثقة.",
+  "criteria": "تقدر تستلم متطلبات تطبيق وتحولها إلى API Design واضح، ثم تنفذه بشكل منظم وآمن."
+ },
+ {
+  "order": 6,
+  "title": "Laravel Professional Engineering",
+  "month": "الشهر 6",
+  "intro": [
+   "التخصص الأساسي",
+   "هنا هننتقل من معرفة Laravel إلى إتقانه في بناء أنظمة حقيقية."
+  ],
+  "topics": [
+   {
+    "title": "Laravel Professional Engineering",
+    "items": [
+     {
+      "name": "Laravel Application Lifecycle",
+      "source": "laravel-lifecycle"
+     },
+     {
+      "name": "Service Container",
+      "source": "laravel-container"
+     },
+     {
+      "name": "Service Providers",
+      "source": "laravel-providers"
+     },
+     {
+      "name": "Routing",
+      "source": "laravel-routing"
+     },
+     {
+      "name": "Middleware",
+      "source": "laravel-middleware"
+     },
+     {
+      "name": "Controllers",
+      "source": "laravel-controllers"
+     },
+     {
+      "name": "Form Requests",
+      "source": "laravel-validation"
+     },
+     {
+      "name": "Validation",
+      "source": "laravel-validation"
+     },
+     {
+      "name": "Eloquent ORM",
+      "source": "laravel-eloquent"
+     },
+     {
+      "name": "Relationships",
+      "source": "laravel-eloquent-relationships"
+     },
+     {
+      "name": "Query Builder",
+      "source": "laravel-queries"
+     },
+     {
+      "name": "API Resources",
+      "source": "laravel-eloquent-resources"
+     },
+     {
+      "name": "Policies & Gates",
+      "source": "laravel-authorization"
+     },
+     {
+      "name": "Authentication",
+      "source": "laravel-authentication"
+     },
+     {
+      "name": "Authorization",
+      "source": "laravel-authorization"
+     },
+     {
+      "name": "Events & Listeners",
+      "source": "laravel-events"
+     },
+     {
+      "name": "Notifications",
+      "source": "laravel-notifications"
+     },
+     {
+      "name": "Mail",
+      "source": "laravel-mail"
+     },
+     {
+      "name": "File Storage",
+      "source": "laravel-filesystem"
+     },
+     {
+      "name": "Configuration",
+      "source": "laravel-configuration"
+     },
+     {
+      "name": "Environment Variables",
+      "source": "laravel-configuration"
+     },
+     {
+      "name": "Logging",
+      "source": "laravel-logging"
+     },
+     {
+      "name": "Exception Handling",
+      "source": "laravel-errors"
+     },
+     {
+      "name": "Queues & Jobs",
+      "source": "laravel-queues"
+     },
+     {
+      "name": "Events Architecture",
+      "source": "laravel-events"
+     },
+     {
+      "name": "Database Transactions",
+      "source": "laravel-database"
+     },
+     {
+      "name": "Job Batching",
+      "source": "laravel-queues"
+     },
+     {
+      "name": "Scheduling",
+      "source": "laravel-scheduling"
+     },
+     {
+      "name": "Cache",
+      "source": "laravel-cache"
+     },
+     {
+      "name": "Redis",
+      "source": "laravel-redis"
+     },
+     {
+      "name": "Locks",
+      "source": "laravel-cache"
+     },
+     {
+      "name": "Rate Limiting",
+      "source": "laravel-rate-limiting"
+     },
+     {
+      "name": "Custom Artisan Commands",
+      "source": "laravel-artisan"
+     },
+     {
+      "name": "Service Classes",
+      "source": "laravel-container"
+     },
+     {
+      "name": "Repository Pattern عند وجود مبرر",
+      "source": "ms-repo-pattern"
+     },
+     {
+      "name": "Testing",
+      "source": "laravel-testing"
+     },
+     {
+      "name": "Laravel Performance Optimization",
+      "source": "laravel-deployment"
+     }
+    ]
+   }
+  ],
+  "project": "نظام إدارة تجاري متكامل باستخدام Laravel REST API وNext.js.",
+  "criteria": "تقدر تبني تطبيق Laravel منظم، تختار الأدوات المناسبة، وتشرح سبب كل قرار معماري."
+ },
+ {
+  "order": 7,
+  "title": "Node.js & TypeScript Backend Development",
+  "month": "الشهر 7",
+  "intro": [
+   "الـ runtime التاني للـ Backend",
+   "Node.js بتشغّل JavaScript على السيرفر، و هي اللغة اللي هتستخدمها في NestJS و في الويب."
+  ],
+  "topics": [
+   {
+    "title": "Node.js and TypeScript Backend",
+    "items": [
+     {
+      "name": "ES Modules",
+      "source": "esm"
+     },
+     {
+      "name": "Path",
+      "source": "path"
+     },
+     {
+      "name": "File System",
+      "source": "fs"
+     },
+     {
+      "name": "Events",
+      "source": "events"
+     },
+     {
+      "name": "Buffer",
+      "source": "buffer"
+     },
+     {
+      "name": "Streams",
+      "source": "stream"
+     },
+     {
+      "name": "HTTP Server",
+      "source": "http"
+     },
+     {
+      "name": "URL",
+      "source": "url"
+     },
+     {
+      "name": "Process",
+      "source": "process"
+     },
+     {
+      "name": "Timers & Event Loop",
+      "source": "timers"
+     },
+     {
+      "name": "Crypto",
+      "source": "crypto"
+     },
+     {
+      "name": "Worker Threads",
+      "source": "worker_threads"
+     },
+     {
+      "name": "Child Process",
+      "source": "child_process"
+     },
+     {
+      "name": "Test Runner",
+      "source": "test"
+     },
+     {
+      "name": "Assert",
+      "source": "assert"
+     },
+     {
+      "name": "Util",
+      "source": "util"
+     },
+     {
+      "name": "OS",
+      "source": "os"
+     },
+     {
+      "name": "AsyncLocalStorage",
+      "source": "async_context"
+     },
+     {
+      "name": "Zlib",
+      "source": "zlib"
+     },
+     {
+      "name": "Errors",
+      "source": "errors"
+     },
+     {
+      "name": "Cluster",
+      "source": "cluster"
+     },
+     {
+      "name": "Net (TCP)",
+      "source": "net"
+     },
+     {
+      "name": "DNS",
+      "source": "dns"
+     }
+    ]
+   },
+   {
+    "title": "TypeScript",
+    "items": [
+     {
+      "name": "Everyday Types",
+      "source": "ts-everyday"
+     },
+     {
+      "name": "Narrowing",
+      "source": "ts-narrowing"
+     },
+     {
+      "name": "Object Types",
+      "source": "ts-objects"
+     },
+     {
+      "name": "Generics",
+      "source": "ts-generics"
+     },
+     {
+      "name": "Utility Types",
+      "source": "ts-utility"
+     },
+     {
+      "name": "Modules",
+      "source": "ts-modules"
+     },
+     {
+      "name": "tsconfig.json",
+      "source": "ts-tsconfig"
+     },
+     {
+      "name": "Declaration Files",
+      "source": "ts-dts"
+     },
+     {
+      "name": "Decorators",
+      "source": "ts-decorators"
+     },
+     {
+      "name": "Running TypeScript in Node.js",
+      "source": "node-ts"
+     }
+    ]
+   }
+  ],
+  "project": "REST API بـ Node.js و TypeScript: مصادقة، رفع ملفات، اتصال بقاعدة بيانات، و اختبارات.",
+  "criteria": "تقدر تبني API كامل بـ Node.js من غير framework ثقيل، وتشرح event loop و إدارة الـ async."
+ },
+ {
+  "order": 8,
+  "title": "NestJS Professional Engineering",
+  "month": "الشهر 8",
+  "intro": [
+   "الـ framework المنظم",
+   "NestJS بيحط هيكل واضح (modules، providers، controllers) مبني على TypeScript."
+  ],
+  "topics": [
+   {
+    "title": "NestJS",
+    "items": [
+     {
+      "name": "First Steps",
+      "source": "nest-first"
+     },
+     {
+      "name": "Controllers",
+      "source": "nest-controllers"
+     },
+     {
+      "name": "Providers",
+      "source": "nest-providers"
+     },
+     {
+      "name": "Modules",
+      "source": "nest-modules"
+     },
+     {
+      "name": "Middleware",
+      "source": "nest-middleware"
+     },
+     {
+      "name": "Exception Filters",
+      "source": "nest-filters"
+     },
+     {
+      "name": "Pipes",
+      "source": "nest-pipes"
+     },
+     {
+      "name": "Guards",
+      "source": "nest-guards"
+     },
+     {
+      "name": "Interceptors",
+      "source": "nest-interceptors"
+     },
+     {
+      "name": "Custom Decorators",
+      "source": "nest-decorators"
+     },
+     {
+      "name": "Custom Providers",
+      "source": "nest-custom-providers"
+     },
+     {
+      "name": "Dynamic Modules",
+      "source": "nest-dynamic"
+     },
+     {
+      "name": "Injection Scopes",
+      "source": "nest-scopes"
+     },
+     {
+      "name": "Lifecycle Events",
+      "source": "nest-lifecycle"
+     },
+     {
+      "name": "Testing",
+      "source": "nest-testing"
+     }
+    ]
+   },
+   {
+    "title": "Techniques",
+    "items": [
+     {
+      "name": "Configuration",
+      "source": "nest-config"
+     },
+     {
+      "name": "Validation",
+      "source": "nest-validation"
+     },
+     {
+      "name": "Database",
+      "source": "nest-database"
+     },
+     {
+      "name": "Caching",
+      "source": "nest-caching"
+     },
+     {
+      "name": "Queues",
+      "source": "nest-queues"
+     },
+     {
+      "name": "Task Scheduling",
+      "source": "nest-schedule"
+     },
+     {
+      "name": "Logger",
+      "source": "nest-logger"
+     },
+     {
+      "name": "Versioning",
+      "source": "nest-versioning"
+     },
+     {
+      "name": "HTTP Module",
+      "source": "nest-http"
+     }
+    ]
+   },
+   {
+    "title": "Security",
+    "items": [
+     {
+      "name": "Authentication",
+      "source": "nest-auth"
+     },
+     {
+      "name": "Authorization",
+      "source": "nest-authz"
+     },
+     {
+      "name": "Rate Limiting",
+      "source": "nest-throttle"
+     }
+    ]
+   },
+   {
+    "title": "Tooling",
+    "items": [
+     {
+      "name": "OpenAPI (Swagger)",
+      "source": "nest-openapi"
+     },
+     {
+      "name": "Health Checks",
+      "source": "nest-health"
+     },
+     {
+      "name": "Nest CLI",
+      "source": "nest-cli"
+     }
+    ]
+   }
+  ],
+  "project": "نظام Backend بـ NestJS فيه modules و DI و validation و guards و اختبارات e2e.",
+  "criteria": "تقدر تبني خدمة بـ NestJS بهيكل واضح، وتشرح كل طبقة و مسؤوليتها."
+ },
+ {
+  "order": 9,
+  "title": "Security Engineering",
+  "month": "الشهر 9",
+  "intro": [
+   "تأمين الأنظمة",
+   "دي مرحلة مهمة جدًا، خصوصًا إنك مهتم بمجال Bug Bounty."
+  ],
+  "topics": [
+   {
+    "title": "Security Engineering",
+    "items": [
+     {
+      "name": "OWASP Top 10",
+      "source": "sec-top10"
+     },
+     {
+      "name": "SQL Injection",
+      "source": "sec-sqli"
+     },
+     {
+      "name": "XSS",
+      "source": "sec-xss"
+     },
+     {
+      "name": "CSRF",
+      "source": "sec-csrf"
+     },
+     {
+      "name": "SSRF",
+      "source": "sec-ssrf"
+     },
+     {
+      "name": "IDOR / Broken Access Control",
+      "source": "sec-idor"
+     },
+     {
+      "name": "Authentication Vulnerabilities",
+      "source": "sec-authn"
+     },
+     {
+      "name": "Authorization Vulnerabilities",
+      "source": "sec-authz"
+     },
+     {
+      "name": "Session Security",
+      "source": "sec-session"
+     },
+     {
+      "name": "Password Hashing",
+      "source": "sec-password"
+     },
+     {
+      "name": "Secure File Uploads",
+      "source": "sec-upload"
+     },
+     {
+      "name": "API Security",
+      "source": "sec-rest"
+     },
+     {
+      "name": "CORS Security",
+      "source": "sec-fetch"
+     },
+     {
+      "name": "Rate Limiting",
+      "source": "sec-api4"
+     },
+     {
+      "name": "Secrets Management",
+      "source": "sec-secrets"
+     },
+     {
+      "name": "Encryption",
+      "source": "sec-crypto"
+     },
+     {
+      "name": "Input Validation",
+      "source": "sec-input"
+     },
+     {
+      "name": "Output Encoding",
+      "source": "sec-xss"
+     },
+     {
+      "name": "Security Headers",
+      "source": "sec-headers"
+     },
+     {
+      "name": "Dependency Vulnerabilities",
+      "source": "sec-deps"
+     },
+     {
+      "name": "Logging & Auditing",
+      "source": "sec-logging"
+     }
+    ]
+   },
+   {
+    "title": "أدوات",
+    "items": [
+     {
+      "name": "Burp Suite",
+      "source": "sec-burp"
+     },
+     {
+      "name": "OWASP ZAP",
+      "source": "sec-zap"
+     },
+     {
+      "name": "Composer Audit",
+      "source": "sec-composer"
+     },
+     {
+      "name": "SAST / Dependency Scanning",
+      "source": "sec-sast"
+     }
+    ]
+   }
+  ],
+  "project": "تطبيق Backend به ثغرات مقصودة داخل بيئة محلية، ثم إصلاحها وكتابة تقرير أمني لكل ثغرة.",
+  "criteria": "تقدر تحدد التهديدات، وتختبر تطبيقك، وتمنع الثغرات الشائعة وتشرح سبب الحماية."
+ },
+ {
+  "order": 10,
+  "title": "Testing & Software Quality",
+  "month": "الشهر 10",
+  "intro": [
+   "ضمان جودة البرمجيات"
+  ],
+  "topics": [
+   {
+    "title": "Testing & Software Quality",
+    "items": [
+     {
+      "name": "Testing Fundamentals",
+      "source": "t-node-test"
+     },
+     {
+      "name": "Unit Testing",
+      "source": "t-node-test"
+     },
+     {
+      "name": "Integration Testing",
+      "source": "t-node-test"
+     },
+     {
+      "name": "Feature Testing",
+      "source": "t-laravel-http"
+     },
+     {
+      "name": "API Testing",
+      "source": "t-node-globals"
+     },
+     {
+      "name": "End-to-End Testing",
+      "source": "t-playwright"
+     },
+     {
+      "name": "Test Driven Development",
+      "source": "t-fowler-tdd"
+     },
+     {
+      "name": "Mocking & Stubbing",
+      "source": "t-node-test"
+     },
+     {
+      "name": "Test Fixtures",
+      "source": "t-node-test"
+     },
+     {
+      "name": "Factories",
+      "source": "t-laravel-factories"
+     },
+     {
+      "name": "Database Testing",
+      "source": "t-pg-rollback"
+     },
+     {
+      "name": "Regression Testing",
+      "source": null
+     },
+     {
+      "name": "Code Coverage",
+      "source": "t-node-test"
+     },
+     {
+      "name": "Static Analysis",
+      "source": "t-eslint"
+     },
+     {
+      "name": "Code Review",
+      "source": "t-gh-review"
+     },
+     {
+      "name": "Refactoring",
+      "source": "t-fowler-refactoring"
+     }
+    ]
+   },
+   {
+    "title": "الأدوات",
+    "items": [
+     {
+      "name": "PHPUnit",
+      "source": "t-phpunit"
+     },
+     {
+      "name": "Pest",
+      "source": "t-pest"
+     },
+     {
+      "name": "Laravel Testing",
+      "source": "t-laravel-testing"
+     },
+     {
+      "name": "Mockery",
+      "source": "t-mockery"
+     },
+     {
+      "name": "PHPStan أو Larastan",
+      "source": "t-phpstan"
+     },
+     {
+      "name": "Playwright لاختبار تكامل النظام من جهة المستخدم",
+      "source": "t-playwright"
+     }
+    ]
+   }
+  ],
+  "project": "إضافة اختبارات شاملة لنظام التجارة، تشمل المستخدمين والطلبات والمدفوعات والمخزون والصلاحيات.",
+  "criteria": "تقدر تكتشف الأخطاء قبل وصولها للمستخدم، وتعدل الكود من غير الخوف من كسر وظائف موجودة."
+ },
+ {
+  "order": 11,
+  "title": "DevOps & Deployment",
+  "month": "الشهر 11",
+  "intro": [
+   "تشغيل المشاريع على أرض الواقع",
+   "Building a CI/CD pipeline with GitHub Actions is not just about automation. It is about enforcing discipline, ensuring security, and… | Hemant Sawant](https://images.openai.com/static-rsc-4/EzPL96NOj8z2OJbgi_NgbAMnh5X4wufjxm4eqJCQnLfEtUI_Sbq10zqz1zZ44PURV9DjDF6mIV_5oicFvpNyFTs5m08vJ9DDe5-suxl1DAHUnYOEdtAOmGZjCoHxJLjrIavmKmK9cUSCEcn4zb7tYgCLU9b3nwRUeYChlCGWohe4gYjd1AlIQFbQR93Gu0P6?purpose=fullsize)",
+   "دي المرحلة اللي هتخليك تخرج من بيئة التطوير المحلية إلى تشغيل أنظمة حقيقية."
+  ],
+  "topics": [
+   {
+    "title": "DevOps & Deployment",
+    "items": [
+     {
+      "name": "Filesystem",
+      "source": "d-fs"
+     },
+     {
+      "name": "Permissions",
+      "source": "d-chmod"
+     },
+     {
+      "name": "Users & Groups",
+      "source": "d-creds"
+     },
+     {
+      "name": "Processes",
+      "source": "d-signal"
+     },
+     {
+      "name": "Services",
+      "source": "d-systemd"
+     },
+     {
+      "name": "Shell Scripting",
+      "source": "d-bash"
+     },
+     {
+      "name": "SSH",
+      "source": "d-ssh"
+     },
+     {
+      "name": "System Monitoring",
+      "source": "d-proc"
+     },
+     {
+      "name": "Logs",
+      "source": "d-journalctl"
+     }
+    ]
+   },
+   {
+    "title": "Docker",
+    "items": [
+     {
+      "name": "Images & Containers",
+      "source": "d-run"
+     },
+     {
+      "name": "Dockerfile",
+      "source": "d-dockerfile"
+     },
+     {
+      "name": "Docker Compose",
+      "source": "d-compose"
+     },
+     {
+      "name": "Networks",
+      "source": "d-net"
+     },
+     {
+      "name": "Volumes",
+      "source": "d-vol"
+     },
+     {
+      "name": "Container Security",
+      "source": "d-sec"
+     },
+     {
+      "name": "Multi-stage Builds",
+      "source": "d-multi"
+     }
+    ]
+   },
+   {
+    "title": "Deployment",
+    "items": [
+     {
+      "name": "VPS",
+      "source": null
+     },
+     {
+      "name": "Nginx",
+      "source": "d-nginx"
+     },
+     {
+      "name": "PHP-FPM",
+      "source": "d-fpm"
+     },
+     {
+      "name": "MySQL/PostgreSQL",
+      "source": "d-mysql"
+     },
+     {
+      "name": "Redis",
+      "source": "d-redis"
+     },
+     {
+      "name": "SSL Certificates",
+      "source": "d-le"
+     },
+     {
+      "name": "Domain & DNS",
+      "source": "d-rfc1034"
+     },
+     {
+      "name": "Environment Configuration",
+      "source": "d-compose-env"
+     },
+     {
+      "name": "Production Logs",
+      "source": "d-docker-logs"
+     },
+     {
+      "name": "Backups",
+      "source": "d-pg-backup"
+     },
+     {
+      "name": "Zero-downtime Deployment basics",
+      "source": "d-nginx-control"
+     }
+    ]
+   },
+   {
+    "title": "CI/CD",
+    "items": [
+     {
+      "name": "GitHub Actions",
+      "source": "d-gh-actions"
+     },
+     {
+      "name": "Automated Tests",
+      "source": "d-gh-node"
+     },
+     {
+      "name": "Build Pipelines",
+      "source": "d-gh-syntax"
+     },
+     {
+      "name": "Deployment Pipelines",
+      "source": "d-gh-cd"
+     },
+     {
+      "name": "Rollbacks",
+      "source": "d-k8s-deploy"
+     },
+     {
+      "name": "Environment Separation",
+      "source": "d-gh-envs"
+     }
+    ]
+   }
+  ],
+  "project": "نشر نظام Laravel كامل على VPS باستخدام Docker، وربطه بقاعدة البيانات وRedis وNginx، وإنشاء CI/CD Pipeline.",
+  "criteria": "تقدر تنشر مشروع من الصفر، تراقبه، تعمل Backup، وتتعامل مع الأعطال الأساسية بنفسك."
+ },
+ {
+  "order": 12,
+  "title": "Performance & Scalability",
+  "month": "الشهر 12",
+  "intro": [
+   "هندسة الأداء والتوسع",
+   "هنا تبدأ تفهم إزاي النظام يتعامل مع عدد مستخدمين وطلبات أكبر."
+  ],
+  "topics": [
+   {
+    "title": "Performance & Scalability",
+    "items": [
+     {
+      "name": "Performance Profiling",
+      "source": "p-cli"
+     },
+     {
+      "name": "Query Optimization",
+      "source": "p-explain"
+     },
+     {
+      "name": "Caching Strategies",
+      "source": "p-rfc9111"
+     },
+     {
+      "name": "Redis Internals Basics",
+      "source": "p-evict"
+     },
+     {
+      "name": "Database Connection Pooling",
+      "source": "p-pgbouncer"
+     },
+     {
+      "name": "Queue Workers",
+      "source": "p-rmq-wq"
+     },
+     {
+      "name": "Background Processing",
+      "source": "p-streams"
+     },
+     {
+      "name": "Concurrency",
+      "source": "p-worker"
+     },
+     {
+      "name": "Race Conditions",
+      "source": "p-pg-iso"
+     },
+     {
+      "name": "Distributed Locks",
+      "source": null
+     },
+     {
+      "name": "Horizontal & Vertical Scaling",
+      "source": "p-hpa"
+     },
+     {
+      "name": "Load Balancing",
+      "source": "p-nginx-lb"
+     },
+     {
+      "name": "Database Replication",
+      "source": "p-pg-ha"
+     },
+     {
+      "name": "Read/Write Splitting",
+      "source": "p-pgpool"
+     },
+     {
+      "name": "Message Brokers",
+      "source": "p-amqp"
+     },
+     {
+      "name": "RabbitMQ أو Kafka fundamentals",
+      "source": "p-amqp"
+     },
+     {
+      "name": "Microservices Fundamentals",
+      "source": "p-fowler-ms"
+     },
+     {
+      "name": "Event-Driven Architecture",
+      "source": "p-eda"
+     },
+     {
+      "name": "CAP Theorem",
+      "source": "p-cap"
+     },
+     {
+      "name": "Eventual Consistency",
+      "source": null
+     },
+     {
+      "name": "Fault Tolerance",
+      "source": "p-breaker"
+     },
+     {
+      "name": "Resilience Patterns",
+      "source": "p-retry"
+     }
+    ]
+   }
+  ],
+  "project": "تحسين نظام الطلبات ليتعامل مع عمليات متزامنة، واختبار سيناريوهات الضغط والمخزون والتزامن.",
+  "criteria": "تقدر تحدد عنق الزجاجة، وتقترح حلًا مناسبًا وتقيس التحسن بدل الاعتماد على التخمين."
+ },
+ {
+  "order": 13,
+  "title": "System Design",
+  "month": "الشهر 13",
+  "intro": [
+   "تصميم الأنظمة الاحترافية"
+  ],
+  "topics": [
+   {
+    "title": "System Design",
+    "items": [
+     {
+      "name": "Requirements Engineering",
+      "source": null
+     },
+     {
+      "name": "Functional & Non-functional Requirements",
+      "source": null
+     },
+     {
+      "name": "High-Level Design",
+      "source": "s-az-styles"
+     },
+     {
+      "name": "Low-Level Design",
+      "source": null
+     },
+     {
+      "name": "Database Architecture",
+      "source": "s-pg-ddl"
+     },
+     {
+      "name": "API Architecture",
+      "source": "s-openapi"
+     },
+     {
+      "name": "Component Design",
+      "source": "s-az-principles"
+     },
+     {
+      "name": "Design Patterns",
+      "source": "s-az-patterns"
+     },
+     {
+      "name": "SOLID",
+      "source": null
+     },
+     {
+      "name": "Clean Architecture",
+      "source": "s-clean-arch"
+     },
+     {
+      "name": "Domain-Driven Design Fundamentals",
+      "source": "s-az-ddd"
+     },
+     {
+      "name": "Modular Monolith",
+      "source": null
+     },
+     {
+      "name": "Microservices Trade-offs",
+      "source": "s-az-ms"
+     },
+     {
+      "name": "Distributed Systems",
+      "source": "s-mit-ds"
+     },
+     {
+      "name": "Scalability",
+      "source": "s-az-scale"
+     },
+     {
+      "name": "Reliability",
+      "source": "s-az-rel"
+     },
+     {
+      "name": "Availability",
+      "source": "s-az-rel"
+     },
+     {
+      "name": "Observability",
+      "source": "s-otel-primer"
+     },
+     {
+      "name": "Logging, Metrics & Tracing",
+      "source": "s-otel-signals"
+     },
+     {
+      "name": "Monitoring & Alerting",
+      "source": "s-prom-alert"
+     }
+    ]
+   },
+   {
+    "title": "أنظمة تتعلم تصميمها",
+    "items": [
+     {
+      "name": "URL Shortener",
+      "source": null
+     },
+     {
+      "name": "E-commerce Platform",
+      "source": null
+     },
+     {
+      "name": "Ride Booking System",
+      "source": null
+     },
+     {
+      "name": "Notification System",
+      "source": null
+     },
+     {
+      "name": "Chat Application",
+      "source": null
+     },
+     {
+      "name": "Payment Processing System",
+      "source": null
+     },
+     {
+      "name": "Inventory Management System",
+      "source": null
+     }
+    ]
+   }
+  ],
+  "project": "",
+  "criteria": "تقدر تستقبل متطلبات نظام غير مألوف، وتحولها إلى تصميم هندسي وتشرح المفاضلات والمخاطر."
+ },
+ {
+  "order": 14,
+  "title": "Professional Portfolio & Job Readiness",
+  "month": "الشهر 14",
+  "intro": [
+   "الاستعداد لسوق العمل",
+   "مش هنعتبر إنك محترف لمجرد إنك خلصت الكورسات.",
+   "لازم تثبت إنك تقدر تشتغل."
+  ],
+  "topics": [
+   {
+    "title": "Professional Portfolio & Job Readiness",
+    "items": [
+     {
+      "name": "Git & GitHub Advanced Workflows",
+      "source": "j-gitworkflows"
+     },
+     {
+      "name": "Branching Strategies",
+      "source": "j-gitbranch"
+     },
+     {
+      "name": "Pull Requests",
+      "source": "j-gh-pr"
+     },
+     {
+      "name": "Code Review",
+      "source": "j-gh-review"
+     },
+     {
+      "name": "Technical Documentation",
+      "source": "j-gstyle"
+     },
+     {
+      "name": "API Documentation",
+      "source": "s-openapi"
+     },
+     {
+      "name": "Project README",
+      "source": "j-gh-readme"
+     },
+     {
+      "name": "Clean Architecture",
+      "source": "s-clean-arch"
+     },
+     {
+      "name": "Professional Communication",
+      "source": null
+     },
+     {
+      "name": "Agile & Scrum Fundamentals",
+      "source": "j-scrum"
+     },
+     {
+      "name": "Task Estimation",
+      "source": null
+     },
+     {
+      "name": "Debugging Production Issues",
+      "source": "j-node-errors"
+     },
+     {
+      "name": "Technical Interviews",
+      "source": null
+     },
+     {
+      "name": "Backend Coding Challenges",
+      "source": null
+     },
+     {
+      "name": "SQL Interviews",
+      "source": null
+     },
+     {
+      "name": "System Design Interviews",
+      "source": null
+     }
+    ]
+   },
+   {
+    "title": "المخرجات النهائية",
+    "items": [
+     {
+      "name": "3 مشاريع قوية بدل 15 مشروعًا بسيطًا",
+      "source": null
+     },
+     {
+      "name": "GitHub منظم",
+      "source": "j-gh-protected"
+     },
+     {
+      "name": "مشاريع منشورة ومتاح اختبارها",
+      "source": "j-gh-pages"
+     },
+     {
+      "name": "Documentation واضحة",
+      "source": "j-gstyle"
+     },
+     {
+      "name": "API Documentation",
+      "source": "s-openapi"
+     },
+     {
+      "name": "Tests",
+      "source": null
+     },
+     {
+      "name": "CI/CD",
+      "source": "d-gh-actions"
+     },
+     {
+      "name": "Portfolio احترافي",
+      "source": "j-gh-profile"
+     },
+     {
+      "name": "CV وLinkedIn موجهين لوظائف Backend",
+      "source": null
+     },
+     {
+      "name": "استعداد لمقابلات Junior Backend Developer",
+      "source": null
+     }
+    ]
+   }
+  ],
+  "project": "",
+  "criteria": ""
+ }
+]

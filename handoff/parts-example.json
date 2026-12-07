@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "slug": "example-source-slug",
+      "name": "PostgreSQL 19: Indexes (chapter)",
+      "url": "https://www.postgresql.org/docs/19/indexes.html",
+      "version": "PostgreSQL 19",
+      "kind": "official-docs",
+      "pageTitle": "PostgreSQL: Documentation: 19: Chapter 11. Indexes",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "phases": [
+    {
+      "track": "backend",
+      "order": 4,
+      "topics": [
+        { "title": "الموضوعات", "items": [ { "name": "TCP/IP & OSI Model", "source": "example-source-slug" }, { "name": "Topic With No Official Doc", "source": null } ] }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "key": "backend/4/0/0",
+      "trackSlug": "backend",
+      "phaseOrder": 4,
+      "topic": "TCP/IP & OSI Model",
+      "sourceSlug": "example-source-slug",
+      "lang": "sql",
+      "explanation": "سطرين شرح بالمصري مع المصطلح الإنجليزي زي ما هو.\nالسطر التاني يوضح ليه الحاجة دي مهمة في الشغل الحقيقي.",
+      "code": "select 1 + 1 as sum;",
+      "expected": "",
+      "exercise": "تمرين قصير و محدد، بحيث النتيجة تتشاف في الـ output.",
+      "passCheck": ["الشرط الأول واضح و ملاحظ", "الشرط التاني واضح و ملاحظ"],
+      "estMinutes": 30,
+      "status": "published",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "questions": [
+    { "id": "backend/4/0/0#q1", "lessonKey": "backend/4/0/0", "phaseKey": "backend/4", "kind": "concept", "prompt": "إيه الفرق بين TCP و UDP؟", "options": ["TCP بيضمن الوصول و UDP أسرع بدون ضمان", "UDP بيضمن الوصول", "الاتنين نفس الحاجة", "TCP بيشتغل في الطبقة الأولى"], "correctIndex": 0, "why": "TCP بيعمل handshake و retransmission، UDP مابيضمنش." },
+    { "id": "backend/4/0/0#q2", "lessonKey": "backend/4/0/0", "phaseKey": "backend/4", "kind": "concept", "prompt": "الـ port بيفرق إيه عن الـ IP؟", "options": ["IP للجهاز و port للتطبيق", "الاتنين للجهاز", "port للجهاز و IP للتطبيق", "مفيش فرق"], "correctIndex": 0, "why": "الـ IP بيوصل للجهاز، و الـ port بيوصل للتطبيق جواه." },
+    { "id": "backend/4/0/0#q3", "lessonKey": "backend/4/0/0", "phaseKey": "backend/4", "kind": "output", "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟", "options": ["sum\n---\n2", "sum\n---\n1", "sum\n---\n3", "(0 rows)"], "correctIndex": 0, "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل." }
+  ]
+}

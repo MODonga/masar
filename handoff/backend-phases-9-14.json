@@ -1,0 +1,738 @@
+{
+ "_note": "عناوين مواضيع المراحل 9-14 كما هي في المنصة. متغيّرش الأسماء.",
+ "phases": [
+  {
+   "order": 9,
+   "title": "Security Engineering",
+   "project": "تطبيق Backend به ثغرات مقصودة داخل بيئة محلية، ثم إصلاحها وكتابة تقرير أمني لكل ثغرة.",
+   "criteria": "تقدر تحدد التهديدات، وتختبر تطبيقك، وتمنع الثغرات الشائعة وتشرح سبب الحماية.",
+   "topics": [
+    {
+     "title": "الموضوعات",
+     "items": [
+      {
+       "name": "OWASP Top 10",
+       "source": null
+      },
+      {
+       "name": "SQL Injection",
+       "source": null
+      },
+      {
+       "name": "XSS",
+       "source": null
+      },
+      {
+       "name": "CSRF",
+       "source": null
+      },
+      {
+       "name": "SSRF",
+       "source": null
+      },
+      {
+       "name": "IDOR / Broken Access Control",
+       "source": null
+      },
+      {
+       "name": "Authentication Vulnerabilities",
+       "source": null
+      },
+      {
+       "name": "Authorization Vulnerabilities",
+       "source": null
+      },
+      {
+       "name": "Session Security",
+       "source": null
+      },
+      {
+       "name": "Password Hashing",
+       "source": null
+      },
+      {
+       "name": "Secure File Uploads",
+       "source": null
+      },
+      {
+       "name": "API Security",
+       "source": null
+      },
+      {
+       "name": "CORS Security",
+       "source": null
+      },
+      {
+       "name": "Rate Limiting",
+       "source": null
+      },
+      {
+       "name": "Secrets Management",
+       "source": null
+      },
+      {
+       "name": "Encryption",
+       "source": null
+      },
+      {
+       "name": "Input Validation",
+       "source": null
+      },
+      {
+       "name": "Output Encoding",
+       "source": null
+      },
+      {
+       "name": "Security Headers",
+       "source": null
+      },
+      {
+       "name": "Dependency Vulnerabilities",
+       "source": null
+      },
+      {
+       "name": "Logging & Auditing",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "أدوات",
+     "items": [
+      {
+       "name": "Burp Suite",
+       "source": null
+      },
+      {
+       "name": "OWASP ZAP",
+       "source": null
+      },
+      {
+       "name": "Composer Audit",
+       "source": null
+      },
+      {
+       "name": "SAST / Dependency Scanning",
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "title": "Testing & Software Quality",
+   "project": "إضافة اختبارات شاملة لنظام التجارة، تشمل المستخدمين والطلبات والمدفوعات والمخزون والصلاحيات.",
+   "criteria": "تقدر تكتشف الأخطاء قبل وصولها للمستخدم، وتعدل الكود من غير الخوف من كسر وظائف موجودة.",
+   "topics": [
+    {
+     "title": "الموضوعات",
+     "items": [
+      {
+       "name": "Testing Fundamentals",
+       "source": null
+      },
+      {
+       "name": "Unit Testing",
+       "source": null
+      },
+      {
+       "name": "Integration Testing",
+       "source": null
+      },
+      {
+       "name": "Feature Testing",
+       "source": null
+      },
+      {
+       "name": "API Testing",
+       "source": null
+      },
+      {
+       "name": "End-to-End Testing",
+       "source": null
+      },
+      {
+       "name": "Test Driven Development",
+       "source": null
+      },
+      {
+       "name": "Mocking & Stubbing",
+       "source": null
+      },
+      {
+       "name": "Test Fixtures",
+       "source": null
+      },
+      {
+       "name": "Factories",
+       "source": null
+      },
+      {
+       "name": "Database Testing",
+       "source": null
+      },
+      {
+       "name": "Regression Testing",
+       "source": null
+      },
+      {
+       "name": "Code Coverage",
+       "source": null
+      },
+      {
+       "name": "Static Analysis",
+       "source": null
+      },
+      {
+       "name": "Code Review",
+       "source": null
+      },
+      {
+       "name": "Refactoring",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "الأدوات",
+     "items": [
+      {
+       "name": "PHPUnit",
+       "source": null
+      },
+      {
+       "name": "Pest",
+       "source": null
+      },
+      {
+       "name": "Laravel Testing",
+       "source": null
+      },
+      {
+       "name": "Mockery",
+       "source": null
+      },
+      {
+       "name": "PHPStan أو Larastan",
+       "source": null
+      },
+      {
+       "name": "Playwright لاختبار تكامل النظام من جهة المستخدم",
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "title": "DevOps & Deployment",
+   "project": "نشر نظام Laravel كامل على VPS باستخدام Docker، وربطه بقاعدة البيانات وRedis وNginx، وإنشاء CI/CD Pipeline.",
+   "criteria": "تقدر تنشر مشروع من الصفر، تراقبه، تعمل Backup، وتتعامل مع الأعطال الأساسية بنفسك.",
+   "topics": [
+    {
+     "title": "Linux",
+     "items": [
+      {
+       "name": "Filesystem",
+       "source": null
+      },
+      {
+       "name": "Permissions",
+       "source": null
+      },
+      {
+       "name": "Users & Groups",
+       "source": null
+      },
+      {
+       "name": "Processes",
+       "source": null
+      },
+      {
+       "name": "Services",
+       "source": null
+      },
+      {
+       "name": "Shell Scripting",
+       "source": null
+      },
+      {
+       "name": "SSH",
+       "source": null
+      },
+      {
+       "name": "System Monitoring",
+       "source": null
+      },
+      {
+       "name": "Logs",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "Docker",
+     "items": [
+      {
+       "name": "Images & Containers",
+       "source": null
+      },
+      {
+       "name": "Dockerfile",
+       "source": null
+      },
+      {
+       "name": "Docker Compose",
+       "source": null
+      },
+      {
+       "name": "Networks",
+       "source": null
+      },
+      {
+       "name": "Volumes",
+       "source": null
+      },
+      {
+       "name": "Container Security",
+       "source": null
+      },
+      {
+       "name": "Multi-stage Builds",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "Deployment",
+     "items": [
+      {
+       "name": "VPS",
+       "source": null
+      },
+      {
+       "name": "Nginx",
+       "source": null
+      },
+      {
+       "name": "PHP-FPM",
+       "source": null
+      },
+      {
+       "name": "MySQL/PostgreSQL",
+       "source": null
+      },
+      {
+       "name": "Redis",
+       "source": null
+      },
+      {
+       "name": "SSL Certificates",
+       "source": null
+      },
+      {
+       "name": "Domain & DNS",
+       "source": null
+      },
+      {
+       "name": "Environment Configuration",
+       "source": null
+      },
+      {
+       "name": "Production Logs",
+       "source": null
+      },
+      {
+       "name": "Backups",
+       "source": null
+      },
+      {
+       "name": "Zero-downtime Deployment basics",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "CI/CD",
+     "items": [
+      {
+       "name": "GitHub Actions",
+       "source": null
+      },
+      {
+       "name": "Automated Tests",
+       "source": null
+      },
+      {
+       "name": "Build Pipelines",
+       "source": null
+      },
+      {
+       "name": "Deployment Pipelines",
+       "source": null
+      },
+      {
+       "name": "Rollbacks",
+       "source": null
+      },
+      {
+       "name": "Environment Separation",
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "title": "Performance & Scalability",
+   "project": "تحسين نظام الطلبات ليتعامل مع عمليات متزامنة، واختبار سيناريوهات الضغط والمخزون والتزامن.",
+   "criteria": "تقدر تحدد عنق الزجاجة، وتقترح حلًا مناسبًا وتقيس التحسن بدل الاعتماد على التخمين.",
+   "topics": [
+    {
+     "title": "الموضوعات",
+     "items": [
+      {
+       "name": "Performance Profiling",
+       "source": null
+      },
+      {
+       "name": "Query Optimization",
+       "source": null
+      },
+      {
+       "name": "Caching Strategies",
+       "source": null
+      },
+      {
+       "name": "Redis Internals Basics",
+       "source": null
+      },
+      {
+       "name": "Database Connection Pooling",
+       "source": null
+      },
+      {
+       "name": "Queue Workers",
+       "source": null
+      },
+      {
+       "name": "Background Processing",
+       "source": null
+      },
+      {
+       "name": "Concurrency",
+       "source": null
+      },
+      {
+       "name": "Race Conditions",
+       "source": null
+      },
+      {
+       "name": "Distributed Locks",
+       "source": null
+      },
+      {
+       "name": "Horizontal & Vertical Scaling",
+       "source": null
+      },
+      {
+       "name": "Load Balancing",
+       "source": null
+      },
+      {
+       "name": "Database Replication",
+       "source": null
+      },
+      {
+       "name": "Read/Write Splitting",
+       "source": null
+      },
+      {
+       "name": "Message Brokers",
+       "source": null
+      },
+      {
+       "name": "RabbitMQ أو Kafka fundamentals",
+       "source": null
+      },
+      {
+       "name": "Microservices Fundamentals",
+       "source": null
+      },
+      {
+       "name": "Event-Driven Architecture",
+       "source": null
+      },
+      {
+       "name": "CAP Theorem",
+       "source": null
+      },
+      {
+       "name": "Eventual Consistency",
+       "source": null
+      },
+      {
+       "name": "Fault Tolerance",
+       "source": null
+      },
+      {
+       "name": "Resilience Patterns",
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "title": "System Design",
+   "project": "",
+   "criteria": "تقدر تستقبل متطلبات نظام غير مألوف، وتحولها إلى تصميم هندسي وتشرح المفاضلات والمخاطر.",
+   "topics": [
+    {
+     "title": "الموضوعات",
+     "items": [
+      {
+       "name": "Requirements Engineering",
+       "source": null
+      },
+      {
+       "name": "Functional & Non-functional Requirements",
+       "source": null
+      },
+      {
+       "name": "High-Level Design",
+       "source": null
+      },
+      {
+       "name": "Low-Level Design",
+       "source": null
+      },
+      {
+       "name": "Database Architecture",
+       "source": null
+      },
+      {
+       "name": "API Architecture",
+       "source": null
+      },
+      {
+       "name": "Component Design",
+       "source": null
+      },
+      {
+       "name": "Design Patterns",
+       "source": null
+      },
+      {
+       "name": "SOLID",
+       "source": null
+      },
+      {
+       "name": "Clean Architecture",
+       "source": null
+      },
+      {
+       "name": "Domain-Driven Design Fundamentals",
+       "source": null
+      },
+      {
+       "name": "Modular Monolith",
+       "source": null
+      },
+      {
+       "name": "Microservices Trade-offs",
+       "source": null
+      },
+      {
+       "name": "Distributed Systems",
+       "source": null
+      },
+      {
+       "name": "Scalability",
+       "source": null
+      },
+      {
+       "name": "Reliability",
+       "source": null
+      },
+      {
+       "name": "Availability",
+       "source": null
+      },
+      {
+       "name": "Observability",
+       "source": null
+      },
+      {
+       "name": "Logging, Metrics & Tracing",
+       "source": null
+      },
+      {
+       "name": "Monitoring & Alerting",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "أنظمة تتعلم تصميمها",
+     "items": [
+      {
+       "name": "URL Shortener",
+       "source": null
+      },
+      {
+       "name": "E-commerce Platform",
+       "source": null
+      },
+      {
+       "name": "Ride Booking System",
+       "source": null
+      },
+      {
+       "name": "Notification System",
+       "source": null
+      },
+      {
+       "name": "Chat Application",
+       "source": null
+      },
+      {
+       "name": "Payment Processing System",
+       "source": null
+      },
+      {
+       "name": "Inventory Management System",
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "title": "Professional Portfolio & Job Readiness",
+   "project": "",
+   "criteria": "",
+   "topics": [
+    {
+     "title": "المطلوب",
+     "items": [
+      {
+       "name": "Git & GitHub Advanced Workflows",
+       "source": null
+      },
+      {
+       "name": "Branching Strategies",
+       "source": null
+      },
+      {
+       "name": "Pull Requests",
+       "source": null
+      },
+      {
+       "name": "Code Review",
+       "source": null
+      },
+      {
+       "name": "Technical Documentation",
+       "source": null
+      },
+      {
+       "name": "API Documentation",
+       "source": null
+      },
+      {
+       "name": "Project README",
+       "source": null
+      },
+      {
+       "name": "Clean Architecture",
+       "source": null
+      },
+      {
+       "name": "Professional Communication",
+       "source": null
+      },
+      {
+       "name": "Agile & Scrum Fundamentals",
+       "source": null
+      },
+      {
+       "name": "Task Estimation",
+       "source": null
+      },
+      {
+       "name": "Debugging Production Issues",
+       "source": null
+      },
+      {
+       "name": "Technical Interviews",
+       "source": null
+      },
+      {
+       "name": "Backend Coding Challenges",
+       "source": null
+      },
+      {
+       "name": "SQL Interviews",
+       "source": null
+      },
+      {
+       "name": "System Design Interviews",
+       "source": null
+      }
+     ]
+    },
+    {
+     "title": "المخرجات النهائية",
+     "items": [
+      {
+       "name": "3 مشاريع قوية بدل 15 مشروعًا بسيطًا",
+       "source": null
+      },
+      {
+       "name": "GitHub منظم",
+       "source": null
+      },
+      {
+       "name": "مشاريع منشورة ومتاح اختبارها",
+       "source": null
+      },
+      {
+       "name": "Documentation واضحة",
+       "source": null
+      },
+      {
+       "name": "API Documentation",
+       "source": null
+      },
+      {
+       "name": "Tests",
+       "source": null
+      },
+      {
+       "name": "CI/CD",
+       "source": null
+      },
+      {
+       "name": "Portfolio احترافي",
+       "source": null
+      },
+      {
+       "name": "CV وLinkedIn موجهين لوظائف Backend",
+       "source": null
+      },
+      {
+       "name": "استعداد لمقابلات Junior Backend Developer",
+       "source": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

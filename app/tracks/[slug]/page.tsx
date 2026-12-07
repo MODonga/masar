@@ -1,0 +1,25 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { db } from '@/lib/db'
+import { requireUser } from '@/lib/session'
+import { trackState } from '@/lib/progress'
+import { mixed } from '@/lib/bidi'
+import { enroll } from '../../actions'
+export const dynamic = 'force-dynamic'
+export default async function TrackPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params; const u = await requireUser()
+  const t = await db.track.findUnique({ where: { slug }, include: { phases: { orderBy: { order: 'asc' } } } }); if (!t) notFound()
+  const enrolled = await db.enrollment.findUnique({ where: { userId_trackId: { userId: u.id, trackId: t.id } } })
+  const st = await trackState(db, u.id, t.id)
+  const detailed = t.phases.some(p => p.topics !== '[]')
+  const tools: string[] = JSON.parse(t.tools); const projects: string[] = JSON.parse(t.projects)
+  return (<><h1>{t.title}: {enrolled ? `انت عند المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة`}</h1>
+    <p className="muted">المحطة اللي بعدها بتتفتح لما تعدي معيار الاجتياز. المدة: {t.duration} (تقدير)</p>
+    {!detailed && <p className="flag" role="note"><b>المجال ده عناوين مراحل بس.</b> المنهج الأصلي كتب عنوان كل مرحلة و مشاريعه و معيار الإتقان، بس مفيش بنود مواضيع و لا شرح جواه. اللي هتعمله هنا: تتعلم من برة و تسجل تقدمك و درجاتك.</p>}
+    {!enrolled && <form action={enroll}><input type="hidden" name="slug" value={t.slug} /><button className="btn">ابدأ المجال ده</button></form>}
+    <ol className="route" aria-label="محطات المجال">{t.phases.map(p => { const done = st.passedOrders.includes(p.order), open = st.open.includes(p.order), cur = enrolled && p.order === st.current
+      const hasTopics = p.topics !== '[]'
+      return (<li key={p.id} className={`st ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${!open ? 'lock' : ''}`} aria-current={cur ? 'step' : undefined}>
+        {open ? <Link href={`/tracks/${slug}/${p.order}`}>{p.order}. {p.title}</Link> : <span>{p.order}. {p.title} (مقفولة)</span>}{done && <span className="muted"> اجتزتها</span>}{!hasTopics && <span className="muted"> (عنوان بس)</span>}</li>) })}</ol>
+    <div className="side"><p><b>الهدف:</b> {mixed(t.goal)}</p>{!!tools.length && <p><b>الأدوات:</b> {tools.join('، ')}</p>}{!!projects.length && <><b>المشاريع:</b><ul>{projects.map(p => <li key={p}>{p}</li>)}</ul></>}{t.mastery && <p><b>معيار الإتقان:</b> {mixed(t.mastery)}</p>}</div></>)
+}

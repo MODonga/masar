@@ -1,0 +1,234 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 46,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#0f1724",
+        "rgb": {
+          "r": 15,
+          "g": 23,
+          "b": 36,
+          "a": 1
+        },
+        "hsl": {
+          "h": 217,
+          "s": 41,
+          "l": 10
+        },
+        "count": 43,
+        "areaShare": 0.008,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 6,
+        "areaShare": 0.076,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#e8ebef",
+        "rgb": {
+          "r": 232,
+          "g": 235,
+          "b": 239,
+          "a": 1
+        },
+        "hsl": {
+          "h": 214,
+          "s": 18,
+          "l": 92
+        },
+        "count": 1,
+        "areaShare": 0.879,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#2340e8",
+        "rgb": {
+          "r": 35,
+          "g": 64,
+          "b": 232,
+          "a": 1
+        },
+        "hsl": {
+          "h": 231,
+          "s": 81,
+          "l": 52
+        },
+        "count": 1,
+        "areaShare": 0.037,
+        "contexts": [
+          "background"
+        ]
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 82.390625
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "top"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 64,
+        "y": 31,
+        "w": 151.078125,
+        "h": 30.59375
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": null
+    },
+    {
+      "role": "hero",
+      "tag": "main",
+      "bounds": {
+        "x": 90,
+        "y": 82.390625,
+        "w": 1100,
+        "h": 387.96875
+      },
+      "heading": "دخول",
+      "buttonCount": 1,
+      "cardCount": 0,
+      "className": null
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "input",
+      "structuralHash": "input",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "padding": "9px 12px 9px 12px",
+            "borderRadius": "0px",
+            "border": "2px solid rgb(15, 23, 36)",
+            "fontSize": "17px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(35, 64, 232)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "10px 22px 10px 22px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(255, 255, 255)",
+            "fontSize": "17px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 1
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "http://localhost:3100/_next/static/css/c5223577cb1282d3.css",
+        "totalBytes": 7584,
+        "usedBytes": 1417,
+        "unusedBytes": 6167,
+        "unusedPercent": 81
+      }
+    ],
+    "totalBytes": 7584,
+    "usedBytes": 1417,
+    "unusedBytes": 6167,
+    "unusedPercent": 81,
+    "importantCount": 0,
+    "duplicates": 58,
+    "vendorPrefixes": {
+      "webkit": 0,
+      "moz": 0,
+      "ms": 0,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        0,
+        3,
+        2
+      ],
+      "average": [
+        0,
+        0.91,
+        0.55
+      ],
+      "count": 55
+    },
+    "issues": [
+      "58 duplicate declarations",
+      "81% unused CSS"
+    ]
+  }
+}

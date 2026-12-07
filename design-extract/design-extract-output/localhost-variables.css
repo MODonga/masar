@@ -1,0 +1,84 @@
+:root {
+  /* Colors — Primary */
+  --color-primary: #2340e8;
+
+  /* Ramp — primary (base is 700) */
+  --color-primary-50: #c8f2ff;
+  --color-primary-100: #b8e5ff;
+  --color-primary-200: #a1d3ff;
+  --color-primary-300: #82b6ff;
+  --color-primary-400: #5c90ff;
+  --color-primary-500: #406cff;
+  --color-primary-600: #2f55f3;
+  --color-primary-700: #2340e8;
+  --color-primary-800: #1930b0;
+  --color-primary-900: #122494;
+  --color-primary-950: #060e5d;
+
+  /* Colors — Neutrals */
+  --color-neutral-50: #000000;
+  --color-neutral-100: #ffffff;
+  --color-neutral-200: #e8ebef;
+
+  /* Colors — Backgrounds */
+  --color-bg: #e8ebef;
+
+  /* Colors — Text */
+  --color-text: #0f1724;
+  --color-text-1: #ffffff;
+  --color-text-2: #000000;
+
+  /* Semantic pairs */
+  --surface-page-bg: #e8ebef;
+  --surface-page-fg: #000000; /* 17.56:1 AAA */
+  --action-primary-bg: #2340e8;
+  --action-primary-fg: #ffffff; /* 7.07:1 AAA */
+
+  /* Typography — Families */
+  --font-heading: 'Noto Kufi Arabic', sans-serif;
+
+  /* Typography — Named scale */
+  --font-size-h1: 34px;
+  --font-size-body-sm: 28px;
+  --font-size-micro: 17px;
+  --font-size-sm-3: 16px;
+  --font-size-sm-4: 13.3333px;
+
+  /* Layout */
+  --container-width: 1100px;
+  --container-gutter: 64px;
+  --section-rhythm: 28px;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-22: 22px;
+  --spacing-26: 26px;
+  --spacing-28: 28px;
+  --spacing-60: 60px;
+  --spacing-64: 64px;
+  --spacing-90: 90px;
+
+  /* Original Site Variables */
+  /* — typography — */
+  --font: "Noto Kufi Arabic","Noto Kufi Arabic Fallback";
+  /* — other — */
+  --ground: #E8EBEF;
+  --ink: #0F1724;
+  --route: #2340E8;
+  --here: #FF6B1A;
+  --done: #1E8E5A;
+  --lock: #545D6C;
+  --rule: #c3c9d2;
+  /* — semantic — */
+  success: [object Object];
+  warning: [object Object];
+  error: [object Object];
+  info: [object Object];
+
+}

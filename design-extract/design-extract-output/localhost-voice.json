@@ -1,0 +1,20 @@
+{
+  "tone": "neutral",
+  "pronoun": "third-person",
+  "headingStyle": "all-lowercase",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [],
+  "buttonPatterns": [
+    {
+      "value": "ادخل",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "دخول"
+  ],
+  "stats": {
+    "buttons": 1,
+    "headings": 1
+  }
+}

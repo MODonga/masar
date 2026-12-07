@@ -1,0 +1,20 @@
+{
+  "openGraph": {},
+  "twitter": {},
+  "description": "طريقك من أول سطر كود لأول شغل",
+  "canonical": null,
+  "themeColor": null,
+  "viewport": "width=device-width, initial-scale=1",
+  "favicons": [],
+  "manifest": null,
+  "structuredData": [],
+  "score": {
+    "hasOg": false,
+    "hasTwitter": false,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": false,
+    "hasFavicon": false,
+    "hasThemeColor": false
+  }
+}

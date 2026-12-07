@@ -1,0 +1,113 @@
+{
+ "_note": "عناوين المراحل بالحرف زي ما هي في fields.json، و الـ slug اللي بيتولد منها. غيّر عندك أي عنوان مش مطابق و خلي الترتيب زي ما هو.",
+ "fields": [
+  {
+   "fieldTitle": "Web Frontend Engineering",
+   "trackSlug": "web",
+   "phases": [
+    {
+     "order": 1,
+     "title": "Web Fundamentals (HTML & CSS)"
+    },
+    {
+     "order": 2,
+     "title": "JavaScript Core"
+    },
+    {
+     "order": 3,
+     "title": "TypeScript for the Web"
+    },
+    {
+     "order": 4,
+     "title": "React Fundamentals"
+    },
+    {
+     "order": 5,
+     "title": "React Advanced Patterns"
+    },
+    {
+     "order": 6,
+     "title": "Next.js App Router"
+    },
+    {
+     "order": 7,
+     "title": "State & Data Fetching"
+    },
+    {
+     "order": 8,
+     "title": "Forms & Validation"
+    },
+    {
+     "order": 9,
+     "title": "Accessibility & Responsive Design"
+    },
+    {
+     "order": 10,
+     "title": "Performance & Core Web Vitals"
+    },
+    {
+     "order": 11,
+     "title": "Testing the Frontend"
+    },
+    {
+     "order": 12,
+     "title": "Deployment & Production Web Apps"
+    }
+   ]
+  },
+  {
+   "fieldTitle": "UI Design",
+   "trackSlug": "ui-design",
+   "phases": [
+    {
+     "order": 1,
+     "title": "Design Fundamentals & Visual Hierarchy"
+    },
+    {
+     "order": 2,
+     "title": "Color, Type & Spacing Systems"
+    },
+    {
+     "order": 3,
+     "title": "Layout & Grid Systems"
+    },
+    {
+     "order": 4,
+     "title": "Figma: Tools & Workflow"
+    },
+    {
+     "order": 5,
+     "title": "Components & Design Systems"
+    },
+    {
+     "order": 6,
+     "title": "Interaction & Micro-interactions"
+    },
+    {
+     "order": 7,
+     "title": "UX Research & User Flows"
+    },
+    {
+     "order": 8,
+     "title": "Wireframes & Prototyping"
+    },
+    {
+     "order": 9,
+     "title": "Accessibility in Design"
+    },
+    {
+     "order": 10,
+     "title": "Design Handoff & Documentation"
+    },
+    {
+     "order": 11,
+     "title": "Design Critique & Iteration"
+    },
+    {
+     "order": 12,
+     "title": "Portfolio of Interface Work"
+    }
+   ]
+  }
+ ]
+}

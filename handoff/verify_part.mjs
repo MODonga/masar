@@ -1,0 +1,273 @@
+// Standalone verifier for ONE parts file. No project files needed.
+// usage: node verify_part.mjs parts/your-name.json [--write]
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+
+const file = process.argv[2]
+const write = process.argv.includes('--write')
+if (!file) { console.error('usage: node verify_part.mjs parts/<name>.json [--write]'); process.exit(2) }
+const part = JSON.parse(fs.readFileSync(file, 'utf8'))
+const lessons = part.lessons ?? []
+const questions = part.questions ?? []
+const sources = part.sources ?? []
+const phases = part.phases ?? []
+let bad = 0
+const fail = (where, msg) => { bad++; console.log('FAIL', where, '->', msg) }
+
+// ---------- structure ----------
+const slugs = new Set(sources.map(s => s.slug))
+for (const s of sources) {
+  if (!s.slug || !s.url || !s.pageTitle) fail('source ' + (s.slug || '?'), 'needs slug, url, pageTitle')
+  if (!String(s.url).startsWith('https://')) fail('source ' + s.slug, 'url must be https')
+  if (s.httpStatus !== 200) fail('source ' + s.slug, 'httpStatus must be 200 (fetch it again)')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.checkedAt || '')) fail('source ' + s.slug, 'checkedAt must be YYYY-MM-DD')
+  if (!['official-docs', 'official-standard', 'university-course', 'industry-practice'].includes(s.kind)) fail('source ' + s.slug, 'kind must be official-docs, official-standard, university-course or industry-practice')
+}
+const itemByKey = new Map()
+for (const ph of phases) {
+  for (let gi = 0; gi < ph.topics.length; gi++) {
+    const items = ph.topics[gi].items ?? []
+    for (let ii = 0; ii < items.length; ii++) {
+      const key = (ph.track || 'backend') + '/' + ph.order + '/' + gi + '/' + ii
+      itemByKey.set(key, items[ii])
+      if (items[ii].source && !slugs.has(items[ii].source)) fail('topic ' + key, 'source slug not in this part: ' + items[ii].source)
+    }
+  }
+}
+const lessonKeys = new Set()
+for (const l of lessons) {
+  if (lessonKeys.has(l.key)) fail('lesson ' + l.key, 'duplicate key')
+  lessonKeys.add(l.key)
+  const item = itemByKey.get(l.key)
+  if (!item) fail('lesson ' + l.key, 'key does not match any topic in this part (track/phase/group/item)')
+  else {
+    if (item.name !== l.topic) fail('lesson ' + l.key, 'topic must equal the topic name exactly: ' + item.name)
+    if ((item.source || null) !== (l.sourceSlug || null)) fail('lesson ' + l.key, 'sourceSlug must equal the topic source')
+  }
+  if (!l.trackSlug) fail('lesson ' + l.key, 'missing trackSlug')
+  else if (l.key.split('/')[0] !== l.trackSlug) fail('lesson ' + l.key, 'trackSlug ' + l.trackSlug + ' does not match the key')
+  if (!Number.isInteger(l.phaseOrder)) fail('lesson ' + l.key, 'missing phaseOrder (integer)')
+  else if (Number(l.key.split('/')[1]) !== l.phaseOrder) fail('lesson ' + l.key, 'phaseOrder ' + l.phaseOrder + ' does not match the key')
+  if (!['published', 'draft'].includes(l.status)) fail('lesson ' + l.key, 'status must be published or draft')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checkedAt ?? '')) fail('lesson ' + l.key, 'checkedAt must be YYYY-MM-DD')
+  if (!['php', 'sql', 'js', 'ts', 'react', 'python', 'bash', 'csharp'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, python, bash or csharp')
+  if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
+  if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
+  if (!l.exercise || l.exercise.length < 20) fail('lesson ' + l.key, 'exercise too short')
+  if (!Array.isArray(l.passCheck) || l.passCheck.length < 2) fail('lesson ' + l.key, 'passCheck needs 2 items')
+  if (!(l.estMinutes > 0)) fail('lesson ' + l.key, 'estMinutes must be > 0')
+  const longest = Math.max(...String(l.code).split('\n').map(x => x.length))
+  if (longest > 80) fail('lesson ' + l.key, 'a code line is longer than 80 chars (' + longest + ')')
+}
+
+// ---------- run PHP examples ----------
+const phpLessons = lessons.filter(l => l.lang === 'php' && l.status === 'published')
+if (phpLessons.length) {
+  let PhpNode
+  try { ({ PhpNode } = await import('php-wasm/PhpNode')) } catch { fail('setup', 'php-wasm not installed: npm i php-wasm@0.2.0'); }
+  if (PhpNode) {
+    for (const l of phpLessons) {
+      const php = new PhpNode()
+      let out = ''
+      php.addEventListener('output', e => { out += (e.detail ?? []).join('') })
+      const exit = await php.run(l.code)
+      if (exit !== 0) { fail('php ' + l.key, 'exit ' + exit); continue }
+      if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('php ' + l.key, 'no expected output yet (run with --write)') }
+      else if (l.expected !== out) fail('php ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+      else console.log('ok php ', l.key)
+    }
+  }
+}
+
+// ---------- run SQL examples (PostgreSQL 19) ----------
+function splitStatements(sql) {
+  const out = []; let cur = ''; let i = 0; let state = 'n'; let tag = ''
+  while (i < sql.length) {
+    const ch = sql[i], nx = sql[i + 1]
+    if (state === 'n') {
+      if (ch === "'") { state = 'sq'; cur += ch; i++; continue }
+      if (ch === '-' && nx === '-') { state = 'lc'; cur += '--'; i += 2; continue }
+      if (ch === '/' && nx === '*') { state = 'bc'; cur += '/*'; i += 2; continue }
+      if (ch === '$') { const m = /^\$[A-Za-z_]*\$/.exec(sql.slice(i)); if (m) { tag = m[0]; state = 'dq'; cur += tag; i += tag.length; continue } }
+      if (ch === ';') { out.push(cur); cur = ''; i++; continue }
+      cur += ch; i++; continue
+    }
+    if (state === 'sq') { if (ch === "'") { if (nx === "'") { cur += "''"; i += 2; continue } state = 'n' } cur += ch; i++; continue }
+    if (state === 'lc') { if (ch === '\n') state = 'n'; cur += ch; i++; continue }
+    if (state === 'bc') { if (ch === '*' && nx === '/') { state = 'n'; cur += '*/'; i += 2; continue } cur += ch; i++; continue }
+    if (state === 'dq') { if (sql.startsWith(tag, i)) { state = 'n'; cur += tag; i += tag.length; continue } cur += ch; i++; continue }
+  }
+  if (cur.trim()) out.push(cur)
+  return out.filter(s => s.trim())
+}
+const cell = v => v === null || v === undefined ? 'NULL' : typeof v === 'boolean' ? (v ? 't' : 'f') : String(v)
+function fmt(rows, fields) {
+  const cols = fields.map(f => f.name)
+  if (!rows.length) return '(0 rows)'
+  const body = rows.map(r => cols.map(c => cell(r[c])))
+  const w = cols.map((c, i) => Math.max(c.length, ...body.map(row => row[i].length)))
+  const line = a => a.map((v, i) => v.padEnd(w[i])).join(' | ').replace(/\s+$/, '')
+  return [line(cols), w.map(x => '-'.repeat(x)).join('-+-'), ...body.map(line)].join('\n')
+}
+const sqlLessons = lessons.filter(l => l.lang === 'sql' && l.status === 'published')
+if (sqlLessons.length) {
+  let PGlite
+  try { ({ PGlite } = await import('@electric-sql/pglite')) } catch { fail('setup', 'pglite not installed: npm i @electric-sql/pglite@0.6.1'); }
+  if (PGlite) {
+    const db = await PGlite.create()
+    for (const l of sqlLessons) {
+      let out = ''
+      try {
+        try { await db.exec('rollback') } catch {}
+        await db.exec('drop schema if exists lesson cascade; create schema lesson; set search_path to lesson;')
+        const blocks = []
+        for (const stmt of splitStatements(l.code)) {
+          const r = await db.query(stmt)
+          if (r.fields && r.fields.length) blocks.push(fmt(r.rows, r.fields))
+        }
+        out = blocks.join('\n\n')
+      } catch (e) { fail('sql ' + l.key, e.message); continue }
+      if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('sql ' + l.key, 'no expected output yet (run with --write)') }
+      else if (l.expected !== out) fail('sql ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+      else console.log('ok sql ', l.key)
+    }
+    await db.close()
+  }
+}
+
+// ---------- run JavaScript examples (node) ----------
+const jsLessons = lessons.filter(l => l.lang === 'js' && l.status === 'published')
+for (const l of jsLessons) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'masar-js-'))
+  const f = path.join(dir, 'main.mjs')
+  fs.writeFileSync(f, l.code)
+  let out = ''
+  try { out = execFileSync(process.execPath, [f], { encoding: 'utf8', timeout: 15000 }) }
+  catch (e) { fail('js ' + l.key, 'exit ' + (e.status ?? 'error') + ': ' + String(e.stderr || e.message).slice(0, 160)); continue }
+  if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('js ' + l.key, 'no expected output yet (run with --write)') }
+  else if (l.expected !== out) fail('js ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+  else console.log('ok js  ', l.key)
+}
+
+// ---------- run Python examples (python3) ----------
+const pyLessons = lessons.filter(l => l.lang === 'python' && l.status === 'published')
+for (const l of pyLessons) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'masar-py-'))
+  const f = path.join(dir, 'main.py')
+  fs.writeFileSync(f, l.code)
+  let out = ''
+  try { out = execFileSync('python3', [f], { encoding: 'utf8', timeout: 60000, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1' } }) }
+  catch (e) { fail('py ' + l.key, 'exit ' + (e.status ?? 'error') + ': ' + String(e.stderr || e.message).slice(0, 160)); continue }
+  if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('py ' + l.key, 'no expected output yet (run with --write)') }
+  else if (l.expected !== out) fail('py ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+  else console.log('ok python', l.key)
+}
+
+// ---------- run Bash examples (plain bash, like a terminal) ----------
+const shLessons = lessons.filter(l => l.lang === 'bash' && l.status === 'published')
+for (const l of shLessons) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'masar-sh-'))
+  const f = path.join(dir, 'main.sh')
+  fs.writeFileSync(f, l.code)
+  let out = ''
+  try { out = execFileSync('bash', [f], { encoding: 'utf8', timeout: 60000, cwd: dir, env: { ...process.env, LC_ALL: 'C.UTF-8' } }) }
+  catch (e) { fail('sh ' + l.key, 'exit ' + (e.status ?? 'error') + ': ' + String(e.stderr || e.message).slice(0, 160)); continue }
+  if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('sh ' + l.key, 'no expected output yet (run with --write)') }
+  else if (l.expected !== out) fail('sh ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+  else console.log('ok bash  ', l.key)
+}
+
+// ---------- run C# examples (dotnet) ----------
+const csLessons = lessons.filter(l => l.lang === 'csharp' && l.status === 'published')
+if (csLessons.length) {
+  let dotnetOk = true
+  try { execFileSync('dotnet', ['--version'], { encoding: 'utf8', timeout: 60000 }) } catch { dotnetOk = false }
+  if (!dotnetOk) fail('csharp', 'no dotnet on this machine: install .NET SDK 9 (dotnet --version) before checking C# lessons')
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'masar-cs-'))
+  if (dotnetOk) fs.writeFileSync(path.join(proj, 'app.csproj'), `
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>
+`)
+  for (const l of csLessons) {
+    if (!dotnetOk) break
+    fs.writeFileSync(path.join(proj, 'Program.cs'), l.code)
+    let out = ''
+    try { out = execFileSync('dotnet', ['run', '--project', proj, '-v', 'q', '--nologo'], { encoding: 'utf8', timeout: 180000 }) }
+    catch (e) { fail('cs ' + l.key, 'exit ' + (e.status ?? 'error') + ': ' + String(e.stderr || e.message).slice(0, 200)); continue }
+    if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('cs ' + l.key, 'no expected output yet (run with --write)') }
+    else if (l.expected !== out) fail('cs ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+    else console.log('ok csharp', l.key)
+  }
+}
+
+// ---------- run TypeScript examples (tsx) ----------
+const tsLessons = lessons.filter(l => l.lang === 'ts' && l.status === 'published')
+const nodePath = process.env.NODE_PATH || path.resolve('node_modules')
+// temp project lives inside the project's node_modules so imports (react, @nestjs/*, jsdom) resolve
+const workBase = path.join(process.cwd(), 'node_modules', '.verify')
+fs.mkdirSync(workBase, { recursive: true })
+const tsconfig = { compilerOptions: { target: 'es2022', module: 'esnext', moduleResolution: 'bundler', experimentalDecorators: true, emitDecoratorMetadata: true, strict: false } }
+for (const l of tsLessons) {
+  const dir = fs.mkdtempSync(path.join(workBase, 'ts-'))
+  const f = path.join(dir, 'main.ts')
+  fs.writeFileSync(f, l.code)
+  fs.writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify(tsconfig))
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ type: 'module' }))
+  let out = ''
+  try { out = execFileSync('npx', ['--yes', 'tsx', f], { encoding: 'utf8', timeout: 90000, cwd: dir, env: { ...process.env, NODE_PATH: nodePath } }) }
+  catch (e) { fail('ts ' + l.key, 'exit ' + (e.status ?? 'error') + ': ' + String(e.stderr || e.message).slice(0, 200)); continue }
+  if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('ts ' + l.key, 'no expected output yet (run with --write)') }
+  else if (l.expected !== out) fail('ts ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+  else console.log('ok ts  ', l.key)
+}
+
+// ---------- run React / TSX examples (tsx + react-dom/server, jsdom available) ----------
+const reactLessons = lessons.filter(l => l.lang === 'react' && l.status === 'published')
+for (const l of reactLessons) {
+  const dir = fs.mkdtempSync(path.join(workBase, 'jsx-'))
+  const f = path.join(dir, 'main.tsx')
+  fs.writeFileSync(f, l.code)
+  fs.writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { ...tsconfig.compilerOptions, jsx: 'react-jsx' } }))
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ type: 'module' }))
+  let out = ''
+  try { out = execFileSync('npx', ['--yes', 'tsx', f], { encoding: 'utf8', timeout: 90000, cwd: dir, env: { ...process.env, NODE_PATH: nodePath } }) }
+  catch (e) { fail('react ' + l.key, 'exit ' + (e.status ?? 'error') + ': ' + String(e.stderr || e.message).slice(0, 200)); continue }
+  if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('react ' + l.key, 'no expected output yet (run with --write)') }
+  else if (l.expected !== out) fail('react ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+  else console.log('ok react', l.key)
+}
+
+// ---------- questions ----------
+const byLesson = new Map(lessons.map(l => [l.key, l]))
+const qids = new Set()
+for (const q of questions) {
+  if (qids.has(q.id)) fail('question ' + q.id, 'duplicate id')
+  qids.add(q.id)
+  const l = byLesson.get(q.lessonKey)
+  if (!l) { fail('question ' + q.id, 'lessonKey not in this part'); continue }
+  if (q.phaseKey !== q.lessonKey.split('/').slice(0, 2).join('/')) fail('question ' + q.id, 'phaseKey must be track/phase')
+  if (!q.prompt || q.prompt.length < 8) fail('question ' + q.id, 'prompt too short')
+  if (!q.why || q.why.length < 8) fail('question ' + q.id, 'why too short')
+  if (!Array.isArray(q.options) || q.options.length !== 4) fail('question ' + q.id, 'needs exactly 4 options')
+  else if (new Set(q.options).size !== 4) fail('question ' + q.id, 'options must be unique')
+  if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) fail('question ' + q.id, 'correctIndex 0..3')
+  if (q.kind === 'output' && l.expected && q.options[q.correctIndex] !== l.expected.replace(/\n+$/, '')) fail('question ' + q.id, 'output answer must equal the lesson recorded output')
+}
+for (const l of lessons) {
+  const n = questions.filter(q => q.lessonKey === l.key).length
+  if (n !== 3) fail('lesson ' + l.key, 'needs exactly 3 questions (has ' + n + ')')
+}
+
+const drafts = lessons.filter(l => l.status === 'draft')
+if (drafts.length) console.log('\n' + drafts.length + ' drafts skipped: not re-runnable here (' + drafts.map(l => l.key).join(', ') + ')')
+if (write) { fs.writeFileSync(file, JSON.stringify(part, null, 1) + '\n'); console.log('written back:', file) }
+console.log('\n' + sources.length + ' sources, ' + itemByKey.size + ' topics, ' + lessons.length + ' lessons, ' + questions.length + ' questions, ' + bad + ' problems')
+process.exit(bad ? 1 : 0)

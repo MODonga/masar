@@ -1,0 +1,610 @@
+[
+ {
+  "title": "DevOps Engineering",
+  "goal": "تكون DevOps Engineer قادرًا على تجهيز البنية التحتية، وأتمتة بناء التطبيقات واختبارها ونشرها ومراقبتها.",
+  "duration": "9–12 شهرًا",
+  "phases": [
+   [
+    1,
+    "Computer Systems Fundamentals"
+   ],
+   [
+    2,
+    "Linux Administration"
+   ],
+   [
+    3,
+    "Networking Fundamentals"
+   ],
+   [
+    4,
+    "Bash & Python Automation"
+   ],
+   [
+    5,
+    "Git & Git Workflows"
+   ],
+   [
+    6,
+    "Docker & Containerization"
+   ],
+   [
+    7,
+    "CI/CD – GitHub Actions / Jenkins"
+   ],
+   [
+    8,
+    "Cloud Engineering – AWS"
+   ],
+   [
+    9,
+    "Infrastructure as Code – Terraform"
+   ],
+   [
+    10,
+    "Kubernetes & Container Orchestration"
+   ],
+   [
+    11,
+    "Monitoring & Observability"
+   ],
+   [
+    12,
+    "Production Infrastructure & DevSecOps"
+   ]
+  ],
+  "tools": [
+   "Linux, Bash, Python",
+   "Git, GitHub Actions",
+   "Docker, Kubernetes",
+   "AWS",
+   "Terraform, Ansible",
+   "Prometheus, Grafana",
+   "Nginx"
+  ],
+  "projects": [
+   "Linux Server Automation",
+   "Dockerized Application",
+   "Automated CI/CD Pipeline",
+   "Infrastructure as Code",
+   "Kubernetes Deployment",
+   "Production-Ready Cloud Infrastructure"
+  ],
+  "mastery": "تقدر تنقل تطبيقًا من جهاز المطور إلى بيئة إنتاج، وتدير البنية التحتية والنشر والمراقبة والاستعادة من الأعطال.",
+  "notes": []
+ },
+ {
+  "title": "Penetration Testing & Cybersecurity",
+  "goal": "تكون Penetration Tester قادرًا على تقييم أمن الأنظمة والشبكات والتطبيقات، واكتشاف الثغرات وإثبات أثرها وإعداد تقارير احترافية.",
+  "duration": "12–18 شهرًا",
+  "phases": [
+   [
+    1,
+    "Computer Science & Operating Systems"
+   ],
+   [
+    2,
+    "Networking Fundamentals"
+   ],
+   [
+    3,
+    "Linux & Windows Administration"
+   ],
+   [
+    4,
+    "Python, Bash & Scripting"
+   ],
+   [
+    5,
+    "Security Fundamentals & Cryptography"
+   ],
+   [
+    6,
+    "Reconnaissance & Asset Discovery"
+   ],
+   [
+    7,
+    "Web Application Security"
+   ],
+   [
+    8,
+    "API Security Testing"
+   ],
+   [
+    9,
+    "Network Penetration Testing"
+   ],
+   [
+    10,
+    "Active Directory Security"
+   ],
+   [
+    11,
+    "Vulnerability Assessment & Exploitation"
+   ],
+   [
+    12,
+    "Reporting, Remediation & Professional Assessment"
+   ]
+  ],
+  "tools": [
+   "Kali Linux",
+   "Burp Suite",
+   "Nmap",
+   "Wireshark",
+   "OWASP ZAP",
+   "Metasploit",
+   "Python",
+   "BloodHound",
+   "Nessus أو بدائله"
+  ],
+  "projects": [
+   "بناء مختبر أمني محلي",
+   "تقييم تطبيق ويب تدريبي",
+   "اختبار API داخل بيئة مصرح بها",
+   "تقييم شبكة افتراضية",
+   "تحليل ثغرات وتقديم تقارير",
+   "تنفيذ Pentest متكامل داخل مختبر تدريبي"
+  ],
+  "mastery": "تقدر تنفذ Security Assessment من تحديد النطاق وحتى التقرير النهائي وإعادة الاختبار بعد الإصلاح.",
+  "notes": []
+ },
+ {
+  "title": "Mobile Application Development",
+  "goal": "تكون Mobile Application Developer قادرًا على بناء تطبيقات Android وiOS احترافية ونشرها وصيانتها.",
+  "duration": "9–12 شهرًا",
+  "phases": [
+   [
+    1,
+    "Programming & Mobile Fundamentals"
+   ],
+   [
+    2,
+    "Dart & Flutter Fundamentals"
+   ],
+   [
+    3,
+    "Widgets & UI Development"
+   ],
+   [
+    4,
+    "Navigation & State Management"
+   ],
+   [
+    5,
+    "API Integration"
+   ],
+   [
+    6,
+    "Local Storage & Databases"
+   ],
+   [
+    7,
+    "Authentication & Security"
+   ],
+   [
+    8,
+    "Advanced Architecture & Clean Code"
+   ],
+   [
+    9,
+    "Native Features & Device Integration"
+   ],
+   [
+    10,
+    "Testing & Performance"
+   ],
+   [
+    11,
+    "Firebase & Push Notifications"
+   ],
+   [
+    12,
+    "Deployment & App Store Publishing"
+   ]
+  ],
+  "tools": [],
+  "projects": [
+   "Notes Application",
+   "Task Management App",
+   "E-commerce Mobile App",
+   "Chat Application",
+   "Location-Based Application",
+   "تطبيق متكامل متصل بـ Backend API"
+  ],
+  "mastery": "تقدر تبني تطبيقًا متكاملًا يعمل على Android وiOS، مع إدارة الحالة والبيانات والأمان والاختبارات والنشر.",
+  "notes": [
+   "Dart",
+   "Flutter",
+   "Android SDK",
+   "iOS Fundamentals",
+   "REST APIs",
+   "SQLite / Hive",
+   "Firebase",
+   "Riverpod أو Bloc",
+   "Git"
+  ]
+ },
+ {
+  "title": "Data Engineering",
+  "goal": "تكون Data Engineer قادرًا على بناء أنظمة نقل وتجهيز وتخزين ومعالجة البيانات على نطاق واسع.",
+  "duration": "10–14 شهرًا",
+  "phases": [
+   [
+    1,
+    "Computer Science & Data Fundamentals"
+   ],
+   [
+    2,
+    "Python Programming"
+   ],
+   [
+    3,
+    "Advanced SQL"
+   ],
+   [
+    4,
+    "Relational & NoSQL Databases"
+   ],
+   [
+    5,
+    "Data Modeling & Warehousing"
+   ],
+   [
+    6,
+    "ETL & ELT Pipelines"
+   ],
+   [
+    7,
+    "Data Processing with Pandas"
+   ],
+   [
+    8,
+    "Apache Spark & PySpark"
+   ],
+   [
+    9,
+    "Workflow Orchestration – Airflow"
+   ],
+   [
+    10,
+    "Streaming – Kafka"
+   ],
+   [
+    11,
+    "Cloud Data Engineering"
+   ],
+   [
+    12,
+    "Data Quality, Governance & Production Pipelines"
+   ]
+  ],
+  "tools": [
+   "Python",
+   "SQL",
+   "PostgreSQL",
+   "MongoDB",
+   "Apache Spark",
+   "Apache Airflow",
+   "Apache Kafka",
+   "dbt",
+   "AWS / GCP",
+   "Docker"
+  ],
+  "projects": [
+   "Data Cleaning Pipeline",
+   "Automated ETL System",
+   "Data Warehouse",
+   "Batch Processing System",
+   "Real-Time Streaming Pipeline",
+   "Cloud Data Platform"
+  ],
+  "mastery": "تقدر تصمم Data Pipeline موثوقة، تتعامل مع بيانات كبيرة، وتضمن جودتها وتراقب أداءها وتستعيدها عند الفشل.",
+  "notes": []
+ },
+ {
+  "title": "QA Automation Engineering",
+  "goal": "تكون QA Automation Engineer قادرًا على تصميم وتنفيذ أنظمة اختبار آلية تغطي التطبيقات والواجهات وواجهات API.",
+  "duration": "7–10 أشهر",
+  "phases": [
+   [
+    1,
+    "Software Development Lifecycle"
+   ],
+   [
+    2,
+    "Software Testing Fundamentals"
+   ],
+   [
+    3,
+    "Test Design Techniques"
+   ],
+   [
+    4,
+    "Programming for Test Automation"
+   ],
+   [
+    5,
+    "Web Testing Fundamentals"
+   ],
+   [
+    6,
+    "Playwright & Browser Automation"
+   ],
+   [
+    7,
+    "API Automation Testing"
+   ],
+   [
+    8,
+    "Database Testing"
+   ],
+   [
+    9,
+    "Mobile Testing Fundamentals"
+   ],
+   [
+    10,
+    "Performance & Load Testing"
+   ],
+   [
+    11,
+    "CI/CD Test Automation"
+   ],
+   [
+    12,
+    "Test Architecture & Quality Engineering"
+   ]
+  ],
+  "tools": [
+   "JavaScript / TypeScript",
+   "Playwright",
+   "Selenium",
+   "Postman",
+   "Newman",
+   "REST Assured",
+   "JMeter أو k6",
+   "GitHub Actions",
+   "PHPUnit لفهم اختبار Backend"
+  ],
+  "projects": [
+   "Automated Login Testing",
+   "E-commerce E2E Testing",
+   "REST API Testing Framework",
+   "Database Testing Suite",
+   "Performance Testing",
+   "Complete Automation Framework"
+  ],
+  "mastery": "تقدر تبني Testing Framework قابل لإعادة الاستخدام، وتدمجه مع CI/CD، وتقدم تقارير موثوقة عن جودة التطبيق.",
+  "notes": []
+ },
+ {
+  "title": "Desktop Application Development",
+  "goal": "تكون Desktop Application Developer قادرًا على بناء برامج سطح مكتب احترافية تعمل على Windows وLinux وmacOS.",
+  "duration": "8–11 شهرًا",
+  "phases": [
+   [
+    1,
+    "Programming & Desktop Fundamentals"
+   ],
+   [
+    2,
+    "JavaScript & TypeScript"
+   ],
+   [
+    3,
+    "HTML, CSS & Advanced UI"
+   ],
+   [
+    4,
+    "React Advanced"
+   ],
+   [
+    5,
+    "Desktop Architecture & Electron"
+   ],
+   [
+    6,
+    "Tauri & Rust Fundamentals"
+   ],
+   [
+    7,
+    "Filesystem & OS Integration"
+   ],
+   [
+    8,
+    "Local Databases – SQLite"
+   ],
+   [
+    9,
+    "IPC & Process Management"
+   ],
+   [
+    10,
+    "Application Security"
+   ],
+   [
+    11,
+    "Testing, Packaging & Auto Updates"
+   ],
+   [
+    12,
+    "Production Desktop Applications"
+   ]
+  ],
+  "tools": [
+   "JavaScript / TypeScript",
+   "React",
+   "Electron",
+   "Tauri",
+   "Rust Fundamentals",
+   "SQLite",
+   "Node.js",
+   "Git",
+   "NSIS / Application Packaging"
+  ],
+  "projects": [
+   "Desktop Notes Application",
+   "File Management Tool",
+   "Offline Inventory System",
+   "Desktop Database Manager",
+   "Cross-Platform Business Application",
+   "Professional Offline-First Desktop System"
+  ],
+  "mastery": "تقدر تحول تطبيقًا إلى برنامج Desktop متكامل، مع قواعد بيانات محلية، وصلاحيات الملفات، وتثبيت وتحديث آمنين.",
+  "notes": []
+ },
+ {
+  "title": "Game Development Engineering",
+  "goal": "تكون Game Developer قادرًا على تصميم وبرمجة ألعاب 2D و3D وإدارة دورة تطوير اللعبة حتى إصدارها.",
+  "duration": "12–18 شهرًا",
+  "phases": [
+   [
+    1,
+    "Programming Fundamentals"
+   ],
+   [
+    2,
+    "Mathematics for Game Development"
+   ],
+   [
+    3,
+    "Physics for Games"
+   ],
+   [
+    4,
+    "C# Programming"
+   ],
+   [
+    5,
+    "Game Engine Fundamentals"
+   ],
+   [
+    6,
+    "2D Game Development"
+   ],
+   [
+    7,
+    "3D Game Development"
+   ],
+   [
+    8,
+    "Game Physics & Animation"
+   ],
+   [
+    9,
+    "AI for Games"
+   ],
+   [
+    10,
+    "Game Architecture & Design Patterns"
+   ],
+   [
+    11,
+    "Multiplayer & Networking"
+   ],
+   [
+    12,
+    "Optimization, Publishing & Monetization"
+   ]
+  ],
+  "tools": [
+   "C#",
+   "Unity",
+   "Godot كبديل ومحرك إضافي",
+   "Blender",
+   "Git",
+   "Shader Fundamentals",
+   "Game Physics",
+   "Multiplayer Networking"
+  ],
+  "projects": [
+   "2D Platformer",
+   "Puzzle Game",
+   "3D Adventure Game",
+   "AI Enemy System",
+   "Multiplayer Prototype",
+   "لعبة متكاملة قابلة للنشر"
+  ],
+  "mastery": "تقدر تبني لعبة متكاملة، وتتعامل مع الرسوميات والفيزياء والذكاء الاصطناعي والأداء والنشر.",
+  "notes": []
+ },
+ {
+  "title": "Odoo ERP Development & Business Systems",
+  "goal": "تكون Odoo Developer قادرًا على تحليل احتياجات الشركات، وتخصيص وتطوير أنظمة ERP وربطها بالأنظمة الخارجية.",
+  "duration": "9–12 شهرًا",
+  "phases": [
+   [
+    1,
+    "Business Processes & ERP Fundamentals"
+   ],
+   [
+    2,
+    "Python Programming"
+   ],
+   [
+    3,
+    "PostgreSQL & SQL"
+   ],
+   [
+    4,
+    "Odoo Architecture"
+   ],
+   [
+    5,
+    "Odoo ORM & Models"
+   ],
+   [
+    6,
+    "Views, XML & UI Customization"
+   ],
+   [
+    7,
+    "Security & Access Rights"
+   ],
+   [
+    8,
+    "Business Logic & Workflows"
+   ],
+   [
+    9,
+    "Sales, Purchase & Inventory Modules"
+   ],
+   [
+    10,
+    "Accounting & HR Fundamentals"
+   ],
+   [
+    11,
+    "Odoo API & Integrations"
+   ],
+   [
+    12,
+    "Custom Modules, Testing & Deployment"
+   ]
+  ],
+  "tools": [
+   "Python",
+   "PostgreSQL",
+   "Odoo Framework",
+   "XML",
+   "ORM",
+   "QWeb",
+   "JavaScript / OWL",
+   "REST API / XML-RPC / JSON-RPC بحسب الإصدار",
+   "Linux",
+   "Docker",
+   "Git"
+  ],
+  "projects": [
+   "Custom CRM Module",
+   "Inventory Management Customization",
+   "Sales & Purchase Management",
+   "HR Management Module",
+   "Accounting Integration",
+   "Complete Business ERP Solution"
+  ],
+  "mastery": "تقدر تحلل عملية تجارية لشركة، وتحولها إلى Modules داخل Odoo، وتطورها وتختبرها وتنشرها وتدعمها.",
+  "notes": []
+ }
+]

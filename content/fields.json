@@ -1,0 +1,8152 @@
+[
+ {
+  "title": "DevOps Engineering",
+  "goal": "تكون DevOps Engineer قادرًا على تجهيز البنية التحتية، وأتمتة بناء التطبيقات واختبارها ونشرها ومراقبتها.",
+  "duration": "9–12 شهرًا",
+  "phases": [
+   [
+    1,
+    "Computer Systems Fundamentals"
+   ],
+   [
+    2,
+    "Linux Administration"
+   ],
+   [
+    3,
+    "Networking Fundamentals"
+   ],
+   [
+    4,
+    "Bash & Python Automation"
+   ],
+   [
+    5,
+    "Git & Git Workflows"
+   ],
+   [
+    6,
+    "Docker & Containerization"
+   ],
+   [
+    7,
+    "CI/CD – GitHub Actions / Jenkins"
+   ],
+   [
+    8,
+    "Cloud Engineering – AWS"
+   ],
+   [
+    9,
+    "Infrastructure as Code – Terraform"
+   ],
+   [
+    10,
+    "Kubernetes & Container Orchestration"
+   ],
+   [
+    11,
+    "Monitoring & Observability"
+   ],
+   [
+    12,
+    "Production Infrastructure & DevSecOps"
+   ]
+  ],
+  "tools": [
+   "Linux, Bash, Python",
+   "Git, GitHub Actions",
+   "Docker, Kubernetes",
+   "AWS",
+   "Terraform, Ansible",
+   "Prometheus, Grafana",
+   "Nginx"
+  ],
+  "projects": [
+   "Linux Server Automation",
+   "Dockerized Application",
+   "Automated CI/CD Pipeline",
+   "Infrastructure as Code",
+   "Kubernetes Deployment",
+   "Production-Ready Cloud Infrastructure"
+  ],
+  "mastery": "تقدر تنقل تطبيقًا من جهاز المطور إلى بيئة إنتاج، وتدير البنية التحتية والنشر والمراقبة والاستعادة من الأعطال.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Computer Systems Fundamentals",
+      "items": [
+       {
+        "name": "CPU, Registers & Instruction Cycle",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Processes & Address Space",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Threads & Context Switching",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Virtual Memory & Paging",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "CPU Scheduling Policies",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "File Systems & Inodes",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "I/O Devices & Interrupts",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "System Calls (syscall ABI)",
+        "source": "cf-syscalls"
+       },
+       {
+        "name": "Kernel Space vs User Space",
+        "source": "cf-syscalls"
+       },
+       {
+        "name": "Signals & Process Control",
+        "source": "cf-signal"
+       },
+       {
+        "name": "File Descriptors & /proc",
+        "source": "cf-proc"
+       },
+       {
+        "name": "Page Cache & Buffered I/O",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Cgroups & Resource Limits",
+        "source": "cf-cgroups"
+       },
+       {
+        "name": "Namespaces & Isolation",
+        "source": "cf-namespaces"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Linux Administration",
+      "items": [
+       {
+        "name": "Filesystem Hierarchy Standard",
+        "source": "lnx-hier"
+       },
+       {
+        "name": "File Permissions & chmod",
+        "source": "lnx-chmod"
+       },
+       {
+        "name": "Process Inspection with ps",
+        "source": "lnx-ps"
+       },
+       {
+        "name": "systemd Units & Service Files",
+        "source": "lnx-systemd-service"
+       },
+       {
+        "name": "Service Control with systemctl",
+        "source": "lnx-systemctl"
+       },
+       {
+        "name": "Logs with journalctl",
+        "source": "lnx-journalctl"
+       },
+       {
+        "name": "Scheduled Jobs with cron",
+        "source": "lnx-crontab"
+       },
+       {
+        "name": "Mounts & /etc/fstab",
+        "source": "lnx-fstab"
+       },
+       {
+        "name": "Remote Access with SSH",
+        "source": "lnx-ssh"
+       },
+       {
+        "name": "Archives with tar",
+        "source": "lnx-tar"
+       },
+       {
+        "name": "File Copy & Attribute Preservation",
+        "source": "lnx-cp"
+       },
+       {
+        "name": "Sockets & Connections with ss",
+        "source": "lnx-ss"
+       },
+       {
+        "name": "Kernel Parameters & sysctl",
+        "source": "lnx-kernel-admin"
+       },
+       {
+        "name": "Storage & Filesystem Administration",
+        "source": "lnx-kernel-admin"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Networking Fundamentals",
+      "items": [
+       {
+        "name": "TCP/IP Model & Encapsulation",
+        "source": "net-rfc791"
+       },
+       {
+        "name": "IPv4 Header & Addressing",
+        "source": "net-rfc791"
+       },
+       {
+        "name": "IPv4 Subnets & Masks",
+        "source": "net-rfc791"
+       },
+       {
+        "name": "IPv6 Addressing & Headers",
+        "source": "net-rfc8200"
+       },
+       {
+        "name": "UDP Datagrams",
+        "source": "net-rfc768"
+       },
+       {
+        "name": "TCP Connection Lifecycle",
+        "source": "net-tcp"
+       },
+       {
+        "name": "TCP Flow & Congestion Control",
+        "source": "net-tcp"
+       },
+       {
+        "name": "Ports & Socket Addresses",
+        "source": "net-ip"
+       },
+       {
+        "name": "DNS Resolution",
+        "source": "net-rfc1035"
+       },
+       {
+        "name": "HTTP Request & Response Semantics",
+        "source": "net-rfc9110"
+       },
+       {
+        "name": "TLS Handshake & Certificates",
+        "source": "net-rfc8446"
+       },
+       {
+        "name": "Routing & Packet Forwarding",
+        "source": "net-kernel"
+       },
+       {
+        "name": "NAT & Connection Tracking",
+        "source": "net-kernel"
+       },
+       {
+        "name": "Network Debugging with ss",
+        "source": "lnx-ss"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Bash & Python Automation",
+      "items": [
+       {
+        "name": "Bash Shell Grammar & Expansion",
+        "source": "bash-man"
+       },
+       {
+        "name": "Variables & Parameter Expansion",
+        "source": "bash-man"
+       },
+       {
+        "name": "Conditionals & Test Expressions",
+        "source": "bash-man"
+       },
+       {
+        "name": "Loops & Control Flow",
+        "source": "bash-man"
+       },
+       {
+        "name": "Functions & Exit Codes",
+        "source": "bash-man"
+       },
+       {
+        "name": "Pipelines & Redirection",
+        "source": "bash-man"
+       },
+       {
+        "name": "Process Substitution & Job Control",
+        "source": "bash-man"
+       },
+       {
+        "name": "Text Search with grep",
+        "source": "lnx-grep"
+       },
+       {
+        "name": "Stream Editing with sed",
+        "source": "lnx-sed"
+       },
+       {
+        "name": "Field Processing with awk",
+        "source": "posix-awk"
+       },
+       {
+        "name": "File Search with find",
+        "source": "lnx-find"
+       },
+       {
+        "name": "Batch Execution with xargs",
+        "source": "lnx-xargs"
+       },
+       {
+        "name": "Python Scripting Basics",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Python Standard Library for Automation",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Error Handling in Python",
+        "source": "py-tutorial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Git & Git Workflows",
+      "items": [
+       {
+        "name": "Git Object Model",
+        "source": "git-book"
+       },
+       {
+        "name": "Commits, Trees & Refs",
+        "source": "git-book"
+       },
+       {
+        "name": "Branching & Merging",
+        "source": "git-branches"
+       },
+       {
+        "name": "Rebase vs Merge",
+        "source": "git-book"
+       },
+       {
+        "name": "Remotes & Tracking Branches",
+        "source": "git-book"
+       },
+       {
+        "name": "Tags & Releases",
+        "source": "git-ref"
+       },
+       {
+        "name": "Distributed Workflows",
+        "source": "git-distributed"
+       },
+       {
+        "name": "Fork & Pull Request Flow",
+        "source": "git-distributed"
+       },
+       {
+        "name": "Merge Conflict Resolution",
+        "source": "git-book"
+       },
+       {
+        "name": "Interactive Staging",
+        "source": "git-ref"
+       },
+       {
+        "name": "Git Hooks",
+        "source": "git-ref"
+       },
+       {
+        "name": "Commit History Hygiene",
+        "source": "git-book"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Docker & Containerization",
+      "items": [
+       {
+        "name": "Images vs Containers",
+        "source": "docker-start"
+       },
+       {
+        "name": "Dockerfile Instructions",
+        "source": "docker-dockerfile"
+       },
+       {
+        "name": "Multi-Stage Builds",
+        "source": "docker-build"
+       },
+       {
+        "name": "Build Context & Layer Cache",
+        "source": "docker-build"
+       },
+       {
+        "name": "Image Layers & Registries",
+        "source": "docker-storage"
+       },
+       {
+        "name": "Container Lifecycle & docker run",
+        "source": "docker-run"
+       },
+       {
+        "name": "Volumes & Bind Mounts",
+        "source": "docker-storage"
+       },
+       {
+        "name": "Container Networking",
+        "source": "docker-network"
+       },
+       {
+        "name": "Port Publishing",
+        "source": "docker-network"
+       },
+       {
+        "name": "Compose Services",
+        "source": "docker-compose"
+       },
+       {
+        "name": "Compose Networks & Volumes",
+        "source": "docker-compose"
+       },
+       {
+        "name": "Linux Namespaces in Containers",
+        "source": "cf-namespaces"
+       },
+       {
+        "name": "Cgroup Limits in Containers",
+        "source": "cf-cgroups"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "CI/CD – GitHub Actions / Jenkins",
+      "items": [
+       {
+        "name": "CI vs CD Pipeline Stages",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Workflow File Anatomy",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Triggers & Events",
+        "source": "gh-events"
+       },
+       {
+        "name": "Jobs, Steps & Runners",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Matrix Builds",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Dependency Caching",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Secrets & Environment Variables",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Artifacts & Test Reports",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Jenkinsfile & Declarative Pipeline",
+        "source": "jenkins-pipeline"
+       },
+       {
+        "name": "Pipeline Stages & Agents",
+        "source": "jenkins-pipeline"
+       },
+       {
+        "name": "Build Gates & Promotion",
+        "source": "jenkins-pipeline"
+       },
+       {
+        "name": "Environments & Deployment Approvals",
+        "source": "gh-workflow-syntax"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Cloud Engineering – AWS",
+      "items": [
+       {
+        "name": "Regions & Availability Zones",
+        "source": "aws-home"
+       },
+       {
+        "name": "IAM Users, Roles & Policies",
+        "source": "aws-iam"
+       },
+       {
+        "name": "VPC, Subnets & Route Tables",
+        "source": "aws-vpc"
+       },
+       {
+        "name": "Security Groups & Network ACLs",
+        "source": "aws-vpc"
+       },
+       {
+        "name": "EC2 Instances & AMIs",
+        "source": "aws-ec2"
+       },
+       {
+        "name": "EBS Volumes & Snapshots",
+        "source": "aws-ec2"
+       },
+       {
+        "name": "Elastic IP Addressing",
+        "source": "aws-ec2"
+       },
+       {
+        "name": "S3 Buckets & Policies",
+        "source": "aws-s3"
+       },
+       {
+        "name": "S3 Versioning & Lifecycle",
+        "source": "aws-s3"
+       },
+       {
+        "name": "Access Keys & Least Privilege",
+        "source": "aws-iam"
+       },
+       {
+        "name": "Cost Awareness & Billing",
+        "source": "aws-home"
+       },
+       {
+        "name": "Well-Architected Principles",
+        "source": "aws-home"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Infrastructure as Code – Terraform",
+      "items": [
+       {
+        "name": "Declarative IaC Concepts",
+        "source": "tf-intro"
+       },
+       {
+        "name": "Providers & Resources",
+        "source": "tf-lang"
+       },
+       {
+        "name": "Variables, Locals & Outputs",
+        "source": "tf-lang"
+       },
+       {
+        "name": "Modules & Reuse",
+        "source": "tf-lang"
+       },
+       {
+        "name": "Plan and Apply Workflow",
+        "source": "tf-docs"
+       },
+       {
+        "name": "State File & Locking",
+        "source": "tf-state"
+       },
+       {
+        "name": "Remote State Backends",
+        "source": "tf-state"
+       },
+       {
+        "name": "Resource Dependencies",
+        "source": "tf-lang"
+       },
+       {
+        "name": "Provisioners & cloud-init",
+        "source": "tf-lang"
+       },
+       {
+        "name": "Drift Detection & Import",
+        "source": "tf-state"
+       },
+       {
+        "name": "Workspaces & Environments",
+        "source": "tf-state"
+       },
+       {
+        "name": "Sensitive Values & Secrets",
+        "source": "tf-lang"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Kubernetes & Container Orchestration",
+      "items": [
+       {
+        "name": "Cluster Architecture",
+        "source": "k8s-overview"
+       },
+       {
+        "name": "Pods & Containers",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "Deployments & ReplicaSets",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "StatefulSets & DaemonSets",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "Services & ClusterIP",
+        "source": "k8s-service"
+       },
+       {
+        "name": "NodePort & LoadBalancer",
+        "source": "k8s-service"
+       },
+       {
+        "name": "Service Discovery & DNS",
+        "source": "k8s-service"
+       },
+       {
+        "name": "ConfigMaps & Secrets",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "Resource Requests & Limits",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "Rolling Updates & Rollbacks",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "Jobs & CronJobs",
+        "source": "k8s-workloads"
+       },
+       {
+        "name": "kubectl Workflow",
+        "source": "k8s-home"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Monitoring & Observability",
+      "items": [
+       {
+        "name": "Metrics, Logs & Traces",
+        "source": "prom-overview"
+       },
+       {
+        "name": "Prometheus Data Model",
+        "source": "prom-overview"
+       },
+       {
+        "name": "Metric Types",
+        "source": "prom-metrics"
+       },
+       {
+        "name": "PromQL Selectors",
+        "source": "prom-query"
+       },
+       {
+        "name": "PromQL Aggregation & rate()",
+        "source": "prom-query"
+       },
+       {
+        "name": "Scraping & Exporters",
+        "source": "prom-first"
+       },
+       {
+        "name": "Instrumentation with Client Libraries",
+        "source": "prom-first"
+       },
+       {
+        "name": "Grafana Data Sources",
+        "source": "grafana-docs"
+       },
+       {
+        "name": "Dashboards & Panels",
+        "source": "grafana-dash"
+       },
+       {
+        "name": "Grafana Alerting",
+        "source": "grafana-dash"
+       },
+       {
+        "name": "Log Aggregation with journald",
+        "source": "lnx-journalctl"
+       },
+       {
+        "name": "Health Endpoints & Probes",
+        "source": "k8s-workloads"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Production Infrastructure & DevSecOps",
+      "items": [
+       {
+        "name": "Nginx as Reverse Proxy",
+        "source": "nginx-beginner"
+       },
+       {
+        "name": "Nginx Configuration Blocks",
+        "source": "nginx-docs"
+       },
+       {
+        "name": "TLS Termination",
+        "source": "nginx-docs"
+       },
+       {
+        "name": "Static Files & Caching",
+        "source": "nginx-docs"
+       },
+       {
+        "name": "Upstream Load Balancing",
+        "source": "nginx-docs"
+       },
+       {
+        "name": "Ansible Inventory & Modules",
+        "source": "ansible-docs"
+       },
+       {
+        "name": "Playbooks & Tasks",
+        "source": "ansible-playbooks"
+       },
+       {
+        "name": "Idempotency & Handlers",
+        "source": "ansible-playbooks"
+       },
+       {
+        "name": "Roles & Reuse",
+        "source": "ansible-docs"
+       },
+       {
+        "name": "Server Hardening & Least Privilege",
+        "source": "lnx-kernel-admin"
+       },
+       {
+        "name": "Secrets in Deployment Pipelines",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Backup, Restore & Runbooks",
+        "source": "lnx-kernel-admin"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Penetration Testing & Cybersecurity",
+  "goal": "تكون Penetration Tester قادرًا على تقييم أمن الأنظمة والشبكات والتطبيقات، واكتشاف الثغرات وإثبات أثرها وإعداد تقارير احترافية.",
+  "duration": "12–18 شهرًا",
+  "phases": [
+   [
+    1,
+    "Computer Science & Operating Systems"
+   ],
+   [
+    2,
+    "Networking Fundamentals"
+   ],
+   [
+    3,
+    "Linux & Windows Administration"
+   ],
+   [
+    4,
+    "Python, Bash & Scripting"
+   ],
+   [
+    5,
+    "Security Fundamentals & Cryptography"
+   ],
+   [
+    6,
+    "Reconnaissance & Asset Discovery"
+   ],
+   [
+    7,
+    "Web Application Security"
+   ],
+   [
+    8,
+    "API Security Testing"
+   ],
+   [
+    9,
+    "Network Penetration Testing"
+   ],
+   [
+    10,
+    "Active Directory Security"
+   ],
+   [
+    11,
+    "Vulnerability Assessment & Exploitation"
+   ],
+   [
+    12,
+    "Reporting, Remediation & Professional Assessment"
+   ]
+  ],
+  "tools": [
+   "Kali Linux",
+   "Burp Suite",
+   "Nmap",
+   "Wireshark",
+   "OWASP ZAP",
+   "Metasploit",
+   "Python",
+   "BloodHound",
+   "Nessus أو بدائله"
+  ],
+  "projects": [
+   "بناء مختبر أمني محلي",
+   "تقييم تطبيق ويب تدريبي"
+  ],
+  "mastery": "تقدر تقيّم نظام أو تطبيق، توثّق الثغرات بأدلة قابلة للتكرار، و تسلّم تقرير فيه أولويات إصلاح واضحة.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Computer Science & Operating Systems",
+      "items": [
+       {
+        "name": "CPU, Memory & Processes",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Virtual Memory & Paging",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "System Calls",
+        "source": "cf-syscalls"
+       },
+       {
+        "name": "Kernel Space vs User Space",
+        "source": "cf-syscalls"
+       },
+       {
+        "name": "File Systems & Inodes",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Signals & Process Control",
+        "source": "cf-signal"
+       },
+       {
+        "name": "Linux Boot Process",
+        "source": "lnx-kernel-admin"
+       },
+       {
+        "name": "Cgroups & Resource Limits",
+        "source": "cf-cgroups"
+       },
+       {
+        "name": "Namespaces & Isolation",
+        "source": "cf-namespaces"
+       },
+       {
+        "name": "Windows Management with PowerShell",
+        "source": "pt-powershell"
+       },
+       {
+        "name": "Binary Formats & Memory Layout",
+        "source": "cf-ostep"
+       },
+       {
+        "name": "Process Permissions & setuid",
+        "source": "lnx-chmod"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Networking Fundamentals",
+      "items": [
+       {
+        "name": "TCP/IP Stack & Encapsulation",
+        "source": "net-rfc791"
+       },
+       {
+        "name": "IPv4 Addressing",
+        "source": "net-rfc791"
+       },
+       {
+        "name": "IPv6 Addressing",
+        "source": "net-rfc8200"
+       },
+       {
+        "name": "UDP Datagrams",
+        "source": "net-rfc768"
+       },
+       {
+        "name": "TCP Handshake & States",
+        "source": "net-tcp"
+       },
+       {
+        "name": "Ports & Sockets",
+        "source": "net-ip"
+       },
+       {
+        "name": "DNS & Name Resolution",
+        "source": "net-rfc1035"
+       },
+       {
+        "name": "HTTP Semantics",
+        "source": "net-rfc9110"
+       },
+       {
+        "name": "TLS Handshake & Certificates",
+        "source": "net-rfc8446"
+       },
+       {
+        "name": "Routing & Forwarding",
+        "source": "net-kernel"
+       },
+       {
+        "name": "NAT & Connection Tracking",
+        "source": "net-kernel"
+       },
+       {
+        "name": "Packet Capture & Analysis",
+        "source": "pt-wireshark"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Linux & Windows Administration",
+      "items": [
+       {
+        "name": "Users & Groups",
+        "source": "lnx-chmod"
+       },
+       {
+        "name": "File Permissions & Ownership",
+        "source": "lnx-chmod"
+       },
+       {
+        "name": "Service Management",
+        "source": "lnx-systemctl"
+       },
+       {
+        "name": "Logs & Auditing",
+        "source": "lnx-journalctl"
+       },
+       {
+        "name": "SSH Hardening",
+        "source": "lnx-ssh"
+       },
+       {
+        "name": "Kernel Parameters & sysctl",
+        "source": "lnx-kernel-admin"
+       },
+       {
+        "name": "PowerShell Basics",
+        "source": "pt-powershell"
+       },
+       {
+        "name": "Windows Services & Scheduled Tasks",
+        "source": "pt-powershell"
+       },
+       {
+        "name": "Active Directory Basics",
+        "source": "pt-ad-ds"
+       },
+       {
+        "name": "Group Policy Basics",
+        "source": "pt-ad-ds"
+       },
+       {
+        "name": "Hardening Checklists",
+        "source": "lnx-kernel-admin"
+       },
+       {
+        "name": "Connection Inspection with ss",
+        "source": "lnx-ss"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Python, Bash & Scripting",
+      "items": [
+       {
+        "name": "Bash Variables & Expansions",
+        "source": "bash-man"
+       },
+       {
+        "name": "Bash Loops & Conditionals",
+        "source": "bash-man"
+       },
+       {
+        "name": "Text Processing with grep & sed",
+        "source": "lnx-grep"
+       },
+       {
+        "name": "Field Processing with awk",
+        "source": "posix-awk"
+       },
+       {
+        "name": "Python Variables & Types",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Python Functions & Modules",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Python File Handling",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Python sockets",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Python hashlib",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Python ssl & TLS",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Python base64 & Encoding",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Python subprocess",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Python argparse for Tools",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Error Handling in Scripts",
+        "source": "py-tutorial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Security Fundamentals & Cryptography",
+      "items": [
+       {
+        "name": "CIA Triad",
+        "source": "pt-asvs"
+       },
+       {
+        "name": "Threat Modeling",
+        "source": "pt-attack"
+       },
+       {
+        "name": "Symmetric Encryption (AES)",
+        "source": "pt-fips197"
+       },
+       {
+        "name": "Hashing & Password Storage",
+        "source": "pt-cheatsheets"
+       },
+       {
+        "name": "TLS 1.3 Handshake",
+        "source": "net-rfc8446"
+       },
+       {
+        "name": "Certificates & PKI",
+        "source": "net-rfc8446"
+       },
+       {
+        "name": "Authentication vs Authorization",
+        "source": "pt-asvs"
+       },
+       {
+        "name": "OWASP ASVS Levels",
+        "source": "pt-asvs"
+       },
+       {
+        "name": "Secure Coding Principles",
+        "source": "pt-cheatsheets"
+       },
+       {
+        "name": "Attack Lifecycle",
+        "source": "pt-attack"
+       },
+       {
+        "name": "Least Privilege",
+        "source": "pt-asvs"
+       },
+       {
+        "name": "Cryptographic Failures",
+        "source": "pt-top10"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Reconnaissance & Asset Discovery",
+      "items": [
+       {
+        "name": "Passive vs Active Recon",
+        "source": "pt-attack-recon"
+       },
+       {
+        "name": "OSINT Sources",
+        "source": "pt-attack-recon"
+       },
+       {
+        "name": "DNS Enumeration",
+        "source": "net-rfc1035"
+       },
+       {
+        "name": "Host Discovery",
+        "source": "pt-nmap-book"
+       },
+       {
+        "name": "Port Scanning with Nmap",
+        "source": "pt-nmap-book"
+       },
+       {
+        "name": "Service & Version Detection",
+        "source": "pt-nmap-man"
+       },
+       {
+        "name": "NSE Scripts",
+        "source": "pt-nmap-man"
+       },
+       {
+        "name": "Subdomain Enumeration",
+        "source": "pt-attack-recon"
+       },
+       {
+        "name": "Web Technology Fingerprinting",
+        "source": "pt-wstg"
+       },
+       {
+        "name": "Scanning from Kali",
+        "source": "pt-kali-docs-tools"
+       },
+       {
+        "name": "Documenting Assets",
+        "source": "pt-attack-recon"
+       },
+       {
+        "name": "Scope & Rules of Engagement",
+        "source": "pt-nist-115"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "Web Application Security",
+      "items": [
+       {
+        "name": "HTTP Request Anatomy",
+        "source": "net-rfc9110"
+       },
+       {
+        "name": "Burp Suite Proxy & Repeater",
+        "source": "pt-burp"
+       },
+       {
+        "name": "OWASP ZAP Basics",
+        "source": "pt-zap"
+       },
+       {
+        "name": "Injection (SQLi)",
+        "source": "pt-top10"
+       },
+       {
+        "name": "Cross-Site Scripting (XSS)",
+        "source": "pt-top10"
+       },
+       {
+        "name": "Broken Access Control",
+        "source": "pt-top10"
+       },
+       {
+        "name": "Authentication Flaws",
+        "source": "pt-top10"
+       },
+       {
+        "name": "Security Misconfiguration",
+        "source": "pt-top10"
+       },
+       {
+        "name": "Session Management",
+        "source": "pt-cheatsheets"
+       },
+       {
+        "name": "CSRF & SameSite",
+        "source": "pt-cheatsheets"
+       },
+       {
+        "name": "File Upload Risks",
+        "source": "pt-wstg"
+       },
+       {
+        "name": "Testing with Juice Shop",
+        "source": "pt-juice"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "API Security Testing",
+      "items": [
+       {
+        "name": "REST vs GraphQL vs RPC",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "Broken Object Level Authorization",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "Broken Authentication",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "Excessive Data Exposure",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "Rate Limiting & Resource Abuse",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "Mass Assignment",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "Token Handling (JWT)",
+        "source": "pt-cheatsheets"
+       },
+       {
+        "name": "Testing APIs with Burp",
+        "source": "pt-burp"
+       },
+       {
+        "name": "Authorization Matrix Testing",
+        "source": "pt-api-top10"
+       },
+       {
+        "name": "GraphQL Introspection Risks",
+        "source": "pt-wstg"
+       },
+       {
+        "name": "Error Messages & Leakage",
+        "source": "pt-asvs"
+       },
+       {
+        "name": "API Fuzzing",
+        "source": "pt-zap"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Network Penetration Testing",
+      "items": [
+       {
+        "name": "Engagement Scoping",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Vulnerability Discovery Workflow",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Exploitation with Metasploit",
+        "source": "pt-metasploit"
+       },
+       {
+        "name": "Meterpreter Sessions",
+        "source": "pt-metasploit"
+       },
+       {
+        "name": "Pivoting & Tunneling",
+        "source": "pt-metasploit"
+       },
+       {
+        "name": "Password Attacks",
+        "source": "pt-kali-tools"
+       },
+       {
+        "name": "Man-in-the-Middle Analysis",
+        "source": "pt-wireshark"
+       },
+       {
+        "name": "Service Exploitation Basics",
+        "source": "pt-metasploit"
+       },
+       {
+        "name": "Payloads & Stagers",
+        "source": "pt-metasploit"
+       },
+       {
+        "name": "Post-Exploitation Enumeration",
+        "source": "pt-metasploit"
+       },
+       {
+        "name": "Detection & Logging Awareness",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Cleanup & Evidence Handling",
+        "source": "pt-nist-115"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Active Directory Security",
+      "items": [
+       {
+        "name": "AD Objects: Users, Groups, OUs",
+        "source": "pt-ad-ds"
+       },
+       {
+        "name": "Kerberos Authentication",
+        "source": "pt-ad-ds"
+       },
+       {
+        "name": "Group Policy",
+        "source": "pt-ad-ds"
+       },
+       {
+        "name": "BloodHound Attack Paths",
+        "source": "pt-bloodhound"
+       },
+       {
+        "name": "Kerberoasting",
+        "source": "pt-attack"
+       },
+       {
+        "name": "AS-REP Roasting",
+        "source": "pt-attack"
+       },
+       {
+        "name": "ACL Abuse",
+        "source": "pt-ad-secure"
+       },
+       {
+        "name": "Privileged Groups",
+        "source": "pt-ad-secure"
+       },
+       {
+        "name": "Tiered Administration",
+        "source": "pt-ad-secure"
+       },
+       {
+        "name": "LAPS & Credential Hygiene",
+        "source": "pt-ad-secure"
+       },
+       {
+        "name": "AD Hardening Checklist",
+        "source": "pt-ad-secure"
+       },
+       {
+        "name": "Detection & Logging",
+        "source": "pt-attack"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Vulnerability Assessment & Exploitation",
+      "items": [
+       {
+        "name": "CVE Identifiers",
+        "source": "pt-cve"
+       },
+       {
+        "name": "NVD Data & CPE",
+        "source": "pt-nvd"
+       },
+       {
+        "name": "CVSS Base Metrics",
+        "source": "pt-cvss"
+       },
+       {
+        "name": "CVSS Temporal & Environmental",
+        "source": "pt-cvss"
+       },
+       {
+        "name": "Risk Prioritization",
+        "source": "pt-cvss"
+       },
+       {
+        "name": "Vulnerability Scanning Workflow",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Validating Findings",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Proof of Concept Discipline",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "False Positives",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Patch & Mitigation Tracking",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Exploit Databases",
+        "source": "pt-cve"
+       },
+       {
+        "name": "Retesting",
+        "source": "pt-nist-115"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Reporting, Remediation & Professional Assessment",
+      "items": [
+       {
+        "name": "Report Structure",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Executive Summary",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Technical Findings",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Risk Ratings in Reports",
+        "source": "pt-cvss"
+       },
+       {
+        "name": "Remediation Guidance",
+        "source": "pt-cheatsheets"
+       },
+       {
+        "name": "Retest & Closure",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Rules of Engagement & Ethics",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Legal Boundaries",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Client Communication",
+        "source": "pt-nist-115"
+       },
+       {
+        "name": "Metrics & Coverage",
+        "source": "pt-wstg"
+       },
+       {
+        "name": "Portfolio & Career Path",
+        "source": "pt-kali-intro"
+       },
+       {
+        "name": "Peer Review of Findings",
+        "source": "pt-nist-115"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Mobile Application Development",
+  "goal": "تكون Mobile Application Developer قادرًا على بناء تطبيقات Android و iOS احترافية بـ React Native و TypeScript ونشرها وصيانتها.",
+  "duration": "9–12 شهرًا",
+  "phases": [
+   [
+    1,
+    "Programming & Mobile Fundamentals"
+   ],
+   [
+    2,
+    "React Native & TypeScript Fundamentals"
+   ],
+   [
+    3,
+    "Components & UI Development"
+   ],
+   [
+    4,
+    "Navigation & State Management (React Navigation)"
+   ],
+   [
+    5,
+    "API Integration"
+   ],
+   [
+    6,
+    "Local Storage & Databases"
+   ],
+   [
+    7,
+    "Authentication & Security"
+   ],
+   [
+    8,
+    "Advanced Architecture & Clean Code"
+   ],
+   [
+    9,
+    "Native Features & Device Integration"
+   ],
+   [
+    10,
+    "Testing & Performance"
+   ],
+   [
+    11,
+    "Firebase & Push Notifications"
+   ],
+   [
+    12,
+    "Deployment & App Store Publishing"
+   ]
+  ],
+  "tools": [
+   "JavaScript / TypeScript",
+   "React",
+   "React Native",
+   "Expo",
+   "React Navigation",
+   "Zustand / Redux Toolkit",
+   "REST APIs",
+   "SQLite / WatermelonDB",
+   "Firebase",
+   "Jest / Detox",
+   "Android Studio",
+   "Xcode",
+   "Git"
+  ],
+  "projects": [
+   "Notes Application",
+   "Task Management App",
+   "E-commerce Mobile App",
+   "Chat Application",
+   "Location-Based Application",
+   "تطبيق متكامل متصل بـ Backend API"
+  ],
+  "mastery": "تقدر تبني تطبيقًا متكاملًا بـ React Native يعمل على Android و iOS، مع إدارة الحالة والبيانات والأمان والاختبارات والنشر.",
+  "notes": [
+   "JavaScript / TypeScript",
+   "React Native",
+   "Expo",
+   "React Navigation",
+   "Zustand / Redux Toolkit",
+   "SQLite / WatermelonDB",
+   "Firebase",
+   "Jest / Detox",
+   "Git"
+  ],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Programming & Mobile Fundamentals",
+      "items": [
+       {
+        "name": "How React Native Runs Your Code",
+        "source": "rn-intro"
+       },
+       {
+        "name": "React Fundamentals: Components & JSX",
+        "source": "rn-react-fundamentals"
+       },
+       {
+        "name": "Core Components and Native APIs",
+        "source": "rn-core-components"
+       },
+       {
+        "name": "JavaScript Environment in React Native",
+        "source": "rn-js-env"
+       },
+       {
+        "name": "Modules, Packages & npm",
+        "source": "node-packages"
+       },
+       {
+        "name": "Using TypeScript in React Native",
+        "source": "rn-typescript"
+       },
+       {
+        "name": "TypeScript: Everyday Types",
+        "source": "ts-everyday"
+       },
+       {
+        "name": "Setting Up the Development Environment",
+        "source": "rn-env-setup"
+       },
+       {
+        "name": "Expo vs Bare React Native",
+        "source": "expo-create-project"
+       },
+       {
+        "name": "Platform-Specific Code",
+        "source": "rn-platform-specific"
+       },
+       {
+        "name": "Running on a Real Device",
+        "source": "rn-running-on-device"
+       },
+       {
+        "name": "Debugging Basics",
+        "source": "rn-debugging"
+       },
+       {
+        "name": "State & UI: Thinking in React",
+        "source": "rn-tutorial"
+       },
+       {
+        "name": "Handling Text Input",
+        "source": "rn-text-input"
+       },
+       {
+        "name": "Handling Touches",
+        "source": "rn-handling-touches"
+       },
+       {
+        "name": "Accessibility Basics",
+        "source": "rn-accessibility"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "React Native & TypeScript Fundamentals",
+      "items": [
+       {
+        "name": "JSX Rules and Expressions",
+        "source": "rn-react-fundamentals"
+       },
+       {
+        "name": "Components & Props",
+        "source": "rn-tutorial"
+       },
+       {
+        "name": "State & useState",
+        "source": "rn-tutorial"
+       },
+       {
+        "name": "Lists & Keys",
+        "source": "rn-using-list-view"
+       },
+       {
+        "name": "FlatList",
+        "source": "rn-flatlist"
+       },
+       {
+        "name": "SectionList",
+        "source": "rn-sectionlist"
+       },
+       {
+        "name": "ScrollView",
+        "source": "rn-scrollview"
+       },
+       {
+        "name": "Styling with StyleSheet",
+        "source": "rn-style"
+       },
+       {
+        "name": "Height and Width",
+        "source": "rn-height-and-width"
+       },
+       {
+        "name": "Text & Typography",
+        "source": "rn-text"
+       },
+       {
+        "name": "Images",
+        "source": "rn-image"
+       },
+       {
+        "name": "Pressable & Touch Feedback",
+        "source": "rn-pressable"
+       },
+       {
+        "name": "TypeScript: Functions",
+        "source": "ts-functions"
+       },
+       {
+        "name": "TypeScript: Object Types",
+        "source": "ts-objects"
+       },
+       {
+        "name": "TypeScript: Narrowing",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "TypeScript: Generics",
+        "source": "ts-generics"
+       },
+       {
+        "name": "TypeScript in React Native",
+        "source": "rn-typescript"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Components & UI Development",
+      "items": [
+       {
+        "name": "View & Layout Containers",
+        "source": "rn-view"
+       },
+       {
+        "name": "Text & Nested Text",
+        "source": "rn-text"
+       },
+       {
+        "name": "Flexbox Layout",
+        "source": "rn-flexbox"
+       },
+       {
+        "name": "Layout Props: margin, padding, position",
+        "source": "rn-layout-props"
+       },
+       {
+        "name": "Dimensions & Responsive Sizes",
+        "source": "rn-height-and-width"
+       },
+       {
+        "name": "Images & Image Resizing",
+        "source": "rn-images"
+       },
+       {
+        "name": "Touchables & Press States",
+        "source": "rn-handling-touches"
+       },
+       {
+        "name": "ScrollView & Nested Scrolling",
+        "source": "rn-using-a-scrollview"
+       },
+       {
+        "name": "Modal",
+        "source": "rn-modal"
+       },
+       {
+        "name": "KeyboardAvoidingView",
+        "source": "rn-keyboardavoidingview"
+       },
+       {
+        "name": "StatusBar",
+        "source": "rn-statusbar"
+       },
+       {
+        "name": "Accessibility Props",
+        "source": "rn-accessibility"
+       },
+       {
+        "name": "Optimizing FlatList Configuration",
+        "source": "rn-optimizing-flatlist"
+       },
+       {
+        "name": "Style Props & Inheritance",
+        "source": "rn-style"
+       },
+       {
+        "name": "Platform-Specific UI Differences",
+        "source": "rn-platform-specific"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Navigation & State Management (React Navigation)",
+      "items": [
+       {
+        "name": "Navigation Fundamentals & Install",
+        "source": "reactnav-getting-started"
+       },
+       {
+        "name": "Stack Navigator",
+        "source": "reactnav-stack"
+       },
+       {
+        "name": "Bottom Tabs Navigator",
+        "source": "reactnav-tabs"
+       },
+       {
+        "name": "Passing Parameters to Routes",
+        "source": "reactnav-params"
+       },
+       {
+        "name": "Nesting Navigators",
+        "source": "reactnav-nesting"
+       },
+       {
+        "name": "Deep Linking",
+        "source": "reactnav-deep-linking"
+       },
+       {
+        "name": "Authentication Flows",
+        "source": "reactnav-auth-flow"
+       },
+       {
+        "name": "Type Checking Routes with TypeScript",
+        "source": "reactnav-typescript"
+       },
+       {
+        "name": "Route Param Validation",
+        "source": "reactnav-params"
+       },
+       {
+        "name": "Redux Data Flow: actions & reducers",
+        "source": "redux-data-flow"
+       },
+       {
+        "name": "Redux Toolkit Store Setup",
+        "source": "rtk-getting-started"
+       },
+       {
+        "name": "Slices & Reducers",
+        "source": "rtk-getting-started"
+       },
+       {
+        "name": "Selectors & Derived State",
+        "source": "redux-data-flow"
+       },
+       {
+        "name": "Async State: Thunks",
+        "source": "rtk-getting-started"
+       },
+       {
+        "name": "Navigation State & Resetting the Stack",
+        "source": "reactnav-auth-flow"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "API Integration",
+      "items": [
+       {
+        "name": "HTTP Semantics: Methods & Status Codes",
+        "source": "rfc9110"
+       },
+       {
+        "name": "Networking in React Native",
+        "source": "rn-network"
+       },
+       {
+        "name": "fetch: Requests & Headers",
+        "source": "rn-network"
+       },
+       {
+        "name": "Handling JSON Responses",
+        "source": "rn-network"
+       },
+       {
+        "name": "Error Handling & Retries",
+        "source": "rn-network"
+       },
+       {
+        "name": "Status Code 429 & Backoff",
+        "source": "rfc9110"
+       },
+       {
+        "name": "Pagination & Cursors",
+        "source": "rn-network"
+       },
+       {
+        "name": "Caching & Offline Behaviour",
+        "source": "rn-network"
+       },
+       {
+        "name": "File Upload with FormData",
+        "source": "rn-network"
+       },
+       {
+        "name": "WebSockets",
+        "source": "rn-network"
+       },
+       {
+        "name": "Authenticated Requests",
+        "source": "rn-security"
+       },
+       {
+        "name": "Typed API Responses",
+        "source": "rn-typescript"
+       },
+       {
+        "name": "Validating Unknown Payloads",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "Loading, Error & Empty States",
+        "source": "rn-tutorial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Local Storage & Databases",
+      "items": [
+       {
+        "name": "Storage Options: SecureStore, SQLite, FileSystem",
+        "source": "expo-securestore"
+       },
+       {
+        "name": "SQLite in Expo",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Schema & Migrations",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Queries & Prepared Statements",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Transactions",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Indexes & Query Plans",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Storing Secrets vs Normal Data",
+        "source": "expo-securestore"
+       },
+       {
+        "name": "Files & App Documents",
+        "source": "expo-filesystem"
+       },
+       {
+        "name": "Offline-First Data Modeling",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Sync Queue & Retry",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Cache Expiry",
+        "source": "expo-sqlite"
+       },
+       {
+        "name": "Export & Backup",
+        "source": "expo-filesystem"
+       },
+       {
+        "name": "Data Migration on App Update",
+        "source": "expo-sqlite"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "Authentication & Security",
+      "items": [
+       {
+        "name": "OAuth 2.0 Flows for Mobile (PKCE)",
+        "source": "rfc6749"
+       },
+       {
+        "name": "JWT Structure & Claims",
+        "source": "rfc7519"
+       },
+       {
+        "name": "Token Storage on Device",
+        "source": "expo-securestore"
+       },
+       {
+        "name": "Token Refresh & Expiry",
+        "source": "rfc6749"
+       },
+       {
+        "name": "Secure Network: TLS & ATS",
+        "source": "rn-security"
+       },
+       {
+        "name": "Deep Link Hijacking Risks",
+        "source": "rn-security"
+       },
+       {
+        "name": "Secrets in the App Bundle",
+        "source": "rn-security"
+       },
+       {
+        "name": "Logging & Sensitive Data",
+        "source": "rn-security"
+       },
+       {
+        "name": "Session Logout & Revocation",
+        "source": "rfc6749"
+       },
+       {
+        "name": "Authenticated Request Headers",
+        "source": "rn-security"
+       },
+       {
+        "name": "Rate Limiting & Lockout",
+        "source": "rfc9110"
+       },
+       {
+        "name": "Storing PINs and Biometric Unlock",
+        "source": "expo-securestore"
+       },
+       {
+        "name": "Validating Deep Link Targets",
+        "source": "rn-security"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Advanced Architecture & Clean Code",
+      "items": [
+       {
+        "name": "React Native New Architecture",
+        "source": "rn-architecture"
+       },
+       {
+        "name": "TurboModules & Native Modules",
+        "source": "rn-native-modules-intro"
+       },
+       {
+        "name": "JS Thread vs UI Thread",
+        "source": "rn-performance"
+       },
+       {
+        "name": "Typed Module Boundaries",
+        "source": "ts-generics"
+       },
+       {
+        "name": "Result Types instead of Exceptions",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "Dependency Injection & Testability",
+        "source": "ts-functions"
+       },
+       {
+        "name": "Repository Pattern for Data Access",
+        "source": null
+       },
+       {
+        "name": "Normalizing State",
+        "source": "redux-data-flow"
+       },
+       {
+        "name": "Error Boundaries & Fallbacks",
+        "source": null
+       },
+       {
+        "name": "Feature Flags & Config",
+        "source": null
+       },
+       {
+        "name": "Linting & Formatting Rules",
+        "source": null
+       },
+       {
+        "name": "Performance Profiling Basics",
+        "source": "rn-performance"
+       },
+       {
+        "name": "Bundle Size & Startup Time",
+        "source": "rn-performance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Native Features & Device Integration",
+      "items": [
+       {
+        "name": "Linking to Other Apps & Settings",
+        "source": "rn-linking"
+       },
+       {
+        "name": "Deep Links into Your App",
+        "source": "rn-linking"
+       },
+       {
+        "name": "Camera Access & Permissions",
+        "source": "expo-camera"
+       },
+       {
+        "name": "Location & Permission States",
+        "source": "expo-location"
+       },
+       {
+        "name": "Permission Request Flows",
+        "source": "expo-location"
+       },
+       {
+        "name": "Native Modules & the Native Platform",
+        "source": "rn-native-platform"
+       },
+       {
+        "name": "Background Tasks with Headless JS",
+        "source": "rn-headless-js"
+       },
+       {
+        "name": "Push Notifications Setup",
+        "source": "expo-notifications"
+       },
+       {
+        "name": "Notification Handling & Deep Link on Tap",
+        "source": "expo-notifications"
+       },
+       {
+        "name": "Device Capabilities & Fallbacks",
+        "source": "rn-native-platform"
+       },
+       {
+        "name": "Accessibility Services",
+        "source": "rn-accessibility"
+       },
+       {
+        "name": "Clipboard, Share & System Dialogs",
+        "source": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Testing & Performance",
+      "items": [
+       {
+        "name": "Testing Pyramid for Mobile",
+        "source": "rn-testing-overview"
+       },
+       {
+        "name": "Unit Testing Pure Logic",
+        "source": "jest-getting-started"
+       },
+       {
+        "name": "Component Testing",
+        "source": "rn-testing-overview"
+       },
+       {
+        "name": "End-to-End Testing",
+        "source": "rn-testing-overview"
+       },
+       {
+        "name": "Mocking Native Modules",
+        "source": "rn-testing-overview"
+       },
+       {
+        "name": "Assertions & Matchers",
+        "source": "node-assert"
+       },
+       {
+        "name": "Async Tests & Timers",
+        "source": "jest-getting-started"
+       },
+       {
+        "name": "Debugging Basics",
+        "source": "rn-debugging"
+       },
+       {
+        "name": "Performance Metrics",
+        "source": "rn-performance"
+       },
+       {
+        "name": "FlatList Performance",
+        "source": "rn-optimizing-flatlist"
+       },
+       {
+        "name": "Startup Time & Bundle",
+        "source": "rn-performance"
+       },
+       {
+        "name": "Memory Leaks & Cleanup",
+        "source": "rn-performance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Firebase & Push Notifications",
+      "items": [
+       {
+        "name": "Push Notification Architecture",
+        "source": "expo-push-overview"
+       },
+       {
+        "name": "Getting a Push Token",
+        "source": "expo-push-setup"
+       },
+       {
+        "name": "Sending via Expo Push API",
+        "source": "expo-push-overview"
+       },
+       {
+        "name": "Firebase Cloud Messaging Basics",
+        "source": "fcm"
+       },
+       {
+        "name": "Notification Channels & Permissions",
+        "source": "expo-notifications"
+       },
+       {
+        "name": "Handling Foreground vs Background",
+        "source": "expo-notifications"
+       },
+       {
+        "name": "Data-only vs Display Messages",
+        "source": "fcm"
+       },
+       {
+        "name": "Token Refresh & Cleanup",
+        "source": "expo-push-setup"
+       },
+       {
+        "name": "Topic Subscriptions",
+        "source": "fcm"
+       },
+       {
+        "name": "Analytics Events",
+        "source": null
+       },
+       {
+        "name": "Delivery Failures & Retries",
+        "source": "expo-push-overview"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Deployment & App Store Publishing",
+      "items": [
+       {
+        "name": "Release Builds with Expo",
+        "source": "expo-build"
+       },
+       {
+        "name": "Android Signing & Keystore",
+        "source": "rn-signed-apk"
+       },
+       {
+        "name": "Versioning & Build Numbers",
+        "source": "rn-signed-apk"
+       },
+       {
+        "name": "iOS Signing & Provisioning",
+        "source": "rn-publishing-app-store"
+       },
+       {
+        "name": "App Store Metadata & Screenshots",
+        "source": "rn-publishing-app-store"
+       },
+       {
+        "name": "Play Store Listing & Rollout",
+        "source": "rn-signed-apk"
+       },
+       {
+        "name": "Review Guidelines & Rejections",
+        "source": "rn-publishing-app-store"
+       },
+       {
+        "name": "Over-the-Air Updates",
+        "source": "expo-build"
+       },
+       {
+        "name": "Crash Reporting & Monitoring",
+        "source": null
+       },
+       {
+        "name": "Staged Rollout & Rollback",
+        "source": "rn-signed-apk"
+       },
+       {
+        "name": "Post-release Checklist",
+        "source": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Data Engineering",
+  "goal": "تكون Data Engineer قادرًا على تصميم وبناء pipelines تجهّز البيانات للتحليل، و تضمن جودتها و مراقبة تشغيلها.",
+  "duration": "10–14 شهرًا",
+  "phases": [
+   [
+    1,
+    "Computer Science & Data Fundamentals"
+   ],
+   [
+    2,
+    "Python Programming"
+   ],
+   [
+    3,
+    "Advanced SQL"
+   ],
+   [
+    4,
+    "Relational & NoSQL Databases"
+   ],
+   [
+    5,
+    "Data Modeling & Warehousing"
+   ],
+   [
+    6,
+    "ETL & ELT Pipelines"
+   ],
+   [
+    7,
+    "Data Processing with Pandas"
+   ],
+   [
+    8,
+    "Apache Spark & PySpark"
+   ],
+   [
+    9,
+    "Workflow Orchestration – Airflow"
+   ],
+   [
+    10,
+    "Streaming – Kafka"
+   ],
+   [
+    11,
+    "Cloud Data Engineering"
+   ],
+   [
+    12,
+    "Data Quality, Governance & Production Pipelines"
+   ]
+  ],
+  "tools": [
+   "Python",
+   "SQL",
+   "PostgreSQL",
+   "MongoDB",
+   "Apache Spark",
+   "Apache Airflow",
+   "Apache Kafka",
+   "dbt",
+   "AWS / GCP",
+   "Docker"
+  ],
+  "projects": [
+   "Data Cleaning Pipeline",
+   "Automated ETL System",
+   "Data Warehouse",
+   "Batch Processing System",
+   "Real-Time Streaming Pipeline",
+   "Cloud Data Platform"
+  ],
+  "mastery": "تقدر تصمم Data Pipeline موثوقة، تتعامل مع بيانات كبيرة، و تضمن جودتها و تراقب أداءها و تستعيدها عند الفشل.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Computer Science & Data Fundamentals",
+      "items": [
+       {
+        "name": "Character Encoding & UTF-8",
+        "source": "de-utf8"
+       },
+       {
+        "name": "CSV Format Rules",
+        "source": "de-csv"
+       },
+       {
+        "name": "JSON Data Model",
+        "source": "de-json"
+       },
+       {
+        "name": "Tables, Rows & Columns",
+        "source": "de-pg-ddl"
+       },
+       {
+        "name": "PostgreSQL Data Types",
+        "source": "de-pg-datatype"
+       },
+       {
+        "name": "NULL & Three-Valued Logic",
+        "source": "de-pg-constraints"
+       },
+       {
+        "name": "Primary & Foreign Keys",
+        "source": "de-pg-constraints"
+       },
+       {
+        "name": "Timestamps & Time Zones",
+        "source": "de-pg-datetime"
+       },
+       {
+        "name": "Result Ordering with ORDER BY",
+        "source": "de-pg-select"
+       },
+       {
+        "name": "B-Tree Indexes & Lookup Cost",
+        "source": "de-pg-indexes"
+       },
+       {
+        "name": "Columnar vs Row Storage",
+        "source": "de-redshift"
+       },
+       {
+        "name": "Python Collections for Data",
+        "source": "py-tutorial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Python Programming",
+      "items": [
+       {
+        "name": "Variables & Types in Python",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Lists, Tuples & Slicing",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Dictionaries & Sets",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Control Flow & Loops",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Functions & Arguments",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "List & Dict Comprehensions",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Files & Context Managers",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Exceptions & Error Handling",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Modules & Packages",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Standard Library: pathlib & os",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Standard Library: datetime",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Standard Library: csv & json",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Type Hints",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Virtual Environments & pip",
+        "source": "py-stdlib"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Advanced SQL",
+      "items": [
+       {
+        "name": "SELECT Clause & Filtering",
+        "source": "de-pg-select"
+       },
+       {
+        "name": "JOIN Types & Join Order",
+        "source": "de-pg-tableexpr"
+       },
+       {
+        "name": "Subqueries & EXISTS",
+        "source": "de-pg-tableexpr"
+       },
+       {
+        "name": "Common Table Expressions",
+        "source": "de-pg-cte"
+       },
+       {
+        "name": "Recursive CTEs",
+        "source": "de-pg-cte"
+       },
+       {
+        "name": "Aggregates & GROUP BY",
+        "source": "de-pg-aggregate"
+       },
+       {
+        "name": "HAVING vs WHERE",
+        "source": "de-pg-aggregate"
+       },
+       {
+        "name": "Window Functions",
+        "source": "de-pg-window"
+       },
+       {
+        "name": "Window Frames & Ranking",
+        "source": "de-pg-window"
+       },
+       {
+        "name": "String Functions",
+        "source": "de-pg-string"
+       },
+       {
+        "name": "Date/Time Arithmetic",
+        "source": "de-pg-datetime"
+       },
+       {
+        "name": "JSON Operators",
+        "source": "de-pg-json"
+       },
+       {
+        "name": "VALUES Lists & Inline Data",
+        "source": "de-pg-values"
+       },
+       {
+        "name": "Views",
+        "source": "de-pg-view"
+       },
+       {
+        "name": "EXPLAIN & Query Plans",
+        "source": "de-pg-explain"
+       },
+       {
+        "name": "Index-Only Scans",
+        "source": "de-pg-indexes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Relational & NoSQL Databases",
+      "items": [
+       {
+        "name": "Relational Model & Normalization",
+        "source": "de-pg-ddl"
+       },
+       {
+        "name": "Constraints & Integrity",
+        "source": "de-pg-constraints"
+       },
+       {
+        "name": "Transactions & ACID",
+        "source": "de-pg-transactions"
+       },
+       {
+        "name": "Isolation Levels",
+        "source": "de-pg-isolation"
+       },
+       {
+        "name": "Document Stores",
+        "source": "de-mongodb"
+       },
+       {
+        "name": "Collections & Documents",
+        "source": "de-mongodb"
+       },
+       {
+        "name": "Embedded vs Referenced Data",
+        "source": "de-mongodb"
+       },
+       {
+        "name": "SQLite as an Embedded Database",
+        "source": "de-sqlite"
+       },
+       {
+        "name": "SQLite vs Client/Server Engines",
+        "source": "de-sqlite"
+       },
+       {
+        "name": "Indexes in SQLite",
+        "source": "de-sqlite"
+       },
+       {
+        "name": "Choosing SQL vs NoSQL",
+        "source": "de-mongodb"
+       },
+       {
+        "name": "Schema Evolution",
+        "source": "de-pg-ddl"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Data Modeling & Warehousing",
+      "items": [
+       {
+        "name": "OLTP vs OLAP Modeling",
+        "source": "de-redshift"
+       },
+       {
+        "name": "Star Schema",
+        "source": "de-dbt-structure"
+       },
+       {
+        "name": "Fact & Dimension Tables",
+        "source": "de-dbt-structure"
+       },
+       {
+        "name": "Normalization Forms",
+        "source": "de-pg-ddl"
+       },
+       {
+        "name": "Surrogate Keys",
+        "source": "de-pg-ddl"
+       },
+       {
+        "name": "Table Partitioning",
+        "source": "de-pg-partitioning"
+       },
+       {
+        "name": "Materialized Views",
+        "source": "de-pg-matview"
+       },
+       {
+        "name": "CREATE TABLE AS for Marts",
+        "source": "de-pg-ctas"
+       },
+       {
+        "name": "Columnar Storage in BigQuery",
+        "source": "de-bq"
+       },
+       {
+        "name": "Redshift Distribution & Sort Keys",
+        "source": "de-redshift"
+       },
+       {
+        "name": "Data Lake vs Warehouse",
+        "source": "de-bq"
+       },
+       {
+        "name": "dbt Models & ref()",
+        "source": "de-dbt-models"
+       },
+       {
+        "name": "Layered Model: staging to marts",
+        "source": "de-dbt-structure"
+       },
+       {
+        "name": "Materialization Strategies",
+        "source": "de-dbt-models"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "ETL & ELT Pipelines",
+      "items": [
+       {
+        "name": "ETL vs ELT",
+        "source": "de-dbt-home"
+       },
+       {
+        "name": "Idempotent Loads",
+        "source": "de-pg-insert"
+       },
+       {
+        "name": "Upsert with ON CONFLICT",
+        "source": "de-pg-insert"
+       },
+       {
+        "name": "Incremental Loads by Watermark",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Staging Tables",
+        "source": "de-pg-ctas"
+       },
+       {
+        "name": "Transform in SQL",
+        "source": "de-pg-select"
+       },
+       {
+        "name": "Validation Steps",
+        "source": "de-dbt-tests"
+       },
+       {
+        "name": "Retries & Failure Handling",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Scheduling & Backfills",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Idempotency Keys",
+        "source": "de-pg-constraints"
+       },
+       {
+        "name": "Batch Windows",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Loading CSV with pandas",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Writing Query Results",
+        "source": "de-pg-ctas"
+       },
+       {
+        "name": "Pipeline Observability",
+        "source": "de-airflow-home"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "Data Processing with Pandas",
+      "items": [
+       {
+        "name": "Series & DataFrame",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Reading CSV & JSON",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Selecting with loc & iloc",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Boolean Filtering",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Missing Data (NaN)",
+        "source": "de-pandas-guide"
+       },
+       {
+        "name": "GroupBy Aggregation",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Merging & Joining",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Pivot & Melt",
+        "source": "de-pandas-guide"
+       },
+       {
+        "name": "Datetime Handling",
+        "source": "de-pandas-guide"
+       },
+       {
+        "name": "String Operations",
+        "source": "de-pandas-guide"
+       },
+       {
+        "name": "Apply & Vectorization",
+        "source": "de-pandas-guide"
+       },
+       {
+        "name": "Sorting & Ranking",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Writing Output Files",
+        "source": "de-pandas-10min"
+       },
+       {
+        "name": "Memory & dtypes",
+        "source": "de-pandas-guide"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Apache Spark & PySpark",
+      "items": [
+       {
+        "name": "Spark Architecture & Drivers",
+        "source": "de-spark-pyspark"
+       },
+       {
+        "name": "DataFrames & Schemas",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Lazy Evaluation & DAG",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Transformations vs Actions",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Spark SQL",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Joins & Broadcast",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Partitioning & Shuffle",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Caching & Persistence",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Reading Parquet & CSV",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "Window Functions in Spark SQL",
+        "source": "de-spark-sql"
+       },
+       {
+        "name": "UDFs & pandas_udf",
+        "source": "de-spark-pyspark"
+       },
+       {
+        "name": "Tuning: Skew & Spills",
+        "source": "de-spark-start"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Workflow Orchestration – Airflow",
+      "items": [
+       {
+        "name": "DAGs & Tasks",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Operators",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Task Dependencies",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Scheduling & Catchup",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "XComs",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Connections & Hooks",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Variables & Templating",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Retries & SLAs",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Task Groups",
+        "source": "de-airflow-tutorial"
+       },
+       {
+        "name": "Dynamic Task Mapping",
+        "source": "de-airflow-tutorial"
+       },
+       {
+        "name": "Sensors",
+        "source": "de-airflow-concepts"
+       },
+       {
+        "name": "Backfills & Reruns",
+        "source": "de-airflow-tutorial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Streaming – Kafka",
+      "items": [
+       {
+        "name": "Topics & Partitions",
+        "source": "de-kafka-intro"
+       },
+       {
+        "name": "Producers & Keys",
+        "source": "de-kafka-intro"
+       },
+       {
+        "name": "Consumer Groups",
+        "source": "de-kafka-intro"
+       },
+       {
+        "name": "Offsets & Commits",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Retention & Compaction",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Delivery Semantics",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Replication & ISR",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Streams vs Tables",
+        "source": "de-kafka-intro"
+       },
+       {
+        "name": "Serialization & Schemas",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Exactly-Once Basics",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Broker & Cluster Sizing",
+        "source": "de-kafka-docs"
+       },
+       {
+        "name": "Monitoring Consumer Lag",
+        "source": "de-kafka-docs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Cloud Data Engineering",
+      "items": [
+       {
+        "name": "Object Storage Layout",
+        "source": "aws-s3"
+       },
+       {
+        "name": "Partitioned Datasets in BigQuery",
+        "source": "de-bq"
+       },
+       {
+        "name": "BigQuery Slots & Pricing",
+        "source": "de-bq"
+       },
+       {
+        "name": "Redshift Cluster Architecture",
+        "source": "de-redshift"
+       },
+       {
+        "name": "COPY from Object Storage",
+        "source": "de-redshift"
+       },
+       {
+        "name": "External Tables",
+        "source": "de-bq"
+       },
+       {
+        "name": "Parquet & Columnar Formats",
+        "source": "de-redshift"
+       },
+       {
+        "name": "Serverless vs Provisioned",
+        "source": "de-bq"
+       },
+       {
+        "name": "IAM for Data Access",
+        "source": "aws-iam"
+       },
+       {
+        "name": "Cost Controls & Quotas",
+        "source": "de-bq"
+       },
+       {
+        "name": "Regions & Data Residency",
+        "source": "de-bq"
+       },
+       {
+        "name": "Orchestrating Cloud Jobs",
+        "source": "de-airflow-concepts"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Data Quality, Governance & Production Pipelines",
+      "items": [
+       {
+        "name": "Data Contracts & Schemas",
+        "source": "de-dbt-tests"
+       },
+       {
+        "name": "Not-Null & Uniqueness Tests",
+        "source": "de-dbt-tests"
+       },
+       {
+        "name": "Referential Integrity Checks",
+        "source": "de-pg-constraints"
+       },
+       {
+        "name": "Freshness & Volume Checks",
+        "source": "de-dbt-tests"
+       },
+       {
+        "name": "Great Expectations Suites",
+        "source": "de-gx"
+       },
+       {
+        "name": "dbt Tests",
+        "source": "de-dbt-tests"
+       },
+       {
+        "name": "Anomaly Baselines",
+        "source": "de-gx"
+       },
+       {
+        "name": "Lineage & Documentation",
+        "source": "de-dbt-home"
+       },
+       {
+        "name": "PII & Access Control",
+        "source": "aws-iam"
+       },
+       {
+        "name": "Retention & Deletion Policies",
+        "source": "de-bq"
+       },
+       {
+        "name": "Incident Response for Data",
+        "source": "de-airflow-home"
+       },
+       {
+        "name": "SLA Monitoring",
+        "source": "de-airflow-concepts"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "QA Automation Engineering",
+  "goal": "تكون QA Automation Engineer قادرًا على تصميم وتنفيذ أنظمة اختبار آلية تغطي التطبيقات والواجهات وواجهات API.",
+  "duration": "7–10 أشهر",
+  "phases": [
+   [
+    1,
+    "Software Development Lifecycle"
+   ],
+   [
+    2,
+    "Software Testing Fundamentals"
+   ],
+   [
+    3,
+    "Test Design Techniques"
+   ],
+   [
+    4,
+    "Programming for Test Automation"
+   ],
+   [
+    5,
+    "Web Testing Fundamentals"
+   ],
+   [
+    6,
+    "Playwright & Browser Automation"
+   ],
+   [
+    7,
+    "API Automation Testing"
+   ],
+   [
+    8,
+    "Database Testing"
+   ],
+   [
+    9,
+    "Mobile Testing Fundamentals"
+   ],
+   [
+    10,
+    "Performance & Load Testing"
+   ],
+   [
+    11,
+    "CI/CD Test Automation"
+   ],
+   [
+    12,
+    "Test Architecture & Quality Engineering"
+   ]
+  ],
+  "tools": [
+   "JavaScript / TypeScript",
+   "Playwright",
+   "Cypress",
+   "Jest",
+   "REST API testing",
+   "GitHub Actions",
+   "Git"
+  ],
+  "projects": [
+   "Automated Login Testing",
+   "E-commerce E2E Testing",
+   "REST API Testing Framework",
+   "Database Testing Suite",
+   "Performance Testing",
+   "Complete Automation Framework"
+  ],
+  "mastery": "تقدر تبني Testing Framework قابل لإعادة الاستخدام، وتدمجه مع CI/CD، وتقدم تقارير موثوقة عن جودة التطبيق.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Software Development Lifecycle",
+      "items": [
+       {
+        "name": "What a Software Lifecycle Is",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Requirements & Acceptance Criteria",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Waterfall vs Iterative Delivery",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Agile Ceremonies & Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Test Levels: Unit, Integration, System, Acceptance",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "V-Model & Early Testing",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Shift-Left & Continuous Feedback",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Defect Lifecycle & Severity vs Priority",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Risk-Based Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Traceability from Requirement to Test",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Definition of Done & Release Gates",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Test Documentation & Evidence",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Retrospectives & Process Improvement",
+        "source": "istqb-ctfl"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Software Testing Fundamentals",
+      "items": [
+       {
+        "name": "What Testing Can and Cannot Prove",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Verification vs Validation",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "The Seven Testing Principles",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Test Process Activities",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Static vs Dynamic Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Black-Box vs White-Box",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Functional vs Non-Functional Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Regression Testing & Test Selection",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Smoke & Sanity Testing",
+        "source": "mdn-testing"
+       },
+       {
+        "name": "Exploratory Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Oracles & Expected Results",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Test Environment & Test Data",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Bug Reports that Get Fixed",
+        "source": "istqb-ctfl"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Test Design Techniques",
+      "items": [
+       {
+        "name": "Equivalence Partitioning",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Boundary Value Analysis",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Decision Tables",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "State Transition Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Use Case Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Pairwise & Combinatorial Testing",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Experience-Based Techniques",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Coverage: Statement, Branch, Path",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Test Case Structure & Preconditions",
+        "source": "iso-29119"
+       },
+       {
+        "name": "Designing Negative Tests",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Data-Driven Test Tables",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "Prioritizing Test Cases",
+        "source": "istqb-ctfl"
+       },
+       {
+        "name": "From Technique to Automation",
+        "source": "mdn-testing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Programming for Test Automation",
+      "items": [
+       {
+        "name": "Reading Stack Traces",
+        "source": "node-test"
+       },
+       {
+        "name": "Async/Await in Tests",
+        "source": "node-test"
+       },
+       {
+        "name": "Assertions with node:assert",
+        "source": "node-test"
+       },
+       {
+        "name": "Test Structure with node:test",
+        "source": "node-test"
+       },
+       {
+        "name": "Setup & Teardown Hooks",
+        "source": "node-test"
+       },
+       {
+        "name": "Test Isolation & Shared State",
+        "source": "node-test"
+       },
+       {
+        "name": "Fixtures & Factories",
+        "source": "node-test"
+       },
+       {
+        "name": "Error Handling & Retries",
+        "source": "node-test"
+       },
+       {
+        "name": "Promise Rejection Cases",
+        "source": "node-test"
+       },
+       {
+        "name": "Organizing Test Files",
+        "source": "node-test"
+       },
+       {
+        "name": "Helper Modules & Utilities",
+        "source": "mdn-js"
+       },
+       {
+        "name": "Mocking with Test Doubles",
+        "source": "node-test"
+       },
+       {
+        "name": "Typed Test Code with TypeScript",
+        "source": "ts-everyday-types"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Web Testing Fundamentals",
+      "items": [
+       {
+        "name": "How Browsers Render a Page",
+        "source": "mdn-testing"
+       },
+       {
+        "name": "DOM Structure & Selectors",
+        "source": "mdn-js"
+       },
+       {
+        "name": "Locator Strategy: Role, Text, CSS",
+        "source": "pw-locators"
+       },
+       {
+        "name": "Assertions vs Waits",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Handling Dynamic Content",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Forms & Input Validation",
+        "source": "mdn-testing"
+       },
+       {
+        "name": "Viewport & Responsive Checks",
+        "source": "mdn-testing"
+       },
+       {
+        "name": "Cross-Browser Testing",
+        "source": "mdn-testing"
+       },
+       {
+        "name": "Accessibility Checks in Tests",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Network Conditions & Offline",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Test Data for Web Forms",
+        "source": "mdn-testing"
+       },
+       {
+        "name": "Screenshots & Visual Evidence",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Flaky Test Diagnosis",
+        "source": "pw-best-practices"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Playwright & Browser Automation",
+      "items": [
+       {
+        "name": "Installing & Running Playwright",
+        "source": "pw-intro"
+       },
+       {
+        "name": "Test Structure: test, expect, Hooks",
+        "source": "pw-writing-tests"
+       },
+       {
+        "name": "Locators & Auto-Waiting",
+        "source": "pw-locators"
+       },
+       {
+        "name": "Assertions on Page State",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Page Object Model",
+        "source": "pw-pom"
+       },
+       {
+        "name": "Fixtures & Custom Setup",
+        "source": "pw-fixtures"
+       },
+       {
+        "name": "Dialogs, Frames & Tabs",
+        "source": "pw-writing-tests"
+       },
+       {
+        "name": "Network Interception & Mocking",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Tracing, Video & Debugging",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Parallelism & Sharding",
+        "source": "pw-writing-tests"
+       },
+       {
+        "name": "Auth State & Storage Reuse",
+        "source": "pw-fixtures"
+       },
+       {
+        "name": "Stable Selector Checklist",
+        "source": "pw-locators"
+       },
+       {
+        "name": "CI-Friendly Test Design",
+        "source": "pw-best-practices"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "API Automation Testing",
+      "items": [
+       {
+        "name": "API Testing vs UI Testing",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "HTTP Methods & Status Semantics",
+        "source": "node-http"
+       },
+       {
+        "name": "Request Validation: Headers & Body",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "Response Schema Validation",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "Auth Tokens in API Tests",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "Testing Pagination",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "Error Paths & Negative Cases",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "Contract Testing Basics",
+        "source": "pw-api-testing"
+       },
+       {
+        "name": "Mocking an API Server Locally",
+        "source": "node-http"
+       },
+       {
+        "name": "Test Data Setup via API",
+        "source": "node-http"
+       },
+       {
+        "name": "Assertions on JSON with node:test",
+        "source": "node-test"
+       },
+       {
+        "name": "Performance Sanity for APIs",
+        "source": "node-http"
+       },
+       {
+        "name": "API Test Suite Organization",
+        "source": "pw-api-testing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Database Testing",
+      "items": [
+       {
+        "name": "Why Testers Query the Database",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Reading Data to Verify UI Actions",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Schema Assertions",
+        "source": "sqlite-lang"
+       },
+       {
+        "name": "Constraints: NOT NULL, UNIQUE, FK",
+        "source": "sqlite-lang"
+       },
+       {
+        "name": "Transactions in Test Setup",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Test Data Seeding & Cleanup",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Verifying Data Migrations",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Isolation Between Test Cases",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Comparing Sets of Rows",
+        "source": "sqlite-lang"
+       },
+       {
+        "name": "NULL Semantics in Assertions",
+        "source": "sqlite-lang"
+       },
+       {
+        "name": "Query Plans for Slow Checks",
+        "source": "sqlite-lang"
+       },
+       {
+        "name": "Read-Only Access in Tests",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Data Leak Checks",
+        "source": "node-sqlite"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Mobile Testing Fundamentals",
+      "items": [
+       {
+        "name": "Why Mobile Testing Differs",
+        "source": "android-testing"
+       },
+       {
+        "name": "Device & OS Fragmentation",
+        "source": "android-testing"
+       },
+       {
+        "name": "Emulators vs Real Devices",
+        "source": "android-testing"
+       },
+       {
+        "name": "Appium Architecture",
+        "source": "appium-docs"
+       },
+       {
+        "name": "Element Locators on Mobile",
+        "source": "appium-docs"
+       },
+       {
+        "name": "Gestures & Touch Actions",
+        "source": "appium-docs"
+       },
+       {
+        "name": "Permissions & Notifications",
+        "source": "android-testing"
+       },
+       {
+        "name": "Network Conditions on Mobile",
+        "source": "appium-docs"
+       },
+       {
+        "name": "Install, Upgrade & Fresh State",
+        "source": "appium-docs"
+       },
+       {
+        "name": "Deep Links & Launch Modes",
+        "source": "android-testing"
+       },
+       {
+        "name": "Accessibility on Mobile",
+        "source": "android-testing"
+       },
+       {
+        "name": "Screenshots & Device Logs",
+        "source": "appium-docs"
+       },
+       {
+        "name": "Mobile Test Matrix Design",
+        "source": "android-testing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Performance & Load Testing",
+      "items": [
+       {
+        "name": "What Performance Testing Measures",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Load vs Stress vs Spike",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Defining SLOs & Thresholds",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Virtual Users & Iterations",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Writing a k6 Script",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Reading k6 Results",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Percentiles vs Averages",
+        "source": "mdn-performance"
+       },
+       {
+        "name": "Front-End Metrics: LCP, INP, CLS",
+        "source": "mdn-performance"
+       },
+       {
+        "name": "Measuring Page Load Locally",
+        "source": "mdn-performance"
+       },
+       {
+        "name": "Bottleneck Analysis",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Test Data Volume for Load Tests",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Reporting Performance Regressions",
+        "source": "k6-docs"
+       },
+       {
+        "name": "Performance Budgets in CI",
+        "source": "mdn-performance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "CI/CD Test Automation",
+      "items": [
+       {
+        "name": "What CI Does for Tests",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Workflow, Job, Step",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Triggers: push, PR, Schedule",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Caching Dependencies",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Artifacts: Reports & Traces",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Sharding & Parallel Jobs",
+        "source": "pw-ci"
+       },
+       {
+        "name": "Headless Browsers in CI",
+        "source": "pw-ci"
+       },
+       {
+        "name": "Retries & Flaky Policy",
+        "source": "pw-ci"
+       },
+       {
+        "name": "Secrets in CI",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Required Checks & Branch Protection",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Test Reports as a Gate",
+        "source": "pw-ci"
+       },
+       {
+        "name": "Nightly Regression Runs",
+        "source": "gh-workflow-syntax"
+       },
+       {
+        "name": "Debugging a Red Pipeline",
+        "source": "pw-ci"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Test Architecture & Quality Engineering",
+      "items": [
+       {
+        "name": "The Test Pyramid in Practice",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Layer Boundaries: Unit, Integration, E2E",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Fast Feedback vs Coverage",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Test Suite Structure & Naming",
+        "source": "node-test"
+       },
+       {
+        "name": "Shared Helpers Without Shared State",
+        "source": "node-test"
+       },
+       {
+        "name": "Page Objects vs Helpers",
+        "source": "pw-pom"
+       },
+       {
+        "name": "Test Data Management Strategy",
+        "source": "node-test"
+       },
+       {
+        "name": "Environment Configuration",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Observability of Test Runs",
+        "source": "gh-actions"
+       },
+       {
+        "name": "Quality Metrics that Matter",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Flaky Test Ownership & Quarantine",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Reviewing Test Code",
+        "source": "pw-best-practices"
+       },
+       {
+        "name": "Building a Quality Culture",
+        "source": "pw-best-practices"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Desktop Application Development",
+  "goal": "تكون Desktop Application Developer قادرًا على بناء برامج سطح مكتب احترافية تعمل على Windows و Linux و macOS بـ Electron و TypeScript.",
+  "duration": "8–11 شهرًا",
+  "phases": [
+   [
+    1,
+    "Programming & Desktop Fundamentals"
+   ],
+   [
+    2,
+    "JavaScript & TypeScript"
+   ],
+   [
+    3,
+    "HTML, CSS & Advanced UI"
+   ],
+   [
+    4,
+    "React Advanced"
+   ],
+   [
+    5,
+    "Desktop Architecture & Electron"
+   ],
+   [
+    6,
+    "Node.js & Main Process Engineering"
+   ],
+   [
+    7,
+    "Filesystem & OS Integration"
+   ],
+   [
+    8,
+    "Local Databases – SQLite"
+   ],
+   [
+    9,
+    "IPC & Process Management"
+   ],
+   [
+    10,
+    "Application Security"
+   ],
+   [
+    11,
+    "Testing, Packaging & Auto Updates"
+   ],
+   [
+    12,
+    "Production Desktop Applications"
+   ]
+  ],
+  "tools": [
+   "JavaScript / TypeScript",
+   "React",
+   "Electron",
+   "Node.js",
+   "SQLite (better-sqlite3)",
+   "electron-builder",
+   "Playwright",
+   "Git"
+  ],
+  "projects": [
+   "Desktop Notes Application",
+   "File Management Tool",
+   "Offline Inventory System",
+   "Desktop Database Manager",
+   "Cross-Platform Business Application",
+   "Professional Offline-First Desktop System"
+  ],
+  "mastery": "تقدر تحول تطبيق ويب إلى برنامج Desktop متكامل بـ Electron، مع قاعدة بيانات محلية، وصلاحيات الملفات، وتثبيت وتحديث آمنين.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Programming & Desktop Fundamentals",
+      "items": [
+       {
+        "name": "Desktop App Architecture: Main & Renderer",
+        "source": "el-process-model"
+       },
+       {
+        "name": "Electron Project Setup",
+        "source": "el-first-app"
+       },
+       {
+        "name": "Node.js Runtime in the Main Process",
+        "source": "node-process"
+       },
+       {
+        "name": "Files & Paths",
+        "source": "node-path"
+       },
+       {
+        "name": "File System Operations",
+        "source": "node-fs"
+       },
+       {
+        "name": "OS Information & Platform Differences",
+        "source": "node-os"
+       },
+       {
+        "name": "Child Processes",
+        "source": "node-child-process"
+       },
+       {
+        "name": "Worker Threads",
+        "source": "node-worker-threads"
+       },
+       {
+        "name": "Events & the Event Loop",
+        "source": "node-events"
+       },
+       {
+        "name": "Modules & Packages",
+        "source": "node-packages"
+       },
+       {
+        "name": "Process Lifecycle & Exit Codes",
+        "source": "node-process"
+       },
+       {
+        "name": "Error Handling in the Main Process",
+        "source": "node-process"
+       },
+       {
+        "name": "ASAR Packaging Concepts",
+        "source": "el-asar"
+       },
+       {
+        "name": "Logging & Debugging Basics",
+        "source": "el-first-app"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "JavaScript & TypeScript",
+      "items": [
+       {
+        "name": "TypeScript Types & Inference",
+        "source": "ts-everyday"
+       },
+       {
+        "name": "Unions & Narrowing",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "Object Types & Optional Fields",
+        "source": "ts-objects"
+       },
+       {
+        "name": "Functions & Overloads",
+        "source": "ts-functions"
+       },
+       {
+        "name": "Generics for Reusable Modules",
+        "source": "ts-generics"
+       },
+       {
+        "name": "Strict Null Checks",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "Readonly & Immutability",
+        "source": "ts-objects"
+       },
+       {
+        "name": "Async & Await in TypeScript",
+        "source": "ts-functions"
+       },
+       {
+        "name": "Typing Errors & Results",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "ES Modules in Node",
+        "source": "node-esm"
+       },
+       {
+        "name": "Package Exports & Entry Points",
+        "source": "node-packages"
+       },
+       {
+        "name": "Config Files & tsconfig",
+        "source": "ts-tsconfig"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "HTML, CSS & Advanced UI",
+      "items": [
+       {
+        "name": "HTML Document Structure & Elements",
+        "source": "mdn-html-elements"
+       },
+       {
+        "name": "Semantic HTML & Landmarks",
+        "source": "mdn-html-elements"
+       },
+       {
+        "name": "CSS Cascade & Specificity",
+        "source": "mdn-specificity"
+       },
+       {
+        "name": "CSS Box Model",
+        "source": "mdn-box-model"
+       },
+       {
+        "name": "Flexbox Layout",
+        "source": "mdn-flexbox"
+       },
+       {
+        "name": "CSS Grid Layout",
+        "source": "mdn-grid"
+       },
+       {
+        "name": "Positioning & Stacking",
+        "source": "mdn-positioned"
+       },
+       {
+        "name": "Media Queries & Breakpoints",
+        "source": "mdn-media-queries"
+       },
+       {
+        "name": "CSS Custom Properties (theming)",
+        "source": "mdn-custom-properties"
+       },
+       {
+        "name": "Color Values & Contrast",
+        "source": "mdn-color"
+       },
+       {
+        "name": "ARIA Roles & Labels",
+        "source": "mdn-aria"
+       },
+       {
+        "name": "WCAG Contrast & Focus States",
+        "source": "wcag22"
+       },
+       {
+        "name": "Sizing & box-sizing",
+        "source": "mdn-box-model"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "React Advanced",
+      "items": [
+       {
+        "name": "Hooks Rules & Custom Hooks",
+        "source": "react-hooks"
+       },
+       {
+        "name": "Context & Providers",
+        "source": "react-context"
+       },
+       {
+        "name": "Error Boundaries",
+        "source": "react-error-boundaries"
+       },
+       {
+        "name": "Render Props & Composition",
+        "source": "react-render-props"
+       },
+       {
+        "name": "Performance: memo & PureComponent",
+        "source": "react-perf"
+       },
+       {
+        "name": "Virtualization for Long Lists",
+        "source": "react-perf"
+       },
+       {
+        "name": "Profiling Components",
+        "source": "react-perf"
+       },
+       {
+        "name": "Strict Mode & Side Effects",
+        "source": "react-hooks"
+       },
+       {
+        "name": "State Colocation",
+        "source": "react-context"
+       },
+       {
+        "name": "Lazy Loading Components",
+        "source": "react-perf"
+       },
+       {
+        "name": "Testing Components",
+        "source": "jest-getting-started"
+       },
+       {
+        "name": "Accessibility in React Apps",
+        "source": "mdn-aria"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Desktop Architecture & Electron",
+      "items": [
+       {
+        "name": "Main Process & Renderer Responsibilities",
+        "source": "el-process-model"
+       },
+       {
+        "name": "BrowserWindow Lifecycle",
+        "source": "el-browser-window"
+       },
+       {
+        "name": "App Lifecycle Events",
+        "source": "el-app"
+       },
+       {
+        "name": "IPC: invoke & handle",
+        "source": "el-ipc"
+       },
+       {
+        "name": "IPC: send & on (one-way)",
+        "source": "el-ipc"
+       },
+       {
+        "name": "Preload Scripts & contextBridge",
+        "source": "el-context-bridge"
+       },
+       {
+        "name": "Context Isolation",
+        "source": "el-context-isolation"
+       },
+       {
+        "name": "Process Sandboxing",
+        "source": "el-sandbox"
+       },
+       {
+        "name": "Electron Security Checklist",
+        "source": "el-security"
+       },
+       {
+        "name": "Window State & Persistence",
+        "source": "el-browser-window"
+       },
+       {
+        "name": "Menus & Tray",
+        "source": "el-menu"
+       },
+       {
+        "name": "Single Instance & Deep Links",
+        "source": "el-app"
+       },
+       {
+        "name": "Logging & Crash Handling",
+        "source": "el-app"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Node.js & Main Process Engineering",
+      "items": [
+       {
+        "name": "process & Environment Variables",
+        "source": "node-process"
+       },
+       {
+        "name": "Command-Line Arguments & Config",
+        "source": "node-process"
+       },
+       {
+        "name": "OS Module: Platform & Resources",
+        "source": "node-os"
+       },
+       {
+        "name": "Child Processes: spawn & execFile",
+        "source": "node-child-process"
+       },
+       {
+        "name": "Executing External Tools Safely",
+        "source": "node-child-process"
+       },
+       {
+        "name": "Process Signals & Graceful Shutdown",
+        "source": "node-process"
+       },
+       {
+        "name": "Detached Processes & Background Jobs",
+        "source": "node-child-process"
+       },
+       {
+        "name": "Worker Threads & MessagePort",
+        "source": "node-worker-threads"
+       },
+       {
+        "name": "EventEmitter Patterns",
+        "source": "node-events"
+       },
+       {
+        "name": "Error Handling in the Main Process",
+        "source": "node-process"
+       },
+       {
+        "name": "Memory & Performance Monitoring",
+        "source": "node-process"
+       },
+       {
+        "name": "Environment Config Validation",
+        "source": "node-process"
+       },
+       {
+        "name": "CPU & Load Awareness",
+        "source": "node-os"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "Filesystem & OS Integration",
+      "items": [
+       {
+        "name": "Reading & Writing Files (fs/promises)",
+        "source": "node-fs"
+       },
+       {
+        "name": "File Metadata & Stats",
+        "source": "node-fs"
+       },
+       {
+        "name": "Watching Files & Directories",
+        "source": "node-fs"
+       },
+       {
+        "name": "Atomic Writes & Temp Files",
+        "source": "node-fs"
+       },
+       {
+        "name": "Paths: join, resolve, normalize",
+        "source": "node-path"
+       },
+       {
+        "name": "Cross-Platform Path Rules",
+        "source": "node-path"
+       },
+       {
+        "name": "fileURLToPath & __dirname in ESM",
+        "source": "node-url"
+       },
+       {
+        "name": "Streams for Large Files",
+        "source": "node-stream"
+       },
+       {
+        "name": "App Data Directories & userData",
+        "source": "el-app"
+       },
+       {
+        "name": "Recursive Directory Traversal",
+        "source": "node-fs"
+       },
+       {
+        "name": "File Permissions & Safe Deletion",
+        "source": "node-fs"
+       },
+       {
+        "name": "Handling ENOENT & Error Codes",
+        "source": "node-fs"
+       },
+       {
+        "name": "Temp Directories with os.tmpdir",
+        "source": "node-os"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Local Databases – SQLite",
+      "items": [
+       {
+        "name": "Why a Local Database for Desktop",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "node:sqlite: DatabaseSync Basics",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Creating Tables & Schema",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Prepared Statements & Parameters",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Transactions",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Querying Rows & Mapping to Objects",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Indexes & Query Plans",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "WAL Mode & Concurrency",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Migration Versioning",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Data Validation before Insert",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Backup & Export",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Storing Files: DB vs Disk",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Debugging Slow Queries",
+        "source": "node-sqlite"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "IPC & Process Management",
+      "items": [
+       {
+        "name": "IPC Channel Design & Naming",
+        "source": "el-ipc"
+       },
+       {
+        "name": "Validating IPC Payloads",
+        "source": "el-ipc"
+       },
+       {
+        "name": "ipcMain.handle vs on",
+        "source": "el-ipc"
+       },
+       {
+        "name": "MessagePorts & MessageChannelMain",
+        "source": "el-message-channel"
+       },
+       {
+        "name": "UtilityProcess for Heavy Work",
+        "source": "el-utility-process"
+       },
+       {
+        "name": "Renderer-to-Renderer via Main",
+        "source": "el-ipc"
+       },
+       {
+        "name": "Streaming Data over IPC",
+        "source": "el-ipc"
+       },
+       {
+        "name": "Rate Limiting & Backpressure",
+        "source": "el-ipc"
+       },
+       {
+        "name": "Process Lifecycle & Crash Recovery",
+        "source": "el-app"
+       },
+       {
+        "name": "Child Window Management",
+        "source": "el-browser-window"
+       },
+       {
+        "name": "Cancelling Long Tasks",
+        "source": "el-utility-process"
+       },
+       {
+        "name": "IPC Error Propagation",
+        "source": "el-ipc"
+       },
+       {
+        "name": "webContents & Navigation Control",
+        "source": "el-web-contents"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Application Security",
+      "items": [
+       {
+        "name": "Threat Model for Desktop Apps",
+        "source": "el-security"
+       },
+       {
+        "name": "Handling Untrusted Content",
+        "source": "el-security"
+       },
+       {
+        "name": "Disabling Node Integration",
+        "source": "el-security"
+       },
+       {
+        "name": "Content Security Policy",
+        "source": "el-security"
+       },
+       {
+        "name": "Verifying Remote Content",
+        "source": "el-security"
+       },
+       {
+        "name": "Permission Requests & Session",
+        "source": "el-security"
+       },
+       {
+        "name": "Preventing Path Traversal",
+        "source": "node-path"
+       },
+       {
+        "name": "safeStorage & OS Keychain",
+        "source": "el-safe-storage"
+       },
+       {
+        "name": "External Links & openExternal",
+        "source": "el-security"
+       },
+       {
+        "name": "Dependency Supply Chain",
+        "source": "el-security"
+       },
+       {
+        "name": "Code Signing & Integrity",
+        "source": "el-code-signing"
+       },
+       {
+        "name": "Redacting Secrets in Logs",
+        "source": "el-safe-storage"
+       },
+       {
+        "name": "Security Updates & Disclosure",
+        "source": "el-security"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Testing, Packaging & Auto Updates",
+      "items": [
+       {
+        "name": "Testing Strategy for Desktop Apps",
+        "source": "el-testing"
+       },
+       {
+        "name": "Unit Tests for Main Process Logic",
+        "source": "el-testing"
+       },
+       {
+        "name": "End-to-End Testing with Playwright",
+        "source": "el-testing"
+       },
+       {
+        "name": "Testing IPC Handlers",
+        "source": "el-testing"
+       },
+       {
+        "name": "Mocking Native APIs",
+        "source": "el-testing"
+       },
+       {
+        "name": "Packaging: asar & Bundling",
+        "source": "el-packaging"
+       },
+       {
+        "name": "Build Targets & Installers",
+        "source": "el-packaging"
+       },
+       {
+        "name": "Code Signing in the Pipeline",
+        "source": "el-code-signing"
+       },
+       {
+        "name": "Auto Updates: Architecture",
+        "source": "el-updates"
+       },
+       {
+        "name": "Release Channels & Rollback",
+        "source": "el-updates"
+       },
+       {
+        "name": "Versioning & Changelogs",
+        "source": "el-updates"
+       },
+       {
+        "name": "CI Builds for Three Platforms",
+        "source": "el-packaging"
+       },
+       {
+        "name": "Smoke Tests on Packaged Builds",
+        "source": "el-testing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Production Desktop Applications",
+      "items": [
+       {
+        "name": "Logging Strategy in Production",
+        "source": "el-app"
+       },
+       {
+        "name": "Crash Reporting & Telemetry",
+        "source": "el-app"
+       },
+       {
+        "name": "Startup Time Optimization",
+        "source": "el-app"
+       },
+       {
+        "name": "Memory Leaks in Long Sessions",
+        "source": "node-process"
+       },
+       {
+        "name": "Offline & Network Resilience",
+        "source": "el-updates"
+       },
+       {
+        "name": "Feature Flags & Staged Rollout",
+        "source": "el-updates"
+       },
+       {
+        "name": "Support Bundles & Diagnostics",
+        "source": "el-app"
+       },
+       {
+        "name": "Error Budgets & Monitoring",
+        "source": "el-app"
+       },
+       {
+        "name": "Data Migration on Upgrade",
+        "source": "node-sqlite"
+       },
+       {
+        "name": "Uninstall & Data Cleanup",
+        "source": "node-fs"
+       },
+       {
+        "name": "Performance Profiling of the Main Process",
+        "source": "node-process"
+       },
+       {
+        "name": "Release Checklist",
+        "source": "el-packaging"
+       },
+       {
+        "name": "Post-Release Monitoring & Feedback",
+        "source": "el-updates"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Game Development Engineering",
+  "goal": "تكون Game Developer قادرًا على تصميم وبرمجة ألعاب 2D و3D وإدارة دورة تطوير اللعبة حتى إصدارها.",
+  "duration": "12–18 شهرًا",
+  "phases": [
+   [
+    1,
+    "Programming Fundamentals"
+   ],
+   [
+    2,
+    "Mathematics for Game Development"
+   ],
+   [
+    3,
+    "Physics for Games"
+   ],
+   [
+    4,
+    "C# Programming"
+   ],
+   [
+    5,
+    "Game Engine Fundamentals"
+   ],
+   [
+    6,
+    "2D Game Development"
+   ],
+   [
+    7,
+    "3D Game Development"
+   ],
+   [
+    8,
+    "Game Physics & Animation"
+   ],
+   [
+    9,
+    "AI for Games"
+   ],
+   [
+    10,
+    "Game Architecture & Design Patterns"
+   ],
+   [
+    11,
+    "Multiplayer & Networking"
+   ],
+   [
+    12,
+    "Optimization, Publishing & Monetization"
+   ]
+  ],
+  "tools": [
+   "Unity",
+   "C#",
+   "Git"
+  ],
+  "projects": [
+   "2D Platformer",
+   "Puzzle Game",
+   "3D Adventure Game",
+   "AI Enemy System",
+   "Multiplayer Prototype",
+   "لعبة متكاملة قابلة للنشر"
+  ],
+  "mastery": "تقدر تبني لعبة متكاملة، وتتعامل مع الرسوميات والفيزياء والذكاء الاصطناعي والأداء والنشر.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Programming Fundamentals",
+      "items": [
+       {
+        "name": "Variables & Value Types",
+        "source": "cs-types"
+       },
+       {
+        "name": "Operators & Expressions",
+        "source": "cs-operators"
+       },
+       {
+        "name": "Control Flow: if & switch",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Loops & Iteration",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Methods & Parameters",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Arrays & Lists",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Strings & Formatting",
+        "source": "cs-types"
+       },
+       {
+        "name": "Console Input & Output",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Debugging & Reading Errors",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Comments & Naming Conventions",
+        "source": "cs-structure"
+       },
+       {
+        "name": "Structuring a Small Program",
+        "source": "cs-structure"
+       },
+       {
+        "name": "Integer & Float Limits",
+        "source": "cs-types"
+       },
+       {
+        "name": "From Script to Game Loop",
+        "source": "cs-tour"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Mathematics for Game Development",
+      "items": [
+       {
+        "name": "Vectors & Scalars",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Vector Addition & Scaling",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Dot Product & Angle",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Normalization & Distance",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Rotation with Sin & Cos",
+        "source": "cs-math"
+       },
+       {
+        "name": "Coordinate Spaces",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Angles, Radians & Degrees",
+        "source": "cs-math"
+       },
+       {
+        "name": "Interpolation (Lerp)",
+        "source": "cs-math"
+       },
+       {
+        "name": "Clamping & Ranges",
+        "source": "cs-math"
+       },
+       {
+        "name": "Rounding & Precision",
+        "source": "cs-math"
+       },
+       {
+        "name": "Randomness in Games",
+        "source": "cs-random"
+       },
+       {
+        "name": "Probability Basics",
+        "source": "cs-random"
+       },
+       {
+        "name": "Math for Movement",
+        "source": "cs-vector2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Physics for Games",
+      "items": [
+       {
+        "name": "Position, Velocity & Acceleration",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Frame-Rate Independent Motion",
+        "source": "cs-vector2"
+       },
+       {
+        "name": "Gravity & Falling",
+        "source": "cs-math"
+       },
+       {
+        "name": "Collision Detection: AABB",
+        "source": "cs-math"
+       },
+       {
+        "name": "Circle Collision",
+        "source": "cs-math"
+       },
+       {
+        "name": "Restitution & Bounce",
+        "source": "cs-math"
+       },
+       {
+        "name": "Friction & Damping",
+        "source": "cs-math"
+       },
+       {
+        "name": "Mass & Force",
+        "source": "cs-math"
+       },
+       {
+        "name": "Projectile Motion",
+        "source": "cs-math"
+       },
+       {
+        "name": "Fixed Timestep & Accumulator",
+        "source": "cs-math"
+       },
+       {
+        "name": "Sleeping & Resting Bodies",
+        "source": "cs-math"
+       },
+       {
+        "name": "Units & Scale Consistency",
+        "source": "cs-math"
+       },
+       {
+        "name": "Debugging Physics Values",
+        "source": "cs-tour"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "C# Programming",
+      "items": [
+       {
+        "name": "Classes & Objects",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Fields, Properties & Encapsulation",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Constructors & Object Initialization",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Inheritance & Virtual Methods",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Interfaces & Abstraction",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Enums & Pattern Matching",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Structs vs Classes",
+        "source": "cs-types"
+       },
+       {
+        "name": "Collections: List & Dictionary",
+        "source": "cs-tour"
+       },
+       {
+        "name": "LINQ Basics",
+        "source": "cs-linq"
+       },
+       {
+        "name": "Exceptions & Guard Clauses",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Generics",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Events & Delegates",
+        "source": "cs-tour"
+       },
+       {
+        "name": "Namespaces & Project Layout",
+        "source": "cs-structure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Game Engine Fundamentals",
+      "items": [
+       {
+        "name": "What a Game Engine Does",
+        "source": "unity-manual"
+       },
+       {
+        "name": "Scenes & the Editor Workflow",
+        "source": "unity-manual"
+       },
+       {
+        "name": "GameObjects & Components",
+        "source": "unity-gameobjects"
+       },
+       {
+        "name": "Transforms: Position, Rotation, Scale",
+        "source": "unity-gameobjects"
+       },
+       {
+        "name": "MonoBehaviour Lifecycle",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Update vs FixedUpdate",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Prefabs & Instantiation",
+        "source": "unity-gameobjects"
+       },
+       {
+        "name": "Input Basics",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Assets, Import & GUIDs",
+        "source": "unity-manual"
+       },
+       {
+        "name": "Time & Delta Time in Unity",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Tags, Layers & Collision Matrix",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Building & Running a Scene",
+        "source": "unity-build"
+       },
+       {
+        "name": "Debugging in the Editor",
+        "source": "unity-scripting"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "2D Game Development",
+      "items": [
+       {
+        "name": "Sprites & Sprite Renderer",
+        "source": "unity-2d"
+       },
+       {
+        "name": "Sprite Atlas & Import Settings",
+        "source": "unity-2d"
+       },
+       {
+        "name": "2D Physics: Rigidbody2D & Collider2D",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Tilemaps",
+        "source": "unity-2d"
+       },
+       {
+        "name": "2D Animation & Sprite Sheets",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Camera Setup for 2D",
+        "source": "unity-2d"
+       },
+       {
+        "name": "Parallax Backgrounds",
+        "source": "unity-2d"
+       },
+       {
+        "name": "Pixel-Perfect Rendering",
+        "source": "unity-2d"
+       },
+       {
+        "name": "Sorting Layers & Order in Layer",
+        "source": "unity-2d"
+       },
+       {
+        "name": "2D Platformer Movement Patterns",
+        "source": "unity-physics"
+       },
+       {
+        "name": "2D Trigger Events",
+        "source": "unity-physics"
+       },
+       {
+        "name": "2D UI & HUD",
+        "source": "unity-manual"
+       },
+       {
+        "name": "2D Level Design Workflow",
+        "source": "unity-2d"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "3D Game Development",
+      "items": [
+       {
+        "name": "Meshes, Materials & Shaders",
+        "source": "unity-lighting"
+       },
+       {
+        "name": "Cameras: Perspective vs Orthographic",
+        "source": "unity-manual"
+       },
+       {
+        "name": "Lighting & Shadows",
+        "source": "unity-lighting"
+       },
+       {
+        "name": "3D Physics Bodies",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Character Controller vs Rigidbody",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Terrain & Environment Building",
+        "source": "unity-manual"
+       },
+       {
+        "name": "Skyboxes & Fog",
+        "source": "unity-lighting"
+       },
+       {
+        "name": "3D Audio & Spatial Sound",
+        "source": "unity-manual"
+       },
+       {
+        "name": "First-Person vs Third-Person Camera",
+        "source": "unity-manual"
+       },
+       {
+        "name": "3D Animation with Animator",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Occlusion & Culling",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Level Blockout Workflow",
+        "source": "unity-manual"
+       },
+       {
+        "name": "3D Performance Considerations",
+        "source": "unity-performance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Game Physics & Animation",
+      "items": [
+       {
+        "name": "Rigidbody Dynamics Basics",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Colliders & Compound Colliders",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Collision Detection Modes",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Joints & Constraints",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Raycasting",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Physics Materials & Friction",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Animator Controller & States",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Blend Trees",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Animation Events",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Root Motion",
+        "source": "unity-animation"
+       },
+       {
+        "name": "IK & Avatar Setup",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Timeline for Cutscenes",
+        "source": "unity-animation"
+       },
+       {
+        "name": "Physics & Animation Performance",
+        "source": "unity-performance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "AI for Games",
+      "items": [
+       {
+        "name": "AI in Games: Reactive vs Planned",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "NavMesh Baking",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "NavMeshAgent Movement",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "Patrol & Waypoints",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "Chase & Flee Behaviors",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "Off-Mesh Links",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "Dynamic Obstacles",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "State Machines for Enemies",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Behavior Trees Concept",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Perception: Vision & Hearing",
+        "source": "unity-physics"
+       },
+       {
+        "name": "Pathfinding Cost & Areas",
+        "source": "unity-ai-nav"
+       },
+       {
+        "name": "Group Coordination & Spawning",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "AI Debugging & Tuning",
+        "source": "unity-ai-nav"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Game Architecture & Design Patterns",
+      "items": [
+       {
+        "name": "Separation of Data & Behavior",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Component-Based Architecture",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "ScriptableObjects for Data",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Singleton & Service Locator Trade-offs",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Object Pooling Pattern",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Observer & Event Systems",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Command Pattern for Input & Undo",
+        "source": "cs-oop"
+       },
+       {
+        "name": "State Pattern for Game Flow",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Factory & Spawning Systems",
+        "source": "cs-oop"
+       },
+       {
+        "name": "Dependency Direction & Assemblies",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Save Systems & Serialization",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Config-Driven Content",
+        "source": "unity-scripting"
+       },
+       {
+        "name": "Code Review for Game Code",
+        "source": "cs-oop"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Multiplayer & Networking",
+      "items": [
+       {
+        "name": "Client-Server vs Peer-to-Peer",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Authoritative Server Model",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Latency, Jitter & Tick Rate",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Netcode for GameObjects Overview",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "NetworkObject & Spawning",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "NetworkVariables & Sync",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "RPCs & Server RPCs",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Client Prediction & Reconciliation",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Interpolation & Snapshot Smoothing",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Lobbies & Matchmaking",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Cheating & Server Validation",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Testing Multiplayer Locally",
+        "source": "unity-multiplayer"
+       },
+       {
+        "name": "Bandwidth Budgeting",
+        "source": "unity-multiplayer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Optimization, Publishing & Monetization",
+      "items": [
+       {
+        "name": "Profiling: CPU & GPU",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Draw Calls & Batching",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Memory & Garbage Collection",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Asset Import & Texture Compression",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Build Targets & Player Settings",
+        "source": "unity-build"
+       },
+       {
+        "name": "Platform Store Requirements",
+        "source": "unity-build"
+       },
+       {
+        "name": "Monetization Models Overview",
+        "source": "unity-iap"
+       },
+       {
+        "name": "In-App Purchases Setup",
+        "source": "unity-iap"
+       },
+       {
+        "name": "Ads Integration Considerations",
+        "source": "unity-iap"
+       },
+       {
+        "name": "Analytics & Telemetry",
+        "source": "unity-performance"
+       },
+       {
+        "name": "Store Submission Checklist",
+        "source": "unity-build"
+       },
+       {
+        "name": "Post-Launch Updates & Live Ops",
+        "source": "unity-build"
+       },
+       {
+        "name": "Live Game Health Monitoring",
+        "source": "unity-performance"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Odoo ERP Development & Business Systems",
+  "goal": "تكون Odoo Developer قادرًا على تحليل احتياجات الشركات، وتخصيص وتطوير أنظمة ERP وربطها بالأنظمة الخارجية.",
+  "duration": "9–12 شهرًا",
+  "phases": [
+   [
+    1,
+    "Business Processes & ERP Fundamentals"
+   ],
+   [
+    2,
+    "Python Programming"
+   ],
+   [
+    3,
+    "PostgreSQL & SQL"
+   ],
+   [
+    4,
+    "Odoo Architecture"
+   ],
+   [
+    5,
+    "Odoo ORM & Models"
+   ],
+   [
+    6,
+    "Views, XML & UI Customization"
+   ],
+   [
+    7,
+    "Security & Access Rights"
+   ],
+   [
+    8,
+    "Business Logic & Workflows"
+   ],
+   [
+    9,
+    "Sales, Purchase & Inventory Modules"
+   ],
+   [
+    10,
+    "Accounting & HR Fundamentals"
+   ],
+   [
+    11,
+    "Odoo API & Integrations"
+   ],
+   [
+    12,
+    "Custom Modules, Testing & Deployment"
+   ]
+  ],
+  "tools": [
+   "Python",
+   "PostgreSQL",
+   "Odoo Framework",
+   "XML",
+   "ORM",
+   "QWeb",
+   "JavaScript / OWL",
+   "JSON-2 API",
+   "Linux",
+   "Docker",
+   "Git"
+  ],
+  "projects": [
+   "Custom CRM Module",
+   "Inventory Management Customization",
+   "Sales & Purchase Management",
+   "HR Management Module",
+   "Accounting Integration",
+   "Complete Business ERP Solution"
+  ],
+  "mastery": "تقدر تحلل عملية تجارية لشركة، وتحولها إلى Modules داخل Odoo، وتطورها وتختبرها وتنشرها وتدعمها.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Business Processes & ERP Fundamentals",
+      "items": [
+       {
+        "name": "What ERP Systems Do",
+        "source": "od-docs"
+       },
+       {
+        "name": "Odoo App Suite Overview",
+        "source": "od-docs"
+       },
+       {
+        "name": "Sales to Invoice Flow",
+        "source": "od-sales"
+       },
+       {
+        "name": "Purchase to Receipt Flow",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Inventory Operations",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Double-Entry Accounting Basics",
+        "source": "od-finance"
+       },
+       {
+        "name": "Chart of Accounts",
+        "source": "od-finance"
+       },
+       {
+        "name": "Employee Records & Contracts",
+        "source": "od-hr"
+       },
+       {
+        "name": "Master Data vs Transactions",
+        "source": "od-docs"
+       },
+       {
+        "name": "Multi-Company Structure",
+        "source": "od-docs"
+       },
+       {
+        "name": "Document States & Workflows",
+        "source": "od-sales"
+       },
+       {
+        "name": "ERP Implementation Phases",
+        "source": "od-docs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Python Programming",
+      "items": [
+       {
+        "name": "Variables & Types",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Lists & Dictionaries",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Functions & Arguments",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Classes & Objects",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Inheritance",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Modules & Imports",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Exceptions",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Decorators",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Comprehensions",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Context Managers",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Type Hints",
+        "source": "py-stdlib"
+       },
+       {
+        "name": "Virtual Environments",
+        "source": "py-stdlib"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "PostgreSQL & SQL",
+      "items": [
+       {
+        "name": "Connecting with psql",
+        "source": "de-pg-tutorial"
+       },
+       {
+        "name": "CREATE TABLE & Types",
+        "source": "de-pg-datatype"
+       },
+       {
+        "name": "SELECT & Filtering",
+        "source": "de-pg-select"
+       },
+       {
+        "name": "JOINs",
+        "source": "de-pg-tableexpr"
+       },
+       {
+        "name": "GROUP BY & Aggregates",
+        "source": "de-pg-aggregate"
+       },
+       {
+        "name": "Subqueries",
+        "source": "de-pg-tableexpr"
+       },
+       {
+        "name": "Indexes",
+        "source": "de-pg-indexes"
+       },
+       {
+        "name": "Transactions",
+        "source": "de-pg-transactions"
+       },
+       {
+        "name": "Constraints",
+        "source": "de-pg-constraints"
+       },
+       {
+        "name": "Views",
+        "source": "de-pg-view"
+       },
+       {
+        "name": "EXPLAIN & Query Plans",
+        "source": "de-pg-explain"
+       },
+       {
+        "name": "Sequences & IDs",
+        "source": "de-pg-ddl"
+       },
+       {
+        "name": "JSON Columns",
+        "source": "de-pg-json"
+       },
+       {
+        "name": "Database Backup & Restore",
+        "source": "od-admin"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Odoo Architecture",
+      "items": [
+       {
+        "name": "Server, Database & Addons",
+        "source": "od-dev"
+       },
+       {
+        "name": "Module Structure",
+        "source": "od-sf101"
+       },
+       {
+        "name": "Module Manifests",
+        "source": "od-manifest"
+       },
+       {
+        "name": "Addons Path",
+        "source": "od-dev"
+       },
+       {
+        "name": "Registry & Model Loading",
+        "source": "od-sf101"
+       },
+       {
+        "name": "Environment (env)",
+        "source": "od-orm"
+       },
+       {
+        "name": "Cursors & Transactions",
+        "source": "od-orm"
+       },
+       {
+        "name": "ORM Caching",
+        "source": "od-perf"
+       },
+       {
+        "name": "Multi-Database Setup",
+        "source": "od-admin"
+       },
+       {
+        "name": "Development Setup",
+        "source": "od-sf101"
+       },
+       {
+        "name": "Debugging & Logs",
+        "source": "od-perf"
+       },
+       {
+        "name": "Upgrade Scripts",
+        "source": "od-dev"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Odoo ORM & Models",
+      "items": [
+       {
+        "name": "Model Classes & _name",
+        "source": "od-orm"
+       },
+       {
+        "name": "Field Types",
+        "source": "od-orm"
+       },
+       {
+        "name": "Relational Fields",
+        "source": "od-orm"
+       },
+       {
+        "name": "Computed Fields",
+        "source": "od-orm"
+       },
+       {
+        "name": "Related & Company-Dependent Fields",
+        "source": "od-orm"
+       },
+       {
+        "name": "onchange & Python Constraints",
+        "source": "od-orm"
+       },
+       {
+        "name": "CRUD API: create, write, unlink",
+        "source": "od-orm"
+       },
+       {
+        "name": "Search Domains",
+        "source": "od-orm"
+       },
+       {
+        "name": "Recordsets & Chaining",
+        "source": "od-orm"
+       },
+       {
+        "name": "Context & sudo()",
+        "source": "od-orm"
+       },
+       {
+        "name": "Default Values & _order",
+        "source": "od-orm"
+       },
+       {
+        "name": "Model Inheritance (_inherit)",
+        "source": "od-orm"
+       },
+       {
+        "name": "Abstract & Transient Models",
+        "source": "od-orm"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Views, XML & UI Customization",
+      "items": [
+       {
+        "name": "View Types Overview",
+        "source": "od-views"
+       },
+       {
+        "name": "Form Views",
+        "source": "od-views"
+       },
+       {
+        "name": "List Views",
+        "source": "od-views"
+       },
+       {
+        "name": "Search Views & Filters",
+        "source": "od-views"
+       },
+       {
+        "name": "Kanban Views",
+        "source": "od-views"
+       },
+       {
+        "name": "View Inheritance with xpath",
+        "source": "od-views"
+       },
+       {
+        "name": "Actions & Menus",
+        "source": "od-actions"
+       },
+       {
+        "name": "QWeb Templates",
+        "source": "od-qweb"
+       },
+       {
+        "name": "Owl Components",
+        "source": "od-owl"
+       },
+       {
+        "name": "Data Files & XML IDs",
+        "source": "od-data"
+       },
+       {
+        "name": "Asset Bundles",
+        "source": "od-owl"
+       },
+       {
+        "name": "Report Templates",
+        "source": "od-qweb"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "Security & Access Rights",
+      "items": [
+       {
+        "name": "Groups & Categories",
+        "source": "od-security"
+       },
+       {
+        "name": "Access Rights (ir.model.access)",
+        "source": "od-security"
+       },
+       {
+        "name": "Record Rules",
+        "source": "od-security"
+       },
+       {
+        "name": "Field-Level Groups",
+        "source": "od-security"
+       },
+       {
+        "name": "Superuser & sudo()",
+        "source": "od-security"
+       },
+       {
+        "name": "Multi-Company Rules",
+        "source": "od-security"
+       },
+       {
+        "name": "Portal & Public Users",
+        "source": "od-security"
+       },
+       {
+        "name": "Password & Session Security",
+        "source": "od-security"
+       },
+       {
+        "name": "Audit Trail",
+        "source": "od-security"
+       },
+       {
+        "name": "Least Privilege in Odoo",
+        "source": "od-security"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Business Logic & Workflows",
+      "items": [
+       {
+        "name": "Automated Actions",
+        "source": "od-actions"
+       },
+       {
+        "name": "Server Actions",
+        "source": "od-actions"
+       },
+       {
+        "name": "Scheduled Actions (ir.cron)",
+        "source": "od-actions"
+       },
+       {
+        "name": "State Fields & Transitions",
+        "source": "od-orm"
+       },
+       {
+        "name": "Workflow Buttons",
+        "source": "od-views"
+       },
+       {
+        "name": "Sequence Numbers",
+        "source": "od-data"
+       },
+       {
+        "name": "Multi-Step Approvals",
+        "source": "od-actions"
+       },
+       {
+        "name": "Business Constraints",
+        "source": "od-orm"
+       },
+       {
+        "name": "Transaction Boundaries",
+        "source": "od-orm"
+       },
+       {
+        "name": "Notifications & Activities",
+        "source": "od-actions"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Sales, Purchase & Inventory Modules",
+      "items": [
+       {
+        "name": "Quotations & Sales Orders",
+        "source": "od-sales"
+       },
+       {
+        "name": "Pricing & Pricelists",
+        "source": "od-sales"
+       },
+       {
+        "name": "Delivery Orders",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Purchase Orders",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Stock Locations & Transfers",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Lots & Serials",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Reordering Rules",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Invoicing from Sales",
+        "source": "od-sales"
+       },
+       {
+        "name": "Returns & Credit Notes",
+        "source": "od-sales"
+       },
+       {
+        "name": "Inventory Valuation",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Multi-Warehouse",
+        "source": "od-inventory"
+       },
+       {
+        "name": "Customizing Sale Order Lines",
+        "source": "od-sales"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Accounting & HR Fundamentals",
+      "items": [
+       {
+        "name": "Journal Entries",
+        "source": "od-finance"
+       },
+       {
+        "name": "Invoices & Payments",
+        "source": "od-finance"
+       },
+       {
+        "name": "Taxes",
+        "source": "od-finance"
+       },
+       {
+        "name": "Fiscal Positions",
+        "source": "od-finance"
+       },
+       {
+        "name": "Bank Reconciliation",
+        "source": "od-finance"
+       },
+       {
+        "name": "Financial Reports",
+        "source": "od-finance"
+       },
+       {
+        "name": "Employee Directory",
+        "source": "od-hr"
+       },
+       {
+        "name": "Contracts & Payroll Basics",
+        "source": "od-hr"
+       },
+       {
+        "name": "Time Off & Attendance",
+        "source": "od-hr"
+       },
+       {
+        "name": "Recruitment Pipeline",
+        "source": "od-hr"
+       },
+       {
+        "name": "Expenses",
+        "source": "od-hr"
+       },
+       {
+        "name": "Access to Sensitive Data",
+        "source": "od-hr"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Odoo API & Integrations",
+      "items": [
+       {
+        "name": "External JSON-2 API",
+        "source": "od-api"
+       },
+       {
+        "name": "Authentication & API Keys",
+        "source": "od-api"
+       },
+       {
+        "name": "CRUD over the API",
+        "source": "od-api"
+       },
+       {
+        "name": "Search Domains over the API",
+        "source": "od-api"
+       },
+       {
+        "name": "RPC vs REST Tradeoffs",
+        "source": "od-api"
+       },
+       {
+        "name": "Importing Data with CSV & XML",
+        "source": "od-data"
+       },
+       {
+        "name": "Scheduled Sync Jobs",
+        "source": "od-actions"
+       },
+       {
+        "name": "Error Handling & Retries",
+        "source": "od-api"
+       },
+       {
+        "name": "Batching & Rate Limits",
+        "source": "od-api"
+       },
+       {
+        "name": "Integration Testing",
+        "source": "od-testing"
+       },
+       {
+        "name": "Security of External Access",
+        "source": "od-security"
+       },
+       {
+        "name": "Webhooks & Callbacks",
+        "source": "od-actions"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Custom Modules, Testing & Deployment",
+      "items": [
+       {
+        "name": "Module Scaffolding",
+        "source": "od-manifest"
+       },
+       {
+        "name": "Unit Tests with TransactionCase",
+        "source": "od-testing"
+       },
+       {
+        "name": "Form & Tour Tests",
+        "source": "od-testing"
+       },
+       {
+        "name": "Running Test Suites",
+        "source": "od-testing"
+       },
+       {
+        "name": "Upgrade-Safe Code",
+        "source": "od-perf"
+       },
+       {
+        "name": "Performance: prefetch & read_group",
+        "source": "od-perf"
+       },
+       {
+        "name": "System Configuration",
+        "source": "od-deploy"
+       },
+       {
+        "name": "Database Backup & Restore",
+        "source": "od-admin"
+       },
+       {
+        "name": "Staging vs Production",
+        "source": "od-deploy"
+       },
+       {
+        "name": "Logging & Monitoring",
+        "source": "od-deploy"
+       },
+       {
+        "name": "Release Checklist",
+        "source": "od-manifest"
+       },
+       {
+        "name": "Post-Deploy Support",
+        "source": "od-admin"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Web Frontend Engineering",
+  "goal": "تكون Frontend Developer قادرًا على بناء واجهات ويب بـ JavaScript/TypeScript و React و Next.js، سريعة و متاحة للجميع.",
+  "duration": "6–9 أشهر",
+  "phases": [
+   [
+    1,
+    "Web Fundamentals (HTML & CSS)"
+   ],
+   [
+    2,
+    "JavaScript Core"
+   ],
+   [
+    3,
+    "TypeScript for the Web"
+   ],
+   [
+    4,
+    "React Fundamentals"
+   ],
+   [
+    5,
+    "React Advanced Patterns"
+   ],
+   [
+    6,
+    "Next.js App Router"
+   ],
+   [
+    7,
+    "State & Data Fetching"
+   ],
+   [
+    8,
+    "Forms & Validation"
+   ],
+   [
+    9,
+    "Accessibility & Responsive Design"
+   ],
+   [
+    10,
+    "Performance & Core Web Vitals"
+   ],
+   [
+    11,
+    "Testing the Frontend"
+   ],
+   [
+    12,
+    "Deployment & Production Web Apps"
+   ]
+  ],
+  "tools": [
+   "HTML",
+   "CSS",
+   "JavaScript / TypeScript",
+   "React",
+   "Next.js",
+   "Tailwind CSS",
+   "Playwright",
+   "Git"
+  ],
+  "projects": [
+   "Personal Portfolio",
+   "Dashboard with Charts",
+   "E-commerce Storefront",
+   "Blog with MDX",
+   "Full-Stack Next.js App",
+   "Production Web Application"
+  ],
+  "mastery": "تقدر تبني تطبيق ويب متكامل بـ Next.js: واجهات، حالة، بيانات، إتاحة، أداء، اختبارات، و نشر.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Web Fundamentals (HTML & CSS)",
+      "items": [
+       {
+        "name": "How the Web and HTTP Work",
+        "source": "mdn-http"
+       },
+       {
+        "name": "HTML Document Structure and Syntax",
+        "source": "mdn-html-basics"
+       },
+       {
+        "name": "Semantic HTML Elements",
+        "source": "mdn-html-ref"
+       },
+       {
+        "name": "Responsive Images",
+        "source": "mdn-responsive-img"
+       },
+       {
+        "name": "SVG Basics",
+        "source": "mdn-svg"
+       },
+       {
+        "name": "Learn HTML Course",
+        "source": "web-learn-html"
+       },
+       {
+        "name": "CSS Styling Basics",
+        "source": "mdn-css-first"
+       },
+       {
+        "name": "The Cascade and Specificity",
+        "source": "mdn-cascade"
+       },
+       {
+        "name": "The Box Model",
+        "source": "mdn-box-model"
+       },
+       {
+        "name": "CSS Colors",
+        "source": "mdn-color"
+       },
+       {
+        "name": "Text Styling",
+        "source": "mdn-typography"
+       },
+       {
+        "name": "Web Fonts",
+        "source": "mdn-fonts"
+       },
+       {
+        "name": "CSS Custom Properties",
+        "source": "mdn-custom-props"
+       },
+       {
+        "name": "Logical Properties",
+        "source": "mdn-logical"
+       },
+       {
+        "name": "CSS Layout Overview",
+        "source": "mdn-css-layout"
+       },
+       {
+        "name": "Flexbox",
+        "source": "mdn-flexbox"
+       },
+       {
+        "name": "CSS Grid",
+        "source": "mdn-grid"
+       },
+       {
+        "name": "Learn CSS Course",
+        "source": "web-learn-css"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "JavaScript Core",
+      "items": [
+       {
+        "name": "Variables and Data Types",
+        "source": "mdn-js-grammar"
+       },
+       {
+        "name": "Control Flow",
+        "source": "mdn-js-control"
+       },
+       {
+        "name": "Functions and Arrow Functions",
+        "source": "mdn-js-functions"
+       },
+       {
+        "name": "Closures",
+        "source": "mdn-js-closures"
+       },
+       {
+        "name": "Template Literals",
+        "source": "mdn-js-template"
+       },
+       {
+        "name": "Destructuring",
+        "source": "mdn-js-destructuring"
+       },
+       {
+        "name": "Spread and Rest",
+        "source": "mdn-js-spread"
+       },
+       {
+        "name": "Arrays and Indexed Collections",
+        "source": "mdn-js-arrays"
+       },
+       {
+        "name": "Array map and filter",
+        "source": "mdn-js-map"
+       },
+       {
+        "name": "Array reduce",
+        "source": "mdn-js-reduce"
+       },
+       {
+        "name": "The this Keyword",
+        "source": "mdn-js-this"
+       },
+       {
+        "name": "Optional Chaining",
+        "source": "mdn-js-optchain"
+       },
+       {
+        "name": "Nullish Coalescing",
+        "source": "mdn-js-nullish"
+       },
+       {
+        "name": "Working with Objects",
+        "source": "mdn-js-objects"
+       },
+       {
+        "name": "Classes",
+        "source": "mdn-js-classes"
+       },
+       {
+        "name": "Prototype Chain",
+        "source": "mdn-js-proto"
+       },
+       {
+        "name": "Map and Set",
+        "source": "mdn-js-keyed"
+       },
+       {
+        "name": "Iterators and Generators",
+        "source": "mdn-js-iterators"
+       },
+       {
+        "name": "JavaScript Modules",
+        "source": "mdn-js-modules"
+       },
+       {
+        "name": "Promises",
+        "source": "mdn-js-promises"
+       },
+       {
+        "name": "async and await",
+        "source": "mdn-js-asyncfn"
+       },
+       {
+        "name": "Event Loop and Execution Order",
+        "source": "mdn-js-eventloop"
+       },
+       {
+        "name": "Error Handling with try...catch",
+        "source": "mdn-js-errors"
+       },
+       {
+        "name": "JSON",
+        "source": "mdn-js-json"
+       },
+       {
+        "name": "Regular Expressions",
+        "source": "mdn-js-regex"
+       },
+       {
+        "name": "Date",
+        "source": "mdn-js-date"
+       },
+       {
+        "name": "Intl Formatting",
+        "source": "mdn-js-intl"
+       },
+       {
+        "name": "The DOM",
+        "source": "mdn-dom"
+       },
+       {
+        "name": "Selecting Elements",
+        "source": "mdn-jsdom-dom"
+       },
+       {
+        "name": "Creating Elements",
+        "source": "mdn-createel"
+       },
+       {
+        "name": "Changing Classes with classList",
+        "source": "mdn-classlist"
+       },
+       {
+        "name": "Custom Data Attributes with dataset",
+        "source": "mdn-dataset"
+       },
+       {
+        "name": "Events",
+        "source": "mdn-events"
+       },
+       {
+        "name": "Listening with addEventListener",
+        "source": "mdn-addevent"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "TypeScript for the Web",
+      "items": [
+       {
+        "name": "TypeScript Handbook Overview",
+        "source": "ts-handbook"
+       },
+       {
+        "name": "TypeScript for JavaScript Programmers",
+        "source": "ts-js"
+       },
+       {
+        "name": "Everyday Types",
+        "source": "ts-basic-types"
+       },
+       {
+        "name": "Narrowing",
+        "source": "ts-narrowing"
+       },
+       {
+        "name": "Functions in TypeScript",
+        "source": "ts-functions"
+       },
+       {
+        "name": "Object Types",
+        "source": "ts-objects"
+       },
+       {
+        "name": "Generics",
+        "source": "ts-generics"
+       },
+       {
+        "name": "keyof Type Operator",
+        "source": "ts-keyof"
+       },
+       {
+        "name": "typeof Type Operator",
+        "source": "ts-typeofop"
+       },
+       {
+        "name": "Indexed Access Types",
+        "source": "ts-indexed"
+       },
+       {
+        "name": "Mapped Types",
+        "source": "ts-mapped"
+       },
+       {
+        "name": "Conditional Types",
+        "source": "ts-conditional"
+       },
+       {
+        "name": "Template Literal Types",
+        "source": "ts-template"
+       },
+       {
+        "name": "Utility Types",
+        "source": "ts-utility"
+       },
+       {
+        "name": "Classes in TypeScript",
+        "source": "ts-classes"
+       },
+       {
+        "name": "Modules in TypeScript",
+        "source": "ts-modules"
+       },
+       {
+        "name": "Enums",
+        "source": "ts-enums"
+       },
+       {
+        "name": "tsconfig.json",
+        "source": "ts-tsconfig"
+       },
+       {
+        "name": "Declaration Files",
+        "source": "ts-declaration"
+       },
+       {
+        "name": "JSX in TypeScript",
+        "source": "ts-jsx"
+       },
+       {
+        "name": "Using TypeScript with React",
+        "source": "react-tsx"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "React Fundamentals",
+      "items": [
+       {
+        "name": "React Quick Start",
+        "source": "react-learn"
+       },
+       {
+        "name": "Describing the UI",
+        "source": "react-describing"
+       },
+       {
+        "name": "Your First Component",
+        "source": "react-your-first-component"
+       },
+       {
+        "name": "Writing Markup with JSX",
+        "source": "react-jsx"
+       },
+       {
+        "name": "Passing Props",
+        "source": "react-props"
+       },
+       {
+        "name": "Conditional Rendering",
+        "source": "react-conditional"
+       },
+       {
+        "name": "Rendering Lists",
+        "source": "react-lists"
+       },
+       {
+        "name": "Keeping Components Pure",
+        "source": "react-pure"
+       },
+       {
+        "name": "Responding to Events",
+        "source": "react-events"
+       },
+       {
+        "name": "Adding Interactivity",
+        "source": "react-adding"
+       },
+       {
+        "name": "useState",
+        "source": "react-usestate"
+       },
+       {
+        "name": "useRef",
+        "source": "react-useref"
+       },
+       {
+        "name": "Referencing Values with Refs",
+        "source": "react-refs"
+       },
+       {
+        "name": "useEffect",
+        "source": "react-useeffect"
+       },
+       {
+        "name": "Synchronizing with Effects",
+        "source": "react-effects"
+       },
+       {
+        "name": "React Developer Tools",
+        "source": "react-devtools"
+       },
+       {
+        "name": "Thinking in React",
+        "source": "react-thinking"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "React Advanced Patterns",
+      "items": [
+       {
+        "name": "Extracting State Logic into a Reducer",
+        "source": "react-reducer"
+       },
+       {
+        "name": "Passing Data Deeply with Context",
+        "source": "react-context"
+       },
+       {
+        "name": "useContext",
+        "source": "react-usecontext"
+       },
+       {
+        "name": "Reusing Logic with Custom Hooks",
+        "source": "react-custom-hooks"
+       },
+       {
+        "name": "Built-in React Hooks",
+        "source": "react-hooks-ref"
+       },
+       {
+        "name": "memo",
+        "source": "react-memo"
+       },
+       {
+        "name": "useMemo",
+        "source": "react-usememo"
+       },
+       {
+        "name": "useCallback",
+        "source": "react-usecallback"
+       },
+       {
+        "name": "Suspense",
+        "source": "react-suspense"
+       },
+       {
+        "name": "lazy",
+        "source": "react-lazy"
+       },
+       {
+        "name": "startTransition",
+        "source": "react-startTransition"
+       },
+       {
+        "name": "useDeferredValue",
+        "source": "react-usedeferred"
+       },
+       {
+        "name": "Server Components",
+        "source": "react-server-components"
+       },
+       {
+        "name": "use client Directive",
+        "source": "react-use-client"
+       },
+       {
+        "name": "use",
+        "source": "react-use"
+       },
+       {
+        "name": "cache",
+        "source": "react-cache"
+       },
+       {
+        "name": "StrictMode",
+        "source": "react-strictmode"
+       },
+       {
+        "name": "Profiler",
+        "source": "react-profiler"
+       },
+       {
+        "name": "React Compiler",
+        "source": "react-compiler"
+       },
+       {
+        "name": "Escape Hatches",
+        "source": "react-escape"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Next.js App Router",
+      "items": [
+       {
+        "name": "Installation and Project Structure",
+        "source": "next-install"
+       },
+       {
+        "name": "Layouts and Pages",
+        "source": "next-layouts"
+       },
+       {
+        "name": "Linking and Navigating",
+        "source": "next-link"
+       },
+       {
+        "name": "Dynamic Route Segments",
+        "source": "next-dynamic-routes"
+       },
+       {
+        "name": "Server and Client Components in Next.js",
+        "source": "next-server-client"
+       },
+       {
+        "name": "loading.js",
+        "source": "next-loading"
+       },
+       {
+        "name": "Error Handling in Next.js",
+        "source": "next-error"
+       },
+       {
+        "name": "Route Handlers",
+        "source": "next-route-handlers"
+       },
+       {
+        "name": "proxy.js",
+        "source": "next-proxy"
+       },
+       {
+        "name": "Redirects",
+        "source": "next-redirecting"
+       },
+       {
+        "name": "usePathname",
+        "source": "next-usepathname"
+       },
+       {
+        "name": "CSS in Next.js",
+        "source": "next-css"
+       },
+       {
+        "name": "Image Optimization in Next.js",
+        "source": "next-images"
+       },
+       {
+        "name": "Font Optimization in Next.js",
+        "source": "next-fonts"
+       },
+       {
+        "name": "Metadata and OG Images",
+        "source": "next-metadata"
+       },
+       {
+        "name": "TypeScript in Next.js",
+        "source": "next-ts"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "State & Data Fetching",
+      "items": [
+       {
+        "name": "State: A Component's Memory",
+        "source": "react-state"
+       },
+       {
+        "name": "Render and Commit",
+        "source": "react-render-commit"
+       },
+       {
+        "name": "State as a Snapshot",
+        "source": "react-snapshot"
+       },
+       {
+        "name": "Queueing State Updates",
+        "source": "react-queue"
+       },
+       {
+        "name": "Updating Objects in State",
+        "source": "react-objects"
+       },
+       {
+        "name": "Updating Arrays in State",
+        "source": "react-arrays"
+       },
+       {
+        "name": "Choosing the State Structure",
+        "source": "react-structure-state"
+       },
+       {
+        "name": "Sharing State Between Components",
+        "source": "react-sharing"
+       },
+       {
+        "name": "Preserving and Resetting State",
+        "source": "react-preserving"
+       },
+       {
+        "name": "Managing State",
+        "source": "react-manage-state"
+       },
+       {
+        "name": "Fetch API Response",
+        "source": "mdn-fetch"
+       },
+       {
+        "name": "URL API",
+        "source": "mdn-url"
+       },
+       {
+        "name": "AbortController",
+        "source": "mdn-abort"
+       },
+       {
+        "name": "Web Storage",
+        "source": "mdn-storage"
+       },
+       {
+        "name": "Fetching Data in Next.js",
+        "source": "next-fetching"
+       },
+       {
+        "name": "Mutating Data in Next.js",
+        "source": "next-mutating"
+       },
+       {
+        "name": "Caching and Revalidating",
+        "source": "next-caching"
+       },
+       {
+        "name": "Streaming",
+        "source": "next-streaming"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Forms & Validation",
+      "items": [
+       {
+        "name": "Web Forms and Input Types",
+        "source": "mdn-html-forms"
+       },
+       {
+        "name": "Client-side Form Validation",
+        "source": "mdn-constraint"
+       },
+       {
+        "name": "Form Design Course",
+        "source": "web-learn-forms"
+       },
+       {
+        "name": "FormData",
+        "source": "mdn-formdata"
+       },
+       {
+        "name": "Reacting to Input with State",
+        "source": "react-controlled"
+       },
+       {
+        "name": "input Component",
+        "source": "react-input"
+       },
+       {
+        "name": "Form Actions",
+        "source": "react-forms-actions"
+       },
+       {
+        "name": "useActionState",
+        "source": "react-useactionstate"
+       },
+       {
+        "name": "Forms with Server Actions",
+        "source": "next-forms"
+       },
+       {
+        "name": "Forms Tutorial for Accessibility",
+        "source": "wai-forms"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Accessibility & Responsive Design",
+      "items": [
+       {
+        "name": "Accessibility Basics for HTML",
+        "source": "mdn-a11y"
+       },
+       {
+        "name": "ARIA",
+        "source": "mdn-aria"
+       },
+       {
+        "name": "Learn Accessibility Course",
+        "source": "web-learn-a11y"
+       },
+       {
+        "name": "Accessibility Principles",
+        "source": "wai-fundamentals"
+       },
+       {
+        "name": "Keyboard Accessible",
+        "source": "wai-keyboard"
+       },
+       {
+        "name": "Contrast Minimum",
+        "source": "wai-contrast"
+       },
+       {
+        "name": "Target Size Minimum",
+        "source": "wai-target-size"
+       },
+       {
+        "name": "Reflow",
+        "source": "wai-reflow"
+       },
+       {
+        "name": "Resize Text",
+        "source": "wai-resize-text"
+       },
+       {
+        "name": "Images Tutorial",
+        "source": "wai-images"
+       },
+       {
+        "name": "Media Queries",
+        "source": "mdn-media-queries"
+       },
+       {
+        "name": "Container Queries",
+        "source": "mdn-container"
+       },
+       {
+        "name": "Responsive Design Course",
+        "source": "web-learn-design"
+       },
+       {
+        "name": "prefers-reduced-motion",
+        "source": "mdn-reduced-motion"
+       },
+       {
+        "name": "prefers-color-scheme",
+        "source": "mdn-color-scheme"
+       },
+       {
+        "name": "Focus Styles with :focus-visible",
+        "source": "mdn-focus-visible"
+       },
+       {
+        "name": "CSS Transitions",
+        "source": "mdn-transitions"
+       },
+       {
+        "name": "CSS Animations",
+        "source": "mdn-animations"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Performance & Core Web Vitals",
+      "items": [
+       {
+        "name": "Core Web Vitals",
+        "source": "web-vitals"
+       },
+       {
+        "name": "Largest Contentful Paint",
+        "source": "web-lcp"
+       },
+       {
+        "name": "Cumulative Layout Shift",
+        "source": "web-cls"
+       },
+       {
+        "name": "Interaction to Next Paint",
+        "source": "web-inp"
+       },
+       {
+        "name": "Web Performance Overview",
+        "source": "mdn-perf"
+       },
+       {
+        "name": "Learn Performance Course",
+        "source": "web-learn-perf"
+       },
+       {
+        "name": "Lazy Loading",
+        "source": "mdn-lazy"
+       },
+       {
+        "name": "HTTP Caching",
+        "source": "mdn-caching"
+       },
+       {
+        "name": "Image Optimization Course",
+        "source": "web-learn-images"
+       },
+       {
+        "name": "Intersection Observer",
+        "source": "mdn-intersection"
+       },
+       {
+        "name": "Service Workers",
+        "source": "mdn-sw"
+       },
+       {
+        "name": "Lazy Loading in Next.js",
+        "source": "next-lazy"
+       },
+       {
+        "name": "Scripts in Next.js",
+        "source": "next-scripts"
+       },
+       {
+        "name": "Image Component",
+        "source": "next-nextimage"
+       },
+       {
+        "name": "Production Checklist",
+        "source": "next-production"
+       },
+       {
+        "name": "Memory Usage",
+        "source": "next-memory"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Testing the Frontend",
+      "items": [
+       {
+        "name": "Testing with act",
+        "source": "react-testing"
+       },
+       {
+        "name": "Rendering to HTML with renderToStaticMarkup",
+        "source": "react-render-ref"
+       },
+       {
+        "name": "Testing Next.js Apps",
+        "source": "next-testing"
+       },
+       {
+        "name": "Vitest with Next.js",
+        "source": "next-vitest"
+       },
+       {
+        "name": "Jest with Next.js",
+        "source": "next-jest"
+       },
+       {
+        "name": "Playwright with Next.js",
+        "source": "next-playwright"
+       },
+       {
+        "name": "React Developer Tools for Debugging",
+        "source": "react-devtools"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Deployment & Production Web Apps",
+      "items": [
+       {
+        "name": "Deploying Next.js",
+        "source": "next-deploy"
+       },
+       {
+        "name": "Self-Hosting Next.js",
+        "source": "next-self-host"
+       },
+       {
+        "name": "Static Exports",
+        "source": "next-static"
+       },
+       {
+        "name": "Environment Variables",
+        "source": "next-env"
+       },
+       {
+        "name": "Authentication in Next.js",
+        "source": "next-auth"
+       },
+       {
+        "name": "Data Security in Next.js",
+        "source": "next-security"
+       },
+       {
+        "name": "Content Security Policy",
+        "source": "mdn-csp"
+       },
+       {
+        "name": "CORS",
+        "source": "mdn-cors"
+       },
+       {
+        "name": "Analytics in Next.js",
+        "source": "next-analytics"
+       },
+       {
+        "name": "Internationalization in Next.js",
+        "source": "next-i18n"
+       },
+       {
+        "name": "OpenTelemetry",
+        "source": "next-opentel"
+       },
+       {
+        "name": "CDN Caching",
+        "source": "next-cdn"
+       },
+       {
+        "name": "CI Build Caching",
+        "source": "next-ci"
+       },
+       {
+        "name": "Draft Mode",
+        "source": "next-draft"
+       },
+       {
+        "name": "Privacy Course",
+        "source": "web-learn-privacy"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "UI Design",
+  "goal": "تكون قادرًا على تصميم واجهات واضحة و جميلة، و تبني design system، و تسلّم التصميم للمطورين بشكل مفهوم.",
+  "duration": "4–6 أشهر",
+  "phases": [
+   [
+    1,
+    "Design Fundamentals & Visual Hierarchy"
+   ],
+   [
+    2,
+    "Color, Type & Spacing Systems"
+   ],
+   [
+    3,
+    "Layout & Grid Systems"
+   ],
+   [
+    4,
+    "Figma: Tools & Workflow"
+   ],
+   [
+    5,
+    "Components & Design Systems"
+   ],
+   [
+    6,
+    "Interaction & Micro-interactions"
+   ],
+   [
+    7,
+    "UX Research & User Flows"
+   ],
+   [
+    8,
+    "Wireframes & Prototyping"
+   ],
+   [
+    9,
+    "Accessibility in Design"
+   ],
+   [
+    10,
+    "Design Handoff & Documentation"
+   ],
+   [
+    11,
+    "Design Critique & Iteration"
+   ],
+   [
+    12,
+    "Portfolio of Interface Work"
+   ]
+  ],
+  "tools": [
+   "Figma",
+   "Design Tokens",
+   "Typography",
+   "Color Theory",
+   "Prototyping",
+   "Accessibility Guidelines (WCAG)"
+  ],
+  "projects": [
+   "Landing Page Redesign",
+   "Mobile App Design",
+   "Design System",
+   "Dashboard UI",
+   "Case Study",
+   "Portfolio of Interfaces"
+  ],
+  "mastery": "تقدر تصمم واجهة كاملة من الفكرة للـ prototype، و توثّقها في design system يستخدمه المطور.",
+  "notes": [],
+  "phaseTopics": [
+   {
+    "order": 1,
+    "topics": [
+     {
+      "title": "Design Fundamentals & Visual Hierarchy",
+      "items": [
+       {
+        "name": "Human Interface Guidelines Overview",
+        "source": "hig"
+       },
+       {
+        "name": "Material Design Foundations",
+        "source": "m3-foundations"
+       },
+       {
+        "name": "Layout Principles in HIG",
+        "source": "hig-layout"
+       },
+       {
+        "name": "Responsive Design Course",
+        "source": "web-learn-design"
+       },
+       {
+        "name": "Feedback in HIG",
+        "source": "hig-feedback"
+       },
+       {
+        "name": "Writing for Interfaces",
+        "source": "hig-writing"
+       },
+       {
+        "name": "Accessibility Principles",
+        "source": "wai-fundamentals"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "topics": [
+     {
+      "title": "Color, Type & Spacing Systems",
+      "items": [
+       {
+        "name": "Color in HIG",
+        "source": "hig-color"
+       },
+       {
+        "name": "CSS Colors for Designers",
+        "source": "mdn-color"
+       },
+       {
+        "name": "Contrast Minimum Ratio",
+        "source": "wai-contrast"
+       },
+       {
+        "name": "Dark Mode in HIG",
+        "source": "hig-dark"
+       },
+       {
+        "name": "prefers-color-scheme in Design",
+        "source": "mdn-color-scheme"
+       },
+       {
+        "name": "Typography in HIG",
+        "source": "hig-typography"
+       },
+       {
+        "name": "Typography in Material Design",
+        "source": "m3-typography"
+       },
+       {
+        "name": "Text Styling in CSS",
+        "source": "mdn-typography"
+       },
+       {
+        "name": "CSS Fonts",
+        "source": "mdn-fonts"
+       },
+       {
+        "name": "The CSS Box Model for Designers",
+        "source": "mdn-box-model"
+       },
+       {
+        "name": "Elevation",
+        "source": "m3-elevation"
+       },
+       {
+        "name": "CSS Custom Properties for Style Values",
+        "source": "mdn-custom-props"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "topics": [
+     {
+      "title": "Layout & Grid Systems",
+      "items": [
+       {
+        "name": "Layout in HIG",
+        "source": "hig-layout"
+       },
+       {
+        "name": "CSS Layout Overview for Designers",
+        "source": "mdn-css-layout"
+       },
+       {
+        "name": "Flexbox Layout",
+        "source": "mdn-flexbox"
+       },
+       {
+        "name": "Grid Layout",
+        "source": "mdn-grid"
+       },
+       {
+        "name": "Container Queries for Components",
+        "source": "mdn-container"
+       },
+       {
+        "name": "Responsive Layout Course",
+        "source": "web-learn-design"
+       },
+       {
+        "name": "Layout Guides in Figma",
+        "source": "fig-layout-grid"
+       },
+       {
+        "name": "Constraints in Figma",
+        "source": "fig-constraints"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "topics": [
+     {
+      "title": "Figma: Tools & Workflow",
+      "items": [
+       {
+        "name": "What is Figma",
+        "source": "fig-intro"
+       },
+       {
+        "name": "Frames",
+        "source": "fig-frames"
+       },
+       {
+        "name": "Auto Layout",
+        "source": "fig-autolayout"
+       },
+       {
+        "name": "Constraints",
+        "source": "fig-constraints"
+       },
+       {
+        "name": "Text Properties",
+        "source": "fig-text"
+       },
+       {
+        "name": "Fills",
+        "source": "fig-color"
+       },
+       {
+        "name": "Vector Networks",
+        "source": "fig-vectors"
+       },
+       {
+        "name": "Styles",
+        "source": "fig-styles"
+       },
+       {
+        "name": "Export Designs",
+        "source": "fig-export"
+       },
+       {
+        "name": "Comments",
+        "source": "fig-comments"
+       },
+       {
+        "name": "FigJam",
+        "source": "fig-figjam"
+       },
+       {
+        "name": "Plugins",
+        "source": "fig-plugins"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "topics": [
+     {
+      "title": "Components & Design Systems",
+      "items": [
+       {
+        "name": "Components Overview in Material",
+        "source": "m3-components"
+       },
+       {
+        "name": "Buttons in Material",
+        "source": "m3-buttons"
+       },
+       {
+        "name": "Buttons in HIG",
+        "source": "hig-buttons"
+       },
+       {
+        "name": "Text Fields in Material",
+        "source": "m3-textfields"
+       },
+       {
+        "name": "Dialogs in Material",
+        "source": "m3-dialogs"
+       },
+       {
+        "name": "Navigation Bar in Material",
+        "source": "m3-navbar"
+       },
+       {
+        "name": "Components in Figma",
+        "source": "fig-components"
+       },
+       {
+        "name": "Variants in Figma",
+        "source": "fig-variants"
+       },
+       {
+        "name": "Libraries in Figma",
+        "source": "fig-libraries"
+       },
+       {
+        "name": "Variables in Figma",
+        "source": "fig-variables"
+       },
+       {
+        "name": "Design Tokens Format",
+        "source": "w3-dtcg"
+       },
+       {
+        "name": "Icons in HIG",
+        "source": "hig-icons"
+       },
+       {
+        "name": "Icons in Material Design",
+        "source": "m3-icons"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "topics": [
+     {
+      "title": "Interaction & Micro-interactions",
+      "items": [
+       {
+        "name": "Motion in HIG",
+        "source": "hig-motion"
+       },
+       {
+        "name": "Motion in Material Design",
+        "source": "m3-motion"
+       },
+       {
+        "name": "CSS Transitions for Designers",
+        "source": "mdn-transitions"
+       },
+       {
+        "name": "CSS Animations for Designers",
+        "source": "mdn-animations"
+       },
+       {
+        "name": "Reduced Motion",
+        "source": "mdn-reduced-motion"
+       },
+       {
+        "name": "Visible Focus",
+        "source": "mdn-focus-visible"
+       },
+       {
+        "name": "Prototype Triggers in Figma",
+        "source": "fig-interactions"
+       },
+       {
+        "name": "Smart Animate in Figma",
+        "source": "fig-smart-animate"
+       },
+       {
+        "name": "Feedback Patterns",
+        "source": "hig-feedback"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "topics": [
+     {
+      "title": "UX Research & User Flows",
+      "items": [
+       {
+        "name": "Onboarding in HIG",
+        "source": "hig-onboarding"
+       },
+       {
+        "name": "Navigation and Search in HIG",
+        "source": "hig-navigation"
+       },
+       {
+        "name": "User Interviews (industry practice source)",
+        "source": "nn-interviews"
+       },
+       {
+        "name": "Personas (industry practice source)",
+        "source": "nn-personas"
+       },
+       {
+        "name": "Card Sorting (industry practice source)",
+        "source": "nn-cardsort"
+       },
+       {
+        "name": "User Flows (industry practice source)",
+        "source": "nn-userflows"
+       },
+       {
+        "name": "Usability Testing (industry practice source)",
+        "source": "nn-usabtest"
+       },
+       {
+        "name": "Usability Heuristics (industry practice source)",
+        "source": "nn-heuristics"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "topics": [
+     {
+      "title": "Wireframes & Prototyping",
+      "items": [
+       {
+        "name": "Prototyping in Figma",
+        "source": "fig-prototype"
+       },
+       {
+        "name": "FigJam for Early Sketches",
+        "source": "fig-figjam"
+       },
+       {
+        "name": "Prototype Triggers",
+        "source": "fig-interactions"
+       },
+       {
+        "name": "Smart Animate",
+        "source": "fig-smart-animate"
+       },
+       {
+        "name": "Low vs High Fidelity Prototypes (industry practice source)",
+        "source": "nn-lowfi"
+       },
+       {
+        "name": "Wireframe Annotations",
+        "source": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "topics": [
+     {
+      "title": "Accessibility in Design",
+      "items": [
+       {
+        "name": "WCAG 2.2 Overview",
+        "source": "wcag22"
+       },
+       {
+        "name": "Keyboard Accessible",
+        "source": "wai-keyboard"
+       },
+       {
+        "name": "Target Size Minimum",
+        "source": "wai-target-size"
+       },
+       {
+        "name": "Reflow",
+        "source": "wai-reflow"
+       },
+       {
+        "name": "Resize Text",
+        "source": "wai-resize-text"
+       },
+       {
+        "name": "ARIA Authoring Practices Guide",
+        "source": "wai-apg"
+       },
+       {
+        "name": "ARIA Reference",
+        "source": "mdn-aria"
+       },
+       {
+        "name": "HIG Accessibility",
+        "source": "hig-a11y"
+       },
+       {
+        "name": "Designing for Accessibility in Material",
+        "source": "m3-a11y"
+       },
+       {
+        "name": "Images Tutorial",
+        "source": "wai-images"
+       },
+       {
+        "name": "Forms Tutorial",
+        "source": "wai-forms"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "topics": [
+     {
+      "title": "Design Handoff & Documentation",
+      "items": [
+       {
+        "name": "Dev Mode",
+        "source": "fig-devmode"
+       },
+       {
+        "name": "Export Settings",
+        "source": "fig-export"
+       },
+       {
+        "name": "Shared Libraries",
+        "source": "fig-libraries"
+       },
+       {
+        "name": "Comments for Handoff",
+        "source": "fig-comments"
+       },
+       {
+        "name": "Design Tokens Handoff",
+        "source": "w3-dtcg"
+       },
+       {
+        "name": "Variables for Handoff",
+        "source": "fig-variables"
+       },
+       {
+        "name": "Right to Left in HIG",
+        "source": "hig-rtl"
+       },
+       {
+        "name": "Structural Markup for RTL",
+        "source": "w3c-i18n-rtl"
+       },
+       {
+        "name": "Inline Bidirectional Markup",
+        "source": "w3c-i18n-bidi"
+       },
+       {
+        "name": "CSS Logical Properties for RTL",
+        "source": "mdn-logical"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "topics": [
+     {
+      "title": "Design Critique & Iteration",
+      "items": [
+       {
+        "name": "Design Critiques (industry practice source)",
+        "source": "nn-critique"
+       },
+       {
+        "name": "Giving Actionable Feedback",
+        "source": null
+       },
+       {
+        "name": "Iterating on Feedback",
+        "source": null
+       },
+       {
+        "name": "Comments in Figma for Review",
+        "source": "fig-comments"
+       },
+       {
+        "name": "Version Review with FigJam",
+        "source": "fig-figjam"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "order": 12,
+    "topics": [
+     {
+      "title": "Portfolio of Interface Work",
+      "items": [
+       {
+        "name": "Case Study Structure",
+        "source": null
+       },
+       {
+        "name": "Selecting Interface Work",
+        "source": null
+       },
+       {
+        "name": "Presenting Design Decisions",
+        "source": null
+       },
+       {
+        "name": "Exporting Designs for Presentation",
+        "source": "fig-export"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,29 @@
+@layer base {
+  :root {
+    /* Brand */
+    --brand-1: #2340e8;
+
+    /* Neutrals */
+    --gray-0: #000000;
+    --gray-1: #ffffff;
+    --gray-2: #e8ebef;
+
+    /* Typography */
+    --font-sans: 'Noto Kufi Arabic', system-ui, sans-serif;
+
+    /* Spacing */
+    --size-1: 4px;
+    --size-2: 8px;
+    --size-3: 10px;
+    --size-4: 12px;
+    --size-5: 14px;
+    --size-6: 18px;
+    --size-7: 20px;
+    --size-8: 22px;
+    --size-9: 26px;
+    --size-10: 28px;
+    --size-11: 60px;
+    --size-12: 64px;
+    --size-13: 90px;
+  }
+}

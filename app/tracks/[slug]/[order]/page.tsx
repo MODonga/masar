@@ -1,0 +1,64 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { db } from '@/lib/db'
+import { requireUser } from '@/lib/session'
+import { trackState } from '@/lib/progress'
+import { PASS_PERCENT, TEST_SIZE, passed } from '@/lib/grading'
+import { mixed } from '@/lib/bidi'
+import { toggleTopic } from '../../../actions'
+import RepoForm from './repo-form'
+export const dynamic = 'force-dynamic'
+type Item = { name: string; source: string | null }
+type Group = { title: string; items: Item[] }
+export default async function PhasePage({ params }: { params: Promise<{ slug: string; order: string }> }) {
+  const { slug, order } = await params; const u = await requireUser()
+  const t = await db.track.findUnique({ where: { slug } }); if (!t) notFound()
+  const p = await db.phase.findUnique({ where: { trackId_order: { trackId: t.id, order: Number(order) } } }); if (!p) notFound()
+  const st = await trackState(db, u.id, t.id); const open = st.open.includes(p.order)
+  const bestScore = st.best.get(p.id) ?? null
+  const qCount = await db.question.count({ where: { phaseKey: `${slug}/${p.order}` } })
+  const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId: u.id, phaseId: p.id } } })
+  const done = new Set<string>(JSON.parse(row?.topicsDone ?? '[]')); const groups: Group[] = JSON.parse(p.topics)
+  const all = groups.flatMap((g, gi) => g.items.map((_, ii) => `${gi}:${ii}`))
+  const slugs = [...new Set(groups.flatMap(g => g.items.map(i => i.source).filter((x): x is string => !!x)))]
+  const srcRows = slugs.length ? await db.source.findMany({ where: { slug: { in: slugs } } }) : []
+  const src = new Map(srcRows.map(s => [s.slug, s]))
+  const lessonRows = await db.lesson.findMany({ where: { trackSlug: slug, phaseOrder: p.order } })
+  const lessons = new Map(lessonRows.map(l => [l.key.split('/').slice(2).join(':'), l]))
+  const items = groups.flatMap(g => g.items)
+  const withSource = items.filter(i => i.source && src.has(i.source)).length
+  return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
+    <h1>{p.title}</h1>
+    {!open && <p className="err" role="status">المحطة دي مقفولة. المحتوى و الاختبار بيفتحوا لما تجتز المحطة اللي قبلها.</p>}
+    {p.intro && <p>{mixed(p.intro)}</p>}
+    {!open ? null : groups.length > 0 ? (<>
+      <p className="muted num">المواضيع: {items.length}{withSource === items.length ? '، كلهم جنبهم لينك مصدر رسمي اتأكدنا منه.' : `، ${withSource} منهم جنبهم لينك مصدر رسمي اتأكدنا منه، و ${items.length - withSource} من غير مصدر رسمي.`}</p>
+      {groups.map((g, gi) => (<section key={gi} aria-label={g.title}>{g.title !== p.title && <h2>{g.title}</h2>}<ul className="topics">{g.items.map((it, ii) => { const key = `${gi}:${ii}`; const d = done.has(key); const s = it.source ? src.get(it.source) : undefined
+        return (<li key={key} className={d ? 'done' : ''}>
+          <form action={toggleTopic}><input type="hidden" name="phaseId" value={p.id} /><input type="hidden" name="key" value={key} /><button type="submit" disabled={!open} aria-pressed={d}>{d ? '✔' : '◻'} {it.name}</button></form>
+          {s ? <a className="src" href={s.url} target="_blank" rel="noopener noreferrer" title={`آخر تحقق: ${s.checkedAt.toISOString().slice(0, 10)}`}>
+              <span className="muted">{s.kind === "official-docs" || s.kind === "official-standard" ? "المصدر الرسمي:" : s.kind === "university-course" ? "مصدر جامعي:" : s.kind === "industry-practice" ? "مصدر ممارسة صناعية (مش معيار رسمي):" : "مصدر موثوق:"}</span> <bdi>{s.name}</bdi> <bdi className="src-date">{s.checkedAt.toISOString().slice(0, 10)}</bdi></a>
+             : <span className="src">مفيش مصدر رسمي</span>}
+          {(() => { const l = lessons.get(key); if (!l) return null; const pc: string[] = JSON.parse(l.passCheck)
+            return (<details className="lesson"><summary>الدرس ({l.estMinutes} دقيقة){l.status === 'draft' && <span className="draftnote"> اتنفذت على جهاز المؤلف، مش متحقق تلقائيًا</span>}</summary>
+              <p className="exp">{l.explanation}</p>
+              <p className="lbl">المثال{l.lang === "sql" ? " (SQL)" : l.lang === "js" ? " (JavaScript)" : l.lang === "ts" ? " (TypeScript)" : l.lang === "python" ? " (Python)" : l.lang === "bash" ? " (Bash)" : l.lang === "react" ? " (React)" : l.lang === "csharp" ? " (C#)" : " (PHP)"}:</p><pre className="code"><code>{l.code}</code></pre>
+              <p className="lbl">المتوقع من التشغيل (شغّلناه فعلاً):</p><pre className="out">{l.expected}</pre>
+              <p className="lbl">التمرين:</p><p className="exp">{l.exercise}</p>
+              <p className="lbl">تعرف إنك فهمت لما:</p><ul className="pass">{pc.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            </details>) })()}
+        </li>) })}</ul></section>))}
+      <p className="muted num">خلصت {all.filter(k => done.has(k)).length} من {all.length} موضوع</p></>)
+      : <p className="flag" role="note"><b>المرحلة دي من غير بنود مواضيع.</b> المنهج الأصلي كتب عنوانها بس، فمفيش شرح و لا تمارين جواها في المنصة. اللي موجود تحت: المشروع و معيار الإتقان، و تقدر تسجل درجاتك.</p>}
+    {p.project && <section><h2>المشروع</h2><p>{mixed(p.project)}</p></section>}
+    {p.criteria ? <div className="cur-box"><b>معيار الاجتياز:</b> {mixed(p.criteria)}</div> : null}
+    {(!p.project || !p.criteria) && <p className="muted">{!p.project ? 'المنهج الأصلي مافيهوش مشروع محدد للمرحلة دي' : ''}{!p.project && !p.criteria ? '، و' : ''}{!p.criteria ? 'مافيهوش معيار اجتياز مكتوب' : ''}.</p>}
+    <section><h2>الاختبار و اللينك</h2>
+      <p className="muted num">التقييم على الاختبار بس. الاختبار {TEST_SIZE} سؤال بيتسحبوا من بنك أسئلة المحطة، و لازم تجيب {PASS_PERCENT}% عشان تعدي، و مفيش وقت محدد. المشروع بتسجل لينكه كدليل، و مفيش تقييم آلي ليه.</p>
+      <p className="num"><b>أعلى نتيجة:</b> {bestScore == null ? 'مفيش محاولة لسه' : `${bestScore}%`} {passed(bestScore) ? '(اجتزت المحطة)' : ''}</p>
+      {qCount > 0
+        ? <p><Link className="btn" href={`/tracks/${slug}/${p.order}/test`}>{bestScore == null ? 'ابدأ الاختبار' : 'أعد الاختبار'}</Link> <span className="muted">بنك المحطة {qCount} سؤال، و الاختبار بيسحب {Math.min(TEST_SIZE, qCount)} منهم</span></p>
+        : <p className="flag" role="note">أسئلة المحطة دي لسه بتتكتب.</p>}
+      <RepoForm phaseId={p.id} repoUrl={row?.repoUrl ?? ''} locked={!open} /></section>
+    </>)
+}

@@ -1,0 +1,8 @@
+Clone the design language of this auth page and build a fresh equivalent.
+Visual feel: flat. Tone: neutral · Headings: all-lowercase
+Primary palette: #000000, #0f1724, #ffffff, #e8ebef, #2340e8.
+Typography: [object Object].
+Corner radius vocabulary: (none).
+Shadow vocabulary: (none).
+Page structure:
+- hero — heading: "دخول"

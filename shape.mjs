@@ -1,0 +1,10 @@
+import { PGlite } from '@electric-sql/pglite'
+const db = await PGlite.create()
+const a = await db.query('create table t(id int)')
+console.log('DDL:', JSON.stringify({rows: a.rows, fields: a.fields, affected: a.affectedRows}))
+const b = await db.query('select * from t')
+console.log('EMPTY SELECT:', JSON.stringify({rows: b.rows, fields: (b.fields||[]).map(f=>f.name)}))
+const c = await db.query("insert into t values (1),(2) returning id")
+console.log('RETURNING:', JSON.stringify(c.rows), (c.fields||[]).map(f=>f.name))
+const d = await db.query("select 1::numeric as n, now() is not null as ok")
+console.log('TYPES:', JSON.stringify(d.rows))

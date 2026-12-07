@@ -1,0 +1,251 @@
+{
+  "$metadata": {
+    "generator": "designlang",
+    "version": "7.0.0",
+    "spec": "https://design-tokens.github.io/community-group/format/",
+    "source": "http://localhost:3100/login",
+    "generatedAt": "2026-12-05T19:39:43.562Z"
+  },
+  "primitive": {
+    "color": {
+      "brand": {
+        "primary": {
+          "$value": "#2340e8",
+          "$type": "color"
+        }
+      },
+      "neutral": {
+        "n100": {
+          "$value": "#000000",
+          "$type": "color"
+        },
+        "n200": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "n300": {
+          "$value": "#e8ebef",
+          "$type": "color"
+        }
+      },
+      "background": {
+        "bg0": {
+          "$value": "#e8ebef",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "text0": {
+          "$value": "#0f1724",
+          "$type": "color"
+        },
+        "text1": {
+          "$value": "#ffffff",
+          "$type": "color"
+        },
+        "text2": {
+          "$value": "#000000",
+          "$type": "color"
+        }
+      },
+      "ramp": {
+        "primary": {
+          "50": {
+            "$value": "#c8f2ff",
+            "$type": "color"
+          },
+          "100": {
+            "$value": "#b8e5ff",
+            "$type": "color"
+          },
+          "200": {
+            "$value": "#a1d3ff",
+            "$type": "color"
+          },
+          "300": {
+            "$value": "#82b6ff",
+            "$type": "color"
+          },
+          "400": {
+            "$value": "#5c90ff",
+            "$type": "color"
+          },
+          "500": {
+            "$value": "#406cff",
+            "$type": "color"
+          },
+          "600": {
+            "$value": "#2f55f3",
+            "$type": "color"
+          },
+          "700": {
+            "$value": "#2340e8",
+            "$type": "color"
+          },
+          "800": {
+            "$value": "#1930b0",
+            "$type": "color"
+          },
+          "900": {
+            "$value": "#122494",
+            "$type": "color"
+          },
+          "950": {
+            "$value": "#060e5d",
+            "$type": "color"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "s0": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "s1": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "s2": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "s3": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "s4": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "s5": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "s6": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "s7": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "s8": {
+        "$value": "26px",
+        "$type": "dimension"
+      },
+      "s9": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "s10": {
+        "$value": "60px",
+        "$type": "dimension"
+      },
+      "s11": {
+        "$value": "64px",
+        "$type": "dimension"
+      },
+      "s12": {
+        "$value": "90px",
+        "$type": "dimension"
+      }
+    },
+    "radius": {},
+    "shadow": {},
+    "fontFamily": {
+      "f0": {
+        "$value": "Noto Kufi Arabic",
+        "$type": "fontFamily"
+      }
+    },
+    "fontSize": {
+      "h1": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "body-sm": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "micro": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "sm-3": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "sm-4": {
+        "$value": "13.3333px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.brand.primary}",
+          "$type": "color"
+        },
+        "onPrimary": {
+          "$value": "#ffffff",
+          "$type": "color"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{primitive.color.background.bg0}",
+          "$type": "color"
+        },
+        "page": {
+          "$value": "#e8ebef",
+          "$type": "color"
+        },
+        "onPage": {
+          "$value": "#000000",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "body": {
+          "$value": "{primitive.color.text.text0}",
+          "$type": "color"
+        }
+      }
+    },
+    "typography": {
+      "body": {
+        "$value": {
+          "fontFamily": "Noto Kufi Arabic",
+          "fontSize": "34px",
+          "fontWeight": "600",
+          "lineHeight": "51px"
+        },
+        "$type": "typography"
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "Noto Kufi Arabic",
+          "fontSize": "34px",
+          "fontWeight": "600",
+          "lineHeight": "51px"
+        },
+        "$type": "typography"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{primitive.radius.r0}",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "elevated": {
+        "$value": "{primitive.shadow.sh0}",
+        "$type": "shadow"
+      }
+    }
+  }
+}

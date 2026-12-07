@@ -1,0 +1,155 @@
+{
+ "_note": "3 دروس حقيقية جاهزة من المراحل 1-3 (PHP و SQL) زي ما هي في المنصة، بنفس شكل الـ part. اقرأهم للنبرة و المستوى قبل ما تكتب.",
+ "topics": [],
+ "lessons": [
+  {
+   "key": "backend/1/0/0",
+   "trackSlug": "backend",
+   "phaseOrder": 1,
+   "topic": "Programming Fundamentals",
+   "sourceSlug": "php-basic-syntax",
+   "explanation": "الـ PHP بيتكتب جوه tag اسمه `<?php`، و كل statement بينتهي بـ `;`، و الكود بيتنفذ من فوق لتحت بالترتيب.\nأي حاجة برة الـ tag بتطلع نص زي ما هي، فخلي بالك من المسافات و السطور.",
+   "code": "<?php\ndeclare(strict_types=1);\necho \"line 1\\n\";\n$total = 2 + 3;\necho \"total = \" . $total . \"\\n\";\necho \"line 3\\n\";",
+   "expected": "line 1\ntotal = 5\nline 3\n",
+   "exercise": "اكتب برنامج بيطبع اسمك في سطر، و مجموعه 7 + 5 في السطر اللي بعده، باستخدام متغير واحد للنتيجة.",
+   "passCheck": [
+    "البرنامج بيطبع 3 سطور بالترتيب الصح",
+    "المجموع محسوب في متغير، مش مكتوب جاهز"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "lang": "php"
+  },
+  {
+   "key": "backend/2/0/4",
+   "trackSlug": "backend",
+   "phaseOrder": 2,
+   "topic": "Namespaces & Autoloading",
+   "sourceSlug": "php-namespaces",
+   "explanation": "الـ namespace بتمنع تعارض الأسماء لما المشروع يكبر، و الـ autoloading بيخلي PHP تحمّل ملف الـ class وقت الحاجة بس.\nمن غير الـ autoload هتكتب عشرات `require`، و أول ما تنسى واحد الكود يقع.",
+   "code": "<?php\ndeclare(strict_types=1);\nnamespace App\\Billing;\nclass Invoice\n{\n    public function label(): string\n    {\n        return 'invoice';\n    }\n}\nnamespace App\\Http;\nuse App\\Billing\\Invoice;\n$invoice = new Invoice();\necho $invoice->label(), \"\\n\";\necho Invoice::class, \"\\n\";\necho \\strlen('abc'), \"\\n\";",
+   "expected": "invoice\nApp\\Billing\\Invoice\n3\n",
+   "exercise": "قسّم class-ين على namespace-ين مختلفين في نفس الملف، و استدعي واحد منهم بـ `use` و التاني بالاسم الكامل.",
+   "passCheck": [
+    "الاتنين اشتغلوا",
+    "الاسم الكامل (`\\App\\...`) مستخدم مرة واحدة على الأقل"
+   ],
+   "estMinutes": 35,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "lang": "php"
+  },
+  {
+   "key": "backend/3/0/8",
+   "trackSlug": "backend",
+   "phaseOrder": 3,
+   "topic": "Joins بأنواعها",
+   "sourceSlug": "pg-table-expr",
+   "lang": "sql",
+   "explanation": "الـ `join` بيجمع صفوف من جدولين على شرط، و نوعه بيحدد مصير الصفوف اللي ملهاش مقابل.\n`inner join` بيرمي اللي مالوش مقابل، و `left join` بيحتفظ بيهم و يحط `NULL` في أعمدة الجدول التاني.",
+   "code": "create table students (id integer primary key, name text not null);\ncreate table enrollments (\n  student_id integer not null references students(id),\n  course text not null\n);\ninsert into students values (1, 'Mona'), (2, 'Ali'), (3, 'Sara');\ninsert into enrollments values (1, 'SQL'), (1, 'PHP'), (2, 'SQL');\nselect s.name, e.course\nfrom students s\ninner join enrollments e on e.student_id = s.id\norder by s.name, e.course;\nselect s.name, e.course\nfrom students s\nleft join enrollments e on e.student_id = s.id\norder by s.name, e.course nulls last;",
+   "expected": "name | course\n-----+-------\nAli  | SQL\nMona | PHP\nMona | SQL\n\nname | course\n-----+-------\nAli  | SQL\nMona | PHP\nMona | SQL\nSara | NULL",
+   "exercise": "اعمل `full outer join` بين جدولين صغيرين و اشرح في كومنت مين الصفوف اللي ظهرت من غير مقابل.",
+   "passCheck": [
+    "النتيجتين مختلفتين في عدد الصفوف",
+    "الصفوف اللي ملهاش مقابل ظاهرة بـ `NULL`"
+   ],
+   "estMinutes": 40,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  }
+ ],
+ "questions": [
+  {
+   "id": "backend/1/0/0#q1",
+   "lessonKey": "backend/1/0/0",
+   "phaseKey": "backend/1",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يكون موجود في أي ملف PHP قبل ما تكتب كود؟",
+   "options": [
+    "tag فتح `<?php`",
+    "كلمة `start`",
+    "امتداد `.php` بس",
+    "سطر `declare`"
+   ],
+   "correctIndex": 0,
+   "why": "الكود بيتكتب جوه tag الفتح `<?php`، و اللي براه بيتطبع كنص."
+  },
+  {
+   "id": "backend/1/0/0#q2",
+   "lessonKey": "backend/1/0/0",
+   "phaseKey": "backend/1",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للنص اللي مكتوب برة الـ tag؟",
+   "options": [
+    "بيتطبع زي ما هو",
+    "بيتحول لمتغير",
+    "بيتجاهل تماماً",
+    "بيرمي error"
+   ],
+   "correctIndex": 0,
+   "why": "أي حاجة برة الـ tag بتطلع نص زي ما هي."
+  },
+  {
+   "id": "backend/1/0/0#q3",
+   "lessonKey": "backend/1/0/0",
+   "phaseKey": "backend/1",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "line 1\ntotal = 5\nline 3",
+    "line 1\ntotal = 5",
+    "total = 5\nline 1\nline 3",
+    "line 2\ntotal = 6\nline 4"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "backend/2/0/4#q1",
+   "lessonKey": "backend/2/0/4",
+   "phaseKey": "backend/2",
+   "kind": "concept",
+   "prompt": "الـ namespace بتحل مشكلة إيه؟",
+   "options": [
+    "تعارض أسماء الـ classes",
+    "بطء الكود",
+    "الذاكرة",
+    "الـ types"
+   ],
+   "correctIndex": 0,
+   "why": "بتمنع تعارض الأسماء لما المشروع يكبر."
+  },
+  {
+   "id": "backend/2/0/4#q2",
+   "lessonKey": "backend/2/0/4",
+   "phaseKey": "backend/2",
+   "kind": "concept",
+   "prompt": "الـ autoloading بتعمل إيه؟",
+   "options": [
+    "بتحمّل ملف الـ class وقت الحاجة",
+    "بتحمّل كل الملفات مرة واحدة",
+    "بتضغط الكود",
+    "بتخزن الكود في cache"
+   ],
+   "correctIndex": 0,
+   "why": "بتحمّل بس اللي بيتستخدم."
+  },
+  {
+   "id": "backend/2/0/4#q3",
+   "lessonKey": "backend/2/0/4",
+   "phaseKey": "backend/2",
+   "kind": "output",
+   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "invoice\nApp\\Billing\\Invoice\n3",
+    "invoice\nApp\\Billing\\Invoice",
+    "App\\Billing\\Invoice\ninvoice\n3",
+    "invoice\nApp\\Billing\\Invoice\n4"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  }
+ ]
+}

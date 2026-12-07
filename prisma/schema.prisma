@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("learner")
+  createdAt    DateTime @default(now())
+  enrollments  Enrollment[]
+  progress     PhaseProgress[]
+  applications Application[]
+}
+model Track {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  goal        String
+  duration    String
+  durationNote String @default("تقدير من المنهج الأصلي، غير موثق")
+  mastery     String
+  tools       String  // JSON array
+  projects    String  // JSON array of {title, level?}
+  order       Int
+  phases      Phase[]
+  enrollments Enrollment[]
+}
+model Phase {
+  id        String @id @default(cuid())
+  trackId   String
+  track     Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  order     Int
+  title     String
+  month     String @default("")
+  intro     String @default("")
+  topics    String @default("[]") // JSON [{title, items[]}]
+  project   String @default("")
+  criteria  String @default("")
+  detailed  Boolean @default(false)
+  progress  PhaseProgress[]
+  @@unique([trackId, order])
+}
+model Enrollment {
+  id         String @id @default(cuid())
+  userId     String
+  trackId    String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track      Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  dailyHours Int    @default(2)
+  startedAt  DateTime @default(now())
+  @@unique([userId, trackId])
+}
+// One row per learner per phase: ticked topics + the saved repo link
+model PhaseProgress {
+  id         String @id @default(cuid())
+  userId     String
+  phaseId    String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phase      Phase  @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  topicsDone String @default("[]") // JSON array of "groupIdx:itemIdx"
+  repoUrl    String @default("") // the learner's own link; saved, never checked by the platform
+  notes      String @default("")
+  updatedAt  DateTime @updatedAt
+  @@unique([userId, phaseId])
+}
+// Multiple-choice questions, grounded in a lesson and checked by content-src/check_questions.mjs
+model Question {
+  id           String @id
+  lessonKey    String
+  phaseKey     String
+  kind         String
+  prompt       String
+  options      String
+  correctIndex Int
+  why          String
+  @@index([phaseKey])
+}
+
+// One row per submitted phase test. score = round(correct/total*100).
+model QuizAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  phaseId     String
+  questionIds String
+  answers     String
+  correct     Int
+  total       Int
+  score       Int
+  createdAt   DateTime @default(now())
+  @@index([userId, phaseId])
+}
+
+model Application {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company String
+  role    String
+  status  String @default("applied")
+  date    DateTime @default(now())
+  notes   String @default("")
+}
+model Resource {
+  id       String @id @default(cuid())
+  kind     String // video-tip | checklist
+  title    String
+  source   String
+  body     String // JSON
+  trackSlug String
+  verified Boolean @default(false)
+}
+
+model Source {
+  slug       String   @id
+  name       String
+  url        String
+  version    String   @default("")
+  kind       String   // official-docs | official-standard
+  pageTitle  String
+  httpStatus Int
+  checkedAt  DateTime
+}
+
+model Lesson {
+  key         String   @id
+  trackSlug   String
+  phaseOrder  Int
+  topic       String
+  sourceSlug  String
+  lang        String   @default("php")
+  explanation String
+  code        String
+  expected    String
+  exercise    String
+  passCheck   String
+  estMinutes  Int
+  status      String   @default("published")
+  checkedAt   DateTime
+}
