@@ -172,3 +172,14 @@ test('too many failed sign-ins lock the account, even with the right password', 
   await expect(page.locator('p.err')).toContainText('محاولات دخول كتير')
   await page.screenshot({ path: 'shots/16-login-throttled.png', fullPage: true })
 })
+
+test('security headers are set on every page', async ({ page }) => {
+  const res = await page.goto('/login')
+  const h = res!.headers()
+  expect(h['x-frame-options']).toBe('DENY')
+  expect(h['x-content-type-options']).toBe('nosniff')
+  expect(h['referrer-policy']).toBe('no-referrer')
+  expect(h['strict-transport-security']).toContain('max-age=31536000')
+  expect(h['content-security-policy']).toContain("frame-ancestors 'none'")
+  expect(h['content-security-policy']).toContain("default-src 'self'")
+})

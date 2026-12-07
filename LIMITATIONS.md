@@ -8,11 +8,11 @@ from `content/*.json` or read from a real run, not estimated.
 - Platform: Next.js 15 + TypeScript + Prisma/SQLite, phase gating, quiz-only grading
   (20 questions drawn from the phase bank, 90% to pass, best attempt counts), topic
   checklist, RTL UI. Local only, not hosted (Mohamed's decision, Dec 6).
-- Checks that pass, locally and in GitHub Actions on `832e75a`: `npm run lint` 0 errors,
-  `npx tsc --noEmit` 0, `npx vitest run` 37 tests in 7 files, `npx playwright test` 8 tests,
-  `npx next build` clean. Seed from a deleted database: 11 tracks, 134 phases, 877 sources,
+- Checks that pass, locally and in GitHub Actions on the last pushed commit: `npm run lint`
+  0 errors, `npx tsc --noEmit` 0, `npx vitest run` 46 tests in 8 files, `npx playwright test`
+  9 tests, `npx next build` clean. Seed from a deleted database: 11 tracks, 134 phases, 877 sources,
   611 lessons, 1833 questions.
-- Two CI workflows, both green on `832e75a`: `ci` (install, lint, tsc, vitest, seed, build,
+- Two CI workflows, both green on the last pushed commit: `ci` (install, lint, tsc, vitest, seed, build,
   playwright) and `lesson-engines` (Redis 8, MongoDB 8.0 and Odoo 18 + PostgreSQL 16 as
   service containers, then `scripts/verify-engines.mjs` re-runs 23 lessons and fails the job
   when a recorded output stops matching).
@@ -42,8 +42,17 @@ from `content/*.json` or read from a real run, not estimated.
   run. It is a note for the learner only. The automatic check was removed on Mohamed's
   request (Dec 6).
 - Auth is email + password with a signed session cookie and a DB-backed sign-in throttle
-  (5 failed attempts per account and 50 per IP in 15 minutes). Still missing: password
-  reset, email verification, security headers, audit log.
+  (5 failed attempts per account and 50 per IP in 15 minutes). Security headers are set in
+  `next.config.mjs` (CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`), but
+  the CSP still allows `'unsafe-inline'` for scripts and styles because Next.js inlines its
+  bootstrap script; a nonce-based CSP is not done. Still missing and left as features, not
+  bugs (Mohamed, Dec 7): password reset, email verification, roles/admin, CSRF tokens, audit
+  log.
+- **Proxy assumption for the sign-in throttle.** `x-forwarded-for` is only read when
+  `TRUSTED_PROXY=1` (or `true`) is set in the environment; otherwise every request is keyed
+  as `direct` and the 50-per-IP limit becomes one site-wide bucket. Behind a real proxy
+  (nginx, Cloudflare) set `TRUSTED_PROXY=1`; on a directly exposed server leave it unset,
+  because then the header is client-controlled and can be forged to dodge the limit.
 - SQLite for app data; no MySQL/PostgreSQL setup for the app itself.
 
 ## Stack decisions (Mohamed, Dec 6)

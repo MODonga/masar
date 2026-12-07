@@ -10,8 +10,8 @@ import RepoForm from './repo-form'
 export const dynamic = 'force-dynamic'
 type Item = { name: string; source: string | null }
 type Group = { title: string; items: Item[] }
-export default async function PhasePage({ params }: { params: Promise<{ slug: string; order: string }> }) {
-  const { slug, order } = await params; const u = await requireUser()
+export default async function PhasePage({ params, searchParams }: { params: Promise<{ slug: string; order: string }>; searchParams: Promise<{ err?: string }> }) {
+  const { slug, order } = await params; const { err } = await searchParams; const u = await requireUser()
   const t = await db.track.findUnique({ where: { slug } }); if (!t) notFound()
   const p = await db.phase.findUnique({ where: { trackId_order: { trackId: t.id, order: Number(order) } } }); if (!p) notFound()
   const st = await trackState(db, u.id, t.id); const open = st.open.includes(p.order)
@@ -30,12 +30,13 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
   return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>
     {!open && <p className="err" role="status">المحطة دي مقفولة. المحتوى و الاختبار بيفتحوا لما تجتز المحطة اللي قبلها.</p>}
+    {err && <p className="err" role="alert">{err === 'locked' ? 'المحطة دي لسه مقفولة' : err === 'enroll' ? 'سجّل في المجال الأول' : 'حصل خطأ، جرّب تاني'}</p>}
     {p.intro && <p>{mixed(p.intro)}</p>}
     {!open ? null : groups.length > 0 ? (<>
       <p className="muted num">المواضيع: {items.length}{withSource === items.length ? '، كلهم جنبهم لينك مصدر رسمي اتأكدنا منه.' : `، ${withSource} منهم جنبهم لينك مصدر رسمي اتأكدنا منه، و ${items.length - withSource} من غير مصدر رسمي.`}</p>
       {groups.map((g, gi) => (<section key={gi} aria-label={g.title}>{g.title !== p.title && <h2>{g.title}</h2>}<ul className="topics">{g.items.map((it, ii) => { const key = `${gi}:${ii}`; const d = done.has(key); const s = it.source ? src.get(it.source) : undefined
         return (<li key={key} className={d ? 'done' : ''}>
-          <form action={toggleTopic}><input type="hidden" name="phaseId" value={p.id} /><input type="hidden" name="key" value={key} /><button type="submit" disabled={!open} aria-pressed={d}>{d ? '✔' : '◻'} {it.name}</button></form>
+          <form action={toggleTopic}><input type="hidden" name="phaseId" value={p.id} /><input type="hidden" name="slug" value={slug} /><input type="hidden" name="order" value={String(p.order)} /><input type="hidden" name="key" value={key} /><button type="submit" disabled={!open} aria-pressed={d}>{d ? '✔' : '◻'} {it.name}</button></form>
           {s ? <a className="src" href={s.url} target="_blank" rel="noopener noreferrer" title={`آخر تحقق: ${s.checkedAt.toISOString().slice(0, 10)}`}>
               <span className="muted">{s.kind === "official-docs" || s.kind === "official-standard" ? "المصدر الرسمي:" : s.kind === "university-course" ? "مصدر جامعي:" : s.kind === "industry-practice" ? "مصدر ممارسة صناعية (مش معيار رسمي):" : "مصدر موثوق:"}</span> <bdi>{s.name}</bdi> <bdi className="src-date">{s.checkedAt.toISOString().slice(0, 10)}</bdi></a>
              : <span className="src">مفيش مصدر رسمي</span>}

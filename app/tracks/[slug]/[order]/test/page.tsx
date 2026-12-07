@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
-import { trackState } from '@/lib/progress'
-import { drawQuestions, TEST_SIZE, PASS_PERCENT } from '@/lib/grading'
+import { trackState, drawnQuestions } from '@/lib/progress'
+import { PASS_PERCENT } from '@/lib/grading'
 import TestForm from './test-form'
 export const dynamic = 'force-dynamic'
 export default async function TestPage({ params }: { params: Promise<{ slug: string; order: string }> }) {
@@ -13,10 +13,8 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
   const st = await trackState(db, u.id, t.id)
   if (!st.open.includes(p.order)) return (<main><h1>{p.title}</h1><p className="flag" role="note">المحطة دي مقفولة. اجتز اللي قبلها الأول.</p><p><Link href={`/tracks/${slug}`}>ارجع للمجال</Link></p></main>)
   const total = await db.phase.count({ where: { trackId: t.id } })
-  const pool = await db.question.findMany({ where: { phaseKey: `${slug}/${p.order}` } })
-  const attempts = await db.quizAttempt.count({ where: { userId: u.id, phaseId: p.id } })
-  const picked = drawQuestions(pool, TEST_SIZE, `${u.id}:${p.id}:${attempts}`)
-  const questions = picked.map(q => ({ id: q.id, prompt: q.prompt, options: JSON.parse(q.options) as string[] }))
+  const { drawn } = await drawnQuestions(db, u.id, p.id)
+  const questions = drawn.map(q => ({ id: q.id, prompt: q.prompt, options: JSON.parse(q.options) as string[] }))
   const best = st.best.get(p.id) ?? null
   return (<main>
     <p className="muted num">{t.title} / المحطة {p.order} من {total}</p>

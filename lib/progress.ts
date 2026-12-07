@@ -1,5 +1,5 @@
 import { PrismaClient } from '@prisma/client'
-import { passed, unlockedOrders, trackPercent, scoreOf } from './grading'
+import { passed, unlockedOrders, trackPercent, scoreOf, drawQuestions, TEST_SIZE } from './grading'
 
 export async function trackState(db: PrismaClient, userId: string, trackId: string) {
   const phases = await db.phase.findMany({ where: { trackId }, orderBy: { order: 'asc' } })
@@ -11,27 +11,71 @@ export async function trackState(db: PrismaClient, userId: string, trackId: stri
   return { percent: trackPercent(passedOrders.length, phases.length), passedOrders, open, current: open[open.length - 1] ?? 1, best }
 }
 
-export async function saveRepoUrl(db: PrismaClient, userId: string, phaseId: string, repoUrl: string) {
-  const phase = await db.phase.findUniqueOrThrow({ where: { id: phaseId } })
+async function phaseWithTrack(db: PrismaClient, phaseId: string) {
+  return db.phase.findUniqueOrThrow({ where: { id: phaseId }, include: { track: true } })
+}
+
+// A learner only ever touches a track they joined. Every per-phase read and write below goes
+// through this, so a phase id from the browser cannot reach a track the session never joined.
+async function requireEnrolled(db: PrismaClient, userId: string, trackId: string) {
+  const e = await db.enrollment.findUnique({ where: { userId_trackId: { userId, trackId } } })
+  if (!e) throw new Error('NOT_ENROLLED')
+}
+
+async function requireOpen(db: PrismaClient, userId: string, phase: { id: string; order: number; trackId: string }) {
   const st = await trackState(db, userId, phase.trackId)
   if (!st.open.includes(phase.order)) throw new Error('PHASE_LOCKED')
+  return st
+}
+
+// The one place that decides which questions a phase test shows. The page and the grading
+// action both call it, so the server can re-derive the set instead of trusting the browser.
+export async function drawnQuestions(db: PrismaClient, userId: string, phaseId: string) {
+  const phase = await phaseWithTrack(db, phaseId)
+  const attempts = await db.quizAttempt.count({ where: { userId, phaseId } })
+  const pool = await db.question.findMany({ where: { phaseKey: `${phase.track.slug}/${phase.order}` } })
+  return { phase, drawn: drawQuestions(pool, TEST_SIZE, `${userId}:${phaseId}:${attempts}`) }
+}
+
+export async function saveRepoUrl(db: PrismaClient, userId: string, phaseId: string, repoUrl: string) {
+  const phase = await phaseWithTrack(db, phaseId)
+  await requireEnrolled(db, userId, phase.trackId)
+  await requireOpen(db, userId, phase)
   return db.phaseProgress.upsert({
     where: { userId_phaseId: { userId, phaseId } },
     create: { userId, phaseId, repoUrl }, update: { repoUrl },
   })
 }
 
-// Grades a submitted phase test and stores the attempt. Correct answers never leave the server.
-export async function gradePhaseTest(db: PrismaClient, userId: string, phaseId: string, questionIds: string[], answers: number[]) {
-  const phase = await db.phase.findUniqueOrThrow({ where: { id: phaseId } })
-  const st = await trackState(db, userId, phase.trackId)
-  if (!st.open.includes(phase.order)) throw new Error('PHASE_LOCKED')
-  const qs = await db.question.findMany({ where: { id: { in: questionIds } } })
-  const byId = new Map(qs.map(q => [q.id, q]))
-  let correct = 0
-  questionIds.forEach((id, i) => { const q = byId.get(id); if (q && answers[i] === q.correctIndex) correct++ })
-  const total = questionIds.length
+export async function toggleTopicDone(db: PrismaClient, userId: string, phaseId: string, key: string) {
+  const phase = await phaseWithTrack(db, phaseId)
+  await requireEnrolled(db, userId, phase.trackId)
+  await requireOpen(db, userId, phase)
+  const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId, phaseId } } })
+  const set = new Set<string>(JSON.parse(row?.topicsDone ?? '[]'))
+  if (set.has(key)) set.delete(key)
+  else set.add(key)
+  const topicsDone = JSON.stringify([...set])
+  await db.phaseProgress.upsert({ where: { userId_phaseId: { userId, phaseId } }, create: { userId, phaseId, topicsDone }, update: { topicsDone } })
+  return topicsDone
+}
+
+// Grades a submitted phase test and stores the attempt. Correct answers never leave the server,
+// and the question set is re-derived here: `submittedIds` must be exactly the drawn set.
+export async function gradePhaseTest(db: PrismaClient, userId: string, phaseId: string, submittedIds: string[], answers: number[]) {
+  const phase = await phaseWithTrack(db, phaseId)
+  await requireEnrolled(db, userId, phase.trackId)
+  await requireOpen(db, userId, phase)
+  const { drawn } = await drawnQuestions(db, userId, phaseId)
+  const drawnIds = drawn.map(q => q.id)
+  const submitted = new Set(submittedIds)
+  const sameSet = submittedIds.length === drawnIds.length && submitted.size === drawnIds.length && drawnIds.every(id => submitted.has(id))
+  if (!sameSet) throw new Error('QUESTIONS_MISMATCH')
+  const answerOf = new Map(submittedIds.map((id, i) => [id, answers[i]]))
+  const stored = drawnIds.map(id => answerOf.get(id) ?? -1)
+  const correct = drawn.reduce((n, q) => n + (answerOf.get(q.id) === q.correctIndex ? 1 : 0), 0)
+  const total = drawnIds.length
   const score = scoreOf(correct, total)
-  await db.quizAttempt.create({ data: { userId, phaseId, questionIds: JSON.stringify(questionIds), answers: JSON.stringify(answers), correct, total, score } })
+  await db.quizAttempt.create({ data: { userId, phaseId, questionIds: JSON.stringify(drawnIds), answers: JSON.stringify(stored), correct, total, score } })
   return { correct, total, score }
 }

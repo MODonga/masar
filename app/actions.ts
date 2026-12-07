@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { hashPassword, verifyPassword, validPassword } from '@/lib/auth'
 import { setSession, clearSession, requireUser } from '@/lib/session'
-import { saveRepoUrl, gradePhaseTest } from '@/lib/progress'
+import { saveRepoUrl, gradePhaseTest, toggleTopicDone } from '@/lib/progress'
 import { loginBuckets, checkLogin, noteFailure, noteSuccess } from '@/lib/ratelimit'
 import { prismaAttemptStore } from '@/lib/ratelimit-db'
 import { clientIp } from '@/lib/client-ip'
@@ -43,14 +43,15 @@ export async function enroll(fd: FormData) {
   await db.enrollment.upsert({ where: { userId_trackId: { userId: u.id, trackId: t.id } }, create: { userId: u.id, trackId: t.id }, update: {} })
   redirect(`/tracks/${slug}`)
 }
-export async function toggleTopic(fd: FormData) {
+// Used as a plain <form action>, so it returns void. A refusal lands back on the phase page with a code.
+export async function toggleTopic(fd: FormData): Promise<void> {
   const u = await requireUser(); const phaseId = String(fd.get('phaseId')), key = String(fd.get('key'))
-  const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId: u.id, phaseId } } })
-  const set = new Set<string>(JSON.parse(row?.topicsDone ?? '[]'))
-  if (set.has(key)) set.delete(key)
-  else set.add(key)
-  const topicsDone = JSON.stringify([...set])
-  await db.phaseProgress.upsert({ where: { userId_phaseId: { userId: u.id, phaseId } }, create: { userId: u.id, phaseId, topicsDone }, update: { topicsDone } })
+  const back = `/tracks/${String(fd.get('slug'))}/${String(fd.get('order'))}`
+  try { await toggleTopicDone(db, u.id, phaseId, key) }
+  catch (e) {
+    const m = (e as Error).message
+    redirect(back + '?err=' + (m === 'PHASE_LOCKED' ? 'locked' : m === 'NOT_ENROLLED' ? 'enroll' : 'error'))
+  }
   revalidatePath('/', 'layout')
 }
 export async function saveRepo(_: unknown, fd: FormData) {
@@ -70,9 +71,16 @@ export async function submitTest(_: unknown, fd: FormData) {
   const answers = ids.map((_, i) => { const v = fd.get(`a${i}`); return v == null || v === '' ? -1 : Number(v) })
   if (!ids.length) return { error: 'مفيش أسئلة في المحطة دي لسه' }
   try {
+    // gradePhaseTest re-derives the question set on the server; ids that are not in it are refused.
     await gradePhaseTest(db, u.id, phaseId, ids, answers)
     revalidatePath('/', 'layout')
-  } catch (e) { return { error: (e as Error).message === 'PHASE_LOCKED' ? 'المحطة دي لسه مقفولة' : 'حصل خطأ' } }
+  } catch (e) {
+    const m = (e as Error).message
+    if (m === 'PHASE_LOCKED') return { error: 'المحطة دي لسه مقفولة' }
+    if (m === 'NOT_ENROLLED') return { error: 'سجّل في المجال الأول' }
+    if (m === 'QUESTIONS_MISMATCH') return { error: 'الاختبار اللي اتبعت مش مطابق للأسئلة اللي اتعرضت. أعد تحميل الصفحة و جرّب تاني.' }
+    return { error: 'حصل خطأ' }
+  }
   // Land on the phase page, where the stored best score is the source of truth.
   redirect('/tracks/' + String(fd.get('slug')) + '/' + String(fd.get('order')))
 }

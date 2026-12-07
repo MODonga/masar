@@ -1,9 +1,7 @@
 import { headers } from 'next/headers'
+import { pickIp, trustProxy } from './ip'
 
-// The address behind a proxy chain, or a fixed label for a direct local connection.
 export async function clientIp(): Promise<string> {
   const h = await headers()
-  const forwarded = h.get('x-forwarded-for')
-  const real = h.get('x-real-ip')
-  return (forwarded ? forwarded.split(',')[0].trim() : real) || 'local'
+  return pickIp(name => h.get(name), trustProxy())
 }
