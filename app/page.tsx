@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
+import ProgressRing from './progress-ring'
 export const dynamic = 'force-dynamic'
 export default async function Home() {
   const u = await requireUser()
@@ -11,7 +12,10 @@ export default async function Home() {
   return (<><h1>طريقي</h1>{items.map(({ e, st }) => { const cur = e.track.phases.find(p => p.order === st.current)!; return (
     <section key={e.id} className="trk" aria-labelledby={`t-${e.track.slug}`}>
       <h2 id={`t-${e.track.slug}`}>{e.track.title}</h2>
-      <p className="muted num">اجتزت {st.passedOrders.length} من {e.track.phases.length} محطة ({st.percent}%)</p>
+      <div className="trk-head"><div>
+        <p className="pct">{st.percent}%</p>
+        <p className="of num">اجتزت {st.passedOrders.length} من {e.track.phases.length} محطة</p>
+      </div><ProgressRing percent={st.percent} size={72} /></div>
       <div className="cur-box"><b>المحطة {cur.order}:</b> {cur.title}<br /><Link className="btn" href={`/tracks/${e.track.slug}/${cur.order}`}>كمّل</Link>{' '}<Link href={`/tracks/${e.track.slug}`}>شوف الخط كله</Link></div>
     </section>) })}</>)
 }
