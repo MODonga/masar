@@ -1,41 +1,71 @@
-# Limitations (Masar, as of Dec 6, 2026)
-Honest list of what this project does not do yet.
+# Limitations (Masar, as of Dec 7, 2026)
+
+Honest list of what this project does and does not do yet. Every number here was counted
+from `content/*.json` or read from a real run, not estimated.
 
 ## What is finished and verified
-- Platform: Next.js 15 + TypeScript + Prisma/SQLite, phase gating, 5-part grading, topic checklist, repo static check, RTL UI, Playwright 5/5, vitest 25/25, clean production build. Local only, not hosted.
-- Backend phase 1 and 2: 20 + 20 lessons, one per sourced topic.
-- Backend phase 3: 26 of 30 sourced topics have lessons (the 4 left need engines this machine does not have: deadlock needs two sessions, replication needs two nodes, Redis and MongoDB need their own servers).
-- Source registry: 77 entries, each fetched live on 2026-12-06 (HTTP 200, page title and date stored). Primary source for phase 3 is the official PostgreSQL 19 documentation (26 pages), plus redis.io and mongodb.com.
-- Every lesson's example was really executed: PHP 8.4.1 (php-wasm) for PHP, PostgreSQL 19 (PGlite, WASM) for SQL. `node content-src/run_lessons.mjs` and `node content-src/run_lessons_sql.mjs` re-run every example and fail if the stored output drifts. Nothing is hand-written output.
+
+- Platform: Next.js 15 + TypeScript + Prisma/SQLite, phase gating, quiz-only grading
+  (20 questions drawn from the phase bank, 90% to pass, best attempt counts), topic
+  checklist, RTL UI. Local only, not hosted (Mohamed's decision, Dec 6).
+- Checks that pass, locally and in GitHub Actions on `832e75a`: `npm run lint` 0 errors,
+  `npx tsc --noEmit` 0, `npx vitest run` 37 tests in 7 files, `npx playwright test` 8 tests,
+  `npx next build` clean. Seed from a deleted database: 11 tracks, 134 phases, 877 sources,
+  611 lessons, 1833 questions.
+- Two CI workflows, both green on `832e75a`: `ci` (install, lint, tsc, vitest, seed, build,
+  playwright) and `lesson-engines` (Redis 8, MongoDB 8.0 and Odoo 18 + PostgreSQL 16 as
+  service containers, then `scripts/verify-engines.mjs` re-runs 23 lessons and fails the job
+  when a recorded output stops matching).
+- Content: 877 sources, each fetched live with HTTP 200, page title and date stored.
+  611 lessons, all `published` (no drafts), each with exactly 3 questions (1833 total), and
+  every `expected` output came from a real run: PHP (php-wasm 8.4.1), SQL (PGlite 0.6.1,
+  PostgreSQL 19), JavaScript (node 22), TypeScript/React (tsx + jsdom), Python 3.10.12,
+  Bash, C# (dotnet 9.0.321), Spark (pyspark 4.2.1 + JRE 17), Redis 8.12.1, MongoDB 8.0.38,
+  Odoo 18.0 on PostgreSQL 16.4.
 
 ## What is not done
-- Counted: 11 tracks, 134 phases (Backend is 14 phases, each other field 12). Backend phases 7-8 (Node.js, NestJS) and the Web Frontend and UI Design fields exist as titles only, with zero topic items. The other fields still have zero topic items: only 12 phase titles, tools, projects and a mastery line each.
-- 66 lessons exist in Backend (phases 1-3). Every other topic has a name and (where a source exists) a link, no lesson.
-- Topics with no official documentation show "مفيش مصدر رسمي" and have no lesson. Currently: Normalization (1NF/2NF/3NF) and ERD & Schema Design in phase 3, plus the theory-only topics of phases 1-2 (Big O, recursion, trees, graphs, SOLID).
-- Lessons were not run on Mohamed's machine, and no MySQL/MongoDB/Redis server was used. Redis and MongoDB topics in phase 3 have sources but no lessons, because there is no engine here to execute their examples.
-- Curriculum skeleton (phase titles, projects, grading weights) comes from two text files Mohamed pasted, written by another AI chat, and is not independently verified.
-- Durations are estimates; the Backend file gives two inconsistent ones (9-12 months, and 936 hours at 6h/day).
+
+- **Coverage.** 134 phases hold 1926 topic items. 611 of them (32%) have a lesson; **1315
+  (68%) have a name and, where one exists, a source link, and no lesson.** The biggest
+  blocks are the field phases whose tools have no runner here (Docker, Unity, Kali, Figma,
+  AWS, Terraform, Kubernetes).
+- **56 of 1926 topic items (3%) have no official source at all.** They show "مفيش مصدر
+  رسمي" in the UI and carry no lesson.
+- **CI verifies 23 of 611 lessons (4%).** The other 588 are re-run by
+  `handoff/verify_part.mjs` on this machine only; there is no GitHub job for
+  php/sql/js/ts/react/python/bash/csharp yet.
+- The curriculum skeleton (phase titles, projects, grading weights) comes from two text
+  files Mohamed pasted, written by another AI chat, and is not independently verified.
+- Durations are estimates; the Backend file gives two inconsistent ones (9-12 months, and
+  936 hours at 6h/day).
+- Nothing inspects the repo link the learner saves: no file listing, no secret scan, no test
+  run. It is a note for the learner only. The automatic check was removed on Mohamed's
+  request (Dec 6).
+- Auth is email + password with a signed session cookie and a DB-backed sign-in throttle
+  (5 failed attempts per account and 50 per IP in 15 minutes). Still missing: password
+  reset, email verification, security headers, audit log.
+- SQLite for app data; no MySQL/PostgreSQL setup for the app itself.
 
 ## Stack decisions (Mohamed, Dec 6)
+
 Final stack per field:
-- Backend: PHP/Laravel + Node.js + NestJS (phases 1-6 PHP/Laravel, 7 Node.js, 8 NestJS, then the shared backend phases 9-14).
+- Backend: PHP/Laravel + Node.js + NestJS (phases 1-6 PHP/Laravel, 7 Node.js, 8 NestJS, then
+  the shared backend phases 9-14).
 - Web Frontend: JavaScript/TypeScript, React, Next.js (separate field, 12 phases).
 - Mobile: React Native + TypeScript. Desktop: Electron + TypeScript.
 - UI Design: Figma, design systems, WCAG (separate field, 12 phases).
 - QA Automation: JavaScript/TypeScript (Playwright, Cypress, Jest).
 - DevOps: Linux, Bash, Python. Data Engineering: Python, SQL. Odoo: Python.
 - Penetration Testing: Kali Linux. Game Development: Unity/C# (unchanged).
-So the languages in play are PHP, JavaScript/TypeScript and Python, each confined to the fields above.
-
-## Known gaps in the platform itself
-- Scoring is entered by the learner. No auto-graded quiz, no code-challenge runner.
-- The "project and practical must pass" threshold (60/100) is my assumption; the source gives no number.
-- The phase page only stores the repo link the learner types. There is no automatic check any more: the button, the checker code and its tests were removed on Mohamed's request (Dec 6).
-- Nothing inspects the linked repo: no file listing, no secret scan, no test run, no code review. The link is a note for the learner only.
-- Auth is email + password with a signed session cookie. No password reset, no email verification, no login rate limiting, no security headers, no audit log yet (see PROJECT-CHECKLIST.md).
-- SQLite for app data; no MySQL setup yet. Outline-only stages are labelled in the UI (badges, banner, "(عنوان بس)") rather than looking finished.
 
 ## Source policy
-- Primary source is always the official documentation, version-pinned where the version matters, fetched and confirmed live before it is used. Blog posts and tutorials are never a primary source.
-- For topics with no official documentation, a lesson ships only if it can be grounded in a source that was actually fetched (a university course page or a standards body), and the UI labels that source type honestly ("مصدر جامعي:" / "مصدر موثوق:") instead of calling it official. Otherwise the topic stays without a lesson.
-- Nothing is marked verified unless it was verified. The audit rule: every existing lesson must be one I can stand behind, otherwise it is removed and the removal is reported.
+
+- Primary source is always the official documentation, version-pinned where the version
+  matters, fetched and confirmed live before it is used. Blog posts and tutorials are never
+  a primary source.
+- For topics with no official documentation, a lesson ships only if it can be grounded in a
+  source that was actually fetched (a university course page or a standards body), and the
+  UI labels that source type honestly ("مصدر جامعي:" / "مصدر موثوق:") instead of calling it
+  official. Otherwise the topic stays without a lesson.
+- Nothing is marked verified unless it was verified. A lesson whose recorded output cannot be
+  reproduced is fixed or removed, and the change is reported.
