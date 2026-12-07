@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll } from 'vitest'
-import { PrismaClient } from '@prisma/client'
+import { createPrisma } from '../lib/prisma'
 import { gradePhaseTest, saveRepoUrl, trackState, drawnQuestions, setTopicDone, topicTicks } from '../lib/progress'
 
 // Two learners on the same track, same phase. Everything below goes through the same functions the
 // server actions call, so this is the real path, not a mock.
-const db = new PrismaClient()
+const db = createPrisma()
 let a = '', b = '', trackId = '', phase1 = ''
 
 beforeAll(async () => {

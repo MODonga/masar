@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client'
+import type { PrismaClient } from './prisma'
 import type { AttemptStore } from './ratelimit'
 
 // Login attempts live in SQLite so a restart does not hand an attacker a fresh budget.

@@ -1,5 +1,5 @@
-// DEP-01: the advisory list is known and open (see docs/SECURITY-FINDINGS.md). This check keeps it
-// from rotting: the six documented advisories are the baseline, and any new one fails the job.
+// DEP-01 is closed, so the baseline is empty and any advisory fails this job. The file stays because
+// it is the mechanism that keeps a new advisory from being added quietly (docs/SECURITY-FINDINGS.md).
 import { execFileSync } from 'node:child_process'
 import { readFileSync, existsSync } from 'node:fs'
 

@@ -5,15 +5,21 @@ from `content/*.json` or read from a real run, not estimated.
 
 ## What is finished and verified
 
-- Platform: Next.js 15 + TypeScript + Prisma/SQLite, phase gating, quiz-only grading
+- Platform: Next.js 16.5.1 + TypeScript 5.9.3 + Prisma 7.10.1/SQLite (driver adapter
+  `@prisma/adapter-better-sqlite3` over `better-sqlite3`), phase gating, quiz-only grading
   (20 questions drawn from the phase bank, 90% to pass, best attempt counts), topic
   checklist, RTL UI. Local only, not hosted (Mohamed's decision, Dec 6).
 - Checks that pass, locally and in GitHub Actions on the last pushed commit: `npm run lint`
-  0 errors, `npx tsc --noEmit` 0, `npx vitest run` 46 tests in 8 files, `npx playwright test`
-  9 tests, `npx next build` clean. Seed from a deleted database: 11 tracks, 134 phases, 877 sources,
+  0 errors, `npx tsc --noEmit` 0, `npx vitest run` 54 tests in 9 files, `npx playwright test`
+  14 tests, `npx next build` clean. Seed from a deleted database: 11 tracks, 134 phases, 877 sources,
   611 lessons, 1833 questions.
-- Two CI workflows, both green on the last pushed commit: `ci` (install, lint, tsc, vitest, seed, build,
-  playwright) and `lesson-engines` (Redis 8, MongoDB 8.0 and Odoo 18 + PostgreSQL 16 as
+- Dependency audit: `npm audit` and `npm audit --omit=dev` report **0 vulnerabilities** (all
+  severities). On 7 Dec before this upgrade it was 4 high (`prisma`, `@prisma/config`,
+  `deepmerge-ts`, `effect`); `prisma@7.10.1` removed three of them, and `effect` is pinned to
+  3.22.6 by an npm `overrides` entry because `@prisma/config@7.10.1` pins the vulnerable 3.20.0.
+  DEP-01 is closed; `docs/audit/dep-baseline.json` is now `{}`, so any new advisory fails CI.
+- Two CI workflows, both green on the last pushed commit: `ci` (install, prisma generate, lint, tsc,
+  db push, seed, vitest, build, playwright) and `lesson-engines` (Redis 8, MongoDB 8.0 and Odoo 18 + PostgreSQL 16 as
   service containers, then `scripts/verify-engines.mjs` re-runs 23 lessons and fails the job
   when a recorded output stops matching).
 - Content: 877 sources, each fetched live with HTTP 200, page title and date stored.
@@ -80,6 +86,19 @@ Final stack per field:
   reproduced is fixed or removed, and the change is reported.
 
 ## Known issues
+
+- **The `effect` override is a version Prisma does not test against.** `@prisma/config@7.10.1`
+  pins `effect@3.20.0`, which CVE-2026-121707 (ReDoS in `Schema.TemplateLiteral`, patched in
+  3.22.1) covers. `package.json` pins `effect` to `3.22.6` instead. It is the same 3.22 line and
+  `prisma generate`, `prisma db push` and `prisma --version` all run clean against it, but the
+  correct long-term fix is a Prisma release that bumps the pin itself; drop the override then.
+  Nothing in the app imports `effect`: it is only reachable through the Prisma CLI reading our own
+  `prisma.config.ts`, never through request data.
+- **The Prisma 7 upgrade moved things that a reader of older notes will look for.** The client is
+  generated into `lib/generated/prisma` (gitignored, rebuilt by `postinstall` and by `npm run
+  build`), `package.json` is now `"type": "module"`, and the CLI config plus the database URL live
+  in `prisma.config.ts`. `.env` is no longer read by Prisma itself: `prisma.config.ts`,
+  `scripts/seed.ts` and `tests/setup.ts` load it with `dotenv`.
 
 - **The end-to-end suite blocks again, and it no longer asserts on the URL after submit.** It was
   quarantined for a few hours on 7 Dec 2026 because in CI the submit step never reached the phase

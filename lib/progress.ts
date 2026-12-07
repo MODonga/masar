@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import type { PrismaClient } from './prisma'
 import { passed, unlockedOrders, trackPercent, scoreOf, drawQuestions, TEST_SIZE } from './grading'
 
 export async function trackState(db: PrismaClient, userId: string, trackId: string) {

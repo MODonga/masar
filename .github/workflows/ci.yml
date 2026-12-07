@@ -10,7 +10,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: 'file:./dev.db'
+      DATABASE_URL: 'file:./prisma/dev.db'
       SESSION_SECRET: 'ci-only-session-secret-that-is-long-enough'
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Prisma client
+        run: npx prisma generate
       - name: Lint
         run: npm run lint
       - name: Type check

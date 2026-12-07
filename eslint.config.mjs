@@ -4,7 +4,7 @@ import nextTs from 'eslint-config-next/typescript'
 // FlatCompat (which cannot serialise the v16 config object).
 const asArray = (c) => (Array.isArray(c) ? c : [c])
 export default [
-  { ignores: ['node_modules/**', '.next/**', 'content/**', 'content-src/**', 'handoff/**', 'shots/**', 'design/**', 'design-extract/**', 'test-results/**', 'tools-ref/**', 'tmp_*'] },
+  { ignores: ['node_modules/**', 'lib/generated/**', '.next/**', 'content/**', 'content-src/**', 'handoff/**', 'shots/**', 'design/**', 'design-extract/**', 'test-results/**', 'tools-ref/**', 'tmp_*'] },
   ...asArray(nextVitals),
   ...asArray(nextTs),
   {

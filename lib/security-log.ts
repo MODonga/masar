@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client'
+import type { PrismaClient } from './prisma'
 import { createHash } from 'node:crypto'
 
 // A log line is an identifier, never a value: no email, no password, no token, no body.

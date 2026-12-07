@@ -1,26 +1,29 @@
 # مسار — منصة تعلّم وتحضير للشغل
 
-منصة محلية (Next.js 15 + TypeScript + Prisma/SQLite) بتعرض منهج تعلّم على شكل مسارات و مراحل، وكل مرحلة فيها مواضيع بمصادرها، دروس بأمثلة متشغّلة فعلاً، و اختبار بيتسحب من بنك أسئلة المحطة.
+منصة محلية (Next.js 16 + TypeScript + Prisma 7 / SQLite) بتعرض منهج تعلّم على شكل مسارات و مراحل، وكل مرحلة فيها مواضيع بمصادرها، دروس بأمثلة متشغّلة فعلاً، و اختبار بيتسحب من بنك أسئلة المحطة.
 
 ## التشغيل
 
 ```bash
-npm install
+npm install                 # بينصّب الحزم و بيولّد Prisma client (postinstall)
 cp .env.example .env
 # مفتاح الجلسات: 32 حرف على الأقل. من غيره السيرفر بيرفض يشتغل في وضع production
 printf 'SESSION_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
+npx prisma generate         # لو غيّرت prisma/schema.prisma
 npx prisma db push
 npx tsx scripts/seed.ts     # يحمّل المحتوى من content/*.json في قاعدة البيانات
 npx next dev
 ```
+
+قاعدة البيانات في `prisma/dev.db`، و `DATABASE_URL` في `.env` هو `file:./prisma/dev.db` (المسار بيتقرأ من جذر المشروع). Prisma 7 بيبني الـ client على driver adapter (`@prisma/adapter-better-sqlite3`)، و مبقاش بيقرأ `.env` لوحده، فـ `prisma.config.ts` و `scripts/seed.ts` و `tests/setup.ts` هما اللي بيحمّلوا `dotenv`. إعدادات الـ CLI (مسار الـ schema، الـ seed، رابط القاعدة) بقت في `prisma.config.ts` مش في `schema.prisma`.
 
 الاختبارات:
 
 ```bash
 npm run lint         # eslint (0 errors)
 npx tsc --noEmit     # فحص الأنواع
-npx vitest run       # 46 اختبار في 8 ملفات: المحتوى، سلامة المراجع، التصحيح، الجلسات و الباسورد، تحديد المحاولات، الأمان و العزل بين مستخدمين
-npx playwright test  # 9 اختبارات: رحلة المتعلم كاملة + رؤوس الأمان (بيشغّل السيرفر لوحده على 3100)
+npx vitest run       # 54 اختبار في 9 ملفات: المحتوى، سلامة المراجع، التصحيح، الجلسات و الباسورد، تحديد المحاولات، الأمان و العزل بين مستخدمين
+npx playwright test  # 14 اختبار: رحلة المتعلم كاملة، حد الـ 90%، القفل، رؤوس الأمان، التخطيط على 4 عروض (بيشغّل السيرفر لوحده على 3100)
 ```
 
 ## اللي جوه
@@ -67,13 +70,14 @@ npx playwright test  # 9 اختبارات: رحلة المتعلم كاملة + 
 - **العزل بين المستخدمين**: مفيش أي مسار بياخد `userId` من المتصفح؛ كل استعلام بيتبني على المستخدم بتاع الجلسة. `tests/isolation.test.ts` بيعمل اتنين على نفس المجال و بيتأكد إن B مش شايف تقدّم A و لا محاولاته و لا لينك الريبو بتاعه.
 - **رؤوس الأمان** (`next.config.mjs`): CSP (`default-src 'self'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`)، HSTS سنة كاملة، `X-Frame-Options: DENY`، `X-Content-Type-Options: nosniff`، `Referrer-Policy: no-referrer`. الـ CSP فيه `'unsafe-inline'` للسكريبت و الستايل لأن Next بيحط inline bootstrap script؛ الحل الأنضف هو nonce و لسه مش معمول (متسجل في `LIMITATIONS.md`).
 - **IP وراء proxy**: `x-forwarded-for` مش بيتقري غير لو `TRUSTED_PROXY=1` (أو `true`) في البيئة؛ غير كده كل الترافيك بيتحسب على مفتاح واحد `direct` و بالتالي حد الـ 50 محاولة بيبقى على مستوى الموقع كله. الافتراض ده مكتوب هنا و في `LIMITATIONS.md`: وراء proxy حقيقي (nginx, Cloudflare) لازم يتظبط `TRUSTED_PROXY=1` و إلا تحديد المحاولات بالـ IP بيبقى أوسع من اللازم، و لو السيرفر مكشوف على النت مباشرة تسيبه فاضي عشان الهيدر بيبقى مزوّر من العميل.
+- **الحزم**: `npm audit` بيطلع 0 ثغرات (كان 4 high قبل ترقية `prisma@7`). `effect` مثبّت بـ `overrides` على 3.22.6 لأن `@prisma/config` بيثبّت 3.20.0 اللي واقع في نطاق CVE-2026-121707. التفاصيل في `docs/SECURITY-FINDINGS.md`.
 - الملفات السرية (`​.env`, `prisma/dev.db`) مش بتترفع للريبو.
 
 ## الـ CI
 
 فيه workflowين، و الاتنين بيشتغلوا على كل push و PR:
 
-- `.github/workflows/ci.yml` — `npm ci` → lint → `tsc --noEmit` → `vitest` → `prisma db push` → seed → `next build` → `playwright test`، و بيرفع تقرير Playwright لو فشل حاجة.
+- `.github/workflows/ci.yml` — `npm ci` → `prisma generate` → lint → `tsc --noEmit` → `prisma db push` → seed → `vitest` → `next build` → `playwright test`، و بيرفع تقرير Playwright لو فشل حاجة.
 - `.github/workflows/lessons.yml` — بيشغّل الدروس اللي محتاجة سيرفر حقيقي جوه GitHub Actions: Redis 8 و MongoDB 8.0 و Odoo 18 (على PostgreSQL 16) كـ service containers، و بيعيد تشغيل 23 درس (`scripts/verify-engines.mjs`) و يقارن المخرج المسجّل بالمخرج الجديد. أي اختلاف بيرجّع exit 1 فالـ job بيفشل، مش بيسجل بس.
 
 **حدود التحقق بالرقم:** الـ CI بيعيد تشغيل **23 درس من 611** (Redis و MongoDB و Odoo). الـ **588** الباقيين (php, js, ts, sql, python, bash, react, csharp) بيتحققوا محليًا بـ `handoff/verify_part.mjs` بس — مفيش job ليهم على GitHub لحد الآن. فمش صح يقال إن المنصة "متحققة بالكامل في CI".

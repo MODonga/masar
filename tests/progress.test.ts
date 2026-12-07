@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll } from 'vitest'
-import { PrismaClient } from '@prisma/client'
+import { createPrisma } from '../lib/prisma'
 import { gradePhaseTest, saveRepoUrl, trackState, drawnQuestions, setTopicDone } from '../lib/progress'
 import { hashPassword, verifyPassword, signSession, readSession } from '../lib/auth'
 import { pickIp } from '../lib/ip'
 
-const db = new PrismaClient()
+const db = createPrisma()
 let userId = '', trackId = '', phases: { id: string; order: number }[] = []
 
 beforeAll(async () => {

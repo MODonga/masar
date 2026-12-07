@@ -11,7 +11,7 @@
 | FAIL found | 11 |
 | Fixed in this pass | 11 |
 | N/A (with reason) | 19 |
-| Open | 1 (DEP-01, narrowed to the Prisma CLI chain by the next@16.5.1 upgrade) + 4 items proven only in part |
+| Open | 0 (DEP-01 closed later the same day: `prisma@7.10.1` + an `effect` override, `npm audit` 0) + 4 items proven only in part |
 
 ## Where the 19 N/A items come from
 

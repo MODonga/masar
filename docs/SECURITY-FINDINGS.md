@@ -89,19 +89,26 @@ first run or are N/A for this project; both are counted in `docs/SECURITY-REPORT
 - Fix: the key must address a real item in that phase's topic list, else `BAD_TOPIC`.
 - Test: `tests/security.test.ts::a key that is not a real topic is refused instead of stored`
 
-## Open
+## Closed after this audit
 
-### [High] DEP-01 — the Next chain is fixed; the Prisma CLI chain is still open
+### [High] DEP-01 — the Prisma CLI chain (closed 7 Dec 2026)
 - Where: `package-lock.json`
 - Was: `npm audit --omit=dev --audit-level=high` -> 6 vulnerabilities (1 moderate, 5 high):
   `postcss` 8.4.31 nested inside `next`, and `deepmerge-ts` / `effect` under `@prisma/config`.
-- Fixed in this pass: `next@15.5.29` -> `next@16.5.1` (with `eslint-config-next@16.5.1`, and
-  `eslint.config.mjs` moved to the flat configs v16 ships instead of `FlatCompat`). The postcss
-  advisory is gone: `npm audit --omit=dev --audit-level=high` now reports 4 high, 0 moderate.
-- Still open: the Prisma CLI chain (`prisma`, `@prisma/config`, `deepmerge-ts`, `effect`). Its only
-  published fix is `prisma@7`, a breaking major, and the vulnerable code runs at build time on our
-  own schema, not on request data.
-- Compensating control: `npm audit --omit=dev --audit-level=high` runs in
-  `.github/workflows/security.yml` against `docs/audit/dep-baseline.json` and fails on any advisory
-  not in that baseline, so the list cannot grow silently.
-- Owner: Mohamed. Review date: before any hosting decision or the next Prisma upgrade window.
+  The `next@16.5.1` upgrade in this pass removed postcss and left 4 high: `prisma`,
+  `@prisma/config`, `deepmerge-ts`, `effect`.
+- Fix: `prisma@6.19.3` -> `prisma@7.10.1` with `@prisma/client@7.10.1`. That is the breaking major
+  the earlier note deferred past 12 Dec, taken now on Mohamed's instruction. Prisma 7 is ESM
+  (`package.json` is `"type": "module"`), generates the client with the `prisma-client` provider into
+  `lib/generated/prisma` (`output` is required), builds it on a driver adapter
+  (`@prisma/adapter-better-sqlite3` + `better-sqlite3`), moves CLI configuration to
+  `prisma.config.ts`, drops `url` from the schema `datasource`, and no longer loads `.env` by itself.
+  `deepmerge-ts` and the old `@prisma/config` chain went with the upgrade.
+- `effect` was still flagged on its own: `@prisma/config@7.10.1` pins `effect@3.20.0`, and
+  CVE-2026-121707 (GHSA-7589-6fvf-x4pw, ReDoS in `Schema.TemplateLiteral`, patched in
+  `effect@3.22.1`) covers `<= 3.22.0`. Fix: an npm `overrides` entry pins `effect` to `3.22.6`,
+  same 3.22 line. `prisma generate`, `prisma db push` and `prisma --version` all run against it.
+- Now: `npm audit` and `npm audit --omit=dev` report 0 vulnerabilities.
+- Control kept: `.github/workflows/security.yml` runs `scripts/check-audit.mjs` against
+  `docs/audit/dep-baseline.json`, which is now `{}`, so any new advisory fails the job.
+- Follow-up for Mohamed: drop the `effect` override once a Prisma release bumps that pin itself.

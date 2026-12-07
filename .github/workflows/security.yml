@@ -10,8 +10,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # DEP-01 is open and documented. The six known advisories are the baseline; anything new
-      # fails this job, so the list cannot grow quietly. See docs/SECURITY-FINDINGS.md.
+      # DEP-01 is closed (prisma@7.10.1 + an effect override), so the baseline is empty: any
+      # advisory at all fails this job. See docs/SECURITY-FINDINGS.md.
       - run: node scripts/check-audit.mjs
   secrets:
     runs-on: ubuntu-latest
@@ -33,9 +33,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx prisma generate && npx prisma db push && npm run seed
-        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+        env: { DATABASE_URL: 'file:./prisma/dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
       - run: npx vitest run tests/isolation.test.ts tests/security.test.ts tests/progress.test.ts
-        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+        env: { DATABASE_URL: 'file:./prisma/dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
   ui:
     runs-on: ubuntu-latest
     steps:
@@ -45,9 +45,9 @@ jobs:
       - run: npm ci && npx playwright install --with-deps chromium
       - run: node scripts/check-classes.mjs
       - run: npx prisma generate && npx prisma db push && npm run seed
-        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+        env: { DATABASE_URL: 'file:./prisma/dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
       - run: npm run build && npx playwright test e2e/flow.spec.ts --grep "every route renders|layout holds|strict policy|security headers"
-        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+        env: { DATABASE_URL: 'file:./prisma/dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
   headers:
     runs-on: ubuntu-latest
     steps:
@@ -55,9 +55,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npx prisma generate && npx prisma db push
-        env: { DATABASE_URL: 'file:./dev.db' }
+        env: { DATABASE_URL: 'file:./prisma/dev.db' }
       - name: every response carries the header set, with a nonce and no unsafe-inline
-        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+        env: { DATABASE_URL: 'file:./prisma/dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
         run: |
           npm run build && (npm start -- -p 3210 &) && sleep 8
           fail=0

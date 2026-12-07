@@ -1,7 +1,8 @@
-import { PrismaClient } from '@prisma/client'
+import 'dotenv/config'
+import { createPrisma } from '../lib/prisma'
 import fs from 'node:fs'
 import { SLUGS } from '../lib/slugs'
-const db = new PrismaClient()
+const db = createPrisma()
 const read = (f: string) => JSON.parse(fs.readFileSync(`content/${f}`, 'utf8'))
 async function main() {
   const fields = read('fields.json'), backend = read('backend.json'), videos = read('videos.json')
