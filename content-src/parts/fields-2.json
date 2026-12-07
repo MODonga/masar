@@ -6339,10 +6339,10 @@
     "بعد write المدينة بقت Giza"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/7",
@@ -6360,10 +6360,10 @@
     "البحث اللي مفيش فيه نتايج بيرجع 0"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/8",
@@ -6381,10 +6381,10 @@
     "mapped بترجع قايمة فيها الاسم"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/1",
@@ -6402,10 +6402,10 @@
     "نوع city مطبوع char"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/0",
@@ -6423,10 +6423,10 @@
     "اسم الجدول مطبوع بشرطة سفلية"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/2",
@@ -6444,10 +6444,10 @@
     "اسم الموديل المرتبط مطبوع"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/9",
@@ -6465,10 +6465,10 @@
     "اللغة من الـ context مطبوعة"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/5",
@@ -6486,10 +6486,10 @@
     "وجود onchange متأكد منه"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/3",
@@ -6507,10 +6507,10 @@
     "قيمة store مطبوعة"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/4",
@@ -6528,10 +6528,10 @@
     "نوع الحقل مطبوع"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/12",
@@ -6549,10 +6549,10 @@
     "قيمة transient مطبوعة"
    ],
    "estMinutes": 25,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/10",
@@ -6570,10 +6570,10 @@
     "ترتيب _order مطبوع"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/5/0/11",
@@ -6696,10 +6696,10 @@
     "اسم الموديل مطبوع"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/6/0/1",
@@ -6717,10 +6717,10 @@
     "بعد unlink الـ record مش موجود"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/6/0/9",
@@ -6738,10 +6738,10 @@
     "الـ XML ID مطبوع"
    ],
    "estMinutes": 30,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 shell on PostgreSQL 16.4 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/11/0/2",
@@ -6759,10 +6759,10 @@
     "بعد الحذف العدد صفر"
    ],
    "estMinutes": 40,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS XML-RPC API | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 server (odoo-bin, PostgreSQL 16.4) over XML-RPC, port 8070 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/11/0/3",
@@ -6780,10 +6780,10 @@
     "مفاتيح الصف هي الحقول المطلوبة"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "Odoo 18.0 LTS XML-RPC API | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "Odoo 18.0 server (odoo-bin, PostgreSQL 16.4) over XML-RPC, port 8070 (owner re-run)",
+   "executedAt": "2026-12-07"
   }
  ],
  "questions": [
