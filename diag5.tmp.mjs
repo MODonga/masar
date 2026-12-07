@@ -1,0 +1,22 @@
+import { chromium } from '@playwright/test'
+import { PrismaClient } from '@prisma/client'
+const db = new PrismaClient()
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
+const page = await (await b.newContext()).newPage()
+const email = `d5-${Date.now()}@masar.local`
+await page.goto('http://localhost:3200/register')
+await page.fill('input[name=name]', 'د'); await page.fill('input[name=email]', email); await page.fill('input[name=password]', 'a-long-password-1')
+await page.click('button.btn'); await page.waitForURL('**/', { timeout: 30000 })
+await page.goto('http://localhost:3200/tracks/backend')
+const s = page.getByRole('button', { name: 'ابدأ المجال ده' }); if (await s.count()) await s.click()
+await page.waitForURL('**/tracks/backend')
+await page.goto('http://localhost:3200/tracks/backend/1')
+console.log('phase text len:', (await page.locator('body').innerText()).length)
+console.log('topics count:', await page.locator('.topics li').count())
+await page.locator('.topics button').first().click()
+await page.waitForTimeout(2500)
+console.log('done count after 1 click:', await page.locator('.topics li.done').count())
+const u = await db.user.findUnique({ where: { email } })
+console.log('ticks in db:', await db.topicTick.count({ where: { userId: u.id } }))
+console.log('progress rows:', await db.phaseProgress.count({ where: { userId: u.id } }))
+await b.close(); await db.$disconnect()

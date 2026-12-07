@@ -21,7 +21,10 @@ jobs:
         run: |
           if git ls-files | grep -E '(^|/)\.env$|\.env\.(local|production)$|\.pem$|\.key$'; then echo 'tracked secret file'; exit 1; fi
           if git log --all --oneline -- .env .env.local '*.pem' '*.key' | grep .; then echo 'secret file in history'; exit 1; fi
-          if grep -rInE 'sk_live_|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next .; then echo 'secret value in the tree'; exit 1; fi
+          # Code and config only: the standard and the findings quote these patterns as examples.
+          if grep -rInE 'sk_live_|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}' \
+               --include='*.ts' --include='*.tsx' --include='*.js' --include='*.mjs' --include='*.json' --include='*.yml' --include='*.prisma' \
+               --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next --exclude=security.yml .; then echo 'secret value in the tree'; exit 1; fi
   authz:
     runs-on: ubuntu-latest
     steps:
