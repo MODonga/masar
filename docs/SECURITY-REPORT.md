@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Project / repo | masar (Next.js 15 + Prisma + SQLite, local only) |
+| Project / repo | masar (Next.js 16 + Prisma + SQLite, local only) |
 | Commit audited | the commit that adds this file (see `git log -1 -- docs/SECURITY-REPORT.md`) |
 | Date | 7 December 2026 |
 | Auditor | Instinct task agent, against `docs/SECURITY-STANDARD.md` v1.0 |
@@ -11,7 +11,7 @@
 | FAIL found | 11 |
 | Fixed in this pass | 11 |
 | N/A (with reason) | 19 |
-| Open | 1 (DEP-01, above) + 4 items proven only in part |
+| Open | 1 (DEP-01, narrowed to the Prisma CLI chain by the next@16.5.1 upgrade) + 4 items proven only in part |
 
 ## Where the 19 N/A items come from
 

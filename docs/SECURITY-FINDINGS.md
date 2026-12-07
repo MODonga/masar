@@ -91,15 +91,17 @@ first run or are N/A for this project; both are counted in `docs/SECURITY-REPORT
 
 ## Open
 
-### [High] DEP-01 — six advisories, two fixes both need a major upgrade
+### [High] DEP-01 — the Next chain is fixed; the Prisma CLI chain is still open
 - Where: `package-lock.json`
-- Repro: `npm audit --omit=dev --audit-level=high` -> 6 vulnerabilities (1 moderate, 5 high):
-  `postcss` 8.4.31 nested inside `next`, and `deepmerge-ts` / `effect` under `@prisma/config`
-  (the Prisma CLI).
-- Why not fixed here: the only published fix for the postcss chain is `next@16.5.1` and for the
-  Prisma chain `prisma@7.10.1`, both breaking majors, on a delivery deadline. Both vulnerable
-  packages run at build time on our own inputs, not on request data, so the exposure is a
-  malicious dependency or a crafted CSS/sourcemap in the repo, not an outside attacker.
+- Was: `npm audit --omit=dev --audit-level=high` -> 6 vulnerabilities (1 moderate, 5 high):
+  `postcss` 8.4.31 nested inside `next`, and `deepmerge-ts` / `effect` under `@prisma/config`.
+- Fixed in this pass: `next@15.5.29` -> `next@16.5.1` (with `eslint-config-next@16.5.1`, and
+  `eslint.config.mjs` moved to the flat configs v16 ships instead of `FlatCompat`). The postcss
+  advisory is gone: `npm audit --omit=dev --audit-level=high` now reports 4 high, 0 moderate.
+- Still open: the Prisma CLI chain (`prisma`, `@prisma/config`, `deepmerge-ts`, `effect`). Its only
+  published fix is `prisma@7`, a breaking major, and the vulnerable code runs at build time on our
+  own schema, not on request data.
 - Compensating control: `npm audit --omit=dev --audit-level=high` runs in
-  `.github/workflows/security.yml` and fails the job, so the list cannot grow silently. Owner:
-  Mohamed. Review date: before any hosting decision.
+  `.github/workflows/security.yml` against `docs/audit/dep-baseline.json` and fails on any advisory
+  not in that baseline, so the list cannot grow silently.
+- Owner: Mohamed. Review date: before any hosting decision or the next Prisma upgrade window.

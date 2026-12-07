@@ -1,10 +1,12 @@
-import { dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { FlatCompat } from '@eslint/eslintrc'
-const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta.url)) })
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
+// eslint-config-next 16 ships flat configs, so they are spread directly instead of going through
+// FlatCompat (which cannot serialise the v16 config object).
+const asArray = (c) => (Array.isArray(c) ? c : [c])
 export default [
   { ignores: ['node_modules/**', '.next/**', 'content/**', 'content-src/**', 'handoff/**', 'shots/**', 'design/**', 'design-extract/**', 'test-results/**', 'tools-ref/**', 'tmp_*'] },
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...asArray(nextVitals),
+  ...asArray(nextTs),
   {
     files: ['tests/**/*.ts', 'e2e/**/*.ts', 'scripts/**/*.ts'],
     rules: { '@typescript-eslint/no-explicit-any': 'off' },
