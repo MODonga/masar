@@ -18,9 +18,6 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const bestScore = st.best.get(p.id) ?? null
   const qCount = await db.question.count({ where: { phaseKey: `${slug}/${p.order}` } })
   const enrolled = !!(await db.enrollment.findUnique({ where: { userId_trackId: { userId: u.id, trackId: t.id } } }))
-  if (!enrolled) return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link></p><h1>{p.title}</h1>
-    <p className="err" role="status">انت لسه مسجلتش في المجال ده، فالمحطة مش مفتوحة لك. سجّل الأول و ارجع.</p>
-    <p><Link className="btn" href={`/tracks/${slug}`}>صفحة المجال</Link></p></>)
   const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId: u.id, phaseId: p.id } } })
   const done = new Set<string>(await topicTicks(db, u.id, p.id)); const groups: Group[] = JSON.parse(p.topics)
   const all = groups.flatMap((g, gi) => g.items.map((_, ii) => `${gi}:${ii}`))
@@ -33,6 +30,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const withSource = items.filter(i => i.source && src.has(i.source)).length
   return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>
+    {!enrolled && <p className="flag" role="status">انت لسه مسجلتش في المجال ده. المحتوى بيتقرا عادي، بس التقدم و الاختبار بيتحسبوا بعد ما تسجّل. <Link href={`/tracks/${slug}`}>سجّل من صفحة المجال</Link></p>}
     {!open && <p className="err" role="status">المحطة دي مقفولة. المحتوى و الاختبار بيفتحوا لما تجتز المحطة اللي قبلها.</p>}
     {err && <p className="err" role="alert">{err === 'locked' ? 'المحطة دي لسه مقفولة' : err === 'enroll' ? 'سجّل في المجال الأول' : err === 'topic' ? 'الموضوع ده مش موجود في المحطة' : err === 'limit' ? 'محاولات كتير، استنى شوية' : 'حصل خطأ، جرّب تاني'}</p>}
     {p.intro && <p>{mixed(p.intro)}</p>}

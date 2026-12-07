@@ -21,8 +21,7 @@ async function newUser(page: Page) {
 async function startTrack(page: Page, slug: string) {
   await page.goto(`/tracks/${slug}`)
   const btn = page.getByRole('button', { name: 'ابدأ المجال ده' })
-  if (await btn.count()) await btn.click()
-  await page.waitForURL(`**/tracks/${slug}`)
+  if (await btn.count()) { await btn.click(); await page.waitForURL(`**/tracks/${slug}`) }
 }
 
 // Answers the drawn test. `wrong` answers that many questions with a deliberately different option.
@@ -121,7 +120,6 @@ test('every track in the list is a real track with phases, and none is outline-o
   const withTopics = page.getByText('فيه مواضيع و مشاريع')
   expect(await withTopics.count()).toBeGreaterThanOrEqual(11)
   await page.screenshot({ path: 'shots/11-tracks-labels.png', fullPage: true })
-  await startTrack(page, 'devops')
   await page.goto('/tracks/devops/1')
   await expect(page.getByText(/المرحلة دي من غير بنود مواضيع/)).toHaveCount(0)
   expect(await page.locator('.topics li').count()).toBeGreaterThan(0)
