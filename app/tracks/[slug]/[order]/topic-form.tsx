@@ -14,7 +14,7 @@ export default function TopicForm({ phaseId, k, done, open, label }: { phaseId: 
     <input type="hidden" name="phaseId" value={phaseId} />
     <input type="hidden" name="done" value={done ? '0' : '1'} />
     <input type="hidden" name="key" value={k} />
-    <button type="submit" disabled={!open || pending} aria-pressed={done}>{done ? '✔' : '◻'} {label}</button>
+    <button type="submit" disabled={!open || pending} aria-pressed={done}><span className="box" aria-hidden="true">{done ? '✔' : '◻'}</span> <bdi>{label}</bdi></button>
     {s?.error && <span className="err" role="alert"> {s.error}</span>}
   </form>)
 }

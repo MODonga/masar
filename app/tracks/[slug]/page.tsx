@@ -20,6 +20,6 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
     <ol className="route" aria-label="محطات المجال">{t.phases.map(p => { const done = st.passedOrders.includes(p.order), open = st.open.includes(p.order), cur = enrolled && p.order === st.current
       const hasTopics = p.topics !== '[]'
       return (<li key={p.id} className={`st ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${!open ? 'lock' : ''}`} aria-current={cur ? 'step' : undefined}>
-        {open ? <Link href={`/tracks/${slug}/${p.order}`}>{p.order}. {p.title}</Link> : <span>{p.order}. {p.title} (مقفولة)</span>}{done && <span className="muted"> اجتزتها</span>}{!hasTopics && <span className="muted"> (عنوان بس)</span>}</li>) })}</ol>
+        {open ? <Link href={`/tracks/${slug}/${p.order}`}><bdi className="n">{p.order}.</bdi> <bdi>{p.title}</bdi></Link> : <span><bdi className="n">{p.order}.</bdi> <bdi>{p.title}</bdi> (مقفولة)</span>}{done && <span className="muted"> اجتزتها</span>}{!hasTopics && <span className="muted"> (عنوان بس)</span>}</li>) })}</ol>
     <div className="side"><p><b>الهدف:</b> {mixed(t.goal)}</p>{!!tools.length && <p><b>الأدوات:</b> {tools.join('، ')}</p>}{!!projects.length && <><b>المشاريع:</b><ul>{projects.map(p => <li key={p}>{p}</li>)}</ul></>}{t.mastery && <p><b>معيار الإتقان:</b> {mixed(t.mastery)}</p>}</div></>)
 }
