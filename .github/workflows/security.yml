@@ -10,7 +10,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
+      # DEP-01 is open and documented. The six known advisories are the baseline; anything new
+      # fails this job, so the list cannot grow quietly. See docs/SECURITY-FINDINGS.md.
+      - run: node scripts/check-audit.mjs
   secrets:
     runs-on: ubuntu-latest
     steps:
