@@ -13,11 +13,16 @@ function secret(): Uint8Array {
 }
 export const hashPassword = (p: string) => bcrypt.hash(p, 10)
 export const verifyPassword = (p: string, h: string) => bcrypt.compare(p, h)
-export async function signSession(userId: string) {
-  return new SignJWT({ sub: userId }).setProtectedHeader({ alg: 'HS256' }).setExpirationTime('30d').sign(secret())
+export type SessionRef = { userId: string; sid: string }
+export async function signSession(userId: string, sid: string) {
+  return new SignJWT({ sub: userId, sid }).setProtectedHeader({ alg: 'HS256' }).setExpirationTime('30d').sign(secret())
 }
-export async function readSession(token: string | undefined): Promise<string | null> {
+export async function readSession(token: string | undefined): Promise<SessionRef | null> {
   if (!token) return null
-  try { const { payload } = await jwtVerify(token, secret()); return typeof payload.sub === 'string' ? payload.sub : null } catch { return null }
+  try {
+    const { payload } = await jwtVerify(token, secret())
+    if (typeof payload.sub !== 'string' || typeof payload.sid !== 'string') return null
+    return { userId: payload.sub, sid: payload.sid }
+  } catch { return null }
 }
 export function validPassword(p: string) { return p.length >= 10 }

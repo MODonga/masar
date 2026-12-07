@@ -1,0 +1,207 @@
+### ROUTES
+app/layout.tsx
+app/login/page.tsx
+app/page.tsx
+app/register/page.tsx
+app/resources/page.tsx
+app/tracks/[slug]/[order]/page.tsx
+app/tracks/[slug]/[order]/test/page.tsx
+app/tracks/[slug]/page.tsx
+app/tracks/page.tsx
+### SERVER ACTIONS
+14:export async function register(_: unknown, fd: FormData) {
+22:export async function login(_: unknown, fd: FormData) {
+39:export async function logout() { await clearSession(); redirect('/login') }
+40:export async function enroll(fd: FormData) {
+47:export async function toggleTopic(fd: FormData): Promise<void> {
+57:export async function saveRepo(_: unknown, fd: FormData) {
+67:export async function submitTest(_: unknown, fd: FormData) {
+### NEXT_PUBLIC
+./docs/SECURITY-STANDARD.md:209:**Fix pattern:** keep the public list short and named (`NEXT_PUBLIC_SITE_URL`). Everything else is server-only and reaches the browser through a response the server chose to send.
+### ENV FILES
+.env
+.env.example
+next-env.d.ts
+--- .env.example ---
+DATABASE_URL="file:./dev.db"
+# 32+ characters. Generate with: openssl rand -hex 32
+SESSION_SECRET="put-a-32-character-random-string-here"
+### ENV KEYS USED
+APP_NAME
+CHROME_PATH
+DB_PASSWORD
+MISSING_KEY
+MODE
+MONGOSH_BIN
+MONGO_URI
+NODE_ENV
+NODE_PATH
+NOPE
+ODOO_SHELL
+PYTHON_BIN
+REDIS_ADDR
+SESSION_SECRET
+X
+### GIT TRACKED SECRETS
+1:.env.example
+### HARDCODED URLS
+app/tracks/[slug]/[order]/repo-form.tsx:7:    <label>لينك الـ repo بتاع المشروع (بيتحفظ زي ما هو، مفيش فحص)<input name="repoUrl" type="url" defaultValue={repoUrl} placeholder="https://github.com/…" autoComplete="off" spellCheck={false} disabled={locked} /></label>
+### DANGEROUS
+scripts/verify-engines.mjs:20:import { execFileSync } from 'node:child_process'
+### CONSOLE
+### TIMERS
+### OUTLINE/IMG/STYLE
+### SCHEMA
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("learner")
+  createdAt    DateTime @default(now())
+  enrollments  Enrollment[]
+  progress     PhaseProgress[]
+  applications Application[]
+}
+model Track {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  goal        String
+  duration    String
+  durationNote String @default("تقدير من المنهج الأصلي، غير موثق")
+  mastery     String
+  tools       String  // JSON array
+  projects    String  // JSON array of {title, level?}
+  order       Int
+  phases      Phase[]
+  enrollments Enrollment[]
+}
+model Phase {
+  id        String @id @default(cuid())
+  trackId   String
+  track     Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  order     Int
+  title     String
+  month     String @default("")
+  intro     String @default("")
+  topics    String @default("[]") // JSON [{title, items[]}]
+  project   String @default("")
+  criteria  String @default("")
+  detailed  Boolean @default(false)
+  progress  PhaseProgress[]
+  @@unique([trackId, order])
+}
+model Enrollment {
+  id         String @id @default(cuid())
+  userId     String
+  trackId    String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track      Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  dailyHours Int    @default(2)
+  startedAt  DateTime @default(now())
+  @@unique([userId, trackId])
+}
+// One row per learner per phase: ticked topics + the saved repo link
+model PhaseProgress {
+  id         String @id @default(cuid())
+  userId     String
+  phaseId    String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phase      Phase  @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  topicsDone String @default("[]") // JSON array of "groupIdx:itemIdx"
+  repoUrl    String @default("") // the learner's own link; saved, never checked by the platform
+  notes      String @default("")
+  updatedAt  DateTime @updatedAt
+  @@unique([userId, phaseId])
+}
+// Multiple-choice questions, grounded in a lesson and checked by content-src/check_questions.mjs
+// One row per failed sign-in, used by lib/ratelimit.ts
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+  @@index([key, createdAt])
+}
+### SEED USERS
+### PACKAGE
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "seed": "tsx scripts/seed.ts",
+    "e2e": "playwright test",
+    "lint": "eslint app lib scripts tests e2e"
+  },
+  "deps": {
+    "@prisma/client": "^6.19.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.0",
+    "next": "^15.5.29",
+    "postcss": "^8.5.34",
+    "prisma": "^6.19.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "dev": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/platform-express": "^12.6.3",
+    "@nestjs/swagger": "^12.1.3",
+    "@nestjs/testing": "^12.6.3",
+    "@nestjs/throttler": "^6.8.0",
+    "@playwright/test": "^1.65.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "jsdom": "^31.0.1",
+    "php-wasm": "^0.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3"
+  }
+}
+### NODE/NEXT
+v22.23.5
+^15.5.29
+^19.3.1
+### AUDIT
+PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure - https://github.com/advisories/GHSA-r28c-9q8g-f849
+fix available via `npm audit fix --force`
+Will install next@16.5.1, which is a breaking change
+node_modules/next/node_modules/postcss
+  next  9.3.4-canary.0 - 16.3.0-preview.10
+  Depends on vulnerable versions of postcss
+  node_modules/next
+
+6 vulnerabilities (1 moderate, 5 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+### LOCKFILE
+package-lock.json
+.github/workflows/ci.yml:22:        run: npm ci
+.github/workflows/lessons.yml:74:        run: npm install -g mongosh

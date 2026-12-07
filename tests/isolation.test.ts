@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { PrismaClient } from '@prisma/client'
-import { gradePhaseTest, saveRepoUrl, trackState, drawnQuestions, toggleTopicDone } from '../lib/progress'
+import { gradePhaseTest, saveRepoUrl, trackState, drawnQuestions, setTopicDone, topicTicks } from '../lib/progress'
 
 // Two learners on the same track, same phase. Everything below goes through the same functions the
 // server actions call, so this is the real path, not a mock.
@@ -19,7 +19,7 @@ beforeAll(async () => {
 
 describe('isolation between two learners', () => {
   it('A works on phase 1', async () => {
-    await toggleTopicDone(db, a, phase1, '0:0')
+    await setTopicDone(db, a, phase1, '0:0', true)
     await saveRepoUrl(db, a, phase1, 'https://github.com/a/repo')
     const { drawn } = await drawnQuestions(db, a, phase1)
     const r = await gradePhaseTest(db, a, phase1, drawn.map(q => q.id), drawn.map(q => q.correctIndex))
@@ -38,13 +38,13 @@ describe('isolation between two learners', () => {
 
   it('B writing the same phase leaves A untouched', async () => {
     await saveRepoUrl(db, b, phase1, 'https://github.com/b/repo')
-    await toggleTopicDone(db, b, phase1, '0:1')
+    await setTopicDone(db, b, phase1, '0:1', true)
     const rowA = await db.phaseProgress.findUniqueOrThrow({ where: { userId_phaseId: { userId: a, phaseId: phase1 } } })
     expect(rowA.repoUrl).toBe('https://github.com/a/repo')
-    expect(JSON.parse(rowA.topicsDone)).toEqual(['0:0'])
+    expect(await topicTicks(db, a, phase1)).toEqual(['0:0'])
     const rowB = await db.phaseProgress.findUniqueOrThrow({ where: { userId_phaseId: { userId: b, phaseId: phase1 } } })
     expect(rowB.repoUrl).toBe('https://github.com/b/repo')
-    expect(JSON.parse(rowB.topicsDone)).toEqual(['0:1'])
+    expect(await topicTicks(db, b, phase1)).toEqual(['0:1'])
     expect(await db.quizAttempt.count({ where: { userId: a, phaseId: phase1 } })).toBe(1)
     expect(await db.quizAttempt.count({ where: { userId: b, phaseId: phase1 } })).toBe(0)
   })

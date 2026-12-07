@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { PrismaClient } from '@prisma/client'
-import { gradePhaseTest, saveRepoUrl, trackState, drawnQuestions, toggleTopicDone } from '../lib/progress'
+import { gradePhaseTest, saveRepoUrl, trackState, drawnQuestions, setTopicDone } from '../lib/progress'
 import { hashPassword, verifyPassword, signSession, readSession } from '../lib/auth'
 import { pickIp } from '../lib/ip'
 
@@ -38,7 +38,7 @@ describe('progress', () => {
     expect((await trackState(db, userId, trackId)).open).toEqual([1])
   })
   it('a topic tick in a locked phase is refused', async () => {
-    await expect(toggleTopicDone(db, userId, phases[2].id, '0:0')).rejects.toThrow('PHASE_LOCKED')
+    await expect(setTopicDone(db, userId, phases[2].id, '0:0', true)).rejects.toThrow('PHASE_LOCKED')
   })
   it('90 percent unlocks phase 2', async () => {
     const a = await attempt(18)
@@ -73,7 +73,14 @@ describe('progress', () => {
 
 describe('auth', () => {
   it('hashes and verifies', async () => { const h = await hashPassword('abc'); expect(await verifyPassword('abc', h)).toBe(true); expect(await verifyPassword('x', h)).toBe(false) })
-  it('session round trip and tamper', async () => { const t = await signSession('u1'); expect(await readSession(t)).toBe('u1'); expect(await readSession(t + 'x')).toBeNull(); expect(await readSession(undefined)).toBeNull() })
+  it('session round trip and tamper', async () => {
+    const t = await signSession('u1', 'sid-1')
+    expect(await readSession(t)).toEqual({ userId: 'u1', sid: 'sid-1' })
+    expect(await readSession(t + 'x')).toBeNull()
+    expect(await readSession(undefined)).toBeNull()
+    const other = await signSession('u1', 'sid-2')
+    expect(await readSession(other)).toEqual({ userId: 'u1', sid: 'sid-2' })
+  })
 })
 
 describe('sign-in ip', () => {

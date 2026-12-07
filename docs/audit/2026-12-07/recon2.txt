@@ -1,0 +1,73 @@
+### AUDIT JSON
+{"pkg":"@prisma/config","sev":"high","range":">=6.13.0-dev.1","via":["deepmerge-ts","effect"],"fix":{"name":"prisma","version":"7.10.1","isSemVerMajor":true}}
+{"pkg":"deepmerge-ts","sev":"high","range":"<8.0.0","via":["DeepmergeTS has stack exhaustion when merging recursive object graphs"],"fix":{"name":"prisma","version":"7.10.1","isSemVerMajor":true}}
+{"pkg":"effect","sev":"high","range":"<=3.22.0","via":["Effect: ReDoS in Schema.TemplateLiteral compiled regex"],"fix":{"name":"prisma","version":"7.10.1","isSemVerMajor":true}}
+{"pkg":"next","sev":"moderate","range":"9.3.4-canary.0 - 16.3.0-preview.10","via":["postcss"],"fix":{"name":"next","version":"16.5.1","isSemVerMajor":true}}
+{"pkg":"postcss","sev":"high","range":"<=8.5.22","via":["PostCSS has XSS via Unescaped </style> in its CSS Stringify Output","PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments","PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset","PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure"],"fix":{"name":"next","version":"16.5.1","isSemVerMajor":true}}
+{"pkg":"prisma","sev":"high","range":"6.13.0-dev.1 - 7.10.0 || 7.11.0-dev.1 - 8.1.0-dev.4","via":["@prisma/config"],"fix":{"name":"prisma","version":"7.10.1","isSemVerMajor":true}}
+### POSTCSS VERSIONS
+masar@0.1.0 /downloads/masar
++-- autoprefixer@10.7.1
+| `-- postcss@8.5.34 deduped
++-- next@15.5.29
+| `-- postcss@8.4.31
++-- postcss@8.5.34
++-- tailwindcss@3.4.19
+| +-- postcss-import@15.1.0
+| | `-- postcss@8.5.34 deduped
+| +-- postcss-js@4.1.0
+| | `-- postcss@8.5.34 deduped
+| +-- postcss-load-config@6.0.1
+| | `-- postcss@8.5.34 deduped
+| +-- postcss-nested@6.2.0
+| | `-- postcss@8.5.34 deduped
+| `-- postcss@8.5.34 deduped
+`-- vitest@5.1.2
+  `-- vite@8.4.1
+    `-- postcss@8.5.34 deduped
+
+### ENV HISTORY
+(end)
+### GITIGNORE
+node_modules/
+.next/
+.env
+.env.local
+*.db
+*.db-journal
+prisma/dev.db
+.vault/
+tmp_*.mjs
+tmp_*.py
+.DS_Store
+test-results/
+playwright-report/
+.eslintcache
+*.tsbuildinfo
+### LAYOUT
+import './globals.css'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { currentUser } from '@/lib/session'
+import { logout } from './actions'
+import { Noto_Kufi_Arabic } from 'next/font/google'
+const kufi = Noto_Kufi_Arabic({ subsets: ['arabic', 'latin'], variable: '--font', display: 'swap' })
+export const metadata: Metadata = { title: 'مسار', description: 'طريقك من أول سطر كود لأول شغل' }
+export default async function Root({ children }: { children: React.ReactNode }) {
+  const u = await currentUser()
+  return (<html lang="ar" dir="rtl" className={kufi.variable}><body>
+    <a className="skip" href="#main">روح للمحتوى</a>
+    <header className="top"><Link className="logo" href="/">مسار</Link>
+      <nav aria-label="القائمة الرئيسية">{u ? (<><Link href="/">طريقي</Link><Link href="/tracks">المجالات</Link><Link href="/resources">مصادر من الفيديوهات</Link>
+        <form action={logout}><button type="submit">خروج ({u.name})</button></form></>) : (<><Link href="/login">دخول</Link><Link href="/register">حساب جديد</Link></>)}</nav></header>
+    <main id="main">{children}</main></body></html>)
+}
+### CSS FOCUS
+4:a{color:inherit}.skip{position:absolute;right:8px;top:-60px;background:var(--ink);color:#fff;padding:8px 14px;z-index:9}.skip:focus-visible{top:8px}
+5::focus-visible{outline:3px solid var(--here);outline-offset:3px}
+### TAILWIND
+### PAGES USING useActionState
+app/register/page.tsx
+app/login/page.tsx
+app/tracks/[slug]/[order]/test/test-form.tsx
+app/tracks/[slug]/[order]/repo-form.tsx

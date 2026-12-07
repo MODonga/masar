@@ -3,8 +3,8 @@ import { signSession, readSession, hashPassword, verifyPassword, validPassword }
 
 describe('sessions', () => {
   it('a signed session round-trips and yields the user id', async () => {
-    const token = await signSession('user-123')
-    expect(await readSession(token)).toBe('user-123')
+    const token = await signSession('user-123', 'sid-123')
+    expect(await readSession(token)).toEqual({ userId: 'user-123', sid: 'sid-123' })
   })
   it('a tampered or foreign token is rejected', async () => {
     const token = await signSession('user-123')

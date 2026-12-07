@@ -47,17 +47,25 @@ export async function saveRepoUrl(db: PrismaClient, userId: string, phaseId: str
   })
 }
 
-export async function toggleTopicDone(db: PrismaClient, userId: string, phaseId: string, key: string) {
+// Idempotent by design: the browser sends the state it wants, not a request to flip, and the
+// tick is its own row. A double-submitted form writes the same row twice, and two requests
+// cannot overwrite each other's ticks the way a single JSON column could.
+export async function setTopicDone(db: PrismaClient, userId: string, phaseId: string, key: string, done: boolean) {
   const phase = await phaseWithTrack(db, phaseId)
   await requireEnrolled(db, userId, phase.trackId)
   await requireOpen(db, userId, phase)
-  const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId, phaseId } } })
-  const set = new Set<string>(JSON.parse(row?.topicsDone ?? '[]'))
-  if (set.has(key)) set.delete(key)
-  else set.add(key)
-  const topicsDone = JSON.stringify([...set])
-  await db.phaseProgress.upsert({ where: { userId_phaseId: { userId, phaseId } }, create: { userId, phaseId, topicsDone }, update: { topicsDone } })
-  return topicsDone
+  const groups = JSON.parse(phase.topics) as { items?: unknown[] }[]
+  const [gi, ii] = key.split(':').map(Number)
+  const items = Number.isInteger(gi) && groups[gi]?.items
+  if (!items || !Number.isInteger(ii) || ii < 0 || ii >= (groups[gi].items as unknown[]).length) throw new Error('BAD_TOPIC')
+  if (done) await db.topicTick.upsert({ where: { userId_phaseId_key: { userId, phaseId, key } }, create: { userId, phaseId, key }, update: {} })
+  else await db.topicTick.deleteMany({ where: { userId, phaseId, key } })
+  return topicTicks(db, userId, phaseId)
+}
+
+export async function topicTicks(db: PrismaClient, userId: string, phaseId: string) {
+  const rows = await db.topicTick.findMany({ where: { userId, phaseId }, select: { key: true }, orderBy: { key: 'asc' } })
+  return rows.map(r => r.key)
 }
 
 // Grades a submitted phase test and stores the attempt. Correct answers never leave the server,

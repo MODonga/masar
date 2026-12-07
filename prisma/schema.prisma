@@ -17,6 +17,30 @@ model User {
   enrollments  Enrollment[]
   progress     PhaseProgress[]
   applications Application[]
+  sessions     Session[]
+}
+
+// One row per signed-in browser. The cookie carries this row's id, so deleting the row ends the
+// session on the server: that is what makes logout real and lets a password change kill old sessions.
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  ip        String   @default("")
+  @@index([userId])
+}
+
+// Auth failures, lockouts and refused writes. No email, no password, no token: an identifier is
+// stored as a short hash so a log leak cannot hand anyone an account.
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  kind      String
+  detail    String   @default("")
+  ip        String   @default("")
+  createdAt DateTime @default(now())
+  @@index([kind, createdAt])
 }
 model Track {
   id          String  @id @default(cuid())
@@ -71,6 +95,18 @@ model PhaseProgress {
   @@unique([userId, phaseId])
 }
 // Multiple-choice questions, grounded in a lesson and checked by content-src/check_questions.mjs
+// One row per ticked topic. A row is the tick: writing it twice is the same as writing it once,
+// and two requests cannot lose each other's work the way a shared JSON column can.
+model TopicTick {
+  id        String   @id @default(cuid())
+  userId    String
+  phaseId   String
+  key       String   // "groupIndex:itemIndex"
+  createdAt DateTime @default(now())
+  @@unique([userId, phaseId, key])
+  @@index([userId, phaseId])
+}
+
 // One row per failed sign-in, used by lib/ratelimit.ts
 model LoginAttempt {
   id        String   @id @default(cuid())

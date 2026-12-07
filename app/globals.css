@@ -46,3 +46,12 @@ pre.out{border-style:dashed;background:#f7f8fa}
 ul.pass{font-size:15px;padding-inline-start:22px;list-style:disc}
 
 .draftnote{font-weight:400;font-size:12px;color:#8a5a00;background:#fff4dd;border:1px solid #f0d9a8;border-radius:4px;padding:1px 6px;margin-inline-start:6px}
+
+ol.quiz{list-style:none;padding:0;margin:0;display:grid;gap:28px;counter-reset:q}
+ol.quiz>li{counter-increment:q;border-right:6px solid var(--rule);padding:2px 18px 2px 0}
+ol.quiz>li:before{content:counter(q) " ·";color:var(--route);font-weight:700}
+.q{font-weight:600;margin:0 0 6px}
+.opt{display:flex;gap:10px;align-items:baseline;font-weight:400;padding:3px 0;cursor:pointer}
+.opt input{accent-color:var(--route);margin-top:6px}
+
+.skeleton{height:14px;width:60%;border-radius:8px;background:color-mix(in srgb,var(--ink) 12%,transparent);margin-top:12px}

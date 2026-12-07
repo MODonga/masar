@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
-import { trackState } from '@/lib/progress'
+import { trackState, topicTicks } from '@/lib/progress'
 import { PASS_PERCENT, TEST_SIZE, passed } from '@/lib/grading'
 import { mixed } from '@/lib/bidi'
 import { toggleTopic } from '../../../actions'
@@ -17,8 +17,12 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const st = await trackState(db, u.id, t.id); const open = st.open.includes(p.order)
   const bestScore = st.best.get(p.id) ?? null
   const qCount = await db.question.count({ where: { phaseKey: `${slug}/${p.order}` } })
+  const enrolled = !!(await db.enrollment.findUnique({ where: { userId_trackId: { userId: u.id, trackId: t.id } } }))
+  if (!enrolled) return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link></p><h1>{p.title}</h1>
+    <p className="err" role="status">انت لسه مسجلتش في المجال ده، فالمحطة مش مفتوحة لك. سجّل الأول و ارجع.</p>
+    <p><Link className="btn" href={`/tracks/${slug}`}>صفحة المجال</Link></p></>)
   const row = await db.phaseProgress.findUnique({ where: { userId_phaseId: { userId: u.id, phaseId: p.id } } })
-  const done = new Set<string>(JSON.parse(row?.topicsDone ?? '[]')); const groups: Group[] = JSON.parse(p.topics)
+  const done = new Set<string>(await topicTicks(db, u.id, p.id)); const groups: Group[] = JSON.parse(p.topics)
   const all = groups.flatMap((g, gi) => g.items.map((_, ii) => `${gi}:${ii}`))
   const slugs = [...new Set(groups.flatMap(g => g.items.map(i => i.source).filter((x): x is string => !!x)))]
   const srcRows = slugs.length ? await db.source.findMany({ where: { slug: { in: slugs } } }) : []
@@ -30,13 +34,13 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>
     {!open && <p className="err" role="status">المحطة دي مقفولة. المحتوى و الاختبار بيفتحوا لما تجتز المحطة اللي قبلها.</p>}
-    {err && <p className="err" role="alert">{err === 'locked' ? 'المحطة دي لسه مقفولة' : err === 'enroll' ? 'سجّل في المجال الأول' : 'حصل خطأ، جرّب تاني'}</p>}
+    {err && <p className="err" role="alert">{err === 'locked' ? 'المحطة دي لسه مقفولة' : err === 'enroll' ? 'سجّل في المجال الأول' : err === 'topic' ? 'الموضوع ده مش موجود في المحطة' : err === 'limit' ? 'محاولات كتير، استنى شوية' : 'حصل خطأ، جرّب تاني'}</p>}
     {p.intro && <p>{mixed(p.intro)}</p>}
     {!open ? null : groups.length > 0 ? (<>
       <p className="muted num">المواضيع: {items.length}{withSource === items.length ? '، كلهم جنبهم لينك مصدر رسمي اتأكدنا منه.' : `، ${withSource} منهم جنبهم لينك مصدر رسمي اتأكدنا منه، و ${items.length - withSource} من غير مصدر رسمي.`}</p>
       {groups.map((g, gi) => (<section key={gi} aria-label={g.title}>{g.title !== p.title && <h2>{g.title}</h2>}<ul className="topics">{g.items.map((it, ii) => { const key = `${gi}:${ii}`; const d = done.has(key); const s = it.source ? src.get(it.source) : undefined
         return (<li key={key} className={d ? 'done' : ''}>
-          <form action={toggleTopic}><input type="hidden" name="phaseId" value={p.id} /><input type="hidden" name="slug" value={slug} /><input type="hidden" name="order" value={String(p.order)} /><input type="hidden" name="key" value={key} /><button type="submit" disabled={!open} aria-pressed={d}>{d ? '✔' : '◻'} {it.name}</button></form>
+          <form action={toggleTopic}><input type="hidden" name="phaseId" value={p.id} /><input type="hidden" name="slug" value={slug} /><input type="hidden" name="order" value={String(p.order)} /><input type="hidden" name="done" value={d ? "0" : "1"} /><input type="hidden" name="key" value={key} /><button type="submit" disabled={!open} aria-pressed={d}>{d ? '✔' : '◻'} {it.name}</button></form>
           {s ? <a className="src" href={s.url} target="_blank" rel="noopener noreferrer" title={`آخر تحقق: ${s.checkedAt.toISOString().slice(0, 10)}`}>
               <span className="muted">{s.kind === "official-docs" || s.kind === "official-standard" ? "المصدر الرسمي:" : s.kind === "university-course" ? "مصدر جامعي:" : s.kind === "industry-practice" ? "مصدر ممارسة صناعية (مش معيار رسمي):" : "مصدر موثوق:"}</span> <bdi>{s.name}</bdi> <bdi className="src-date">{s.checkedAt.toISOString().slice(0, 10)}</bdi></a>
              : <span className="src">مفيش مصدر رسمي</span>}

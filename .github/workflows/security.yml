@@ -1,0 +1,68 @@
+name: security
+# Phase 14 of docs/SECURITY-STANDARD.md: the audit runs on every push, so a regression fails a job
+# instead of waiting for the next audit.
+on: [push, pull_request]
+jobs:
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: no secret file is tracked, now or in history
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.env\.(local|production)$|\.pem$|\.key$'; then echo 'tracked secret file'; exit 1; fi
+          if git log --all --oneline -- .env .env.local '*.pem' '*.key' | grep .; then echo 'secret file in history'; exit 1; fi
+          if grep -rInE 'sk_live_|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next .; then echo 'secret value in the tree'; exit 1; fi
+  authz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx prisma generate && npx prisma db push && npm run seed
+        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+      - run: npx vitest run tests/isolation.test.ts tests/security.test.ts tests/progress.test.ts
+        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: node scripts/check-classes.mjs
+      - run: npx prisma generate && npx prisma db push && npm run seed
+        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+      - run: npm run build && npx playwright test e2e/flow.spec.ts --grep "every route renders|layout holds|strict policy|security headers"
+        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+  headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx prisma generate && npx prisma db push
+        env: { DATABASE_URL: 'file:./dev.db' }
+      - name: every response carries the header set, with a nonce and no unsafe-inline
+        env: { DATABASE_URL: 'file:./dev.db', SESSION_SECRET: 'ci-secret-that-is-long-enough-32-chars' }
+        run: |
+          npm run build && (npm start -- -p 3210 &) && sleep 8
+          fail=0
+          for p in / /login /does-not-exist; do
+            curl -sI "http://localhost:3210$p" > /tmp/h.txt
+            for h in 'x-content-type-options: nosniff' 'content-security-policy' 'referrer-policy' 'permissions-policy' 'x-frame-options: DENY' 'strict-transport-security'; do
+              grep -qi "$h" /tmp/h.txt || { echo "missing $h on $p"; fail=1; }
+            done
+            grep -qi "nonce-" /tmp/h.txt || { echo "no nonce on $p"; fail=1; }
+            grep -qi "unsafe-inline" /tmp/h.txt && { echo "unsafe-inline on $p"; fail=1; }
+            grep -qi "^x-powered-by" /tmp/h.txt && { echo "x-powered-by on $p"; fail=1; }
+          done
+          exit $fail

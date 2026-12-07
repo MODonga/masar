@@ -2,6 +2,9 @@
 // `max` failures inside `windowMs`; the block lifts by itself as the oldest failure ages out.
 export const ACCOUNT_LIMIT = { max: 5, windowMs: 15 * 60_000 }
 export const IP_LIMIT = { max: 50, windowMs: 15 * 60_000 }
+// Every server action is an endpoint. One shared budget per IP, and a tighter one for sign-up.
+export const ACTION_LIMIT = { max: 60, windowMs: 15 * 60_000 }
+export const REGISTER_LIMIT = { max: 30, windowMs: 60 * 60_000 }
 
 export type Bucket = { key: string; max: number; windowMs: number }
 

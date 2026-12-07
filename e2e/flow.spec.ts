@@ -173,13 +173,89 @@ test('too many failed sign-ins lock the account, even with the right password', 
   await page.screenshot({ path: 'shots/16-login-throttled.png', fullPage: true })
 })
 
-test('security headers are set on every page', async ({ page }) => {
-  const res = await page.goto('/login')
-  const h = res!.headers()
-  expect(h['x-frame-options']).toBe('DENY')
-  expect(h['x-content-type-options']).toBe('nosniff')
-  expect(h['referrer-policy']).toBe('no-referrer')
-  expect(h['strict-transport-security']).toContain('max-age=31536000')
-  expect(h['content-security-policy']).toContain("frame-ancestors 'none'")
-  expect(h['content-security-policy']).toContain("default-src 'self'")
+test('security headers are set on every page, with a nonce and no unsafe-inline', async ({ page }) => {
+  for (const path of ['/login', '/does-not-exist']) {
+    const res = await page.goto(path)
+    const h = res!.headers()
+    expect(h['x-frame-options']).toBe('DENY')
+    expect(h['x-content-type-options']).toBe('nosniff')
+    expect(h['referrer-policy']).toBe('no-referrer')
+    expect(h['permissions-policy']).toContain('camera=()')
+    expect(h['strict-transport-security']).toContain('max-age=31536000')
+    expect(h['x-powered-by']).toBeUndefined()
+    const csp = h['content-security-policy']
+    expect(csp).toContain("frame-ancestors 'none'")
+    expect(csp).toContain("default-src 'self'")
+    expect(csp).toContain("object-src 'none'")
+    expect(csp).toMatch(/'nonce-[^']+'/)
+    expect(csp).not.toContain('unsafe-inline')
+    expect(csp).not.toContain('unsafe-eval')
+  }
+})
+
+test('the page still works under the strict policy: no CSP violation is reported', async ({ page }) => {
+  const violations: string[] = []
+  page.on('console', m => { if (/Content Security Policy/i.test(m.text())) violations.push(m.text()) })
+  await newUser(page)
+  await page.goto('/tracks')
+  await page.waitForLoadState('networkidle')
+  expect(violations).toEqual([])
+  const styled = await page.evaluate(() => getComputedStyle(document.querySelector('header.top')!).borderBottomWidth)
+  expect(styled).not.toBe('0px')
+})
+
+test('logout kills the session on the server, not just in the browser', async ({ page }) => {
+  await newUser(page)
+  const cookies = await page.context().cookies()
+  const session = cookies.find(c => c.name === 'masar_session')
+  expect(session, 'a session cookie is set').toBeTruthy()
+  expect(session!.httpOnly).toBe(true)
+  expect(session!.secure).toBe(true)
+  expect(session!.sameSite).toBe('Lax')
+  await page.getByRole('button', { name: /خروج/ }).click()
+  await page.waitForURL('**/login')
+  // put the old cookie back and try to use it: the row behind it is gone
+  await page.context().addCookies([session!])
+  await page.goto('/')
+  await page.waitForURL('**/login')
+})
+
+test('registering an existing address does not confirm that the account exists', async ({ page }) => {
+  const email = await newUser(page)
+  await page.getByRole('button', { name: /خروج/ }).click()
+  await page.waitForURL('**/login')
+  await page.goto('/register')
+  await page.fill('input[name=name]', 'تاني')
+  await page.fill('input[name=email]', email)
+  await page.fill('input[name=password]', password)
+  await page.click('button.btn')
+  const msg = await page.locator('.err').innerText()
+  expect(msg).not.toContain('مسجل')
+  expect(msg).toContain('مش عرفنا نعمل الحساب')
+})
+
+test('every route renders content, and an unknown route shows the not-found page', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(e.message))
+  await newUser(page)
+  for (const path of ['/', '/tracks', '/tracks/backend', '/tracks/backend/1', '/tracks/backend/1/test', '/resources', '/login', '/register']) {
+    await page.goto(path)
+    const text = (await page.locator('body').innerText()).trim()
+    expect(text.length, `blank screen at ${path}`).toBeGreaterThan(40)
+  }
+  await page.goto('/no-such-page')
+  await expect(page.locator('h1')).toContainText('الصفحة مش موجودة')
+  expect(errors).toEqual([])
+})
+
+test('layout holds at 320, 390, 768 and 1280 without horizontal overflow', async ({ page }) => {
+  await newUser(page)
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const path of ['/', '/tracks', '/tracks/backend']) {
+      await page.goto(path)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      expect(overflow, `${path} overflows at ${width}`).toBeLessThanOrEqual(1)
+    }
+  }
 })
