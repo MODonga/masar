@@ -24,12 +24,12 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npx tsc --noEmit
-      - name: Unit and content tests
-        run: npx vitest run
       - name: Database schema
         run: npx prisma db push
       - name: Seed content
         run: npx tsx scripts/seed.ts
+      - name: Unit and content tests
+        run: npx vitest run
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
       - name: Build
