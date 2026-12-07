@@ -115,7 +115,10 @@ nav button {
 }
 nav button:hover { color: var(--ink); border-color: var(--ink-2) }
 
-main { max-width: 1200px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s-16) }
+/* One centred column for the whole app, so no page is stranded against the inline-start edge with
+   an empty half beside it. Wide pages (the track grid) centre inside the same column. */
+main { max-width: 940px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s-16) }
+main p, main li, main td, main th { text-align: start }
 @media (min-width: 768px) { main { padding-top: var(--s-10) } }
 @media (max-width: 639px) {
   header.top { min-height: 56px; gap: var(--s-3); padding: var(--s-2) var(--s-4); flex-wrap: nowrap }
@@ -131,7 +134,7 @@ main { max-width: 1200px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s
   .topics { gap: 0 }
   ol.quiz > li { padding: var(--s-4) }
 }
-@media (min-width: 1024px) { header.top, main { padding-inline: var(--s-10) } }
+@media (min-width: 1024px) { header.top { padding-inline: var(--s-10) } main { padding-inline: var(--s-10) } }
 
 /* Type: one serif for the largest lines, tight grotesque for UI, mono for labels. */
 h1 {
@@ -168,7 +171,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-block: var(--s
 .btn.quiet:disabled { background: transparent; color: var(--ink-3); border-color: var(--hairline) }
 
 /* Route: a hairline track with stations. No cards, no shadows. */
-.route { position: relative; margin: var(--s-6) 0 var(--s-8); padding: 0; padding-inline-start: 44px; list-style: none; max-width: 760px }
+.route { position: relative; margin: var(--s-6) 0 var(--s-8); padding: 0; padding-inline-start: 44px; list-style: none }
 .route:before { content: ""; position: absolute; inset-inline-start: 19px; top: var(--s-2); bottom: var(--s-2); width: 1px; background: var(--hairline) }
 .st { position: relative; padding: var(--s-3) 0; margin: 0 }
 .st:before {
@@ -193,6 +196,8 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-block: var(--s
 }
 .trk:hover { transform: translateY(-2px); border-color: var(--hairline-strong); box-shadow: var(--shadow-md), var(--shadow-md-lift) }
 .trk h2 { margin-top: 0 }
+/* Every line in a card starts at the inline-start edge; nothing in a paragraph is centred. */
+.trk, .trk h2, .trk p, .trk .muted { text-align: start }
 .cur-box {
   background: var(--surface); border: 1px solid var(--hairline); border-inline-start: 3px solid var(--pine);
   border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); margin-block: var(--s-3);
@@ -201,6 +206,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-block: var(--s
 @media (min-width: 768px) { .grid2 { grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--s-6) } }
 @media (min-width: 1024px) { .trk { padding: var(--s-6) } }
 
+
 .flag {
   background: var(--paper-soft); border: 1px solid var(--hairline); border-inline-start: 3px solid var(--gold);
   border-radius: var(--r-lg); padding: var(--s-4) var(--s-5); margin-block: var(--s-4);
@@ -208,6 +214,12 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-block: var(--s
 }
 .flag b { color: var(--gold-ink) }
 .side { border-top: 1px solid var(--hairline); padding-top: var(--s-4); margin-top: var(--s-8) }
+/* Wide screens: the stations and the track summary share the row, so the half beside the route
+   carries the goal, the tools and the mastery criterion instead of sitting empty. */
+@media (min-width: 1024px) {
+  .route-wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-8); align-items: start }
+  .route-wrap .side { border-top: 0; margin-top: 0; padding: var(--s-5); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-2xl) }
+}
 .side p { margin-block: var(--s-2) }
 
 /* Chips */
@@ -224,6 +236,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-block: var(--s
 
 /* Forms */
 form.stack { display: grid; gap: var(--s-4); max-width: 440px; margin-block: var(--s-4) }
+form.stack.wide { max-width: none }
 label { display: grid; gap: var(--s-2); font-size: 13px; font-weight: 500; color: var(--ink-2) }
 input[type=text], input[type=email], input[type=password], input[type=url], input[type=number] {
   font: inherit; font-size: 16px; color: var(--ink);

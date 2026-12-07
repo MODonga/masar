@@ -11,17 +11,17 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
   const t = await db.track.findUnique({ where: { slug } }); if (!t) notFound()
   const p = await db.phase.findUnique({ where: { trackId_order: { trackId: t.id, order: Number(order) } } }); if (!p) notFound()
   const st = await trackState(db, u.id, t.id)
-  if (!st.open.includes(p.order)) return (<main><h1>{p.title}</h1><p className="flag" role="note">المحطة دي مقفولة. اجتز اللي قبلها الأول.</p><p><Link href={`/tracks/${slug}`}>ارجع للمجال</Link></p></main>)
+  if (!st.open.includes(p.order)) return (<><h1>{p.title}</h1><p className="flag" role="note">المحطة دي مقفولة. اجتز اللي قبلها الأول.</p><p><Link href={`/tracks/${slug}`}>ارجع للمجال</Link></p></>)
   const total = await db.phase.count({ where: { trackId: t.id } })
   const { drawn } = await drawnQuestions(db, u.id, p.id)
   const questions = drawn.map(q => ({ id: q.id, prompt: q.prompt, options: JSON.parse(q.options) as string[] }))
   const best = st.best.get(p.id) ?? null
-  return (<main>
+  return (<>
     <p className="muted num">{t.title} / المحطة {p.order} من {total}</p>
     <h1>{p.title}</h1>
     <p className="muted num">اختبار المحطة: {questions.length} سؤال، الاجتياز {PASS_PERCENT}%. مفيش مؤقت، المحاولات مش محدودة، و الأعلى هو اللي بيتحسب.</p>
     {best != null && <p className="num"><b>أعلى نتيجة لحد دلوقتي:</b> {best}%</p>}
     {questions.length ? <TestForm phaseId={p.id} slug={slug} order={p.order} questions={questions} /> : <p className="flag" role="note">أسئلة المحطة دي لسه بتتكتب.</p>}
     <p><Link href={`/tracks/${slug}/${p.order}`}>ارجع للمحطة</Link></p>
-  </main>)
+  </>)
 }

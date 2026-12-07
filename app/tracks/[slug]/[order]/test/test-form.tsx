@@ -11,7 +11,7 @@ export default function TestForm({ phaseId, slug, order, questions }: { phaseId:
     router.push(`/tracks/${slug}/${order}`)
     router.refresh()
   }, [s, slug, order, router])
-  return (<form action={a} className="stack">
+  return (<form action={a} className="stack wide">
     <input type="hidden" name="phaseId" value={phaseId} />
     <input type="hidden" name="slug" value={slug} />
     <input type="hidden" name="order" value={order} />
