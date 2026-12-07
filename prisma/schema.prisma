@@ -71,6 +71,14 @@ model PhaseProgress {
   @@unique([userId, phaseId])
 }
 // Multiple-choice questions, grounded in a lesson and checked by content-src/check_questions.mjs
+// One row per failed sign-in, used by lib/ratelimit.ts
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+  @@index([key, createdAt])
+}
+
 model Question {
   id           String @id
   lessonKey    String

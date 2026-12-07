@@ -152,3 +152,23 @@ test('wrong password is rejected', async ({ page }) => {
   await page.click('button.btn')
   await expect(page.locator('p.err')).toContainText('غلط')
 })
+
+test('too many failed sign-ins lock the account, even with the right password', async ({ page }) => {
+  const email = await newUser(page)
+  await page.goto('/logout')
+  for (let i = 0; i < 5; i++) {
+    await page.goto('/login')
+    await page.waitForLoadState('networkidle')
+    await page.fill('input[name=email]', email)
+    await page.fill('input[name=password]', 'wrong-password-xx')
+    await page.click('button.btn')
+    await expect(page.locator('p.err')).toContainText('غلط')
+  }
+  await page.goto('/login')
+  await page.waitForLoadState('networkidle')
+  await page.fill('input[name=email]', email)
+  await page.fill('input[name=password]', password)
+  await page.click('button.btn')
+  await expect(page.locator('p.err')).toContainText('محاولات دخول كتير')
+  await page.screenshot({ path: 'shots/16-login-throttled.png', fullPage: true })
+})

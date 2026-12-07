@@ -6612,10 +6612,10 @@
     "اسم التطبيق مطبوع"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "pyspark 4.2.1 | Temurin JRE 17.0.21.1 | python 3.10.12 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "data-engineering/8/0/1",
@@ -6633,10 +6633,10 @@
     "المخطط مطبوع"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "pyspark 4.2.1 | Temurin JRE 17.0.21.1 | python 3.10.12 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "data-engineering/8/0/3",
@@ -6654,10 +6654,10 @@
     "is_cached قبل و بعد مطبوعة"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "pyspark 4.2.1 | Temurin JRE 17.0.21.1 | python 3.10.12 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "data-engineering/8/0/4",
@@ -6675,10 +6675,10 @@
     "المجموع صح لكل مدينة"
    ],
    "estMinutes": 35,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
-   "executedAt": "2026-12-06"
+   "executedWith": "pyspark 4.2.1 | Temurin JRE 17.0.21.1 | python 3.10.12 (owner re-run)",
+   "executedAt": "2026-12-07"
   },
   {
    "key": "odoo/6/0/0",

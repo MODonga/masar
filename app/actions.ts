@@ -6,6 +6,9 @@ import { db } from '@/lib/db'
 import { hashPassword, verifyPassword, validPassword } from '@/lib/auth'
 import { setSession, clearSession, requireUser } from '@/lib/session'
 import { saveRepoUrl, gradePhaseTest } from '@/lib/progress'
+import { loginBuckets, checkLogin, noteFailure, noteSuccess } from '@/lib/ratelimit'
+import { prismaAttemptStore } from '@/lib/ratelimit-db'
+import { clientIp } from '@/lib/client-ip'
 
 const creds = z.object({ email: z.string().email(), password: z.string() })
 export async function register(_: unknown, fd: FormData) {
@@ -18,8 +21,19 @@ export async function register(_: unknown, fd: FormData) {
 }
 export async function login(_: unknown, fd: FormData) {
   const p = creds.safeParse(Object.fromEntries(fd))
-  const u = p.success ? await db.user.findUnique({ where: { email: p.data.email.toLowerCase() } }) : null
-  if (!p.success || !u || !(await verifyPassword(p.data.password, u.passwordHash))) return { error: 'الإيميل أو الباسورد غلط' }
+  const email = p.success ? p.data.email.toLowerCase() : String(fd.get('email') ?? '')
+  const store = prismaAttemptStore(db)
+  const buckets = loginBuckets(await clientIp(), email)
+  const gate = await checkLogin(store, buckets)
+  if (!gate.allowed) {
+    return { error: `محاولات دخول كتير. استنى ${Math.ceil(gate.retryAfterSec / 60)} دقيقة و جرّب تاني.` }
+  }
+  const u = p.success ? await db.user.findUnique({ where: { email } }) : null
+  if (!p.success || !u || !(await verifyPassword(p.data.password, u.passwordHash))) {
+    await noteFailure(store, buckets)
+    return { error: 'الإيميل أو الباسورد غلط' }
+  }
+  await noteSuccess(store, buckets)
   await setSession(u.id); redirect('/')
 }
 export async function logout() { await clearSession(); redirect('/login') }
