@@ -44,6 +44,34 @@ jobs:
       - name: End to end
         timeout-minutes: 20
         run: npx playwright test
+  # The 588 lessons that handoff/verify_part.mjs re-runs on a developer machine, now re-run here too,
+  # one job per language so a single bad lesson names its language in the run list. A lesson whose
+  # recorded output stops matching exits 1 and fails its job; nothing is downgraded to a warning.
+  lessons:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [php, sql, js, ts, react, python, bash, csharp]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - uses: actions/setup-dotnet@v4
+        if: matrix.lang == 'csharp'
+        with:
+          dotnet-version: 9.0.x
+      - name: Re-run every lesson in this language and compare with the recorded output
+        run: node handoff/verify_part.mjs content/lessons.json --run-only --lang ${{ matrix.lang }}
+  report:
+    needs: [verify, lessons]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
       - name: Keep the Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v4

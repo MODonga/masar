@@ -8,15 +8,32 @@ import { execFileSync } from 'node:child_process'
 const file = process.argv[2]
 const write = process.argv.includes('--write')
 if (!file) { console.error('usage: node verify_part.mjs parts/<name>.json [--write]'); process.exit(2) }
-const part = JSON.parse(fs.readFileSync(file, 'utf8'))
-const lessons = part.lessons ?? []
-const questions = part.questions ?? []
-const sources = part.sources ?? []
-const phases = part.phases ?? []
+// --run-only: the file is a plain lessons array (content/lessons.json), so skip the structure and
+// question checks that need a part file and only re-run each lesson's code. --lang narrows it to one
+// language, which is what the CI matrix does.
+const runOnly = process.argv.includes('--run-only')
+const langArg = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : null
+const raw = JSON.parse(fs.readFileSync(file, 'utf8'))
+const part = runOnly ? { lessons: Array.isArray(raw) ? raw : (raw.lessons ?? []) } : raw
+let lessons = part.lessons ?? []
+if (langArg) lessons = lessons.filter(l => l.lang === langArg)
+// A lesson recorded against a real engine (pyspark, Odoo, Redis, MongoDB) cannot run in a plain
+// runner; the engine jobs own those. Everything else must reproduce its recorded output exactly.
+const ENGINE = /pyspark|odoo|redis|mongo/i
+const engineSkipped = []
+if (runOnly) lessons = lessons.filter(l => {
+  if (ENGINE.test(l.executedWith || '')) { engineSkipped.push(l.key); return false }
+  return true
+})
+const questions = runOnly ? [] : (part.questions ?? [])
+const sources = runOnly ? [] : (part.sources ?? [])
+const phases = runOnly ? [] : (part.phases ?? [])
 let bad = 0
 const fail = (where, msg) => { bad++; console.log('FAIL', where, '->', msg) }
 
 // ---------- structure ----------
+const itemByKey = new Map()
+if (!runOnly) {
 const slugs = new Set(sources.map(s => s.slug))
 for (const s of sources) {
   if (!s.slug || !s.url || !s.pageTitle) fail('source ' + (s.slug || '?'), 'needs slug, url, pageTitle')
@@ -25,7 +42,6 @@ for (const s of sources) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.checkedAt || '')) fail('source ' + s.slug, 'checkedAt must be YYYY-MM-DD')
   if (!['official-docs', 'official-standard', 'university-course', 'industry-practice'].includes(s.kind)) fail('source ' + s.slug, 'kind must be official-docs, official-standard, university-course or industry-practice')
 }
-const itemByKey = new Map()
 for (const ph of phases) {
   for (let gi = 0; gi < ph.topics.length; gi++) {
     const items = ph.topics[gi].items ?? []
@@ -79,6 +95,7 @@ if (phpLessons.length) {
       else console.log('ok php ', l.key)
     }
   }
+}
 }
 
 // ---------- run SQL examples (PostgreSQL 19) ----------
@@ -261,15 +278,16 @@ for (const q of questions) {
   if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) fail('question ' + q.id, 'correctIndex 0..3')
   if (q.kind === 'output' && l.expected && q.options[q.correctIndex] !== l.expected.replace(/\n+$/, '')) fail('question ' + q.id, 'output answer must equal the lesson recorded output')
 }
-for (const l of lessons) {
+if (!runOnly) for (const l of lessons) {
   const n = questions.filter(q => q.lessonKey === l.key).length
   if (n !== 3) fail('lesson ' + l.key, 'needs exactly 3 questions (has ' + n + ')')
 }
 
+if (engineSkipped.length) console.log('\n' + engineSkipped.length + ' lessons need a live engine and are skipped here: ' + engineSkipped.join(', '))
 const drafts = lessons.filter(l => l.status === 'draft')
 if (drafts.length) console.log('\n' + drafts.length + ' drafts skipped: not re-runnable here (' + drafts.map(l => l.key).join(', ') + ')')
 const engineLessons = lessons.filter(l => ['redis', 'mongo'].includes(l.lang) && l.status === 'published')
 for (const l of engineLessons) console.log('engine', l.key, '(' + l.lang + ') -> needs a live server: run scripts/verify-engines.mjs in the repo')
-if (write) { fs.writeFileSync(file, JSON.stringify(part, null, 1) + '\n'); console.log('written back:', file) }
+if (write && !runOnly) { fs.writeFileSync(file, JSON.stringify(part, null, 1) + '\n'); console.log('written back:', file) }
 console.log('\n' + sources.length + ' sources, ' + itemByKey.size + ' topics, ' + lessons.length + ' lessons, ' + questions.length + ' questions, ' + bad + ' problems')
 process.exit(bad ? 1 : 0)
