@@ -49,11 +49,11 @@ from `content/*.json` or read from a real run, not estimated.
   request (Dec 6).
 - Auth is email + password with a signed session cookie and a DB-backed sign-in throttle
   (5 failed attempts per account and 50 per IP in 15 minutes). Security headers are set in
-  `next.config.mjs` (CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`), but
-  the CSP still allows `'unsafe-inline'` for scripts and styles because Next.js inlines its
-  bootstrap script; a nonce-based CSP is not done. Still missing and left as features, not
-  bugs (Mohamed, Dec 7): password reset, email verification, roles/admin, CSRF tokens, audit
-  log.
+  `next.config.mjs` (HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`) and the CSP is
+  built per request in `middleware.ts` with a nonce and no `'unsafe-inline'` for scripts or styles
+  (`.github/workflows/security.yml` fails the job if either comes back). Still missing and left as
+  features, not bugs (Mohamed, Dec 7): password reset, email verification, roles/admin, CSRF
+  tokens, audit log.
 - **Proxy assumption for the sign-in throttle.** `x-forwarded-for` is only read when
   `TRUSTED_PROXY=1` (or `true`) is set in the environment; otherwise every request is keyed
   as `direct` and the 50-per-IP limit becomes one site-wide bucket. Behind a real proxy
