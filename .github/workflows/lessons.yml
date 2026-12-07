@@ -4,13 +4,13 @@ name: lesson-engines
 # services, and compared with the output recorded in content/lessons.json.
 # A mismatch exits 1, so the job fails instead of only logging.
 #
-#   redis  : lessons with lang "redis"      (Redis 8 service container)
-#   mongo  : lessons with lang "mongo"      (MongoDB 8.0 service container)
-#   odoo   : Odoo 18 lessons that ran in `odoo shell`, and the XML-RPC ones
-#            (Odoo 18 container wired to the postgres service)
+#   redis : lessons with lang "redis"   (Redis 8 service container)
+#   mongo : lessons with lang "mongo"   (MongoDB 8.0 service container)
+#   odoo  : the Odoo 18 lessons that ran in `odoo shell`, and the XML-RPC ones
+#           (Odoo 18 container wired to the postgres service)
 #
-# Lessons in php/sql/js/ts/react/python/bash/csharp do not need a service and
-# are checked by the `ci` workflow.
+# Lessons in php/sql/js/ts/react/python/bash/csharp need no service and are
+# covered by the `ci` workflow.
 
 on:
   push:
@@ -62,11 +62,6 @@ jobs:
           PASSWORD: odoo
         ports:
           - 8070:8069
-        options: >-
-          --health-cmd "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8069/web/login')\""
-          --health-interval 15s
-          --health-timeout 5s
-          --health-retries 20
 
     steps:
       - uses: actions/checkout@v4
@@ -74,15 +69,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-
-      - name: Install project dependencies
-        run: npm ci
 
       - name: Install mongosh on the runner
         run: npm install -g mongosh
 
-      - name: Create the Odoo database and set the admin password
+      - name: Create the Odoo database, set the admin password, wait for the web server
         run: |
           set -euo pipefail
           ID="${{ job.services.odoo.id }}"
@@ -93,6 +84,16 @@ jobs:
             "env.cr.commit()" \
             | docker exec -i "$ID" odoo shell -d masar --no-http \
                 --db_host=postgres --db_user=odoo --db_password=odoo --log-level=warn
+          for i in $(seq 1 60); do
+            if docker exec "$ID" python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8069/web/login')" >/dev/null 2>&1; then
+              echo "odoo web is answering on 8069"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "odoo web did not answer within 120s"
+          docker logs "$ID" | tail -30
+          exit 1
 
       - name: Re-run every engine lesson and compare with the recorded output
         env:
