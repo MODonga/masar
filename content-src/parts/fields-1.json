@@ -6151,10 +6151,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "70\n5\nTrue\n"
   },
   {
@@ -6177,10 +6177,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "3\n1\n3.5\n"
   },
   {
@@ -6203,10 +6203,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "silver\nB\n"
   },
   {
@@ -6229,10 +6229,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "13\n"
   },
   {
@@ -6255,10 +6255,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "85\n100\n"
   },
   {
@@ -6281,10 +6281,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "<4, 6>\n<8, 12>\n"
   },
   {
@@ -6307,10 +6307,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "0\n90\n"
   },
   {
@@ -6333,10 +6333,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "25\n20\n"
   },
   {
@@ -6359,10 +6359,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "100\n0\n50\n"
   },
   {
@@ -6385,10 +6385,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "True\nTrue\n"
   },
   {
@@ -6411,10 +6411,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "6\n3\n"
   },
   {
@@ -6437,10 +6437,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "-2.94\n9.41\n"
   },
   {
@@ -6463,10 +6463,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "True\nFalse\nFalse\n"
   },
   {
@@ -6489,10 +6489,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "3\n-1.5\n"
   },
   {
@@ -6515,10 +6515,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "4\n"
   },
   {
@@ -6541,10 +6541,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "100\n0\n"
   },
   {
@@ -6567,10 +6567,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "boss\n30\n"
   },
   {
@@ -6593,10 +6593,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "10\n6\n"
   },
   {
@@ -6619,10 +6619,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "2\n2\n"
   },
   {
@@ -6645,10 +6645,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "draft",
+   "status": "published",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
-   "executedAt": "2026-12-06",
+   "executedWith": "dotnet 9.0.321 (owner re-run)",
+   "executedAt": "2026-12-07",
    "expected": "80,50,180\n174\n"
   },
   {
