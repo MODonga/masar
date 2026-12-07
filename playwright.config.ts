@@ -6,7 +6,8 @@ const chrome = process.env.CHROME_PATH ?? (existsSync('/usr/bin/google-chrome') 
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 60000,
+  timeout: process.env.CI ? 120000 : 60000,
+  retries: process.env.CI ? 1 : 0,
   workers: 1,
   use: {
     baseURL: 'http://localhost:3100',

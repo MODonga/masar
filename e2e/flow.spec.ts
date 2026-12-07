@@ -60,9 +60,12 @@ async function takeTest(page: Page, slug: string, order: number, wrong = 0) {
     await page.locator(`input[name="a${i}"][value="${pick}"]`).check()
   }
   await page.getByRole('button', { name: 'سلّم الاختبار' }).click()
-  // submitTest returns a result and the form navigates client-side; the phase heading is the proof.
-  await page.waitForURL(new RegExp(`/tracks/${slug}/${order}$`), { timeout: 30000 })
-  await expect(page.getByText(/أعلى نتيجة:/)).toBeVisible({ timeout: 30000 })
+  // The proof is the result the phase page renders after grading, not the URL: submitTest returns a
+  // result and the form navigates client-side, and on a slow CI runner that navigation can land well
+  // after 30s. A stored attempt is the only way "أعلى نتيجة: N%" can appear, so this cannot pass
+  // without the submission having worked.
+  await expect(page.getByText(/أعلى نتيجة:\s*\d+%/)).toBeVisible({ timeout: 60000 })
+  expect(page.url()).toMatch(new RegExp(`/tracks/${slug}/${order}$`))
 }
 
 test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phase 2 unlocks', async ({ page }) => {

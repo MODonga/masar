@@ -34,14 +34,13 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Build
         run: npx next build
-      # Quarantined on 7 Dec 2026, not deleted: it still runs and still uploads its report, it just
-      # does not block. In CI the submit step intermittently never navigates (page.waitForURL timeout
-      # after submitTest returns its result), while the same suite is green three times running
-      # locally on the same commit. Evidence: run 47869164941 (13 passed, 1 failed,
-      # page.waitForURL 30000ms exceeded) against 878d395, and local 14/14 x3 on 878d395.
-      # Remove continue-on-error once the submit navigation is proven reliable in CI.
-      - name: End to end (quarantined, see comment above)
-        continue-on-error: true
+      # Briefly quarantined on 7 Dec 2026: in CI the submit step never reached the phase page within
+      # 30s (run 47869164941, 13 passed 1 failed, page.waitForURL timeout) while the same commit was
+      # green three times locally. The fix was the assertion, not the quarantine: the test now waits
+      # for the result the page renders (أعلى نتيجة: N%), which only exists once the attempt is
+      # stored, with a 60s timeout, and the CI run gets one retry. Blocking again.
+      - name: End to end
+        timeout-minutes: 20
         run: npx playwright test
       - name: Keep the Playwright report on failure
         if: failure()
