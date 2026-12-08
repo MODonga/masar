@@ -190,7 +190,9 @@ main p, main li, main td, main th { text-align: start }
   header.top { min-height: 56px; gap: var(--s-3); padding: var(--s-2) var(--s-4); flex-wrap: nowrap }
   .logo { font-size: 22px }
   nav { gap: var(--s-3); flex-wrap: nowrap }
-  nav a { font-size: 13px }
+  /* At 13px the label fits one line only without the desktop word gap; a wrapped
+     nav would make the header two rows and the sticky lesson summary would tuck under it. */
+  nav a { font-size: 13px; word-spacing: .06em }
   nav button { min-height: 32px; padding: var(--s-1) var(--s-2); font-size: 13px }
   .who { display: none }
   .route { padding-inline-start: 32px }
@@ -456,7 +458,7 @@ ol.quiz > li > label, ol.quiz > li > p:not(.q), ol.quiz > li > .err { grid-colum
 .of { color: var(--ink-2); font-size: 14px }
 
 /* the lesson summary holds at the top of the viewport while its body scrolls under it */
-.lesson summary { position: sticky; top: 68px; z-index: 3; background: var(--surface); border-radius: var(--r-md) }
+.lesson summary { position: sticky; top: 74px; z-index: 3; background: var(--surface); border-radius: var(--r-md) }
 @media (max-width: 639px) { .lesson summary { top: 56px } }
 
 .trk:active { transform: translateY(-1px) scale(.995) }
@@ -689,3 +691,7 @@ h1 a, h2 a, h3 a, h4 a { color: inherit; text-decoration: none }
 h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px }
 /* A card title is a card title: one step down from the section heading it sits under. */
 .ui-card h2, .trk h2, .home-list h2 { font-size: var(--text-display-4); line-height: 1.32 }
+
+/* Small screens: the desktop word gap breaks the longest nav label onto two lines, which
+   makes the header two rows and the sticky lesson summary would tuck under it. */
+@media (max-width: 639px) { nav a { word-spacing: .06em } }
