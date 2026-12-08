@@ -42,8 +42,11 @@ from `content/*.json` or read from a real run, not estimated.
   php/sql/js/ts/react/python/bash/csharp yet.
 - The curriculum skeleton (phase titles, projects, grading weights) comes from two text
   files Mohamed pasted, written by another AI chat, and is not independently verified.
-- Durations are estimates; the Backend file gives two inconsistent ones (9-12 months, and
-  936 hours at 6h/day).
+- Durations are estimates in one format (`X–Y شهر`) for all 11 tracks. The source text gave the
+  Backend track two figures that do not agree (9-12 months and 936 hours at 6h/day), so its range
+  now comes from the curriculum's own phase list, which labels 14 phases الشهر 1..14: `12–14 شهر`.
+  The 936-hour figure is not shown anywhere; it stays recorded here as a known mismatch in the
+  source text.
 - Nothing inspects the repo link the learner saves: no file listing, no secret scan, no test
   run. It is a note for the learner only. The automatic check was removed on Mohamed's
   request (Dec 6).

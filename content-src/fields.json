@@ -2,7 +2,7 @@
  {
   "title": "DevOps Engineering",
   "goal": "تكون DevOps Engineer قادرًا على تجهيز البنية التحتية، وأتمتة بناء التطبيقات واختبارها ونشرها ومراقبتها.",
-  "duration": "9–12 شهرًا",
+  "duration": "9–12 شهر",
   "phases": [
    [
     1,
@@ -76,7 +76,7 @@
  {
   "title": "Penetration Testing & Cybersecurity",
   "goal": "تكون Penetration Tester قادرًا على تقييم أمن الأنظمة والشبكات والتطبيقات، واكتشاف الثغرات وإثبات أثرها وإعداد تقارير احترافية.",
-  "duration": "12–18 شهرًا",
+  "duration": "12–18 شهر",
   "phases": [
    [
     1,
@@ -152,7 +152,7 @@
  {
   "title": "Mobile Application Development",
   "goal": "تكون Mobile Application Developer قادرًا على بناء تطبيقات Android وiOS احترافية ونشرها وصيانتها.",
-  "duration": "9–12 شهرًا",
+  "duration": "9–12 شهر",
   "phases": [
    [
     1,
@@ -228,7 +228,7 @@
  {
   "title": "Data Engineering",
   "goal": "تكون Data Engineer قادرًا على بناء أنظمة نقل وتجهيز وتخزين ومعالجة البيانات على نطاق واسع.",
-  "duration": "10–14 شهرًا",
+  "duration": "10–14 شهر",
   "phases": [
    [
     1,
@@ -305,7 +305,7 @@
  {
   "title": "QA Automation Engineering",
   "goal": "تكون QA Automation Engineer قادرًا على تصميم وتنفيذ أنظمة اختبار آلية تغطي التطبيقات والواجهات وواجهات API.",
-  "duration": "7–10 أشهر",
+  "duration": "7–10 شهر",
   "phases": [
    [
     1,
@@ -381,7 +381,7 @@
  {
   "title": "Desktop Application Development",
   "goal": "تكون Desktop Application Developer قادرًا على بناء برامج سطح مكتب احترافية تعمل على Windows وLinux وmacOS.",
-  "duration": "8–11 شهرًا",
+  "duration": "8–11 شهر",
   "phases": [
    [
     1,
@@ -457,7 +457,7 @@
  {
   "title": "Game Development Engineering",
   "goal": "تكون Game Developer قادرًا على تصميم وبرمجة ألعاب 2D و3D وإدارة دورة تطوير اللعبة حتى إصدارها.",
-  "duration": "12–18 شهرًا",
+  "duration": "12–18 شهر",
   "phases": [
    [
     1,
@@ -532,7 +532,7 @@
  {
   "title": "Odoo ERP Development & Business Systems",
   "goal": "تكون Odoo Developer قادرًا على تحليل احتياجات الشركات، وتخصيص وتطوير أنظمة ERP وربطها بالأنظمة الخارجية.",
-  "duration": "9–12 شهرًا",
+  "duration": "9–12 شهر",
   "phases": [
    [
     1,

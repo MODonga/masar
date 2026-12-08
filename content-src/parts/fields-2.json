@@ -4571,7 +4571,7 @@
   {
    "title": "DevOps Engineering",
    "goal": "تكون DevOps Engineer قادرًا على تجهيز البنية التحتية، وأتمتة بناء التطبيقات واختبارها ونشرها ومراقبتها.",
-   "duration": "9–12 شهرًا",
+   "duration": "9–12 شهر",
    "phases": [
     [
      1,
@@ -4645,7 +4645,7 @@
   {
    "title": "Data Engineering",
    "goal": "تكون Data Engineer قادرًا على تصميم وبناء pipelines تجهّز البيانات للتحليل، و تضمن جودتها و مراقبة تشغيلها.",
-   "duration": "10–14 شهرًا",
+   "duration": "10–14 شهر",
    "phases": [
     [
      1,
@@ -4722,7 +4722,7 @@
   {
    "title": "Penetration Testing & Cybersecurity",
    "goal": "تكون Penetration Tester قادرًا على تقييم أمن الأنظمة والشبكات والتطبيقات، واكتشاف الثغرات وإثبات أثرها وإعداد تقارير احترافية.",
-   "duration": "12–18 شهرًا",
+   "duration": "12–18 شهر",
    "phases": [
     [
      1,
@@ -4794,7 +4794,7 @@
   {
    "title": "Odoo ERP Development & Business Systems",
    "goal": "تكون Odoo Developer قادرًا على تحليل احتياجات الشركات، وتخصيص وتطوير أنظمة ERP وربطها بالأنظمة الخارجية.",
-   "duration": "9–12 شهرًا",
+   "duration": "9–12 شهر",
    "phases": [
     [
      1,
@@ -6267,7 +6267,7 @@
    "topic": "String Operations",
    "sourceSlug": "de-pandas-guide",
    "lang": "python",
-   "explanation": "الـ .str بيطبّق دوال النصوص على كل عنصر في العمود مرة واحدة.\nstrip و lower و contains من أشهرهم في تنظيف البيانات.",
+   "explanation": "الـ .str بيطبّق دوال النصوص على كل عنصر في العمود مرة واحدة.\nstrip و lower و contains من شهرهم في تنظيف البيانات.",
    "code": "import pandas as pd\ndf = pd.DataFrame({'name': [' Cairo ', 'GIZA']})\ns = df['name'].str.strip().str.lower()\nprint(s.tolist())\nprint(df['name'].str.contains('ira').tolist())",
    "expected": "['cairo', 'giza']\n[False, False]\n",
    "exercise": "ضيف .str.len() و اطبع أطوال الأسماء بعد التنظيف.",

@@ -2,7 +2,7 @@
  {
   "title": "DevOps Engineering",
   "goal": "تكون DevOps Engineer قادرًا على تجهيز البنية التحتية، وأتمتة بناء التطبيقات واختبارها ونشرها ومراقبتها.",
-  "duration": "9–12 شهرًا",
+  "duration": "9–12 شهر",
   "phases": [
    [
     1,
@@ -814,7 +814,7 @@
  {
   "title": "Penetration Testing & Cybersecurity",
   "goal": "تكون Penetration Tester قادرًا على تقييم أمن الأنظمة والشبكات والتطبيقات، واكتشاف الثغرات وإثبات أثرها وإعداد تقارير احترافية.",
-  "duration": "12–18 شهرًا",
+  "duration": "12–18 شهر",
   "phases": [
    [
     1,
@@ -1592,7 +1592,7 @@
  {
   "title": "Mobile Application Development",
   "goal": "تكون Mobile Application Developer قادرًا على بناء تطبيقات Android و iOS احترافية بـ React Native و TypeScript ونشرها وصيانتها.",
-  "duration": "9–12 شهرًا",
+  "duration": "9–12 شهر",
   "phases": [
    [
     1,
@@ -2452,7 +2452,7 @@
  {
   "title": "Data Engineering",
   "goal": "تكون Data Engineer قادرًا على تصميم وبناء pipelines تجهّز البيانات للتحليل، و تضمن جودتها و مراقبة تشغيلها.",
-  "duration": "10–14 شهرًا",
+  "duration": "10–14 شهر",
   "phases": [
    [
     1,
@@ -3275,7 +3275,7 @@
  {
   "title": "QA Automation Engineering",
   "goal": "تكون QA Automation Engineer قادرًا على تصميم وتنفيذ أنظمة اختبار آلية تغطي التطبيقات والواجهات وواجهات API.",
-  "duration": "7–10 أشهر",
+  "duration": "7–10 شهر",
   "phases": [
    [
     1,
@@ -4095,7 +4095,7 @@
  {
   "title": "Desktop Application Development",
   "goal": "تكون Desktop Application Developer قادرًا على بناء برامج سطح مكتب احترافية تعمل على Windows و Linux و macOS بـ Electron و TypeScript.",
-  "duration": "8–11 شهرًا",
+  "duration": "8–11 شهر",
   "phases": [
    [
     1,
@@ -4912,7 +4912,7 @@
  {
   "title": "Game Development Engineering",
   "goal": "تكون Game Developer قادرًا على تصميم وبرمجة ألعاب 2D و3D وإدارة دورة تطوير اللعبة حتى إصدارها.",
-  "duration": "12–18 شهرًا",
+  "duration": "12–18 شهر",
   "phases": [
    [
     1,
@@ -5728,7 +5728,7 @@
  {
   "title": "Odoo ERP Development & Business Systems",
   "goal": "تكون Odoo Developer قادرًا على تحليل احتياجات الشركات، وتخصيص وتطوير أنظمة ERP وربطها بالأنظمة الخارجية.",
-  "duration": "9–12 شهرًا",
+  "duration": "9–12 شهر",
   "phases": [
    [
     1,
@@ -6500,7 +6500,7 @@
  {
   "title": "Web Frontend Engineering",
   "goal": "تكون Frontend Developer قادرًا على بناء واجهات ويب بـ JavaScript/TypeScript و React و Next.js، سريعة و متاحة للجميع.",
-  "duration": "6–9 أشهر",
+  "duration": "6–9 شهر",
   "phases": [
    [
     1,
@@ -7537,7 +7537,7 @@
  {
   "title": "UI Design",
   "goal": "تكون قادرًا على تصميم واجهات واضحة و جميلة، و تبني design system، و تسلّم التصميم للمطورين بشكل مفهوم.",
-  "duration": "4–6 أشهر",
+  "duration": "4–6 شهر",
   "phases": [
    [
     1,

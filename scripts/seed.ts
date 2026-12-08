@@ -25,7 +25,8 @@ async function main() {
   await db.track.create({ data: {
     slug: 'backend', title: 'Backend Engineering', order: 0,
     goal: 'تتحول من مطور بيستخدم Laravel و Node.js لـ Backend Engineer بيصمم ويبني ويؤمّن ويختبر وينشر أنظمة حقيقية.',
-    duration: '9–12 شهرًا (والمنهج بيقول كمان 936 ساعة = حوالي 26 أسبوع، الرقمين مش متطابقين)',
+    // Backend's own phase list runs الشهر 1..14, so its duration is that structure, not a guess.
+    duration: '12–14 شهر',
     mastery: 'تبني Backend كامل لنظام حقيقي (مشروع التخرج) وتشرح كل قرار تقني.',
     tools: JSON.stringify(['PHP', 'Laravel', 'MySQL', 'Node.js', 'Docker', 'Redis']),
     projects: JSON.stringify(['Task Management API', 'E-commerce Backend', 'Restaurant Ordering System', 'Multi-Tenant SaaS']),
