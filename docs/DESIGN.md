@@ -150,6 +150,12 @@ border only. `prefers-reduced-motion` removes what is left.
   `text-transform`, no forced direction).
 - **Punctuation is Arabic where the sentence is Arabic** (`،` `؟`), Latin inside a code
   span. A page never rewrites content punctuation.
+- **The word space is the face's own: 0.21em, in both families** (measured: 0.207em at
+  14.5px in Plex, 0.213em at 56px in Noto Naskh, 0.214em at 14px in Plex). U+0020 sits in
+  each family's `latin` subset, which is loaded, so the space is never drawn by the fallback.
+  It is tight next to a 24px gap between nav items; that is the face, not a missing glyph.
+  Do not patch it with `word-spacing` in one place: if the whole scale wants a wider word
+  gap, that is a decision for the type scale, made once.
 - **Minimum 16px body, and never a fixed height on a line that holds Arabic** — the marks
   extend above and below the Latin em box.
 
