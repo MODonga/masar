@@ -21,8 +21,8 @@ primitive from `app/ui`.
    the eyebrow and the badge.
 5. **One accent per page.** Forest appears on one element at a time: the primary button,
    or the current station, not both.
-6. **Amiri carries the largest line on the page; Plex Sans Arabic carries everything a
-   reader has to scan.** No third family. Monospace only for code.
+6. **Noto Naskh Arabic carries the largest line on the page; Plex Sans Arabic carries
+   everything a reader has to scan.** No third family. Monospace only for code.
 7. **Body text is 16px minimum and sets at line-height 1.95–2.05.** Arabic needs the
    leading; below 1.9 the marks collide.
 8. **Latin technical terms stay Latin and stay isolated** (`<bdi>`), never translated and
@@ -84,11 +84,11 @@ CI will hold the number.
 
 | Step | Size | Line-height | Family | Use |
 | --- | --- | --- | --- | --- |
-| `--text-display-1` | clamp(46px, 7.6vw, 108px) | 1.1 | Amiri 700 | one number or one word as the page's statement |
-| `--text-display-2` | clamp(34px, 4.4vw, 60px) | 1.28 | Amiri 700 | `h1` |
-| `--text-display-3` | clamp(28px, 3.3vw, 44px) | 1.3 | Amiri 700 | `h2`, section title |
-| `--text-display-4` | clamp(22px, 2.1vw, 30px) | 1.35 | Amiri 700 | card title in a wide card |
-| `--text-display-5` | clamp(19px, 1.8vw, 24px) | 1.42 | Amiri 700 | `h3`, lesson title |
+| `--text-display-1` | clamp(46px, 7.6vw, 108px) | 1.1 | Noto Naskh 700 | one number or one word as the page's statement |
+| `--text-display-2` | clamp(34px, 4.4vw, 60px) | 1.28 | Noto Naskh 700 | `h1` |
+| `--text-display-3` | clamp(28px, 3.3vw, 44px) | 1.3 | Noto Naskh 700 | `h2`, section title |
+| `--text-display-4` | clamp(22px, 2.1vw, 30px) | 1.35 | Noto Naskh 700 | card title in a wide card |
+| `--text-display-5` | clamp(19px, 1.8vw, 24px) | 1.42 | Noto Naskh 700 | `h3`, lesson title |
 | `--text-lede` | clamp(15px, 1.15vw, 17px) | 1.85 | Plex 400 | the paragraph under an `h1` |
 | `--text-body` | 16px | 1.98 | Plex 400 | body |
 | `--text-body-sm` | 14.5px | 1.9 | Plex 400/500 | dense body, nav, button label |
@@ -98,7 +98,7 @@ CI will hold the number.
 | `--text-eyebrow` | 10.5px | 1.4 | Plex 600 | the one label above a section title |
 | `--text-badge` | 9.5px | 1.8 | Plex 600 | badge text |
 
-Amiri is loaded at 400 and 700, Plex Sans Arabic at 400/500/600/700, both from
+Noto Naskh Arabic is loaded at 400 and 700, Plex Sans Arabic at 400/500/600/700, both from
 `next/font/google` with `display: swap`. Both families ship Arabic and Latin, so a Latin
 term in an Arabic sentence needs no second family.
 
@@ -133,7 +133,7 @@ border only. `prefers-reduced-motion` removes what is left.
 - **Letter-spacing is 0.** Arabic is a joined script; tracking breaks the joins. This
   overrides the AutoLuxe eyebrow and badge tracking, which is why those two steps set
   `letter-spacing: 0` explicitly.
-- **Line-height 1.95–2.05 for body.** Set on `body`, `main p`, `main li`. Amiri display
+- **Line-height 1.95–2.05 for body.** Set on `body`, `main p`, `main li`. Display
   lines run 1.28–1.42, because at display sizes the leading is optical, not readable text.
 - **Latin numerals, not Arabic-Indic.** `0 1 2 3`, never `٠١٢٣`. Counts and percentages
   carry `font-variant-numeric: tabular-nums` so a changing number does not reflow.
@@ -201,3 +201,26 @@ default. Content nobody can tell how to open is a defect, not a style choice.
   the same job.
 - `e2e/flow.spec.ts` (the layout test) — no horizontal overflow at 320/390/768/1280, tap targets, the
   lesson card's sticky summary and chevron.
+
+## The display family: why not Amiri
+
+The brief named Amiri for display. It is not used, because its Arabic does not read as joined
+in this browser.
+
+What was measured, in the same Chromium that renders this app:
+
+- `CSS.getPlatformFontsForNode` on the `h1`: `Amiri`, `isCustomFont: true`, 15 glyphs. The
+  font is applying; it is not falling back. `next/font` emits the `arabic` subset with
+  `unicode-range: U+6??` (the Arabic block) and that file is the one requested and loaded.
+- The file is complete: `GSUB` with `ccmp init medi fina rlig liga` registered under the
+  `arab` script, 5286 glyphs, the Arabic block in its `cmap`. Shaped advances confirm the
+  features run: `لا` measures 65 units against 82 for `ل` + `ا`.
+- The same word, same size, same page, five other families: Noto Naskh Arabic, Cairo,
+  Almarai, Reem Kufi and Tajawal all render joined. Amiri renders with the letters visually
+  detached, and the same happens with the official `Amiri-Bold.ttf` from the aliftype 1.003
+  release and with HarfBuzz through Pillow.
+
+So the defect is in how Amiri's Arabic draws here, not in the loading path, and no token can
+fix it. A display face that reads as broken to a native reader cannot carry the headings, so
+the display family is Noto Naskh Arabic: the same Naskh character Amiri was chosen for, and
+it renders. Swapping it is one value, `--font-display`.
