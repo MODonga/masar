@@ -96,6 +96,11 @@ jobs:
         if: matrix.lang == 'csharp'
         with:
           dotnet-version: 9.0.x
+      # The data-engineering pandas lessons record output from a machine that has pandas; the runner
+      # does not ship it, so without this the leg fails on a missing module instead of a real mismatch.
+      - name: Python packages the lessons import
+        if: matrix.lang == 'python'
+        run: python3 -m pip install --quiet pandas
       - name: Re-run every lesson in this language and compare with the recorded output
         run: node handoff/verify_part.mjs content/lessons.json --run-only --lang ${{ matrix.lang }}
   report:

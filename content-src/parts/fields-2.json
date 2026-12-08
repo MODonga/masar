@@ -5069,8 +5069,8 @@
    "sourceSlug": "de-pg-datetime",
    "lang": "sql",
    "explanation": "الـ interval بتضيف مدة على تاريخ، و ::date بترمي جزء الوقت.\nكل الحسابات دي بتتعامل مع timezone لو العمود timestamptz.",
-   "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, happened_at::date as day,\n  happened_at + interval '7 days' as plus_week\nfrom events order by id;",
-   "expected": "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
+   "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD HH24:MI') as plus_week\nfrom events order by id;",
+   "expected": "id | day        | plus_week\n---+------------+-----------------\n1  | 2026-01-10 | 2026-01-17 10:00\n2  | 2026-01-12 | 2026-01-19 09:00",
    "exercise": "احسب الفرق بين الحدثين بـ age() و شغّل، و شوف الناتج.",
    "passCheck": [
     "عمود day فيه التاريخ بس",
@@ -7274,7 +7274,7 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
+    "id | day        | plus_week\n---+------------+-----------------\n1  | 2026-01-10 | 2026-01-17 10:00\n2  | 2026-01-12 | 2026-01-19 09:00",
     "id | day        | plus_week\n---+------------+---------------------\n 1 | 2026-01-10 | 2026-01-17 10:00:00\n 2 | 2026-01-12 | 2026-01-19 09:00:00",
     "id | day        | plus_week\n---+------------+-----------\n 1 | 2026-01-10 | 2026-01-17\n 2 | 2026-01-12 | 2026-01-19",
     "id | day | plus_week\n---+-----+-----------\n 1 |   7 |        10"
