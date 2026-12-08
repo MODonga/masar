@@ -1,31 +1,106 @@
 /* Warm Paper, One Accent - tokens taken verbatim from the design system, section 10. */
 :root {
-  /* Masar: calm mint ground, white cards, one serious green, lemon for progress. */
-  --paper: #EAF2EC;
-  --paper-soft: #F1F7F3;
-  --surface: #FFFFFF;
-  --ink: #0D2B21;
-  --ink-2: #4E6A5E;
-  --ink-3: #7C9488;
-  --hairline: #D5E3DA;
-  --hairline-strong: #BCD2C6;
-  --pine: #0B6A4A;
-  --pine-deep: #095539;
-  --pine-press: #073F2B;
-  --pine-tint: #DDEDE4;
-  --gold: #C6E85B;
-  --gold-ink: #3F5410;
-  --sage: #C6E85B;
-  --sage-ink: #2F5A22;
-  --tomato: #B3261E;
+  /* ==========================================================================
+     Masar design tokens — Bone & Forest, ported from the AutoLuxe system and
+     adapted for Arabic. Contract for page work: docs/DESIGN.md.
+     A page never writes a hex value, a pixel font size or a radius: it uses a
+     token below or a primitive from app/ui.
+     ========================================================================== */
 
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 20px;
-  --r-2xl: 20px;
-  --r-3xl: 24px;
-  --r-pill: 999px;
+  /* ---- colour: ground and surfaces ---- */
+  --bone: #F3EDE2;        /* the page ground */
+  --paper: #FAF6EF;       /* card, panel, summary surface */
+  --band: #E7DDCB;        /* the one warm band on a page */
+  --ink: #181510;         /* text, full-strength rules, the near-black band */
+
+  /* ---- colour: text ---- */
+  --ink-2: #4E483E;       /* secondary text, descriptions, meta */
+  --ink-3: #665F54;       /* fine print, disabled control text */
+
+  /* ---- colour: accent ---- */
+  --forest: #16382A;      /* the accent: one element per page */
+  --forest-deep: #0D2419; /* pressed and hover of that element */
+  --on-forest: #F7F2E7;   /* text on forest */
+
+  /* ---- colour: rules and boundaries ---- */
+  --line: rgba(24, 21, 16, .15);
+  --line-strong: rgba(24, 21, 16, .34);
+  --line-control: rgba(24, 21, 16, .55);
+  --line-on-dark: rgba(243, 237, 226, .55);
+
+  /* ---- colour: the near-black band ---- */
+  --on-dark: #F3EDE2;
+  --on-dark-muted: #C9C1B2;
+  --on-dark-label: #B9B0A0;
+
+  /* ---- type: Arabic families ---- */
+  --font-display: var(--font-amiri), "Amiri", Georgia, serif;
+  --font-body: var(--font-plex-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- type steps: display carries its own line-height ---- */
+  --text-display-1: clamp(46px, 7.6vw, 108px);
+  --text-display-2: clamp(34px, 4.4vw, 60px);
+  --text-display-3: clamp(28px, 3.3vw, 44px);
+  --text-display-4: clamp(22px, 2.1vw, 30px);
+  --text-display-5: clamp(19px, 1.8vw, 24px);
+  --text-lede: clamp(15px, 1.15vw, 17px);
+  --text-body: 16px;
+  --text-body-sm: 14.5px;
+  --text-caption: 13px;
+  --text-small: 12px;
+  --text-micro: 11px;
+  --text-eyebrow: 10.5px;
+  --text-badge: 9.5px;
+
+  /* ---- the ten spacing steps: every gap on a page is one of these ---- */
+  --space-pad: clamp(20px, 3.4vw, 44px);
+  --space-gutter: clamp(20px, 2.4vw, 32px);
+  --space-section: clamp(40px, 5vw, 68px);
+  --space-block: clamp(22px, 2.6vw, 34px);
+  --space-roomy: 30px;
+  --space-panel: 22px;
+  --space-card: 18px;
+  --space-inner: 13px;
+  --space-snug: 9px;
+  --space-tight: 6px;
+
+  --measure: 1320px;
+
+  /* ---- radius: two values only ---- */
+  --r-control: 2px;
+  --r-hairline: 1px;
+
+  /* ---- motion: colour and border only ---- */
+  --dur-state: 180ms;
+  --ease-soft: cubic-bezier(.2, .6, .2, 1);
+
+  /* ==========================================================================
+     Legacy names the pages that have not been restyled yet still use. They
+     resolve onto the palette above, so an unstyled page keeps its contrast.
+     Retire them as pages are restyled; new work uses the names above.
+     ========================================================================== */
+  --paper-soft: var(--paper);
+  --surface: var(--paper);
+  --hairline: var(--line);
+  --hairline-strong: var(--line-strong);
+  --pine: var(--forest);
+  --pine-deep: var(--forest-deep);
+  --pine-press: var(--forest-deep);
+  --pine-tint: var(--band);
+  --gold: var(--forest);
+  --gold-ink: var(--on-forest);
+  --sage: var(--band);
+  --sage-ink: var(--ink);
+  --tomato: var(--ink); /* the palette has no error hue: an error is structure, not colour */
+
+  --r-sm: var(--r-control);
+  --r-md: var(--r-control);
+  --r-lg: var(--r-control);
+  --r-xl: var(--r-control);
+  --r-2xl: var(--r-control);
+  --r-3xl: var(--r-control);
+  --r-pill: var(--r-control);
 
   --s-1: 4px;
   --s-2: 8px;
@@ -40,23 +115,21 @@
   --s-20: 80px;
   --s-24: 96px;
 
-  --shadow-sm: 0 1px 2px rgba(13,43,33,.06);
-  --shadow-md: 0 2px 8px rgba(13,43,33,.06);
-  --shadow-md-lift: 0 14px 30px -18px rgba(13,43,33,.28);
-  --shadow-lg: 0 10px 24px -14px rgba(13,43,33,.18);
+  /* elevation is a border: every legacy shadow resolves to none */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-md-lift: none;
+  --shadow-lg: none;
 
   --dur-press: 120ms;
-  --dur-state: 200ms;
-  --dur-move: 320ms;
-  --dur-reveal: 600ms;
-  --ease-enter: cubic-bezier(.22,1,.36,1);
-  --ease-state: cubic-bezier(.4,0,.2,1);
-  --ease-snap: cubic-bezier(.34,1.56,.64,1);
+  --dur-move: 180ms;
+  --dur-reveal: 180ms;
+  --ease-enter: var(--ease-soft);
+  --ease-state: var(--ease-soft);
+  --ease-snap: var(--ease-soft);
 
-  --font-display: var(--font-cairo), Cairo, system-ui, sans-serif;
-  --font-ui: var(--font-naskh), "Noto Naskh Arabic", system-ui, sans-serif;
-  --font-ar: var(--font-naskh), "Noto Naskh Arabic", system-ui, sans-serif;
-  --font-mono: var(--font-cairo), Cairo, ui-monospace, monospace;
+  --font-ui: var(--font-body);
+  --font-ar: var(--font-body);
 }
 
 * { box-sizing: border-box; margin: 0 }
@@ -87,7 +160,7 @@ header.top {
   display: flex; justify-content: space-between; align-items: center; gap: var(--s-6);
   min-height: 64px; flex-wrap: wrap;
   padding: var(--s-3) var(--s-6);
-  background: rgba(234,242,236,.9);
+  background: rgba(243,237,226,.94);
   backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid var(--hairline);
 }
@@ -382,7 +455,7 @@ ol.quiz > li > label, ol.quiz > li > p:not(.q), ol.quiz > li > .err { grid-colum
 .of { color: var(--ink-2); font-size: 14px }
 
 /* the lesson summary holds at the top of the viewport while its body scrolls under it */
-.lesson summary { position: sticky; top: 64px; z-index: 3; background: var(--surface); border-radius: var(--r-md) }
+.lesson summary { position: sticky; top: 68px; z-index: 3; background: var(--surface); border-radius: var(--r-md) }
 @media (max-width: 639px) { .lesson summary { top: 56px } }
 
 .trk:active { transform: translateY(-1px) scale(.995) }
@@ -412,3 +485,201 @@ ol.quiz > li > label, ol.quiz > li > p:not(.q), ol.quiz > li > .err { grid-colum
   .st { animation: none !important }
   .lesson summary { position: static }
 }
+
+/* ==========================================================================
+   FOUNDATION — the shell, the type, and the primitives.
+   The ported AutoLuxe system adapted for Arabic; the contract a page is
+   written against is docs/DESIGN.md. Rules that outrank taste, in order:
+   no shadow (a border carries the edge), no radius beyond 2px, no hue
+   outside the palette, no letter-spacing anywhere, one accent per page.
+   ========================================================================== */
+
+/* ---- the page ground ---- */
+html { background: var(--bone); -webkit-text-size-adjust: 100% }
+body {
+  background: var(--bone); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--text-body);
+  line-height: 1.98; /* Arabic body needs the leading: 1.6 clips the marks */
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--band); color: var(--ink) }
+
+/* Arabic runs long: a paragraph that spans the full column loses the reader. */
+main p, main li, main dd, main blockquote { line-height: 1.98; max-width: 68ch }
+.lede { font-size: var(--text-lede); line-height: 1.85; color: var(--ink-2); max-width: 62ch }
+.fineprint { font-size: var(--text-small); line-height: 1.7; color: var(--ink-3) }
+
+/* ---- type: Amiri carries the largest line on the page, Plex everything else ---- */
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--text-display-2); line-height: 1.28; letter-spacing: 0;
+  margin-block: 0 var(--space-inner); text-wrap: balance;
+}
+h2 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--text-display-3); line-height: 1.3; letter-spacing: 0;
+  margin-block: var(--space-block) var(--space-snug);
+}
+h3 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--text-display-5); line-height: 1.42;
+  margin-block: var(--space-panel) var(--space-snug);
+}
+h4, h5, h6 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-body); line-height: 1.7; margin-block: var(--space-card) var(--space-tight) }
+.eyebrow {
+  font-family: var(--font-body); font-size: var(--text-eyebrow); font-weight: 600;
+  line-height: 1.4; letter-spacing: 0; color: var(--ink-3);
+  text-transform: none; margin: 0;
+}
+/* Latin technical terms inside Arabic: isolated; monospaced only when it is code. */
+bdi, .ltr { unicode-bidi: isolate }
+code, kbd, samp { font-family: var(--font-mono); font-size: .92em; unicode-bidi: isolate }
+a { color: var(--forest); text-decoration-thickness: 1px; text-underline-offset: 3px }
+a:hover { color: var(--forest-deep) }
+hr { border: 0; border-top: 1px solid var(--line); margin-block: var(--space-block) }
+
+/* ---- focus: one ring, everywhere, always visible ---- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--forest); outline-offset: 3px; border-radius: var(--r-control);
+}
+
+/* ---- the shell ---- */
+header.top {
+  background: rgba(243, 237, 226, .94);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-inner) var(--space-gutter);
+  min-height: 68px;
+}
+.logo { font-family: var(--font-display); font-weight: 700; font-size: var(--text-display-5); color: var(--ink); letter-spacing: 0 }
+.logo:hover { color: var(--forest) }
+nav a { font-family: var(--font-body); font-size: var(--text-body-sm); font-weight: 500; color: var(--ink-2) }
+nav a[aria-current=page] { color: var(--ink); box-shadow: inset 0 -1px 0 0 var(--ink) }
+nav button { font-family: var(--font-body); font-size: var(--text-body-sm); border-radius: var(--r-control); border-color: var(--line-control) }
+main { padding: var(--space-block) var(--space-gutter) var(--space-section) }
+
+footer.foot {
+  margin-top: var(--space-section);
+  background: var(--ink); color: var(--on-dark);
+  padding: var(--space-block) var(--space-gutter);
+}
+footer.foot .foot-in { max-width: var(--measure); margin: 0 auto; display: flex; flex-wrap: wrap; gap: var(--space-inner) var(--space-roomy); align-items: baseline; justify-content: space-between }
+footer.foot .foot-name { font-family: var(--font-display); font-size: var(--text-display-5); font-weight: 700; line-height: 1.4 }
+footer.foot p { margin: 0; font-size: var(--text-small); line-height: 1.75; color: var(--on-dark-muted); max-width: 52ch }
+footer.foot a { color: var(--on-dark); text-decoration-color: var(--line-on-dark) }
+
+/* ==========================================================================
+   Primitives. A page uses these classes (or the components in app/ui, which
+   emit them) instead of writing its own colour, size or radius.
+   ========================================================================== */
+
+/* ---- container ---- */
+.ui-container { max-width: var(--measure); margin-inline: auto; padding-inline: var(--space-gutter) }
+.ui-container--text { max-width: 940px }
+
+/* ---- band: the warm strip and the near-black strip ---- */
+.ui-band { padding-block: var(--space-section); background: var(--band) }
+.ui-band--bone { background: var(--bone) }
+.ui-band--paper { background: var(--paper) }
+.ui-band--dark { background: var(--ink); color: var(--on-dark) }
+.ui-band--dark h1, .ui-band--dark h2, .ui-band--dark h3 { color: var(--on-dark) }
+.ui-band--dark p, .ui-band--dark li { color: var(--on-dark-muted) }
+.ui-band--dark .eyebrow { color: var(--on-dark-label) }
+
+/* ---- button ---- */
+.ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-snug);
+  min-height: 48px; padding: 0 var(--space-panel);
+  font-family: var(--font-body); font-size: var(--text-body-sm); font-weight: 600; line-height: 1;
+  letter-spacing: 0; text-decoration: none; white-space: nowrap;
+  border: 1px solid transparent; border-radius: var(--r-control);
+  background: transparent; color: var(--ink); cursor: pointer;
+  transition: background var(--dur-state) var(--ease-soft), color var(--dur-state) var(--ease-soft), border-color var(--dur-state) var(--ease-soft);
+}
+.ui-btn--primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest) }
+.ui-btn--primary:hover { background: var(--forest-deep); border-color: var(--forest-deep); color: var(--on-forest) }
+.ui-btn--secondary { background: transparent; border-color: var(--line-control); color: var(--ink) }
+.ui-btn--secondary:hover { background: var(--paper); border-color: var(--ink) }
+.ui-btn--dark { background: var(--ink); border-color: var(--ink); color: var(--on-dark) }
+.ui-btn--dark:hover { background: var(--forest); border-color: var(--forest); color: var(--on-forest) }
+.ui-btn--quiet { padding-inline: var(--space-snug); color: var(--ink-2) }
+.ui-btn--quiet:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px }
+.ui-btn--sm { min-height: 36px; padding-inline: var(--space-inner); font-size: var(--text-caption) }
+.ui-btn--block { display: flex; width: 100% }
+.ui-btn:disabled, .ui-btn[aria-disabled=true] {
+  background: transparent; border-color: var(--line); color: var(--ink-3); cursor: not-allowed; text-decoration: none;
+}
+.ui-btn--primary:disabled { background: var(--line); border-color: var(--line); color: var(--paper) }
+
+/* ---- field, label, input ---- */
+.ui-field { display: flex; flex-direction: column; gap: var(--space-snug); margin-block: var(--space-card); max-width: 46ch }
+.ui-label { font-family: var(--font-body); font-size: var(--text-caption); font-weight: 600; color: var(--ink); line-height: 1.6 }
+.ui-hint { font-size: var(--text-small); line-height: 1.7; color: var(--ink-3); margin: 0 }
+.ui-input, .ui-select, .ui-textarea {
+  width: 100%; min-height: 48px; padding: var(--space-snug) var(--space-inner);
+  font-family: var(--font-body); font-size: var(--text-body); line-height: 1.7;
+  color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line-control); border-radius: var(--r-control);
+  transition: border-color var(--dur-state) var(--ease-soft), background var(--dur-state) var(--ease-soft);
+}
+.ui-textarea { min-height: 128px; resize: vertical }
+.ui-input::placeholder, .ui-textarea::placeholder { color: var(--ink-3) }
+.ui-input:hover, .ui-select:hover, .ui-textarea:hover { border-color: var(--ink) }
+.ui-input:disabled, .ui-select:disabled, .ui-textarea:disabled { background: transparent; color: var(--ink-3); border-color: var(--line) }
+.ui-input[aria-invalid=true], .ui-textarea[aria-invalid=true] { border-color: var(--ink); border-width: 2px }
+.ui-error-text { font-size: var(--text-caption); line-height: 1.7; color: var(--ink); font-weight: 600; margin: 0 }
+
+/* ---- badge ---- */
+.ui-badge {
+  display: inline-flex; align-items: center; gap: var(--space-tight);
+  padding: 2px var(--space-snug);
+  font-family: var(--font-body); font-size: var(--text-badge); font-weight: 600;
+  line-height: 1.8; letter-spacing: 0; white-space: nowrap;
+  border: 1px solid var(--line-strong); border-radius: var(--r-control);
+  background: transparent; color: var(--ink-2);
+}
+.ui-badge--solid { background: var(--forest); border-color: var(--forest); color: var(--on-forest) }
+.ui-badge--filled { background: var(--band); border-color: var(--band); color: var(--ink) }
+.ui-badge--muted { border-color: var(--line); color: var(--ink-3) }
+
+/* ---- card ---- */
+.ui-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-control);
+  padding: var(--space-card);
+}
+.ui-card--flat { background: transparent }
+.ui-card--plain { border-color: transparent; background: transparent; padding: 0 }
+
+/* ---- section heading ---- */
+.ui-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-snug) var(--space-roomy); margin-block-end: var(--space-block) }
+.ui-section-head h2 { margin: 0 }
+.ui-section-head .eyebrow { margin-block-end: var(--space-tight) }
+
+/* ---- chevron: the open affordance, drawn not iconed ---- */
+.ui-chevron {
+  display: inline-block; width: 10px; height: 10px; flex: none;
+  border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); /* points down when closed */
+  transition: transform var(--dur-state) var(--ease-soft);
+}
+[data-open=true] > .ui-chevron, .ui-chevron[data-open=true] { transform: rotate(225deg) translateY(-2px) }
+
+/* ---- empty and error: structure, not colour ---- */
+.ui-empty, .ui-error { border: 1px dashed var(--line-strong); border-radius: var(--r-control); padding: var(--space-panel); background: transparent }
+.ui-error { border-style: solid; border-inline-start-width: 3px; border-inline-start-color: var(--ink) }
+.ui-empty h2, .ui-empty h3, .ui-error h2, .ui-error h3 { margin-top: 0 }
+.ui-empty p, .ui-error p { margin-block: var(--space-tight) var(--space-card); color: var(--ink-2) }
+
+/* ---- skeleton ---- */
+.ui-skeleton { background: var(--band); border-radius: var(--r-control); min-height: 1em; animation: ui-pulse 1.4s var(--ease-soft) infinite }
+@keyframes ui-pulse { 0%, 100% { opacity: 1 } 50% { opacity: .55 } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton { animation: none }
+  .ui-chevron { transition: none }
+}
+
+/* ---- headings that are links, and headings inside a card ---- */
+h1 a, h2 a, h3 a, h4 a { color: inherit; text-decoration: none }
+h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px }
+/* A card title is a card title: one step down from the section heading it sits under. */
+.ui-card h2, .trk h2, .home-list h2 { font-size: var(--text-display-4); line-height: 1.32 }

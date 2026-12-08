@@ -60,6 +60,8 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Contrast pairs
+        run: node scripts/contrast.mjs
       - name: Prisma client
         run: npx prisma generate
       - name: Database schema and content
