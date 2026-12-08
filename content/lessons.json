@@ -10045,7 +10045,7 @@
   "sourceSlug": "py-stdlib",
   "lang": "python",
   "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
-  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ctx.minimum_version.name)",
+  "code": "import ssl\nctx = ssl.create_default_context()\n# pin the floor explicitly: the default minimum_version differs between Python versions\nctx.minimum_version = ssl.TLSVersion.TLSv1_2\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ctx.minimum_version.name)",
   "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
   "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
   "passCheck": [
