@@ -797,3 +797,30 @@ pre.out { border-radius: var(--r-panel); background: var(--paper) }
   main { padding-inline: 14px }
   .fieldcard, .topics-panel, .rail { padding: var(--space-inner) }
 }
+
+
+/* ---- a panel: a form or a note that sits on the ground as a card ---- */
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--space-roomy); box-shadow: var(--shadow-card); max-width: 520px }
+.panel > form.stack { margin: 0; max-width: none }
+.panel .flag, .panel .err { margin-block: var(--space-snug) 0 }
+
+/* ---- a quiz question is a card like every other surface ---- */
+ol.quiz > li { box-shadow: var(--shadow-card); border-color: var(--line); border-radius: var(--r-card) }
+ol.quiz > li:before { background: var(--accent-tint); color: var(--accent-ink) }
+
+/* ---- a note, a criterion box: a tinted panel, no shadow ---- */
+.flag { border-radius: var(--r-panel); background: var(--band); border-color: transparent; border-inline-start: 3px solid var(--accent) }
+.flag b { color: var(--forest) }
+.cur-box { border-radius: var(--r-panel); background: var(--band); border-color: transparent; border-inline-start: 3px solid var(--forest) }
+
+/* ---- the hero on / : a heading, a line, one action ---- */
+.hero { display: grid; gap: var(--space-inner); margin-block-end: var(--space-block) }
+.hero h1 { margin: 0 }
+.hero .lede { margin: 0 }
+
+
+/* ---- the route on a track page is a card too: the stations keep their timeline, the surface
+   lifts them off the ground ---- */
+.route { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-card); padding-block: var(--space-panel); padding-inline-end: var(--space-panel) }
+.route:before { top: var(--space-panel); bottom: var(--space-panel) }
+.meta-pills { display: flex; flex-wrap: wrap; gap: var(--space-snug); margin: 0 }
