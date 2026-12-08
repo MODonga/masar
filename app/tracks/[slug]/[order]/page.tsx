@@ -16,6 +16,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const { slug, order } = await params; const { err } = await searchParams; const u = await requireUser()
   const t = await db.track.findUnique({ where: { slug } }); if (!t) notFound()
   const p = await db.phase.findUnique({ where: { trackId_order: { trackId: t.id, order: Number(order) } } }); if (!p) notFound()
+  const phaseCount = await db.phase.count({ where: { trackId: t.id } })
   const st = await trackState(db, u.id, t.id); const open = st.open.includes(p.order)
   const bestScore = st.best.get(p.id) ?? null
   const qCount = await db.question.count({ where: { phaseKey: `${slug}/${p.order}` } })
@@ -33,13 +34,16 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const firstLessonKey = groups.flatMap((g, gi) => g.items.map((_, ii) => `${gi}:${ii}`)).find(k => lessons.has(k)) ?? ''
   const items = groups.flatMap(g => g.items)
   const withSource = items.filter(i => i.source && src.has(i.source)).length
-  return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
+  const doneCount = all.filter(k => done.has(k)).length
+  const totalMinutes = lessonRows.reduce((n, l) => n + l.estMinutes, 0)
+  return (<div className="lesson-layout"><div className="lesson-main">
+    <p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>
     {!enrolled && <p className="flag" role="status">انت لسه مسجلتش في المجال ده. المحتوى بيتقرا عادي، بس التقدم و الاختبار بيتحسبوا بعد ما تسجّل. <Link href={`/tracks/${slug}`}>سجّل من صفحة المجال</Link></p>}
     {!open && <p className="err" role="status">المحطة دي مقفولة. المحتوى و الاختبار بيفتحوا لما تجتز المحطة اللي قبلها.</p>}
     {err && <p className="err" role="alert">{err === 'locked' ? 'المحطة دي لسه مقفولة' : err === 'enroll' ? 'سجّل في المجال الأول' : err === 'topic' ? 'الموضوع ده مش موجود في المحطة' : err === 'limit' ? 'محاولات كتير، استنى شوية' : 'حصل خطأ، جرّب تاني'}</p>}
     {p.intro && <p>{mixed(p.intro)}</p>}
-    {!open ? null : groups.length > 0 ? (<>
+    {!open ? null : groups.length > 0 ? (<div className="topics-panel">
       <p className="muted num">المواضيع: {items.length}{withSource === items.length ? '، كلهم جنبهم لينك مصدر رسمي اتأكدنا منه.' : `، ${withSource} منهم جنبهم لينك مصدر رسمي اتأكدنا منه، و ${items.length - withSource} من غير مصدر رسمي.`}</p>
       {groups.map((g, gi) => (<section key={gi} aria-label={g.title}>{g.title !== p.title && <h2>{g.title}</h2>}<ul className="topics">{g.items.map((it, ii) => { const key = `${gi}:${ii}`; const d = done.has(key); const s = it.source ? src.get(it.source) : undefined
         return (<li key={key} className={d ? 'done' : ''}>
@@ -58,7 +62,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
               <p className="lbl">تعرف إنك فهمت لما:</p><ul className="pass">{pc.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </details>) })()}
         </li>) })}</ul></section>))}
-      <p className="muted num">خلصت {all.filter(k => done.has(k)).length} من {all.length} موضوع</p></>)
+      <p className="muted num">خلصت {doneCount} من {all.length} موضوع</p></div>)
       : <p className="flag" role="note"><b>المرحلة دي من غير بنود مواضيع.</b> المنهج الأصلي كتب عنوانها بس، فمفيش شرح و لا تمارين جواها في المنصة. اللي موجود تحت: المشروع و معيار الإتقان، و تقدر تسجل درجاتك.</p>}
     {p.project && <section><h2>المشروع</h2><p>{mixed(p.project)}</p></section>}
     {p.criteria ? <div className="cur-box"><b>معيار الاجتياز:</b> {mixed(p.criteria)}</div> : null}
@@ -70,5 +74,25 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
         ? <p><Link className="btn" href={`/tracks/${slug}/${p.order}/test`}>{bestScore == null ? 'ابدأ الاختبار' : 'أعد الاختبار'}</Link> <span className="muted">بنك المحطة {qCount} سؤال، و الاختبار بيسحب {Math.min(TEST_SIZE, qCount)} منهم</span></p>
         : <p className="flag" role="note">أسئلة المحطة دي لسه بتتكتب.</p>}
       <RepoForm phaseId={p.id} repoUrl={row?.repoUrl ?? ''} locked={!open} /></section>
-    </>)
+    </div>
+    <aside className="rail" aria-label="ملخص المحطة">
+      <div className="rail-head">
+        <p className="eyebrow">المحطة {p.order} من {phaseCount}</p>
+        {open ? <span className="pill pill--accent">مفتوحة</span> : <span className="pill pill--quiet">مقفولة</span>}
+      </div>
+      {all.length > 0 && (<>
+        <p className="big">{doneCount}<small>من {all.length} موضوع</small></p>
+        <progress className="bar" value={doneCount} max={all.length} aria-label={`خلصت ${doneCount} من ${all.length} موضوع`} />
+      </>)}
+      <hr />
+      <p className="stat"><span>أعلى نتيجة</span><b>{bestScore == null ? 'مفيش محاولة' : `${bestScore}%`}</b></p>
+      <p className="stat"><span>أسئلة في البنك</span><b>{qCount}</b></p>
+      {totalMinutes > 0 && <p className="stat"><span>مدة الدروس</span><b>{totalMinutes} دقيقة</b></p>}
+      <hr />
+      <div className="rail-cta">
+        {qCount > 0 ? <Link className="btn" href={`/tracks/${slug}/${p.order}/test`}>{bestScore == null ? 'ابدأ الاختبار' : 'أعد الاختبار'}</Link> : null}
+        {!enrolled && <Link className="btn quiet" href={`/tracks/${slug}`}>سجّل في المجال</Link>}
+      </div>
+    </aside>
+  </div>)
 }

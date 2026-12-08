@@ -12,14 +12,21 @@ primitive from `app/ui`.
 
 ## The rules, in priority order
 
-1. **No shadow.** Elevation is a 1px border. `--shadow-*` resolves to `none`.
-2. **No radius beyond 2px.** `--r-control` is 2px, `--r-hairline` is 1px. No pills, no
+1. **One soft shadow, on cards only.** `--shadow-card` and `--shadow-lift` are the only two
+   elevations; everything that is not a card keeps its edge on a 1px border.
+2. **Radius comes from the scale.** `--r-card` 18px, `--r-panel` 14px, `--r-control` 10px,
+   `--r-pill` 999px, `--r-hairline` 1px. A card is round, a control is rounder, a hairline stays a
+   hairline. No page writes a radius of its own. Old rule text: `--r-control` was 2px; that is no
    rounded cards.
 3. **No hue outside the palette.** Five values carry everything: bone, band, ink, forest,
    paper. An error is structure (a 3px start border, `role="alert"`), not red.
 4. **No letter-spacing anywhere.** It breaks Arabic joining. Zero, everywhere, including
    the eyebrow and the badge.
-5. **One accent per page.** Forest appears on one element at a time: the primary button,
+5. **Indigo is the primary, violet is the accent, mint is the done state.** Indigo carries links,
+   the primary button and focus; violet carries a bar, a ring, a dot and the accent pill; mint
+   carries a completed state with `--success-ink` on it. Violet and mint are fills and indicators,
+   never body text (`--accent` is 3.91:1 on the ground, `--accent-ink` 7.15:1 is the text violet).
+   Old rule text: Forest appeared on one element at a time: the primary button,
    or the current station, not both.
 6. **Noto Naskh Arabic carries the largest line on the page; Plex Sans Arabic carries
    everything a reader has to scan.** No third family. Monospace only for code.
@@ -230,3 +237,32 @@ So the defect is in how Amiri's Arabic draws here, not in the loading path, and 
 fix it. A display face that reads as broken to a native reader cannot carry the headings, so
 the display family is Noto Naskh Arabic: the same Naskh character Amiri was chosen for, and
 it renders. Swapping it is one value, `--font-display`.
+
+
+## Direction 02: the identity in the branch
+
+The user's own brief replaced the Bone & Forest palette. The tokens are:
+
+| token | value | what it is |
+| --- | --- | --- |
+| `--bone` | `#F7F8FC` | the page ground |
+| `--paper` | `#FFFFFF` | a card or a panel |
+| `--band` | `#EDEFF9` | a quiet fill, a lesson body |
+| `--ink` | `#1A1C2E` | text |
+| `--forest` | `#292B68` | the indigo primary: links, the primary button, focus |
+| `--accent` | `#7867F5` | the violet: bars, rings, dots (graphics only) |
+| `--accent-ink` | `#4B3ACB` | violet that carries text |
+| `--success` | `#46CFA5` | a done state, with `--success-ink` on it |
+
+Type: Arabic is Alexandria, Latin and every digit is Inter, both through `next/font`. Alexandria was
+render-tested at 56, 27 and 16px before it was committed: joined Arabic, correct digits and
+parentheses (the same harness that rejected Amiri, Reem Kufi and Aref Ruqaa).
+
+Three components carry the identity: **FieldCard** (`.fieldcard` in a `.field-grid`) for a track,
+**LessonSidebar** (`.rail`) for the phase page, **ProgressCard** (the numbers in that rail: topics
+done, best score, bank size, lesson minutes). A progress number is only ever a real one: a track
+that is not joined shows no progress, and the bar is a native `<progress>` fed by the database.
+
+Measured by `scripts/contrast.mjs`, 24 pairs, all AA: the tightest are `--accent` on the ground
+3.91:1 (a graphic, needs 3), `--success-ink` on `--success` 6.40:1, `--accent-ink` on
+`--accent-tint` 6.58:1, and `--ink-3` on the ground 4.71:1.

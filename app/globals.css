@@ -1,42 +1,53 @@
-/* Warm Paper, One Accent - tokens taken verbatim from the design system, section 10. */
+/* Masar tokens - direction 02: the user's own brief (indigo primary, violet accent, mint for a
+   done state, soft cards on a cool ground). Contract for page work: docs/DESIGN.md. */
 :root {
   /* ==========================================================================
-     Masar design tokens — Bone & Forest, ported from the AutoLuxe system and
-     adapted for Arabic. Contract for page work: docs/DESIGN.md.
+     Masar design tokens — direction 02. Every pair below is measured by
+     scripts/contrast.mjs: violet and mint are fills and indicators, never text.
      A page never writes a hex value, a pixel font size or a radius: it uses a
      token below or a primitive from app/ui.
      ========================================================================== */
 
   /* ---- colour: ground and surfaces ---- */
-  --bone: #F3EDE2;        /* the page ground */
-  --paper: #FAF6EF;       /* card, panel, summary surface */
-  --band: #E7DDCB;        /* the one warm band on a page */
-  --ink: #181510;         /* text, full-strength rules, the near-black band */
+  --bone: #F7F8FC;        /* the page ground */
+  --paper: #FFFFFF;       /* card, panel, summary surface */
+  --band: #EDEFF9;        /* the tint band and every quiet fill */
+  --ink: #1A1C2E;         /* text, full-strength rules, the near-black band */
 
   /* ---- colour: text ---- */
-  --ink-2: #4E483E;       /* secondary text, descriptions, meta */
-  --ink-3: #665F54;       /* fine print, disabled control text */
+  --ink-2: #4A4E68;       /* secondary text, descriptions, meta */
+  --ink-3: #6A6E88;       /* fine print and disabled text (never on --band) */
 
   /* ---- colour: accent ---- */
-  --forest: #16382A;      /* the accent: one element per page */
-  --forest-deep: #0D2419; /* pressed and hover of that element */
-  --on-forest: #F7F2E7;   /* text on forest */
+  --forest: #292B68;      /* indigo: links, the primary button, focus */
+  --forest-deep: #1C1E4A; /* pressed and hover of those */
+  --on-forest: #FFFFFF;   /* text on indigo */
 
   /* ---- colour: rules and boundaries ---- */
-  --line: rgba(24, 21, 16, .15);
-  --line-strong: rgba(24, 21, 16, .34);
-  --line-control: rgba(24, 21, 16, .55);
-  --line-on-dark: rgba(243, 237, 226, .55);
+  --line: rgba(26, 28, 46, .10);
+  --line-strong: rgba(26, 28, 46, .20);
+  --line-control: rgba(26, 28, 46, .38);
+  --line-on-dark: rgba(247, 248, 252, .55);
 
   /* ---- colour: the near-black band ---- */
-  --on-dark: #F3EDE2;
-  --on-dark-muted: #C9C1B2;
-  --on-dark-label: #B9B0A0;
+  --on-dark: #F7F8FC;
+  --on-dark-muted: #C6CAE0;
+  --on-dark-label: #A8ADC9;
+
+  /* ---- colour: the violet accent (indicators, bars, rings, the big number) ---- */
+  --accent: #7867F5;      /* 3.91:1 on the ground: graphics and large text only */
+  --accent-deep: #5B49E0; /* 5.70:1: violet that has to carry small text */
+  --accent-ink: #4B3ACB;  /* 7.15:1: violet text and numerals */
+  --accent-tint: #EFEDFE; /* a wash behind a violet mark */
+
+  /* ---- colour: the done state ---- */
+  --success: #46CFA5;     /* a fill; text on it is --success-ink or --ink */
+  --success-ink: #0C3B2C; /* 6.40:1 on --success */
 
   /* ---- type: Arabic families ----
    Amiri is deliberately absent: its Arabic renders unjoined in Chromium (docs/DESIGN.md). */
-  --font-display: var(--font-naskh-display), "Noto Naskh Arabic", Georgia, serif;
-  --font-body: var(--font-plex-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: var(--font-alexandria), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), var(--font-alexandria), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* ---- type steps: display carries its own line-height ---- */
@@ -68,9 +79,13 @@
 
   --measure: 1320px;
 
-  /* ---- radius: two values only ---- */
-  --r-control: 2px;
+  /* ---- radius: soft cards ---- */
+  --r-control: 10px;      /* a control */
   --r-hairline: 1px;
+
+  /* ---- radius: soft cards ---- */
+  --r-card: 18px;         /* a card */
+  --r-panel: 14px;        /* a panel inside a card, a code block */
 
   /* ---- motion: colour and border only ---- */
   --dur-state: 180ms;
@@ -88,20 +103,20 @@
   --pine: var(--forest);
   --pine-deep: var(--forest-deep);
   --pine-press: var(--forest-deep);
-  --pine-tint: var(--band);
-  --gold: var(--forest);
-  --gold-ink: var(--on-forest);
+  --pine-tint: var(--accent-tint);
+  --gold: var(--accent-deep);
+  --gold-ink: var(--accent-ink);
   --sage: var(--band);
   --sage-ink: var(--ink);
   --tomato: var(--ink); /* the palette has no error hue: an error is structure, not colour */
 
-  --r-sm: var(--r-control);
+  --r-sm: 8px;
   --r-md: var(--r-control);
-  --r-lg: var(--r-control);
-  --r-xl: var(--r-control);
-  --r-2xl: var(--r-control);
-  --r-3xl: var(--r-control);
-  --r-pill: var(--r-control);
+  --r-lg: var(--r-panel);
+  --r-xl: var(--r-card);
+  --r-2xl: var(--r-card);
+  --r-3xl: var(--r-card);
+  --r-pill: 999px;
 
   --s-1: 4px;
   --s-2: 8px;
@@ -116,11 +131,14 @@
   --s-20: 80px;
   --s-24: 96px;
 
-  /* elevation is a border: every legacy shadow resolves to none */
+  /* elevation is the one soft card shadow; the legacy names resolve onto it */
   --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-md-lift: none;
-  --shadow-lg: none;
+  --shadow-md: var(--shadow-card);
+  --shadow-md-lift: var(--shadow-lift);
+  --shadow-lg: var(--shadow-lift);
+  /* ---- elevation: one soft shadow, on cards only ---- */
+  --shadow-card: 0 1px 2px rgba(41, 43, 104, .05), 0 10px 26px -14px rgba(41, 43, 104, .20);
+  --shadow-lift: 0 2px 4px rgba(41, 43, 104, .06), 0 20px 40px -16px rgba(41, 43, 104, .26);
 
   --dur-press: 120ms;
   --dur-move: 180ms;
@@ -161,12 +179,12 @@ header.top {
   display: flex; justify-content: space-between; align-items: center; gap: var(--s-6);
   min-height: 64px; flex-wrap: wrap;
   padding: var(--s-3) var(--s-6);
-  background: rgba(243,237,226,.94);
+  background: rgba(247,248,252,.9);
   backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid var(--hairline);
 }
 .logo {
-  font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1.2;
+  font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.2;
   color: var(--pine); text-decoration: none; letter-spacing: 0;
 }
 nav { display: flex; gap: var(--s-6); flex-wrap: wrap; align-items: center }
@@ -183,13 +201,15 @@ nav button:hover { color: var(--ink); border-color: var(--ink-2) }
 
 /* One centred column for the whole app, so no page is stranded against the inline-start edge with
    an empty half beside it. Wide pages (the track grid) centre inside the same column. */
-main { max-width: 940px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s-16) }
+main { max-width: 1180px; margin: 0 auto; padding: var(--s-6) var(--s-6) var(--s-16) }
 main p, main li, main td, main th { text-align: start }
 @media (min-width: 768px) { main { padding-top: var(--s-10) } }
 @media (max-width: 639px) {
-  header.top { min-height: 56px; gap: var(--s-3); padding: var(--s-2) var(--s-4); flex-wrap: nowrap }
+  /* Alexandria is wider than the face this shell was built around: on a phone the nav takes its own
+     row instead of squeezing four labels into one line. */
+  header.top { min-height: 56px; gap: var(--s-2) var(--s-3); padding: var(--s-2) var(--s-4); flex-wrap: wrap }
   .logo { font-size: 22px }
-  nav { gap: var(--s-3); flex-wrap: nowrap }
+  nav { gap: var(--s-3); flex-wrap: wrap; row-gap: var(--s-1) }
   nav a { font-size: 13px }
   nav button { min-height: 32px; padding: var(--s-1) var(--s-2); font-size: 13px }
   .who { display: none }
@@ -256,13 +276,13 @@ h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-h
 
 /* Cards */
 .trk {
-  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-2xl);
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-card);
   padding: var(--s-5); margin-block: var(--s-4);
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3);
-  min-height: 0; overflow-wrap: anywhere;
+  min-height: 0; overflow-wrap: anywhere; box-shadow: var(--shadow-card);
   transition: transform var(--dur-state) var(--ease-state), border-color var(--dur-state) var(--ease-state), box-shadow var(--dur-state) var(--ease-state);
 }
-.trk:hover { transform: translateY(-2px); border-color: var(--hairline-strong); box-shadow: var(--shadow-md), var(--shadow-md-lift) }
+.trk:hover { transform: translateY(-2px); border-color: var(--hairline-strong); box-shadow: var(--shadow-lift) }
 .trk h2 { margin: 0 }
 /* Every line in a card starts at the inline-start edge; nothing in a paragraph is centred. */
 .trk, .trk h2, .trk p, .trk .muted { text-align: start }
@@ -547,7 +567,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: var(--space-blo
 
 /* ---- the shell ---- */
 header.top {
-  background: rgba(243, 237, 226, .94);
+  background: rgba(247, 248, 252, .9);
   border-bottom: 1px solid var(--line);
   padding: var(--space-inner) var(--space-gutter);
   min-height: 68px;
@@ -684,3 +704,96 @@ h1 a, h2 a, h3 a, h4 a { color: inherit; text-decoration: none }
 h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px }
 /* A card title is a card title: one step down from the section heading it sits under. */
 .ui-card h2, .trk h2, .home-list h2 { font-size: var(--text-display-4); line-height: 1.32 }
+
+/* ==========================================================================
+   DIRECTION 02 — the components the identity names, built once here:
+   FieldCard (a track on /tracks), LessonSidebar (the rail on a phase page),
+   ProgressCard (topics done, best score, both real numbers). Pages compose
+   them; they never re-implement one.
+   ========================================================================== */
+
+/* ---- the page head: h1 and one lede ---- */
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-inner) var(--space-roomy); margin-block-end: var(--space-card) }
+.page-head h1 { margin: 0 }
+.page-head .lede { margin: 0; max-width: 56ch }
+
+/* ---- FieldCard: the track grid ---- */
+.field-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-card); align-items: stretch }
+@media (min-width: 768px) { .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-panel) } }
+@media (min-width: 1100px) { .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.fieldcard {
+  display: flex; flex-direction: column; gap: var(--space-snug); min-width: 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card);
+  transition: transform var(--dur-state) var(--ease-soft), box-shadow var(--dur-state) var(--ease-soft), border-color var(--dur-state) var(--ease-soft);
+}
+.fieldcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--line-strong) }
+.fieldcard h2 { margin: 0; font-size: var(--text-display-5); line-height: 1.4 }
+.fieldcard h2 a { color: var(--ink); text-decoration: none }
+.fieldcard h2 a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px }
+.fieldcard .goal { margin: 0; max-width: 100%; font-size: var(--text-body-sm); line-height: 1.8; color: var(--ink-2) }
+.fieldcard .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-snug); font-size: var(--text-caption); color: var(--ink-2); font-variant-numeric: tabular-nums }
+.fieldcard .foot { margin-block-start: auto; padding-block-start: var(--space-inner); display: flex; align-items: center; justify-content: space-between; gap: var(--space-inner); flex-wrap: wrap }
+.fieldcard .foot form { margin: 0 }
+
+/* ---- a pill: a count, a state word, a duration ---- */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px;
+  border-radius: var(--r-pill); background: var(--band); color: var(--forest);
+  font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.pill--done { background: var(--success); color: var(--success-ink) }
+.pill--accent { background: var(--accent-tint); color: var(--accent-ink) }
+.pill--quiet { background: transparent; border: 1px solid var(--line-strong); color: var(--ink-2) }
+
+/* ---- the bar: one real fraction, violet. A native <progress> carries the number, so the fill is
+   drawn by the browser and no page has to write a width. ---- */
+.bar { display: block; inline-size: 100%; block-size: 8px; border: 0; border-radius: var(--r-pill); background: var(--band); overflow: hidden; appearance: none; -webkit-appearance: none }
+.bar::-webkit-progress-bar { background: var(--band); border-radius: var(--r-pill) }
+.bar::-webkit-progress-value { background: var(--accent); border-radius: var(--r-pill) }
+.bar::-moz-progress-bar { background: var(--accent); border-radius: var(--r-pill) }
+
+/* ---- the phase page: reading column plus a rail ---- */
+.lesson-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-roomy); align-items: start }
+@media (min-width: 1024px) { .lesson-layout { grid-template-columns: minmax(0, 1fr) 288px; gap: var(--space-section) } }
+.lesson-main { min-width: 0 }
+.rail {
+  display: grid; gap: var(--space-inner); min-width: 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card);
+}
+@media (min-width: 1024px) { .rail { position: sticky; top: 92px } }
+.rail .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-snug); flex-wrap: wrap }
+.rail .stat { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-snug); font-size: var(--text-body-sm); color: var(--ink-2) }
+.rail .stat b { color: var(--ink); font-variant-numeric: tabular-nums }
+.rail .big { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.15; color: var(--forest); font-variant-numeric: tabular-nums; margin: 0 }
+.rail .big small { font-family: var(--font-body); font-size: var(--text-caption); font-weight: 500; color: var(--ink-2); margin-inline-start: 4px }
+.rail hr { border: 0; border-top: 1px solid var(--line); margin-block: var(--space-tight) }
+.rail .rail-cta { display: grid; gap: var(--space-snug) }
+.rail .rail-cta .btn { width: 100% }
+@media (max-width: 1023px) { .rail { margin-block: var(--space-block) } }
+
+/* ---- the topics sit on a card, not straight on the ground ---- */
+.topics-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--space-panel); box-shadow: var(--shadow-card); margin-block: var(--space-card) }
+.topics-panel .topics { margin: 0 }
+.topics-panel > h2 { margin-block-start: var(--space-card) }
+
+/* ---- a lesson inside the panel keeps a surface, gains the corner ---- */
+.lesson { background: var(--band); border-color: transparent; border-radius: var(--r-panel) }
+.lesson summary { background: var(--band); border-radius: var(--r-panel) var(--r-panel) 0 0 }
+pre.code { border-radius: var(--r-panel) }
+pre.out { border-radius: var(--r-panel); background: var(--paper) }
+
+
+/* 320px is a real phone width and the header is the tightest row on the site. Alexandria is a
+   wider face than the one it replaced, so the nav gives back the space it needs here rather than
+   letting the row push past the viewport. */
+@media (max-width: 359px) {
+  header.top { padding-inline: 10px; gap: var(--s-2) }
+  .logo { font-size: 19px }
+  nav { gap: 7px }
+  nav a { font-size: 12px }
+  nav button { font-size: 12px; padding-inline: 6px }
+  main { padding-inline: 14px }
+  .fieldcard, .topics-panel, .rail { padding: var(--space-inner) }
+}

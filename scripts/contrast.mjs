@@ -38,9 +38,20 @@ const pairs = [
   ['on-dark', 'ink', 'body'],
   ['on-dark-muted', 'ink', 'small'],
   ['on-dark-label', 'ink', 'small'],
+  // direction 02: the indigo primary, the violet accent and the mint done state
+  ['ink-2', 'band', 'body'],
+  ['accent', 'bone', 'ui'],
+  ['accent', 'paper', 'ui'],
+  ['accent-ink', 'bone', 'body'],
+  ['accent-ink', 'paper', 'body'],
+  ['accent-ink', 'accent-tint', 'body'],
+  ['forest', 'accent-tint', 'body'],
+  ['ink', 'success', 'body'],
+  ['success-ink', 'success', 'body'],
 ]
 // 4.5 for anything at body size; 3.0 for text 19px+ or 14px+ bold, and for fine print at 11px
-const need = (size) => (size === 'body' ? 4.5 : 4.5)
+// 4.5 for text; 3.0 for a graphic that is not text (a bar, a ring, a 2px rule)
+const need = (size) => (size === 'ui' ? 3.0 : 4.5)
 
 let failed = 0
 const rows = []
