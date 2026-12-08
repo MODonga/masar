@@ -85,7 +85,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
         <progress className="bar" value={doneCount} max={all.length} aria-label={`خلصت ${doneCount} من ${all.length} موضوع`} />
       </>)}
       <hr />
-      <p className="stat"><span>أعلى نتيجة</span><b>{bestScore == null ? 'مفيش محاولة' : `${bestScore}%`}</b></p>
+      <p className="stat"><span>أحسن محاولة</span><b>{bestScore == null ? 'مفيش محاولة' : `${bestScore}%`}</b></p>
       <p className="stat"><span>أسئلة في البنك</span><b>{qCount}</b></p>
       {totalMinutes > 0 && <p className="stat"><span>مدة الدروس</span><b>{totalMinutes} دقيقة</b></p>}
       <hr />

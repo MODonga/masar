@@ -16,8 +16,8 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
   const detailed = t.phases.some(p => p.topics !== '[]')
   const tools: string[] = JSON.parse(t.tools); const projects: string[] = JSON.parse(t.projects)
   return (<><div className="page-head">
-    <div><h1>{t.title}</h1>
-      <p className="lede">{enrolled ? `انت عند المحطة ${st.current} من ${t.phases.length}.` : `${t.phases.length} محطة.`} المحطة اللي بعدها بتتفتح لما تعدي معيار الاجتياز.</p></div>
+    <div><h1>{t.title}: {enrolled ? `انت عند المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة`}</h1>
+      <p className="lede">المحطة اللي بعدها بتتفتح لما تعدي معيار الاجتياز.</p></div>
     <p className="meta-pills"><span className="pill">{t.phases.length} محطة</span><span className="pill pill--quiet">المدة: {t.duration} (تقدير)</span></p></div>
     {!detailed && <p className="flag" role="note"><b>المجال ده عناوين مراحل بس.</b> المنهج الأصلي كتب عنوان كل مرحلة و مشاريعه و معيار الإتقان، بس مفيش بنود مواضيع و لا شرح جواه. اللي هتعمله هنا: تتعلم من برة و تسجل تقدمك و درجاتك.</p>}
     {!enrolled && <form action={enroll}><input type="hidden" name="slug" value={t.slug} /><button className="btn">ابدأ المجال ده</button></form>}
