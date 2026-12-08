@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'طريقي في مسار التعلّم', description: 'لوحة متابعتك: المسار اللي مشترك فيه، المحطة الحالية، و نسبة إتمام كل مرحلة.' }
 import Link from 'next/link'
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'

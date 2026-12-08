@@ -44,6 +44,37 @@ jobs:
       - name: End to end
         timeout-minutes: 20
         run: npx playwright test
+  # Measurable UI quality, the same script a developer runs: labels, heading structure, overflow at
+  # 390/768/1280/1440, focus visibility, contrast, image dimensions, title and description length,
+  # lang and landmarks. It exits 1 on any violation, so the numbers cannot rot after today.
+  ui-quality:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: 'file:./prisma/dev.db'
+      SESSION_SECRET: 'ci-only-session-secret-that-is-long-enough'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Prisma client
+        run: npx prisma generate
+      - name: Database schema and content
+        run: |
+          npx prisma db push
+          npx tsx scripts/seed.ts
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npx next build
+      - name: Audit the rendered pages
+        run: |
+          npx next start -p 3100 &
+          sleep 8
+          node scripts/audit-ui.mjs
   # The 588 lessons that handoff/verify_part.mjs re-runs on a developer machine, now re-run here too,
   # one job per language so a single bad lesson names its language in the run list. A lesson whose
   # recorded output stops matching exits 1 and fails its job; nothing is downgraded to a warning.

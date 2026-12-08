@@ -7,7 +7,11 @@ import { Cairo, Noto_Naskh_Arabic } from 'next/font/google'
 // Cairo for headings and labels, Noto Naskh Arabic for long-form text.
 const cairo = Cairo({ subsets: ['arabic', 'latin'], weight: ['700', '800'], variable: '--font-cairo', display: 'swap' })
 const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], weight: ['400', '600'], variable: '--font-naskh', display: 'swap' })
-export const metadata: Metadata = { title: 'مسار', description: 'طريقك من أول سطر كود لأول شغل' }
+export const metadata: Metadata = {
+  // Every page sets its own title and description; this template puts the site name on all of them.
+  title: { default: 'مسار — تعلّم برمجة بمصادر رسمية', template: '%s | مسار' },
+  description: 'منصة تعلّم محلية: مسارات و مراحل، دروس بمخرجات متشغّلة فعلاً و مصادر رسمية، و اختبار تصحيحه على السيرفر.',
+}
 export default async function Root({ children }: { children: React.ReactNode }) {
   const u = await currentUser()
   return (<html lang="ar" dir="rtl" className={`${cairo.variable} ${naskh.variable}`}><body>

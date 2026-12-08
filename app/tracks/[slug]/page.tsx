@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'مسار التعلّم — المحطات', description: 'محطات المسار بالترتيب، اللي اتفتح و اللي لسه مقفول، و معيار الاجتياز بتاع كل محطة.' }
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'

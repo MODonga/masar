@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'اختبار المحطة', description: '20 سؤال من بنك المحطة، التصحيح على السيرفر، و الاجتياز 90% و أحسن محاولة هي اللي بتتحسب.' }
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'

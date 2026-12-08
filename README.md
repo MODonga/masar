@@ -78,6 +78,7 @@ npx playwright test  # 14 اختبار: رحلة المتعلم كاملة، ح�
 فيه workflowين، و الاتنين بيشتغلوا على كل push و PR:
 
 - `.github/workflows/ci.yml` — `npm ci` → `prisma generate` → lint → `tsc --noEmit` → `prisma db push` → seed → `vitest` → `next build` → `playwright test`، و بيرفع تقرير Playwright لو فشل حاجة.
+- job `ui-quality` في `ci.yml` — بيبني المشروع و يشغّل `scripts/audit-ui.mjs` على 8 صفحات: label لكل حقل، h1 واحد و ترتيب عناوين سليم، مفيش overflow على 390/768/1280/1440، focus ظاهر، contrast، أبعاد الصور، طول الـ title و الوصف، `lang` و landmarks. أي مخالفة بترجّع exit 1.
 - `.github/workflows/lessons.yml` — بيشغّل الدروس اللي محتاجة سيرفر حقيقي جوه GitHub Actions: Redis 8 و MongoDB 8.0 و Odoo 18 (على PostgreSQL 16) كـ service containers، و بيعيد تشغيل 23 درس (`scripts/verify-engines.mjs`) و يقارن المخرج المسجّل بالمخرج الجديد. أي اختلاف بيرجّع exit 1 فالـ job بيفشل، مش بيسجل بس.
 
 **حدود التحقق بالرقم:** الـ CI بيعيد تشغيل **23 درس من 611** (Redis و MongoDB و Odoo). الـ **588** الباقيين (php, js, ts, sql, python, bash, react, csharp) بيتحققوا محليًا بـ `handoff/verify_part.mjs` بس — مفيش job ليهم على GitHub لحد الآن. فمش صح يقال إن المنصة "متحققة بالكامل في CI".

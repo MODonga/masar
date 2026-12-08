@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'محطة — المواضيع و الدروس', description: 'مواضيع المحطة بمصادرها، دروس بمخرجات متشغّلة فعلاً، و قائمة تعلّم بيتابعها المتعلم.' }
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'

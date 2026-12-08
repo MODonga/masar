@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'المجالات المتاحة', description: '11 مجال تعلّم، كل مجال مراحل بمواضيعها و مصادرها الرسمية، و اختبار لكل محطة.' }
 import Link from 'next/link'
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'

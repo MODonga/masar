@@ -231,7 +231,9 @@ h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-h
 }
 
 /* Forms */
-form.stack { display: grid; gap: var(--s-4); max-width: 440px; margin-block: var(--s-4) }
+form.stack { display: grid; gap: var(--s-4); max-width: 440px; margin-block: var(--s-4); min-width: 0 }
+form.stack > * { min-width: 0 }
+input[type=text], input[type=email], input[type=password], input[type=url], input[type=number], select, textarea { width: 100%; min-width: 0; max-width: 100% }
 form.stack.wide { max-width: none }
 label { display: grid; gap: var(--s-2); font-size: 13px; font-weight: 500; color: var(--ink-2) }
 input[type=text], input[type=email], input[type=password], input[type=url], input[type=number] {
@@ -290,6 +292,7 @@ a.src { color: var(--pine); text-decoration: underline }
 .lesson summary:hover { color: var(--pine-deep) }
 .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-2); margin-block: var(--s-4) var(--s-2) }
 .exp { font-size: 15px; line-height: 1.75; white-space: pre-line; color: var(--ink) }
+pre.code > code, pre.out > code { display: block; min-width: 0 }
 pre.code, pre.out {
   direction: ltr; text-align: left; font-family: var(--font-mono); font-size: 13px; line-height: 1.7;
   background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-md);

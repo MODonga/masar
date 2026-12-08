@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+export const metadata: Metadata = { title: 'مصادر من الفيديوهات', description: 'مصادر و قوايم مراجعة متجمّعة من فيديوهات، كل واحدة بمصدرها و تاريخ التحقق منها.' }
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 export const dynamic = 'force-dynamic'
