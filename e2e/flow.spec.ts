@@ -168,7 +168,11 @@ test('phase 1 shows a lesson for every recorded lesson, with its real code and o
   const cards = page.locator('details.lesson')
   await expect(cards).toHaveCount(expected)
   const first = cards.first()
-  await first.locator('summary').click()
+  // The first card is open on load, so only click when it is closed; the assertions below still need
+  // the body rendered, which is what proves the code and output are really there.
+  if (!(await first.evaluate((d: HTMLDetailsElement) => d.open))) await first.locator('summary').click()
+  await expect(first.locator('summary')).toContainText('Programming Fundamentals')
+  await expect(first.locator('summary .chev')).toBeVisible()
   await expect(first.locator('pre.code')).toContainText('declare(strict_types=1)')
   await expect(first.locator('pre.out')).toContainText('total = 5')
   await expect(first.getByText('تعرف إنك فهمت لما')).toBeVisible()

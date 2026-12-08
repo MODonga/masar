@@ -28,6 +28,9 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const src = new Map(srcRows.map(s => [s.slug, s]))
   const lessonRows = await db.lesson.findMany({ where: { trackSlug: slug, phaseOrder: p.order } })
   const lessons = new Map(lessonRows.map(l => [l.key.split('/').slice(2).join(':'), l]))
+  // The first lesson opens by default. A closed card whose label was only a duration read as an empty
+  // box, so the page now shows one lesson open and the rest closed, and every card says what it is.
+  const firstLessonKey = groups.flatMap((g, gi) => g.items.map((_, ii) => `${gi}:${ii}`)).find(k => lessons.has(k)) ?? ''
   const items = groups.flatMap(g => g.items)
   const withSource = items.filter(i => i.source && src.has(i.source)).length
   return (<><p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
@@ -45,7 +48,9 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
               <span className="muted">{s.kind === "official-docs" || s.kind === "official-standard" ? "المصدر الرسمي:" : s.kind === "university-course" ? "مصدر جامعي:" : s.kind === "industry-practice" ? "مصدر ممارسة صناعية (مش معيار رسمي):" : "مصدر موثوق:"}</span> <bdi>{s.name}</bdi> <bdi className="src-date">{s.checkedAt.toISOString().slice(0, 10)}</bdi></a>
              : <span className="src">مفيش مصدر رسمي</span>}
           {(() => { const l = lessons.get(key); if (!l) return null; const pc: string[] = JSON.parse(l.passCheck)
-            return (<details className="lesson"><summary>الدرس ({l.estMinutes} دقيقة){l.status === 'draft' && <span className="draftnote"> اتنفذت على جهاز المؤلف، مش متحقق تلقائيًا</span>}</summary>
+            return (<details className="lesson" open={key === firstLessonKey}><summary>
+                <span className="lt">{l.topic}</span><span className="ld">({l.estMinutes} دقيقة)</span>
+                <span className="chev" aria-hidden="true" />{l.status === 'draft' && <span className="draftnote"> اتنفذت على جهاز المؤلف، مش متحقق تلقائيًا</span>}</summary>
               <p className="exp">{l.explanation}</p>
               <p className="lbl">المثال{l.lang === "sql" ? " (SQL)" : l.lang === "js" ? " (JavaScript)" : l.lang === "ts" ? " (TypeScript)" : l.lang === "python" ? " (Python)" : l.lang === "bash" ? " (Bash)" : l.lang === "react" ? " (React)" : l.lang === "csharp" ? " (C#)" : l.lang === "redis" ? " (Redis CLI)" : l.lang === "mongo" ? " (MongoDB Shell)" : " (PHP)"}:</p><pre className="code"><code>{l.code}</code></pre>
               <p className="lbl">المتوقع من التشغيل (شغّلناه فعلاً):</p><pre className="out">{l.expected}</pre>

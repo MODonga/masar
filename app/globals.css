@@ -288,7 +288,19 @@ a.src { color: var(--pine); text-decoration: underline }
   cursor: pointer; font-size: 14px; font-weight: 600; color: var(--pine);
   padding: var(--s-2) 0; min-height: 44px; display: flex; align-items: center; gap: var(--s-2);
 }
-.lesson summary::marker { color: var(--gold) }
+/* A chevron instead of the browser marker: display:flex removes the marker, and the chevron reads
+   the same in every browser and turns when the lesson opens. */
+.lesson summary { flex-wrap: wrap }
+.lesson summary .lt { min-width: 0; overflow-wrap: anywhere; color: var(--ink) }
+.lesson summary .ld { color: var(--ink-2); font-weight: 500 }
+.lesson summary .chev {
+  flex: none; margin-inline-start: auto; width: 8px; height: 8px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform var(--dur-state) var(--ease-state);
+}
+.lesson[open] > summary .chev { transform: rotate(-135deg) translate(-2px, -2px) }
+@media (prefers-reduced-motion: reduce) { .lesson summary .chev { transition: none } }
 .lesson summary:hover { color: var(--pine-deep) }
 .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-2); margin-block: var(--s-4) var(--s-2) }
 .exp { font-size: 15px; line-height: 1.75; white-space: pre-line; color: var(--ink) }
