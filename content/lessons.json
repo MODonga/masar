@@ -30334,6 +30334,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "ui-design/10/0/8",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Inline Bidirectional Markup",
+  "sourceSlug": "w3c-i18n-bidi",
+  "lang": "browser",
+  "explanation": "في نص عربي، الـ bdi بيعزل الجزء اللاتيني زي اسم مستخدم عشان ترتيبه ما يقلبش باقي السطر.\nالـ bdo بـ dir=\"ltr\" بيجبر الاتجاه، و ده مفيد لما الاسم لازم يظهر بالاتجاه اللي انت عايزه بالظبط.",
+  "code": "<!doctype html>\n<html><head><style>body { direction: rtl }</style></head><body>\n<p id=\"p1\">مستخدم <bdi>@user_123</bdi> كتب تعليق</p>\n<p id=\"p2\">مستخدم <bdo dir=\"ltr\">@user_123</bdo> كتب تعليق</p>\n<script>\nfor (const id of ['p1', 'p2']) {\n  const el = document.getElementById(id)\n  const inner = el.querySelector('bdi, bdo')\n  const cs = getComputedStyle(inner)\n  console.log(id, getComputedStyle(el).direction, cs.direction, cs.unicodeBidi)\n}\n</script></body></html>",
+  "exercise": "زوّد اسم تاني فيه أرقام و رموز جوه bdi و اتأكد إن ترتيب السطر ما اتغيّرش.",
+  "passCheck": [
+   "السطرين لسه بيطبعوا نفس الـ direction",
+   "الـ unicodeBidi للـ bdi لسه isolate"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "p1 rtl ltr isolate\np2 rtl ltr isolate-override\n"
+ },
+ {
   "key": "ui-design/10/0/9",
   "trackSlug": "ui-design",
   "phaseOrder": 10,
@@ -30429,6 +30448,25 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "ui-design/2/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 2,
+  "topic": "prefers-color-scheme in Design",
+  "sourceSlug": "mdn-color-scheme",
+  "lang": "browser",
+  "explanation": "الـ prefers-color-scheme بيخلي التصميم يتبدّل لوحده حسب إعداد النظام، مش زرار في الواجهة.\nالطريقة النضيفة إن الألوان تبقى custom properties، و الـ media query تغيّر قيمها بس.",
+  "code": "<!doctype html>\n<html><head><style>\n:root { --bg: #ffffff; --fg: #111111 }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: #111111; --fg: #eeeeee }\n}\nbody { background: var(--bg); color: var(--fg) }\n</style></head><body>\n<script>\nconst cs = getComputedStyle(document.body)\nconsole.log('dark:', matchMedia('(prefers-color-scheme: dark)').matches)\nconsole.log('light:', matchMedia('(prefers-color-scheme: light)').matches)\nconsole.log('bg:', cs.backgroundColor)\nconsole.log('fg:', cs.color)\n</script></body></html>",
+  "exercise": "خلي الـ media query تغيّر --bg لقيمة لون تانية و اتأكد إن الـ output بيوري اللون الجديد.",
+  "passCheck": [
+   "الـ output بيطبع اللون الجديد للـ background",
+   "الـ dark: لسه false في نفس المتصفح"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "dark: false\nlight: true\nbg: rgb(255, 255, 255)\nfg: rgb(17, 17, 17)\n"
+ },
+ {
   "key": "ui-design/2/0/7",
   "trackSlug": "ui-design",
   "phaseOrder": 2,
@@ -30503,6 +30541,63 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/3/0/2",
+  "trackSlug": "ui-design",
+  "phaseOrder": 3,
+  "topic": "Flexbox Layout",
+  "sourceSlug": "mdn-flexbox",
+  "lang": "browser",
+  "explanation": "الـ flex بيوزّع المساحة على عناصر سطر واحد، و flex: 1 1 0 بيخلي العناصر تتقاسم العرض بالتساوي.\nflex: 0 0 auto بيسيب العنصر على مقاسه الطبيعي، و ده اللي بيميّز زرار جنب محتوى مرن.",
+  "code": "<!doctype html>\n<html><head><style>\n.card { display: flex; gap: 12px; width: 600px }\n.card > span { flex: 1 1 0 }\n.card > button { flex: 0 0 auto }\n</style></head><body>\n<div class=\"card\"><span>A</span><span>B</span><button>Go</button></div>\n<script>\nconst card = document.querySelector('.card')\nconsole.log('display:', getComputedStyle(card).display)\nconsole.log('gap:', getComputedStyle(card).gap)\nfor (const k of card.children) {\n  const cs = getComputedStyle(k)\n  console.log(k.tagName, cs.flexGrow, cs.flexShrink, cs.flexBasis,\n    Math.round(k.getBoundingClientRect().width))\n}\n</script></body></html>",
+  "exercise": "غيّر الـ gap لـ 24px و شوف عرض العنصرين اتغيّر إزاي في الـ output.",
+  "passCheck": [
+   "عرض العنصرين قل لما الـ gap كبر",
+   "الزرار فضل بنفس العرض"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "display: flex\ngap: 12px\nSPAN 1 1 0px 271\nSPAN 1 1 0px 271\nBUTTON 0 0 auto 34\n"
+ },
+ {
+  "key": "ui-design/3/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 3,
+  "topic": "Grid Layout",
+  "sourceSlug": "mdn-grid",
+  "lang": "browser",
+  "explanation": "الـ grid بيحط العناصر على صفوف و أعمدة معرّفة، و repeat(3, 1fr) بيقسم العرض المتاح على 3 أعمدة متساوية.\ngrid-column: span 2 بيخلي العنصر ياخد عمودين، و ده اللي بيعمل إيقاع بصري في الكروت.",
+  "code": "<!doctype html>\n<html><head><style>\n.grid {\n  display: grid; grid-template-columns: repeat(3, 1fr);\n  gap: 8px; width: 900px\n}\n.grid .wide { grid-column: span 2 }\n</style></head><body>\n<div class=\"grid\"><div>A</div><div class=\"wide\">B</div>\n  <div>C</div><div>D</div></div>\n<script>\nconst g = document.querySelector('.grid')\nconst cs = getComputedStyle(g)\nconsole.log('display:', cs.display)\nconsole.log('columns:', cs.gridTemplateColumns)\nconsole.log('gap:', cs.gap)\nfor (const c of g.children) {\n  console.log(c.textContent, Math.round(c.getBoundingClientRect().width))\n}\n</script></body></html>",
+  "exercise": "خلي الـ .wide تاخد 3 أعمدة بدل 2 و شوف الأعمدة اللي في الـ output اتغيّرت إزاي.",
+  "passCheck": [
+   "الـ columns فضلت 3 قيم متساوية",
+   "عرض B اتغيّر"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "display: grid\ncolumns: 294.656px 294.672px 294.656px\ngap: 8px\nA 295\nB 597\nC 295\nD 295\n"
+ },
+ {
+  "key": "ui-design/3/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 3,
+  "topic": "Container Queries for Components",
+  "sourceSlug": "mdn-container",
+  "lang": "browser",
+  "explanation": "الـ container query بتخلّي الكومبوننت يتغيّر حسب عرض الحاوية بتاعته، مش عرض الشاشة.\ncontainer-type: inline-size هو اللي بيخلي الحاوية تتحسب، و ده اللي بيخلي الكارت يتبدّل جوه sidebar أو جوه صفحة كاملة.",
+  "code": "<!doctype html>\n<html><head><style>\n.wrap { container-type: inline-size }\n.card { display: grid; grid-template-columns: 1fr; gap: 4px }\n@container (min-width: 500px) {\n  .card { grid-template-columns: 2fr 1fr }\n}\n</style></head><body>\n<div class=\"wrap\" id=\"a\" style=\"width: 400px\">\n  <div class=\"card\"><span>title</span><span>meta</span></div>\n</div>\n<div class=\"wrap\" id=\"b\" style=\"width: 700px\">\n  <div class=\"card\"><span>title</span><span>meta</span></div>\n</div>\n<script>\nfor (const id of ['a', 'b']) {\n  const wrap = document.getElementById(id)\n  const cs = getComputedStyle(wrap.querySelector('.card'))\n  const w = Math.round(wrap.getBoundingClientRect().width)\n  console.log(id, w, cs.gridTemplateColumns)\n}\n</script></body></html>",
+  "exercise": "غيّر الشرط لـ 350px و شوف الكارت اللي جوه 400px بقى شكله إيه في الـ output.",
+  "passCheck": [
+   "الكارت بتاع a بقى عمودين",
+   "الكارت بتاع b فضل عمودين"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "a 400 400px\nb 700 464px 232px\n"
  },
  {
   "key": "ui-design/5/0/10",
@@ -31111,6 +31206,25 @@
   "estMinutes": 15,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/12/0/6",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Content Security Policy",
+  "sourceSlug": "mdn-csp",
+  "lang": "js",
+  "explanation": "الـ CSP بتتبعت كـ HTTP header، و كل directive فيها بتحدد منين نوع معين من الموارد يتحمّل.\ndefault-src بتحكم الأنواع اللي مالهاش directive، و img-src و script-src بيضيّقوا على نوع واحد.",
+  "code": "import { createServer } from 'node:http'\n\nconst policy = \"default-src 'self'; img-src 'self' data:; \" +\n  \"script-src 'self'\"\nconst server = createServer((req, res) => {\n  res.setHeader('content-security-policy', policy)\n  res.end('ok')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst { port } = server.address()\nconst res = await fetch('http://127.0.0.1:' + port + '/')\nconst csp = res.headers.get('content-security-policy')\nconst directives = csp.split(';').map((d) => d.trim())\nconsole.log(directives.length)\nconsole.log(directives[0])\nconsole.log(directives[1])\nserver.close()",
+  "expected": "3\ndefault-src 'self'\nimg-src 'self' data:\n",
+  "exercise": "ضيف connect-src بصلاحية self و اطبع عدد الـ directives من تاني.",
+  "passCheck": [
+   "العدد بقى 4",
+   "الـ default-src فضلت الأولى"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/12/0/7",
@@ -32684,6 +32798,25 @@
   "passCheck": [
    "من غيرها الـ child اتعمل له render كل مرة",
    "معها فضل 1"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/8",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "Suspense",
+  "sourceSlug": "react-suspense",
+  "lang": "react",
+  "explanation": "الـ Suspense بيحدد شكل الجزء اللي لسه بيتحمّل، بدل ما الصفحة تفضل فاضية أو ترمي error.\nلما البيانات توصل، React بيعيد الـ render و بيستبدل الـ fallback بالمحتوى الحقيقي.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, Suspense, use } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nlet done: (v: string) => void = () => {}\nconst p = new Promise<string>((r) => { done = r })\nfunction Profile() {\n  const name = use(p)\n  return <p>{name}</p>\n}\nawait act(async () => {\n  root.render(<Suspense fallback={<p>loading</p>}><Profile /></Suspense>)\n})\nconsole.log(el.innerHTML)\ndone('Mona')\nawait act(async () => { await p })\nconsole.log(el.innerHTML)",
+  "expected": "<p>loading</p>\n<p>Mona</p>\n",
+  "exercise": "غيّر نص الـ fallback و اطبع السطر الأول من تاني، و شوف المحتوى النهائي ما اتغيرش.",
+  "passCheck": [
+   "الـ fallback الجديد ظهر في السطر الأول",
+   "المحتوى النهائي زي ما هو"
   ],
   "estMinutes": 30,
   "status": "published",

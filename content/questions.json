@@ -65025,6 +65025,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "ui-design/10/0/8#q1",
+  "lessonKey": "ui-design/10/0/8",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "الـ bdi بيعمل إيه في نص عربي؟",
+  "options": [
+   "بيعزل النص اللاتيني عن اتجاه السطر",
+   "بيترجم النص",
+   "بيغيّر لون النص",
+   "بيخفي النص"
+  ],
+  "correctIndex": 0,
+  "why": "ده دوره."
+ },
+ {
+  "id": "ui-design/10/0/8#q2",
+  "lessonKey": "ui-design/10/0/8",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين bdi و bdo؟",
+  "options": [
+   "الـ bdo بيجبر اتجاه محدد بـ dir",
+   "مفيش فرق",
+   "الـ bdi بيجبر الاتجاه",
+   "الـ bdo بيعزل بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده الفرق."
+ },
+ {
+  "id": "ui-design/10/0/8#q3",
+  "lessonKey": "ui-design/10/0/8",
+  "phaseKey": "ui-design/10",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "p1 rtl ltr isolate",
+   "p1 rtl ltr isolate\np2 rtl ltr isolate-override",
+   "p1 rtl ltr isolate\np2 rtl ltr isolate-override (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
   "id": "ui-design/10/0/9#q1",
   "lessonKey": "ui-design/10/0/9",
   "phaseKey": "ui-design/10",
@@ -65250,6 +65295,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "ui-design/2/0/4#q1",
+  "lessonKey": "ui-design/2/0/4",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "الـ prefers-color-scheme بيتحكم فيه مين؟",
+  "options": [
+   "إعداد النظام أو المتصفح",
+   "ملف CSS تاني",
+   "الـ HTML attribute",
+   "الـ JS بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بياخد القرار."
+ },
+ {
+  "id": "ui-design/2/0/4#q2",
+  "lessonKey": "ui-design/2/0/4",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "ليه بنحط الألوان في custom properties؟",
+  "options": [
+   "عشان الـ media query تغيّر قيمها مرة واحدة",
+   "عشان الملف يبقى أصغر",
+   "عشان الـ JS يقراها",
+   "عشان الـ dark mode يشتغل من غير CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيخلي التبديل نضيف."
+ },
+ {
+  "id": "ui-design/2/0/4#q3",
+  "lessonKey": "ui-design/2/0/4",
+  "phaseKey": "ui-design/2",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "dark: false",
+   "dark: false\nlight: true\nbg: rgb(255, 255, 255)\nfg: rgb(17, 17, 17)",
+   "dark: false\nlight: true",
+   "dark: false\nlight: true\nbg: rgb(255, 255, 255)\nfg: rgb(17, 17, 17) (سطر زيادة)"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
   "id": "ui-design/2/0/7#q1",
   "lessonKey": "ui-design/2/0/7",
   "phaseKey": "ui-design/2",
@@ -65428,6 +65518,141 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/3/0/2#q1",
+  "lessonKey": "ui-design/3/0/2",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "flex: 1 1 0 بتخلي العنصر يعمل إيه؟",
+  "options": [
+   "يتقاسم المساحة الحرة بالتساوي",
+   "ياخد عرضه الطبيعي",
+   "يختفي",
+   "ينزل سطر جديد"
+  ],
+  "correctIndex": 0,
+  "why": "ده معنى الـ 0 في basis."
+ },
+ {
+  "id": "ui-design/3/0/2#q2",
+  "lessonKey": "ui-design/3/0/2",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "إمتى نستخدم flex: 0 0 auto؟",
+  "options": [
+   "لما العنصر يفضل على مقاسه زي زرار",
+   "لما نعايز العنصر يتمدد",
+   "لما نعايزه يلتف",
+   "لما نعايزه مخفي"
+  ],
+  "correctIndex": 0,
+  "why": "ده استخدامه."
+ },
+ {
+  "id": "ui-design/3/0/2#q3",
+  "lessonKey": "ui-design/3/0/2",
+  "phaseKey": "ui-design/3",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "display: flex",
+   "display: flex\ngap: 12px\nSPAN 1 1 0px 271\nSPAN 1 1 0px 271\nBUTTON 0 0 auto 34",
+   "display: flex\ngap: 12px",
+   "display: flex\ngap: 12px\nSPAN 1 1 0px 271\nSPAN 1 1 0px 271\nBUTTON 0 0 auto 34 (سطر زيادة)"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
+  "id": "ui-design/3/0/3#q1",
+  "lessonKey": "ui-design/3/0/3",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "repeat(3, 1fr) معناها إيه؟",
+  "options": [
+   "3 أعمدة متساوية العرض",
+   "3 صفوف متساوية",
+   "عمود واحد بـ 3 أجزاء",
+   "3 أعمدة بعرض المحتوى"
+  ],
+  "correctIndex": 0,
+  "why": "ده معناها."
+ },
+ {
+  "id": "ui-design/3/0/3#q2",
+  "lessonKey": "ui-design/3/0/3",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين grid و flex هنا؟",
+  "options": [
+   "الـ grid بيحط على أعمدة معرّفة مقدمًا",
+   "الـ flex أسرع",
+   "الـ grid مالوش gap",
+   "الـ flex مش بيشتغل مع الأزرار"
+  ],
+  "correctIndex": 0,
+  "why": "ده الفرق الأساسي."
+ },
+ {
+  "id": "ui-design/3/0/3#q3",
+  "lessonKey": "ui-design/3/0/3",
+  "phaseKey": "ui-design/3",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "display: grid",
+   "display: grid\ncolumns: 294.656px 294.672px 294.656px\ngap: 8px\nA 295\nB 597\nC 295\nD 295",
+   "display: grid\ncolumns: 294.656px 294.672px 294.656px",
+   "display: grid\ncolumns: 294.656px 294.672px 294.656px\ngap: 8px\nA 295\nB 597\nC 295\nD 295 (سطر زيادة)"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
+  "id": "ui-design/3/0/4#q1",
+  "lessonKey": "ui-design/3/0/4",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "الـ container query بتقيس إيه؟",
+  "options": [
+   "عرض الحاوية الأقرب",
+   "عرض الشاشة",
+   "ارتفاع العنصر",
+   "عرض الصفحة"
+  ],
+  "correctIndex": 0,
+  "why": "ده الفرق عن الـ media query."
+ },
+ {
+  "id": "ui-design/3/0/4#q2",
+  "lessonKey": "ui-design/3/0/4",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحط على الحاوية؟",
+  "options": [
+   "container-type: inline-size",
+   "display: flex",
+   "position: relative",
+   "overflow: hidden"
+  ],
+  "correctIndex": 0,
+  "why": "ده شرط الحساب."
+ },
+ {
+  "id": "ui-design/3/0/4#q3",
+  "lessonKey": "ui-design/3/0/4",
+  "phaseKey": "ui-design/3",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "a 400 400px",
+   "a 400 400px\nb 700 464px 232px",
+   "a 400 400px\nb 700 464px 232px (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
  },
  {
   "id": "ui-design/5/0/10#q1",
@@ -66865,6 +67090,51 @@
    "<p title=\"a&quot;b\"><b></b></p>",
    "<p title=\"a&quot;b\">&lt;b&gt;</p> ",
    "<p title=\"a&quot;b\">&lt;b&gt;</p>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/6#q1",
+  "lessonKey": "web/12/0/6",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "الـ CSP بتتبعت إزاي؟",
+  "options": [
+   "كـ meta tag بس",
+   "كـ HTTP header",
+   "داخل ملف JS",
+   "كـ cookie"
+  ],
+  "correctIndex": 1,
+  "why": "ده الأساس."
+ },
+ {
+  "id": "web/12/0/6#q2",
+  "lessonKey": "web/12/0/6",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "default-src بتعمل إيه؟",
+  "options": [
+   "الصور بس",
+   "السكربتات بس",
+   "بتحكم كل الأنواع اللي مالهاش directive",
+   "طلبات الـ fetch بس"
+  ],
+  "correctIndex": 2,
+  "why": "ده دورها."
+ },
+ {
+  "id": "web/12/0/6#q3",
+  "lessonKey": "web/12/0/6",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2",
+   "3",
+   "default-src 'self'",
+   "3\ndefault-src 'self'\nimg-src 'self' data:"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -70600,6 +70870,51 @@
    "1 <div><button>1</button><i>pick</i></div>",
    "1 <div><button>2</button><i>pick</i></div> ",
    "1 <div><button>2</button><i>pick</i></div>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/5/0/8#q1",
+  "lessonKey": "web/5/0/8",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "الـ Suspense بيعرض إيه طول التحميل؟",
+  "options": [
+   "الصفحة الفاضية",
+   "الـ fallback",
+   "error",
+   "آخر محتوى قديم"
+  ],
+  "correctIndex": 1,
+  "why": "ده دوره."
+ },
+ {
+  "id": "web/5/0/8#q2",
+  "lessonKey": "web/5/0/8",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "إمتى React بيعيد الـ render؟",
+  "options": [
+   "بعد ثانية",
+   "لما المستخدم يعمل refresh",
+   "لما الـ promise تتحل",
+   "مش بيعيدها"
+  ],
+  "correctIndex": 2,
+  "why": "ده سلوكه."
+ },
+ {
+  "id": "web/5/0/8#q3",
+  "lessonKey": "web/5/0/8",
+  "phaseKey": "web/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<p>loading</p>",
+   "<p>Mona</p>",
+   "<p>Mona</p>\n<p>loading</p>",
+   "<p>loading</p>\n<p>Mona</p>"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
