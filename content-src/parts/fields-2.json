@@ -5679,7 +5679,7 @@
     "اسم التطبيق مطبوع"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -5700,7 +5700,7 @@
     "المخطط مطبوع"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -5721,7 +5721,7 @@
     "is_cached قبل و بعد مطبوعة"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -5742,7 +5742,7 @@
     "المجموع صح لكل مدينة"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -8727,7 +8727,7 @@
     "بعد الحذف العدد صفر"
    ],
    "estMinutes": 40,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS XML-RPC API | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -8748,7 +8748,7 @@
     "مفاتيح الصف هي الحقول المطلوبة"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS XML-RPC API | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -8946,7 +8946,7 @@
     "اسم الجدول مطبوع بشرطة سفلية"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -8967,7 +8967,7 @@
     "نوع city مطبوع char"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -8988,7 +8988,7 @@
     "ترتيب _order مطبوع"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9009,7 +9009,7 @@
     "وجود res.partner في _inherit متأكد منه"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9030,7 +9030,7 @@
     "قيمة transient مطبوعة"
    ],
    "estMinutes": 25,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9051,7 +9051,7 @@
     "اسم الموديل المرتبط مطبوع"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9072,7 +9072,7 @@
     "قيمة store مطبوعة"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9093,7 +9093,7 @@
     "نوع الحقل مطبوع"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9114,7 +9114,7 @@
     "وجود onchange متأكد منه"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9135,7 +9135,7 @@
     "بعد write المدينة بقت Giza"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9156,7 +9156,7 @@
     "البحث اللي مفيش فيه نتايج بيرجع 0"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9177,7 +9177,7 @@
     "mapped بترجع قايمة فيها الاسم"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9198,7 +9198,7 @@
     "اللغة من الـ context مطبوعة"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9219,7 +9219,7 @@
     "اسم الموديل مطبوع"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9240,7 +9240,7 @@
     "بعد unlink الـ record مش موجود"
    ],
    "estMinutes": 35,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
@@ -9261,7 +9261,7 @@
     "الـ XML ID مطبوع"
    ],
    "estMinutes": 30,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
    "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
    "executedAt": "2026-12-06"
