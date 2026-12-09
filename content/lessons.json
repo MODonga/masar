@@ -29877,6 +29877,63 @@
   "expected": "orders#42\ninvalid\ncart#items/9\n"
  },
  {
+  "key": "ui-design/1/0/6",
+  "trackSlug": "ui-design",
+  "phaseOrder": 1,
+  "topic": "Accessibility Principles",
+  "sourceSlug": "wai-fundamentals",
+  "lang": "js",
+  "explanation": "كل عنصر تفاعلي لازم يكون له اسم يسمعه المستخدم اللي مش شايف الشاشة، و الاسم ده جزء من التصميم مش من الكود بس.\nالزرار اللي مالوش نص ولا aria-label بيظهر للقارئ من غير اسم، فالمستخدم بيخمّن وظيفته.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<button aria-label=\"close\">x</button>' +\n  '<button>Save</button><button></button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst btns = [...w.document.querySelectorAll('button')]\nconst names = btns.map((b) =>\n  (b.getAttribute('aria-label') || b.textContent || '').trim())\nconsole.log(JSON.stringify(names))\nconsole.log(names.filter((n) => !n).length)",
+  "expected": "[\"close\",\"Save\",\"\"]\n1\n",
+  "exercise": "ضيف aria-label للزرار التالت و اطبع عدد الأزرار من غير اسم تاني.",
+  "passCheck": [
+   "العدد بقى 0",
+   "أول اسمين ما اتغيروش"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/10/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Design Tokens Handoff",
+  "sourceSlug": "w3-dtcg",
+  "lang": "js",
+  "explanation": "الـ handoff النضيف بيبعت tokens بأسماء معناها واضح، مش قيم مبعثرة في الملفات.\nالمثال بيحوّل object tokens لـ CSS variables و بيتأكد إن الـ component بيقرا منها فعلاً.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst tokens = { '--color-bg': 'rgb(255, 255, 255)', '--space-2': '8px' }\nconst vars = Object.entries(tokens).map(([k, v]) => k + ':' + v).join(';')\nconst html = '<style>:root{' + vars + '}' +\n  '.card{background-color: var(--color-bg);padding: var(--space-2)}' +\n  '</style><div class=\"card\" id=\"c\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = w.getComputedStyle(w.document.getElementById('c'))\nconsole.log(vars)\nconsole.log(cs.backgroundColor, cs.padding)",
+  "expected": "--color-bg:rgb(255, 255, 255);--space-2:8px\nrgb(255, 255, 255) 8px\n",
+  "exercise": "ضيف token تالت --radius: 8px و استخدمه في border-radius، و اطبع القيمة المحسوبة.",
+  "passCheck": [
+   "الـ radius ظهر في الـ output",
+   "القيم القديمة زي ما هي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/10/0/7",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Structural Markup for RTL",
+  "sourceSlug": "w3c-i18n-rtl",
+  "lang": "js",
+  "explanation": "لو حطيت dir=\"rtl\" على html، النصوص و الـ logical properties بتتبع الاتجاه ده من غير ما تكرر القواعد.\nالمثال بيورّي إن padding-inline-start في صفحة RTL بقت padding-right فعلياً.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<html dir=\"rtl\"><style>' +\n  '.row{padding-inline-start:16px}' +\n  '</style><body><div class=\"row\" id=\"r\">A</div></body></html>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst cs = w.getComputedStyle(d.getElementById('r'))\nconsole.log(d.documentElement.dir, cs.paddingLeft, cs.paddingRight)",
+  "expected": "rtl 0px 16px\n",
+  "exercise": "غيّر الـ dir لـ ltr و اطبع القيمتين من تاني، و شوف الاتجاه اتقلب إزاي.",
+  "passCheck": [
+   "الـ paddingLeft بقى 16px",
+   "الـ paddingRight بقى 0px"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "ui-design/10/0/9",
   "trackSlug": "ui-design",
   "phaseOrder": 10,
@@ -30010,6 +30067,44 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "ui-design/2/0/9",
+  "trackSlug": "ui-design",
+  "phaseOrder": 2,
+  "topic": "The CSS Box Model for Designers",
+  "sourceSlug": "mdn-box-model",
+  "lang": "js",
+  "explanation": "الـ box بيتكوّن من content و padding و border و margin، و الـ computed style بيورّي كل جزء لوحده.\nالـ box-sizing: border-box بتخلي العرض شامل الـ padding و الـ border، فقياسات التصميم بتتحقق زي ما هي.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.card{padding:8px 12px;border:2px solid rgb(0,0,0);' +\n  'margin:4px;box-sizing:border-box}' +\n  '</style><div class=\"card\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = w.getComputedStyle(w.document.querySelector('.card'))\nconsole.log(cs.padding, cs.borderWidth, cs.margin, cs.boxSizing)",
+  "expected": "8px 12px 2px 4px border-box\n",
+  "exercise": "غيّر الـ box-sizing لـ content-box و اطبع القيمة الجديدة.",
+  "passCheck": [
+   "القيمة بقت content-box",
+   "الـ padding فضل 8px 12px"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/3/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 3,
+  "topic": "CSS Layout Overview for Designers",
+  "sourceSlug": "mdn-css-layout",
+  "lang": "js",
+  "explanation": "قبل ما ترسم الـ layout، حدد هل المحتوى بيمشي في صف ولا في عمود، لأن ده اللي بيحدد الـ display.\nالصف بيستخدم flex و العمود بيعتمد على block، و المسافة بتتكتب مرة واحدة على الأب مش على كل ابن.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.stack>*{display:block}.row{display:flex;gap:8px}' +\n  '</style><section class=\"row\"><div></div><div></div></section>' +\n  '<article class=\"stack\"><p></p><p></p></article>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst row = w.getComputedStyle(w.document.querySelector('.row'))\nconst ps = [...w.document.querySelectorAll('.stack p')]\nconsole.log(row.display, row.gap)\nconsole.log(ps.map((p) => w.getComputedStyle(p).display).join(' '))",
+  "expected": "flex 8px\nblock block\n",
+  "exercise": "غيّر الـ gap لـ 16px و اطبع القيمة الجديدة.",
+  "passCheck": [
+   "القيمة بقت 16px",
+   "الـ display فضل flex"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "ui-design/3/0/4",
   "trackSlug": "ui-design",
   "phaseOrder": 3,
@@ -30048,6 +30143,101 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "ui-design/6/0/2",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "CSS Transitions for Designers",
+  "sourceSlug": "mdn-transitions",
+  "lang": "js",
+  "explanation": "مدة الحركة جزء من اللغة البصرية: تفاعل سريع للضغط، و متوسط للألواح، و أطول لتغيير الصفحة.\nالـ tokens بتخلي المدد متسقة، و الـ easing بيحدد إحساس الحركة.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--fast:120ms;--base:240ms;--slow:400ms}' +\n  '.tap{transition:opacity var(--fast) ease-out}' +\n  '.panel{transition:transform var(--base) cubic-bezier(0.2, 0, 0, 1)}' +\n  '.page{transition:opacity var(--slow) linear}' +\n  '</style><button class=\"tap\"></button><div class=\"panel\"></div>' +\n  '<main class=\"page\"></main>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = (s) => w.getComputedStyle(w.document.querySelector(s))\nconsole.log(cs('.tap').transition)\nconsole.log(cs('.panel').transition)\nconsole.log(cs('.page').transition)",
+  "expected": "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)\nopacity 0.4s linear\n",
+  "exercise": "غيّر --base لـ 300ms و اطبع الـ transition بتاعة اللوح من تاني.",
+  "passCheck": [
+   "القيمة بقت 0.3s",
+   "الـ easing فضل زي ما هو"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/6/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "CSS Animations for Designers",
+  "sourceSlug": "mdn-animations",
+  "lang": "js",
+  "explanation": "الـ keyframes بتحوّل الحركة لسلسلة حالات واضحة، فالتصميم بيوصف البداية و النهاية و مش بيوصف الكود.\nالـ CSSOM بيخليك تقرا الحالات دي بالترتيب عشان تراجعها في الـ design review.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@keyframes enter{from{opacity:0;transform:translateY(8px)}' +\n  'to{opacity:1;transform:none}}' +\n  '.card{animation:enter 240ms ease-out}' +\n  '</style><div class=\"card\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst kf = [...sheet.cssRules].find((r) => r.name === 'enter')\nconst stops = [...kf.cssRules].map((k) => k.keyText + ' ' + k.style.opacity)\nconsole.log(stops.join(' | '))\nconsole.log(kf.cssRules[0].style.transform)",
+  "expected": "0% 0 | 100% 1\ntranslateY(8px)\n",
+  "exercise": "غيّر الـ translateY لـ 16px و اطبع القيمة الجديدة.",
+  "passCheck": [
+   "القيمة بقت translateY(16px)",
+   "عدد المحطات زي ما هو"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/6/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "Reduced Motion",
+  "sourceSlug": "mdn-reduced-motion",
+  "lang": "js",
+  "explanation": "الحركة جزء من التصميم، فلازم يكون فيه نسخة ساكنة منه لمن طلب تقليل الحركة في نظامه.\nبنكتب المدد كـ tokens، و قاعدة الـ prefers-reduced-motion بتلغيها كلها من مكان واحد.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--motion-fast:120ms;--motion-base:240ms}' +\n  '.btn{transition:opacity var(--motion-fast)}' +\n  '@media (prefers-reduced-motion: reduce){.btn{transition:none}}' +\n  '</style><button class=\"btn\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst q = [...sheet.cssRules].find((r) => r.conditionText)\nconsole.log(q.conditionText)\nconsole.log(q.cssRules[0].selectorText, q.cssRules[0].style.transition)\nconst btn = w.getComputedStyle(w.document.querySelector('.btn'))\nconsole.log(btn.transition)",
+  "expected": "(prefers-reduced-motion: reduce)\n.btn none\nopacity 0.12s\n",
+  "exercise": "غيّر --motion-fast لـ 80ms و اطبع الـ transition المحسوبة من تاني.",
+  "passCheck": [
+   "القيمة بقت 0.08s",
+   "قاعدة الـ reduced-motion فضلت زي ما هي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/6/0/5",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "Visible Focus",
+  "sourceSlug": "mdn-focus-visible",
+  "lang": "js",
+  "explanation": "المستخدم اللي بيتنقل بالكيبورد لازم يشوف هو واقف فين، فالتركيز لازم يبان مش يتشال.\nالـ outline-offset بتفصل الحد عن العنصر عشان يبان أوضح، و القاعدة بتشتغل مع :focus-visible.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.btn{outline:none}' +\n  '.btn:focus-visible{outline:3px solid rgb(0, 0, 255);' +\n  'outline-offset:2px}' +\n  '</style><button class=\"btn\" id=\"b\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst btn = d.getElementById('b')\nconst cs = () => w.getComputedStyle(btn)\nconsole.log(cs().outlineStyle, cs().outlineWidth)\nbtn.focus()\nconsole.log(cs().outlineStyle, cs().outlineWidth, cs().outlineOffset)",
+  "expected": "none 3px\nsolid 3px 2px\n",
+  "exercise": "غيّر الـ outline-offset لـ 4px و اطبع القيمة الجديدة بعد focus().",
+  "passCheck": [
+   "القيمة بقت 4px",
+   "الـ width فضل 3px"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/6/0/8",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "Feedback Patterns",
+  "sourceSlug": "hig-feedback",
+  "lang": "js",
+  "explanation": "التغذية الراجعة لازم تكون واضحة في كل حالة: مستني، شغال، خلص، أو فشل.\nالمثال بيربط كل حالة بـ data-state و بيقرا اللون اللي بيتغيّر معاها.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '[data-state=\"idle\"]{background-color:rgb(238, 238, 238)}' +\n  '[data-state=\"busy\"]{background-color:rgb(255, 235, 59)}' +\n  '[data-state=\"done\"]{background-color:rgb(76, 175, 80)}' +\n  '</style><button data-state=\"idle\" id=\"b\">Save</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst btn = w.document.getElementById('b')\nconst bg = () => w.getComputedStyle(btn).backgroundColor\nfor (const s of ['idle', 'busy', 'done']) {\n  btn.setAttribute('data-state', s)\n  console.log(s, bg())\n}",
+  "expected": "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)\ndone rgb(76, 175, 80)\n",
+  "exercise": "ضيف حالة error بلون أحمر و اطبع اللون الجديد.",
+  "passCheck": [
+   "الحالة الجديدة ظهرت في الـ output",
+   "الحالات القديمة زي ما هي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "ui-design/9/0/0",
   "trackSlug": "ui-design",
   "phaseOrder": 9,
@@ -30061,6 +30251,25 @@
   "passCheck": [
    "4.1.2 مش موجودة",
    "1.1.1 لسه موجودة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/9/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "Keyboard Accessible",
+  "sourceSlug": "wai-keyboard",
+  "lang": "js",
+  "explanation": "أي عنصر بيتعمل عليه click لازم يكون قابل للوصول بالكيبورد، و إلا المستخدم اللي مش بيستخدم الماوس مش هيوصله.\nالزرار الحقيقي بيرجّع tabIndex 0، و الـ div اللي شايل role=button من غير tabindex بيرجّع -1.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<button id=\"a\">Save</button>' +\n  '<div id=\"b\" role=\"button\">Edit</div>' +\n  '<div id=\"c\" tabindex=\"0\" role=\"button\">Delete</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst els = [...w.document.querySelectorAll('button,[role=button]')]\nfor (const el of els) {\n  console.log(el.id, el.tagName.toLowerCase(), el.tabIndex)\n}",
+  "expected": "a button 0\nb div -1\nc div 0\n",
+  "exercise": "ضيف tabindex=\"0\" للعنصر b و اطبع القيم من تاني، و شوف الـ -1 اختفت.",
+  "passCheck": [
+   "القيمة بقت 0 للعنصر b",
+   "الـ button فضل 0"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -30086,6 +30295,63 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "ui-design/9/0/2",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "Target Size Minimum",
+  "sourceSlug": "wai-target-size",
+  "lang": "js",
+  "explanation": "الحد الأدنى للهدف في WCAG 2.5.8 هو 24×24 CSS px، و ده قرار تصميم قبل ما يبقى كود.\nالزرار اللي ارتفاعه 16px بيبقى صغير على اللمس، و اللي 24px على الحد بالظبط.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.sm{padding:2px 6px;height:16px}' +\n  '.lg{padding:8px 16px;height:24px}' +\n  '</style><button class=\"sm\">A</button>' +\n  '<button class=\"lg\">B</button><button class=\"sm\">C</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst hs = [...w.document.querySelectorAll('button')]\n  .map((b) => w.getComputedStyle(b).height)\nconsole.log(hs.join(' '))\nconsole.log(hs.filter((h) => parseFloat(h) < 24).length)",
+  "expected": "16px 24px 16px\n2\n",
+  "exercise": "كبّر الزرار الصغير لـ 24px و اطبع عدد اللي تحت الحد تاني.",
+  "passCheck": [
+   "العدد بقى 0",
+   "الارتفاع 24px ظهر في الـ output"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/9/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "Reflow",
+  "sourceSlug": "wai-reflow",
+  "lang": "js",
+  "explanation": "الـ Reflow معناه إن المحتوى يترتب من جديد في عرض 320px من غير سكرول أفقي، فهو قرار تخطيط مش تفصيلة.\nالمثال بيقرا الـ breakpoints المكتوبة و بيتأكد إن فيه واحد بيغطي 320px.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@media (max-width: 768px){.nav{display:block}}' +\n  '@media (max-width: 320px){.nav{padding:4px}}' +\n  '</style><nav class=\"nav\"></nav>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText)\nconsole.log(conds.join(' | '))\nconsole.log(conds.some((c) => /320px/.test(c)) ? 'covered' : 'missing')",
+  "expected": "(max-width: 768px) | (max-width: 320px)\ncovered\n",
+  "exercise": "شيل قاعدة الـ 320px و اطبع النتيجة، و شوف التغطية بقت إيه.",
+  "passCheck": [
+   "النتيجة بقت missing",
+   "الـ 768px لسه موجود"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/9/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "Resize Text",
+  "sourceSlug": "wai-resize-text",
+  "lang": "js",
+  "explanation": "معيار 1.4.4 بيطلب إن النص يكبر لحد 200% من غير ما يفقد محتوى، و ده بيبدأ من إن المقاسات نسبية.\nالمقاسات بالـ rem بتكبر مع إعداد المتصفح، أما 18px بتفضل ثابتة مهما المستخدم غيّر حجم الخط.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.a{font-size:1rem}.b{font-size:1.5rem}.c{font-size:18px}' +\n  '</style><p class=\"a\">A</p><p class=\"b\">B</p><p class=\"c\">C</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst sizes = [...sheet.cssRules].map((r) => r.style.fontSize)\nconsole.log(sizes.join(' '))\nconst rem = sizes.filter((s) => s.endsWith('rem'))\nconsole.log(rem.join(' '))",
+  "expected": "1rem 1.5rem 18px\n1rem 1.5rem\n",
+  "exercise": "غيّر 18px لـ 1.125rem و اطبع المقاسات النسبية تاني، و شوف إيه اللي اتغير.",
+  "passCheck": [
+   "الـ 18px اختفت",
+   "كل المقاسات بقت rem"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "ui-design/9/0/5",
   "trackSlug": "ui-design",
   "phaseOrder": 9,
@@ -30099,6 +30365,44 @@
   "passCheck": [
    "aria-controls ظهر على الزرار",
    "الـ panel لسه بتفتح"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/9/0/6",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "ARIA Reference",
+  "sourceSlug": "mdn-aria",
+  "lang": "js",
+  "explanation": "الـ aria-labelledby بيربط اسم العنصر بنص موجود في الصفحة، و aria-describedby بيربط وصف إضافي.\nده بيخلي نص الواجهة هو نفسه الاسم اللي القارئ بيسمعه، من غير ما نكرره في مكانين.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<span id=\"lbl\">Delete file</span>' +\n  '<button aria-labelledby=\"lbl\" aria-describedby=\"hint\">X</button>' +\n  '<span id=\"hint\">Cannot be undone</span>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst btn = d.querySelector('button')\nconst label = d.getElementById(btn.getAttribute('aria-labelledby'))\nconst hint = d.getElementById(btn.getAttribute('aria-describedby'))\nconsole.log(btn.getAttribute('aria-labelledby'), label.textContent)\nconsole.log(hint.textContent)",
+  "expected": "lbl Delete file\nCannot be undone\n",
+  "exercise": "غيّر الـ aria-describedby لـ id مش موجود و اطبع القيمة، و شوف إيه اللي بيحصل.",
+  "passCheck": [
+   "الـ getElementById رجّع null",
+   "الاسم من labelledby لسه شغال"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/9/0/9",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "Images Tutorial",
+  "sourceSlug": "wai-images",
+  "lang": "js",
+  "explanation": "الصورة محتاجة alt يوصف معناها، و width و height بيمنعوا القفزة في التخطيط و الصورة لسه بتحمّل.\nالـ loading=\"lazy\" بيأجل تحميل الصور اللي برّه الشاشة، و ده قرار أداء مش تفصيلة.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<img src=\"a.png\" alt=\"Invoice\" width=\"320\" height=\"180\">' +\n  '<img src=\"b.png\" loading=\"lazy\" alt=\"\">'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst imgs = [...w.document.querySelectorAll('img')]\nfor (const img of imgs) {\n  const row = ['alt', 'width', 'height', 'loading']\n    .map((a) => img.getAttribute(a))\n  console.log(JSON.stringify(row))\n}",
+  "expected": "[\"Invoice\",\"320\",\"180\",null]\n[\"\",null,null,\"lazy\"]\n",
+  "exercise": "شيل الـ width و الـ height من الصورة الأولى و اطبع الصف من تاني، و شوف القيم بقت إيه.",
+  "passCheck": [
+   "القيم بقت null للاتنين",
+   "الـ alt فضل Invoice"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -30162,6 +30466,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "web/1/0/11",
+  "trackSlug": "web",
+  "phaseOrder": 1,
+  "topic": "Web Fonts",
+  "sourceSlug": "mdn-fonts",
+  "lang": "js",
+  "explanation": "الـ @font-face بتعرّف خط جديد باسم و مصدر، و الاسم ده هو اللي بتستخدمه في font-family.\nالـ font-display: swap بيخلي النص يظهر بخط بديل فوراً بدل ما يختفي لحد ما الخط يتحمّل.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@font-face{font-family:\"Inter\";src:url(/inter.woff2) format(\"woff2\");' +\n  'font-display:swap}' +\n  '</style><p style=\"font-family:Inter\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst face = [...sheet.cssRules].find((r) => r.style.fontFamily)\nconsole.log(face.style.fontFamily, face.style.fontDisplay)\nconsole.log(face.style.src)",
+  "expected": "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")\n",
+  "exercise": "غيّر الـ font-display لـ block و اطبع القيمة الجديدة.",
+  "passCheck": [
+   "القيمة بقت block",
+   "الاسم فضل Inter"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/1/0/12",
   "trackSlug": "web",
   "phaseOrder": 1,
@@ -30194,6 +30517,25 @@
   "passCheck": [
    "الـ RTL بقى فيه margin-left 12px",
    "الـ LTR بقى فيه margin-right 12px"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/1/0/14",
+  "trackSlug": "web",
+  "phaseOrder": 1,
+  "topic": "CSS Layout Overview",
+  "sourceSlug": "mdn-css-layout",
+  "lang": "js",
+  "explanation": "الـ display بيحدد طريقة مشاركة العنصر للمساحة: block بياخد سطر، inline بيمشي مع النص، و flex و grid بيوزّعوا الأبناء.\nnone بيشيل العنصر من التخطيط خالص، مش بيخفيه و يسيب مساحته.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.block{display:block}.inline{display:inline}' +\n  '.flex{display:flex}.grid{display:grid}.none{display:none}' +\n  '</style><div class=\"block\"></div><span class=\"inline\"></span>' +\n  '<div class=\"flex\"></div><div class=\"grid\"></div><div class=\"none\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst modes = [...w.document.querySelectorAll('div,span')]\n  .map((el) => w.getComputedStyle(el).display)\nconsole.log(modes.join(' '))\nconsole.log(modes.filter((m) => m === 'none').length)",
+  "expected": "block inline flex grid none\n1\n",
+  "exercise": "غيّر .none لـ display:contents و اطبع القيم من تاني.",
+  "passCheck": [
+   "الـ none اختفت من الـ output",
+   "عدد none بقى 0"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -30282,13 +30624,13 @@
   "topic": "The Cascade and Specificity",
   "sourceSlug": "mdn-cascade",
   "lang": "js",
-  "explanation": "الـ cascade بتحدد مين يكسب لما أكتر من قاعدة تنطبق على نفس العنصر، و الـ specificity بتدي وزن لكل نوع selector.\nالـ id أقوى من الـ class و الـ class أقوى من اسم الـ tag، فالأقوى هو اللي بيظهر في الـ computed style.",
-  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  'p{color:rgb(255,0,0)}' +\n  '.note{color:rgb(0,0,255)}' +\n  '#lead{color:rgb(0,128,0)}' +\n  '</style><p id=\"lead\" class=\"note\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst p = w.document.querySelector('p')\nconsole.log(w.getComputedStyle(p).color)",
-  "expected": "rgb(0, 128, 0)\n",
-  "exercise": "شيل الـ id من العنصر عشان قاعدة الـ class تكسب، و اطبع اللون الجديد.",
+  "explanation": "الـ cascade بتحدد مين يكسب لما أكتر من قاعدة تنطبق على نفس العنصر، و الـ !important بتطلّع القاعدة فوق كل الأوزان التانية.\nحتى الـ inline style مش بتغلبها، و ده اللي بيظهر في المثال.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  'p{color:rgb(255,0,0)!important}' +\n  '#lead{color:rgb(0,128,0)}' +\n  '</style><p id=\"lead\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst p = w.document.querySelector('p')\nconsole.log(w.getComputedStyle(p).color)\np.style.color = 'rgb(0, 0, 255)'\nconsole.log(w.getComputedStyle(p).color)",
+  "expected": "rgb(255, 0, 0)\nrgb(255, 0, 0)\n",
+  "exercise": "شيل !important من القاعدة و اطبع اللونين من تاني، و شوف مين كسب.",
   "passCheck": [
-   "الـ output بقى rgb(0, 0, 255)",
-   "مفيش id مطابق في الـ HTML"
+   "اللون الأول بقى rgb(0, 128, 0)",
+   "اللون التاني بقى rgb(0, 0, 255)"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -32448,13 +32790,13 @@
   "topic": "Media Queries",
   "sourceSlug": "mdn-media-queries",
   "lang": "js",
-  "explanation": "الـ media query بتخلي مجموعة قواعد تشتغل بس لو الشرط اتحقق، زي عرض الشاشة.\njsdom بيقرأ الشرط من الـ CSSOM و ما بينفّذوش؛ التنفيذ الحقيقي بيحصل في المتصفح.",
-  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@media (min-width: 768px){.row{display:grid}}' +\n  '@media (min-width: 1024px){.row{grid-template-columns:1fr 1fr}}' +\n  '</style><div class=\"row\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText)\nconsole.log(conds.join(' | '))",
-  "expected": "(min-width: 768px) | (min-width: 1024px)\n",
-  "exercise": "ضيف media query تالتة بـ min-width: 1280px و اطبع الشروط من تاني.",
+  "explanation": "الـ media query بتخلي مجموعة قواعد تشتغل بس لو الشرط اتحقق، و الـ jsdom بيعرض الصفحة على عرض 1024px افتراضي.\nفالقاعدة اللي بتطلب 768px بتشتغل، و اللي بتطلب 1440px لأ، و الـ padding المحسوب بيورّي الفرق.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.box{padding:0}' +\n  '@media (min-width: 768px){.box{padding:8px}}' +\n  '@media (min-width: 1440px){.box{padding:32px}}' +\n  '</style><div class=\"box\" id=\"b\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText).filter(Boolean)\nconsole.log(conds.join(' | '))\nconst cs = w.getComputedStyle(w.document.getElementById('b'))\nconsole.log(w.innerWidth, cs.padding)",
+  "expected": "(min-width: 768px) | (min-width: 1440px)\n1024 8px\n",
+  "exercise": "غيّر الـ 768px لـ 1200px و اطبع الـ padding من تاني، و شوف بقى كام.",
   "passCheck": [
-   "الشرط الجديد ظهر في الـ output",
-   "الشروط لسه مفصولة بـ |"
+   "الـ padding بقى 0px",
+   "الشروط لسه ظاهرة في الـ output"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -32480,6 +32822,44 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "web/9/0/14",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "prefers-color-scheme",
+  "sourceSlug": "mdn-color-scheme",
+  "lang": "js",
+  "explanation": "الـ prefers-color-scheme بتقرأ تفضيل النظام للوضع الغامق، و الـ tokens بتتبدل جواه.\nالـ jsdom بيقرأ الشرط و القيمة اللي جواه، و تطبيق الشرط نفسه بيحصل في المتصفح.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--bg: rgb(255, 255, 255)}' +\n  '@media (prefers-color-scheme: dark){:root{--bg: rgb(18, 18, 18)}}' +\n  '.app{background-color: var(--bg)}' +\n  '</style><div class=\"app\" id=\"a\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst q = [...sheet.cssRules].find((r) => r.conditionText)\nconsole.log(q.conditionText)\nconst inner = q.cssRules[0]\nconsole.log(inner.selectorText, inner.style.getPropertyValue('--bg'))\nconst app = w.getComputedStyle(w.document.getElementById('a'))\nconsole.log(app.backgroundColor)",
+  "expected": "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)\nrgb(255, 255, 255)\n",
+  "exercise": "غيّر اللون الغامق لـ rgb(24, 24, 24) و اطبع اللي جوه الشرط من تاني.",
+  "passCheck": [
+   "القيمة جوه الشرط بقت rgb(24, 24, 24)",
+   "اللون الفاتح فضل زي ما هو"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/9/0/15",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Focus Styles with :focus-visible",
+  "sourceSlug": "mdn-focus-visible",
+  "lang": "js",
+  "explanation": "الـ :focus-visible بتشتغل لما المتصفح يقرر إن التركيز لازم يبان، زي التنقل بالكيبورد.\nفي المثال بعد focus() العنصر بقى مطابق لـ :focus و :focus-visible، فقاعدة الـ outline بقت سارية.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.btn:focus-visible{outline:2px solid rgb(0, 0, 255)}' +\n  '</style><button class=\"btn\" id=\"b\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst btn = d.getElementById('b')\nconsole.log(d.querySelectorAll('.btn:focus-visible').length)\nbtn.focus()\nconsole.log(d.querySelectorAll('.btn:focus-visible').length)\nconsole.log(d.querySelectorAll('.btn:focus').length)",
+  "expected": "0\n1\n1\n",
+  "exercise": "شيل focus-visible من الـ selector و اطبع عدد المطابقات بعد focus()، و شوف الفرق.",
+  "passCheck": [
+   "العدد بقى 0",
+   "الـ :focus لسه بيطابق"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/9/0/16",
   "trackSlug": "web",
   "phaseOrder": 9,
@@ -32493,6 +32873,25 @@
   "passCheck": [
    "المدة بقت 0.4s",
    "الـ easing فضل زي ما هو"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/9/0/17",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "CSS Animations",
+  "sourceSlug": "mdn-animations",
+  "lang": "js",
+  "explanation": "الـ @keyframes بتعرّف محطات الحركة، و الـ animation بتربطها بعنصر بمدة و easing.\nالـ CSSOM بيخليك تقرا المحطات بالترتيب من غير ما تفتح الـ CSS كنص.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@keyframes fade{0%{opacity:0}100%{opacity:1}}' +\n  '.fade{animation:fade 300ms ease-in}' +\n  '</style><div class=\"fade\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst kf = [...sheet.cssRules].find((r) => r.name === 'fade')\nconsole.log(kf.name, kf.cssRules.length)\nconsole.log(kf.cssRules[0].keyText, kf.cssRules[0].style.opacity)\nconsole.log(kf.cssRules[1].keyText, kf.cssRules[1].style.opacity)",
+  "expected": "fade 2\n0% 0\n100% 1\n",
+  "exercise": "ضيف محطة 50% بـ opacity 0.5 و اطبع عدد المحطات الجديد.",
+  "passCheck": [
+   "العدد بقى 3",
+   "المحطة الجديدة ظهرت في الـ output"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -32552,6 +32951,63 @@
    "القيمة اللي فشلت لسه fail"
   ],
   "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/9/0/6",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Target Size Minimum",
+  "sourceSlug": "wai-target-size",
+  "lang": "js",
+  "explanation": "المعيار بيتكلم عن مساحة الهدف في الاتجاهين، فلو العرض أو الارتفاع أقل من 24px الهدف مش مطابق.\nالمثال بيفحص كل الأهداف مرة واحدة و بيطلّع اللي محتاج تكبير.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.sm{height:16px;width:40px}.lg{height:24px;width:40px}' +\n  '.icon{height:20px;width:20px}' +\n  '</style><button class=\"sm\"></button><button class=\"lg\"></button>' +\n  '<a class=\"icon\" href=\"#\"></a>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst targets = [...w.document.querySelectorAll('button,a')]\nconst bad = targets.filter((t) => {\n  const cs = w.getComputedStyle(t)\n  return parseFloat(cs.height) < 24 || parseFloat(cs.width) < 24\n})\nconsole.log(targets.length, bad.length)\nconsole.log(bad.map((t) => t.className).join(','))",
+  "expected": "3 2\nsm,icon\n",
+  "exercise": "كبّر الـ icon لـ 24×24 و اطبع عدد المخالفين تاني.",
+  "passCheck": [
+   "العدد بقى 1",
+   "الـ sm لسه مخالف"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/9/0/7",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Reflow",
+  "sourceSlug": "wai-reflow",
+  "lang": "js",
+  "explanation": "الـ Reflow بيتحقق عند عرض 320px، فأي عرض ثابت أكبر من كده بيكسر الصفحة و بيجيب سكرول أفقي.\nالمثال بيطلّع القواعد اللي فيها عرض ثابت أكبر من 320px عشان تتظبط.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.hero{width:960px}' +\n  '.card{max-width:100%}' +\n  '.table{min-width:600px}' +\n  '</style><div class=\"hero\"></div><div class=\"card\"></div>' +\n  '<div class=\"table\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst wide = []\nfor (const r of [...sheet.cssRules]) {\n  const v = r.style.width || r.style.minWidth\n  if (v && parseFloat(v) > 320) wide.push(r.selectorText.slice(1) + ' ' + v)\n}\nconsole.log(wide.join(', '))",
+  "expected": "hero 960px, table 600px\n",
+  "exercise": "غيّر .hero لـ max-width:100% و اطبع اللي فاضل من القواعد العريضة.",
+  "passCheck": [
+   "الـ hero اختفى من الـ output",
+   "الـ table لسه موجود"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/9/0/8",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Resize Text",
+  "sourceSlug": "wai-resize-text",
+  "lang": "js",
+  "explanation": "المعيار بيطلب إن النص يوصل 200% من غير فقد محتوى، فالمقاسات الثابتة بالـ px مش بتكبر مع إعداد المتصفح.\nالمثال بيحسب مقاس كل حجم بعد التكبير 200% على أساس إن 1rem = 16px.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.a{font-size:1rem}.b{font-size:1.5rem}.c{font-size:18px}' +\n  '</style><p class=\"a\">A</p><p class=\"b\">B</p><p class=\"c\">C</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst sizes = [...sheet.cssRules].map((r) => r.style.fontSize)\nconst fixed = sizes.filter((s) => s.endsWith('px'))\nconst scaled = sizes.filter((s) => s.endsWith('rem'))\n  .map((s) => parseFloat(s) * 16 * 2)\nconsole.log(sizes.join(' '))\nconsole.log(fixed.join(' '), scaled.join(' '))",
+  "expected": "1rem 1.5rem 18px\n18px 32 48\n",
+  "exercise": "غيّر 18px لـ 1.125rem و اطبع المقاسات من تاني، و شوف الـ fixed بقت إيه.",
+  "passCheck": [
+   "الـ fixed بقت فاضية",
+   "كل المقاسات بقت rem"
+  ],
+  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },

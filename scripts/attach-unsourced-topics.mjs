@@ -24,9 +24,17 @@ for (const l of lessons) {
   if (it.source !== l.sourceSlug) { it.source = l.sourceSlug; set++ }
 }
 fs.writeFileSync('content/backend.json', JSON.stringify(backend, null, 1) + '\n')
+// Only sources something actually cites: a curriculum topic or a lesson. Anything else in a part
+// file's source list is a candidate the agent fetched but did not use, and the registry stays clean.
+const used = new Set()
+for (const ph of backend) for (const g of ph.topics ?? []) for (const it of g.items ?? []) if (it.source) used.add(it.source)
+const fields = JSON.parse(fs.readFileSync('content/fields.json', 'utf8'))
+for (const f of fields) for (const e of f.phaseTopics ?? []) for (const g of e.topics ?? []) for (const it of g.items ?? []) if (it.source) used.add(it.source)
+for (const l of lessons) if (l.sourceSlug) used.add(l.sourceSlug)
 const sources = JSON.parse(fs.readFileSync('content/sources.json', 'utf8'))
 const bySlug = new Map(sources.map(s => [s.slug, s]))
 let added = 0
-for (const s of partSources) if (!bySlug.has(s.slug)) { bySlug.set(s.slug, s); added++ }
-fs.writeFileSync('content/sources.json', JSON.stringify([...bySlug.values()], null, 1) + '\n')
+for (const s of partSources) if (used.has(s.slug) && !bySlug.has(s.slug)) { bySlug.set(s.slug, s); added++ }
+const kept = [...bySlug.values()].filter(s => used.has(s.slug))
+fs.writeFileSync('content/sources.json', JSON.stringify(kept, null, 1) + '\n')
 console.log(`curriculum topics pointed at their lesson's source: ${set} | sources restored to the registry: ${added}`)

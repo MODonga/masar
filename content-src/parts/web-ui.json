@@ -6653,25 +6653,6 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "web/1/0/7",
-   "trackSlug": "web",
-   "phaseOrder": 1,
-   "topic": "The Cascade and Specificity",
-   "sourceSlug": "mdn-cascade",
-   "lang": "js",
-   "explanation": "الـ cascade بتحدد مين يكسب لما أكتر من قاعدة تنطبق على نفس العنصر، و الـ specificity بتدي وزن لكل نوع selector.\nالـ id أقوى من الـ class و الـ class أقوى من اسم الـ tag، فالأقوى هو اللي بيظهر في الـ computed style.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  'p{color:rgb(255,0,0)}' +\n  '.note{color:rgb(0,0,255)}' +\n  '#lead{color:rgb(0,128,0)}' +\n  '</style><p id=\"lead\" class=\"note\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst p = w.document.querySelector('p')\nconsole.log(w.getComputedStyle(p).color)",
-   "expected": "rgb(0, 128, 0)\n",
-   "exercise": "شيل الـ id من العنصر عشان قاعدة الـ class تكسب، و اطبع اللون الجديد.",
-   "passCheck": [
-    "الـ output بقى rgb(0, 0, 255)",
-    "مفيش id مطابق في الـ HTML"
-   ],
-   "estMinutes": 30,
-   "status": "published",
-   "checkedAt": "2026-12-09"
-  },
-  {
    "key": "web/1/0/9",
    "trackSlug": "web",
    "phaseOrder": 1,
@@ -6881,25 +6862,6 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "web/9/0/10",
-   "trackSlug": "web",
-   "phaseOrder": 9,
-   "topic": "Media Queries",
-   "sourceSlug": "mdn-media-queries",
-   "lang": "js",
-   "explanation": "الـ media query بتخلي مجموعة قواعد تشتغل بس لو الشرط اتحقق، زي عرض الشاشة.\njsdom بيقرأ الشرط من الـ CSSOM و ما بينفّذوش؛ التنفيذ الحقيقي بيحصل في المتصفح.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@media (min-width: 768px){.row{display:grid}}' +\n  '@media (min-width: 1024px){.row{grid-template-columns:1fr 1fr}}' +\n  '</style><div class=\"row\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText)\nconsole.log(conds.join(' | '))",
-   "expected": "(min-width: 768px) | (min-width: 1024px)\n",
-   "exercise": "ضيف media query تالتة بـ min-width: 1280px و اطبع الشروط من تاني.",
-   "passCheck": [
-    "الشرط الجديد ظهر في الـ output",
-    "الشروط لسه مفصولة بـ |"
-   ],
-   "estMinutes": 30,
-   "status": "published",
-   "checkedAt": "2026-12-09"
-  },
-  {
    "key": "web/9/0/13",
    "trackSlug": "web",
    "phaseOrder": 9,
@@ -6919,25 +6881,6 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "ui-design/3/0/4",
-   "trackSlug": "ui-design",
-   "phaseOrder": 3,
-   "topic": "Container Queries for Components",
-   "sourceSlug": "mdn-container",
-   "lang": "js",
-   "explanation": "الـ container query بتقيس عرض الحاوية نفسها مش الشاشة، فالـ component بيتكيّف حسب مكانه.\nالشرط بيحدد اسم الحاوية و العرض، و jsdom بيقراه من الـ CSSOM زي ما المتصفح بيحلله.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.card{container-type:inline-size;container-name:card}' +\n  '@container card (min-width: 400px){.inner{padding:16px}}' +\n  '</style><div class=\"card\"><div class=\"inner\"></div></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst rule = [...sheet.cssRules].find((r) => r.conditionText)\nconst inner = rule.cssRules[0]\nconsole.log(rule.conditionText)\nconsole.log(inner.selectorText, inner.style.padding)",
-   "expected": "card (min-width: 400px)\n.inner 16px\n",
-   "exercise": "غيّر اسم الحاوية من card لـ panel في القاعدة و في الشرط، و اطبع الشرط الجديد.",
-   "passCheck": [
-    "الشرط بقى panel",
-    "العرض فضل 400px"
-   ],
-   "estMinutes": 30,
-   "status": "published",
-   "checkedAt": "2026-12-09"
-  },
-  {
    "key": "web/8/0/6",
    "trackSlug": "web",
    "phaseOrder": 8,
@@ -6951,6 +6894,500 @@
    "passCheck": [
     "الـ action بقى عنوان الصفحة نفسه",
     "الـ method فضل post"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Focus Styles with :focus-visible",
+   "sourceSlug": "mdn-focus-visible",
+   "lang": "js",
+   "explanation": "الـ :focus-visible بتشتغل لما المتصفح يقرر إن التركيز لازم يبان، زي التنقل بالكيبورد.\nفي المثال بعد focus() العنصر بقى مطابق لـ :focus و :focus-visible، فقاعدة الـ outline بقت سارية.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.btn:focus-visible{outline:2px solid rgb(0, 0, 255)}' +\n  '</style><button class=\"btn\" id=\"b\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst btn = d.getElementById('b')\nconsole.log(d.querySelectorAll('.btn:focus-visible').length)\nbtn.focus()\nconsole.log(d.querySelectorAll('.btn:focus-visible').length)\nconsole.log(d.querySelectorAll('.btn:focus').length)",
+   "expected": "0\n1\n1\n",
+   "exercise": "شيل focus-visible من الـ selector و اطبع عدد المطابقات بعد focus()، و شوف الفرق.",
+   "passCheck": [
+    "العدد بقى 0",
+    "الـ :focus لسه بيطابق"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/17",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "CSS Animations",
+   "sourceSlug": "mdn-animations",
+   "lang": "js",
+   "explanation": "الـ @keyframes بتعرّف محطات الحركة، و الـ animation بتربطها بعنصر بمدة و easing.\nالـ CSSOM بيخليك تقرا المحطات بالترتيب من غير ما تفتح الـ CSS كنص.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@keyframes fade{0%{opacity:0}100%{opacity:1}}' +\n  '.fade{animation:fade 300ms ease-in}' +\n  '</style><div class=\"fade\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst kf = [...sheet.cssRules].find((r) => r.name === 'fade')\nconsole.log(kf.name, kf.cssRules.length)\nconsole.log(kf.cssRules[0].keyText, kf.cssRules[0].style.opacity)\nconsole.log(kf.cssRules[1].keyText, kf.cssRules[1].style.opacity)",
+   "expected": "fade 2\n0% 0\n100% 1\n",
+   "exercise": "ضيف محطة 50% بـ opacity 0.5 و اطبع عدد المحطات الجديد.",
+   "passCheck": [
+    "العدد بقى 3",
+    "المحطة الجديدة ظهرت في الـ output"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/2/0/9",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "The CSS Box Model for Designers",
+   "sourceSlug": "mdn-box-model",
+   "lang": "js",
+   "explanation": "الـ box بيتكوّن من content و padding و border و margin، و الـ computed style بيورّي كل جزء لوحده.\nالـ box-sizing: border-box بتخلي العرض شامل الـ padding و الـ border، فقياسات التصميم بتتحقق زي ما هي.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.card{padding:8px 12px;border:2px solid rgb(0,0,0);' +\n  'margin:4px;box-sizing:border-box}' +\n  '</style><div class=\"card\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = w.getComputedStyle(w.document.querySelector('.card'))\nconsole.log(cs.padding, cs.borderWidth, cs.margin, cs.boxSizing)",
+   "expected": "8px 12px 2px 4px border-box\n",
+   "exercise": "غيّر الـ box-sizing لـ content-box و اطبع القيمة الجديدة.",
+   "passCheck": [
+    "القيمة بقت content-box",
+    "الـ padding فضل 8px 12px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/1/0/6",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Accessibility Principles",
+   "sourceSlug": "wai-fundamentals",
+   "lang": "js",
+   "explanation": "كل عنصر تفاعلي لازم يكون له اسم يسمعه المستخدم اللي مش شايف الشاشة، و الاسم ده جزء من التصميم مش من الكود بس.\nالزرار اللي مالوش نص ولا aria-label بيظهر للقارئ من غير اسم، فالمستخدم بيخمّن وظيفته.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<button aria-label=\"close\">x</button>' +\n  '<button>Save</button><button></button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst btns = [...w.document.querySelectorAll('button')]\nconst names = btns.map((b) =>\n  (b.getAttribute('aria-label') || b.textContent || '').trim())\nconsole.log(JSON.stringify(names))\nconsole.log(names.filter((n) => !n).length)",
+   "expected": "[\"close\",\"Save\",\"\"]\n1\n",
+   "exercise": "ضيف aria-label للزرار التالت و اطبع عدد الأزرار من غير اسم تاني.",
+   "passCheck": [
+    "العدد بقى 0",
+    "أول اسمين ما اتغيروش"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Target Size Minimum",
+   "sourceSlug": "wai-target-size",
+   "lang": "js",
+   "explanation": "الحد الأدنى للهدف في WCAG 2.5.8 هو 24×24 CSS px، و ده قرار تصميم قبل ما يبقى كود.\nالزرار اللي ارتفاعه 16px بيبقى صغير على اللمس، و اللي 24px على الحد بالظبط.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.sm{padding:2px 6px;height:16px}' +\n  '.lg{padding:8px 16px;height:24px}' +\n  '</style><button class=\"sm\">A</button>' +\n  '<button class=\"lg\">B</button><button class=\"sm\">C</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst hs = [...w.document.querySelectorAll('button')]\n  .map((b) => w.getComputedStyle(b).height)\nconsole.log(hs.join(' '))\nconsole.log(hs.filter((h) => parseFloat(h) < 24).length)",
+   "expected": "16px 24px 16px\n2\n",
+   "exercise": "كبّر الزرار الصغير لـ 24px و اطبع عدد اللي تحت الحد تاني.",
+   "passCheck": [
+    "العدد بقى 0",
+    "الارتفاع 24px ظهر في الـ output"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/3",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Reflow",
+   "sourceSlug": "wai-reflow",
+   "lang": "js",
+   "explanation": "الـ Reflow معناه إن المحتوى يترتب من جديد في عرض 320px من غير سكرول أفقي، فهو قرار تخطيط مش تفصيلة.\nالمثال بيقرا الـ breakpoints المكتوبة و بيتأكد إن فيه واحد بيغطي 320px.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@media (max-width: 768px){.nav{display:block}}' +\n  '@media (max-width: 320px){.nav{padding:4px}}' +\n  '</style><nav class=\"nav\"></nav>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText)\nconsole.log(conds.join(' | '))\nconsole.log(conds.some((c) => /320px/.test(c)) ? 'covered' : 'missing')",
+   "expected": "(max-width: 768px) | (max-width: 320px)\ncovered\n",
+   "exercise": "شيل قاعدة الـ 320px و اطبع النتيجة، و شوف التغطية بقت إيه.",
+   "passCheck": [
+    "النتيجة بقت missing",
+    "الـ 768px لسه موجود"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Resize Text",
+   "sourceSlug": "wai-resize-text",
+   "lang": "js",
+   "explanation": "معيار 1.4.4 بيطلب إن النص يكبر لحد 200% من غير ما يفقد محتوى، و ده بيبدأ من إن المقاسات نسبية.\nالمقاسات بالـ rem بتكبر مع إعداد المتصفح، أما 18px بتفضل ثابتة مهما المستخدم غيّر حجم الخط.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.a{font-size:1rem}.b{font-size:1.5rem}.c{font-size:18px}' +\n  '</style><p class=\"a\">A</p><p class=\"b\">B</p><p class=\"c\">C</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst sizes = [...sheet.cssRules].map((r) => r.style.fontSize)\nconsole.log(sizes.join(' '))\nconst rem = sizes.filter((s) => s.endsWith('rem'))\nconsole.log(rem.join(' '))",
+   "expected": "1rem 1.5rem 18px\n1rem 1.5rem\n",
+   "exercise": "غيّر 18px لـ 1.125rem و اطبع المقاسات النسبية تاني، و شوف إيه اللي اتغير.",
+   "passCheck": [
+    "الـ 18px اختفت",
+    "كل المقاسات بقت rem"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/11",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "Web Fonts",
+   "sourceSlug": "mdn-fonts",
+   "lang": "js",
+   "explanation": "الـ @font-face بتعرّف خط جديد باسم و مصدر، و الاسم ده هو اللي بتستخدمه في font-family.\nالـ font-display: swap بيخلي النص يظهر بخط بديل فوراً بدل ما يختفي لحد ما الخط يتحمّل.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@font-face{font-family:\"Inter\";src:url(/inter.woff2) format(\"woff2\");' +\n  'font-display:swap}' +\n  '</style><p style=\"font-family:Inter\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst face = [...sheet.cssRules].find((r) => r.style.fontFamily)\nconsole.log(face.style.fontFamily, face.style.fontDisplay)\nconsole.log(face.style.src)",
+   "expected": "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")\n",
+   "exercise": "غيّر الـ font-display لـ block و اطبع القيمة الجديدة.",
+   "passCheck": [
+    "القيمة بقت block",
+    "الاسم فضل Inter"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/6/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "Reduced Motion",
+   "sourceSlug": "mdn-reduced-motion",
+   "lang": "js",
+   "explanation": "الحركة جزء من التصميم، فلازم يكون فيه نسخة ساكنة منه لمن طلب تقليل الحركة في نظامه.\nبنكتب المدد كـ tokens، و قاعدة الـ prefers-reduced-motion بتلغيها كلها من مكان واحد.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--motion-fast:120ms;--motion-base:240ms}' +\n  '.btn{transition:opacity var(--motion-fast)}' +\n  '@media (prefers-reduced-motion: reduce){.btn{transition:none}}' +\n  '</style><button class=\"btn\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst q = [...sheet.cssRules].find((r) => r.conditionText)\nconsole.log(q.conditionText)\nconsole.log(q.cssRules[0].selectorText, q.cssRules[0].style.transition)\nconst btn = w.getComputedStyle(w.document.querySelector('.btn'))\nconsole.log(btn.transition)",
+   "expected": "(prefers-reduced-motion: reduce)\n.btn none\nopacity 0.12s\n",
+   "exercise": "غيّر --motion-fast لـ 80ms و اطبع الـ transition المحسوبة من تاني.",
+   "passCheck": [
+    "القيمة بقت 0.08s",
+    "قاعدة الـ reduced-motion فضلت زي ما هي"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/6/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "Visible Focus",
+   "sourceSlug": "mdn-focus-visible",
+   "lang": "js",
+   "explanation": "المستخدم اللي بيتنقل بالكيبورد لازم يشوف هو واقف فين، فالتركيز لازم يبان مش يتشال.\nالـ outline-offset بتفصل الحد عن العنصر عشان يبان أوضح، و القاعدة بتشتغل مع :focus-visible.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.btn{outline:none}' +\n  '.btn:focus-visible{outline:3px solid rgb(0, 0, 255);' +\n  'outline-offset:2px}' +\n  '</style><button class=\"btn\" id=\"b\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst btn = d.getElementById('b')\nconst cs = () => w.getComputedStyle(btn)\nconsole.log(cs().outlineStyle, cs().outlineWidth)\nbtn.focus()\nconsole.log(cs().outlineStyle, cs().outlineWidth, cs().outlineOffset)",
+   "expected": "none 3px\nsolid 3px 2px\n",
+   "exercise": "غيّر الـ outline-offset لـ 4px و اطبع القيمة الجديدة بعد focus().",
+   "passCheck": [
+    "القيمة بقت 4px",
+    "الـ width فضل 3px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/10/0/7",
+   "trackSlug": "ui-design",
+   "phaseOrder": 10,
+   "topic": "Structural Markup for RTL",
+   "sourceSlug": "w3c-i18n-rtl",
+   "lang": "js",
+   "explanation": "لو حطيت dir=\"rtl\" على html، النصوص و الـ logical properties بتتبع الاتجاه ده من غير ما تكرر القواعد.\nالمثال بيورّي إن padding-inline-start في صفحة RTL بقت padding-right فعلياً.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<html dir=\"rtl\"><style>' +\n  '.row{padding-inline-start:16px}' +\n  '</style><body><div class=\"row\" id=\"r\">A</div></body></html>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst cs = w.getComputedStyle(d.getElementById('r'))\nconsole.log(d.documentElement.dir, cs.paddingLeft, cs.paddingRight)",
+   "expected": "rtl 0px 16px\n",
+   "exercise": "غيّر الـ dir لـ ltr و اطبع القيمتين من تاني، و شوف الاتجاه اتقلب إزاي.",
+   "passCheck": [
+    "الـ paddingLeft بقى 16px",
+    "الـ paddingRight بقى 0px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/6/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "CSS Transitions for Designers",
+   "sourceSlug": "mdn-transitions",
+   "lang": "js",
+   "explanation": "مدة الحركة جزء من اللغة البصرية: تفاعل سريع للضغط، و متوسط للألواح، و أطول لتغيير الصفحة.\nالـ tokens بتخلي المدد متسقة، و الـ easing بيحدد إحساس الحركة.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--fast:120ms;--base:240ms;--slow:400ms}' +\n  '.tap{transition:opacity var(--fast) ease-out}' +\n  '.panel{transition:transform var(--base) cubic-bezier(0.2, 0, 0, 1)}' +\n  '.page{transition:opacity var(--slow) linear}' +\n  '</style><button class=\"tap\"></button><div class=\"panel\"></div>' +\n  '<main class=\"page\"></main>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = (s) => w.getComputedStyle(w.document.querySelector(s))\nconsole.log(cs('.tap').transition)\nconsole.log(cs('.panel').transition)\nconsole.log(cs('.page').transition)",
+   "expected": "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)\nopacity 0.4s linear\n",
+   "exercise": "غيّر --base لـ 300ms و اطبع الـ transition بتاعة اللوح من تاني.",
+   "passCheck": [
+    "القيمة بقت 0.3s",
+    "الـ easing فضل زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/6/0/3",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "CSS Animations for Designers",
+   "sourceSlug": "mdn-animations",
+   "lang": "js",
+   "explanation": "الـ keyframes بتحوّل الحركة لسلسلة حالات واضحة، فالتصميم بيوصف البداية و النهاية و مش بيوصف الكود.\nالـ CSSOM بيخليك تقرا الحالات دي بالترتيب عشان تراجعها في الـ design review.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@keyframes enter{from{opacity:0;transform:translateY(8px)}' +\n  'to{opacity:1;transform:none}}' +\n  '.card{animation:enter 240ms ease-out}' +\n  '</style><div class=\"card\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst kf = [...sheet.cssRules].find((r) => r.name === 'enter')\nconst stops = [...kf.cssRules].map((k) => k.keyText + ' ' + k.style.opacity)\nconsole.log(stops.join(' | '))\nconsole.log(kf.cssRules[0].style.transform)",
+   "expected": "0% 0 | 100% 1\ntranslateY(8px)\n",
+   "exercise": "غيّر الـ translateY لـ 16px و اطبع القيمة الجديدة.",
+   "passCheck": [
+    "القيمة بقت translateY(16px)",
+    "عدد المحطات زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/14",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "prefers-color-scheme",
+   "sourceSlug": "mdn-color-scheme",
+   "lang": "js",
+   "explanation": "الـ prefers-color-scheme بتقرأ تفضيل النظام للوضع الغامق، و الـ tokens بتتبدل جواه.\nالـ jsdom بيقرأ الشرط و القيمة اللي جواه، و تطبيق الشرط نفسه بيحصل في المتصفح.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--bg: rgb(255, 255, 255)}' +\n  '@media (prefers-color-scheme: dark){:root{--bg: rgb(18, 18, 18)}}' +\n  '.app{background-color: var(--bg)}' +\n  '</style><div class=\"app\" id=\"a\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst q = [...sheet.cssRules].find((r) => r.conditionText)\nconsole.log(q.conditionText)\nconst inner = q.cssRules[0]\nconsole.log(inner.selectorText, inner.style.getPropertyValue('--bg'))\nconst app = w.getComputedStyle(w.document.getElementById('a'))\nconsole.log(app.backgroundColor)",
+   "expected": "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)\nrgb(255, 255, 255)\n",
+   "exercise": "غيّر اللون الغامق لـ rgb(24, 24, 24) و اطبع اللي جوه الشرط من تاني.",
+   "passCheck": [
+    "القيمة جوه الشرط بقت rgb(24, 24, 24)",
+    "اللون الفاتح فضل زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Target Size Minimum",
+   "sourceSlug": "wai-target-size",
+   "lang": "js",
+   "explanation": "المعيار بيتكلم عن مساحة الهدف في الاتجاهين، فلو العرض أو الارتفاع أقل من 24px الهدف مش مطابق.\nالمثال بيفحص كل الأهداف مرة واحدة و بيطلّع اللي محتاج تكبير.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.sm{height:16px;width:40px}.lg{height:24px;width:40px}' +\n  '.icon{height:20px;width:20px}' +\n  '</style><button class=\"sm\"></button><button class=\"lg\"></button>' +\n  '<a class=\"icon\" href=\"#\"></a>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst targets = [...w.document.querySelectorAll('button,a')]\nconst bad = targets.filter((t) => {\n  const cs = w.getComputedStyle(t)\n  return parseFloat(cs.height) < 24 || parseFloat(cs.width) < 24\n})\nconsole.log(targets.length, bad.length)\nconsole.log(bad.map((t) => t.className).join(','))",
+   "expected": "3 2\nsm,icon\n",
+   "exercise": "كبّر الـ icon لـ 24×24 و اطبع عدد المخالفين تاني.",
+   "passCheck": [
+    "العدد بقى 1",
+    "الـ sm لسه مخالف"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/7",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Reflow",
+   "sourceSlug": "wai-reflow",
+   "lang": "js",
+   "explanation": "الـ Reflow بيتحقق عند عرض 320px، فأي عرض ثابت أكبر من كده بيكسر الصفحة و بيجيب سكرول أفقي.\nالمثال بيطلّع القواعد اللي فيها عرض ثابت أكبر من 320px عشان تتظبط.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.hero{width:960px}' +\n  '.card{max-width:100%}' +\n  '.table{min-width:600px}' +\n  '</style><div class=\"hero\"></div><div class=\"card\"></div>' +\n  '<div class=\"table\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst wide = []\nfor (const r of [...sheet.cssRules]) {\n  const v = r.style.width || r.style.minWidth\n  if (v && parseFloat(v) > 320) wide.push(r.selectorText.slice(1) + ' ' + v)\n}\nconsole.log(wide.join(', '))",
+   "expected": "hero 960px, table 600px\n",
+   "exercise": "غيّر .hero لـ max-width:100% و اطبع اللي فاضل من القواعد العريضة.",
+   "passCheck": [
+    "الـ hero اختفى من الـ output",
+    "الـ table لسه موجود"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Resize Text",
+   "sourceSlug": "wai-resize-text",
+   "lang": "js",
+   "explanation": "المعيار بيطلب إن النص يوصل 200% من غير فقد محتوى، فالمقاسات الثابتة بالـ px مش بتكبر مع إعداد المتصفح.\nالمثال بيحسب مقاس كل حجم بعد التكبير 200% على أساس إن 1rem = 16px.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.a{font-size:1rem}.b{font-size:1.5rem}.c{font-size:18px}' +\n  '</style><p class=\"a\">A</p><p class=\"b\">B</p><p class=\"c\">C</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst sizes = [...sheet.cssRules].map((r) => r.style.fontSize)\nconst fixed = sizes.filter((s) => s.endsWith('px'))\nconst scaled = sizes.filter((s) => s.endsWith('rem'))\n  .map((s) => parseFloat(s) * 16 * 2)\nconsole.log(sizes.join(' '))\nconsole.log(fixed.join(' '), scaled.join(' '))",
+   "expected": "1rem 1.5rem 18px\n18px 32 48\n",
+   "exercise": "غيّر 18px لـ 1.125rem و اطبع المقاسات من تاني، و شوف الـ fixed بقت إيه.",
+   "passCheck": [
+    "الـ fixed بقت فاضية",
+    "كل المقاسات بقت rem"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/14",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "CSS Layout Overview",
+   "sourceSlug": "mdn-css-layout",
+   "lang": "js",
+   "explanation": "الـ display بيحدد طريقة مشاركة العنصر للمساحة: block بياخد سطر، inline بيمشي مع النص، و flex و grid بيوزّعوا الأبناء.\nnone بيشيل العنصر من التخطيط خالص، مش بيخفيه و يسيب مساحته.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.block{display:block}.inline{display:inline}' +\n  '.flex{display:flex}.grid{display:grid}.none{display:none}' +\n  '</style><div class=\"block\"></div><span class=\"inline\"></span>' +\n  '<div class=\"flex\"></div><div class=\"grid\"></div><div class=\"none\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst modes = [...w.document.querySelectorAll('div,span')]\n  .map((el) => w.getComputedStyle(el).display)\nconsole.log(modes.join(' '))\nconsole.log(modes.filter((m) => m === 'none').length)",
+   "expected": "block inline flex grid none\n1\n",
+   "exercise": "غيّر .none لـ display:contents و اطبع القيم من تاني.",
+   "passCheck": [
+    "الـ none اختفت من الـ output",
+    "عدد none بقى 0"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/3/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 3,
+   "topic": "CSS Layout Overview for Designers",
+   "sourceSlug": "mdn-css-layout",
+   "lang": "js",
+   "explanation": "قبل ما ترسم الـ layout، حدد هل المحتوى بيمشي في صف ولا في عمود، لأن ده اللي بيحدد الـ display.\nالصف بيستخدم flex و العمود بيعتمد على block، و المسافة بتتكتب مرة واحدة على الأب مش على كل ابن.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.stack>*{display:block}.row{display:flex;gap:8px}' +\n  '</style><section class=\"row\"><div></div><div></div></section>' +\n  '<article class=\"stack\"><p></p><p></p></article>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst row = w.getComputedStyle(w.document.querySelector('.row'))\nconst ps = [...w.document.querySelectorAll('.stack p')]\nconsole.log(row.display, row.gap)\nconsole.log(ps.map((p) => w.getComputedStyle(p).display).join(' '))",
+   "expected": "flex 8px\nblock block\n",
+   "exercise": "غيّر الـ gap لـ 16px و اطبع القيمة الجديدة.",
+   "passCheck": [
+    "القيمة بقت 16px",
+    "الـ display فضل flex"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/10/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 10,
+   "topic": "Design Tokens Handoff",
+   "sourceSlug": "w3-dtcg",
+   "lang": "js",
+   "explanation": "الـ handoff النضيف بيبعت tokens بأسماء معناها واضح، مش قيم مبعثرة في الملفات.\nالمثال بيحوّل object tokens لـ CSS variables و بيتأكد إن الـ component بيقرا منها فعلاً.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst tokens = { '--color-bg': 'rgb(255, 255, 255)', '--space-2': '8px' }\nconst vars = Object.entries(tokens).map(([k, v]) => k + ':' + v).join(';')\nconst html = '<style>:root{' + vars + '}' +\n  '.card{background-color: var(--color-bg);padding: var(--space-2)}' +\n  '</style><div class=\"card\" id=\"c\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = w.getComputedStyle(w.document.getElementById('c'))\nconsole.log(vars)\nconsole.log(cs.backgroundColor, cs.padding)",
+   "expected": "--color-bg:rgb(255, 255, 255);--space-2:8px\nrgb(255, 255, 255) 8px\n",
+   "exercise": "ضيف token تالت --radius: 8px و استخدمه في border-radius، و اطبع القيمة المحسوبة.",
+   "passCheck": [
+    "الـ radius ظهر في الـ output",
+    "القيم القديمة زي ما هي"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/6/0/8",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "Feedback Patterns",
+   "sourceSlug": "hig-feedback",
+   "lang": "js",
+   "explanation": "التغذية الراجعة لازم تكون واضحة في كل حالة: مستني، شغال، خلص، أو فشل.\nالمثال بيربط كل حالة بـ data-state و بيقرا اللون اللي بيتغيّر معاها.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '[data-state=\"idle\"]{background-color:rgb(238, 238, 238)}' +\n  '[data-state=\"busy\"]{background-color:rgb(255, 235, 59)}' +\n  '[data-state=\"done\"]{background-color:rgb(76, 175, 80)}' +\n  '</style><button data-state=\"idle\" id=\"b\">Save</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst btn = w.document.getElementById('b')\nconst bg = () => w.getComputedStyle(btn).backgroundColor\nfor (const s of ['idle', 'busy', 'done']) {\n  btn.setAttribute('data-state', s)\n  console.log(s, bg())\n}",
+   "expected": "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)\ndone rgb(76, 175, 80)\n",
+   "exercise": "ضيف حالة error بلون أحمر و اطبع اللون الجديد.",
+   "passCheck": [
+    "الحالة الجديدة ظهرت في الـ output",
+    "الحالات القديمة زي ما هي"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Media Queries",
+   "sourceSlug": "mdn-media-queries",
+   "lang": "js",
+   "explanation": "الـ media query بتخلي مجموعة قواعد تشتغل بس لو الشرط اتحقق، و الـ jsdom بيعرض الصفحة على عرض 1024px افتراضي.\nفالقاعدة اللي بتطلب 768px بتشتغل، و اللي بتطلب 1440px لأ، و الـ padding المحسوب بيورّي الفرق.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.box{padding:0}' +\n  '@media (min-width: 768px){.box{padding:8px}}' +\n  '@media (min-width: 1440px){.box{padding:32px}}' +\n  '</style><div class=\"box\" id=\"b\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText).filter(Boolean)\nconsole.log(conds.join(' | '))\nconst cs = w.getComputedStyle(w.document.getElementById('b'))\nconsole.log(w.innerWidth, cs.padding)",
+   "expected": "(min-width: 768px) | (min-width: 1440px)\n1024 8px\n",
+   "exercise": "غيّر الـ 768px لـ 1200px و اطبع الـ padding من تاني، و شوف بقى كام.",
+   "passCheck": [
+    "الـ padding بقى 0px",
+    "الشروط لسه ظاهرة في الـ output"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/7",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "The Cascade and Specificity",
+   "sourceSlug": "mdn-cascade",
+   "lang": "js",
+   "explanation": "الـ cascade بتحدد مين يكسب لما أكتر من قاعدة تنطبق على نفس العنصر، و الـ !important بتطلّع القاعدة فوق كل الأوزان التانية.\nحتى الـ inline style مش بتغلبها، و ده اللي بيظهر في المثال.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  'p{color:rgb(255,0,0)!important}' +\n  '#lead{color:rgb(0,128,0)}' +\n  '</style><p id=\"lead\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst p = w.document.querySelector('p')\nconsole.log(w.getComputedStyle(p).color)\np.style.color = 'rgb(0, 0, 255)'\nconsole.log(w.getComputedStyle(p).color)",
+   "expected": "rgb(255, 0, 0)\nrgb(255, 0, 0)\n",
+   "exercise": "شيل !important من القاعدة و اطبع اللونين من تاني، و شوف مين كسب.",
+   "passCheck": [
+    "اللون الأول بقى rgb(0, 128, 0)",
+    "اللون التاني بقى rgb(0, 0, 255)"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Keyboard Accessible",
+   "sourceSlug": "wai-keyboard",
+   "lang": "js",
+   "explanation": "أي عنصر بيتعمل عليه click لازم يكون قابل للوصول بالكيبورد، و إلا المستخدم اللي مش بيستخدم الماوس مش هيوصله.\nالزرار الحقيقي بيرجّع tabIndex 0، و الـ div اللي شايل role=button من غير tabindex بيرجّع -1.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<button id=\"a\">Save</button>' +\n  '<div id=\"b\" role=\"button\">Edit</div>' +\n  '<div id=\"c\" tabindex=\"0\" role=\"button\">Delete</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst els = [...w.document.querySelectorAll('button,[role=button]')]\nfor (const el of els) {\n  console.log(el.id, el.tagName.toLowerCase(), el.tabIndex)\n}",
+   "expected": "a button 0\nb div -1\nc div 0\n",
+   "exercise": "ضيف tabindex=\"0\" للعنصر b و اطبع القيم من تاني، و شوف الـ -1 اختفت.",
+   "passCheck": [
+    "القيمة بقت 0 للعنصر b",
+    "الـ button فضل 0"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/6",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "ARIA Reference",
+   "sourceSlug": "mdn-aria",
+   "lang": "js",
+   "explanation": "الـ aria-labelledby بيربط اسم العنصر بنص موجود في الصفحة، و aria-describedby بيربط وصف إضافي.\nده بيخلي نص الواجهة هو نفسه الاسم اللي القارئ بيسمعه، من غير ما نكرره في مكانين.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<span id=\"lbl\">Delete file</span>' +\n  '<button aria-labelledby=\"lbl\" aria-describedby=\"hint\">X</button>' +\n  '<span id=\"hint\">Cannot be undone</span>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst d = w.document\nconst btn = d.querySelector('button')\nconst label = d.getElementById(btn.getAttribute('aria-labelledby'))\nconst hint = d.getElementById(btn.getAttribute('aria-describedby'))\nconsole.log(btn.getAttribute('aria-labelledby'), label.textContent)\nconsole.log(hint.textContent)",
+   "expected": "lbl Delete file\nCannot be undone\n",
+   "exercise": "غيّر الـ aria-describedby لـ id مش موجود و اطبع القيمة، و شوف إيه اللي بيحصل.",
+   "passCheck": [
+    "الـ getElementById رجّع null",
+    "الاسم من labelledby لسه شغال"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/9",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Images Tutorial",
+   "sourceSlug": "wai-images",
+   "lang": "js",
+   "explanation": "الصورة محتاجة alt يوصف معناها، و width و height بيمنعوا القفزة في التخطيط و الصورة لسه بتحمّل.\nالـ loading=\"lazy\" بيأجل تحميل الصور اللي برّه الشاشة، و ده قرار أداء مش تفصيلة.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<img src=\"a.png\" alt=\"Invoice\" width=\"320\" height=\"180\">' +\n  '<img src=\"b.png\" loading=\"lazy\" alt=\"\">'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst imgs = [...w.document.querySelectorAll('img')]\nfor (const img of imgs) {\n  const row = ['alt', 'width', 'height', 'loading']\n    .map((a) => img.getAttribute(a))\n  console.log(JSON.stringify(row))\n}",
+   "expected": "[\"Invoice\",\"320\",\"180\",null]\n[\"\",null,null,\"lazy\"]\n",
+   "exercise": "شيل الـ width و الـ height من الصورة الأولى و اطبع الصف من تاني، و شوف القيم بقت إيه.",
+   "passCheck": [
+    "القيم بقت null للاتنين",
+    "الـ alt فضل Invoice"
    ],
    "estMinutes": 30,
    "status": "published",
@@ -9067,10 +9504,10 @@
    "options": [
     "<p>Mo</p>",
     "<p>E Mo</p>",
-    "<p>Mo E</p>",
-    "<p>Mo E</p>\n"
+    "<p>Mo E</p> ",
+    "<p>Mo E</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9292,10 +9729,10 @@
    "options": [
     "<p title=\"a\"b\"><b></p>",
     "<p title=\"a&quot;b\"><b></b></p>",
-    "<p title=\"a&quot;b\">&lt;b&gt;</p>",
-    "<p title=\"a&quot;b\">&lt;b&gt;</p>\n"
+    "<p title=\"a&quot;b\">&lt;b&gt;</p> ",
+    "<p title=\"a&quot;b\">&lt;b&gt;</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9337,10 +9774,10 @@
    "options": [
     "<p>2</p>",
     "<p>2</p><p></p>",
-    "<p>2</p><p>2</p>",
-    "<p>2</p><p>2</p>\n"
+    "<p>2</p><p>2</p> ",
+    "<p>2</p><p>2</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10192,10 +10629,10 @@
    "options": [
     "<ul><li>a</li></ul>",
     "<ul>a b</ul>",
-    "<ul><li>a</li><li>b</li></ul>",
-    "<ul><li>a</li><li>b</li></ul>\n"
+    "<ul><li>a</li><li>b</li></ul> ",
+    "<ul><li>a</li><li>b</li></ul>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10282,10 +10719,10 @@
    "options": [
     "<table><tbody></tbody></table>",
     "<table><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table>",
-    "<table><tbody><tr><td>a</td></tr></tbody></table>",
-    "<table><tbody><tr><td>a</td></tr></tbody></table>\n"
+    "<table><tbody><tr><td>a</td></tr></tbody></table> ",
+    "<table><tbody><tr><td>a</td></tr></tbody></table>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10327,10 +10764,10 @@
    "options": [
     "<button>1</button>",
     "<button>2</button>",
-    "<button>0</button>",
-    "<button>0</button>\n"
+    "<button>0</button> ",
+    "<button>0</button>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10372,10 +10809,10 @@
    "options": [
     "<p>2</p> 2",
     "<p>1</p> 3",
-    "<p>2</p> 3",
-    "<p>2</p> 3\n"
+    "<p>2</p> 3 ",
+    "<p>2</p> 3"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10417,10 +10854,10 @@
    "options": [
     "<p>3</p>",
     "<p>0</p>",
-    "<p>1</p>",
-    "<p>1</p>\n"
+    "<p>1</p> ",
+    "<p>1</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10462,10 +10899,10 @@
    "options": [
     "<p>1</p>",
     "<p>0</p>",
-    "<p>3</p>",
-    "<p>3</p>\n"
+    "<p>3</p> ",
+    "<p>3</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10507,10 +10944,10 @@
    "options": [
     "<p>a:1</p>",
     "<p>a:1</p>\n<p>a:2</p>",
-    "<p>a:2</p>",
-    "<p>a:2</p>\n"
+    "<p>a:2</p> ",
+    "<p>a:2</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10687,10 +11124,10 @@
    "options": [
     "5 string",
     "23 number",
-    "5 number",
-    "5 number\n"
+    "5 number ",
+    "5 number"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10732,10 +11169,10 @@
    "options": [
     "1 undefined true",
     "1 Mona false",
-    "1 Mona true",
-    "1 Mona true\n"
+    "1 Mona true ",
+    "1 Mona true"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10777,10 +11214,10 @@
    "options": [
     "1 Mona",
     "name id",
-    "Mona 1",
-    "Mona 1\n"
+    "Mona 1 ",
+    "Mona 1"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10822,10 +11259,10 @@
    "options": [
     "localhost 5432 host,port",
     "db 1 port",
-    "db 1 host,port",
-    "db 1 host,port\n"
+    "db 1 host,port ",
+    "db 1 host,port"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10867,10 +11304,10 @@
    "options": [
     "admin string",
     "roles number",
-    "admin number",
-    "admin number\n"
+    "admin number ",
+    "admin number"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10912,10 +11349,10 @@
    "options": [
     "a,b 12",
     "a 3",
-    "a,b 3",
-    "a,b 3\n"
+    "a,b 3 ",
+    "a,b 3"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10957,10 +11394,10 @@
    "options": [
     "no yes",
     "yes yes",
-    "yes no",
-    "yes no\n"
+    "yes no ",
+    "yes no"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11002,10 +11439,10 @@
    "options": [
     "btn-sm btn-sm",
     "btn lg",
-    "btn-sm BTN-SM",
-    "btn-sm BTN-SM\n"
+    "btn-sm BTN-SM ",
+    "btn-sm BTN-SM"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11047,10 +11484,10 @@
    "options": [
     "name,age id,name,age 2",
     "name id 1",
-    "name id,name 2",
-    "name id,name 2\n"
+    "name id,name 2 ",
+    "name id,name 2"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11182,10 +11619,10 @@
    "options": [
     "3 <div><button>2</button><i>fixed</i></div>",
     "1 <div><button>1</button><i>fixed</i></div>",
-    "1 <div><button>2</button><i>fixed</i></div>",
-    "1 <div><button>2</button><i>fixed</i></div>\n"
+    "1 <div><button>2</button><i>fixed</i></div> ",
+    "1 <div><button>2</button><i>fixed</i></div>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11227,10 +11664,10 @@
    "options": [
     "3 <div><button>2</button><i>pick</i></div>",
     "1 <div><button>1</button><i>pick</i></div>",
-    "1 <div><button>2</button><i>pick</i></div>",
-    "1 <div><button>2</button><i>pick</i></div>\n"
+    "1 <div><button>2</button><i>pick</i></div> ",
+    "1 <div><button>2</button><i>pick</i></div>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11362,10 +11799,10 @@
    "options": [
     "2 2",
     "1 1",
-    "1 2",
-    "1 2\n"
+    "1 2 ",
+    "1 2"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11407,10 +11844,10 @@
    "options": [
     "app:update",
     "mount:app",
-    "app:mount",
-    "app:mount\n"
+    "app:mount ",
+    "app:mount"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11587,10 +12024,10 @@
    "options": [
     "<div><button>+</button><button>-</button><p>0</p></div>",
     "<p>1</p>",
-    "<div><button>+</button><button>-</button><p>1</p></div>",
-    "<div><button>+</button><button>-</button><p>1</p></div>\n"
+    "<div><button>+</button><button>-</button><p>1</p></div> ",
+    "<div><button>+</button><button>-</button><p>1</p></div>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11677,10 +12114,10 @@
    "options": [
     "0",
     "undefined",
-    "!",
-    "!\n"
+    "! ",
+    "!"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11767,10 +12204,10 @@
    "options": [
     "fail",
     "1",
-    "pass",
-    "pass\n"
+    "pass ",
+    "pass"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11812,10 +12249,10 @@
    "options": [
     "1 2 object",
     "x f function",
-    "1 2 function",
-    "1 2 function\n"
+    "1 2 function ",
+    "1 2 function"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11902,10 +12339,10 @@
    "options": [
     "200 200 max-age=60",
     "304 304 max-age=60",
-    "200 304 max-age=60",
-    "200 304 max-age=60\n"
+    "200 304 max-age=60 ",
+    "200 304 max-age=60"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11992,10 +12429,10 @@
    "options": [
     "<div role=\"button\" tabindex=\"0\">none</div>",
     "<div>Enter</div>",
-    "<div role=\"button\" tabindex=\"0\">Enter</div>",
-    "<div role=\"button\" tabindex=\"0\">Enter</div>\n"
+    "<div role=\"button\" tabindex=\"0\">Enter</div> ",
+    "<div role=\"button\" tabindex=\"0\">Enter</div>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12082,10 +12519,10 @@
    "options": [
     "{color.base} color",
     "#111111 {color.base}",
-    "#111111 color",
-    "#111111 color\n"
+    "#111111 color ",
+    "#111111 color"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12127,10 +12564,10 @@
    "options": [
     "3 8 2 rgb(3 8 2)",
     "59 130 246 #3b82f6",
-    "59 130 246 rgb(59 130 246)",
-    "59 130 246 rgb(59 130 246)\n"
+    "59 130 246 rgb(59 130 246) ",
+    "59 130 246 rgb(59 130 246)"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12352,10 +12789,10 @@
    "options": [
     "1.1.1 alt",
     "4.1.2 label",
-    "1.1.1 alt, 4.1.2 label",
-    "1.1.1 alt, 4.1.2 label\n"
+    "1.1.1 alt, 4.1.2 label ",
+    "1.1.1 alt, 4.1.2 label"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12397,10 +12834,10 @@
    "options": [
     "<p>loading</p>",
     "<P>MONA</P>",
-    "<p>Mona</p>",
-    "<p>Mona</p>\n"
+    "<p>Mona</p> ",
+    "<p>Mona</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12442,10 +12879,10 @@
    "options": [
     "<p>wait</p>",
     "<P>LOADED</P>",
-    "<p>Loaded</p>",
-    "<p>Loaded</p>\n"
+    "<p>Loaded</p> ",
+    "<p>Loaded</p>"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12532,10 +12969,10 @@
    "options": [
     "city=Cairo",
     "24",
-    "city=Cairo&age=24",
-    "city=Cairo&age=24\n"
+    "city=Cairo&age=24 ",
+    "city=Cairo&age=24"
    ],
-   "correctIndex": 2,
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12624,51 +13061,6 @@
     "skips 1",
     "levels 1,2,3",
     "levels 1,3\nskips 1"
-   ],
-   "correctIndex": 3,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
-  },
-  {
-   "id": "web/1/0/7#q1",
-   "lessonKey": "web/1/0/7",
-   "phaseKey": "web/1",
-   "kind": "concept",
-   "prompt": "إيه أقوى selector في التلاتة؟",
-   "options": [
-    "اسم الـ tag",
-    "الـ id",
-    "الـ class",
-    "الـ universal selector"
-   ],
-   "correctIndex": 1,
-   "why": "الـ id أقوى وزن."
-  },
-  {
-   "id": "web/1/0/7#q2",
-   "lessonKey": "web/1/0/7",
-   "phaseKey": "web/1",
-   "kind": "concept",
-   "prompt": "الـ computed style بيعرض إيه؟",
-   "options": [
-    "كل القواعد اللي بتنطبق",
-    "آخر قاعدة في الملف",
-    "القيمة اللي كسبت بعد الـ cascade",
-    "القيمة الافتراضية"
-   ],
-   "correctIndex": 2,
-   "why": "ده اللي بيحدد الشكل النهائي."
-  },
-  {
-   "id": "web/1/0/7#q3",
-   "lessonKey": "web/1/0/7",
-   "phaseKey": "web/1",
-   "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "rgb(255, 0, 0)",
-    "rgb(0, 0, 255)",
-    "rgb(0,128,0)",
-    "rgb(0, 128, 0)"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -13169,51 +13561,6 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "web/9/0/10#q1",
-   "lessonKey": "web/9/0/10",
-   "phaseKey": "web/9",
-   "kind": "concept",
-   "prompt": "الـ media query بتخلي القواعد تشتغل إمتى؟",
-   "options": [
-    "دايماً",
-    "لما الشرط يتحقق",
-    "لما الـ class موجود بس",
-    "بعد التحميل"
-   ],
-   "correctIndex": 1,
-   "why": "ده معناها."
-  },
-  {
-   "id": "web/9/0/10#q2",
-   "lessonKey": "web/9/0/10",
-   "phaseKey": "web/9",
-   "kind": "concept",
-   "prompt": "min-width: 768px معناها إيه؟",
-   "options": [
-    "768 أو أضيق",
-    "بالظبط 768",
-    "الشاشة 768 أو أوسع",
-    "أكبر من 768 بس"
-   ],
-   "correctIndex": 2,
-   "why": "الـ min شامل."
-  },
-  {
-   "id": "web/9/0/10#q3",
-   "lessonKey": "web/9/0/10",
-   "phaseKey": "web/9",
-   "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "(min-width: 768px)",
-    "(min-width: 1024px) | (min-width: 1280px)",
-    "(min-width: 768px) | (min-width: 1024px)",
-    "(min-width: 768px) | (min-width: 1024px)\n"
-   ],
-   "correctIndex": 2,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
-  },
-  {
    "id": "web/9/0/13#q1",
    "lessonKey": "web/9/0/13",
    "phaseKey": "web/9",
@@ -13259,51 +13606,6 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "ui-design/3/0/4#q1",
-   "lessonKey": "ui-design/3/0/4",
-   "phaseKey": "ui-design/3",
-   "kind": "concept",
-   "prompt": "الـ container query بتقيس إيه؟",
-   "options": [
-    "عرض الشاشة",
-    "عرض الحاوية",
-    "ارتفاع الشاشة",
-    "حجم الخط"
-   ],
-   "correctIndex": 1,
-   "why": "ده الفرق عن media query."
-  },
-  {
-   "id": "ui-design/3/0/4#q2",
-   "lessonKey": "ui-design/3/0/4",
-   "phaseKey": "ui-design/3",
-   "kind": "concept",
-   "prompt": "ليه ده مفيد للـ components؟",
-   "options": [
-    "بيقلل حجم الـ CSS",
-    "بيشتغل في المتصفحات القديمة",
-    "الـ component بيتكيّف حسب مكانه",
-    "بيغني عن الـ flexbox"
-   ],
-   "correctIndex": 2,
-   "why": "ده الهدف."
-  },
-  {
-   "id": "ui-design/3/0/4#q3",
-   "lessonKey": "ui-design/3/0/4",
-   "phaseKey": "ui-design/3",
-   "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "card (min-width: 400px)",
-    "(min-width: 400px)",
-    "panel (min-width: 400px)",
-    "card (min-width: 400px)\n.inner 16px"
-   ],
-   "correctIndex": 3,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
-  },
-  {
    "id": "web/8/0/6#q1",
    "lessonKey": "web/8/0/6",
    "phaseKey": "web/8",
@@ -13344,6 +13646,1176 @@
     "/submit post",
     "https://example.com/cart post",
     "https://example.com/submit post /submit"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/15#q1",
+   "lessonKey": "web/9/0/15",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ :focus-visible بتفرق عن :focus إزاي؟",
+   "options": [
+    "بتشتغل مع الماوس بس",
+    "بتشتغل لما التركيز محتاج يبان",
+    "مفيش فرق بينهم",
+    "بتشتغل على input بس"
+   ],
+   "correctIndex": 1,
+   "why": "ده الفرق."
+  },
+  {
+   "id": "web/9/0/15#q2",
+   "lessonKey": "web/9/0/15",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "ليه ما نشيلش الـ outline خالص؟",
+   "options": [
+    "بيبطأ الصفحة",
+    "بيغيّر اللون",
+    "المستخدم محتاج يشوف مكان التركيز",
+    "مش مدعوم في المتصفحات"
+   ],
+   "correctIndex": 2,
+   "why": "ده شرط أساسي للوصول."
+  },
+  {
+   "id": "web/9/0/15#q3",
+   "lessonKey": "web/9/0/15",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "0\n1\n1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/17#q1",
+   "lessonKey": "web/9/0/17",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ @keyframes بتعرّف إيه؟",
+   "options": [
+    "مدة الحركة بس",
+    "محطات الحركة و القيم في كل محطة",
+    "الـ easing بس",
+    "لون العنصر"
+   ],
+   "correctIndex": 1,
+   "why": "ده دورها."
+  },
+  {
+   "id": "web/9/0/17#q2",
+   "lessonKey": "web/9/0/17",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "مين بيربط الـ keyframes بالعنصر؟",
+   "options": [
+    "خاصية transition",
+    "خاصية transform",
+    "خاصية animation",
+    "خاصية opacity"
+   ],
+   "correctIndex": 2,
+   "why": "ده الربط."
+  },
+  {
+   "id": "web/9/0/17#q3",
+   "lessonKey": "web/9/0/17",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "fade 2",
+    "fade 3",
+    "0% 0",
+    "fade 2\n0% 0\n100% 1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/2/0/9#q1",
+   "lessonKey": "ui-design/2/0/9",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "الـ border-box بتخلي العرض شامل إيه؟",
+   "options": [
+    "الـ margin بس",
+    "الـ padding و الـ border",
+    "مفيش حاجة",
+    "الـ outline"
+   ],
+   "correctIndex": 1,
+   "why": "ده تعريفها."
+  },
+  {
+   "id": "ui-design/2/0/9#q2",
+   "lessonKey": "ui-design/2/0/9",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "الـ margin بتدخل في حجم العنصر؟",
+   "options": [
+    "أيوه جوه العرض",
+    "أيوه مع الـ padding",
+    "لأ، هي مسافة برّه العنصر",
+    "بس في RTL"
+   ],
+   "correctIndex": 2,
+   "why": "الـ margin برّه."
+  },
+  {
+   "id": "ui-design/2/0/9#q3",
+   "lessonKey": "ui-design/2/0/9",
+   "phaseKey": "ui-design/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "8px 12px 2px 4px border-box ",
+    "8px 12px 2px 4px content-box",
+    "8px 12px 2px 4px",
+    "8px 12px 2px 4px border-box"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/1/0/6#q1",
+   "lessonKey": "ui-design/1/0/6",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "إيه اللي يعتبر اسم للزرار؟",
+   "options": [
+    "لونه",
+    "النص اللي جواه أو aria-label",
+    "حجمه",
+    "مكانه في الصفحة"
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي بيتقرأ."
+  },
+  {
+   "id": "ui-design/1/0/6#q2",
+   "lessonKey": "ui-design/1/0/6",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "زرار أيقونة من غير نص، الحل إيه؟",
+   "options": [
+    "title بس",
+    "لون أوضح",
+    "aria-label يوصف الوظيفة",
+    "حجم أكبر"
+   ],
+   "correctIndex": 2,
+   "why": "ده الأسلوب الصح."
+  },
+  {
+   "id": "ui-design/1/0/6#q3",
+   "lessonKey": "ui-design/1/0/6",
+   "phaseKey": "ui-design/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "[\"close\",\"Save\",\"button\"]",
+    "[\"close\",\"Save\"]",
+    "1",
+    "[\"close\",\"Save\",\"\"]\n1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/2#q1",
+   "lessonKey": "ui-design/9/0/2",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "الحد الأدنى للهدف حسب WCAG 2.5.8؟",
+   "options": [
+    "44×44",
+    "24×24 CSS px",
+    "16×16",
+    "32×32"
+   ],
+   "correctIndex": 1,
+   "why": "ده الرقم في المعيار."
+  },
+  {
+   "id": "ui-design/9/0/2#q2",
+   "lessonKey": "ui-design/9/0/2",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "ليه الحجم مهم في التصميم؟",
+   "options": [
+    "بيقلل حجم الصفحة",
+    "بيحسّن الألوان",
+    "المستخدم بيدوس بصيت مش دقيق",
+    "بيزود السرعة"
+   ],
+   "correctIndex": 2,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/9/0/2#q3",
+   "lessonKey": "ui-design/9/0/2",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "16px 24px 16px",
+    "24px 24px 24px",
+    "1",
+    "16px 24px 16px\n2"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/3#q1",
+   "lessonKey": "ui-design/9/0/3",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "عرض الشاشة اللي بيتقاس عليه Reflow؟",
+   "options": [
+    "768",
+    "320 CSS px",
+    "1024",
+    "1920"
+   ],
+   "correctIndex": 1,
+   "why": "ده الرقم في المعيار."
+  },
+  {
+   "id": "ui-design/9/0/3#q2",
+   "lessonKey": "ui-design/9/0/3",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "Reflow معناه إيه؟",
+   "options": [
+    "الصفحة تتقفل",
+    "الصور تختفي",
+    "المحتوى يترتب من جديد من غير سكرول أفقي",
+    "الخط يصغر تلقائياً"
+   ],
+   "correctIndex": 2,
+   "why": "ده التعريف."
+  },
+  {
+   "id": "ui-design/9/0/3#q3",
+   "lessonKey": "ui-design/9/0/3",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "missing",
+    "(max-width: 768px)",
+    "covered missing",
+    "(max-width: 768px) | (max-width: 320px)\ncovered"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/4#q1",
+   "lessonKey": "ui-design/9/0/4",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "معيار 1.4.4 بيطلب تكبير النص لحد كام؟",
+   "options": [
+    "150%",
+    "200%",
+    "300%",
+    "400%"
+   ],
+   "correctIndex": 1,
+   "why": "ده الرقم."
+  },
+  {
+   "id": "ui-design/9/0/4#q2",
+   "lessonKey": "ui-design/9/0/4",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "ليه نستخدم rem في المقاسات؟",
+   "options": [
+    "بتقلل حجم الملف",
+    "بتشتغل في RTL بس",
+    "بتكبر مع إعدادات المتصفح",
+    "بتخلي اللون أوضح"
+   ],
+   "correctIndex": 2,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/9/0/4#q3",
+   "lessonKey": "ui-design/9/0/4",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1rem 1.5rem",
+    "1rem 1.5rem 18px",
+    "18px",
+    "1rem 1.5rem 18px\n1rem 1.5rem"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/11#q1",
+   "lessonKey": "web/1/0/11",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ font-display: swap بيعمل إيه؟",
+   "options": [
+    "بيمنع تحميل الخط",
+    "بيعرض خط بديل لحد ما الخط يتحمّل",
+    "بيحمّل الخط أسرع",
+    "بيحوّل النص لصورة"
+   ],
+   "correctIndex": 1,
+   "why": "ده دوره."
+  },
+  {
+   "id": "web/1/0/11#q2",
+   "lessonKey": "web/1/0/11",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "اسم الخط في @font-face بيتستخدم فين؟",
+   "options": [
+    "في src",
+    "في font-display",
+    "في font-family",
+    "في @media"
+   ],
+   "correctIndex": 2,
+   "why": "ده الربط."
+  },
+  {
+   "id": "web/1/0/11#q3",
+   "lessonKey": "web/1/0/11",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Inter block",
+    "Inter swap",
+    "Inter",
+    "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/6/0/4#q1",
+   "lessonKey": "ui-design/6/0/4",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "ليه نعمل نسخة من غير حركة؟",
+   "options": [
+    "بتقلل حجم الملف",
+    "فيه مستخدمين بيتضايقوا من الحركة",
+    "بتزود السرعة",
+    "بتغيّر الألوان"
+   ],
+   "correctIndex": 1,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/6/0/4#q2",
+   "lessonKey": "ui-design/6/0/4",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "الـ tokens بتساعد هنا إزاي؟",
+   "options": [
+    "بتخلي الكود أطول",
+    "بتشتغل في Safari بس",
+    "تلغي كل المدد من قاعدة واحدة",
+    "بتقلل عدد الـ classes"
+   ],
+   "correctIndex": 2,
+   "why": "ده دورها."
+  },
+  {
+   "id": "ui-design/6/0/4#q3",
+   "lessonKey": "ui-design/6/0/4",
+   "phaseKey": "ui-design/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    ".btn none",
+    "opacity 0.24s",
+    "(prefers-reduced-motion: reduce)",
+    "(prefers-reduced-motion: reduce)\n.btn none\nopacity 0.12s"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/6/0/5#q1",
+   "lessonKey": "ui-design/6/0/5",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "ليه ما نشيلش الـ outline خالص؟",
+   "options": [
+    "بيبطأ الصفحة",
+    "المستخدم مش هيشوف مكان التركيز",
+    "بيغيّر اللون",
+    "مش مدعوم"
+   ],
+   "correctIndex": 1,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/6/0/5#q2",
+   "lessonKey": "ui-design/6/0/5",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "الـ outline-offset بتعمل إيه؟",
+   "options": [
+    "تغيّر لون الحد",
+    "تخفي الحد",
+    "تفصل الحد عن حدود العنصر",
+    "بتزوّد سمك الحد"
+   ],
+   "correctIndex": 2,
+   "why": "ده دورها."
+  },
+  {
+   "id": "ui-design/6/0/5#q3",
+   "lessonKey": "ui-design/6/0/5",
+   "phaseKey": "ui-design/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "none 3px",
+    "solid 3px",
+    "solid 3px 4px",
+    "none 3px\nsolid 3px 2px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/10/0/7#q1",
+   "lessonKey": "ui-design/10/0/7",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "dir=\"rtl\" على html بتأثر على إيه؟",
+   "options": [
+    "لون الخلفية",
+    "اتجاه النص و الـ logical properties",
+    "حجم الخط",
+    "عدد الأعمدة"
+   ],
+   "correctIndex": 1,
+   "why": "ده دورها."
+  },
+  {
+   "id": "ui-design/10/0/7#q2",
+   "lessonKey": "ui-design/10/0/7",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "padding-inline-start في RTL بتقع فين؟",
+   "options": [
+    "على الشمال",
+    "فوق",
+    "على اليمين",
+    "في النص"
+   ],
+   "correctIndex": 2,
+   "why": "البداية في RTL يمين."
+  },
+  {
+   "id": "ui-design/10/0/7#q3",
+   "lessonKey": "ui-design/10/0/7",
+   "phaseKey": "ui-design/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rtl 16px 0px",
+    "ltr 0px 16px",
+    "rtl 0px 0px",
+    "rtl 0px 16px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/6/0/2#q1",
+   "lessonKey": "ui-design/6/0/2",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "ليه المدد مختلفة لكل عنصر؟",
+   "options": [
+    "بيقلل حجم الملف",
+    "كل تفاعل له وزن مختلف في التجربة",
+    "بيزود السرعة",
+    "بيغيّر الألوان"
+   ],
+   "correctIndex": 1,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/6/0/2#q2",
+   "lessonKey": "ui-design/6/0/2",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "الـ easing بيحدد إيه؟",
+   "options": [
+    "لون الحركة",
+    "مدة الحركة",
+    "إحساس الحركة على طول المدة",
+    "حجم العنصر"
+   ],
+   "correctIndex": 2,
+   "why": "ده دوره."
+  },
+  {
+   "id": "ui-design/6/0/2#q3",
+   "lessonKey": "ui-design/6/0/2",
+   "phaseKey": "ui-design/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "opacity 0.12s ease-out",
+    "transform 0.3s cubic-bezier(0.2, 0, 0, 1)",
+    "opacity 0.4s linear",
+    "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)\nopacity 0.4s linear"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/6/0/3#q1",
+   "lessonKey": "ui-design/6/0/3",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "الـ keyframes بتوصف إيه للتصميم؟",
+   "options": [
+    "مدة التحميل",
+    "حالات الحركة بالترتيب",
+    "لون العنصر",
+    "حجم الملف"
+   ],
+   "correctIndex": 1,
+   "why": "ده دورها."
+  },
+  {
+   "id": "ui-design/6/0/3#q2",
+   "lessonKey": "ui-design/6/0/3",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "مين اللي بيربط الـ keyframes بالعنصر؟",
+   "options": [
+    "خاصية transition",
+    "خاصية transform",
+    "خاصية animation",
+    "خاصية opacity"
+   ],
+   "correctIndex": 2,
+   "why": "ده الربط."
+  },
+  {
+   "id": "ui-design/6/0/3#q3",
+   "lessonKey": "ui-design/6/0/3",
+   "phaseKey": "ui-design/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "from 0 | to 1",
+    "0% 0 | 100% 1",
+    "translateY(8px)",
+    "0% 0 | 100% 1\ntranslateY(8px)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/14#q1",
+   "lessonKey": "web/9/0/14",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ prefers-color-scheme بتقرأ إيه؟",
+   "options": [
+    "سرعة النت",
+    "تفضيل النظام للفاتح أو الغامق",
+    "حجم الشاشة",
+    "لغة المتصفح"
+   ],
+   "correctIndex": 1,
+   "why": "ده مصدرها."
+  },
+  {
+   "id": "web/9/0/14#q2",
+   "lessonKey": "web/9/0/14",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "ليه نبدّل tokens بدل قواعد لكل عنصر؟",
+   "options": [
+    "الكود يبقى أطول",
+    "بيقلل حجم الملف",
+    "العناصر كلها تتحدّث من مكان واحد",
+    "بيشتغل في RTL بس"
+   ],
+   "correctIndex": 2,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/9/0/14#q3",
+   "lessonKey": "web/9/0/14",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "(prefers-color-scheme: dark)",
+    ":root rgb(18, 18, 18)",
+    "rgb(18, 18, 18)",
+    "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)\nrgb(255, 255, 255)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/6#q1",
+   "lessonKey": "web/9/0/6",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "المعيار بيتحقق في أي اتجاه؟",
+   "options": [
+    "الارتفاع بس",
+    "العرض و الارتفاع الاتنين",
+    "العرض بس",
+    "القطر بس"
+   ],
+   "correctIndex": 1,
+   "why": "مساحة الهدف مش خط واحد."
+  },
+  {
+   "id": "web/9/0/6#q2",
+   "lessonKey": "web/9/0/6",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "إيه اللي يعتبر هدف؟",
+   "options": [
+    "الأزرار بس",
+    "الروابط بس",
+    "أي عنصر المستخدم بيدوس عليه",
+    "الصور بس"
+   ],
+   "correctIndex": 2,
+   "why": "ده تعريف الهدف."
+  },
+  {
+   "id": "web/9/0/6#q3",
+   "lessonKey": "web/9/0/6",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3 1",
+    "3 3",
+    "2 1",
+    "3 2\nsm,icon"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/7#q1",
+   "lessonKey": "web/9/0/7",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ Reflow بيتحقق عند أي عرض؟",
+   "options": [
+    "768px",
+    "320px",
+    "1024px",
+    "1920px"
+   ],
+   "correctIndex": 1,
+   "why": "ده الرقم في المعيار."
+  },
+  {
+   "id": "web/9/0/7#q2",
+   "lessonKey": "web/9/0/7",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "ليه العرض الثابت مشكلة؟",
+   "options": [
+    "بيبطأ التحميل",
+    "بيغيّر الألوان",
+    "بيكسر المحتوى في العروض الضيقة",
+    "بيقلل حجم الملف"
+   ],
+   "correctIndex": 2,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/9/0/7#q3",
+   "lessonKey": "web/9/0/7",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "hero 960px",
+    "table 600px",
+    "card 100%",
+    "hero 960px, table 600px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/8#q1",
+   "lessonKey": "web/9/0/8",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "المعيار بيطلب تكبير النص لحد كام؟",
+   "options": [
+    "150%",
+    "200%",
+    "300%",
+    "400%"
+   ],
+   "correctIndex": 1,
+   "why": "ده الرقم."
+  },
+  {
+   "id": "web/9/0/8#q2",
+   "lessonKey": "web/9/0/8",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "المقاسات الثابتة بالـ px بتكبر إمتى؟",
+   "options": [
+    "دايماً مع إعداد المتصفح",
+    "عمرها ما بتكبر",
+    "مع zoom الصفحة بس مش مع إعداد خط المتصفح",
+    "مع تغيير اللغة"
+   ],
+   "correctIndex": 2,
+   "why": "ده الفرق."
+  },
+  {
+   "id": "web/9/0/8#q3",
+   "lessonKey": "web/9/0/8",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1rem 1.5rem 18px",
+    "18px 32 48",
+    "1rem 1.5rem",
+    "1rem 1.5rem 18px\n18px 32 48"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/14#q1",
+   "lessonKey": "web/1/0/14",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "display:none بيعمل إيه؟",
+   "options": [
+    "بيخفيه و بيحجز مساحته",
+    "بيشيل العنصر من التخطيط",
+    "بيصغّره",
+    "بيحوّله لـ inline"
+   ],
+   "correctIndex": 1,
+   "why": "ده الفرق عن visibility."
+  },
+  {
+   "id": "web/1/0/14#q2",
+   "lessonKey": "web/1/0/14",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ flex و grid بيعملوا إيه؟",
+   "options": [
+    "بيغيّروا لون الأبناء",
+    "بيحطوا الأبناء في طبقات",
+    "بيوزّعوا الأبناء جوه العنصر",
+    "بيخفوا الأبناء"
+   ],
+   "correctIndex": 2,
+   "why": "ده دورهم."
+  },
+  {
+   "id": "web/1/0/14#q3",
+   "lessonKey": "web/1/0/14",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "block inline flex grid contents",
+    "block inline flex grid none",
+    "block inline",
+    "block inline flex grid none\n1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/3/0/1#q1",
+   "lessonKey": "ui-design/3/0/1",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "إمتى نختار flex للصف؟",
+   "options": [
+    "لما الأبناء يتكدسوا رأسياً",
+    "لما الأبناء يترتبوا على محور واحد",
+    "لما نحتاج طبقات فوق بعض",
+    "لما نحتاج نص طويل"
+   ],
+   "correctIndex": 1,
+   "why": "ده استخدامه."
+  },
+  {
+   "id": "ui-design/3/0/1#q2",
+   "lessonKey": "ui-design/3/0/1",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "فين بنكتب المسافة بين الأبناء؟",
+   "options": [
+    "على كل ابن بـ margin",
+    "على كل ابن بـ padding",
+    "على الأب بـ gap",
+    "في الـ HTML"
+   ],
+   "correctIndex": 2,
+   "why": "ده الأنضف."
+  },
+  {
+   "id": "ui-design/3/0/1#q3",
+   "lessonKey": "ui-design/3/0/1",
+   "phaseKey": "ui-design/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "flex",
+    "block block",
+    "flex 16px",
+    "flex 8px\nblock block"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/10/0/4#q1",
+   "lessonKey": "ui-design/10/0/4",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "ليه tokens في الـ handoff؟",
+   "options": [
+    "بيقلل حجم الملف",
+    "المطور بيستخدم اسم المعنى مش قيمة ثابتة",
+    "بيشتغل في Figma بس",
+    "بيزود السرعة"
+   ],
+   "correctIndex": 1,
+   "why": "ده الهدف."
+  },
+  {
+   "id": "ui-design/10/0/4#q2",
+   "lessonKey": "ui-design/10/0/4",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "الـ token بيتحول لـ CSS إزاي؟",
+   "options": [
+    "class جديدة",
+    "inline style على كل عنصر",
+    "custom property و بتتقرا بـ var()",
+    "media query"
+   ],
+   "correctIndex": 2,
+   "why": "ده الأسلوب."
+  },
+  {
+   "id": "ui-design/10/0/4#q3",
+   "lessonKey": "ui-design/10/0/4",
+   "phaseKey": "ui-design/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "--color-bg:rgb(255, 255, 255);--space-2:8px",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255) 8px",
+    "--color-bg:rgb(255, 255, 255);--space-2:8px\nrgb(255, 255, 255) 8px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/6/0/8#q1",
+   "lessonKey": "ui-design/6/0/8",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "ليه نحتاج حالة شغال واضحة؟",
+   "options": [
+    "بتقلل حجم الملف",
+    "المستخدم لازم يعرف إن الطلب شغال",
+    "بتغيّر الألوان",
+    "بتزود السرعة"
+   ],
+   "correctIndex": 1,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/6/0/8#q2",
+   "lessonKey": "ui-design/6/0/8",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "إزاي نربط الحالة بالشكل؟",
+   "options": [
+    "class عشوائية",
+    "inline style لكل حالة",
+    "attribute على العنصر و قواعد بتقراها",
+    "صورة لكل حالة"
+   ],
+   "correctIndex": 2,
+   "why": "ده الأنضف."
+  },
+  {
+   "id": "ui-design/6/0/8#q3",
+   "lessonKey": "ui-design/6/0/8",
+   "phaseKey": "ui-design/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "idle rgb(238, 238, 238)",
+    "busy rgb(255, 235, 59)",
+    "done rgb(76, 175, 80)",
+    "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)\ndone rgb(76, 175, 80)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/10#q1",
+   "lessonKey": "web/9/0/10",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ media query بتخلي القواعد تشتغل إمتى؟",
+   "options": [
+    "دايماً",
+    "لما الشرط يتحقق",
+    "لما الـ class موجود بس",
+    "بعد التحميل"
+   ],
+   "correctIndex": 1,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/9/0/10#q2",
+   "lessonKey": "web/9/0/10",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "عند عرض 1024px أنهي قاعدة اشتغلت؟",
+   "options": [
+    "اللي بتطلب 1440px",
+    "الاتنين",
+    "اللي بتطلب 768px",
+    "ولا واحدة"
+   ],
+   "correctIndex": 2,
+   "why": "1024 أكبر من 768 و أصغر من 1440."
+  },
+  {
+   "id": "web/9/0/10#q3",
+   "lessonKey": "web/9/0/10",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "(min-width: 768px) | (min-width: 1440px)",
+    "1024 32px",
+    "8px",
+    "(min-width: 768px) | (min-width: 1440px)\n1024 8px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/7#q1",
+   "lessonKey": "web/1/0/7",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ !important بتغلب إيه؟",
+   "options": [
+    "الـ class بس",
+    "كل الأوزان التانية حتى الـ inline style",
+    "الـ id بس",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 1,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/1/0/7#q2",
+   "lessonKey": "web/1/0/7",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ id أقوى من الـ class؟",
+   "options": [
+    "لأ",
+    "الاتنين متساويين",
+    "أيوه",
+    "حسب الترتيب بس"
+   ],
+   "correctIndex": 2,
+   "why": "الـ id أعلى وزن."
+  },
+  {
+   "id": "web/1/0/7#q3",
+   "lessonKey": "web/1/0/7",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(0, 128, 0)",
+    "rgb(0, 0, 255)",
+    "rgb(255, 0, 0)",
+    "rgb(255, 0, 0)\nrgb(255, 0, 0)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/1#q1",
+   "lessonKey": "ui-design/9/0/1",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "tabIndex = -1 معناه إيه؟",
+   "options": [
+    "العنصر مخفي",
+    "مش بيتوصل بالـ Tab",
+    "العنصر معطّل",
+    "بياخد التركيز الأول"
+   ],
+   "correctIndex": 1,
+   "why": "ده معناها."
+  },
+  {
+   "id": "ui-design/9/0/1#q2",
+   "lessonKey": "ui-design/9/0/1",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "إيه أنضف حل لزرار شكله div؟",
+   "options": [
+    "نضيف onclick بس",
+    "نضيف aria-hidden",
+    "نستخدم button الحقيقي",
+    "نزوّد حجمه"
+   ],
+   "correctIndex": 2,
+   "why": "السلوك الأصلي أفضل."
+  },
+  {
+   "id": "ui-design/9/0/1#q3",
+   "lessonKey": "ui-design/9/0/1",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "a button 0",
+    "b div -1",
+    "c div 0",
+    "a button 0\nb div -1\nc div 0"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/6#q1",
+   "lessonKey": "ui-design/9/0/6",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "الفرق بين labelledby و describedby؟",
+   "options": [
+    "الاتنين اسم",
+    "الأول اسم و التاني وصف إضافي",
+    "الاتنين وصف",
+    "مفيش فرق"
+   ],
+   "correctIndex": 1,
+   "why": "ده الفرق."
+  },
+  {
+   "id": "ui-design/9/0/6#q2",
+   "lessonKey": "ui-design/9/0/6",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "ليه نستخدم labelledby بدل aria-label؟",
+   "options": [
+    "بيشتغل في المتصفحات القديمة",
+    "بيقلل حجم الـ HTML",
+    "الاسم يفضل متزامن مع النص الظاهر",
+    "بيشتغل في RTL بس"
+   ],
+   "correctIndex": 2,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/9/0/6#q3",
+   "lessonKey": "ui-design/9/0/6",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "lbl Delete file",
+    "Cannot be undone",
+    "hint Cannot be undone",
+    "lbl Delete file\nCannot be undone"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/9#q1",
+   "lessonKey": "ui-design/9/0/9",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "ليه نكتب width و height على الصورة؟",
+   "options": [
+    "بيكبروا الصورة",
+    "بيمنعوا القفزة في التخطيط",
+    "بيحسّنوا الألوان",
+    "بيقللوا عدد الملفات"
+   ],
+   "correctIndex": 1,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/9/0/9#q2",
+   "lessonKey": "ui-design/9/0/9",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "صورة زخرفية الـ alt بتاعها إيه؟",
+   "options": [
+    "وصف طويل",
+    "من غير alt خالص",
+    "alt فاضي عشان القارئ يتخطاها",
+    "aria-hidden بس"
+   ],
+   "correctIndex": 2,
+   "why": "ده الأسلوب الصح."
+  },
+  {
+   "id": "ui-design/9/0/9#q3",
+   "lessonKey": "ui-design/9/0/9",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "[\"Invoice\",\"320\",\"180\",null]",
+    "[\"\",null,null,\"lazy\"]",
+    "[\"Invoice\",null,null,null]",
+    "[\"Invoice\",\"320\",\"180\",null]\n[\"\",null,null,\"lazy\"]"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
