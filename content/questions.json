@@ -15831,7 +15831,7 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
+   "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
    "id | day        | plus_week\n---+------------+---------------------\n 1 | 2026-01-10 | 2026-01-17 10:00:00\n 2 | 2026-01-12 | 2026-01-19 09:00:00",
    "id | day        | plus_week\n---+------------+-----------\n 1 | 2026-01-10 | 2026-01-17\n 2 | 2026-01-12 | 2026-01-19",
    "id | day | plus_week\n---+-----+-----------\n 1 |   7 |        10"
@@ -39508,6 +39508,1626 @@
   ],
   "correctIndex": 0,
   "why": "تلات cmdlets بالصيغة فعل-اسم، و العدد 3."
+ },
+ {
+  "id": "pentesting/10/0/0#q1",
+  "lessonKey": "pentesting/10/0/0",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز المسار المميز (DN)؟",
+  "options": [
+   "إنه بيحدد مكان الكائن و آباؤه في الشجرة",
+   "إنه اسم العرض",
+   "إنه كلمة السر",
+   "إنه عنوان IP"
+  ],
+  "correctIndex": 0,
+  "why": "المسار بيوصف الموقع في الشجرة بالكامل."
+ },
+ {
+  "id": "pentesting/10/0/0#q2",
+  "lessonKey": "pentesting/10/0/0",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه الوحدة التنظيمية مهمة أمنيًا؟",
+  "options": [
+   "لأن سياسات المجموعة بتتطبق عليها",
+   "لأنها بتسرّع الاتصال",
+   "لأنها بتشفر البيانات",
+   "لأنها بتقلل الترافيك"
+  ],
+  "correctIndex": 0,
+  "why": "السياسات مرتبطة بالوحدات و ترتيب تطبيقها."
+ },
+ {
+  "id": "pentesting/10/0/0#q3",
+  "lessonKey": "pentesting/10/0/0",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "objects 3 | users 1 | ou OU=IT",
+   "objects 3 | users 2 | ou OU=IT",
+   "objects 3 | users 1 | ou none",
+   "objects 2 | users 1 | ou OU=IT"
+  ],
+  "correctIndex": 0,
+  "why": "تلات كائنات، مستخدم واحد، و وحدته OU=IT."
+ },
+ {
+  "id": "pentesting/10/0/1#q1",
+  "lessonKey": "pentesting/10/0/1",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه التذكرة الصالحة خطر بعد تغيير كلمة السر؟",
+  "options": [
+   "لأنها بتفضل صالحة لحد انتهاء عمرها",
+   "لأنها مشفرة",
+   "لأنها صغيرة",
+   "لأنها مش بتتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "التذكرة دليل مصادقة مستقل عن كلمة السر."
+ },
+ {
+  "id": "pentesting/10/0/1#q2",
+  "lessonKey": "pentesting/10/0/1",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين TGT و TGS؟",
+  "options": [
+   "TGT للمصادقة الأولية و TGS لخدمة محددة",
+   "مفيش فرق",
+   "TGS للتشفير",
+   "TGT للطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "كل واحدة لها نطاق استخدام مختلف."
+ },
+ {
+  "id": "pentesting/10/0/1#q3",
+  "lessonKey": "pentesting/10/0/1",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "tgt_valid True | tgs_valid False | tickets 2",
+   "tgt_valid True | tgs_valid True | tickets 2",
+   "tgt_valid False | tgs_valid False | tickets 2",
+   "tgt_valid True | tgs_valid False | tickets 1"
+  ],
+  "correctIndex": 0,
+  "why": "التذكرة الأولى لسه صالحة و التانية انتهت."
+ },
+ {
+  "id": "pentesting/10/0/10#q1",
+  "lessonKey": "pentesting/10/0/10",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه تغيير كلمة سر krbtgt مرتين مهم؟",
+  "options": [
+   "لأن التذاكر القديمة الموقعة بالمفتاح القديم بتبقى غير صالحة",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التغيير المزدوج بيقطع صلاحية التذاكر القديمة."
+ },
+ {
+  "id": "pentesting/10/0/10#q2",
+  "lessonKey": "pentesting/10/0/10",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيقلل عدد المسؤولين الأقوياء؟",
+  "options": [
+   "الإدارة المتدرجة و الحسابات المخصصة بدل الحسابات الشخصية",
+   "تغيير البورت",
+   "تشفير الملفات",
+   "إخفاء الأسماء"
+  ],
+  "correctIndex": 0,
+  "why": "تقليل الأعداد بيقلل سطح الهجوم."
+ },
+ {
+  "id": "pentesting/10/0/10#q3",
+  "lessonKey": "pentesting/10/0/10",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "checks 4 | failed 2 | krbtgt_age_days,admin_count",
+   "checks 4 | failed 1 | krbtgt_age_days",
+   "checks 4 | failed 3 | krbtgt_age_days,admin_count",
+   "checks 4 | failed 2 | admin_count,smbv1_enabled"
+  ],
+  "correctIndex": 0,
+  "why": "فحصين اتجاوزا الحد: عمر مفتاح krbtgt و عدد المسؤولين."
+ },
+ {
+  "id": "pentesting/10/0/11#q1",
+  "lessonKey": "pentesting/10/0/11",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه تجميع السجلات مركزيًا مهم؟",
+  "options": [
+   "لأن السجلات المحلية بتضيع أو تتعدل على الجهاز المخترق",
+   "لأنه أسرع",
+   "لأنه بيقلل الحجم",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المهاجم بيقدر يمسح سجلات الجهاز اللي معاه."
+ },
+ {
+  "id": "pentesting/10/0/11#q2",
+  "lessonKey": "pentesting/10/0/11",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيزود فرصة الاكتشاف؟",
+  "options": [
+   "تنبيهات على أنماط التذاكر و تسجيل الدخول غير المتوقع",
+   "تغيير البورت",
+   "إخفاء الأسماء",
+   "زيادة المنافذ"
+  ],
+  "correctIndex": 0,
+  "why": "الأنماط هي اللي بتفرق الهجوم عن العمل العادي."
+ },
+ {
+  "id": "pentesting/10/0/11#q3",
+  "lessonKey": "pentesting/10/0/11",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "events 4 | sources 3 | dc_covered 3",
+   "events 4 | sources 2 | dc_covered 3",
+   "events 4 | sources 3 | dc_covered 2",
+   "events 4 | sources 4 | dc_covered 3"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مصادر، و تلاتة أحداث مغطاة في سجلات النطاق."
+ },
+ {
+  "id": "pentesting/10/0/2#q1",
+  "lessonKey": "pentesting/10/0/2",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه أثر منع الوراثة؟",
+  "options": [
+   "إن سياسات المستوى الأعلى مش بتتطبق على الوحدة",
+   "إنها بتتطبق مرتين",
+   "إنها بتتشفر",
+   "إنها بتتقفل"
+  ],
+  "correctIndex": 0,
+  "why": "المنع بيقطع السلسلة من الأعلى."
+ },
+ {
+  "id": "pentesting/10/0/2#q2",
+  "lessonKey": "pentesting/10/0/2",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تراجعه بعد أي منع وراثة؟",
+  "options": [
+   "القيم الفعالة على الوحدة و أثرها على الحماية",
+   "سرعة الاتصال",
+   "حجم الملفات",
+   "أسماء الأجهزة"
+  ],
+  "correctIndex": 0,
+  "why": "المنع ممكن يلغي سياسة قوية بالغلط."
+ },
+ {
+  "id": "pentesting/10/0/2#q3",
+  "lessonKey": "pentesting/10/0/2",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "blocked False | min_pw_len 8 | applied 1",
+   "blocked False | min_pw_len 12 | applied 1",
+   "blocked True | min_pw_len 8 | applied 1",
+   "blocked False | min_pw_len 8 | applied 2"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة الأخيرة بتغلب، فطول كلمة السر 8."
+ },
+ {
+  "id": "pentesting/10/0/3#q1",
+  "lessonKey": "pentesting/10/0/3",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه المسار القصير لمجموعة إدارية خطر أكبر؟",
+  "options": [
+   "لأنه بيقلل عدد الخطوات المطلوبة للوصول",
+   "لأنه أبطأ",
+   "لأنه أرخص",
+   "لأنه مش بيتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "كل خطوة إضافية فرصة للاكتشاف و التعقيد."
+ },
+ {
+  "id": "pentesting/10/0/3#q2",
+  "lessonKey": "pentesting/10/0/3",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتقفل في المسار؟",
+  "options": [
+   "الحواف الزايدة زي عضوية مش لازمة أو صلاحية مفرطة",
+   "سرعة الاتصال",
+   "أسماء الأجهزة",
+   "حجم السجلات"
+  ],
+  "correctIndex": 0,
+  "why": "إزالة الحافة بتقطع المسار كله."
+ },
+ {
+  "id": "pentesting/10/0/3#q3",
+  "lessonKey": "pentesting/10/0/3",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "hops 3 | path sara > Helpdesk > IT Admins > Domain Admins",
+   "hops 2 | path sara > Helpdesk > Domain Admins",
+   "hops 3 | path sara > IT Admins > Domain Admins",
+   "hops 4 | path sara > Helpdesk > IT Admins > Domain Admins"
+  ],
+  "correctIndex": 0,
+  "why": "تلات حواف بين البداية و الهدف."
+ },
+ {
+  "id": "pentesting/10/0/4#q1",
+  "lessonKey": "pentesting/10/0/4",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه حسابات الخدمة هدف متكرر؟",
+  "options": [
+   "لأنها بتشتغل بصلاحيات و كلمات سر بتتغير نادرًا",
+   "لأنها أسرع",
+   "لأنها أرخص",
+   "لأنها مش بتتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "الاستمرارية بتخلي الحساب قيمته عالية و حمايته ضعيفة."
+ },
+ {
+  "id": "pentesting/10/0/4#q2",
+  "lessonKey": "pentesting/10/0/4",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيقلل خطر Kerberoasting؟",
+  "options": [
+   "كلمات سر طويلة متغيرة و حسابات خدمة مُدارة",
+   "تغيير البورت",
+   "تشفير الملفات",
+   "إخفاء الأسماء"
+  ],
+  "correctIndex": 0,
+  "why": "طول الكلمة و تدويرها بيرفع تكلفة الكسر."
+ },
+ {
+  "id": "pentesting/10/0/4#q3",
+  "lessonKey": "pentesting/10/0/4",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "spn_accounts 2 | weak 1 | first svc-sql",
+   "spn_accounts 2 | weak 2 | first svc-sql",
+   "spn_accounts 3 | weak 1 | first svc-sql",
+   "spn_accounts 2 | weak 1 | first svc-web"
+  ],
+  "correctIndex": 0,
+  "why": "حسابين بخدمة، و واحد منهم ضعيف."
+ },
+ {
+  "id": "pentesting/10/0/5#q1",
+  "lessonKey": "pentesting/10/0/5",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه تعطيل المصادقة المسبقة خطر؟",
+  "options": [
+   "لأنه بيسمح بالحصول على رد مشفر قابل للكسر بدون مصادقة",
+   "لأنه أبطأ",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الرد المشفر بيبدأ عملية كسر خارج أي تسجيل دخول."
+ },
+ {
+  "id": "pentesting/10/0/5#q2",
+  "lessonKey": "pentesting/10/0/5",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيقلل الخطر؟",
+  "options": [
+   "تفعيل المصادقة المسبقة و كلمات سر طويلة",
+   "تغيير اسم الحساب",
+   "زيادة المنافذ",
+   "إخفاء البانر"
+  ],
+  "correctIndex": 0,
+  "why": "التفعيل بيقفل المسار."
+ },
+ {
+  "id": "pentesting/10/0/5#q3",
+  "lessonKey": "pentesting/10/0/5",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "no_preauth 2 | weak 1 | names svc-legacy,svc-print",
+   "no_preauth 1 | weak 1 | names svc-legacy",
+   "no_preauth 2 | weak 2 | names svc-legacy,svc-print",
+   "no_preauth 2 | weak 1 | names sara,svc-print"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين بدون مصادقة مسبقة، و واحد منهم ضعيف."
+ },
+ {
+  "id": "pentesting/10/0/6#q1",
+  "lessonKey": "pentesting/10/0/6",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه WriteDACL خطر؟",
+  "options": [
+   "لأنه بيسمح بتعديل الصلاحيات نفسها فتصعيد كامل",
+   "لأنه أبطأ",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التحكم في الصلاحيات أعلى من استخدامها."
+ },
+ {
+  "id": "pentesting/10/0/6#q2",
+  "lessonKey": "pentesting/10/0/6",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تراجعه دوريًا؟",
+  "options": [
+   "قوائم التحكم على الكائنات الإدارية و الفاعلين غير المتوقعين",
+   "سرعة الشبكة",
+   "أسماء الأجهزة",
+   "حجم السجلات"
+  ],
+  "correctIndex": 0,
+  "why": "المراجعة بتكشف الحقوق المتراكمة."
+ },
+ {
+  "id": "pentesting/10/0/6#q3",
+  "lessonKey": "pentesting/10/0/6",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "acls 3 | risky 2 | first Helpdesk->Domain Admins",
+   "acls 3 | risky 1 | first Helpdesk->Domain Admins",
+   "acls 3 | risky 2 | first svc-print->Domain",
+   "acls 2 | risky 2 | first Helpdesk->Domain Admins"
+  ],
+  "correctIndex": 0,
+  "why": "حقين خطرين، و أولهم على مجموعة إدارية."
+ },
+ {
+  "id": "pentesting/10/0/7#q1",
+  "lessonKey": "pentesting/10/0/7",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه عدد الأعضاء المباشرين مش كافي؟",
+  "options": [
+   "لأن العضويات المتداخلة بتضيف أعضاء فعليين مخفيين",
+   "لأنه أبطأ",
+   "لأنه أصغر",
+   "لأنه مش بيتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحيات بتنتقل بالوراثة."
+ },
+ {
+  "id": "pentesting/10/0/7#q2",
+  "lessonKey": "pentesting/10/0/7",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يبقى على حسابات المجموعات المحمية؟",
+  "options": [
+   "حماية إضافية و مراجعة مستمرة و مصادقة قوية",
+   "كلمة سر مشتركة",
+   "صلاحيات وصول كاملة",
+   "تعطيل السجلات"
+  ],
+  "correctIndex": 0,
+  "why": "الحسابات دي هي أعلى قيمة في النطاق."
+ },
+ {
+  "id": "pentesting/10/0/7#q3",
+  "lessonKey": "pentesting/10/0/7",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "effective_admins 3 | omar,sara,svc-backup",
+   "effective_admins 4 | omar,sara,svc-backup,Tier0-Ops",
+   "effective_admins 2 | sara,svc-backup",
+   "effective_admins 5 | omar,sara,svc-backup,Tier0-Ops,svc-print"
+  ],
+  "correctIndex": 0,
+  "why": "تلاتة أعضاء فعليين بعد فك العضويات."
+ },
+ {
+  "id": "pentesting/10/0/8#q1",
+  "lessonKey": "pentesting/10/0/8",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه حساب مستوى صفر على جهاز مستوى تاني خطر؟",
+  "options": [
+   "لأن الجهاز الأقل حماية ممكن يسرّب بيانات اعتماد الحساب",
+   "لأنه أبطأ",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الحساب القوي على جهاز ضعيف بيتعرض للسرقة."
+ },
+ {
+  "id": "pentesting/10/0/8#q2",
+  "lessonKey": "pentesting/10/0/8",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيدعم الفصل؟",
+  "options": [
+   "تقييد تسجيل الدخول و محطات إدارة مخصصة",
+   "تغيير البورت",
+   "تشفير الملفات",
+   "إخفاء الأسماء"
+  ],
+  "correctIndex": 0,
+  "why": "التقييد بيمنع الوصول من أجهزة غير مصرح بها."
+ },
+ {
+  "id": "pentesting/10/0/8#q3",
+  "lessonKey": "pentesting/10/0/8",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "logons 3 | violations 2 | first da-sara on ws-14",
+   "logons 3 | violations 0 | first none",
+   "logons 3 | violations 1 | first da-sara on ws-14",
+   "logons 3 | violations 1 | first helpdesk1 on ws-14"
+  ],
+  "correctIndex": 0,
+  "why": "تسجيلين كسروا الفصل: حساب صفر و حساب مستوى واحد على جهاز مستوى تاني."
+ },
+ {
+  "id": "pentesting/10/0/9#q1",
+  "lessonKey": "pentesting/10/0/9",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "ليه كلمة سر مدير محلي مشتركة خطر كبير؟",
+  "options": [
+   "لأن تسريبها من جهاز واحد بيفتح كل الأجهزة",
+   "لأنها أطول",
+   "لأنها أبطأ",
+   "لأنها مش بتتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "التسريب المحلي بيتحول لانتشار أفقي."
+ },
+ {
+  "id": "pentesting/10/0/9#q2",
+  "lessonKey": "pentesting/10/0/9",
+  "phaseKey": "pentesting/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحل المشكلة؟",
+  "options": [
+   "إدارة كلمات سر محلية فريدة و متغيرة تلقائيًا",
+   "تغيير البورت",
+   "إخفاء أسماء الأجهزة",
+   "زيادة المنافذ"
+  ],
+  "correctIndex": 0,
+  "why": "الفردية و التدوير التلقائي بيقفلوا الانتشار."
+ },
+ {
+  "id": "pentesting/10/0/9#q3",
+  "lessonKey": "pentesting/10/0/9",
+  "phaseKey": "pentesting/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "hosts 3 | stale 1 | shared 1 | first srv-01",
+   "hosts 3 | stale 2 | shared 1 | first srv-01",
+   "hosts 3 | stale 1 | shared 0 | first none",
+   "hosts 3 | stale 1 | shared 2 | first srv-01"
+  ],
+  "correctIndex": 0,
+  "why": "جهاز واحد بكلمة سر قديمة و واحد مشترك."
+ },
+ {
+  "id": "pentesting/11/0/0#q1",
+  "lessonKey": "pentesting/11/0/0",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز معرف CVE الصحيح؟",
+  "options": [
+   "سنة من أربع أرقام و رقم متسلسل بأربع أرقام على الأقل",
+   "اسم الشركة",
+   "رقم إصدار",
+   "عنوان IP"
+  ],
+  "correctIndex": 0,
+  "why": "الصيغة الثابتة بتمنع الالتباس."
+ },
+ {
+  "id": "pentesting/11/0/0#q2",
+  "lessonKey": "pentesting/11/0/0",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه التحقق من الصيغة مهم قبل البحث؟",
+  "options": [
+   "لأن معرف غلط بيرجع نتائج لا علاقة لها بالثغرة",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "البحث بمعرف غلط بيضيع وقت و ينتج نتائج مضللة."
+ },
+ {
+  "id": "pentesting/11/0/0#q3",
+  "lessonKey": "pentesting/11/0/0",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "ids 4 | valid 2 | years 2017,2021",
+   "ids 4 | valid 3 | years 2017,2021,2024",
+   "ids 4 | valid 2 | years 2021,2017",
+   "ids 4 | valid 1 | years 2021"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين صحيحين بس، و سنتيهما مرتبة."
+ },
+ {
+  "id": "pentesting/11/0/1#q1",
+  "lessonKey": "pentesting/11/0/1",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه CPE مهم في تقييم الثغرات؟",
+  "options": [
+   "لأنه بيربط الثغرة بمنتج و إصدار محددين",
+   "لأنه أسرع",
+   "لأنه بيشفر البيانات",
+   "لأنه بيقلل الترافيك"
+  ],
+  "correctIndex": 0,
+  "why": "المطابقة الدقيقة شرط لنسبة صحيحة."
+ },
+ {
+  "id": "pentesting/11/0/1#q2",
+  "lessonKey": "pentesting/11/0/1",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو طابقت المنتج بس؟",
+  "options": [
+   "نسبة الثغرة بتبقى زايدة على إصدارات مش متأثرة",
+   "مفيش فرق",
+   "النتيجة أدق",
+   "البحث أسرع"
+  ],
+  "correctIndex": 0,
+  "why": "الإصدار جزء أساسي من المطابقة."
+ },
+ {
+  "id": "pentesting/11/0/1#q3",
+  "lessonKey": "pentesting/11/0/1",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "vendor openbsd | version 8.9 | match True",
+   "vendor openbsd | version 8.9 | match False",
+   "vendor openbsd | version p1 | match True",
+   "vendor openssh | version 8.9 | match True"
+  ],
+  "correctIndex": 0,
+  "why": "المنتج و الإصدار اتفكوا صح، و المطابقة نجحت."
+ },
+ {
+  "id": "pentesting/11/0/10#q1",
+  "lessonKey": "pentesting/11/0/10",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين استغلال عام و مستغل فعليًا؟",
+  "options": [
+   "العام متاح للاطلاع، و المستغل مستخدم في هجمات حقيقية",
+   "مفيش فرق",
+   "العام أسرع",
+   "المستغل مشفور"
+  ],
+  "correctIndex": 0,
+  "why": "الاستخدام الفعلي بيرفع الاحتمال."
+ },
+ {
+  "id": "pentesting/11/0/10#q2",
+  "lessonKey": "pentesting/11/0/10",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه وجود استغلال مش دليل إصابة؟",
+  "options": [
+   "لأن الهدف ممكن يكون محدث أو غير مكشوف",
+   "لأنه كذب",
+   "لأنه قديم",
+   "لأنه مشفور"
+  ],
+  "correctIndex": 0,
+  "why": "لازم تأكيد على الهدف نفسه."
+ },
+ {
+  "id": "pentesting/11/0/10#q3",
+  "lessonKey": "pentesting/11/0/10",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "total 3 | public 2 | weaponized 1 | first CVE-2021-44228",
+   "total 3 | public 1 | weaponized 1 | first CVE-2021-44228",
+   "total 3 | public 2 | weaponized 2 | first CVE-2020-1472",
+   "total 3 | public 3 | weaponized 1 | first CVE-2021-44228"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين عامين و واحد مستغل فعليًا."
+ },
+ {
+  "id": "pentesting/11/0/11#q1",
+  "lessonKey": "pentesting/11/0/11",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه الإغلاق محتاج دليل جديد؟",
+  "options": [
+   "لأن الإصلاح ممكن يكون ناقص أو يكسر حاجة تانية",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الدليل الجديد هو اللي يثبت الحالة."
+ },
+ {
+  "id": "pentesting/11/0/11#q2",
+  "lessonKey": "pentesting/11/0/11",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتفحص بعد الإصلاح؟",
+  "options": [
+   "الثغرة نفسها و الوظيفة اللي اتغيرت",
+   "سرعة الشبكة",
+   "عدد المستخدمين",
+   "اسم النطاق"
+  ],
+  "correctIndex": 0,
+  "why": "الإصلاح ممكن يسبب مشكلة جديدة."
+ },
+ {
+  "id": "pentesting/11/0/11#q3",
+  "lessonKey": "pentesting/11/0/11",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "findings 3 | closed 2 | still_open 1",
+   "findings 3 | closed 1 | still_open 2",
+   "findings 3 | closed 3 | still_open 0",
+   "findings 2 | closed 2 | still_open 0"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين اتقفلوا و واحد لسه مفتوح."
+ },
+ {
+  "id": "pentesting/11/0/2#q1",
+  "lessonKey": "pentesting/11/0/2",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيأثر على جزء الاستغلال في CVSS؟",
+  "options": [
+   "الوصول و التعقيد و الصلاحيات و تفاعل المستخدم",
+   "اسم المنتج",
+   "تاريخ الإصدار",
+   "عدد المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "العوامل الأربعة بتحدد سهولة الاستغلال."
+ },
+ {
+  "id": "pentesting/11/0/2#q2",
+  "lessonKey": "pentesting/11/0/2",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه معنى S في المتجه؟",
+  "options": [
+   "نطاق الأثر: هل بيخرج عن المكوّن المتأثر",
+   "سرعة الاستغلال",
+   "نوع الشبكة",
+   "حجم البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "تغيير النطاق بيغير معادلة الأثر."
+ },
+ {
+  "id": "pentesting/11/0/2#q3",
+  "lessonKey": "pentesting/11/0/2",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "iss 0.915 | base 9.8",
+   "iss 0.912 | base 9.8",
+   "iss 0.8 | base 9.8",
+   "iss 0.915 | base 9.4"
+  ],
+  "correctIndex": 0,
+  "why": "الأثر 0.915 و الدرجة النهائية 9.8 للمتجه ده."
+ },
+ {
+  "id": "pentesting/11/0/3#q1",
+  "lessonKey": "pentesting/11/0/3",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه القياس الزمني بيتغير مع الوقت؟",
+  "options": [
+   "لأن توفر الاستغلال و الإصلاح بيتغيروا",
+   "لأن الشبكة أسرع",
+   "لأن السجل بيكبر",
+   "لأن اللون بيتغير"
+  ],
+  "correctIndex": 0,
+  "why": "المعاملات بتعكس حالة السوق و الإصلاح."
+ },
+ {
+  "id": "pentesting/11/0/3#q2",
+  "lessonKey": "pentesting/11/0/3",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيأثر على القياس البيئي؟",
+  "options": [
+   "أهمية الأصل و التهديدات الموجودة عندك",
+   "اسم المورد",
+   "حجم الملف",
+   "عدد الثغرات"
+  ],
+  "correctIndex": 0,
+  "why": "البيئة بتغير الأولوية الفعلية."
+ },
+ {
+  "id": "pentesting/11/0/3#q3",
+  "lessonKey": "pentesting/11/0/3",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "base 9.8 | temporal 8.5 | delta 1.33",
+   "base 9.8 | temporal 9.8 | delta 0.0",
+   "base 9.8 | temporal 8.9 | delta 0.87",
+   "base 9.8 | temporal 8.5 | delta 1.3"
+  ],
+  "correctIndex": 0,
+  "why": "9.8 مضروبة في 0.91 و 0.95 تطلع 8.47 و تتقرب لـ 8.5."
+ },
+ {
+  "id": "pentesting/11/0/4#q1",
+  "lessonKey": "pentesting/11/0/4",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه الدرجة وحدها مش كفاية للترتيب؟",
+  "options": [
+   "لأن التعرض و أهمية الأصل بيغيروا الأثر الفعلي",
+   "لأنها مش دقيقة",
+   "لأنها قديمة",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "السياق بيحدد الخطر الحقيقي."
+ },
+ {
+  "id": "pentesting/11/0/4#q2",
+  "lessonKey": "pentesting/11/0/4",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يشارك في القرار؟",
+  "options": [
+   "مالك النظام و فريق التشغيل",
+   "البائع",
+   "مزود الـ DNS",
+   "مزود الكهرباء"
+  ],
+  "correctIndex": 0,
+  "why": "المالك هو اللي يعرف الأثر التجاري."
+ },
+ {
+  "id": "pentesting/11/0/4#q3",
+  "lessonKey": "pentesting/11/0/4",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "first CVE-C | score 20.475 | last CVE-A",
+   "first CVE-B | score 13.725 | last CVE-A",
+   "first CVE-C | score 9.1 | last CVE-A",
+   "first CVE-C | score 20.475 | last CVE-B"
+  ],
+  "correctIndex": 0,
+  "why": "CVE-C بدرجة 9.1 مضروبة في 2.25 تطلع 20.475، و الأخير هو غير المكشوف."
+ },
+ {
+  "id": "pentesting/11/0/5#q1",
+  "lessonKey": "pentesting/11/0/5",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه الفرز خطوة أساسية؟",
+  "options": [
+   "لأنه بيميز الثغرات الحقيقية من الضجيج",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "من غير فرز التقرير بيبقى ضجيج."
+ },
+ {
+  "id": "pentesting/11/0/5#q2",
+  "lessonKey": "pentesting/11/0/5",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي الفحص قابل للتكرار؟",
+  "options": [
+   "نطاق ثابت و إعدادات موثقة",
+   "تغيير الأدوات كل مرة",
+   "تشغيل عشوائي",
+   "إخفاء النتائج"
+  ],
+  "correctIndex": 0,
+  "why": "الثبات بيمكّن المقارنة بين الفحوصات."
+ },
+ {
+  "id": "pentesting/11/0/5#q3",
+  "lessonKey": "pentesting/11/0/5",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "steps 5 | done 4 | missing triage",
+   "steps 5 | done 5 | missing none",
+   "steps 5 | done 3 | missing triage",
+   "steps 4 | done 4 | missing triage"
+  ],
+  "correctIndex": 0,
+  "why": "خطوة الفرز هي الناقصة."
+ },
+ {
+  "id": "pentesting/11/0/6#q1",
+  "lessonKey": "pentesting/11/0/6",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه دليلين مستقلين؟",
+  "options": [
+   "لأن كل أداة ممكن تخطئ بنفس الطريقة لو المصدر واحد",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاستقلال بيقلل احتمال الخطأ المشترك."
+ },
+ {
+  "id": "pentesting/11/0/6#q2",
+  "lessonKey": "pentesting/11/0/6",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يترفق بالنتيجة؟",
+  "options": [
+   "خطوات التكرار و الدليل و الأثر",
+   "رأي شخصي",
+   "اسم الأداة بس",
+   "وقت الفحص فقط"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار هو اللي يخلي النتيجة قابلة للتحقق."
+ },
+ {
+  "id": "pentesting/11/0/6#q3",
+  "lessonKey": "pentesting/11/0/6",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "findings 3 | confirmed 2 | pending 1",
+   "findings 3 | confirmed 1 | pending 2",
+   "findings 3 | confirmed 3 | pending 0",
+   "findings 2 | confirmed 2 | pending 0"
+  ],
+  "correctIndex": 0,
+  "why": "F1 و F3 عندهم دليلين أو أكتر."
+ },
+ {
+  "id": "pentesting/11/0/7#q1",
+  "lessonKey": "pentesting/11/0/7",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه الدليل الأقل أثرًا أفضل؟",
+  "options": [
+   "لأنه يثبت المشكلة من غير ضرر أو فقدان بيانات",
+   "لأنه أسرع",
+   "لأنه أرخص",
+   "لأنه مش بيتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "إثبات بدون ضرر هو المعيار المهني."
+ },
+ {
+  "id": "pentesting/11/0/7#q2",
+  "lessonKey": "pentesting/11/0/7",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يكون في الدليل العملي؟",
+  "options": [
+   "خطوات دقيقة و نتيجة متوقعة و نطاق محدود",
+   "أقصى ضرر ممكن",
+   "بيانات حقيقية للمستخدمين",
+   "تعديل على الإنتاج"
+  ],
+  "correctIndex": 0,
+  "why": "الحدود هي اللي تحمي العميل و أنت."
+ },
+ {
+  "id": "pentesting/11/0/7#q3",
+  "lessonKey": "pentesting/11/0/7",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "steps 4 | allowed 2 | blocked 2",
+   "steps 4 | allowed 3 | blocked 1",
+   "steps 4 | allowed 1 | blocked 3",
+   "steps 3 | allowed 2 | blocked 1"
+  ],
+  "correctIndex": 0,
+  "why": "خطوتين آمنتين و اتنين ممنوعتين."
+ },
+ {
+  "id": "pentesting/11/0/8#q1",
+  "lessonKey": "pentesting/11/0/8",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه سبب شائع للنتائج الكاذبة؟",
+  "options": [
+   "إعداد فحص غير مناسب للتقنية أو نسخة قديمة من قاعدة التوقيعات",
+   "سرعة الشبكة",
+   "حجم السجل",
+   "اسم النطاق"
+  ],
+  "correctIndex": 0,
+  "why": "الإعداد الخاطئ بيقرأ سلوك طبيعي كخلل."
+ },
+ {
+  "id": "pentesting/11/0/8#q2",
+  "lessonKey": "pentesting/11/0/8",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يحصل مع كل نتيجة كاذبة؟",
+  "options": [
+   "تسجيلها و ضبط القاعدة لتقليل التكرار",
+   "تجاهلها",
+   "حذفها من السجل",
+   "إعادة الفحص للأبد"
+  ],
+  "correctIndex": 0,
+  "why": "التسجيل بيحسن الجودة على المدى الطويل."
+ },
+ {
+  "id": "pentesting/11/0/8#q3",
+  "lessonKey": "pentesting/11/0/8",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "results 4 | false_positives 1 | rate_pct 25",
+   "results 4 | false_positives 2 | rate_pct 50",
+   "results 4 | false_positives 1 | rate_pct 20",
+   "results 4 | false_positives 0 | rate_pct 0"
+  ],
+  "correctIndex": 0,
+  "why": "نتيجة كاذبة واحدة من أربع = 25 بالمئة."
+ },
+ {
+  "id": "pentesting/11/0/9#q1",
+  "lessonKey": "pentesting/11/0/9",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "ليه المدة المتفق عليها لكل درجة؟",
+  "options": [
+   "لأنها بتحدد أولوية الإصلاح و المسؤولية",
+   "لأنها أسرع",
+   "لأنها بتقلل الترافيك",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاتفاق بيحوّل الأولوية لالتزام واضح."
+ },
+ {
+  "id": "pentesting/11/0/9#q2",
+  "lessonKey": "pentesting/11/0/9",
+  "phaseKey": "pentesting/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يظهر في المتابعة؟",
+  "options": [
+   "حالة كل ثغرة و مالكها و تاريخ الاستحقاق",
+   "سرعة الشبكة",
+   "أسماء الأدوات فقط",
+   "عدد الفحوصات"
+  ],
+  "correctIndex": 0,
+  "why": "المتابعة بتحتاج مسؤول و تاريخ."
+ },
+ {
+  "id": "pentesting/11/0/9#q3",
+  "lessonKey": "pentesting/11/0/9",
+  "phaseKey": "pentesting/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "items 3 | overdue 2 | first F1 | fixed 1",
+   "items 3 | overdue 1 | first F3 | fixed 1",
+   "items 3 | overdue 2 | first F3 | fixed 1",
+   "items 3 | overdue 0 | first none | fixed 1"
+  ],
+  "correctIndex": 0,
+  "why": "F1 و F3 متأخرين، و الأول هو F1."
+ },
+ {
+  "id": "pentesting/12/0/0#q1",
+  "lessonKey": "pentesting/12/0/0",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه قسم المنهجية مهم؟",
+  "options": [
+   "لأنه بيوضح إيه اللي اتفحص و إزاي، فيحدد حدود الثقة في النتائج",
+   "لأنه أطول",
+   "لأنه إجباري",
+   "لأنه بيقلل الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "من غيره القارئ مش عارف حدود التغطية."
+ },
+ {
+  "id": "pentesting/12/0/0#q2",
+  "lessonKey": "pentesting/12/0/0",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يبقى في قسم النطاق؟",
+  "options": [
+   "الأهداف و الفترة و القيود",
+   "قائمة الأدوات بس",
+   "أسماء الفريق بس",
+   "الفاتورة"
+  ],
+  "correctIndex": 0,
+  "why": "النطاق هو مرجع صحة أي نتيجة."
+ },
+ {
+  "id": "pentesting/12/0/0#q3",
+  "lessonKey": "pentesting/12/0/0",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "sections 5 | present 4 | missing remediation",
+   "sections 5 | present 5 | missing none",
+   "sections 5 | present 3 | missing remediation",
+   "sections 4 | present 4 | missing remediation"
+  ],
+  "correctIndex": 0,
+  "why": "قسم الإصلاح هو الناقص."
+ },
+ {
+  "id": "pentesting/12/0/1#q1",
+  "lessonKey": "pentesting/12/0/1",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه النسبة أهم من العدد في الملخص؟",
+  "options": [
+   "لأنها بتوضح تركيز الخطر مش حجمه بس",
+   "لأنها أسهل",
+   "لأنها أدق رياضيًا",
+   "لأنها أسرع"
+  ],
+  "correctIndex": 0,
+  "why": "2 من 30 مختلفة تمامًا عن 2 من 5."
+ },
+ {
+  "id": "pentesting/12/0/1#q2",
+  "lessonKey": "pentesting/12/0/1",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتقال في الملخص؟",
+  "options": [
+   "أهم خطر و أثره التجاري و الخطوة التالية",
+   "كل خطوة تقنية",
+   "أوامر الأدوات",
+   "أسماء الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الملخص للقرار مش للتنفيذ."
+ },
+ {
+  "id": "pentesting/12/0/1#q3",
+  "lessonKey": "pentesting/12/0/1",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "total 30 | critical 2 | share_pct 6",
+   "total 30 | critical 2 | share_pct 10",
+   "total 30 | critical 3 | share_pct 10",
+   "total 16 | critical 2 | share_pct 12"
+  ],
+  "correctIndex": 0,
+  "why": "الإجمالي 30، الحرجة 2، و نسبتها 6 بالمئة."
+ },
+ {
+  "id": "pentesting/12/0/10#q1",
+  "lessonKey": "pentesting/12/0/10",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه مهارة التقرير مهمة في المسار؟",
+  "options": [
+   "لأن نتيجة الفحص من غير توصيل واضح مش بتتحول لإصلاح",
+   "لأنها أسهل",
+   "لأنها أسرع",
+   "لأنها إجبارية"
+  ],
+  "correctIndex": 0,
+  "why": "التواصل هو اللي بيحوّل الشغل لقيمة."
+ },
+ {
+  "id": "pentesting/12/0/10#q2",
+  "lessonKey": "pentesting/12/0/10",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي يثبت المهارة؟",
+  "options": [
+   "عمل موثق و نتائج قابلة للتكرار",
+   "عدد الشهادات بس",
+   "سنوات الخبرة بس",
+   "اسم الشركة"
+  ],
+  "correctIndex": 0,
+  "why": "الدليل العملي هو الأقوى."
+ },
+ {
+  "id": "pentesting/12/0/10#q3",
+  "lessonKey": "pentesting/12/0/10",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "skills 5 | gaps 3 | first web",
+   "skills 5 | gaps 2 | first web",
+   "skills 5 | gaps 3 | first cloud",
+   "skills 5 | gaps 4 | first web"
+  ],
+  "correctIndex": 0,
+  "why": "تلات فجوات: ويب و سحابة و تقارير."
+ },
+ {
+  "id": "pentesting/12/0/11#q1",
+  "lessonKey": "pentesting/12/0/11",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه المراجعة قبل التسليم أرخص؟",
+  "options": [
+   "لأن تصحيح تقرير منشور بيأثر على الثقة و بياخد وقت أطول",
+   "لأنها أسرع",
+   "لأنها بتقلل الحجم",
+   "لأنها إجبارية"
+  ],
+  "correctIndex": 0,
+  "why": "الخطأ المنشور بيكلف سمعة."
+ },
+ {
+  "id": "pentesting/12/0/11#q2",
+  "lessonKey": "pentesting/12/0/11",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بتراجعه المراجعة؟",
+  "options": [
+   "الدليل و الأثر و التصنيف و الاتساق",
+   "سرعة الشبكة",
+   "عدد الأدوات",
+   "أسماء الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "العناصر دي هي اللي تحدد جودة النتيجة."
+ },
+ {
+  "id": "pentesting/12/0/11#q3",
+  "lessonKey": "pentesting/12/0/11",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "findings 3 | need_fix 2 | first F2",
+   "findings 3 | need_fix 1 | first F2",
+   "findings 3 | need_fix 2 | first F1",
+   "findings 3 | need_fix 0 | first none"
+  ],
+  "correctIndex": 0,
+  "why": "F2 ناقص دليل و F3 ناقص أثر، و الأول هو F2."
+ },
+ {
+  "id": "pentesting/12/0/2#q1",
+  "lessonKey": "pentesting/12/0/2",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه خطوات التكرار أساسية؟",
+  "options": [
+   "لأنها بتخلي الفريق يقدر يتأكد و يصلح",
+   "لأنها أطول",
+   "لأنها إجبارية شكليًا",
+   "لأنها بتقلل الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "بدونها النتيجة ادعاء مش دليل."
+ },
+ {
+  "id": "pentesting/12/0/2#q2",
+  "lessonKey": "pentesting/12/0/2",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الأثر الجيد؟",
+  "options": [
+   "إنه يوصف نتيجة عملية مش مصطلح تقني",
+   "إنه طويل",
+   "إنه بالإنجليزي",
+   "إنه فيه أسماء أدوات"
+  ],
+  "correctIndex": 0,
+  "why": "الأثر لازم يكون مفهوم لصاحب القرار."
+ },
+ {
+  "id": "pentesting/12/0/2#q3",
+  "lessonKey": "pentesting/12/0/2",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "fields 5 | present 4 | missing fix",
+   "fields 5 | present 5 | missing none",
+   "fields 5 | present 3 | missing fix",
+   "fields 4 | present 4 | missing fix"
+  ],
+  "correctIndex": 0,
+  "why": "حقل الإصلاح هو الناقص."
+ },
+ {
+  "id": "pentesting/12/0/3#q1",
+  "lessonKey": "pentesting/12/0/3",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه الحدود لازم تكون مكتوبة؟",
+  "options": [
+   "لأنها بتخلي التصنيف قابل للمراجعة و متسق",
+   "لأنها أسرع",
+   "لأنها بتقلل الحجم",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاتساق بيقلل الخلاف."
+ },
+ {
+  "id": "pentesting/12/0/3#q2",
+  "lessonKey": "pentesting/12/0/3",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو التصنيف انطباعي؟",
+  "options": [
+   "نفس الثغرة تتصنف بشكل مختلف بين تقارير",
+   "مفيش فرق",
+   "النتيجة أدق",
+   "التقرير أسرع"
+  ],
+  "correctIndex": 0,
+  "why": "الانطباع بيختلف من شخص لآخر."
+ },
+ {
+  "id": "pentesting/12/0/3#q3",
+  "lessonKey": "pentesting/12/0/3",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "9.8=critical 7.5=high 6.9=medium 3.9=low 0.0=none",
+   "9.8=critical 7.5=high 6.9=high 3.9=low 0.0=none",
+   "9.8=critical 7.5=critical 6.9=medium 3.9=low 0.0=none",
+   "9.8=high 7.5=high 6.9=medium 3.9=low 0.0=none"
+  ],
+  "correctIndex": 0,
+  "why": "الحدود 9 و 7 و 4 هي اللي حكمت."
+ },
+ {
+  "id": "pentesting/12/0/4#q1",
+  "lessonKey": "pentesting/12/0/4",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه التوصية العامة مش مفيدة؟",
+  "options": [
+   "لأنها مش بتقول إيه يتعمل بالظبط و لا إزاي تتحقق",
+   "لأنها طويلة",
+   "لأنها قصيرة",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "التنفيذ محتاج خطوات و معيار."
+ },
+ {
+  "id": "pentesting/12/0/4#q2",
+  "lessonKey": "pentesting/12/0/4",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يكون في التوصية؟",
+  "options": [
+   "الخطوة و المسؤول و معيار التحقق",
+   "رأي شخصي",
+   "اسم الأداة",
+   "وقت التنفيذ فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الثلاثة بيميزوا توصية قابلة للمتابعة."
+ },
+ {
+  "id": "pentesting/12/0/4#q3",
+  "lessonKey": "pentesting/12/0/4",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "kinds 4 | covered 3 | steps 6",
+   "kinds 4 | covered 4 | steps 8",
+   "kinds 4 | covered 3 | steps 5",
+   "kinds 3 | covered 3 | steps 6"
+  ],
+  "correctIndex": 0,
+  "why": "ثلاثة أنواع مغطاة بمجموع 6 خطوات."
+ },
+ {
+  "id": "pentesting/12/0/5#q1",
+  "lessonKey": "pentesting/12/0/5",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه الإصلاح من غير تحقق مش إغلاق؟",
+  "options": [
+   "لأن الإصلاح ممكن يكون ناقص أو غير مطبق",
+   "لأنه أسرع",
+   "لأنه أرخص",
+   "لأنه مشفور"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق هو الدليل."
+ },
+ {
+  "id": "pentesting/12/0/5#q2",
+  "lessonKey": "pentesting/12/0/5",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتكتب في الإغلاق؟",
+  "options": [
+   "تاريخ التحقق و الدليل و من قام به",
+   "رأي شخصي",
+   "اسم الأداة فقط",
+   "عدد الفحوصات"
+  ],
+  "correctIndex": 0,
+  "why": "التوثيق بيمنع إعادة الفتح بدون سبب."
+ },
+ {
+  "id": "pentesting/12/0/5#q3",
+  "lessonKey": "pentesting/12/0/5",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "items 3 | closed 1 | open 2",
+   "items 3 | closed 2 | open 1",
+   "items 3 | closed 3 | open 0",
+   "items 2 | closed 1 | open 1"
+  ],
+  "correctIndex": 0,
+  "why": "F1 بس اللي متحقق، فالباقي مفتوح."
+ },
+ {
+  "id": "pentesting/12/0/6#q1",
+  "lessonKey": "pentesting/12/0/6",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه إجراءات الإيقاف مهمة؟",
+  "options": [
+   "لأنها تحدد إمتى تتوقف فورًا عند خطر على الإنتاج",
+   "لأنها أسرع",
+   "لأنها بتقلل الترافيك",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الوقف في الوقت الصح بيحمي الخدمة."
+ },
+ {
+  "id": "pentesting/12/0/6#q2",
+  "lessonKey": "pentesting/12/0/6",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيغطيه التعامل مع البيانات؟",
+  "options": [
+   "حفظ الأدلة و حذفها بعد الاتفاق",
+   "سرعة الفحص",
+   "عدد الأدوات",
+   "أسماء الفريق"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات الحساسة محتاجة قواعد واضحة."
+ },
+ {
+  "id": "pentesting/12/0/6#q3",
+  "lessonKey": "pentesting/12/0/6",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "required 5 | missing 1 | first data_handling",
+   "required 5 | missing 0 | first none",
+   "required 5 | missing 2 | first data_handling",
+   "required 4 | missing 1 | first data_handling"
+  ],
+  "correctIndex": 0,
+  "why": "حقل التعامل مع البيانات فاضي."
+ },
+ {
+  "id": "pentesting/12/0/7#q1",
+  "lessonKey": "pentesting/12/0/7",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه التوقيع من مالك الحق شرط؟",
+  "options": [
+   "لأنه بيثبت الإذن القانوني للفحص",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "بدون إذن، الفحص ممكن يكون مخالف للقانون."
+ },
+ {
+  "id": "pentesting/12/0/7#q2",
+  "lessonKey": "pentesting/12/0/7",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يحصل عند انتهاء التصريح؟",
+  "options": [
+   "يتوقف العمل و يتجدد التصريح كتابةً",
+   "يكمل تلقائيًا",
+   "يتحول لشفهي",
+   "يتجاهل"
+  ],
+  "correctIndex": 0,
+  "why": "الانتهاء بيوقف التصريح."
+ },
+ {
+  "id": "pentesting/12/0/7#q3",
+  "lessonKey": "pentesting/12/0/7",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "checks 3 | failed 0 | targets 1",
+   "checks 3 | failed 1 | targets 1",
+   "checks 3 | failed 0 | targets 0",
+   "checks 2 | failed 0 | targets 1"
+  ],
+  "correctIndex": 0,
+  "why": "كل الشروط متحققة و فيه هدف واحد مذكور."
+ },
+ {
+  "id": "pentesting/12/0/8#q1",
+  "lessonKey": "pentesting/12/0/8",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه المصطلح التقني لوحده مش كافي؟",
+  "options": [
+   "لأن القارئ مش بالضرورة يعرف معناه أو خطورته",
+   "لأنه طويل",
+   "لأنه إنجليزي",
+   "لأنه قديم"
+  ],
+  "correctIndex": 0,
+  "why": "الرسالة لازم توصّل الأثر و الإجراء."
+ },
+ {
+  "id": "pentesting/12/0/8#q2",
+  "lessonKey": "pentesting/12/0/8",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يكون في رسالة تنبيه؟",
+  "options": [
+   "الأثر و الخطورة و الخطوة التالية",
+   "اسم الأداة",
+   "عدد السجلات",
+   "اسم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الثلاثة بيخلوا الرسالة قابلة للتنفيذ."
+ },
+ {
+  "id": "pentesting/12/0/8#q3",
+  "lessonKey": "pentesting/12/0/8",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "messages 3 | clear 1 | first_len 47",
+   "messages 3 | clear 2 | first_len 47",
+   "messages 3 | clear 0 | first_len 0",
+   "messages 3 | clear 1 | first_len 38"
+  ],
+  "correctIndex": 0,
+  "why": "رسالة واحدة بس خالية من المصطلحات و فيها أثر واضح."
+ },
+ {
+  "id": "pentesting/12/0/9#q1",
+  "lessonKey": "pentesting/12/0/9",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "ليه التغطية الناقصة لازم تتكتب؟",
+  "options": [
+   "لأنها بتحدد حدود الاستنتاج في التقرير",
+   "لأنها أسرع",
+   "لأنها بتقلل الحجم",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "القارئ لازم يعرف إيه اللي ما اتفحصش."
+ },
+ {
+  "id": "pentesting/12/0/9#q2",
+  "lessonKey": "pentesting/12/0/9",
+  "phaseKey": "pentesting/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي المؤشر مفيد؟",
+  "options": [
+   "إنه مربوط بخطة واضحة قبل الفحص",
+   "إنه كبير",
+   "إنه بالإنجليزي",
+   "إنه في الملحق"
+  ],
+  "correctIndex": 0,
+  "why": "المقارنة محتاجة أساس."
+ },
+ {
+  "id": "pentesting/12/0/9#q3",
+  "lessonKey": "pentesting/12/0/9",
+  "phaseKey": "pentesting/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "planned 125 | tested 110 | coverage_pct 88 | gaps 1",
+   "planned 125 | tested 125 | coverage_pct 100 | gaps 0",
+   "planned 125 | tested 110 | coverage_pct 88 | gaps 2",
+   "planned 120 | tested 110 | coverage_pct 91 | gaps 1"
+  ],
+  "correctIndex": 0,
+  "why": "110 من 125 = 88 بالمئة، و فجوة واحدة في الـ API."
  },
  {
   "id": "pentesting/2/0/0#q1",
