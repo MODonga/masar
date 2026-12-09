@@ -4177,7 +4177,7 @@
   "kind": "official-docs",
   "pageTitle": "How to add analytics to your Next.js application",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-auth",
@@ -4187,7 +4187,7 @@
   "kind": "official-docs",
   "pageTitle": "How to implement authentication in Next.js",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-caching",
@@ -4197,7 +4197,7 @@
   "kind": "official-docs",
   "pageTitle": "Caching",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-cdn",
@@ -4237,7 +4237,7 @@
   "kind": "official-docs",
   "pageTitle": "Deploying",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-draft",
@@ -4247,7 +4247,7 @@
   "kind": "official-docs",
   "pageTitle": "How to preview content with Draft Mode in Next.js",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-dynamic-routes",
@@ -4287,7 +4287,7 @@
   "kind": "official-docs",
   "pageTitle": "Fetching Data",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-fonts",
@@ -4307,7 +4307,7 @@
   "kind": "official-docs",
   "pageTitle": "How to create forms with Server Actions",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-i18n",
@@ -4317,7 +4317,7 @@
   "kind": "official-docs",
   "pageTitle": "Internationalization",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-images",
@@ -4367,7 +4367,7 @@
   "kind": "official-docs",
   "pageTitle": "How to lazy load Client Components and libraries",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-link",
@@ -4417,7 +4417,7 @@
   "kind": "official-docs",
   "pageTitle": "Mutating Data",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-nextimage",
@@ -4427,7 +4427,7 @@
   "kind": "official-docs",
   "pageTitle": "Image Component",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-opentel",
@@ -4497,7 +4497,7 @@
   "kind": "official-docs",
   "pageTitle": "How to load and optimize scripts",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-security",
@@ -4507,7 +4507,7 @@
   "kind": "official-docs",
   "pageTitle": "How to think about data security in Next.js",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-self-host",
@@ -4517,7 +4517,7 @@
   "kind": "official-docs",
   "pageTitle": "How to self-host your Next.js application",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-server-client",
@@ -4537,7 +4537,7 @@
   "kind": "official-docs",
   "pageTitle": "How to create a static export of your Next.js application",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-streaming",
@@ -4557,7 +4557,7 @@
   "kind": "official-docs",
   "pageTitle": "Testing",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "next-ts",
@@ -8980,6 +8980,76 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "react-component-errors",
+  "name": "Component (error boundaries)",
+  "url": "https://react.dev/reference/react/Component",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Component",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "launchdarkly-docs",
+  "name": "Welcome to LaunchDarkly Docs",
+  "url": "https://docs.launchdarkly.com/",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Welcome to LaunchDarkly Docs",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "eslint-docs",
+  "name": "Documentation - ESLint - Pluggable JavaScript Linter",
+  "url": "https://eslint.org/docs/latest/",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Documentation - ESLint - Pluggable JavaScript Linter",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "expo-clipboard",
+  "name": "Expo Clipboard",
+  "url": "https://docs.expo.dev/versions/latest/sdk/clipboard/",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Expo Clipboard",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "rnfirebase-analytics",
+  "name": "React Native Firebase: analytics usage",
+  "url": "https://rnfirebase.io/analytics/usage",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Installation",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "sentry-react-native",
+  "name": "Sentry for React Native",
+  "url": "https://docs.sentry.io/platforms/react-native/",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Sentry for React Native",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "rn-publishing-play",
+  "name": "Publishing to Google Play Store",
+  "url": "https://reactnative.dev/docs/signed-apk-android",
+  "version": "live page",
+  "kind": "official-docs",
+  "pageTitle": "Publishing to Google Play Store · React Native",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "do-droplets",
   "name": "DigitalOcean Droplets documentation",
   "url": "https://docs.digitalocean.com/products/droplets/",
@@ -9046,76 +9116,6 @@
   "version": "Odoo 18.0",
   "kind": "official-docs",
   "pageTitle": "Inventory — Odoo 18.0 documentation",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "react-component-errors",
-  "name": "React reference: Component, catching rendering errors with an error boundary",
-  "url": "https://react.dev/reference/react/Component",
-  "version": "react.dev (live)",
-  "kind": "official-docs",
-  "pageTitle": "Component",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "launchdarkly-docs",
-  "name": "LaunchDarkly documentation (feature flags)",
-  "url": "https://docs.launchdarkly.com/",
-  "version": "LaunchDarkly docs (live)",
-  "kind": "official-docs",
-  "pageTitle": "Welcome to LaunchDarkly Docs",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "eslint-docs",
-  "name": "ESLint documentation",
-  "url": "https://eslint.org/docs/latest/",
-  "version": "ESLint latest",
-  "kind": "official-docs",
-  "pageTitle": "Documentation - ESLint",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "expo-clipboard",
-  "name": "Expo SDK: Clipboard",
-  "url": "https://docs.expo.dev/versions/latest/sdk/clipboard/",
-  "version": "Expo SDK latest",
-  "kind": "official-docs",
-  "pageTitle": "Expo Clipboard",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "rnfirebase-analytics",
-  "name": "React Native Firebase: Analytics usage",
-  "url": "https://rnfirebase.io/analytics/usage",
-  "version": "live page",
-  "kind": "official-docs",
-  "pageTitle": "Analytics usage",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "sentry-react-native",
-  "name": "Sentry for React Native",
-  "url": "https://docs.sentry.io/platforms/react-native/",
-  "version": "Sentry docs (live)",
-  "kind": "official-docs",
-  "pageTitle": "Sentry for React Native",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-09"
- },
- {
-  "slug": "rn-publishing-play",
-  "name": "React Native: Publishing to Google Play Store",
-  "url": "https://reactnative.dev/docs/signed-apk-android",
-  "version": "reactnative.dev (live)",
-  "kind": "official-docs",
-  "pageTitle": "Publishing to Google Play Store",
   "httpStatus": 200,
   "checkedAt": "2026-12-09"
  }

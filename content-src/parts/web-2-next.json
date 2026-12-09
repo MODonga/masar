@@ -1,0 +1,5983 @@
+{
+ "sources": [
+  {
+   "slug": "fig-autolayout",
+   "name": "Guide to auto layout in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to auto layout in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-color",
+   "name": "Guide to fills - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360041003694-Guide-to-fills",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to fills - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-comments",
+   "name": "Guide to comments in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360039825314-Guide-to-comments-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to comments in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-components",
+   "name": "Guide to components in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to components in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-constraints",
+   "name": "Apply constraints to define how layers resize - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360039957734-Apply-constraints-to-define-how-layers-resize",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Apply constraints to define how layers resize - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-devmode",
+   "name": "Guide to Dev Mode in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to Dev Mode in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-export",
+   "name": "Export static designs from Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Export static designs from Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-figjam",
+   "name": "Guide to FigJam - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/1500004362321-Guide-to-FigJam",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to FigJam - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-frames",
+   "name": "Frames in Figma Design - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma-Design",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Frames in Figma Design - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-interactions",
+   "name": "Prototype triggers - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360040035834-Prototype-triggers",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Prototype triggers - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-intro",
+   "name": "What is Figma? - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/14563969806359-What-is-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "What is Figma? - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-layout-grid",
+   "name": "Create layout guides - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360040450513-Create-layout-guides",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Create layout guides - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-libraries",
+   "name": "Guide to libraries in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360041051154-Guide-to-libraries-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to libraries in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-plugins",
+   "name": "Create a classic plugin for development - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360042786733-Create-a-classic-plugin-for-development",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Create a classic plugin for development - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-prototype",
+   "name": "Guide to prototyping in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to prototyping in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-smart-animate",
+   "name": "Smart animate layers between frames - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360039818874-Smart-animate-layers-between-frames",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Smart animate layers between frames - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-styles",
+   "name": "Create and edit styles - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360038746534-Create-and-edit-styles",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Create and edit styles - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-text",
+   "name": "Explore text properties - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360039956634-Explore-text-properties",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Explore text properties - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-variables",
+   "name": "Guide to variables in Figma - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Guide to variables in Figma - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-variants",
+   "name": "Create and use variants - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Create and use variants - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "fig-vectors",
+   "name": "Vector networks - Figma Learn - Help Center",
+   "url": "https://help.figma.com/hc/en-us/articles/360040450213-Vector-networks",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Vector networks - Figma Learn - Help Center",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig",
+   "name": "Human Interface Guidelines | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Human Interface Guidelines | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-a11y",
+   "name": "Accessibility | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Accessibility | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-buttons",
+   "name": "Buttons | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Buttons | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-color",
+   "name": "Color | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Color | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-dark",
+   "name": "Dark Mode | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Dark Mode | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-feedback",
+   "name": "Feedback | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Feedback | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-icons",
+   "name": "Icons | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/icons",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Icons | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-layout",
+   "name": "Layout | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Layout | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-motion",
+   "name": "Motion | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Motion | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-navigation",
+   "name": "Navigation and search | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Navigation and search | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-onboarding",
+   "name": "Onboarding | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Onboarding | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-rtl",
+   "name": "Right to left | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Right to left | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-typography",
+   "name": "Typography | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Typography | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "hig-writing",
+   "name": "Writing | Apple Developer Documentation",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/writing",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Writing | Apple Developer Documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-a11y",
+   "name": "Accessibility designing – Material Design 3",
+   "url": "https://m3.material.io/foundations/designing/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Accessibility designing – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-buttons",
+   "name": "Buttons – Material Design 3",
+   "url": "https://m3.material.io/components/buttons/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Buttons – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-components",
+   "name": "Components – Material Design 3",
+   "url": "https://m3.material.io/components",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Components – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-dialogs",
+   "name": "Dialogs – Material Design 3",
+   "url": "https://m3.material.io/components/dialogs/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Dialogs – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-elevation",
+   "name": "Elevation – Material Design 3",
+   "url": "https://m3.material.io/styles/elevation/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Elevation – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-foundations",
+   "name": "Foundations - Material Design 3 - Learn the basics of Material",
+   "url": "https://m3.material.io/foundations",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Foundations - Material Design 3 - Learn the basics of Material",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-icons",
+   "name": "Icons – Material Design 3",
+   "url": "https://m3.material.io/styles/icons/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Icons – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-motion",
+   "name": "Motion – Material Design 3",
+   "url": "https://m3.material.io/styles/motion/overview/how-it-works",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Motion – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-navbar",
+   "name": "Navigation bar – Material Design 3",
+   "url": "https://m3.material.io/components/navigation-bar/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Navigation bar – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-textfields",
+   "name": "Text fields – Material Design 3",
+   "url": "https://m3.material.io/components/text-fields/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Text fields – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "m3-typography",
+   "name": "Typography – Material Design 3",
+   "url": "https://m3.material.io/styles/typography/overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Typography – Material Design 3",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-a11y",
+   "name": "Accessibility on the web - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Accessibility on the web - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-abort",
+   "name": "AbortController - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "AbortController - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-addevent",
+   "name": "EventTarget: addEventListener() method - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "EventTarget: addEventListener() method - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-animations",
+   "name": "Using CSS animations - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using CSS animations - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-aria",
+   "name": "ARIA - Accessibility | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "ARIA - Accessibility | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-box-model",
+   "name": "Introduction to the CSS box model - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Introduction to the CSS box model - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-caching",
+   "name": "HTTP caching - HTTP | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "HTTP caching - HTTP | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-cascade",
+   "name": "Introduction to the CSS cascade - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Introduction to the CSS cascade - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-classlist",
+   "name": "Element: classList property - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/classList",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Element: classList property - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-color",
+   "name": "CSS colors - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS colors - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-color-scheme",
+   "name": "prefers-color-scheme CSS media feature - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "prefers-color-scheme CSS media feature - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-constraint",
+   "name": "Client-side form validation - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Client-side form validation - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-container",
+   "name": "CSS container queries - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS container queries - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-cors",
+   "name": "Cross-Origin Resource Sharing (CORS) - HTTP | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Cross-Origin Resource Sharing (CORS) - HTTP | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-createel",
+   "name": "Document: createElement() method - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Document: createElement() method - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-csp",
+   "name": "Content Security Policy (CSP) - HTTP | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Content Security Policy (CSP) - HTTP | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-css-first",
+   "name": "CSS styling basics - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS styling basics - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-css-layout",
+   "name": "CSS layout - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS layout - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-custom-props",
+   "name": "Using CSS custom properties (variables) - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using CSS custom properties (variables) - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-dataset",
+   "name": "HTMLElement: dataset property - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "HTMLElement: dataset property - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-dom",
+   "name": "Document Object Model (DOM) - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Document Object Model (DOM) - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-events",
+   "name": "Introduction to events - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Introduction to events - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-fetch",
+   "name": "Using the Fetch API - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using the Fetch API - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-flexbox",
+   "name": "Basic concepts of flexbox - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Basic concepts of flexbox - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-focus-visible",
+   "name": ":focus-visible CSS pseudo-class - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": ":focus-visible CSS pseudo-class - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-fonts",
+   "name": "CSS fonts - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS fonts - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-formdata",
+   "name": "FormData - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "FormData - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-grid",
+   "name": "Basic concepts of grid layout - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Basic concepts of grid layout - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-html-basics",
+   "name": "Basic HTML syntax - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Basic HTML syntax - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-html-forms",
+   "name": "Web forms - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Web forms - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-html-ref",
+   "name": "HTML elements reference - HTML | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "HTML elements reference - HTML | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-http",
+   "name": "Overview of HTTP - HTTP | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Overview of HTTP - HTTP | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-intersection",
+   "name": "Intersection Observer API - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Intersection Observer API - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-arrays",
+   "name": "Indexed collections - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Indexed collections - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-asyncfn",
+   "name": "async function - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "async function - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-classes",
+   "name": "Using classes - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using classes - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-closures",
+   "name": "Closures - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Closures - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-control",
+   "name": "Control flow and error handling - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Control flow and error handling - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-date",
+   "name": "Date - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Date - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-destructuring",
+   "name": "Destructuring - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Destructuring - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-errors",
+   "name": "try...catch - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "try...catch - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-eventloop",
+   "name": "JavaScript execution model - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "JavaScript execution model - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-functions",
+   "name": "Functions - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Functions - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-grammar",
+   "name": "Grammar and types - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Grammar and types - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-intl",
+   "name": "Intl - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Intl - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-iterators",
+   "name": "Iterators and generators - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Iterators and generators - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-json",
+   "name": "JSON - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "JSON - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-keyed",
+   "name": "Keyed collections - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Keyed collections - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-map",
+   "name": "Array.prototype.map() - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Array.prototype.map() - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-modules",
+   "name": "JavaScript modules - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "JavaScript modules - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-nullish",
+   "name": "Nullish coalescing operator (??) - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Nullish coalescing operator (??) - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-objects",
+   "name": "Working with objects - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Working with objects - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-optchain",
+   "name": "Optional chaining (?.) - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Optional chaining (?.) - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-promises",
+   "name": "Using promises - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using promises - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-proto",
+   "name": "Inheritance and the prototype chain - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Inheritance and the prototype chain - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-reduce",
+   "name": "Array.prototype.reduce() - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Array.prototype.reduce() - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-regex",
+   "name": "Regular expressions - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Regular expressions - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-spread",
+   "name": "Spread syntax (...) - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Spread syntax (...) - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-template",
+   "name": "Template literals (Template strings) - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Template literals (Template strings) - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-js-this",
+   "name": "this - JavaScript | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "this - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-jsdom-dom",
+   "name": "Document: querySelector() method - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Document: querySelector() method - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-lazy",
+   "name": "Lazy loading - Performance | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Lazy loading - Performance | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-logical",
+   "name": "CSS logical properties and values - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS logical properties and values - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-media-queries",
+   "name": "Using media queries - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using media queries - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-perf",
+   "name": "Web performance | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Web performance | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-reduced-motion",
+   "name": "prefers-reduced-motion CSS media feature - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "prefers-reduced-motion CSS media feature - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-responsive-img",
+   "name": "Using responsive images in HTML - HTML | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using responsive images in HTML - HTML | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-storage",
+   "name": "Using the Web Storage API - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using the Web Storage API - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-svg",
+   "name": "SVG: Scalable Vector Graphics | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "SVG: Scalable Vector Graphics | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-sw",
+   "name": "Service Worker API - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Service Worker API - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-transitions",
+   "name": "Using CSS transitions - CSS | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using CSS transitions - CSS | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-typography",
+   "name": "CSS text styling - Learn web development | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS text styling - Learn web development | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "mdn-url",
+   "name": "URL - Web APIs | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "URL - Web APIs | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-analytics",
+   "name": "How to add analytics to your Next.js application",
+   "url": "https://nextjs.org/docs/app/guides/analytics",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to add analytics to your Next.js application",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-auth",
+   "name": "How to implement authentication in Next.js",
+   "url": "https://nextjs.org/docs/app/guides/authentication",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to implement authentication in Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-caching",
+   "name": "Caching",
+   "url": "https://nextjs.org/docs/app/getting-started/caching",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Caching",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-cdn",
+   "name": "Using a CDN with Next.js",
+   "url": "https://nextjs.org/docs/app/guides/cdn-caching",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using a CDN with Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-ci",
+   "name": "How to configure Continuous Integration (CI) build caching",
+   "url": "https://nextjs.org/docs/app/guides/ci-build-caching",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to configure Continuous Integration (CI) build caching",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-css",
+   "name": "CSS",
+   "url": "https://nextjs.org/docs/app/getting-started/css",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "CSS",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-deploy",
+   "name": "Deploying",
+   "url": "https://nextjs.org/docs/app/getting-started/deploying",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Deploying",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-draft",
+   "name": "How to preview content with Draft Mode in Next.js",
+   "url": "https://nextjs.org/docs/app/guides/draft-mode",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to preview content with Draft Mode in Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-dynamic-routes",
+   "name": "Dynamic Route Segments",
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Dynamic Route Segments",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-env",
+   "name": "How to use environment variables in Next.js",
+   "url": "https://nextjs.org/docs/app/guides/environment-variables",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to use environment variables in Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-error",
+   "name": "Error Handling",
+   "url": "https://nextjs.org/docs/app/getting-started/error-handling",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Error Handling",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-fetching",
+   "name": "Fetching Data",
+   "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Fetching Data",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-fonts",
+   "name": "Font Optimization",
+   "url": "https://nextjs.org/docs/app/getting-started/fonts",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Font Optimization",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-forms",
+   "name": "How to create forms with Server Actions",
+   "url": "https://nextjs.org/docs/app/guides/forms",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to create forms with Server Actions",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-i18n",
+   "name": "Internationalization",
+   "url": "https://nextjs.org/docs/app/guides/internationalization",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Internationalization",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-images",
+   "name": "Image Optimization",
+   "url": "https://nextjs.org/docs/app/getting-started/images",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Image Optimization",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-install",
+   "name": "Installation",
+   "url": "https://nextjs.org/docs/app/getting-started/installation",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Installation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-jest",
+   "name": "How to set up Jest with Next.js",
+   "url": "https://nextjs.org/docs/app/guides/testing/jest",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to set up Jest with Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-layouts",
+   "name": "Layouts and Pages",
+   "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Layouts and Pages",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-lazy",
+   "name": "How to lazy load Client Components and libraries",
+   "url": "https://nextjs.org/docs/app/guides/lazy-loading",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to lazy load Client Components and libraries",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-link",
+   "name": "Linking and Navigating",
+   "url": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Linking and Navigating",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-loading",
+   "name": "loading.js",
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "loading.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-memory",
+   "name": "How to optimize memory usage",
+   "url": "https://nextjs.org/docs/app/guides/memory-usage",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to optimize memory usage",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-metadata",
+   "name": "Metadata and OG images",
+   "url": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Metadata and OG images",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-mutating",
+   "name": "Mutating Data",
+   "url": "https://nextjs.org/docs/app/getting-started/mutating-data",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Mutating Data",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-nextimage",
+   "name": "Image Component",
+   "url": "https://nextjs.org/docs/app/api-reference/components/image",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Image Component",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-opentel",
+   "name": "How to set up instrumentation with OpenTelemetry",
+   "url": "https://nextjs.org/docs/app/guides/open-telemetry",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to set up instrumentation with OpenTelemetry",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-playwright",
+   "name": "How to set up Playwright with Next.js",
+   "url": "https://nextjs.org/docs/app/guides/testing/playwright",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to set up Playwright with Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-production",
+   "name": "How to optimize your Next.js application for production",
+   "url": "https://nextjs.org/docs/app/guides/production-checklist",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to optimize your Next.js application for production",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-proxy",
+   "name": "proxy.js",
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "proxy.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-redirecting",
+   "name": "How to handle redirects in Next.js",
+   "url": "https://nextjs.org/docs/app/guides/redirecting",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to handle redirects in Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-route-handlers",
+   "name": "Route Handlers",
+   "url": "https://nextjs.org/docs/app/getting-started/route-handlers",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Route Handlers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-scripts",
+   "name": "How to load and optimize scripts",
+   "url": "https://nextjs.org/docs/app/guides/scripts",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to load and optimize scripts",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-security",
+   "name": "How to think about data security in Next.js",
+   "url": "https://nextjs.org/docs/app/guides/data-security",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to think about data security in Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-self-host",
+   "name": "How to self-host your Next.js application",
+   "url": "https://nextjs.org/docs/app/guides/self-hosting",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to self-host your Next.js application",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-server-client",
+   "name": "Server and Client Components",
+   "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Server and Client Components",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-static",
+   "name": "How to create a static export of your Next.js application",
+   "url": "https://nextjs.org/docs/app/guides/static-exports",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to create a static export of your Next.js application",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-streaming",
+   "name": "Streaming",
+   "url": "https://nextjs.org/docs/app/guides/streaming",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Streaming",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-testing",
+   "name": "Testing",
+   "url": "https://nextjs.org/docs/app/guides/testing",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Testing",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "next-ts",
+   "name": "TypeScript",
+   "url": "https://nextjs.org/docs/app/api-reference/config/typescript",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-usepathname",
+   "name": "usePathname",
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-pathname",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "usePathname",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "next-vitest",
+   "name": "How to set up Vitest with Next.js",
+   "url": "https://nextjs.org/docs/app/guides/testing/vitest",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "How to set up Vitest with Next.js",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-cardsort",
+   "name": "Industry practice source (not an official standard): Card Sorting: Uncover Users' Mental Models - NN/G",
+   "url": "https://www.nngroup.com/articles/card-sorting-definition/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Card Sorting: Uncover Users' Mental Models - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-critique",
+   "name": "Industry practice source (not an official standard): Design Critiques: Encourage a Positive Culture to Improve Products - NN/G",
+   "url": "https://www.nngroup.com/articles/design-critiques/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Design Critiques: Encourage a Positive Culture to Improve Products - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-critique-derailed",
+   "name": "Industry practice source (not an official standard): Derailed Design Critiques: Tactics for Getting Back on Track - NN/G",
+   "url": "https://www.nngroup.com/articles/derailed-design-critiques/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Derailed Design Critiques: Tactics for Getting Back on Track - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-heuristics",
+   "name": "Industry practice source (not an official standard): 10 Usability Heuristics for User Interface Design - NN/G",
+   "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "10 Usability Heuristics for User Interface Design - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-interviews",
+   "name": "Industry practice source (not an official standard): User Interviews 101 - NN/G",
+   "url": "https://www.nngroup.com/articles/user-interviews/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "User Interviews 101 - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-iterative-case",
+   "name": "Industry practice source (not an official standard): Case Study: Iterative Design and Prototype Testing of the NN/g Homepage - NN/G",
+   "url": "https://www.nngroup.com/articles/case-study-iterative-design-prototyping/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Case Study: Iterative Design and Prototype Testing of the NN/g Homepage - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-lowfi",
+   "name": "Industry practice source (not an official standard): UX Prototypes: Low Fidelity vs. High Fidelity - NN/G",
+   "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "UX Prototypes: Low Fidelity vs. High Fidelity - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-personas",
+   "name": "Industry practice source (not an official standard): Personas Make Users Memorable - NN/G",
+   "url": "https://www.nngroup.com/articles/persona/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Personas Make Users Memorable - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-portfolio",
+   "name": "Industry practice source (not an official standard): 5 Steps to Creating a UX-Design Portfolio - NN/G",
+   "url": "https://www.nngroup.com/articles/ux-design-portfolios/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "5 Steps to Creating a UX-Design Portfolio - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-specs",
+   "name": "Industry practice source (not an official standard): Use Good Prototype Specifications to Empower Team Collaboration - NN/G",
+   "url": "https://www.nngroup.com/articles/prototype-specifications/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Use Good Prototype Specifications to Empower Team Collaboration - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-stories",
+   "name": "Industry practice source (not an official standard): UX Stories Communicate Designs - NN/G",
+   "url": "https://www.nngroup.com/articles/ux-stories/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "UX Stories Communicate Designs - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-usabtest",
+   "name": "Industry practice source (not an official standard): Usability Testing 101 - NN/G",
+   "url": "https://www.nngroup.com/articles/usability-testing-101/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Usability Testing 101 - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-userflows",
+   "name": "Industry practice source (not an official standard): User Journeys vs. User Flows - NN/G",
+   "url": "https://www.nngroup.com/articles/user-journeys-vs-user-flows/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "User Journeys vs. User Flows - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-adding",
+   "name": "Adding Interactivity – React",
+   "url": "https://react.dev/learn/adding-interactivity",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Adding Interactivity – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-arrays",
+   "name": "Updating Arrays in State – React",
+   "url": "https://react.dev/learn/updating-arrays-in-state",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Updating Arrays in State – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-cache",
+   "name": "cache – React",
+   "url": "https://react.dev/reference/react/cache",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "cache – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-compiler",
+   "name": "React Compiler – React",
+   "url": "https://react.dev/learn/react-compiler",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "React Compiler – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-conditional",
+   "name": "Conditional Rendering – React",
+   "url": "https://react.dev/learn/conditional-rendering",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Conditional Rendering – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-context",
+   "name": "Passing Data Deeply with Context – React",
+   "url": "https://react.dev/learn/passing-data-deeply-with-context",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Passing Data Deeply with Context – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-controlled",
+   "name": "Reacting to Input with State – React",
+   "url": "https://react.dev/learn/reacting-to-input-with-state",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Reacting to Input with State – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-custom-hooks",
+   "name": "Reusing Logic with Custom Hooks – React",
+   "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Reusing Logic with Custom Hooks – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-describing",
+   "name": "Describing the UI – React",
+   "url": "https://react.dev/learn/describing-the-ui",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Describing the UI – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-devtools",
+   "name": "React Developer Tools – React",
+   "url": "https://react.dev/learn/react-developer-tools",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "React Developer Tools – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-effects",
+   "name": "Synchronizing with Effects – React",
+   "url": "https://react.dev/learn/synchronizing-with-effects",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Synchronizing with Effects – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-escape",
+   "name": "Escape Hatches – React",
+   "url": "https://react.dev/learn/escape-hatches",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Escape Hatches – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-events",
+   "name": "Responding to Events – React",
+   "url": "https://react.dev/learn/responding-to-events",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Responding to Events – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-forms-actions",
+   "name": "<form> – React",
+   "url": "https://react.dev/reference/react-dom/components/form",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "<form> – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-hooks-ref",
+   "name": "Built-in React Hooks – React",
+   "url": "https://react.dev/reference/react/hooks",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Built-in React Hooks – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-input",
+   "name": "<input> – React",
+   "url": "https://react.dev/reference/react-dom/components/input",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "<input> – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-jsx",
+   "name": "Writing Markup with JSX – React",
+   "url": "https://react.dev/learn/writing-markup-with-jsx",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Writing Markup with JSX – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-lazy",
+   "name": "lazy – React",
+   "url": "https://react.dev/reference/react/lazy",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "lazy – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-learn",
+   "name": "Quick Start – React",
+   "url": "https://react.dev/learn",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Quick Start – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-lists",
+   "name": "Rendering Lists – React",
+   "url": "https://react.dev/learn/rendering-lists",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Rendering Lists – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-manage-state",
+   "name": "Managing State – React",
+   "url": "https://react.dev/learn/managing-state",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Managing State – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-memo",
+   "name": "memo – React",
+   "url": "https://react.dev/reference/react/memo",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "memo – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-objects",
+   "name": "Updating Objects in State – React",
+   "url": "https://react.dev/learn/updating-objects-in-state",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Updating Objects in State – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-preserving",
+   "name": "Preserving and Resetting State – React",
+   "url": "https://react.dev/learn/preserving-and-resetting-state",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Preserving and Resetting State – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-profiler",
+   "name": "<Profiler> – React",
+   "url": "https://react.dev/reference/react/Profiler",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "<Profiler> – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-props",
+   "name": "Passing Props to a Component – React",
+   "url": "https://react.dev/learn/passing-props-to-a-component",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Passing Props to a Component – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-pure",
+   "name": "Keeping Components Pure – React",
+   "url": "https://react.dev/learn/keeping-components-pure",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Keeping Components Pure – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-queue",
+   "name": "Queueing a Series of State Updates – React",
+   "url": "https://react.dev/learn/queueing-a-series-of-state-updates",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Queueing a Series of State Updates – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-reducer",
+   "name": "Extracting State Logic into a Reducer – React",
+   "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Extracting State Logic into a Reducer – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-refs",
+   "name": "Referencing Values with Refs – React",
+   "url": "https://react.dev/learn/referencing-values-with-refs",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Referencing Values with Refs – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-render-commit",
+   "name": "Render and Commit – React",
+   "url": "https://react.dev/learn/render-and-commit",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Render and Commit – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-render-ref",
+   "name": "renderToStaticMarkup – React",
+   "url": "https://react.dev/reference/react-dom/server/renderToStaticMarkup",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "renderToStaticMarkup – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-server-components",
+   "name": "Server Components – React",
+   "url": "https://react.dev/reference/rsc/server-components",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Server Components – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-sharing",
+   "name": "Sharing State Between Components – React",
+   "url": "https://react.dev/learn/sharing-state-between-components",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Sharing State Between Components – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-snapshot",
+   "name": "State as a Snapshot – React",
+   "url": "https://react.dev/learn/state-as-a-snapshot",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "State as a Snapshot – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-startTransition",
+   "name": "startTransition – React",
+   "url": "https://react.dev/reference/react/startTransition",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "startTransition – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-state",
+   "name": "State: A Component's Memory – React",
+   "url": "https://react.dev/learn/state-a-components-memory",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "State: A Component's Memory – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-strictmode",
+   "name": "<StrictMode> – React",
+   "url": "https://react.dev/reference/react/StrictMode",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "<StrictMode> – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-structure-state",
+   "name": "Choosing the State Structure – React",
+   "url": "https://react.dev/learn/choosing-the-state-structure",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Choosing the State Structure – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-suspense",
+   "name": "<Suspense> – React",
+   "url": "https://react.dev/reference/react/Suspense",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "<Suspense> – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-testing",
+   "name": "act – React",
+   "url": "https://react.dev/reference/react/act",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "act – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-thinking",
+   "name": "Thinking in React – React",
+   "url": "https://react.dev/learn/thinking-in-react",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Thinking in React – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-tsx",
+   "name": "Using TypeScript – React",
+   "url": "https://react.dev/learn/typescript",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Using TypeScript – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-use",
+   "name": "use – React",
+   "url": "https://react.dev/reference/react/use",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "use – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-use-client",
+   "name": "'use client' directive – React",
+   "url": "https://react.dev/reference/rsc/use-client",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "'use client' directive – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-useactionstate",
+   "name": "useActionState – React",
+   "url": "https://react.dev/reference/react/useActionState",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useActionState – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-usecallback",
+   "name": "useCallback – React",
+   "url": "https://react.dev/reference/react/useCallback",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useCallback – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-usecontext",
+   "name": "useContext – React",
+   "url": "https://react.dev/reference/react/useContext",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useContext – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-usedeferred",
+   "name": "useDeferredValue – React",
+   "url": "https://react.dev/reference/react/useDeferredValue",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useDeferredValue – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-useeffect",
+   "name": "useEffect – React",
+   "url": "https://react.dev/reference/react/useEffect",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useEffect – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-usememo",
+   "name": "useMemo – React",
+   "url": "https://react.dev/reference/react/useMemo",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useMemo – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-useref",
+   "name": "useRef – React",
+   "url": "https://react.dev/reference/react/useRef",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useRef – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-usestate",
+   "name": "useState – React",
+   "url": "https://react.dev/reference/react/useState",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "useState – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-your-first-component",
+   "name": "Your First Component – React",
+   "url": "https://react.dev/learn/your-first-component",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Your First Component – React",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-basic-types",
+   "name": "TypeScript: Documentation - Everyday Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Everyday Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-classes",
+   "name": "TypeScript: Documentation - Classes",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Classes",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-conditional",
+   "name": "TypeScript: Documentation - Conditional Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Conditional Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-declaration",
+   "name": "TypeScript: Documentation - Introduction",
+   "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Introduction",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-enums",
+   "name": "TypeScript: Handbook - Enums",
+   "url": "https://www.typescriptlang.org/docs/handbook/enums.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Handbook - Enums",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-functions",
+   "name": "TypeScript: Documentation - More on Functions",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - More on Functions",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-generics",
+   "name": "TypeScript: Documentation - Generics",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Generics",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-handbook",
+   "name": "TypeScript: Handbook - The TypeScript Handbook",
+   "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Handbook - The TypeScript Handbook",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-indexed",
+   "name": "TypeScript: Documentation - Indexed Access Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Indexed Access Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-js",
+   "name": "TypeScript: Documentation - TypeScript for JavaScript Programmers",
+   "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - TypeScript for JavaScript Programmers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-jsx",
+   "name": "TypeScript: Documentation - JSX",
+   "url": "https://www.typescriptlang.org/docs/handbook/jsx.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - JSX",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-keyof",
+   "name": "TypeScript: Documentation - Keyof Type Operator",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Keyof Type Operator",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-mapped",
+   "name": "TypeScript: Documentation - Mapped Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Mapped Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-modules",
+   "name": "TypeScript: Documentation - Modules",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Modules",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-narrowing",
+   "name": "TypeScript: Documentation - Narrowing",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Narrowing",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-objects",
+   "name": "TypeScript: Documentation - Object Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Object Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-template",
+   "name": "TypeScript: Documentation - Template Literal Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Template Literal Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-tsconfig",
+   "name": "TypeScript: Documentation - What is a tsconfig.json",
+   "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - What is a tsconfig.json",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-typeofop",
+   "name": "TypeScript: Documentation - Typeof Type Operator",
+   "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Typeof Type Operator",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "ts-utility",
+   "name": "TypeScript: Documentation - Utility Types",
+   "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "TypeScript: Documentation - Utility Types",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "w3-dtcg",
+   "name": "Design Tokens Format Module 2025.10",
+   "url": "https://www.designtokens.org/tr/drafts/format/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Design Tokens Format Module 2025.10",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "w3c-i18n-bidi",
+   "name": "Inline markup and bidirectional text in HTML",
+   "url": "https://www.w3.org/International/articles/inline-bidi-markup/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Inline markup and bidirectional text in HTML",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "w3c-i18n-rtl",
+   "name": "Structural markup and right-to-left text in HTML",
+   "url": "https://www.w3.org/International/questions/qa-html-dir",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Structural markup and right-to-left text in HTML",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-apg",
+   "name": "ARIA Authoring Practices Guide | APG | WAI | W3C",
+   "url": "https://www.w3.org/WAI/ARIA/apg/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "ARIA Authoring Practices Guide | APG | WAI | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-contrast",
+   "name": "Understanding Success Criterion 1.4.3: Contrast (Minimum) | WAI | W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Understanding Success Criterion 1.4.3: Contrast (Minimum) | WAI | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-forms",
+   "name": "Forms Tutorial | Web Accessibility Initiative (WAI) | W3C",
+   "url": "https://www.w3.org/WAI/tutorials/forms/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Forms Tutorial | Web Accessibility Initiative (WAI) | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-fundamentals",
+   "name": "Accessibility Principles | Web Accessibility Initiative (WAI) | W3C",
+   "url": "https://www.w3.org/WAI/fundamentals/accessibility-principles/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Accessibility Principles | Web Accessibility Initiative (WAI) | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-images",
+   "name": "Images Tutorial | Web Accessibility Initiative (WAI) | W3C",
+   "url": "https://www.w3.org/WAI/tutorials/images/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Images Tutorial | Web Accessibility Initiative (WAI) | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-keyboard",
+   "name": "Understanding Success Criterion 2.1.1: Keyboard | WAI | W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Understanding Success Criterion 2.1.1: Keyboard | WAI | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-reflow",
+   "name": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-resize-text",
+   "name": "Understanding Success Criterion 1.4.4: Resize Text | WAI | W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Understanding Success Criterion 1.4.4: Resize Text | WAI | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wai-target-size",
+   "name": "Understanding Success Criterion 2.5.8: Target Size (Minimum) | WAI | W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Understanding Success Criterion 2.5.8: Target Size (Minimum) | WAI | W3C",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "wcag22",
+   "name": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "version": "live page",
+   "kind": "official-standard",
+   "pageTitle": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-cls",
+   "name": "Cumulative Layout Shift (CLS) | Articles | web.dev",
+   "url": "https://web.dev/articles/cls",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Cumulative Layout Shift (CLS) | Articles | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-inp",
+   "name": "Interaction to Next Paint (INP) | web.dev",
+   "url": "https://web.dev/articles/inp",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Interaction to Next Paint (INP) | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-lcp",
+   "name": "Largest Contentful Paint (LCP) | Articles | web.dev",
+   "url": "https://web.dev/articles/lcp",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Largest Contentful Paint (LCP) | Articles | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-a11y",
+   "name": "Learn Accessibility | web.dev",
+   "url": "https://web.dev/learn/accessibility",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn Accessibility | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-css",
+   "name": "Learn CSS | web.dev",
+   "url": "https://web.dev/learn/css",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn CSS | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-design",
+   "name": "Learn Responsive Design | web.dev",
+   "url": "https://web.dev/learn/design",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn Responsive Design | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-forms",
+   "name": "Learn Forms | web.dev",
+   "url": "https://web.dev/learn/forms",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn Forms | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-html",
+   "name": "Learn HTML | web.dev",
+   "url": "https://web.dev/learn/html",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn HTML | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-images",
+   "name": "Learn Images | web.dev",
+   "url": "https://web.dev/learn/images",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn Images | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-perf",
+   "name": "Learn Performance | web.dev",
+   "url": "https://web.dev/learn/performance",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn Performance | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-learn-privacy",
+   "name": "Learn Privacy | web.dev",
+   "url": "https://web.dev/learn/privacy",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Learn Privacy | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "web-vitals",
+   "name": "Web Vitals | Articles | web.dev",
+   "url": "https://web.dev/articles/vitals",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Web Vitals | Articles | web.dev",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  }
+ ],
+ "phases": [
+  {
+   "track": "web",
+   "order": 1,
+   "topics": [
+    {
+     "title": "Web Fundamentals (HTML & CSS)",
+     "items": [
+      {
+       "name": "How the Web and HTTP Work",
+       "source": "mdn-http"
+      },
+      {
+       "name": "HTML Document Structure and Syntax",
+       "source": "mdn-html-basics"
+      },
+      {
+       "name": "Semantic HTML Elements",
+       "source": "mdn-html-ref"
+      },
+      {
+       "name": "Responsive Images",
+       "source": "mdn-responsive-img"
+      },
+      {
+       "name": "SVG Basics",
+       "source": "mdn-svg"
+      },
+      {
+       "name": "Learn HTML Course",
+       "source": "web-learn-html"
+      },
+      {
+       "name": "CSS Styling Basics",
+       "source": "mdn-css-first"
+      },
+      {
+       "name": "The Cascade and Specificity",
+       "source": "mdn-cascade"
+      },
+      {
+       "name": "The Box Model",
+       "source": "mdn-box-model"
+      },
+      {
+       "name": "CSS Colors",
+       "source": "mdn-color"
+      },
+      {
+       "name": "Text Styling",
+       "source": "mdn-typography"
+      },
+      {
+       "name": "Web Fonts",
+       "source": "mdn-fonts"
+      },
+      {
+       "name": "CSS Custom Properties",
+       "source": "mdn-custom-props"
+      },
+      {
+       "name": "Logical Properties",
+       "source": "mdn-logical"
+      },
+      {
+       "name": "CSS Layout Overview",
+       "source": "mdn-css-layout"
+      },
+      {
+       "name": "Flexbox",
+       "source": "mdn-flexbox"
+      },
+      {
+       "name": "CSS Grid",
+       "source": "mdn-grid"
+      },
+      {
+       "name": "Learn CSS Course",
+       "source": "web-learn-css"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 2,
+   "topics": [
+    {
+     "title": "JavaScript Core",
+     "items": [
+      {
+       "name": "Variables and Data Types",
+       "source": "mdn-js-grammar"
+      },
+      {
+       "name": "Control Flow",
+       "source": "mdn-js-control"
+      },
+      {
+       "name": "Functions and Arrow Functions",
+       "source": "mdn-js-functions"
+      },
+      {
+       "name": "Closures",
+       "source": "mdn-js-closures"
+      },
+      {
+       "name": "Template Literals",
+       "source": "mdn-js-template"
+      },
+      {
+       "name": "Destructuring",
+       "source": "mdn-js-destructuring"
+      },
+      {
+       "name": "Spread and Rest",
+       "source": "mdn-js-spread"
+      },
+      {
+       "name": "Arrays and Indexed Collections",
+       "source": "mdn-js-arrays"
+      },
+      {
+       "name": "Array map and filter",
+       "source": "mdn-js-map"
+      },
+      {
+       "name": "Array reduce",
+       "source": "mdn-js-reduce"
+      },
+      {
+       "name": "The this Keyword",
+       "source": "mdn-js-this"
+      },
+      {
+       "name": "Optional Chaining",
+       "source": "mdn-js-optchain"
+      },
+      {
+       "name": "Nullish Coalescing",
+       "source": "mdn-js-nullish"
+      },
+      {
+       "name": "Working with Objects",
+       "source": "mdn-js-objects"
+      },
+      {
+       "name": "Classes",
+       "source": "mdn-js-classes"
+      },
+      {
+       "name": "Prototype Chain",
+       "source": "mdn-js-proto"
+      },
+      {
+       "name": "Map and Set",
+       "source": "mdn-js-keyed"
+      },
+      {
+       "name": "Iterators and Generators",
+       "source": "mdn-js-iterators"
+      },
+      {
+       "name": "JavaScript Modules",
+       "source": "mdn-js-modules"
+      },
+      {
+       "name": "Promises",
+       "source": "mdn-js-promises"
+      },
+      {
+       "name": "async and await",
+       "source": "mdn-js-asyncfn"
+      },
+      {
+       "name": "Event Loop and Execution Order",
+       "source": "mdn-js-eventloop"
+      },
+      {
+       "name": "Error Handling with try...catch",
+       "source": "mdn-js-errors"
+      },
+      {
+       "name": "JSON",
+       "source": "mdn-js-json"
+      },
+      {
+       "name": "Regular Expressions",
+       "source": "mdn-js-regex"
+      },
+      {
+       "name": "Date",
+       "source": "mdn-js-date"
+      },
+      {
+       "name": "Intl Formatting",
+       "source": "mdn-js-intl"
+      },
+      {
+       "name": "The DOM",
+       "source": "mdn-dom"
+      },
+      {
+       "name": "Selecting Elements",
+       "source": "mdn-jsdom-dom"
+      },
+      {
+       "name": "Creating Elements",
+       "source": "mdn-createel"
+      },
+      {
+       "name": "Changing Classes with classList",
+       "source": "mdn-classlist"
+      },
+      {
+       "name": "Custom Data Attributes with dataset",
+       "source": "mdn-dataset"
+      },
+      {
+       "name": "Events",
+       "source": "mdn-events"
+      },
+      {
+       "name": "Listening with addEventListener",
+       "source": "mdn-addevent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 3,
+   "topics": [
+    {
+     "title": "TypeScript for the Web",
+     "items": [
+      {
+       "name": "TypeScript Handbook Overview",
+       "source": "ts-handbook"
+      },
+      {
+       "name": "TypeScript for JavaScript Programmers",
+       "source": "ts-js"
+      },
+      {
+       "name": "Everyday Types",
+       "source": "ts-basic-types"
+      },
+      {
+       "name": "Narrowing",
+       "source": "ts-narrowing"
+      },
+      {
+       "name": "Functions in TypeScript",
+       "source": "ts-functions"
+      },
+      {
+       "name": "Object Types",
+       "source": "ts-objects"
+      },
+      {
+       "name": "Generics",
+       "source": "ts-generics"
+      },
+      {
+       "name": "keyof Type Operator",
+       "source": "ts-keyof"
+      },
+      {
+       "name": "typeof Type Operator",
+       "source": "ts-typeofop"
+      },
+      {
+       "name": "Indexed Access Types",
+       "source": "ts-indexed"
+      },
+      {
+       "name": "Mapped Types",
+       "source": "ts-mapped"
+      },
+      {
+       "name": "Conditional Types",
+       "source": "ts-conditional"
+      },
+      {
+       "name": "Template Literal Types",
+       "source": "ts-template"
+      },
+      {
+       "name": "Utility Types",
+       "source": "ts-utility"
+      },
+      {
+       "name": "Classes in TypeScript",
+       "source": "ts-classes"
+      },
+      {
+       "name": "Modules in TypeScript",
+       "source": "ts-modules"
+      },
+      {
+       "name": "Enums",
+       "source": "ts-enums"
+      },
+      {
+       "name": "tsconfig.json",
+       "source": "ts-tsconfig"
+      },
+      {
+       "name": "Declaration Files",
+       "source": "ts-declaration"
+      },
+      {
+       "name": "JSX in TypeScript",
+       "source": "ts-jsx"
+      },
+      {
+       "name": "Using TypeScript with React",
+       "source": "react-tsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 4,
+   "topics": [
+    {
+     "title": "React Fundamentals",
+     "items": [
+      {
+       "name": "React Quick Start",
+       "source": "react-learn"
+      },
+      {
+       "name": "Describing the UI",
+       "source": "react-describing"
+      },
+      {
+       "name": "Your First Component",
+       "source": "react-your-first-component"
+      },
+      {
+       "name": "Writing Markup with JSX",
+       "source": "react-jsx"
+      },
+      {
+       "name": "Passing Props",
+       "source": "react-props"
+      },
+      {
+       "name": "Conditional Rendering",
+       "source": "react-conditional"
+      },
+      {
+       "name": "Rendering Lists",
+       "source": "react-lists"
+      },
+      {
+       "name": "Keeping Components Pure",
+       "source": "react-pure"
+      },
+      {
+       "name": "Responding to Events",
+       "source": "react-events"
+      },
+      {
+       "name": "Adding Interactivity",
+       "source": "react-adding"
+      },
+      {
+       "name": "useState",
+       "source": "react-usestate"
+      },
+      {
+       "name": "useRef",
+       "source": "react-useref"
+      },
+      {
+       "name": "Referencing Values with Refs",
+       "source": "react-refs"
+      },
+      {
+       "name": "useEffect",
+       "source": "react-useeffect"
+      },
+      {
+       "name": "Synchronizing with Effects",
+       "source": "react-effects"
+      },
+      {
+       "name": "React Developer Tools",
+       "source": "react-devtools"
+      },
+      {
+       "name": "Thinking in React",
+       "source": "react-thinking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 5,
+   "topics": [
+    {
+     "title": "React Advanced Patterns",
+     "items": [
+      {
+       "name": "Extracting State Logic into a Reducer",
+       "source": "react-reducer"
+      },
+      {
+       "name": "Passing Data Deeply with Context",
+       "source": "react-context"
+      },
+      {
+       "name": "useContext",
+       "source": "react-usecontext"
+      },
+      {
+       "name": "Reusing Logic with Custom Hooks",
+       "source": "react-custom-hooks"
+      },
+      {
+       "name": "Built-in React Hooks",
+       "source": "react-hooks-ref"
+      },
+      {
+       "name": "memo",
+       "source": "react-memo"
+      },
+      {
+       "name": "useMemo",
+       "source": "react-usememo"
+      },
+      {
+       "name": "useCallback",
+       "source": "react-usecallback"
+      },
+      {
+       "name": "Suspense",
+       "source": "react-suspense"
+      },
+      {
+       "name": "lazy",
+       "source": "react-lazy"
+      },
+      {
+       "name": "startTransition",
+       "source": "react-startTransition"
+      },
+      {
+       "name": "useDeferredValue",
+       "source": "react-usedeferred"
+      },
+      {
+       "name": "Server Components",
+       "source": "react-server-components"
+      },
+      {
+       "name": "use client Directive",
+       "source": "react-use-client"
+      },
+      {
+       "name": "use",
+       "source": "react-use"
+      },
+      {
+       "name": "cache",
+       "source": "react-cache"
+      },
+      {
+       "name": "StrictMode",
+       "source": "react-strictmode"
+      },
+      {
+       "name": "Profiler",
+       "source": "react-profiler"
+      },
+      {
+       "name": "React Compiler",
+       "source": "react-compiler"
+      },
+      {
+       "name": "Escape Hatches",
+       "source": "react-escape"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 6,
+   "topics": [
+    {
+     "title": "Next.js App Router",
+     "items": [
+      {
+       "name": "Installation and Project Structure",
+       "source": "next-install"
+      },
+      {
+       "name": "Layouts and Pages",
+       "source": "next-layouts"
+      },
+      {
+       "name": "Linking and Navigating",
+       "source": "next-link"
+      },
+      {
+       "name": "Dynamic Route Segments",
+       "source": "next-dynamic-routes"
+      },
+      {
+       "name": "Server and Client Components in Next.js",
+       "source": "next-server-client"
+      },
+      {
+       "name": "loading.js",
+       "source": "next-loading"
+      },
+      {
+       "name": "Error Handling in Next.js",
+       "source": "next-error"
+      },
+      {
+       "name": "Route Handlers",
+       "source": "next-route-handlers"
+      },
+      {
+       "name": "proxy.js",
+       "source": "next-proxy"
+      },
+      {
+       "name": "Redirects",
+       "source": "next-redirecting"
+      },
+      {
+       "name": "usePathname",
+       "source": "next-usepathname"
+      },
+      {
+       "name": "CSS in Next.js",
+       "source": "next-css"
+      },
+      {
+       "name": "Image Optimization in Next.js",
+       "source": "next-images"
+      },
+      {
+       "name": "Font Optimization in Next.js",
+       "source": "next-fonts"
+      },
+      {
+       "name": "Metadata and OG Images",
+       "source": "next-metadata"
+      },
+      {
+       "name": "TypeScript in Next.js",
+       "source": "next-ts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 7,
+   "topics": [
+    {
+     "title": "State & Data Fetching",
+     "items": [
+      {
+       "name": "State: A Component's Memory",
+       "source": "react-state"
+      },
+      {
+       "name": "Render and Commit",
+       "source": "react-render-commit"
+      },
+      {
+       "name": "State as a Snapshot",
+       "source": "react-snapshot"
+      },
+      {
+       "name": "Queueing State Updates",
+       "source": "react-queue"
+      },
+      {
+       "name": "Updating Objects in State",
+       "source": "react-objects"
+      },
+      {
+       "name": "Updating Arrays in State",
+       "source": "react-arrays"
+      },
+      {
+       "name": "Choosing the State Structure",
+       "source": "react-structure-state"
+      },
+      {
+       "name": "Sharing State Between Components",
+       "source": "react-sharing"
+      },
+      {
+       "name": "Preserving and Resetting State",
+       "source": "react-preserving"
+      },
+      {
+       "name": "Managing State",
+       "source": "react-manage-state"
+      },
+      {
+       "name": "Fetch API Response",
+       "source": "mdn-fetch"
+      },
+      {
+       "name": "URL API",
+       "source": "mdn-url"
+      },
+      {
+       "name": "AbortController",
+       "source": "mdn-abort"
+      },
+      {
+       "name": "Web Storage",
+       "source": "mdn-storage"
+      },
+      {
+       "name": "Fetching Data in Next.js",
+       "source": "next-fetching"
+      },
+      {
+       "name": "Mutating Data in Next.js",
+       "source": "next-mutating"
+      },
+      {
+       "name": "Caching and Revalidating",
+       "source": "next-caching"
+      },
+      {
+       "name": "Streaming",
+       "source": "next-streaming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 8,
+   "topics": [
+    {
+     "title": "Forms & Validation",
+     "items": [
+      {
+       "name": "Web Forms and Input Types",
+       "source": "mdn-html-forms"
+      },
+      {
+       "name": "Client-side Form Validation",
+       "source": "mdn-constraint"
+      },
+      {
+       "name": "Form Design Course",
+       "source": "web-learn-forms"
+      },
+      {
+       "name": "FormData",
+       "source": "mdn-formdata"
+      },
+      {
+       "name": "Reacting to Input with State",
+       "source": "react-controlled"
+      },
+      {
+       "name": "input Component",
+       "source": "react-input"
+      },
+      {
+       "name": "Form Actions",
+       "source": "react-forms-actions"
+      },
+      {
+       "name": "useActionState",
+       "source": "react-useactionstate"
+      },
+      {
+       "name": "Forms with Server Actions",
+       "source": "next-forms"
+      },
+      {
+       "name": "Forms Tutorial for Accessibility",
+       "source": "wai-forms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 9,
+   "topics": [
+    {
+     "title": "Accessibility & Responsive Design",
+     "items": [
+      {
+       "name": "Accessibility Basics for HTML",
+       "source": "mdn-a11y"
+      },
+      {
+       "name": "ARIA",
+       "source": "mdn-aria"
+      },
+      {
+       "name": "Learn Accessibility Course",
+       "source": "web-learn-a11y"
+      },
+      {
+       "name": "Accessibility Principles",
+       "source": "wai-fundamentals"
+      },
+      {
+       "name": "Keyboard Accessible",
+       "source": "wai-keyboard"
+      },
+      {
+       "name": "Contrast Minimum",
+       "source": "wai-contrast"
+      },
+      {
+       "name": "Target Size Minimum",
+       "source": "wai-target-size"
+      },
+      {
+       "name": "Reflow",
+       "source": "wai-reflow"
+      },
+      {
+       "name": "Resize Text",
+       "source": "wai-resize-text"
+      },
+      {
+       "name": "Images Tutorial",
+       "source": "wai-images"
+      },
+      {
+       "name": "Media Queries",
+       "source": "mdn-media-queries"
+      },
+      {
+       "name": "Container Queries",
+       "source": "mdn-container"
+      },
+      {
+       "name": "Responsive Design Course",
+       "source": "web-learn-design"
+      },
+      {
+       "name": "prefers-reduced-motion",
+       "source": "mdn-reduced-motion"
+      },
+      {
+       "name": "prefers-color-scheme",
+       "source": "mdn-color-scheme"
+      },
+      {
+       "name": "Focus Styles with :focus-visible",
+       "source": "mdn-focus-visible"
+      },
+      {
+       "name": "CSS Transitions",
+       "source": "mdn-transitions"
+      },
+      {
+       "name": "CSS Animations",
+       "source": "mdn-animations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 10,
+   "topics": [
+    {
+     "title": "Performance & Core Web Vitals",
+     "items": [
+      {
+       "name": "Core Web Vitals",
+       "source": "web-vitals"
+      },
+      {
+       "name": "Largest Contentful Paint",
+       "source": "web-lcp"
+      },
+      {
+       "name": "Cumulative Layout Shift",
+       "source": "web-cls"
+      },
+      {
+       "name": "Interaction to Next Paint",
+       "source": "web-inp"
+      },
+      {
+       "name": "Web Performance Overview",
+       "source": "mdn-perf"
+      },
+      {
+       "name": "Learn Performance Course",
+       "source": "web-learn-perf"
+      },
+      {
+       "name": "Lazy Loading",
+       "source": "mdn-lazy"
+      },
+      {
+       "name": "HTTP Caching",
+       "source": "mdn-caching"
+      },
+      {
+       "name": "Image Optimization Course",
+       "source": "web-learn-images"
+      },
+      {
+       "name": "Intersection Observer",
+       "source": "mdn-intersection"
+      },
+      {
+       "name": "Service Workers",
+       "source": "mdn-sw"
+      },
+      {
+       "name": "Lazy Loading in Next.js",
+       "source": "next-lazy"
+      },
+      {
+       "name": "Scripts in Next.js",
+       "source": "next-scripts"
+      },
+      {
+       "name": "Image Component",
+       "source": "next-nextimage"
+      },
+      {
+       "name": "Production Checklist",
+       "source": "next-production"
+      },
+      {
+       "name": "Memory Usage",
+       "source": "next-memory"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 11,
+   "topics": [
+    {
+     "title": "Testing the Frontend",
+     "items": [
+      {
+       "name": "Testing with act",
+       "source": "react-testing"
+      },
+      {
+       "name": "Rendering to HTML with renderToStaticMarkup",
+       "source": "react-render-ref"
+      },
+      {
+       "name": "Testing Next.js Apps",
+       "source": "next-testing"
+      },
+      {
+       "name": "Vitest with Next.js",
+       "source": "next-vitest"
+      },
+      {
+       "name": "Jest with Next.js",
+       "source": "next-jest"
+      },
+      {
+       "name": "Playwright with Next.js",
+       "source": "next-playwright"
+      },
+      {
+       "name": "React Developer Tools for Debugging",
+       "source": "react-devtools"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "web",
+   "order": 12,
+   "topics": [
+    {
+     "title": "Deployment & Production Web Apps",
+     "items": [
+      {
+       "name": "Deploying Next.js",
+       "source": "next-deploy"
+      },
+      {
+       "name": "Self-Hosting Next.js",
+       "source": "next-self-host"
+      },
+      {
+       "name": "Static Exports",
+       "source": "next-static"
+      },
+      {
+       "name": "Environment Variables",
+       "source": "next-env"
+      },
+      {
+       "name": "Authentication in Next.js",
+       "source": "next-auth"
+      },
+      {
+       "name": "Data Security in Next.js",
+       "source": "next-security"
+      },
+      {
+       "name": "Content Security Policy",
+       "source": "mdn-csp"
+      },
+      {
+       "name": "CORS",
+       "source": "mdn-cors"
+      },
+      {
+       "name": "Analytics in Next.js",
+       "source": "next-analytics"
+      },
+      {
+       "name": "Internationalization in Next.js",
+       "source": "next-i18n"
+      },
+      {
+       "name": "OpenTelemetry",
+       "source": "next-opentel"
+      },
+      {
+       "name": "CDN Caching",
+       "source": "next-cdn"
+      },
+      {
+       "name": "CI Build Caching",
+       "source": "next-ci"
+      },
+      {
+       "name": "Draft Mode",
+       "source": "next-draft"
+      },
+      {
+       "name": "Privacy Course",
+       "source": "web-learn-privacy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 1,
+   "topics": [
+    {
+     "title": "Design Fundamentals & Visual Hierarchy",
+     "items": [
+      {
+       "name": "Human Interface Guidelines Overview",
+       "source": "hig"
+      },
+      {
+       "name": "Material Design Foundations",
+       "source": "m3-foundations"
+      },
+      {
+       "name": "Layout Principles in HIG",
+       "source": "hig-layout"
+      },
+      {
+       "name": "Responsive Design Course",
+       "source": "web-learn-design"
+      },
+      {
+       "name": "Feedback in HIG",
+       "source": "hig-feedback"
+      },
+      {
+       "name": "Writing for Interfaces",
+       "source": "hig-writing"
+      },
+      {
+       "name": "Accessibility Principles",
+       "source": "wai-fundamentals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 2,
+   "topics": [
+    {
+     "title": "Color, Type & Spacing Systems",
+     "items": [
+      {
+       "name": "Color in HIG",
+       "source": "hig-color"
+      },
+      {
+       "name": "CSS Colors for Designers",
+       "source": "mdn-color"
+      },
+      {
+       "name": "Contrast Minimum Ratio",
+       "source": "wai-contrast"
+      },
+      {
+       "name": "Dark Mode in HIG",
+       "source": "hig-dark"
+      },
+      {
+       "name": "prefers-color-scheme in Design",
+       "source": "mdn-color-scheme"
+      },
+      {
+       "name": "Typography in HIG",
+       "source": "hig-typography"
+      },
+      {
+       "name": "Typography in Material Design",
+       "source": "m3-typography"
+      },
+      {
+       "name": "Text Styling in CSS",
+       "source": "mdn-typography"
+      },
+      {
+       "name": "CSS Fonts",
+       "source": "mdn-fonts"
+      },
+      {
+       "name": "The CSS Box Model for Designers",
+       "source": "mdn-box-model"
+      },
+      {
+       "name": "Elevation",
+       "source": "m3-elevation"
+      },
+      {
+       "name": "CSS Custom Properties for Style Values",
+       "source": "mdn-custom-props"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 3,
+   "topics": [
+    {
+     "title": "Layout & Grid Systems",
+     "items": [
+      {
+       "name": "Layout in HIG",
+       "source": "hig-layout"
+      },
+      {
+       "name": "CSS Layout Overview for Designers",
+       "source": "mdn-css-layout"
+      },
+      {
+       "name": "Flexbox Layout",
+       "source": "mdn-flexbox"
+      },
+      {
+       "name": "Grid Layout",
+       "source": "mdn-grid"
+      },
+      {
+       "name": "Container Queries for Components",
+       "source": "mdn-container"
+      },
+      {
+       "name": "Responsive Layout Course",
+       "source": "web-learn-design"
+      },
+      {
+       "name": "Layout Guides in Figma",
+       "source": "fig-layout-grid"
+      },
+      {
+       "name": "Constraints in Figma",
+       "source": "fig-constraints"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 4,
+   "topics": [
+    {
+     "title": "Figma: Tools & Workflow",
+     "items": [
+      {
+       "name": "What is Figma",
+       "source": "fig-intro"
+      },
+      {
+       "name": "Frames",
+       "source": "fig-frames"
+      },
+      {
+       "name": "Auto Layout",
+       "source": "fig-autolayout"
+      },
+      {
+       "name": "Constraints",
+       "source": "fig-constraints"
+      },
+      {
+       "name": "Text Properties",
+       "source": "fig-text"
+      },
+      {
+       "name": "Fills",
+       "source": "fig-color"
+      },
+      {
+       "name": "Vector Networks",
+       "source": "fig-vectors"
+      },
+      {
+       "name": "Styles",
+       "source": "fig-styles"
+      },
+      {
+       "name": "Export Designs",
+       "source": "fig-export"
+      },
+      {
+       "name": "Comments",
+       "source": "fig-comments"
+      },
+      {
+       "name": "FigJam",
+       "source": "fig-figjam"
+      },
+      {
+       "name": "Plugins",
+       "source": "fig-plugins"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 5,
+   "topics": [
+    {
+     "title": "Components & Design Systems",
+     "items": [
+      {
+       "name": "Components Overview in Material",
+       "source": "m3-components"
+      },
+      {
+       "name": "Buttons in Material",
+       "source": "m3-buttons"
+      },
+      {
+       "name": "Buttons in HIG",
+       "source": "hig-buttons"
+      },
+      {
+       "name": "Text Fields in Material",
+       "source": "m3-textfields"
+      },
+      {
+       "name": "Dialogs in Material",
+       "source": "m3-dialogs"
+      },
+      {
+       "name": "Navigation Bar in Material",
+       "source": "m3-navbar"
+      },
+      {
+       "name": "Components in Figma",
+       "source": "fig-components"
+      },
+      {
+       "name": "Variants in Figma",
+       "source": "fig-variants"
+      },
+      {
+       "name": "Libraries in Figma",
+       "source": "fig-libraries"
+      },
+      {
+       "name": "Variables in Figma",
+       "source": "fig-variables"
+      },
+      {
+       "name": "Design Tokens Format",
+       "source": "w3-dtcg"
+      },
+      {
+       "name": "Icons in HIG",
+       "source": "hig-icons"
+      },
+      {
+       "name": "Icons in Material Design",
+       "source": "m3-icons"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 6,
+   "topics": [
+    {
+     "title": "Interaction & Micro-interactions",
+     "items": [
+      {
+       "name": "Motion in HIG",
+       "source": "hig-motion"
+      },
+      {
+       "name": "Motion in Material Design",
+       "source": "m3-motion"
+      },
+      {
+       "name": "CSS Transitions for Designers",
+       "source": "mdn-transitions"
+      },
+      {
+       "name": "CSS Animations for Designers",
+       "source": "mdn-animations"
+      },
+      {
+       "name": "Reduced Motion",
+       "source": "mdn-reduced-motion"
+      },
+      {
+       "name": "Visible Focus",
+       "source": "mdn-focus-visible"
+      },
+      {
+       "name": "Prototype Triggers in Figma",
+       "source": "fig-interactions"
+      },
+      {
+       "name": "Smart Animate in Figma",
+       "source": "fig-smart-animate"
+      },
+      {
+       "name": "Feedback Patterns",
+       "source": "hig-feedback"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 7,
+   "topics": [
+    {
+     "title": "UX Research & User Flows",
+     "items": [
+      {
+       "name": "Onboarding in HIG",
+       "source": "hig-onboarding"
+      },
+      {
+       "name": "Navigation and Search in HIG",
+       "source": "hig-navigation"
+      },
+      {
+       "name": "User Interviews (industry practice source)",
+       "source": "nn-interviews"
+      },
+      {
+       "name": "Personas (industry practice source)",
+       "source": "nn-personas"
+      },
+      {
+       "name": "Card Sorting (industry practice source)",
+       "source": "nn-cardsort"
+      },
+      {
+       "name": "User Flows (industry practice source)",
+       "source": "nn-userflows"
+      },
+      {
+       "name": "Usability Testing (industry practice source)",
+       "source": "nn-usabtest"
+      },
+      {
+       "name": "Usability Heuristics (industry practice source)",
+       "source": "nn-heuristics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 8,
+   "topics": [
+    {
+     "title": "Wireframes & Prototyping",
+     "items": [
+      {
+       "name": "Prototyping in Figma",
+       "source": "fig-prototype"
+      },
+      {
+       "name": "FigJam for Early Sketches",
+       "source": "fig-figjam"
+      },
+      {
+       "name": "Prototype Triggers",
+       "source": "fig-interactions"
+      },
+      {
+       "name": "Smart Animate",
+       "source": "fig-smart-animate"
+      },
+      {
+       "name": "Low vs High Fidelity Prototypes (industry practice source)",
+       "source": "nn-lowfi"
+      },
+      {
+       "name": "Wireframe Annotations (industry practice source)",
+       "source": "nn-specs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 9,
+   "topics": [
+    {
+     "title": "Accessibility in Design",
+     "items": [
+      {
+       "name": "WCAG 2.2 Overview",
+       "source": "wcag22"
+      },
+      {
+       "name": "Keyboard Accessible",
+       "source": "wai-keyboard"
+      },
+      {
+       "name": "Target Size Minimum",
+       "source": "wai-target-size"
+      },
+      {
+       "name": "Reflow",
+       "source": "wai-reflow"
+      },
+      {
+       "name": "Resize Text",
+       "source": "wai-resize-text"
+      },
+      {
+       "name": "ARIA Authoring Practices Guide",
+       "source": "wai-apg"
+      },
+      {
+       "name": "ARIA Reference",
+       "source": "mdn-aria"
+      },
+      {
+       "name": "HIG Accessibility",
+       "source": "hig-a11y"
+      },
+      {
+       "name": "Designing for Accessibility in Material",
+       "source": "m3-a11y"
+      },
+      {
+       "name": "Images Tutorial",
+       "source": "wai-images"
+      },
+      {
+       "name": "Forms Tutorial",
+       "source": "wai-forms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 10,
+   "topics": [
+    {
+     "title": "Design Handoff & Documentation",
+     "items": [
+      {
+       "name": "Dev Mode",
+       "source": "fig-devmode"
+      },
+      {
+       "name": "Export Settings",
+       "source": "fig-export"
+      },
+      {
+       "name": "Shared Libraries",
+       "source": "fig-libraries"
+      },
+      {
+       "name": "Comments for Handoff",
+       "source": "fig-comments"
+      },
+      {
+       "name": "Design Tokens Handoff",
+       "source": "w3-dtcg"
+      },
+      {
+       "name": "Variables for Handoff",
+       "source": "fig-variables"
+      },
+      {
+       "name": "Right to Left in HIG",
+       "source": "hig-rtl"
+      },
+      {
+       "name": "Structural Markup for RTL",
+       "source": "w3c-i18n-rtl"
+      },
+      {
+       "name": "Inline Bidirectional Markup",
+       "source": "w3c-i18n-bidi"
+      },
+      {
+       "name": "CSS Logical Properties for RTL",
+       "source": "mdn-logical"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 11,
+   "topics": [
+    {
+     "title": "Design Critique & Iteration",
+     "items": [
+      {
+       "name": "Design Critiques (industry practice source)",
+       "source": "nn-critique"
+      },
+      {
+       "name": "Giving Actionable Feedback (industry practice source)",
+       "source": "nn-critique-derailed"
+      },
+      {
+       "name": "Iterating on Feedback (industry practice source)",
+       "source": "nn-iterative-case"
+      },
+      {
+       "name": "Comments in Figma for Review",
+       "source": "fig-comments"
+      },
+      {
+       "name": "Version Review with FigJam",
+       "source": "fig-figjam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "track": "ui-design",
+   "order": 12,
+   "topics": [
+    {
+     "title": "Portfolio of Interface Work",
+     "items": [
+      {
+       "name": "Case Study Structure (industry practice source)",
+       "source": "nn-portfolio"
+      },
+      {
+       "name": "Selecting Interface Work (industry practice source)",
+       "source": "nn-portfolio"
+      },
+      {
+       "name": "Presenting Design Decisions (industry practice source)",
+       "source": "nn-stories"
+      },
+      {
+       "name": "Exporting Designs for Presentation",
+       "source": "fig-export"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "key": "web/8/0/7",
+   "topic": "useActionState",
+   "lang": "react",
+   "explanation": "الـ useActionState بيربط نتيجة الأكشن بالحالة، فالقيمة اللي بترجع من الأكشن هي الحالة الجديدة.\nفي الرسم على السيرفر الحالة بتبدأ من القيمة الابتدائية و pending بيبان false.",
+   "code": "import { useActionState } from 'react'\nimport { renderToString } from 'react-dom/server'\n\nasync function action(prev: number, form: FormData): Promise<number> {\n  return prev + Number(form.get('step') ?? 0)\n}\n\nfunction Counter() {\n  const [count, submit, pending] = useActionState(action, 0)\n  return <p>{`count=${count} pending=${pending}`}</p>\n}\n\nconsole.log(renderToString(<Counter />))\nconsole.log(typeof useActionState)",
+   "exercise": "غيّر القيمة الابتدائية لـ 5 و اطبع الناتج.",
+   "passCheck": [
+    "الحالة الابتدائية بتظهر",
+    "pending بيبدأ false",
+    "الدالة موجودة في react"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "<p>count=0 pending=true</p>\nfunction",
+    "<p>count=1 pending=false</p>\nfunction",
+    "<p>count=0 pending=false</p>\nobject"
+   ],
+   "expected": "<p>count=0 pending=false</p>\nfunction\n",
+   "sourceSlug": "react-useactionstate",
+   "checkedAt": "2026-12-06",
+   "trackSlug": "web",
+   "phaseOrder": 8,
+   "status": "published"
+  },
+  {
+   "key": "web/7/0/17",
+   "topic": "Streaming",
+   "lang": "react",
+   "explanation": "الـ streaming بيبعت أجزاء الصفحة أول ما تجهز بدل ما يستنى الصفحة كلها.\nالأنبوب بيستقبل الأجزاء بالترتيب، و النهاية بتوصل بعد آخر جزء.",
+   "code": "import { renderToPipeableStream } from 'react-dom/server'\nimport { Writable } from 'node:stream'\n\nfunction Page() {\n  return <main><h1>Shop</h1><p>ready</p></main>\n}\n\nconst chunks: string[] = []\nconst sink = new Writable({\n  write(chunk, _enc, cb) {\n    chunks.push(String(chunk))\n    cb()\n  }\n})\nconst stream = renderToPipeableStream(<Page />, {\n  onAllReady() {\n    stream.pipe(sink)\n  }\n})\nsink.on('finish', () => {\n  const html = chunks.join('')\n  console.log(html.includes('<h1>Shop</h1>'))\n  console.log(chunks.length > 0)\n  console.log(html.slice(0, 15))\n})",
+   "exercise": "شيل onAllReady و ابعت مباشرة، و قارن عدد الأجزاء.",
+   "passCheck": [
+    "الأجزاء بتوصل بالترتيب",
+    "النهاية بعد آخر جزء",
+    "التجميع بيرجع الصفحة كاملة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "true\nfalse\n<!DOCTYPE html",
+    "false\ntrue\n<!DOCTYPE html",
+    "true\ntrue\n<h1>Shop</h1>"
+   ],
+   "expected": "true\ntrue\n<main><h1>Shop<\n",
+   "sourceSlug": "next-streaming",
+   "checkedAt": "2026-12-06",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "status": "published"
+  },
+  {
+   "key": "web/6/0/15",
+   "topic": "TypeScript in Next.js",
+   "lang": "ts",
+   "explanation": "الـ satisfies بيتأكد إن الشكل مطابق للنوع من غير ما يغير النوع المستنتج.\nالباراميترات بتيجي كائن، و القراءة منها بتحتاج تحقق من الوجود قبل الاستخدام.",
+   "code": "type PageProps = {\n  params: { slug: string }\n  searchParams?: Record<string, string>\n}\ntype NextConfig = {\n  reactStrictMode: boolean\n  images?: { domains: string[] }\n}\n\nconst config = {\n  reactStrictMode: true,\n  images: { domains: ['cdn.example.com'] }\n} satisfies NextConfig\n\nconst props: PageProps = {\n  params: { slug: 'boots' },\n  searchParams: { page: '2' }\n}\nconst url = `/${props.params.slug}?page=${props.searchParams?.page ?? '1'}`\nconsole.log(url)\nconsole.log(Object.keys(config).join(','))\nconsole.log(props.params.slug.length)",
+   "exercise": "شيل searchParams و اطبع الرابط.",
+   "passCheck": [
+    "الرابط فيه السلاج",
+    "المفاتيح مطابقة",
+    "التحقق من الغياب بيشتغل"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "/boots?page=1\nreactStrictMode,images\n5",
+    "/boots\nreactStrictMode,images\n5",
+    "/boots?page=2\nimages\n5"
+   ],
+   "expected": "/boots?page=2\nreactStrictMode,images\n5\n",
+   "sourceSlug": "next-ts",
+   "checkedAt": "2026-12-06",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "status": "published"
+  },
+  {
+   "key": "web/10/0/11",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Lazy Loading in Next.js",
+   "sourceSlug": "next-lazy",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ dynamic() بتحمّل الـ component في ملف منفصل، فالكود بتاعه مش بيتبعت مع الحزمة الأساسية.\nالـ import بيحصل وقت الحاجة، و الـ Next.js بيعمل code splitting للملف.",
+   "code": "import dynamic from 'next/dynamic'\n\nconst Heavy = dynamic(() => import('./heavy'))\n\nexport default function Page() {\n  const out = 'dynamic loaded'\n  return <div><Heavy /><p id=\"out\">{out}</p></div>\n}",
+   "expected": "dynamic loaded\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "import dynamic from 'next/dynamic'\n\nconst Heavy = dynamic(() => import('./heavy'))\n\nexport default function Page() {\n  const out = 'dynamic loaded'\n  return <div><Heavy /><p id=\"out\">{out}</p></div>\n}\n",
+    "app/heavy.tsx": "export default function Heavy() {\n  return <span>heavy</span>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "غيّر اسم المتغير و اطبع نص تاني.",
+   "passCheck": [
+    "الـ dynamic بيرجّع component",
+    "الـ import جوه دالة",
+    "الصفحة بترسم الـ component و النص"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/10/0/12",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Scripts in Next.js",
+   "sourceSlug": "next-scripts",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ next/script بتحمّل سكربت خارجي باستراتيجية محددة، و afterInteractive بتخلّيه يشتغل بعد ما الصفحة تبقى تفاعلية.\nالـ id مطلوب عشان الـ Next.js يتابع السكربت و مش بيحمّله مرتين.",
+   "code": "import Script from 'next/script'\n\nexport default function Page() {\n  const strategy = 'afterInteractive'\n  const out = 'strategy=' + strategy\n  return (\n    <div>\n      <Script id=\"analytics\" strategy={strategy} src=\"/a.js\" />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}",
+   "expected": "strategy=afterInteractive\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "import Script from 'next/script'\n\nexport default function Page() {\n  const strategy = 'afterInteractive'\n  const out = 'strategy=' + strategy\n  return (\n    <div>\n      <Script id=\"analytics\" strategy={strategy} src=\"/a.js\" />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "جرّب strategy تانية زي lazyOnload و اطبعها.",
+   "passCheck": [
+    "الـ Script جوه الصفحة",
+    "الاستراتيجية مطبوعة",
+    "الـ id موجود"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/10/0/13",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Image Component",
+   "sourceSlug": "next-nextimage",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ Image من next/image بتحجز مساحة الصورة بـ width و height فمافيش layout shift، و بتعمل تحسين و تحميل كسول تلقائي.\nالـ src ممكن يكون ملف في public، و alt مطلوب للـ accessibility.",
+   "code": "import Image from 'next/image'\n\nexport default function Page() {\n  const out = 'image rendered'\n  return (\n    <div>\n      <Image src=\"/a.png\" alt=\"a\" width={120} height={80} />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}",
+   "expected": "image rendered\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "import Image from 'next/image'\n\nexport default function Page() {\n  const out = 'image rendered'\n  return (\n    <div>\n      <Image src=\"/a.png\" alt=\"a\" width={120} height={80} />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}\n",
+    "public/a.png": ""
+   },
+   "nextRead": "text",
+   "exercise": "غيّر المقاسات و اطبع نص تاني.",
+   "passCheck": [
+    "الصورة بترسم بـ width و height",
+    "الـ alt موجود",
+    "النص بيظهر تحت الصورة"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/11/0/2",
+   "trackSlug": "web",
+   "phaseOrder": 11,
+   "topic": "Testing Next.js Apps",
+   "sourceSlug": "next-testing",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ Route Handler دالة عادية بتاخد Request و بترجّع Response، فممكن تستوردها في test و تناديها من غير سيرفر.\nالفحص بيتأكد من الـ status و من الـ body، و ده أسرع من تشغيل السيرفر كامل.",
+   "code": "import { GET } from './api/ping/route'\n\nexport default async function Page() {\n  const res = await GET()\n  const body = await res.json()\n  const out = 'status ' + res.status + ' ok ' + body.ok\n  return <p id=\"out\">{out}</p>\n}",
+   "expected": "status 200 ok true\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/api/ping/route.ts": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ ok: true })\n}\n",
+    "app/page.tsx": "import { GET } from './api/ping/route'\n\nexport default async function Page() {\n  const res = await GET()\n  const body = await res.json()\n  const out = 'status ' + res.status + ' ok ' + body.ok\n  return <p id=\"out\">{out}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "ضيف route تانية و اطبع الـ status بتاعها.",
+   "passCheck": [
+    "الـ GET بتستورد كدالة",
+    "الـ status بيتقرا من الـ Response",
+    "الـ body بيتقرا بـ json()"
+   ],
+   "estMinutes": 25,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/12/0/0",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Deploying Next.js",
+   "sourceSlug": "next-deploy",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ next build بيجهّز نسخة إنتاج، و الـ next start بيشغّلها، فـ NODE_ENV بيبقى production.\nالصفحة بتقرا القيمة على السيرفر وقت الرسم، مش من المتصفح.",
+   "code": "export default function Page() {\n  const out = 'env=' + process.env.NODE_ENV\n  return <p id=\"out\">{out}</p>\n}",
+   "expected": "env=production\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "export default function Page() {\n  const out = 'env=' + process.env.NODE_ENV\n  return <p id=\"out\">{out}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "اطبع نص جنب البيئة و شوف الـ output.",
+   "passCheck": [
+    "الـ output بيقول production",
+    "الصفحة بترسم على السيرفر",
+    "مفيش قيمة من الجهاز نفسه"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/12/0/1",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Self-Hosting Next.js",
+   "sourceSlug": "next-self-host",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "لما تستضيف بنفسك، بتحتاج endpoint صحة بيرجّع 200 عشان الـ load balancer يعرف إن السيرفر شغال.\nالـ Route Handler بيرد بـ JSON، و الـ status بيتحدد في الـ Response نفسه.",
+   "code": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ status: 'ok' })\n}\n",
+   "expected": "200\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/api/health/route.ts": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ status: 'ok' })\n}\n",
+    "app/page.tsx": "export default function Page() {\n  return <p>home</p>\n}\n"
+   },
+   "nextRead": "status",
+   "exercise": "غيّر الـ route لـ /api/ready و اقرا الـ status.",
+   "passCheck": [
+    "الـ route بيرجّع 200",
+    "الـ body فيه status",
+    "الـ path مطابق للطلب"
+   ],
+   "estMinutes": 20,
+   "nextRoute": "/api/health"
+  },
+  {
+   "key": "web/12/0/13",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Draft Mode",
+   "sourceSlug": "next-draft",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ Draft Mode بتخلي الصفحة تعرض محتوى غير منشور لما الـ cookie بتاعتها موجودة.\nمن غير التفعيل isEnabled بتبقى false، فالصفحة بترجع للمحتوى العادي.",
+   "code": "import { draftMode } from 'next/headers'\n\nexport default async function Page() {\n  const { isEnabled } = await draftMode()\n  const out = isEnabled ? 'draft on' : 'draft off'\n  return <p id=\"out\">{out}</p>\n}",
+   "expected": "draft off\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "import { draftMode } from 'next/headers'\n\nexport default async function Page() {\n  const { isEnabled } = await draftMode()\n  const out = isEnabled ? 'draft on' : 'draft off'\n  return <p id=\"out\">{out}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "غيّر نص الحالتين و شوف الـ output.",
+   "passCheck": [
+    "الـ draftMode بتتقري على السيرفر",
+    "الحالة الافتراضية false",
+    "الصفحة async"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/12/0/2",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Static Exports",
+   "sourceSlug": "next-static",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ static export بيطلع ملفات HTML ثابتة، فكل صفحة لازم تترسم وقت الـ build مش لكل request.\nالـ dynamic = force-static بتقول للـ Next.js يجمّد الصفحة و يمنع أي رسم ديناميكي.",
+   "code": "export const dynamic = 'force-static'\n\nexport default function Page() {\n  const out = 'rendered at build time'\n  return <p id=\"out\">{out}</p>\n}",
+   "expected": "rendered at build time\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "export const dynamic = 'force-static'\n\nexport default function Page() {\n  const out = 'rendered at build time'\n  return <p id=\"out\">{out}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "شيل السطر و شوف الفرق في الـ build.",
+   "passCheck": [
+    "الصفحة بترسم وقت الـ build",
+    "النص ظاهر في الـ HTML",
+    "مفيش داتا من الـ request"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/12/0/4",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Authentication in Next.js",
+   "sourceSlug": "next-auth",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ cookies() في Server Component بترجّع الـ cookie store، فالصفحة بتقرا الجلسة على السيرفر قبل الرسم.\nغياب الـ cookie حالة عادية، فالصفحة بتعرض guest بدل ما تفشل.",
+   "code": "import { cookies } from 'next/headers'\n\nexport default async function Page() {\n  const jar = await cookies()\n  const label = jar.get('session') ? 'signed in' : 'guest'\n  return <p id=\"out\">{label}</p>\n}",
+   "expected": "guest\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "import { cookies } from 'next/headers'\n\nexport default async function Page() {\n  const jar = await cookies()\n  const label = jar.get('session') ? 'signed in' : 'guest'\n  return <p id=\"out\">{label}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "سمّي الـ cookie تاني و شوف الـ output.",
+   "passCheck": [
+    "الـ cookie بتتقرا على السيرفر",
+    "الحالة الافتراضية guest",
+    "الصفحة async"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/12/0/5",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Data Security in Next.js",
+   "sourceSlug": "next-security",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "السيرفر مش بيثق في الـ client، فأي input بيتفحص على السيرفر قبل الاستخدام.\nلو الحقل ناقص، الـ Response بيرجع status 400 و رسالة واضحة.",
+   "code": "import { NextResponse } from 'next/server'\n\nexport function GET(req: Request) {\n  const name = new URL(req.url).searchParams.get('name')\n  if (!name) {\n    return NextResponse.json({ error: 'name required' }, { status: 400 })\n  }\n  return NextResponse.json({ name })\n}\n",
+   "expected": "400\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/api/user/route.ts": "import { NextResponse } from 'next/server'\n\nexport function GET(req: Request) {\n  const name = new URL(req.url).searchParams.get('name')\n  if (!name) {\n    return NextResponse.json({ error: 'name required' }, { status: 400 })\n  }\n  return NextResponse.json({ name })\n}\n",
+    "app/page.tsx": "export default function Page() {\n  return <p>home</p>\n}\n"
+   },
+   "nextRead": "status",
+   "exercise": "مرّر name في الطلب و شوف الـ status بيتغير.",
+   "passCheck": [
+    "الطلب من غير name بيرجع 400",
+    "الـ status جاي من الـ Response",
+    "الفحص على السيرفر"
+   ],
+   "estMinutes": 20,
+   "nextRoute": "/api/user"
+  },
+  {
+   "key": "web/12/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Analytics in Next.js",
+   "sourceSlug": "next-analytics",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ useReportWebVitals بيديك قياسات الأداء الحقيقية من المتصفح، فبتبعتهم لخدمة تحليلات.\nالهوك بيتنفذ في client component، و الصفحة نفسها بتترسم على السيرفر برضه.",
+   "code": "'use client'\n\nimport { useReportWebVitals } from 'next/web-vitals'\n\nexport default function Vitals() {\n  useReportWebVitals((m) => console.log(m.name))\n  return <p id=\"out\">vitals hook ready</p>\n}",
+   "expected": "vitals hook ready\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "'use client'\n\nimport { useReportWebVitals } from 'next/web-vitals'\n\nexport default function Vitals() {\n  useReportWebVitals((m) => console.log(m.name))\n  return <p id=\"out\">vitals hook ready</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "اطبع m.name بدل ما تسجله في console.",
+   "passCheck": [
+    "الهوك جوه client component",
+    "الصفحة بترسم النص",
+    "الـ use client موجود"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/12/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Internationalization in Next.js",
+   "sourceSlug": "next-i18n",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ dynamic segment زي [lang] بيحوّل الجزء من الـ URL لـ param، فالصفحة تعرف اللغة المطلوبة.\nالـ params بترجّع promise، فبتنتظرها و تختار النص من قاموس.",
+   "code": "const dict: Record<string, string> = { en: 'Hello', ar: 'Ahlan' }\n\nexport default async function Page(\n  { params }: { params: Promise<{ lang: string }> }\n) {\n  const { lang } = await params\n  return <p id=\"out\">{dict[lang] ?? 'unknown'}</p>\n}",
+   "expected": "Hello\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/[lang]/page.tsx": "const dict: Record<string, string> = { en: 'Hello', ar: 'Ahlan' }\n\nexport default async function Page(\n  { params }: { params: Promise<{ lang: string }> }\n) {\n  const { lang } = await params\n  return <p id=\"out\">{dict[lang] ?? 'unknown'}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "ضيف لغة تالتة للقاموس و افتحها من الـ URL.",
+   "passCheck": [
+    "الـ lang جاي من الـ URL",
+    "النص بيتختار من القاموس",
+    "الصفحة async"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out",
+   "nextRoute": "/en"
+  },
+  {
+   "key": "web/7/0/14",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Fetching Data in Next.js",
+   "sourceSlug": "next-fetching",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ Server Component بيجيب الداتا بـ await قبل ما يبعت الـ HTML، فالـ user بيستقبل صفحة مليانة.\nالجلب بيحصل على السيرفر جوه الـ component، مش في المتصفح بعد الرسم.",
+   "code": "export default async function Page() {\n  const rows = await load()\n  return <p id=\"out\">{rows.join(',')}</p>\n}\n\nasync function load() {\n  return ['alpha', 'beta']\n}",
+   "expected": "alpha,beta\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "export default async function Page() {\n  const rows = await load()\n  return <p id=\"out\">{rows.join(',')}</p>\n}\n\nasync function load() {\n  return ['alpha', 'beta']\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "خلّي load ترجّع ٣ عناصر و اطبعهم بنفس الطريقة.",
+   "passCheck": [
+    "الداتا بتتجاب قبل الرسم",
+    "الـ join بيرتّب العناصر بفاصلة",
+    "الصفحة async لأن فيها await"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/7/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Mutating Data in Next.js",
+   "sourceSlug": "next-mutating",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ Server Action دالة async عليها use server، فبتتنفذ على السيرفر و المتصفح بيبعت طلب بس.\nالتعديل بيحصل على السيرفر، و الصفحة بترسم بالداتا بعد التعديل.",
+   "code": "const items: string[] = ['cap']\n\nasync function addItem(name: string) {\n  items.push(name)\n}\n\nexport default async function Page() {\n  await addItem('boots')\n  const out = items.length + ' items'\n  return <p id=\"out\">{out}</p>\n}",
+   "expected": "2 items\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "const items: string[] = ['cap']\n\nasync function addItem(name: string) {\n  items.push(name)\n}\n\nexport default async function Page() {\n  await addItem('boots')\n  const out = items.length + ' items'\n  return <p id=\"out\">{out}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "ضيف عنصر تالت و اطبع العدد الجديد.",
+   "passCheck": [
+    "الـ action معرّفة على السيرفر",
+    "الـ push بيغيّر الـ array",
+    "العدد بيطابق طول الـ array"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/7/0/16",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Caching and Revalidating",
+   "sourceSlug": "next-caching",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ revalidate بتحدد كل قد إيه الصفحة تتجدد بالثواني، فالداتا بتتخزن مؤقتًا بدل ما تتجاب مع كل request.\nالقيمة export ثابت من الملف، فالصفحة بتقراها زي أي متغير.",
+   "code": "export const revalidate = 60\n\nexport default function Page() {\n  const out = 'revalidate=' + revalidate\n  return <p id=\"out\">{out}</p>\n}",
+   "expected": "revalidate=60\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "export const revalidate = 60\n\nexport default function Page() {\n  const out = 'revalidate=' + revalidate\n  return <p id=\"out\">{out}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "غيّر القيمة لـ 30 و اطبعها.",
+   "passCheck": [
+    "الـ export اسمه revalidate",
+    "القيمة بالثواني",
+    "الـ output بيطابق القيمة"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  },
+  {
+   "key": "web/8/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 8,
+   "topic": "Forms with Server Actions",
+   "sourceSlug": "next-forms",
+   "lang": "next",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ form action بياخد Server Action، فالـ submit بيروح للسيرفر بـ FormData من غير fetch مكتوب بإيدك.\nالصفحة Server Component، فالفورم بيترسم على السيرفر و الـ action بتستقبل الحقول.",
+   "code": "async function save(formData: FormData) {\n  'use server'\n  formData.get('name')\n}\n\nexport default function Page() {\n  const out = 'form ready'\n  return (\n    <form action={save}>\n      <input name=\"name\" defaultValue=\"boots\" />\n      <button type=\"submit\">Save</button>\n      <p id=\"out\">{out}</p>\n    </form>\n  )\n}",
+   "expected": "form ready\n",
+   "nextFiles": {
+    "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+    "app/page.tsx": "async function save(formData: FormData) {\n  'use server'\n  formData.get('name')\n}\n\nexport default function Page() {\n  const out = 'form ready'\n  return (\n    <form action={save}>\n      <input name=\"name\" defaultValue=\"boots\" />\n      <button type=\"submit\">Save</button>\n      <p id=\"out\">{out}</p>\n    </form>\n  )\n}\n"
+   },
+   "nextRead": "text",
+   "exercise": "ضيف input تاني و اقرا قيمته جوه save.",
+   "passCheck": [
+    "الـ action على الفورم دالة سيرفر",
+    "الـ FormData فيها الحقول بالاسم",
+    "الصفحة بتترسم من غير JS"
+   ],
+   "estMinutes": 20,
+   "nextSelect": "#out"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجعه الأكشن؟",
+   "options": [
+    "الحالة الجديدة",
+    "رسالة خطأ",
+    "عنوان الصفحة",
+    "عدد الحقول"
+   ],
+   "correctIndex": 0,
+   "why": "الرجوع هو التحديث.",
+   "lessonKey": "web/8/0/7",
+   "id": "web/8/0/7#q1",
+   "phaseKey": "web/8"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه قيمة pending في الرسم على السيرفر؟",
+   "options": [
+    "false",
+    "true",
+    "undefined",
+    "صفر نصي"
+   ],
+   "correctIndex": 0,
+   "why": "مفيش انتظار على السيرفر.",
+   "lessonKey": "web/8/0/7",
+   "id": "web/8/0/7#q2",
+   "phaseKey": "web/8"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة البث؟",
+   "options": [
+    "أجزاء الصفحة توصل بدري",
+    "حجم أقل دايماً",
+    "ألوان أفضل",
+    "طلبات أقل"
+   ],
+   "correctIndex": 0,
+   "why": "الإرسال التدريجي بيقلل الانتظار.",
+   "lessonKey": "web/7/0/17",
+   "id": "web/7/0/17#q1",
+   "phaseKey": "web/7"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بتوصل النهاية؟",
+   "options": [
+    "بعد آخر جزء",
+    "قبل أول جزء",
+    "مع كل جزء",
+    "أبداً"
+   ],
+   "correctIndex": 0,
+   "why": "الترتيب بيحكم.",
+   "lessonKey": "web/7/0/17",
+   "id": "web/7/0/17#q2",
+   "phaseKey": "web/7"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله satisfies؟",
+   "options": [
+    "يتحقق من الشكل و يحفظ النوع",
+    "يحذف الأنواع",
+    "يشغل الكود",
+    "يغير القيم"
+   ],
+   "correctIndex": 0,
+   "why": "التحقق بدون تغيير.",
+   "lessonKey": "web/6/0/15",
+   "id": "web/6/0/15#q1",
+   "phaseKey": "web/6"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنقرا باراميتر ممكن يكون غايب؟",
+   "options": [
+    "بتحقق من الوجود قبل الاستخدام",
+    "بنداء مباشر",
+    "بتحويل لنص",
+    "بتجاهل"
+   ],
+   "correctIndex": 0,
+   "why": "الغياب بيتعامل معه.",
+   "lessonKey": "web/6/0/15",
+   "id": "web/6/0/15#q2",
+   "phaseKey": "web/6"
+  },
+  {
+   "id": "web/8/0/7#q3",
+   "lessonKey": "web/8/0/7",
+   "phaseKey": "web/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>count=0 pending=false</p>\nfunction",
+    "<p>count=0 pending=true</p>\nfunction",
+    "<p>count=1 pending=false</p>\nfunction",
+    "<p>count=0 pending=false</p>\nobject"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/17#q3",
+   "lessonKey": "web/7/0/17",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "true\nfalse\n<!DOCTYPE html",
+    "false\ntrue\n<!DOCTYPE html",
+    "true\ntrue\n<h1>Shop</h1>",
+    "true\ntrue\n<main><h1>Shop<"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "web/6/0/15#q3",
+   "lessonKey": "web/6/0/15",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "/boots?page=1\nreactStrictMode,images\n5",
+    "/boots\nreactStrictMode,images\n5",
+    "/boots?page=2\nimages\n5",
+    "/boots?page=2\nreactStrictMode,images\n5"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "web/10/0/11#q1",
+   "lessonKey": "web/10/0/11",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "إيه فايدة dynamic()؟",
+   "options": [
+    "تحميل الـ component في ملف منفصل وقت الحاجة",
+    "تحويل الصفحة لـ static",
+    "تشغيل الكود على السيرفر بس",
+    "إضافة CSS للصفحة"
+   ],
+   "correctIndex": 0,
+   "why": "الـ dynamic بتفصل الـ component في chunk لوحده و تحمّله لما يلزم."
+  },
+  {
+   "id": "web/10/0/11#q2",
+   "lessonKey": "web/10/0/11",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "إمتى بيتحمّل ملف الـ heavy؟",
+   "options": [
+    "وقت ما الصفحة تحتاج الـ component",
+    "وقت الـ build بس",
+    "مع أول request للـ CSS",
+    "في الـ middleware"
+   ],
+   "correctIndex": 0,
+   "why": "التحميل بيحصل وقت الاستخدام، و ده اللي بيوفر حجم الحزمة الأساسية."
+  },
+  {
+   "id": "web/10/0/11#q3",
+   "lessonKey": "web/10/0/11",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "dynamic loaded",
+    "heavy",
+    "dynamic loadedheavy",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/10/0/12#q1",
+   "lessonKey": "web/10/0/12",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "afterInteractive معناها إيه؟",
+   "options": [
+    "السكربت يتحمّل بعد ما الصفحة تبقى تفاعلية",
+    "السكربت يتحمّل قبل أي حاجة",
+    "السكربت يشتغل في الـ build",
+    "السكربت يتأجل لبعد ما المستخدم يتحرك"
+   ],
+   "correctIndex": 0,
+   "why": "afterInteractive بيحمّل السكربت بعد الـ hydration، فمش بيعطّل أول رسم."
+  },
+  {
+   "id": "web/10/0/12#q2",
+   "lessonKey": "web/10/0/12",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "ليه الـ Script محتاج id؟",
+   "options": [
+    "عشان الـ Next.js يتابع السكربت و يمنع التحميل المكرر",
+    "عشان الـ CSS",
+    "عشان الـ SEO بس",
+    "عشان يعمل cache"
+   ],
+   "correctIndex": 0,
+   "why": "الـ id بيميّز السكربت، و الـ Next.js بيستخدمه عشان ما يكررش تحميله."
+  },
+  {
+   "id": "web/10/0/12#q3",
+   "lessonKey": "web/10/0/12",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "strategy=afterInteractive",
+    "strategy=lazyOnload",
+    "strategy=undefined",
+    "afterInteractive"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/10/0/13#q1",
+   "lessonKey": "web/10/0/13",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "ليه width و height مطلوبين في Image؟",
+   "options": [
+    "عشان تحجز المساحة و تمنع layout shift",
+    "عشان تكبّر الصورة",
+    "عشان الـ alt يشتغل",
+    "عشان تتحمّل من CDN"
+   ],
+   "correctIndex": 0,
+   "why": "المقاسات بتخلي المتصفح يحجز المساحة قبل ما الصورة توصل، فالصفحة مش بتتحرك."
+  },
+  {
+   "id": "web/10/0/13#q2",
+   "lessonKey": "web/10/0/13",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله next/image تلقائي؟",
+   "options": [
+    "تحسين الصيغة و التحميل الكسول",
+    "ضغط الـ HTML",
+    "minify للـ JS",
+    "توليد sitemap"
+   ],
+   "correctIndex": 0,
+   "why": "الـ component بيحوّل و يضغط الصور و بيأجل تحميل اللي بره الشاشة."
+  },
+  {
+   "id": "web/10/0/13#q3",
+   "lessonKey": "web/10/0/13",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "image rendered",
+    "image",
+    "a",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/11/0/2#q1",
+   "lessonKey": "web/11/0/2",
+   "phaseKey": "web/11",
+   "kind": "concept",
+   "prompt": "ليه ممكن نختبر Route Handler من غير سيرفر؟",
+   "options": [
+    "لأنها دالة عادية بتاخد Request و بترجّع Response",
+    "لأن الـ Next.js بيعمل mock تلقائي",
+    "لأنها بتشتغل في المتصفح",
+    "لأنها static"
+   ],
+   "correctIndex": 0,
+   "why": "الـ handler مجرد دالة، فاستدعاؤها مباشرة بيديك نفس الـ Response بدون شبكة."
+  },
+  {
+   "id": "web/11/0/2#q2",
+   "lessonKey": "web/11/0/2",
+   "phaseKey": "web/11",
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجّع الـ body كـ object؟",
+   "options": [
+    "res.json()",
+    "res.text()",
+    "res.status",
+    "res.headers"
+   ],
+   "correctIndex": 0,
+   "why": "الـ json() بتقرا الـ body و تحوّله لـ object."
+  },
+  {
+   "id": "web/11/0/2#q3",
+   "lessonKey": "web/11/0/2",
+   "phaseKey": "web/11",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "status 200 ok true",
+    "status 200 ok undefined",
+    "status 500 ok true",
+    "200"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/0#q1",
+   "lessonKey": "web/12/0/0",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد NODE_ENV في النسخة المنشورة؟",
+   "options": [
+    "next build و next start",
+    "ملف .env.local",
+    "المتصفح",
+    "الـ middleware"
+   ],
+   "correctIndex": 0,
+   "why": "الـ build و الـ start هما اللي بيحطوا الوضع على production."
+  },
+  {
+   "id": "web/12/0/0#q2",
+   "lessonKey": "web/12/0/0",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "ليه الـ output مش بيعتمد على الجهاز؟",
+   "options": [
+    "لأن القيمة جاية من وضع التشغيل مش من الجهاز",
+    "لأنها string ثابتة في الكود",
+    "لأنها من cookies",
+    "لأنها من الـ URL"
+   ],
+   "correctIndex": 0,
+   "why": "القيمة بتعكس وضع التشغيل اللي الـ runner بيشغّل بيه النسخة، فمش بتتغير من جهاز لجهاز."
+  },
+  {
+   "id": "web/12/0/0#q3",
+   "lessonKey": "web/12/0/0",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "env=production",
+    "env=development",
+    "env=undefined",
+    "production"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/1#q1",
+   "lessonKey": "web/12/0/1",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه فايدة health endpoint في الاستضافة الذاتية؟",
+   "options": [
+    "الـ load balancer يتأكد إن السيرفر شغال",
+    "يعمل cache للصفحات",
+    "يضغط الصور",
+    "يشغّل الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الفحص الدوري على endpoint بسيط هو اللي بيخلي البنية تعرف إن النسخة سليمة."
+  },
+  {
+   "id": "web/12/0/1#q2",
+   "lessonKey": "web/12/0/1",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد الـ 200؟",
+   "options": [
+    "الـ Response اللي راجع من الـ GET",
+    "الـ path",
+    "الـ JSON keys",
+    "الـ next.config"
+   ],
+   "correctIndex": 0,
+   "why": "الـ status جزء من الـ Response اللي الـ handler بترجّعه."
+  },
+  {
+   "id": "web/12/0/1#q3",
+   "lessonKey": "web/12/0/1",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "200",
+    "404",
+    "500",
+    "status ok"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/13#q1",
+   "lessonKey": "web/12/0/13",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إمتى isEnabled بتبقى true؟",
+   "options": [
+    "لما الـ Draft Mode تكون مفعّلة بكوكي",
+    "لما الصفحة تبقى static",
+    "لما يكون فيه query param",
+    "دايمًا في وضع التطوير"
+   ],
+   "correctIndex": 0,
+   "why": "التفعيل بيحصل بكوكي بتحطها الـ Draft Mode، و من غيرها القيمة false."
+  },
+  {
+   "id": "web/12/0/13#q2",
+   "lessonKey": "web/12/0/13",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "فين بتشتغل draftMode()؟",
+   "options": [
+    "على السيرفر جوه Server Component",
+    "في المتصفح",
+    "في الـ CSS",
+    "في next.config"
+   ],
+   "correctIndex": 0,
+   "why": "دالة draftMode من next/headers بتشتغل على السيرفر."
+  },
+  {
+   "id": "web/12/0/13#q3",
+   "lessonKey": "web/12/0/13",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "draft off",
+    "draft on",
+    "false",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/2#q1",
+   "lessonKey": "web/12/0/2",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه شرط الصفحة عشان تطلع في static export؟",
+   "options": [
+    "تترسم وقت الـ build من غير داتا request",
+    "تكون client component",
+    "تستخدم cookies",
+    "تكون async"
+   ],
+   "correctIndex": 0,
+   "why": "الـ export بيطلع HTML جاهز، فأي داتا وقت الطلب مش هتلاقي مكان تتحسب فيه."
+  },
+  {
+   "id": "web/12/0/2#q2",
+   "lessonKey": "web/12/0/2",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بتعمله force-static؟",
+   "options": [
+    "بتجمّد الصفحة و تمنع الرسم الديناميكي",
+    "بتخلي الصفحة client",
+    "بتضيف cache header",
+    "بتشيل الـ HTML"
+   ],
+   "correctIndex": 0,
+   "why": "الـ force-static بتفرض إن الصفحة تتولد مرة واحدة وقت الـ build."
+  },
+  {
+   "id": "web/12/0/2#q3",
+   "lessonKey": "web/12/0/2",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rendered at build time",
+    "rendered at request time",
+    "static export",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/4#q1",
+   "lessonKey": "web/12/0/4",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "فين بتتقرا الـ cookies هنا؟",
+   "options": [
+    "على السيرفر جوه Server Component",
+    "في المتصفح بـ document.cookie",
+    "في الـ middleware بس",
+    "في الـ CSS"
+   ],
+   "correctIndex": 0,
+   "why": "الـ cookies() من next/headers بتشتغل على السيرفر جوه الـ component."
+  },
+  {
+   "id": "web/12/0/4#q2",
+   "lessonKey": "web/12/0/4",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "ليه الصفحة async؟",
+   "options": [
+    "لأن cookies() بترجّع promise لازم تنتظرها",
+    "لأن فيها useState",
+    "لأنها client component",
+    "لأن فيها form"
+   ],
+   "correctIndex": 0,
+   "why": "الـ cookies() بقت async في الـ Next.js الحديثة، فالصفحة بتستنى الـ store."
+  },
+  {
+   "id": "web/12/0/4#q3",
+   "lessonKey": "web/12/0/4",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "guest",
+    "signed in",
+    "undefined",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/5#q1",
+   "lessonKey": "web/12/0/5",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "ليه الفحص على السيرفر مش في المتصفح؟",
+   "options": [
+    "لأن أي حد يقدر يبعت request من غير الواجهة",
+    "لأن المتصفح مش بيدعم الفحص",
+    "لأن الـ JSON مش بيتقرا في المتصفح",
+    "لأن الـ status في السيرفر بس"
+   ],
+   "correctIndex": 0,
+   "why": "الواجهة مش حدود أمان، فالطلب ممكن يتبعت مباشرة و لازم السيرفر يفحص."
+  },
+  {
+   "id": "web/12/0/5#q2",
+   "lessonKey": "web/12/0/5",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجع لما name ناقص؟",
+   "options": [
+    "status 400 و رسالة خطأ",
+    "status 200 و body فاضي",
+    "redirect",
+    "status 500"
+   ],
+   "correctIndex": 0,
+   "why": "الـ handler بترفض الطلب بـ 400 قبل ما تستخدم القيمة."
+  },
+  {
+   "id": "web/12/0/5#q3",
+   "lessonKey": "web/12/0/5",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "400",
+    "200",
+    "404",
+    "500"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/8#q1",
+   "lessonKey": "web/12/0/8",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيوفره useReportWebVitals؟",
+   "options": [
+    "قياسات الأداء من المتصفح",
+    "عدد الزوار من السيرفر",
+    "لوج الأخطاء",
+    "حجم الحزمة"
+   ],
+   "correctIndex": 0,
+   "why": "الهوك بيبلّغ عن مقاييس الويب الحيوية زي LCP و CLS من المتصفح."
+  },
+  {
+   "id": "web/12/0/8#q2",
+   "lessonKey": "web/12/0/8",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "ليه الملف محتاج use client؟",
+   "options": [
+    "لأن الهوك بيعتمد على المتصفح",
+    "لأنه بيعمل fetch",
+    "لأنه بيكتب في cookies",
+    "لأنه async"
+   ],
+   "correctIndex": 0,
+   "why": "الهوك بيشتغل بعد الـ hydration في المتصفح، فالمكون لازم يكون client."
+  },
+  {
+   "id": "web/12/0/8#q3",
+   "lessonKey": "web/12/0/8",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "vitals hook ready",
+    "vitals hook",
+    "MISSING #out",
+    "useReportWebVitals"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/12/0/9#q1",
+   "lessonKey": "web/12/0/9",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "منين بييجي lang في الصفحة؟",
+   "options": [
+    "من الـ dynamic segment في الـ URL",
+    "من cookies",
+    "من header",
+    "من process.env"
+   ],
+   "correctIndex": 0,
+   "why": "اسم المجلد [lang] بيخلي الـ Next.js يمرر الجزء ده كـ param."
+  },
+  {
+   "id": "web/12/0/9#q2",
+   "lessonKey": "web/12/0/9",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "ليه بنعمل await على params؟",
+   "options": [
+    "لأنها promise في الـ Next.js الحديثة",
+    "لأنها array",
+    "لأنها global",
+    "لأنها function"
+   ],
+   "correctIndex": 0,
+   "why": "الـ params بقت promise، فلازم تنتظرها قبل ما تقرا lang."
+  },
+  {
+   "id": "web/12/0/9#q3",
+   "lessonKey": "web/12/0/9",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Hello",
+    "Ahlan",
+    "unknown",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/14#q1",
+   "lessonKey": "web/7/0/14",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلّي الـ Server Component يستنى الداتا قبل الرسم؟",
+   "options": [
+    "الـ await جوه async component",
+    "الـ useEffect",
+    "الـ useState",
+    "الـ useMemo"
+   ],
+   "correctIndex": 0,
+   "why": "الـ component اللي فيه await لازم يكون async، و الـ Next.js بينتظر الـ promise قبل ما يبعت الـ HTML."
+  },
+  {
+   "id": "web/7/0/14#q2",
+   "lessonKey": "web/7/0/14",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "ليه load هنا مش محتاجة use client؟",
+   "options": [
+    "لأنها بتشتغل على السيرفر و مش محتاجة تفاعل المتصفح",
+    "لأنها بترجّع array",
+    "لأنها مكتوبة في نفس ملف page.tsx",
+    "لأن الـ await بيشتغل في المتصفح بس"
+   ],
+   "correctIndex": 0,
+   "why": "الكود اللي بيجيب داتا في Server Component بيتنفذ على السيرفر، فمش محتاج يتبعت للمتصفح."
+  },
+  {
+   "id": "web/7/0/14#q3",
+   "lessonKey": "web/7/0/14",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "alpha,beta",
+    "beta,alpha",
+    "alpha beta",
+    "alpha,beta,"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/15#q1",
+   "lessonKey": "web/7/0/15",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "فين بيتنفذ كود الـ Server Action؟",
+   "options": [
+    "على السيرفر",
+    "في المتصفح",
+    "في الـ build بس",
+    "في الـ middleware"
+   ],
+   "correctIndex": 0,
+   "why": "الـ use server بتخلي الدالة تتنفذ على السيرفر، و المتصفح بيناديها بـ request."
+  },
+  {
+   "id": "web/7/0/15#q2",
+   "lessonKey": "web/7/0/15",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إيه لازم يكون نوع الدالة اللي بتعمل mutation هنا؟",
+   "options": [
+    "async",
+    "generator",
+    "class method",
+    "arrow بترجّع void"
+   ],
+   "correctIndex": 0,
+   "why": "الـ Server Function لازم تكون async لأن الـ client بيناديها عبر الشبكة."
+  },
+  {
+   "id": "web/7/0/15#q3",
+   "lessonKey": "web/7/0/15",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2 items",
+    "1 items",
+    "2 item",
+    "cap,boots"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/16#q1",
+   "lessonKey": "web/7/0/16",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "الـ revalidate = 60 معناها إيه؟",
+   "options": [
+    "الصفحة تتجدد كل 60 ثانية",
+    "الصفحة تتجدد كل 60 دقيقة",
+    "الصفحة تفضل ثابتة للأبد",
+    "الـ request تاخد 60 ثانية"
+   ],
+   "correctIndex": 0,
+   "why": "الـ revalidate بالثواني، فالـ 60 يعني تجديد كل دقيقة."
+  },
+  {
+   "id": "web/7/0/16#q2",
+   "lessonKey": "web/7/0/16",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إزاي الصفحة وصلت لقيمة revalidate؟",
+   "options": [
+    "قرأتها من الـ export في نفس الملف",
+    "من process.env",
+    "من cookies",
+    "من params"
+   ],
+   "correctIndex": 0,
+   "why": "الـ revalidate متغير مصدّر في نفس الملف، فالصفحة بتقراه مباشرة."
+  },
+  {
+   "id": "web/7/0/16#q3",
+   "lessonKey": "web/7/0/16",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "revalidate=60",
+    "revalidate=undefined",
+    "revalidate=true",
+    "60"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/8/0/8#q1",
+   "lessonKey": "web/8/0/8",
+   "phaseKey": "web/8",
+   "kind": "concept",
+   "prompt": "اللي بيوصل للـ Server Action جوه الفورم إيه؟",
+   "options": [
+    "FormData فيها الحقول",
+    "JSON body",
+    "URLSearchParams بس",
+    "cookies"
+   ],
+   "correctIndex": 0,
+   "why": "الفورم بيبعت الحقول كـ FormData للـ action على السيرفر."
+  },
+  {
+   "id": "web/8/0/8#q2",
+   "lessonKey": "web/8/0/8",
+   "phaseKey": "web/8",
+   "kind": "concept",
+   "prompt": "ليه الفورم هنا شغال من غير useEffect؟",
+   "options": [
+    "لأن action prop بيربط الـ submit بالسيرفر",
+    "لأن الـ input فيه defaultValue",
+    "لأن الصفحة مش async",
+    "لأن الـ button type submit"
+   ],
+   "correctIndex": 0,
+   "why": "الـ action prop بتخلي المتصفح يبعت الفورم للسيرفر، فمش محتاجين كود تفاعل."
+  },
+  {
+   "id": "web/8/0/8#q3",
+   "lessonKey": "web/8/0/8",
+   "phaseKey": "web/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "form ready",
+    "form readyboots",
+    "boots",
+    "MISSING #out"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  }
+ ],
+ "held": [
+  {
+   "key": "web/1/0/5",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/1/0/17",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/3/0/0",
+   "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
+  },
+  {
+   "key": "web/3/0/17",
+   "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
+  },
+  {
+   "key": "web/3/0/18",
+   "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
+  },
+  {
+   "key": "web/4/0/15",
+   "reason": "Browser-extension or devtool: not a code example that can run in the runner"
+  },
+  {
+   "key": "web/9/0/2",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/9/0/12",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/10/0/4",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/10/0/5",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/10/0/8",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/11/0/6",
+   "reason": "Browser-extension or devtool: not a code example that can run in the runner"
+  },
+  {
+   "key": "web/12/0/14",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "ui-design/1/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/3",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "ui-design/1/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/3",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/6",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/3/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/3/0/5",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "ui-design/3/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/3/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/0",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/1",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/2",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/4",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/5",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/8",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/9",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/10",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/11",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/3",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/8",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/9",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/11",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/12",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/6/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/6/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/6/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/6/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/7/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/3",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/6",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/7",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/8/0/0",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/1",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/2",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/8/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/9/0/7",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/9/0/8",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/10/0/0",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/1",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/2",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/5",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/6",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/11/0/4",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/12/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/12/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/12/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/12/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "web/10/0/0",
+   "reason": "Core Web Vitals are timing measurements: two Chromium runs of the same page differ (LCP start 64ms vs 56ms), so no byte-identical expected output can be recorded."
+  },
+  {
+   "key": "web/10/0/1",
+   "reason": "Largest Contentful Paint is a timing value: the same page measured twice in the runner gave startTime 64 and 56, so a fixed expected output cannot be recorded."
+  },
+  {
+   "key": "web/10/0/2",
+   "reason": "Layout-shift entries came back empty in the runner and the value is timing-dependent, so a fixed output would be meaningless."
+  },
+  {
+   "key": "web/10/0/3",
+   "reason": "Interaction to Next Paint needs a real user input; the runner dispatches none, so the metric never gets a value."
+  },
+  {
+   "key": "web/10/0/10",
+   "reason": "Registering a service worker throws TypeError on the runner origin (about:blank); without an http(s) origin it cannot run."
+  }
+ ],
+ "_note": "Only D's own 19 new web keys. The 180 keys that overlap web-ui.json were dropped at merge time: 177 were byte-identical copies and 3 were D's older 2026-12-06 versions of lessons C revised today, so C's versions stand."
+}

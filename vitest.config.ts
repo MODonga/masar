@@ -1,2 +1,2 @@
 import { defineConfig } from 'vitest/config'
-export default defineConfig({ test: { fileParallelism: false, include: ['tests/**/*.test.ts'], setupFiles: ['tests/setup.ts'] } })
+export default defineConfig({ test: { globalSetup: ['tests/global-setup.ts'], include: ['tests/**/*.test.ts'], setupFiles: ['tests/setup.ts'] } })

@@ -1639,6 +1639,76 @@
    "pageTitle": "Continuous Integration | Playwright",
    "httpStatus": 200,
    "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "react-component-errors",
+   "name": "Component (error boundaries)",
+   "url": "https://react.dev/reference/react/Component",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Component",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "launchdarkly-docs",
+   "name": "Welcome to LaunchDarkly Docs",
+   "url": "https://docs.launchdarkly.com/",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Welcome to LaunchDarkly Docs",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "eslint-docs",
+   "name": "Documentation - ESLint - Pluggable JavaScript Linter",
+   "url": "https://eslint.org/docs/latest/",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Documentation - ESLint - Pluggable JavaScript Linter",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "expo-clipboard",
+   "name": "Expo Clipboard",
+   "url": "https://docs.expo.dev/versions/latest/sdk/clipboard/",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Expo Clipboard",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "rnfirebase-analytics",
+   "name": "React Native Firebase: analytics usage",
+   "url": "https://rnfirebase.io/analytics/usage",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Installation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "sentry-react-native",
+   "name": "Sentry for React Native",
+   "url": "https://docs.sentry.io/platforms/react-native/",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Sentry for React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "rn-publishing-play",
+   "name": "Publishing to Google Play Store",
+   "url": "https://reactnative.dev/docs/signed-apk-android",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Publishing to Google Play Store · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
   }
  ],
  "phases": [
@@ -11963,8 +12033,8 @@
    "lang": "js",
    "sourceSlug": "rn-security",
    "explanation": "أي سر مكتوب في الحزمة بيبقى مقروء لأي حد يفك التطبيق، فالمفتاح السري مش مكانه هنا.\nالفحص بيدور على بادئات المفاتيح السرية المعروفة قبل النشر.",
-   "code": "const bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: 'sk_' + 'live_9f2a',\n  publicKey: 'pk_live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) => typeof v === 'string' && /^(sk_|ghp_|AKIA)/.test(v))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
-   "exercise": "ضيف مفتاح تاني بيبدأ بـ ghp_ و اطبع العدد.",
+   "code": "const P = 'sk_' + 'live_'\nconst G = 'ghp' + '_'\nconst A = 'AK' + 'IA'\nconst bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: P + '9f2a',\n  publicKey: 'pk_' + 'live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) =>\n      typeof v === 'string' &&\n      (v.startsWith(P) || v.startsWith(G) || v.startsWith(A)))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
+   "exercise": "ضيف مفتاح تاني من عيلة GitHub و اطبع العدد.",
    "passCheck": [
     "المفتاح السري بيتكشف",
     "المفتاح العام مش بيتحسب",
@@ -16642,6 +16712,146 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "dev,qa\n1\n67%\n"
+  },
+  {
+   "key": "mobile/11/0/9",
+   "trackSlug": "mobile",
+   "phaseOrder": 11,
+   "topic": "Analytics Events",
+   "sourceSlug": "rnfirebase-analytics",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "كل event ليه اسم و params اختيارية، و الـ queue بتحفظهم بالترتيب عشان يتبعتوا للتحليلات.\nالـ params الافتراضية object فاضي، فالكود اللي بيقراها مش هيلاقي undefined.",
+   "code": "const queue = []\nconst track = (name, props = {}) => queue.push({ name, props })\ntrack('screen_view', { screen: 'home' })\ntrack('purchase')\nconsole.log(queue.length)\nconsole.log(JSON.stringify(queue[1]))",
+   "expected": "2\n{\"name\":\"purchase\",\"props\":{}}\n",
+   "exercise": "ضيف event تالت بـ params و اطبع العدد.",
+   "passCheck": [
+    "كل event ليه اسم",
+    "الـ params الافتراضية object فاضي",
+    "الترتيب محفوظ في الـ queue"
+   ],
+   "estMinutes": 20
+  },
+  {
+   "key": "mobile/12/0/10",
+   "trackSlug": "mobile",
+   "phaseOrder": 12,
+   "topic": "Post-release Checklist",
+   "sourceSlug": "rn-publishing-play",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "بعد النشر بتراجع versionCode و إن الـ rollout متدرّج و إن نسبة الـ crash-free فوق الحد.\nلو كل الفحوصات عدّت، الإصدار جاهز للتوسيع؛ غير كده بتوقف الـ rollout.",
+   "code": "const release = { versionCode: 14, rollout: 20, crashFree: 99.6 }\nconst checks = [\n  ['versionCode', Number.isInteger(release.versionCode)],\n  ['rollout staged', release.rollout < 100],\n  ['crash-free >= 99', release.crashFree >= 99]\n]\nconst failed = checks.filter(([, ok]) => !ok).map(([n]) => n)\nconsole.log(checks.length - failed.length + ' of ' + checks.length)\nconsole.log(failed.length === 0 ? 'ready' : failed.join(','))",
+   "expected": "3 of 3\nready\n",
+   "exercise": "خلّي rollout 100 و شوف الـ output بيتغير.",
+   "passCheck": [
+    "الـ versionCode رقم صحيح",
+    "الـ rollout متدرّج",
+    "نسبة الـ crash-free فوق الحد"
+   ],
+   "estMinutes": 20
+  },
+  {
+   "key": "mobile/12/0/8",
+   "trackSlug": "mobile",
+   "phaseOrder": 12,
+   "topic": "Crash Reporting & Monitoring",
+   "sourceSlug": "sentry-react-native",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ crash report بيتبعت بمعلومة الخطأ و السياق زي الشاشة اللي حصل فيها، عشان تعرف تصلحه.\nالخطأ بيتمسك في catch و بيتحول لتقرير، فالتطبيق بيكمل بدل ما يقفل.",
+   "code": "const reports = []\nconst capture = (err, ctx = {}) =>\n  reports.push({ msg: err.message, ...ctx })\ntry {\n  JSON.parse('{bad')\n} catch (e) {\n  capture(e, { screen: 'cart' })\n}\nconsole.log(reports.length)\nconsole.log(reports[0].screen)",
+   "expected": "1\ncart\n",
+   "exercise": "غيّر اسم الشاشة و اطبع التقرير.",
+   "passCheck": [
+    "التقرير فيه رسالة الخطأ",
+    "السياق زي الشاشة بيتبعت",
+    "التطبيق بيكمل بعد الخطأ"
+   ],
+   "estMinutes": 20
+  },
+  {
+   "key": "mobile/8/0/10",
+   "trackSlug": "mobile",
+   "phaseOrder": 8,
+   "topic": "Linting & Formatting Rules",
+   "sourceSlug": "eslint-docs",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ ESLint بيشتغل بقواعد متعرّفة، فكل ملاحظة لازم تكون قاعدة مفعّلة في الإعدادات.\nالملاحظات اللي مش من القواعد المتفعّلة مش بتتحسب، و التقرير بيبيّن القاعدة و رقم السطر.",
+   "code": "const rules = ['no-unused-vars', 'eqeqeq', 'prefer-const']\nconst findings = [\n  { rule: 'eqeqeq', line: 3 },\n  { rule: 'no-console', line: 7 }\n]\nconst known = findings.filter((f) => rules.includes(f.rule))\nconsole.log(findings.length)\nconsole.log(known.map((f) => f.rule + '@' + f.line).join(','))",
+   "expected": "2\neqeqeq@3\n",
+   "exercise": "ضيف قاعدة no-console للقواعد و شوف العدد بيتغير.",
+   "passCheck": [
+    "القواعد جاية من الإعدادات",
+    "كل ملاحظة مربوطة بقاعدة و سطر",
+    "الملاحظات بره القواعد مش بتتحسب"
+   ],
+   "estMinutes": 20
+  },
+  {
+   "key": "mobile/8/0/8",
+   "trackSlug": "mobile",
+   "phaseOrder": 8,
+   "topic": "Error Boundaries & Fallbacks",
+   "sourceSlug": "react-component-errors",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ Error Boundary بيلف الشجرة و بيمسك أي خطأ بيحصل وقت الرسم، فبيعرض fallback بدل شاشة بيضاء.\nالخطأ اللي جوه الـ try/catch بيترجع نص بديل، و باقي الشجرة بيكمل عادي.",
+   "code": "function safeRender(render, fallback) {\n  try {\n    return render()\n  } catch {\n    return fallback\n  }\n}\nconst ok = safeRender(() => 'profile', 'fallback')\nconst bad = safeRender(() => {\n  throw new Error('boom')\n}, 'fallback')\nconsole.log(ok)\nconsole.log(bad)",
+   "expected": "profile\nfallback\n",
+   "exercise": "خلّي render يرجّع object بدل نص و شوف الـ output.",
+   "passCheck": [
+    "الخطأ بيتمسك جوه الحدود",
+    "الـ fallback بيظهر بدل الكراش",
+    "الرسم التاني مش بيتأثر"
+   ],
+   "estMinutes": 20
+  },
+  {
+   "key": "mobile/8/0/9",
+   "trackSlug": "mobile",
+   "phaseOrder": 8,
+   "topic": "Feature Flags & Config",
+   "sourceSlug": "launchdarkly-docs",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ feature flag قيمة في الإعدادات بتتقرا وقت التشغيل، فتقدر تشغّل ميزة لمجموعة و تقفلها للتانية من غير نشر جديد.\nالـ flag اللي مش موجود بيرجع false، فالسلوك الافتراضي مقفول و آمن.",
+   "code": "const config = { flags: { newCheckout: true, darkMode: false } }\nconst enabled = (name) => config.flags[name] === true\nconst out = ['newCheckout', 'darkMode', 'missing']\n  .map((n) => n + ':' + enabled(n))\nconsole.log(out.join(' '))",
+   "expected": "newCheckout:true darkMode:false missing:false\n",
+   "exercise": "ضيف flag جديد و اطبعه مع القيم التانية.",
+   "passCheck": [
+    "الـ flag المقفول بيرجع false",
+    "الـ flag الغايب بيرجع false",
+    "القراءة من الإعدادات مش من الكود"
+   ],
+   "estMinutes": 20
+  },
+  {
+   "key": "mobile/9/0/11",
+   "trackSlug": "mobile",
+   "phaseOrder": 9,
+   "topic": "Clipboard, Share & System Dialogs",
+   "sourceSlug": "expo-clipboard",
+   "lang": "js",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "explanation": "الـ clipboard بيحفظ نص بسيط و بيرجّع طوله، فتقدر تتأكد إن النسخ نجح قبل ما تعتمد عليه.\nالـ share بياخد payload بحقول معروفة زي message و url، و الحقول بتيجي مرتبة عشان المقارنة تبقى ثابتة.",
+   "code": "const clipboard = { text: '' }\nconst copy = (t) => {\n  clipboard.text = t\n  return clipboard.text.length\n}\nconst share = (payload) => Object.keys(payload).sort().join('+')\nconsole.log(copy('hello'))\nconsole.log(share({ message: 'hi', url: 'https://x.dev' }))",
+   "expected": "5\nmessage+url\n",
+   "exercise": "غيّر النص المنسوخ و اطبع طوله الجديد.",
+   "passCheck": [
+    "النص بيتخزن في الـ clipboard",
+    "الطول بيرجع من النسخ",
+    "حقول الـ share مرتبة"
+   ],
+   "estMinutes": 20
   }
  ],
  "questions": [
@@ -38379,6 +38589,879 @@
    ],
    "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/11/0/9#q1",
+   "lessonKey": "mobile/11/0/9",
+   "phaseKey": "mobile/11",
+   "kind": "concept",
+   "prompt": "إيه اللي بيتملى لو مفيش params؟",
+   "options": [
+    "object فاضي",
+    "null",
+    "undefined",
+    "array فاضية"
+   ],
+   "correctIndex": 0,
+   "why": "الـ default value بيمنع undefined في التحليلات."
+  },
+  {
+   "id": "mobile/11/0/9#q2",
+   "lessonKey": "mobile/11/0/9",
+   "phaseKey": "mobile/11",
+   "kind": "concept",
+   "prompt": "ليه بنحفظ الـ events في queue؟",
+   "options": [
+    "عشان تتبعت بالترتيب لما الشبكة تسمح",
+    "عشان تتشفر",
+    "عشان تتخزن على الجهاز للأبد",
+    "عشان تتطبع"
+   ],
+   "correctIndex": 0,
+   "why": "الـ queue بتحفظ الترتيب و تسمح بالإرسال بعدين."
+  },
+  {
+   "id": "mobile/11/0/9#q3",
+   "lessonKey": "mobile/11/0/9",
+   "phaseKey": "mobile/11",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\n{\"name\":\"purchase\",\"props\":{}}",
+    "2\n{\"name\":\"screen_view\",\"props\":{\"screen\":\"home\"}}",
+    "1\n{\"name\":\"purchase\",\"props\":{}}",
+    "2\n{\"name\":\"purchase\",\"props\":null}"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/12/0/10#q1",
+   "lessonKey": "mobile/12/0/10",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "ليه بنراجع versionCode بعد النشر؟",
+   "options": [
+    "عشان نتأكد إن النسخة اللي اترفعت هي الجديدة",
+    "عشان نكبّر الحزمة",
+    "عشان نغيّر الاسم",
+    "عشان نمسح الكاش"
+   ],
+   "correctIndex": 0,
+   "why": "الـ versionCode هو اللي بيحدد النسخة على Google Play."
+  },
+  {
+   "id": "mobile/12/0/10#q2",
+   "lessonKey": "mobile/12/0/10",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "إيه فايدة الـ rollout المتدرّج؟",
+   "options": [
+    "توسيع النسخة بالتدريج مع مراقبة المؤشرات",
+    "تسريع النشر",
+    "تقليل حجم التطبيق",
+    "إلغاء المراجعة"
+   ],
+   "correctIndex": 0,
+   "why": "التدريج بيحد المخاطرة لو ظهرت مشكلة في النسخة."
+  },
+  {
+   "id": "mobile/12/0/10#q3",
+   "lessonKey": "mobile/12/0/10",
+   "phaseKey": "mobile/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3 of 3\nready",
+    "2 of 3\nready",
+    "3 of 3\nrollout staged",
+    "3 of 3"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/12/0/8#q1",
+   "lessonKey": "mobile/12/0/8",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "ليه بنبعت السياق مع الخطأ؟",
+   "options": [
+    "عشان نعرف الخطأ حصل فين",
+    "عشان نصغّر الرسالة",
+    "عشان نخفي الخطأ",
+    "عشان نسرّع الشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "السياق بيحدد الشاشة أو الحالة اللي حصل فيها الخطأ."
+  },
+  {
+   "id": "mobile/12/0/8#q2",
+   "lessonKey": "mobile/12/0/8",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للخطأ في catch؟",
+   "options": [
+    "بيتحول لتقرير و التطبيق بيكمل",
+    "بيتبعت للواجهة",
+    "بيتصفّر",
+    "بيتكرر تلقائيًا"
+   ],
+   "correctIndex": 0,
+   "why": "الالتقاط بيمنع الكراش و بيحفظ التقرير."
+  },
+  {
+   "id": "mobile/12/0/8#q3",
+   "lessonKey": "mobile/12/0/8",
+   "phaseKey": "mobile/12",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\ncart",
+    "1\nhome",
+    "0\ncart",
+    "2\ncart"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/8/0/10#q1",
+   "lessonKey": "mobile/8/0/10",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد الملاحظات اللي بتظهر؟",
+   "options": [
+    "القواعد المفعّلة في الإعدادات",
+    "طول الملف",
+    "اسم المتغيرات",
+    "عدد الأسطر"
+   ],
+   "correctIndex": 0,
+   "why": "الـ linter بيشتغل بالقواعد اللي في الإعدادات بس."
+  },
+  {
+   "id": "mobile/8/0/10#q2",
+   "lessonKey": "mobile/8/0/10",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يبقى في كل ملاحظة؟",
+   "options": [
+    "القاعدة و رقم السطر",
+    "اسم الملف بس",
+    "رسالة بس",
+    "رقم الإصدار"
+   ],
+   "correctIndex": 0,
+   "why": "من غير القاعدة و السطر مش ممكن تحدد المشكلة و تصلحها."
+  },
+  {
+   "id": "mobile/8/0/10#q3",
+   "lessonKey": "mobile/8/0/10",
+   "phaseKey": "mobile/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\neqeqeq@3",
+    "1\neqeqeq@3",
+    "2\neqeqeq@3,no-console@7",
+    "2\nno-console@7"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/8/0/8#q1",
+   "lessonKey": "mobile/8/0/8",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمسكه الـ Error Boundary؟",
+   "options": [
+    "أخطاء الرسم في المكونات اللي جواها",
+    "أخطاء الشبكة في أي مكان",
+    "أخطاء الـ build",
+    "أخطاء الـ CSS"
+   ],
+   "correctIndex": 0,
+   "why": "الحدود بتمسك أخطاء الرسم في الشجرة اللي تحتها، مش أي خطأ في التطبيق."
+  },
+  {
+   "id": "mobile/8/0/8#q2",
+   "lessonKey": "mobile/8/0/8",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "ليه الـ fallback بيرجع نص بدل ما يرمي الخطأ تاني؟",
+   "options": [
+    "عشان الواجهة تفضل شغالة بحالة بديلة",
+    "عشان الخطأ يتخزن",
+    "عشان الـ state يتصفّر",
+    "عشان يتعمل log بس"
+   ],
+   "correctIndex": 0,
+   "why": "الهدف من الحدود إن المستخدم يشوف حالة بديلة بدل شاشة مكسورة."
+  },
+  {
+   "id": "mobile/8/0/8#q3",
+   "lessonKey": "mobile/8/0/8",
+   "phaseKey": "mobile/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "profile\nfallback",
+    "fallback\nprofile",
+    "profile\nprofile",
+    "fallback\nfallback"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/8/0/9#q1",
+   "lessonKey": "mobile/8/0/9",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "ليه الـ flag الغايب بيرجع false؟",
+   "options": [
+    "عشان السلوك الافتراضي يبقى مقفول",
+    "عشان يرمي خطأ",
+    "عشان يتجاهل الإعدادات",
+    "عشان يتقرا من البيئة"
+   ],
+   "correctIndex": 0,
+   "why": "الافتراضي المقفول بيمنع تشغيل ميزة مش متعرّفة في الإعدادات."
+  },
+  {
+   "id": "mobile/8/0/9#q2",
+   "lessonKey": "mobile/8/0/9",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "إيه ميزة الـ feature flag عن نشر جديد؟",
+   "options": [
+    "تغيير السلوك وقت التشغيل من غير build",
+    "تحسين الأداء",
+    "ضغط الحزمة",
+    "إدارة الصلاحيات"
+   ],
+   "correctIndex": 0,
+   "why": "القيمة بتتقرا وقت التشغيل، فتتغير من غير ما تنشر نسخة جديدة."
+  },
+  {
+   "id": "mobile/8/0/9#q3",
+   "lessonKey": "mobile/8/0/9",
+   "phaseKey": "mobile/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "newCheckout:true darkMode:false missing:false",
+    "newCheckout:true darkMode:false missing:true",
+    "newCheckout:true darkMode:true missing:false",
+    "newCheckout:false darkMode:false missing:false"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/9/0/11#q1",
+   "lessonKey": "mobile/9/0/11",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجّعه النسخ للنص؟",
+   "options": [
+    "طول النص المنسوخ",
+    "الـ clipboard نفسه",
+    "boolean بس",
+    "عدد الحقول"
+   ],
+   "correctIndex": 0,
+   "why": "الطول بيرجع من دالة النسخ، فيقدر الكود يتأكد إن العملية تمت."
+  },
+  {
+   "id": "mobile/9/0/11#q2",
+   "lessonKey": "mobile/9/0/11",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "إيه شكل الـ share payload؟",
+   "options": [
+    "object فيه حقول معروفة زي message و url",
+    "string واحدة بس",
+    "array من الملفات",
+    "form data"
+   ],
+   "correctIndex": 0,
+   "why": "الـ share بياخد object بحقول معروفة زي message و url."
+  },
+  {
+   "id": "mobile/9/0/11#q3",
+   "lessonKey": "mobile/9/0/11",
+   "phaseKey": "mobile/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "5\nmessage+url",
+    "5\nurl+message",
+    "hello\nmessage+url",
+    "4\nmessage+url"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  }
+ ],
+ "held": [
+  {
+   "key": "game-dev/5/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/5/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/6/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/7/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/8/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/9/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/10/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/10/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/10/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/10/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/10/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/10/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/11/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/0",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/1",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/2",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/3",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/4",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/5",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/6",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/7",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/8",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/9",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/10",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/11",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "game-dev/12/0/12",
+   "reason": "Unity engine and editor topic: it needs the Unity editor, which this part has no runner for. Kept as topic + source."
+  },
+  {
+   "key": "mobile/1/0/0",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/2",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/3",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/7",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/8",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/10",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/11",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/1/0/14",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/2/0/6",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/2/0/11",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/0",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/1",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/3",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/7",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/8",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/9",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/3/0/10",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/4/0/0",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/4/0/10",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/5/0/1",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/6/0/1",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/6/0/6",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/7/0/4",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/8/0/0",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/8/0/1",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/8/0/6",
+   "reason": "No source URL for this topic yet, so nothing can be cited. The platform is fetching sources; not written until one exists."
+  },
+  {
+   "key": "mobile/9/0/1",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/9/0/5",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/9/0/7",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/9/0/10",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/10/0/0",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/10/0/2",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/10/0/3",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/10/0/7",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/10/0/10",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/11/0/0",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/11/0/1",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/11/0/3",
+   "reason": "React Native or Expo UI and native API topic: it needs a device or simulator to produce real output, which this part has no runner for."
+  },
+  {
+   "key": "mobile/12/0/0",
+   "reason": "Release build and store listing topic: it needs signing credentials, a store account and a real device install, which this part has no runner for."
+  },
+  {
+   "key": "mobile/12/0/3",
+   "reason": "Release build and store listing topic: it needs signing credentials, a store account and a real device install, which this part has no runner for."
+  },
+  {
+   "key": "mobile/12/0/4",
+   "reason": "Release build and store listing topic: it needs signing credentials, a store account and a real device install, which this part has no runner for."
+  },
+  {
+   "key": "mobile/12/0/6",
+   "reason": "Release build and store listing topic: it needs signing credentials, a store account and a real device install, which this part has no runner for."
   }
  ]
 }

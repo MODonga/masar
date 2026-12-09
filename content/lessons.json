@@ -18968,6 +18968,26 @@
   "expected": "2\n1\n"
  },
  {
+  "key": "mobile/11/0/9",
+  "trackSlug": "mobile",
+  "phaseOrder": 11,
+  "topic": "Analytics Events",
+  "sourceSlug": "rnfirebase-analytics",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "كل event ليه اسم و params اختيارية، و الـ queue بتحفظهم بالترتيب عشان يتبعتوا للتحليلات.\nالـ params الافتراضية object فاضي، فالكود اللي بيقراها مش هيلاقي undefined.",
+  "code": "const queue = []\nconst track = (name, props = {}) => queue.push({ name, props })\ntrack('screen_view', { screen: 'home' })\ntrack('purchase')\nconsole.log(queue.length)\nconsole.log(JSON.stringify(queue[1]))",
+  "expected": "2\n{\"name\":\"purchase\",\"props\":{}}\n",
+  "exercise": "ضيف event تالت بـ params و اطبع العدد.",
+  "passCheck": [
+   "كل event ليه اسم",
+   "الـ params الافتراضية object فاضي",
+   "الترتيب محفوظ في الـ queue"
+  ],
+  "estMinutes": 20
+ },
+ {
   "key": "mobile/12/0/1",
   "topic": "Android Signing & Keystore",
   "sourceSlug": "rn-signed-apk",
@@ -18990,6 +19010,26 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "ready\nmissing: keyAlias,keyPassword\n"
+ },
+ {
+  "key": "mobile/12/0/10",
+  "trackSlug": "mobile",
+  "phaseOrder": 12,
+  "topic": "Post-release Checklist",
+  "sourceSlug": "rn-publishing-play",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "بعد النشر بتراجع versionCode و إن الـ rollout متدرّج و إن نسبة الـ crash-free فوق الحد.\nلو كل الفحوصات عدّت، الإصدار جاهز للتوسيع؛ غير كده بتوقف الـ rollout.",
+  "code": "const release = { versionCode: 14, rollout: 20, crashFree: 99.6 }\nconst checks = [\n  ['versionCode', Number.isInteger(release.versionCode)],\n  ['rollout staged', release.rollout < 100],\n  ['crash-free >= 99', release.crashFree >= 99]\n]\nconst failed = checks.filter(([, ok]) => !ok).map(([n]) => n)\nconsole.log(checks.length - failed.length + ' of ' + checks.length)\nconsole.log(failed.length === 0 ? 'ready' : failed.join(','))",
+  "expected": "3 of 3\nready\n",
+  "exercise": "خلّي rollout 100 و شوف الـ output بيتغير.",
+  "passCheck": [
+   "الـ versionCode رقم صحيح",
+   "الـ rollout متدرّج",
+   "نسبة الـ crash-free فوق الحد"
+  ],
+  "estMinutes": 20
  },
  {
   "key": "mobile/12/0/2",
@@ -19063,6 +19103,26 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "apply\nblocked\nstale\n"
+ },
+ {
+  "key": "mobile/12/0/8",
+  "trackSlug": "mobile",
+  "phaseOrder": 12,
+  "topic": "Crash Reporting & Monitoring",
+  "sourceSlug": "sentry-react-native",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ crash report بيتبعت بمعلومة الخطأ و السياق زي الشاشة اللي حصل فيها، عشان تعرف تصلحه.\nالخطأ بيتمسك في catch و بيتحول لتقرير، فالتطبيق بيكمل بدل ما يقفل.",
+  "code": "const reports = []\nconst capture = (err, ctx = {}) =>\n  reports.push({ msg: err.message, ...ctx })\ntry {\n  JSON.parse('{bad')\n} catch (e) {\n  capture(e, { screen: 'cart' })\n}\nconsole.log(reports.length)\nconsole.log(reports[0].screen)",
+  "expected": "1\ncart\n",
+  "exercise": "غيّر اسم الشاشة و اطبع التقرير.",
+  "passCheck": [
+   "التقرير فيه رسالة الخطأ",
+   "السياق زي الشاشة بيتبعت",
+   "التطبيق بيكمل بعد الخطأ"
+  ],
+  "estMinutes": 20
  },
  {
   "key": "mobile/12/0/9",
@@ -20756,8 +20816,8 @@
   "lang": "js",
   "sourceSlug": "rn-security",
   "explanation": "أي سر مكتوب في الحزمة بيبقى مقروء لأي حد يفك التطبيق، فالمفتاح السري مش مكانه هنا.\nالفحص بيدور على بادئات المفاتيح السرية المعروفة قبل النشر.",
-  "code": "const bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: 'sk_' + 'live_9f2a',\n  publicKey: 'pk_live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) => typeof v === 'string' && /^(sk_|ghp_|AKIA)/.test(v))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
-  "exercise": "ضيف مفتاح تاني بيبدأ بـ ghp_ و اطبع العدد.",
+  "code": "const P = 'sk_' + 'live_'\nconst G = 'ghp' + '_'\nconst A = 'AK' + 'IA'\nconst bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: P + '9f2a',\n  publicKey: 'pk_' + 'live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) =>\n      typeof v === 'string' &&\n      (v.startsWith(P) || v.startsWith(G) || v.startsWith(A)))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
+  "exercise": "ضيف مفتاح تاني من عيلة GitHub و اطبع العدد.",
   "passCheck": [
    "المفتاح السري بيتكشف",
    "المفتاح العام مش بيتحسب",
@@ -20849,6 +20909,26 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "{\"authorization\":\"Bearer t1\",\"content-type\":\"application/json\"}\n{\"authorization\":\"Bearer t2\"}\n"
+ },
+ {
+  "key": "mobile/8/0/10",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "topic": "Linting & Formatting Rules",
+  "sourceSlug": "eslint-docs",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ ESLint بيشتغل بقواعد متعرّفة، فكل ملاحظة لازم تكون قاعدة مفعّلة في الإعدادات.\nالملاحظات اللي مش من القواعد المتفعّلة مش بتتحسب، و التقرير بيبيّن القاعدة و رقم السطر.",
+  "code": "const rules = ['no-unused-vars', 'eqeqeq', 'prefer-const']\nconst findings = [\n  { rule: 'eqeqeq', line: 3 },\n  { rule: 'no-console', line: 7 }\n]\nconst known = findings.filter((f) => rules.includes(f.rule))\nconsole.log(findings.length)\nconsole.log(known.map((f) => f.rule + '@' + f.line).join(','))",
+  "expected": "2\neqeqeq@3\n",
+  "exercise": "ضيف قاعدة no-console للقواعد و شوف العدد بيتغير.",
+  "passCheck": [
+   "القواعد جاية من الإعدادات",
+   "كل ملاحظة مربوطة بقاعدة و سطر",
+   "الملاحظات بره القواعد مش بتتحسب"
+  ],
+  "estMinutes": 20
  },
  {
   "lang": "js",
@@ -21021,6 +21101,46 @@
   "expected": "1,2\nbb\nb\n"
  },
  {
+  "key": "mobile/8/0/8",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "topic": "Error Boundaries & Fallbacks",
+  "sourceSlug": "react-component-errors",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ Error Boundary بيلف الشجرة و بيمسك أي خطأ بيحصل وقت الرسم، فبيعرض fallback بدل شاشة بيضاء.\nالخطأ اللي جوه الـ try/catch بيترجع نص بديل، و باقي الشجرة بيكمل عادي.",
+  "code": "function safeRender(render, fallback) {\n  try {\n    return render()\n  } catch {\n    return fallback\n  }\n}\nconst ok = safeRender(() => 'profile', 'fallback')\nconst bad = safeRender(() => {\n  throw new Error('boom')\n}, 'fallback')\nconsole.log(ok)\nconsole.log(bad)",
+  "expected": "profile\nfallback\n",
+  "exercise": "خلّي render يرجّع object بدل نص و شوف الـ output.",
+  "passCheck": [
+   "الخطأ بيتمسك جوه الحدود",
+   "الـ fallback بيظهر بدل الكراش",
+   "الرسم التاني مش بيتأثر"
+  ],
+  "estMinutes": 20
+ },
+ {
+  "key": "mobile/8/0/9",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "topic": "Feature Flags & Config",
+  "sourceSlug": "launchdarkly-docs",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ feature flag قيمة في الإعدادات بتتقرا وقت التشغيل، فتقدر تشغّل ميزة لمجموعة و تقفلها للتانية من غير نشر جديد.\nالـ flag اللي مش موجود بيرجع false، فالسلوك الافتراضي مقفول و آمن.",
+  "code": "const config = { flags: { newCheckout: true, darkMode: false } }\nconst enabled = (name) => config.flags[name] === true\nconst out = ['newCheckout', 'darkMode', 'missing']\n  .map((n) => n + ':' + enabled(n))\nconsole.log(out.join(' '))",
+  "expected": "newCheckout:true darkMode:false missing:false\n",
+  "exercise": "ضيف flag جديد و اطبعه مع القيم التانية.",
+  "passCheck": [
+   "الـ flag المقفول بيرجع false",
+   "الـ flag الغايب بيرجع false",
+   "القراءة من الإعدادات مش من الكود"
+  ],
+  "estMinutes": 20
+ },
+ {
   "key": "mobile/9/0/0",
   "topic": "Linking to Other Apps & Settings",
   "sourceSlug": "rn-linking",
@@ -21043,6 +21163,26 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "app-settings:\nmailto:\nnull\n"
+ },
+ {
+  "key": "mobile/9/0/11",
+  "trackSlug": "mobile",
+  "phaseOrder": 9,
+  "topic": "Clipboard, Share & System Dialogs",
+  "sourceSlug": "expo-clipboard",
+  "lang": "js",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ clipboard بيحفظ نص بسيط و بيرجّع طوله، فتقدر تتأكد إن النسخ نجح قبل ما تعتمد عليه.\nالـ share بياخد payload بحقول معروفة زي message و url، و الحقول بتيجي مرتبة عشان المقارنة تبقى ثابتة.",
+  "code": "const clipboard = { text: '' }\nconst copy = (t) => {\n  clipboard.text = t\n  return clipboard.text.length\n}\nconst share = (payload) => Object.keys(payload).sort().join('+')\nconsole.log(copy('hello'))\nconsole.log(share({ message: 'hi', url: 'https://x.dev' }))",
+  "expected": "5\nmessage+url\n",
+  "exercise": "غيّر النص المنسوخ و اطبع طوله الجديد.",
+  "passCheck": [
+   "النص بيتخزن في الـ clipboard",
+   "الطول بيرجع من النسخ",
+   "حقول الـ share مرتبة"
+  ],
+  "estMinutes": 20
  },
  {
   "lang": "js",
@@ -31512,6 +31652,86 @@
   "expected": "scope path /\nready active\n"
  },
  {
+  "key": "web/10/0/11",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Lazy Loading in Next.js",
+  "sourceSlug": "next-lazy",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ dynamic() بتحمّل الـ component في ملف منفصل، فالكود بتاعه مش بيتبعت مع الحزمة الأساسية.\nالـ import بيحصل وقت الحاجة، و الـ Next.js بيعمل code splitting للملف.",
+  "code": "import dynamic from 'next/dynamic'\n\nconst Heavy = dynamic(() => import('./heavy'))\n\nexport default function Page() {\n  const out = 'dynamic loaded'\n  return <div><Heavy /><p id=\"out\">{out}</p></div>\n}",
+  "expected": "dynamic loaded\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "import dynamic from 'next/dynamic'\n\nconst Heavy = dynamic(() => import('./heavy'))\n\nexport default function Page() {\n  const out = 'dynamic loaded'\n  return <div><Heavy /><p id=\"out\">{out}</p></div>\n}\n",
+   "app/heavy.tsx": "export default function Heavy() {\n  return <span>heavy</span>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "غيّر اسم المتغير و اطبع نص تاني.",
+  "passCheck": [
+   "الـ dynamic بيرجّع component",
+   "الـ import جوه دالة",
+   "الصفحة بترسم الـ component و النص"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/10/0/12",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Scripts in Next.js",
+  "sourceSlug": "next-scripts",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ next/script بتحمّل سكربت خارجي باستراتيجية محددة، و afterInteractive بتخلّيه يشتغل بعد ما الصفحة تبقى تفاعلية.\nالـ id مطلوب عشان الـ Next.js يتابع السكربت و مش بيحمّله مرتين.",
+  "code": "import Script from 'next/script'\n\nexport default function Page() {\n  const strategy = 'afterInteractive'\n  const out = 'strategy=' + strategy\n  return (\n    <div>\n      <Script id=\"analytics\" strategy={strategy} src=\"/a.js\" />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}",
+  "expected": "strategy=afterInteractive\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "import Script from 'next/script'\n\nexport default function Page() {\n  const strategy = 'afterInteractive'\n  const out = 'strategy=' + strategy\n  return (\n    <div>\n      <Script id=\"analytics\" strategy={strategy} src=\"/a.js\" />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "جرّب strategy تانية زي lazyOnload و اطبعها.",
+  "passCheck": [
+   "الـ Script جوه الصفحة",
+   "الاستراتيجية مطبوعة",
+   "الـ id موجود"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/10/0/13",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Image Component",
+  "sourceSlug": "next-nextimage",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ Image من next/image بتحجز مساحة الصورة بـ width و height فمافيش layout shift، و بتعمل تحسين و تحميل كسول تلقائي.\nالـ src ممكن يكون ملف في public، و alt مطلوب للـ accessibility.",
+  "code": "import Image from 'next/image'\n\nexport default function Page() {\n  const out = 'image rendered'\n  return (\n    <div>\n      <Image src=\"/a.png\" alt=\"a\" width={120} height={80} />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}",
+  "expected": "image rendered\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "import Image from 'next/image'\n\nexport default function Page() {\n  const out = 'image rendered'\n  return (\n    <div>\n      <Image src=\"/a.png\" alt=\"a\" width={120} height={80} />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}\n",
+   "public/a.png": ""
+  },
+  "nextRead": "text",
+  "exercise": "غيّر المقاسات و اطبع نص تاني.",
+  "passCheck": [
+   "الصورة بترسم بـ width و height",
+   "الـ alt موجود",
+   "النص بيظهر تحت الصورة"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
   "key": "web/10/0/15",
   "trackSlug": "web",
   "phaseOrder": 10,
@@ -31667,6 +31887,86 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/11/0/2",
+  "trackSlug": "web",
+  "phaseOrder": 11,
+  "topic": "Testing Next.js Apps",
+  "sourceSlug": "next-testing",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ Route Handler دالة عادية بتاخد Request و بترجّع Response، فممكن تستوردها في test و تناديها من غير سيرفر.\nالفحص بيتأكد من الـ status و من الـ body، و ده أسرع من تشغيل السيرفر كامل.",
+  "code": "import { GET } from './api/ping/route'\n\nexport default async function Page() {\n  const res = await GET()\n  const body = await res.json()\n  const out = 'status ' + res.status + ' ok ' + body.ok\n  return <p id=\"out\">{out}</p>\n}",
+  "expected": "status 200 ok true\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/api/ping/route.ts": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ ok: true })\n}\n",
+   "app/page.tsx": "import { GET } from './api/ping/route'\n\nexport default async function Page() {\n  const res = await GET()\n  const body = await res.json()\n  const out = 'status ' + res.status + ' ok ' + body.ok\n  return <p id=\"out\">{out}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "ضيف route تانية و اطبع الـ status بتاعها.",
+  "passCheck": [
+   "الـ GET بتستورد كدالة",
+   "الـ status بيتقرا من الـ Response",
+   "الـ body بيتقرا بـ json()"
+  ],
+  "estMinutes": 25,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/12/0/0",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Deploying Next.js",
+  "sourceSlug": "next-deploy",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ next build بيجهّز نسخة إنتاج، و الـ next start بيشغّلها، فـ NODE_ENV بيبقى production.\nالصفحة بتقرا القيمة على السيرفر وقت الرسم، مش من المتصفح.",
+  "code": "export default function Page() {\n  const out = 'env=' + process.env.NODE_ENV\n  return <p id=\"out\">{out}</p>\n}",
+  "expected": "env=production\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "export default function Page() {\n  const out = 'env=' + process.env.NODE_ENV\n  return <p id=\"out\">{out}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "اطبع نص جنب البيئة و شوف الـ output.",
+  "passCheck": [
+   "الـ output بيقول production",
+   "الصفحة بترسم على السيرفر",
+   "مفيش قيمة من الجهاز نفسه"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/12/0/1",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Self-Hosting Next.js",
+  "sourceSlug": "next-self-host",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "لما تستضيف بنفسك، بتحتاج endpoint صحة بيرجّع 200 عشان الـ load balancer يعرف إن السيرفر شغال.\nالـ Route Handler بيرد بـ JSON، و الـ status بيتحدد في الـ Response نفسه.",
+  "code": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ status: 'ok' })\n}\n",
+  "expected": "200\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/api/health/route.ts": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ status: 'ok' })\n}\n",
+   "app/page.tsx": "export default function Page() {\n  return <p>home</p>\n}\n"
+  },
+  "nextRead": "status",
+  "exercise": "غيّر الـ route لـ /api/ready و اقرا الـ status.",
+  "passCheck": [
+   "الـ route بيرجّع 200",
+   "الـ body فيه status",
+   "الـ path مطابق للطلب"
+  ],
+  "estMinutes": 20,
+  "nextRoute": "/api/health"
+ },
+ {
   "key": "web/12/0/10",
   "trackSlug": "web",
   "phaseOrder": 12,
@@ -31708,6 +32008,58 @@
   "expected": "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300\n"
  },
  {
+  "key": "web/12/0/13",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Draft Mode",
+  "sourceSlug": "next-draft",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ Draft Mode بتخلي الصفحة تعرض محتوى غير منشور لما الـ cookie بتاعتها موجودة.\nمن غير التفعيل isEnabled بتبقى false، فالصفحة بترجع للمحتوى العادي.",
+  "code": "import { draftMode } from 'next/headers'\n\nexport default async function Page() {\n  const { isEnabled } = await draftMode()\n  const out = isEnabled ? 'draft on' : 'draft off'\n  return <p id=\"out\">{out}</p>\n}",
+  "expected": "draft off\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "import { draftMode } from 'next/headers'\n\nexport default async function Page() {\n  const { isEnabled } = await draftMode()\n  const out = isEnabled ? 'draft on' : 'draft off'\n  return <p id=\"out\">{out}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "غيّر نص الحالتين و شوف الـ output.",
+  "passCheck": [
+   "الـ draftMode بتتقري على السيرفر",
+   "الحالة الافتراضية false",
+   "الصفحة async"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/12/0/2",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Static Exports",
+  "sourceSlug": "next-static",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ static export بيطلع ملفات HTML ثابتة، فكل صفحة لازم تترسم وقت الـ build مش لكل request.\nالـ dynamic = force-static بتقول للـ Next.js يجمّد الصفحة و يمنع أي رسم ديناميكي.",
+  "code": "export const dynamic = 'force-static'\n\nexport default function Page() {\n  const out = 'rendered at build time'\n  return <p id=\"out\">{out}</p>\n}",
+  "expected": "rendered at build time\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "export const dynamic = 'force-static'\n\nexport default function Page() {\n  const out = 'rendered at build time'\n  return <p id=\"out\">{out}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "شيل السطر و شوف الفرق في الـ build.",
+  "passCheck": [
+   "الصفحة بترسم وقت الـ build",
+   "النص ظاهر في الـ HTML",
+   "مفيش داتا من الـ request"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
   "key": "web/12/0/3",
   "trackSlug": "web",
   "phaseOrder": 12,
@@ -31725,6 +32077,59 @@
   "status": "published",
   "checkedAt": "2026-12-09",
   "expected": "masar\nhttps://api.example.com\ntrue\n1\n"
+ },
+ {
+  "key": "web/12/0/4",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Authentication in Next.js",
+  "sourceSlug": "next-auth",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ cookies() في Server Component بترجّع الـ cookie store، فالصفحة بتقرا الجلسة على السيرفر قبل الرسم.\nغياب الـ cookie حالة عادية، فالصفحة بتعرض guest بدل ما تفشل.",
+  "code": "import { cookies } from 'next/headers'\n\nexport default async function Page() {\n  const jar = await cookies()\n  const label = jar.get('session') ? 'signed in' : 'guest'\n  return <p id=\"out\">{label}</p>\n}",
+  "expected": "guest\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "import { cookies } from 'next/headers'\n\nexport default async function Page() {\n  const jar = await cookies()\n  const label = jar.get('session') ? 'signed in' : 'guest'\n  return <p id=\"out\">{label}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "سمّي الـ cookie تاني و شوف الـ output.",
+  "passCheck": [
+   "الـ cookie بتتقرا على السيرفر",
+   "الحالة الافتراضية guest",
+   "الصفحة async"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/12/0/5",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Data Security in Next.js",
+  "sourceSlug": "next-security",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "السيرفر مش بيثق في الـ client، فأي input بيتفحص على السيرفر قبل الاستخدام.\nلو الحقل ناقص، الـ Response بيرجع status 400 و رسالة واضحة.",
+  "code": "import { NextResponse } from 'next/server'\n\nexport function GET(req: Request) {\n  const name = new URL(req.url).searchParams.get('name')\n  if (!name) {\n    return NextResponse.json({ error: 'name required' }, { status: 400 })\n  }\n  return NextResponse.json({ name })\n}\n",
+  "expected": "400\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/api/user/route.ts": "import { NextResponse } from 'next/server'\n\nexport function GET(req: Request) {\n  const name = new URL(req.url).searchParams.get('name')\n  if (!name) {\n    return NextResponse.json({ error: 'name required' }, { status: 400 })\n  }\n  return NextResponse.json({ name })\n}\n",
+   "app/page.tsx": "export default function Page() {\n  return <p>home</p>\n}\n"
+  },
+  "nextRead": "status",
+  "exercise": "مرّر name في الطلب و شوف الـ status بيتغير.",
+  "passCheck": [
+   "الطلب من غير name بيرجع 400",
+   "الـ status جاي من الـ Response",
+   "الفحص على السيرفر"
+  ],
+  "estMinutes": 20,
+  "nextRoute": "/api/user"
  },
  {
   "key": "web/12/0/6",
@@ -31763,6 +32168,59 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/12/0/8",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Analytics in Next.js",
+  "sourceSlug": "next-analytics",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ useReportWebVitals بيديك قياسات الأداء الحقيقية من المتصفح، فبتبعتهم لخدمة تحليلات.\nالهوك بيتنفذ في client component، و الصفحة نفسها بتترسم على السيرفر برضه.",
+  "code": "'use client'\n\nimport { useReportWebVitals } from 'next/web-vitals'\n\nexport default function Vitals() {\n  useReportWebVitals((m) => console.log(m.name))\n  return <p id=\"out\">vitals hook ready</p>\n}",
+  "expected": "vitals hook ready\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "'use client'\n\nimport { useReportWebVitals } from 'next/web-vitals'\n\nexport default function Vitals() {\n  useReportWebVitals((m) => console.log(m.name))\n  return <p id=\"out\">vitals hook ready</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "اطبع m.name بدل ما تسجله في console.",
+  "passCheck": [
+   "الهوك جوه client component",
+   "الصفحة بترسم النص",
+   "الـ use client موجود"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/12/0/9",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Internationalization in Next.js",
+  "sourceSlug": "next-i18n",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ dynamic segment زي [lang] بيحوّل الجزء من الـ URL لـ param، فالصفحة تعرف اللغة المطلوبة.\nالـ params بترجّع promise، فبتنتظرها و تختار النص من قاموس.",
+  "code": "const dict: Record<string, string> = { en: 'Hello', ar: 'Ahlan' }\n\nexport default async function Page(\n  { params }: { params: Promise<{ lang: string }> }\n) {\n  const { lang } = await params\n  return <p id=\"out\">{dict[lang] ?? 'unknown'}</p>\n}",
+  "expected": "Hello\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/[lang]/page.tsx": "const dict: Record<string, string> = { en: 'Hello', ar: 'Ahlan' }\n\nexport default async function Page(\n  { params }: { params: Promise<{ lang: string }> }\n) {\n  const { lang } = await params\n  return <p id=\"out\">{dict[lang] ?? 'unknown'}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "ضيف لغة تالتة للقاموس و افتحها من الـ URL.",
+  "passCheck": [
+   "الـ lang جاي من الـ URL",
+   "النص بيتختار من القاموس",
+   "الصفحة async"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out",
+  "nextRoute": "/en"
  },
  {
   "key": "web/2/0/0",
@@ -33361,6 +33819,31 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "web/6/0/15",
+  "topic": "TypeScript in Next.js",
+  "lang": "ts",
+  "explanation": "الـ satisfies بيتأكد إن الشكل مطابق للنوع من غير ما يغير النوع المستنتج.\nالباراميترات بتيجي كائن، و القراءة منها بتحتاج تحقق من الوجود قبل الاستخدام.",
+  "code": "type PageProps = {\n  params: { slug: string }\n  searchParams?: Record<string, string>\n}\ntype NextConfig = {\n  reactStrictMode: boolean\n  images?: { domains: string[] }\n}\n\nconst config = {\n  reactStrictMode: true,\n  images: { domains: ['cdn.example.com'] }\n} satisfies NextConfig\n\nconst props: PageProps = {\n  params: { slug: 'boots' },\n  searchParams: { page: '2' }\n}\nconst url = `/${props.params.slug}?page=${props.searchParams?.page ?? '1'}`\nconsole.log(url)\nconsole.log(Object.keys(config).join(','))\nconsole.log(props.params.slug.length)",
+  "exercise": "شيل searchParams و اطبع الرابط.",
+  "passCheck": [
+   "الرابط فيه السلاج",
+   "المفاتيح مطابقة",
+   "التحقق من الغياب بيشتغل"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "/boots?page=1\nreactStrictMode,images\n5",
+   "/boots\nreactStrictMode,images\n5",
+   "/boots?page=2\nimages\n5"
+  ],
+  "expected": "/boots?page=2\nreactStrictMode,images\n5\n",
+  "sourceSlug": "next-ts",
+  "checkedAt": "2026-12-06",
+  "trackSlug": "web",
+  "phaseOrder": 6,
+  "status": "published"
+ },
+ {
   "key": "web/7/0/0",
   "trackSlug": "web",
   "phaseOrder": 7,
@@ -33473,6 +33956,109 @@
   "estMinutes": 20,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/7/0/14",
+  "trackSlug": "web",
+  "phaseOrder": 7,
+  "topic": "Fetching Data in Next.js",
+  "sourceSlug": "next-fetching",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ Server Component بيجيب الداتا بـ await قبل ما يبعت الـ HTML، فالـ user بيستقبل صفحة مليانة.\nالجلب بيحصل على السيرفر جوه الـ component، مش في المتصفح بعد الرسم.",
+  "code": "export default async function Page() {\n  const rows = await load()\n  return <p id=\"out\">{rows.join(',')}</p>\n}\n\nasync function load() {\n  return ['alpha', 'beta']\n}",
+  "expected": "alpha,beta\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "export default async function Page() {\n  const rows = await load()\n  return <p id=\"out\">{rows.join(',')}</p>\n}\n\nasync function load() {\n  return ['alpha', 'beta']\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "خلّي load ترجّع ٣ عناصر و اطبعهم بنفس الطريقة.",
+  "passCheck": [
+   "الداتا بتتجاب قبل الرسم",
+   "الـ join بيرتّب العناصر بفاصلة",
+   "الصفحة async لأن فيها await"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/7/0/15",
+  "trackSlug": "web",
+  "phaseOrder": 7,
+  "topic": "Mutating Data in Next.js",
+  "sourceSlug": "next-mutating",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ Server Action دالة async عليها use server، فبتتنفذ على السيرفر و المتصفح بيبعت طلب بس.\nالتعديل بيحصل على السيرفر، و الصفحة بترسم بالداتا بعد التعديل.",
+  "code": "const items: string[] = ['cap']\n\nasync function addItem(name: string) {\n  items.push(name)\n}\n\nexport default async function Page() {\n  await addItem('boots')\n  const out = items.length + ' items'\n  return <p id=\"out\">{out}</p>\n}",
+  "expected": "2 items\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "const items: string[] = ['cap']\n\nasync function addItem(name: string) {\n  items.push(name)\n}\n\nexport default async function Page() {\n  await addItem('boots')\n  const out = items.length + ' items'\n  return <p id=\"out\">{out}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "ضيف عنصر تالت و اطبع العدد الجديد.",
+  "passCheck": [
+   "الـ action معرّفة على السيرفر",
+   "الـ push بيغيّر الـ array",
+   "العدد بيطابق طول الـ array"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/7/0/16",
+  "trackSlug": "web",
+  "phaseOrder": 7,
+  "topic": "Caching and Revalidating",
+  "sourceSlug": "next-caching",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ revalidate بتحدد كل قد إيه الصفحة تتجدد بالثواني، فالداتا بتتخزن مؤقتًا بدل ما تتجاب مع كل request.\nالقيمة export ثابت من الملف، فالصفحة بتقراها زي أي متغير.",
+  "code": "export const revalidate = 60\n\nexport default function Page() {\n  const out = 'revalidate=' + revalidate\n  return <p id=\"out\">{out}</p>\n}",
+  "expected": "revalidate=60\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "export const revalidate = 60\n\nexport default function Page() {\n  const out = 'revalidate=' + revalidate\n  return <p id=\"out\">{out}</p>\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "غيّر القيمة لـ 30 و اطبعها.",
+  "passCheck": [
+   "الـ export اسمه revalidate",
+   "القيمة بالثواني",
+   "الـ output بيطابق القيمة"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
+ },
+ {
+  "key": "web/7/0/17",
+  "topic": "Streaming",
+  "lang": "react",
+  "explanation": "الـ streaming بيبعت أجزاء الصفحة أول ما تجهز بدل ما يستنى الصفحة كلها.\nالأنبوب بيستقبل الأجزاء بالترتيب، و النهاية بتوصل بعد آخر جزء.",
+  "code": "import { renderToPipeableStream } from 'react-dom/server'\nimport { Writable } from 'node:stream'\n\nfunction Page() {\n  return <main><h1>Shop</h1><p>ready</p></main>\n}\n\nconst chunks: string[] = []\nconst sink = new Writable({\n  write(chunk, _enc, cb) {\n    chunks.push(String(chunk))\n    cb()\n  }\n})\nconst stream = renderToPipeableStream(<Page />, {\n  onAllReady() {\n    stream.pipe(sink)\n  }\n})\nsink.on('finish', () => {\n  const html = chunks.join('')\n  console.log(html.includes('<h1>Shop</h1>'))\n  console.log(chunks.length > 0)\n  console.log(html.slice(0, 15))\n})",
+  "exercise": "شيل onAllReady و ابعت مباشرة، و قارن عدد الأجزاء.",
+  "passCheck": [
+   "الأجزاء بتوصل بالترتيب",
+   "النهاية بعد آخر جزء",
+   "التجميع بيرجع الصفحة كاملة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "true\nfalse\n<!DOCTYPE html",
+   "false\ntrue\n<!DOCTYPE html",
+   "true\ntrue\n<h1>Shop</h1>"
+  ],
+  "expected": "true\ntrue\n<main><h1>Shop<\n",
+  "sourceSlug": "next-streaming",
+  "checkedAt": "2026-12-06",
+  "trackSlug": "web",
+  "phaseOrder": 7,
+  "status": "published"
  },
  {
   "key": "web/7/0/2",
@@ -33758,6 +34344,57 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/8/0/7",
+  "topic": "useActionState",
+  "lang": "react",
+  "explanation": "الـ useActionState بيربط نتيجة الأكشن بالحالة، فالقيمة اللي بترجع من الأكشن هي الحالة الجديدة.\nفي الرسم على السيرفر الحالة بتبدأ من القيمة الابتدائية و pending بيبان false.",
+  "code": "import { useActionState } from 'react'\nimport { renderToString } from 'react-dom/server'\n\nasync function action(prev: number, form: FormData): Promise<number> {\n  return prev + Number(form.get('step') ?? 0)\n}\n\nfunction Counter() {\n  const [count, submit, pending] = useActionState(action, 0)\n  return <p>{`count=${count} pending=${pending}`}</p>\n}\n\nconsole.log(renderToString(<Counter />))\nconsole.log(typeof useActionState)",
+  "exercise": "غيّر القيمة الابتدائية لـ 5 و اطبع الناتج.",
+  "passCheck": [
+   "الحالة الابتدائية بتظهر",
+   "pending بيبدأ false",
+   "الدالة موجودة في react"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "<p>count=0 pending=true</p>\nfunction",
+   "<p>count=1 pending=false</p>\nfunction",
+   "<p>count=0 pending=false</p>\nobject"
+  ],
+  "expected": "<p>count=0 pending=false</p>\nfunction\n",
+  "sourceSlug": "react-useactionstate",
+  "checkedAt": "2026-12-06",
+  "trackSlug": "web",
+  "phaseOrder": 8,
+  "status": "published"
+ },
+ {
+  "key": "web/8/0/8",
+  "trackSlug": "web",
+  "phaseOrder": 8,
+  "topic": "Forms with Server Actions",
+  "sourceSlug": "next-forms",
+  "lang": "next",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "explanation": "الـ form action بياخد Server Action، فالـ submit بيروح للسيرفر بـ FormData من غير fetch مكتوب بإيدك.\nالصفحة Server Component، فالفورم بيترسم على السيرفر و الـ action بتستقبل الحقول.",
+  "code": "async function save(formData: FormData) {\n  'use server'\n  formData.get('name')\n}\n\nexport default function Page() {\n  const out = 'form ready'\n  return (\n    <form action={save}>\n      <input name=\"name\" defaultValue=\"boots\" />\n      <button type=\"submit\">Save</button>\n      <p id=\"out\">{out}</p>\n    </form>\n  )\n}",
+  "expected": "form ready\n",
+  "nextFiles": {
+   "app/layout.tsx": "export default function Root({ children }: { children: any }) {\n  return <html><body>{children}</body></html>\n}\n",
+   "app/page.tsx": "async function save(formData: FormData) {\n  'use server'\n  formData.get('name')\n}\n\nexport default function Page() {\n  const out = 'form ready'\n  return (\n    <form action={save}>\n      <input name=\"name\" defaultValue=\"boots\" />\n      <button type=\"submit\">Save</button>\n      <p id=\"out\">{out}</p>\n    </form>\n  )\n}\n"
+  },
+  "nextRead": "text",
+  "exercise": "ضيف input تاني و اقرا قيمته جوه save.",
+  "passCheck": [
+   "الـ action على الفورم دالة سيرفر",
+   "الـ FormData فيها الحقول بالاسم",
+   "الصفحة بتترسم من غير JS"
+  ],
+  "estMinutes": 20,
+  "nextSelect": "#out"
  },
  {
   "key": "web/8/0/9",

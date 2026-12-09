@@ -41310,6 +41310,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/11/0/9#q1",
+  "lessonKey": "mobile/11/0/9",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتملى لو مفيش params؟",
+  "options": [
+   "object فاضي",
+   "null",
+   "undefined",
+   "array فاضية"
+  ],
+  "correctIndex": 0,
+  "why": "الـ default value بيمنع undefined في التحليلات."
+ },
+ {
+  "id": "mobile/11/0/9#q2",
+  "lessonKey": "mobile/11/0/9",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "ليه بنحفظ الـ events في queue؟",
+  "options": [
+   "عشان تتبعت بالترتيب لما الشبكة تسمح",
+   "عشان تتشفر",
+   "عشان تتخزن على الجهاز للأبد",
+   "عشان تتطبع"
+  ],
+  "correctIndex": 0,
+  "why": "الـ queue بتحفظ الترتيب و تسمح بالإرسال بعدين."
+ },
+ {
+  "id": "mobile/11/0/9#q3",
+  "lessonKey": "mobile/11/0/9",
+  "phaseKey": "mobile/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\n{\"name\":\"purchase\",\"props\":{}}",
+   "2\n{\"name\":\"screen_view\",\"props\":{\"screen\":\"home\"}}",
+   "1\n{\"name\":\"purchase\",\"props\":{}}",
+   "2\n{\"name\":\"purchase\",\"props\":null}"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/12/0/1",
   "kind": "concept",
   "prompt": "إيه اللي بيحصل لو فقدت الـ keystore؟",
@@ -41353,6 +41398,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/12/0/10#q1",
+  "lessonKey": "mobile/12/0/10",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "ليه بنراجع versionCode بعد النشر؟",
+  "options": [
+   "عشان نتأكد إن النسخة اللي اترفعت هي الجديدة",
+   "عشان نكبّر الحزمة",
+   "عشان نغيّر الاسم",
+   "عشان نمسح الكاش"
+  ],
+  "correctIndex": 0,
+  "why": "الـ versionCode هو اللي بيحدد النسخة على Google Play."
+ },
+ {
+  "id": "mobile/12/0/10#q2",
+  "lessonKey": "mobile/12/0/10",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة الـ rollout المتدرّج؟",
+  "options": [
+   "توسيع النسخة بالتدريج مع مراقبة المؤشرات",
+   "تسريع النشر",
+   "تقليل حجم التطبيق",
+   "إلغاء المراجعة"
+  ],
+  "correctIndex": 0,
+  "why": "التدريج بيحد المخاطرة لو ظهرت مشكلة في النسخة."
+ },
+ {
+  "id": "mobile/12/0/10#q3",
+  "lessonKey": "mobile/12/0/10",
+  "phaseKey": "mobile/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3 of 3\nready",
+   "2 of 3\nready",
+   "3 of 3\nrollout staged",
+   "3 of 3"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
   "lessonKey": "mobile/12/0/2",
@@ -41488,6 +41578,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/12/0/8#q1",
+  "lessonKey": "mobile/12/0/8",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "ليه بنبعت السياق مع الخطأ؟",
+  "options": [
+   "عشان نعرف الخطأ حصل فين",
+   "عشان نصغّر الرسالة",
+   "عشان نخفي الخطأ",
+   "عشان نسرّع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "السياق بيحدد الشاشة أو الحالة اللي حصل فيها الخطأ."
+ },
+ {
+  "id": "mobile/12/0/8#q2",
+  "lessonKey": "mobile/12/0/8",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للخطأ في catch؟",
+  "options": [
+   "بيتحول لتقرير و التطبيق بيكمل",
+   "بيتبعت للواجهة",
+   "بيتصفّر",
+   "بيتكرر تلقائيًا"
+  ],
+  "correctIndex": 0,
+  "why": "الالتقاط بيمنع الكراش و بيحفظ التقرير."
+ },
+ {
+  "id": "mobile/12/0/8#q3",
+  "lessonKey": "mobile/12/0/8",
+  "phaseKey": "mobile/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\ncart",
+   "1\nhome",
+   "0\ncart",
+   "2\ncart"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
   "lessonKey": "mobile/12/0/9",
@@ -44775,6 +44910,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/8/0/10#q1",
+  "lessonKey": "mobile/8/0/10",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد الملاحظات اللي بتظهر؟",
+  "options": [
+   "القواعد المفعّلة في الإعدادات",
+   "طول الملف",
+   "اسم المتغيرات",
+   "عدد الأسطر"
+  ],
+  "correctIndex": 0,
+  "why": "الـ linter بيشتغل بالقواعد اللي في الإعدادات بس."
+ },
+ {
+  "id": "mobile/8/0/10#q2",
+  "lessonKey": "mobile/8/0/10",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يبقى في كل ملاحظة؟",
+  "options": [
+   "القاعدة و رقم السطر",
+   "اسم الملف بس",
+   "رسالة بس",
+   "رقم الإصدار"
+  ],
+  "correctIndex": 0,
+  "why": "من غير القاعدة و السطر مش ممكن تحدد المشكلة و تصلحها."
+ },
+ {
+  "id": "mobile/8/0/10#q3",
+  "lessonKey": "mobile/8/0/10",
+  "phaseKey": "mobile/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\neqeqeq@3",
+   "1\neqeqeq@3",
+   "2\neqeqeq@3,no-console@7",
+   "2\nno-console@7"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "kind": "concept",
   "prompt": "إمتى الإطار يتحسب بطيء؟",
   "options": [
@@ -45090,6 +45270,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/8/0/8#q1",
+  "lessonKey": "mobile/8/0/8",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمسكه الـ Error Boundary؟",
+  "options": [
+   "أخطاء الرسم في المكونات اللي جواها",
+   "أخطاء الشبكة في أي مكان",
+   "أخطاء الـ build",
+   "أخطاء الـ CSS"
+  ],
+  "correctIndex": 0,
+  "why": "الحدود بتمسك أخطاء الرسم في الشجرة اللي تحتها، مش أي خطأ في التطبيق."
+ },
+ {
+  "id": "mobile/8/0/8#q2",
+  "lessonKey": "mobile/8/0/8",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "ليه الـ fallback بيرجع نص بدل ما يرمي الخطأ تاني؟",
+  "options": [
+   "عشان الواجهة تفضل شغالة بحالة بديلة",
+   "عشان الخطأ يتخزن",
+   "عشان الـ state يتصفّر",
+   "عشان يتعمل log بس"
+  ],
+  "correctIndex": 0,
+  "why": "الهدف من الحدود إن المستخدم يشوف حالة بديلة بدل شاشة مكسورة."
+ },
+ {
+  "id": "mobile/8/0/8#q3",
+  "lessonKey": "mobile/8/0/8",
+  "phaseKey": "mobile/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "profile\nfallback",
+   "fallback\nprofile",
+   "profile\nprofile",
+   "fallback\nfallback"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/8/0/9#q1",
+  "lessonKey": "mobile/8/0/9",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "ليه الـ flag الغايب بيرجع false؟",
+  "options": [
+   "عشان السلوك الافتراضي يبقى مقفول",
+   "عشان يرمي خطأ",
+   "عشان يتجاهل الإعدادات",
+   "عشان يتقرا من البيئة"
+  ],
+  "correctIndex": 0,
+  "why": "الافتراضي المقفول بيمنع تشغيل ميزة مش متعرّفة في الإعدادات."
+ },
+ {
+  "id": "mobile/8/0/9#q2",
+  "lessonKey": "mobile/8/0/9",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إيه ميزة الـ feature flag عن نشر جديد؟",
+  "options": [
+   "تغيير السلوك وقت التشغيل من غير build",
+   "تحسين الأداء",
+   "ضغط الحزمة",
+   "إدارة الصلاحيات"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة بتتقرا وقت التشغيل، فتتغير من غير ما تنشر نسخة جديدة."
+ },
+ {
+  "id": "mobile/8/0/9#q3",
+  "lessonKey": "mobile/8/0/9",
+  "phaseKey": "mobile/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "newCheckout:true darkMode:false missing:false",
+   "newCheckout:true darkMode:false missing:true",
+   "newCheckout:true darkMode:true missing:false",
+   "newCheckout:false darkMode:false missing:false"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/9/0/0",
   "kind": "concept",
   "prompt": "إيه اللي بيميز لينك إعدادات النظام؟",
@@ -45133,6 +45403,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/9/0/11#q1",
+  "lessonKey": "mobile/9/0/11",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجّعه النسخ للنص؟",
+  "options": [
+   "طول النص المنسوخ",
+   "الـ clipboard نفسه",
+   "boolean بس",
+   "عدد الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "الطول بيرجع من دالة النسخ، فيقدر الكود يتأكد إن العملية تمت."
+ },
+ {
+  "id": "mobile/9/0/11#q2",
+  "lessonKey": "mobile/9/0/11",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "إيه شكل الـ share payload؟",
+  "options": [
+   "object فيه حقول معروفة زي message و url",
+   "string واحدة بس",
+   "array من الملفات",
+   "form data"
+  ],
+  "correctIndex": 0,
+  "why": "الـ share بياخد object بحقول معروفة زي message و url."
+ },
+ {
+  "id": "mobile/9/0/11#q3",
+  "lessonKey": "mobile/9/0/11",
+  "phaseKey": "mobile/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "5\nmessage+url",
+   "5\nurl+message",
+   "hello\nmessage+url",
+   "4\nmessage+url"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
   "kind": "concept",
@@ -67725,6 +68040,141 @@
   "why": "ده الـ output الحقيقي من التشغيل."
  },
  {
+  "id": "web/10/0/11#q1",
+  "lessonKey": "web/10/0/11",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "إيه فايدة dynamic()؟",
+  "options": [
+   "تحميل الـ component في ملف منفصل وقت الحاجة",
+   "تحويل الصفحة لـ static",
+   "تشغيل الكود على السيرفر بس",
+   "إضافة CSS للصفحة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ dynamic بتفصل الـ component في chunk لوحده و تحمّله لما يلزم."
+ },
+ {
+  "id": "web/10/0/11#q2",
+  "lessonKey": "web/10/0/11",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "إمتى بيتحمّل ملف الـ heavy؟",
+  "options": [
+   "وقت ما الصفحة تحتاج الـ component",
+   "وقت الـ build بس",
+   "مع أول request للـ CSS",
+   "في الـ middleware"
+  ],
+  "correctIndex": 0,
+  "why": "التحميل بيحصل وقت الاستخدام، و ده اللي بيوفر حجم الحزمة الأساسية."
+ },
+ {
+  "id": "web/10/0/11#q3",
+  "lessonKey": "web/10/0/11",
+  "phaseKey": "web/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "dynamic loaded",
+   "heavy",
+   "dynamic loadedheavy",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/10/0/12#q1",
+  "lessonKey": "web/10/0/12",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "afterInteractive معناها إيه؟",
+  "options": [
+   "السكربت يتحمّل بعد ما الصفحة تبقى تفاعلية",
+   "السكربت يتحمّل قبل أي حاجة",
+   "السكربت يشتغل في الـ build",
+   "السكربت يتأجل لبعد ما المستخدم يتحرك"
+  ],
+  "correctIndex": 0,
+  "why": "afterInteractive بيحمّل السكربت بعد الـ hydration، فمش بيعطّل أول رسم."
+ },
+ {
+  "id": "web/10/0/12#q2",
+  "lessonKey": "web/10/0/12",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "ليه الـ Script محتاج id؟",
+  "options": [
+   "عشان الـ Next.js يتابع السكربت و يمنع التحميل المكرر",
+   "عشان الـ CSS",
+   "عشان الـ SEO بس",
+   "عشان يعمل cache"
+  ],
+  "correctIndex": 0,
+  "why": "الـ id بيميّز السكربت، و الـ Next.js بيستخدمه عشان ما يكررش تحميله."
+ },
+ {
+  "id": "web/10/0/12#q3",
+  "lessonKey": "web/10/0/12",
+  "phaseKey": "web/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "strategy=afterInteractive",
+   "strategy=lazyOnload",
+   "strategy=undefined",
+   "afterInteractive"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/10/0/13#q1",
+  "lessonKey": "web/10/0/13",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "ليه width و height مطلوبين في Image؟",
+  "options": [
+   "عشان تحجز المساحة و تمنع layout shift",
+   "عشان تكبّر الصورة",
+   "عشان الـ alt يشتغل",
+   "عشان تتحمّل من CDN"
+  ],
+  "correctIndex": 0,
+  "why": "المقاسات بتخلي المتصفح يحجز المساحة قبل ما الصورة توصل، فالصفحة مش بتتحرك."
+ },
+ {
+  "id": "web/10/0/13#q2",
+  "lessonKey": "web/10/0/13",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله next/image تلقائي؟",
+  "options": [
+   "تحسين الصيغة و التحميل الكسول",
+   "ضغط الـ HTML",
+   "minify للـ JS",
+   "توليد sitemap"
+  ],
+  "correctIndex": 0,
+  "why": "الـ component بيحوّل و يضغط الصور و بيأجل تحميل اللي بره الشاشة."
+ },
+ {
+  "id": "web/10/0/13#q3",
+  "lessonKey": "web/10/0/13",
+  "phaseKey": "web/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "image rendered",
+   "image",
+   "a",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/10/0/15#q1",
   "lessonKey": "web/10/0/15",
   "phaseKey": "web/10",
@@ -68085,6 +68535,141 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/11/0/2#q1",
+  "lessonKey": "web/11/0/2",
+  "phaseKey": "web/11",
+  "kind": "concept",
+  "prompt": "ليه ممكن نختبر Route Handler من غير سيرفر؟",
+  "options": [
+   "لأنها دالة عادية بتاخد Request و بترجّع Response",
+   "لأن الـ Next.js بيعمل mock تلقائي",
+   "لأنها بتشتغل في المتصفح",
+   "لأنها static"
+  ],
+  "correctIndex": 0,
+  "why": "الـ handler مجرد دالة، فاستدعاؤها مباشرة بيديك نفس الـ Response بدون شبكة."
+ },
+ {
+  "id": "web/11/0/2#q2",
+  "lessonKey": "web/11/0/2",
+  "phaseKey": "web/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجّع الـ body كـ object؟",
+  "options": [
+   "res.json()",
+   "res.text()",
+   "res.status",
+   "res.headers"
+  ],
+  "correctIndex": 0,
+  "why": "الـ json() بتقرا الـ body و تحوّله لـ object."
+ },
+ {
+  "id": "web/11/0/2#q3",
+  "lessonKey": "web/11/0/2",
+  "phaseKey": "web/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "status 200 ok true",
+   "status 200 ok undefined",
+   "status 500 ok true",
+   "200"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/0#q1",
+  "lessonKey": "web/12/0/0",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد NODE_ENV في النسخة المنشورة؟",
+  "options": [
+   "next build و next start",
+   "ملف .env.local",
+   "المتصفح",
+   "الـ middleware"
+  ],
+  "correctIndex": 0,
+  "why": "الـ build و الـ start هما اللي بيحطوا الوضع على production."
+ },
+ {
+  "id": "web/12/0/0#q2",
+  "lessonKey": "web/12/0/0",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "ليه الـ output مش بيعتمد على الجهاز؟",
+  "options": [
+   "لأن القيمة جاية من وضع التشغيل مش من الجهاز",
+   "لأنها string ثابتة في الكود",
+   "لأنها من cookies",
+   "لأنها من الـ URL"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة بتعكس وضع التشغيل اللي الـ runner بيشغّل بيه النسخة، فمش بتتغير من جهاز لجهاز."
+ },
+ {
+  "id": "web/12/0/0#q3",
+  "lessonKey": "web/12/0/0",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "env=production",
+   "env=development",
+   "env=undefined",
+   "production"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/1#q1",
+  "lessonKey": "web/12/0/1",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة health endpoint في الاستضافة الذاتية؟",
+  "options": [
+   "الـ load balancer يتأكد إن السيرفر شغال",
+   "يعمل cache للصفحات",
+   "يضغط الصور",
+   "يشغّل الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص الدوري على endpoint بسيط هو اللي بيخلي البنية تعرف إن النسخة سليمة."
+ },
+ {
+  "id": "web/12/0/1#q2",
+  "lessonKey": "web/12/0/1",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد الـ 200؟",
+  "options": [
+   "الـ Response اللي راجع من الـ GET",
+   "الـ path",
+   "الـ JSON keys",
+   "الـ next.config"
+  ],
+  "correctIndex": 0,
+  "why": "الـ status جزء من الـ Response اللي الـ handler بترجّعه."
+ },
+ {
+  "id": "web/12/0/1#q3",
+  "lessonKey": "web/12/0/1",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "200",
+   "404",
+   "500",
+   "status ok"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/12/0/10#q1",
   "lessonKey": "web/12/0/10",
   "phaseKey": "web/12",
@@ -68175,6 +68760,96 @@
   "why": "ده الـ output الحقيقي من التشغيل."
  },
  {
+  "id": "web/12/0/13#q1",
+  "lessonKey": "web/12/0/13",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إمتى isEnabled بتبقى true؟",
+  "options": [
+   "لما الـ Draft Mode تكون مفعّلة بكوكي",
+   "لما الصفحة تبقى static",
+   "لما يكون فيه query param",
+   "دايمًا في وضع التطوير"
+  ],
+  "correctIndex": 0,
+  "why": "التفعيل بيحصل بكوكي بتحطها الـ Draft Mode، و من غيرها القيمة false."
+ },
+ {
+  "id": "web/12/0/13#q2",
+  "lessonKey": "web/12/0/13",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "فين بتشتغل draftMode()؟",
+  "options": [
+   "على السيرفر جوه Server Component",
+   "في المتصفح",
+   "في الـ CSS",
+   "في next.config"
+  ],
+  "correctIndex": 0,
+  "why": "دالة draftMode من next/headers بتشتغل على السيرفر."
+ },
+ {
+  "id": "web/12/0/13#q3",
+  "lessonKey": "web/12/0/13",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "draft off",
+   "draft on",
+   "false",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/2#q1",
+  "lessonKey": "web/12/0/2",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه شرط الصفحة عشان تطلع في static export؟",
+  "options": [
+   "تترسم وقت الـ build من غير داتا request",
+   "تكون client component",
+   "تستخدم cookies",
+   "تكون async"
+  ],
+  "correctIndex": 0,
+  "why": "الـ export بيطلع HTML جاهز، فأي داتا وقت الطلب مش هتلاقي مكان تتحسب فيه."
+ },
+ {
+  "id": "web/12/0/2#q2",
+  "lessonKey": "web/12/0/2",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بتعمله force-static؟",
+  "options": [
+   "بتجمّد الصفحة و تمنع الرسم الديناميكي",
+   "بتخلي الصفحة client",
+   "بتضيف cache header",
+   "بتشيل الـ HTML"
+  ],
+  "correctIndex": 0,
+  "why": "الـ force-static بتفرض إن الصفحة تتولد مرة واحدة وقت الـ build."
+ },
+ {
+  "id": "web/12/0/2#q3",
+  "lessonKey": "web/12/0/2",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "rendered at build time",
+   "rendered at request time",
+   "static export",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/12/0/3#q1",
   "lessonKey": "web/12/0/3",
   "phaseKey": "web/12",
@@ -68218,6 +68893,96 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output الحقيقي من التشغيل."
+ },
+ {
+  "id": "web/12/0/4#q1",
+  "lessonKey": "web/12/0/4",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "فين بتتقرا الـ cookies هنا؟",
+  "options": [
+   "على السيرفر جوه Server Component",
+   "في المتصفح بـ document.cookie",
+   "في الـ middleware بس",
+   "في الـ CSS"
+  ],
+  "correctIndex": 0,
+  "why": "الـ cookies() من next/headers بتشتغل على السيرفر جوه الـ component."
+ },
+ {
+  "id": "web/12/0/4#q2",
+  "lessonKey": "web/12/0/4",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "ليه الصفحة async؟",
+  "options": [
+   "لأن cookies() بترجّع promise لازم تنتظرها",
+   "لأن فيها useState",
+   "لأنها client component",
+   "لأن فيها form"
+  ],
+  "correctIndex": 0,
+  "why": "الـ cookies() بقت async في الـ Next.js الحديثة، فالصفحة بتستنى الـ store."
+ },
+ {
+  "id": "web/12/0/4#q3",
+  "lessonKey": "web/12/0/4",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "guest",
+   "signed in",
+   "undefined",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/5#q1",
+  "lessonKey": "web/12/0/5",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "ليه الفحص على السيرفر مش في المتصفح؟",
+  "options": [
+   "لأن أي حد يقدر يبعت request من غير الواجهة",
+   "لأن المتصفح مش بيدعم الفحص",
+   "لأن الـ JSON مش بيتقرا في المتصفح",
+   "لأن الـ status في السيرفر بس"
+  ],
+  "correctIndex": 0,
+  "why": "الواجهة مش حدود أمان، فالطلب ممكن يتبعت مباشرة و لازم السيرفر يفحص."
+ },
+ {
+  "id": "web/12/0/5#q2",
+  "lessonKey": "web/12/0/5",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجع لما name ناقص؟",
+  "options": [
+   "status 400 و رسالة خطأ",
+   "status 200 و body فاضي",
+   "redirect",
+   "status 500"
+  ],
+  "correctIndex": 0,
+  "why": "الـ handler بترفض الطلب بـ 400 قبل ما تستخدم القيمة."
+ },
+ {
+  "id": "web/12/0/5#q3",
+  "lessonKey": "web/12/0/5",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "400",
+   "200",
+   "404",
+   "500"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
   "id": "web/12/0/6#q1",
@@ -68307,6 +69072,96 @@
    "204 https://app.example\n200 content-type"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/8#q1",
+  "lessonKey": "web/12/0/8",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيوفره useReportWebVitals؟",
+  "options": [
+   "قياسات الأداء من المتصفح",
+   "عدد الزوار من السيرفر",
+   "لوج الأخطاء",
+   "حجم الحزمة"
+  ],
+  "correctIndex": 0,
+  "why": "الهوك بيبلّغ عن مقاييس الويب الحيوية زي LCP و CLS من المتصفح."
+ },
+ {
+  "id": "web/12/0/8#q2",
+  "lessonKey": "web/12/0/8",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "ليه الملف محتاج use client؟",
+  "options": [
+   "لأن الهوك بيعتمد على المتصفح",
+   "لأنه بيعمل fetch",
+   "لأنه بيكتب في cookies",
+   "لأنه async"
+  ],
+  "correctIndex": 0,
+  "why": "الهوك بيشتغل بعد الـ hydration في المتصفح، فالمكون لازم يكون client."
+ },
+ {
+  "id": "web/12/0/8#q3",
+  "lessonKey": "web/12/0/8",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "vitals hook ready",
+   "vitals hook",
+   "MISSING #out",
+   "useReportWebVitals"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/9#q1",
+  "lessonKey": "web/12/0/9",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "منين بييجي lang في الصفحة؟",
+  "options": [
+   "من الـ dynamic segment في الـ URL",
+   "من cookies",
+   "من header",
+   "من process.env"
+  ],
+  "correctIndex": 0,
+  "why": "اسم المجلد [lang] بيخلي الـ Next.js يمرر الجزء ده كـ param."
+ },
+ {
+  "id": "web/12/0/9#q2",
+  "lessonKey": "web/12/0/9",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "ليه بنعمل await على params؟",
+  "options": [
+   "لأنها promise في الـ Next.js الحديثة",
+   "لأنها array",
+   "لأنها global",
+   "لأنها function"
+  ],
+  "correctIndex": 0,
+  "why": "الـ params بقت promise، فلازم تنتظرها قبل ما تقرا lang."
+ },
+ {
+  "id": "web/12/0/9#q3",
+  "lessonKey": "web/12/0/9",
+  "phaseKey": "web/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Hello",
+   "Ahlan",
+   "unknown",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72090,6 +72945,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله satisfies؟",
+  "options": [
+   "يتحقق من الشكل و يحفظ النوع",
+   "يحذف الأنواع",
+   "يشغل الكود",
+   "يغير القيم"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق بدون تغيير.",
+  "lessonKey": "web/6/0/15",
+  "id": "web/6/0/15#q1",
+  "phaseKey": "web/6"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنقرا باراميتر ممكن يكون غايب؟",
+  "options": [
+   "بتحقق من الوجود قبل الاستخدام",
+   "بنداء مباشر",
+   "بتحويل لنص",
+   "بتجاهل"
+  ],
+  "correctIndex": 0,
+  "why": "الغياب بيتعامل معه.",
+  "lessonKey": "web/6/0/15",
+  "id": "web/6/0/15#q2",
+  "phaseKey": "web/6"
+ },
+ {
+  "id": "web/6/0/15#q3",
+  "lessonKey": "web/6/0/15",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "/boots?page=1\nreactStrictMode,images\n5",
+   "/boots\nreactStrictMode,images\n5",
+   "/boots?page=2\nimages\n5",
+   "/boots?page=2\nreactStrictMode,images\n5"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "id": "web/7/0/0#q1",
   "lessonKey": "web/7/0/0",
   "phaseKey": "web/7",
@@ -72358,6 +73258,186 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/14#q1",
+  "lessonKey": "web/7/0/14",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلّي الـ Server Component يستنى الداتا قبل الرسم؟",
+  "options": [
+   "الـ await جوه async component",
+   "الـ useEffect",
+   "الـ useState",
+   "الـ useMemo"
+  ],
+  "correctIndex": 0,
+  "why": "الـ component اللي فيه await لازم يكون async، و الـ Next.js بينتظر الـ promise قبل ما يبعت الـ HTML."
+ },
+ {
+  "id": "web/7/0/14#q2",
+  "lessonKey": "web/7/0/14",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "ليه load هنا مش محتاجة use client؟",
+  "options": [
+   "لأنها بتشتغل على السيرفر و مش محتاجة تفاعل المتصفح",
+   "لأنها بترجّع array",
+   "لأنها مكتوبة في نفس ملف page.tsx",
+   "لأن الـ await بيشتغل في المتصفح بس"
+  ],
+  "correctIndex": 0,
+  "why": "الكود اللي بيجيب داتا في Server Component بيتنفذ على السيرفر، فمش محتاج يتبعت للمتصفح."
+ },
+ {
+  "id": "web/7/0/14#q3",
+  "lessonKey": "web/7/0/14",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "alpha,beta",
+   "beta,alpha",
+   "alpha beta",
+   "alpha,beta,"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/15#q1",
+  "lessonKey": "web/7/0/15",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "فين بيتنفذ كود الـ Server Action؟",
+  "options": [
+   "على السيرفر",
+   "في المتصفح",
+   "في الـ build بس",
+   "في الـ middleware"
+  ],
+  "correctIndex": 0,
+  "why": "الـ use server بتخلي الدالة تتنفذ على السيرفر، و المتصفح بيناديها بـ request."
+ },
+ {
+  "id": "web/7/0/15#q2",
+  "lessonKey": "web/7/0/15",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إيه لازم يكون نوع الدالة اللي بتعمل mutation هنا؟",
+  "options": [
+   "async",
+   "generator",
+   "class method",
+   "arrow بترجّع void"
+  ],
+  "correctIndex": 0,
+  "why": "الـ Server Function لازم تكون async لأن الـ client بيناديها عبر الشبكة."
+ },
+ {
+  "id": "web/7/0/15#q3",
+  "lessonKey": "web/7/0/15",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2 items",
+   "1 items",
+   "2 item",
+   "cap,boots"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/16#q1",
+  "lessonKey": "web/7/0/16",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "الـ revalidate = 60 معناها إيه؟",
+  "options": [
+   "الصفحة تتجدد كل 60 ثانية",
+   "الصفحة تتجدد كل 60 دقيقة",
+   "الصفحة تفضل ثابتة للأبد",
+   "الـ request تاخد 60 ثانية"
+  ],
+  "correctIndex": 0,
+  "why": "الـ revalidate بالثواني، فالـ 60 يعني تجديد كل دقيقة."
+ },
+ {
+  "id": "web/7/0/16#q2",
+  "lessonKey": "web/7/0/16",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إزاي الصفحة وصلت لقيمة revalidate؟",
+  "options": [
+   "قرأتها من الـ export في نفس الملف",
+   "من process.env",
+   "من cookies",
+   "من params"
+  ],
+  "correctIndex": 0,
+  "why": "الـ revalidate متغير مصدّر في نفس الملف، فالصفحة بتقراه مباشرة."
+ },
+ {
+  "id": "web/7/0/16#q3",
+  "lessonKey": "web/7/0/16",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "revalidate=60",
+   "revalidate=undefined",
+   "revalidate=true",
+   "60"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة البث؟",
+  "options": [
+   "أجزاء الصفحة توصل بدري",
+   "حجم أقل دايماً",
+   "ألوان أفضل",
+   "طلبات أقل"
+  ],
+  "correctIndex": 0,
+  "why": "الإرسال التدريجي بيقلل الانتظار.",
+  "lessonKey": "web/7/0/17",
+  "id": "web/7/0/17#q1",
+  "phaseKey": "web/7"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بتوصل النهاية؟",
+  "options": [
+   "بعد آخر جزء",
+   "قبل أول جزء",
+   "مع كل جزء",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب بيحكم.",
+  "lessonKey": "web/7/0/17",
+  "id": "web/7/0/17#q2",
+  "phaseKey": "web/7"
+ },
+ {
+  "id": "web/7/0/17#q3",
+  "lessonKey": "web/7/0/17",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "true\nfalse\n<!DOCTYPE html",
+   "false\ntrue\n<!DOCTYPE html",
+   "true\ntrue\n<h1>Shop</h1>",
+   "true\ntrue\n<main><h1>Shop<"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
   "id": "web/7/0/2#q1",
@@ -73032,6 +74112,96 @@
    null
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه الأكشن؟",
+  "options": [
+   "الحالة الجديدة",
+   "رسالة خطأ",
+   "عنوان الصفحة",
+   "عدد الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "الرجوع هو التحديث.",
+  "lessonKey": "web/8/0/7",
+  "id": "web/8/0/7#q1",
+  "phaseKey": "web/8"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه قيمة pending في الرسم على السيرفر؟",
+  "options": [
+   "false",
+   "true",
+   "undefined",
+   "صفر نصي"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش انتظار على السيرفر.",
+  "lessonKey": "web/8/0/7",
+  "id": "web/8/0/7#q2",
+  "phaseKey": "web/8"
+ },
+ {
+  "id": "web/8/0/7#q3",
+  "lessonKey": "web/8/0/7",
+  "phaseKey": "web/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<p>count=0 pending=false</p>\nfunction",
+   "<p>count=0 pending=true</p>\nfunction",
+   "<p>count=1 pending=false</p>\nfunction",
+   "<p>count=0 pending=false</p>\nobject"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "web/8/0/8#q1",
+  "lessonKey": "web/8/0/8",
+  "phaseKey": "web/8",
+  "kind": "concept",
+  "prompt": "اللي بيوصل للـ Server Action جوه الفورم إيه؟",
+  "options": [
+   "FormData فيها الحقول",
+   "JSON body",
+   "URLSearchParams بس",
+   "cookies"
+  ],
+  "correctIndex": 0,
+  "why": "الفورم بيبعت الحقول كـ FormData للـ action على السيرفر."
+ },
+ {
+  "id": "web/8/0/8#q2",
+  "lessonKey": "web/8/0/8",
+  "phaseKey": "web/8",
+  "kind": "concept",
+  "prompt": "ليه الفورم هنا شغال من غير useEffect؟",
+  "options": [
+   "لأن action prop بيربط الـ submit بالسيرفر",
+   "لأن الـ input فيه defaultValue",
+   "لأن الصفحة مش async",
+   "لأن الـ button type submit"
+  ],
+  "correctIndex": 0,
+  "why": "الـ action prop بتخلي المتصفح يبعت الفورم للسيرفر، فمش محتاجين كود تفاعل."
+ },
+ {
+  "id": "web/8/0/8#q3",
+  "lessonKey": "web/8/0/8",
+  "phaseKey": "web/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "form ready",
+   "form readyboots",
+   "boots",
+   "MISSING #out"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
