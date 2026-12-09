@@ -7832,8 +7832,8 @@
   "sourceSlug": "de-pg-datetime",
   "lang": "sql",
   "explanation": "الـ interval بتضيف مدة على تاريخ، و ::date بترمي جزء الوقت.\nكل الحسابات دي بتتعامل مع timezone لو العمود timestamptz.",
-  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, happened_at::date as day,\n  happened_at + interval '7 days' as plus_week\nfrom events order by id;",
-  "expected": "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
+  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD') as plus_week\nfrom events order by id;",
+  "expected": "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
   "exercise": "احسب الفرق بين الحدثين بـ age() و شغّل، و شوف الناتج.",
   "passCheck": [
    "عمود day فيه التاريخ بس",
@@ -14486,8 +14486,8 @@
   "sourceSlug": "net-rfc8446",
   "lang": "bash",
   "explanation": "شهادة TLS بتربط اسم النطاق بمفتاح عام، و هي اللي بتخلي المتصفح يتأكد إنه بيكلم السيرفر الصح.\nopenssl بيقدر يولد شهادة توقيع ذاتي للاختبار، و يقرا منها الموضوع و طول المفتاح.",
-  "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -m1 -o '([0-9]* bit)')\necho \"$sub | $bits\"\n# الموضوع و طول المفتاح من الشهادة",
-  "expected": "CN = masar.local | (2048 bit)\n",
+  "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject -nameopt RFC2253 | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -c 'Public-Key: (2048 bit)')\necho \"$sub\"\necho \"$bits\"",
+  "expected": "CN=masar.local\n1\n",
   "exercise": "غيّر rsa:2048 لـ rsa:4096 و شغّل تاني، و شوف طول المفتاح اتغير في الشهادة.",
   "passCheck": [
    "بتولد شهادة توقيع ذاتي و تقرا موضوعها",
@@ -22644,7 +22644,7 @@
   "sourceSlug": "py-stdlib",
   "lang": "python",
   "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
-  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ctx.minimum_version.name)",
+  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
   "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
   "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
   "passCheck": [

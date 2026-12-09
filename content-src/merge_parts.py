@@ -13,6 +13,11 @@ Each part file has this shape (all keys optional):
 Ownership: each agent writes ONLY its own part file. This script is the only writer of content/*.json.
 """
 import json, glob, sys, os
+# Host-dependent lesson output and output-question options are pinned before the parts are read,
+# so an integration cannot skip that step and cannot merge stale values.
+import subprocess as _sp
+_sp.run(['node', 'scripts/pin-host-dependent.mjs'], check=True)
+
 
 parts = sorted(glob.glob('content-src/parts/*.json'))
 if not parts:
@@ -36,10 +41,6 @@ def uniq(items, key, label):
         seen[k] = it; out.append(it)
     return out
 
-# Host-dependent lesson output and output-question options are pinned before every merge,
-# so an integration cannot skip that step.
-import subprocess as _sp
-_sp.run(['node', 'scripts/pin-host-dependent.mjs'], check=True)
 
 def uniq_sources(items):
     # Two agents can register the same URL under the same slug with different display names.
