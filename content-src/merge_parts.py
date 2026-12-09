@@ -278,6 +278,18 @@ if orphans:
     json.dump(sorted(by_slug.values(), key=lambda s: s['slug']), open('content/sources.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print('note: dropped %d registered source(s) no topic points at: %s' % (len(orphans), ', '.join(orphans[:6]) + ('...' if len(orphans) > 6 else '')))
 
+# The line above counts what the PART FILES carry. The tree is bigger than that: it also keeps every
+# stored lesson whose phase no part owns. Reporting the part total as the tree total is how a healthy
+# tree looks like it lost 59 lessons, so the tree total is printed too, and it is the number to quote.
+def _tree_totals():
+    ls = json.load(open('content/lessons.json', encoding='utf8'))
+    qs = json.load(open('content/questions.json', encoding='utf8'))
+    ss = json.load(open('content/sources.json', encoding='utf8'))
+    pub = sum(1 for l in ls if l.get('status') == 'published')
+    rd = sum(1 for l in ls if l.get('lang') == 'reading')
+    print('tree: %d lessons (%d published, %d draft), %d questions, %d sources, %d reading' %
+          (len(ls), pub, len(ls) - pub, len(qs), len(ss), rd))
+
 print('merged from %d part files: %d sources, %d lessons, %d questions, %d backend phases, %d field phases, %d fields'
       % (len(parts), len(sources), len(lessons), len(questions), len(acc['phases']) - field_phase_count, field_phase_count, len(acc['fields'])))
 
@@ -285,3 +297,4 @@ print('merged from %d part files: %d sources, %d lessons, %d questions, %d backe
 # topics in content/fields.json, so the mapping is re-applied here, then the registry is reconciled.
 _sp.run(['node', 'scripts/apply-topic-sources.mjs'], check=True)
 _sp.run(['node', 'scripts/attach-unsourced-topics.mjs'], check=True)
+_tree_totals()

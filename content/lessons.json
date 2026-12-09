@@ -22023,6 +22023,95 @@
   "expected": "{\"authorization\":\"Bearer t1\",\"content-type\":\"application/json\"}\n{\"authorization\":\"Bearer t2\"}\n"
  },
  {
+  "key": "mobile/8/0/0",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "topic": "React Native New Architecture",
+  "sourceSlug": "rn-architecture",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "المشروع بدأ من 2018",
+    "body": "الصفحة بتقول إن فريق React Native بدأ يعيد تصميم القلب الداخلي للإطار من 2018، بهدف إن المطورين يقدروا يعملوا تجارب بجودة أعلى، و من 2024 النسخة دي مشغّلة تطبيقات إنتاج في Meta.",
+    "quotes": [
+     "Since 2018, the React Native team has been redesigning the core internals of React Native to enable developers to create higher-quality experiences.",
+     "As of 2024, this version of React Native has been proven at scale and powers production apps by Meta."
+    ]
+   },
+   {
+    "heading": "الاسم بيشمل إيه",
+    "body": "مصطلح New Architecture بيشمل حاجتين: معمارية الإطار الجديدة، و الشغل اللي بيتم عشان توصل للـ open source.",
+    "quotes": [
+     "The term New Architecture refers to both the new framework architecture and the work to bring it to open source."
+    ]
+   },
+   {
+    "heading": "قدرات مكانتش ممكنة قبل كده",
+    "body": "الصفحة بتقول إن المعمارية الجديدة بتفتح قدرات و تحسينات مكانتش ممكنة في المعمارية القديمة، و أهم مثال بتديه: قراءة الـ layout بشكل متزامن عشان المستخدم ميشوفش قفزات بين الرندر و القياس.",
+    "quotes": [
+     "The New Architecture unlocks capabilities and improvements that were impossible in the legacy architecture.",
+     "With the New Architecture, we can avoid this issue entirely with synchronous access to layout information and properly scheduled updates such that no intermediate state is visible to users."
+    ]
+   },
+   {
+    "heading": "دعم React 18",
+    "body": "المعمارية الجديدة بتدعم الـ concurrent rendering و الميزات اللي جت مع React 18، و من ضمنها batching تلقائي للـ state updates.",
+    "quotes": [
+     "The New Architecture supports concurrent rendering and features that have shipped in React 18 and beyond.",
+     "With the New Architecture, you'll get automatic batching with the React 18 renderer."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة About the New Architecture و اكتب المشكلة اللي بيحلها الـ synchronous layout، و بعدين اذكر ميزتين جايين من React 18.",
+  "passCheck": [
+   "مشكلة القفزات بين الرندر و القياس مذكورة",
+   "ميزتين من React 18 مكتوبين"
+  ]
+ },
+ {
+  "key": "mobile/8/0/1",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "topic": "TurboModules & Native Modules",
+  "sourceSlug": "rn-native-modules-intro",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "إمتى تحتاج native API",
+    "body": "ساعات التطبيق محتاج API من المنصة مش موجود في الـ JavaScript افتراضيًا، و الصفحة بتدّي مثال: APIs الدفع زي Apple Pay أو Google Pay.",
+    "quotes": [
+     "Sometimes a React Native app needs to access a native platform API that is not available by default in JavaScript, for example the native APIs to access Apple or Google Pay."
+    ]
+   },
+   {
+    "heading": "النظام بيعرض الكلاسات إزاي",
+    "body": "نظام NativeModule بيعرض نسخ من كلاسات Java أو Objective-C أو C++ على الـ JavaScript ككائنات، فتقدر تنفّذ كود native من جوه الـ JS.",
+    "quotes": [
+     "The NativeModule system exposes instances of Java/Objective-C/C++ (native) classes to JavaScript (JS) as JS objects, thereby allowing you to execute arbitrary native code from within JS."
+    ]
+   },
+   {
+    "heading": "القديم و الجديد",
+    "body": "الصفحة بتقول إن الوحدات القديمة هتتشال لما المعمارية الجديدة تستقر، و إن الجديد بيستخدم Turbo Native Modules و Fabric Native Components لتحقيق نفس النتيجة.",
+    "quotes": [
+     "They will be deprecated in the future when the New Architecture will be stable.",
+     "The New Architecture uses Turbo Native Module and Fabric Native Components to achieve similar results."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Native Modules Intro و اكتب مثال حاجة محتاجة native API، و اذكر اسمي البديلين الجديدين للوحدات و المكوّنات.",
+  "passCheck": [
+   "مثال (الدفع أو إعادة استخدام مكتبة موجودة) مذكور",
+   "Turbo Native Modules و Fabric Native Components مكتوبين"
+  ]
+ },
+ {
   "key": "mobile/8/0/10",
   "trackSlug": "mobile",
   "phaseOrder": 8,
@@ -22449,6 +22538,47 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "denied\nblocked\ngranted\n"
+ },
+ {
+  "key": "mobile/9/0/5",
+  "trackSlug": "mobile",
+  "phaseOrder": 9,
+  "topic": "Native Modules & the Native Platform",
+  "sourceSlug": "rn-native-platform",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "ليه تكلم كود native",
+    "body": "الصفحة بتذكر الأسباب: عندك كود Objective-C أو Swift أو Java أو Kotlin أو C++ موجود و عايز تعيد استخدامه من الـ JavaScript. عشان كده React Native بيطلع API توصّل الكود الـ native بتاعك بكود التطبيق.",
+    "quotes": [
+     "Maybe you want to reuse some existing Objective-C, Swift, Java, Kotlin or C++ code from the JavaScript runtime.",
+     "Whatever your reason, React Native exposes a powerful set of API to connect your native code to your JavaScript application code."
+    ]
+   },
+   {
+    "heading": "Native Modules مقابل Native Components",
+    "body": "الصفحة بتفرق بين الاتنين: الـ Native Module مكتبة native من غير واجهة للمستخدم، و الـ Native Component هو view أو widget بيتعرض للتطبيق من خلال React Component.",
+    "quotes": [
+     "Native Modules: native libraries that have no User Interface (UI) for the user.",
+     "Native Component: native platform views, widgets and controllers that are available to your application's JavaScript code through React Components."
+    ]
+   },
+   {
+    "heading": "القديم لسه شغال",
+    "body": "المكتبات القديمة بتشتغل مع المعمارية الجديدة عن طريق طبقات interop، بس الصفحة بتنصح ببدائل أو ترقية المكتبة أو تحويلها بنفسك.",
+    "quotes": [
+     "You can still use many of these legacy libraries with the New Architecture thanks to our interop layers."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Native Platform و اكتب الفرق بين Native Module و Native Component بمثال من الصفحة، و بعدين اذكر إيه اللي بيخلي مكتبة قديمة تشتغل مع المعمارية الجديدة.",
+  "passCheck": [
+   "الفرق (واجهة للمستخدم مقابل مفيش) مكتوب",
+   "طبقات الـ interop مذكورة"
+  ]
  },
  {
   "key": "mobile/9/0/6",

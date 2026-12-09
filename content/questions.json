@@ -46170,6 +46170,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/8/0/0#q1",
+  "lessonKey": "mobile/8/0/0",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "مصطلح New Architecture بيشمل إيه؟",
+  "options": [
+   "المعمارية الجديدة و الشغل عشان توصل للـ open source",
+   "مكتبة UI جديدة",
+   "أداة بناء",
+   "قاعدة بيانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/8/0/0#q2",
+  "lessonKey": "mobile/8/0/0",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إيه المشكلة اللي بيحلها الـ synchronous layout؟",
+  "options": [
+   "قفزات بين الرندر و القياس بتظهر للمستخدم",
+   "بطء الشبكة",
+   "كثرة الملفات",
+   "ضعف الـ types"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشرح intermediate states."
+ },
+ {
+  "id": "mobile/8/0/0#q3",
+  "lessonKey": "mobile/8/0/0",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "من 2024، المعمارية الجديدة بتشغل إيه؟",
+  "options": [
+   "تطبيقات إنتاج في Meta",
+   "تطبيقات تجريبية بس",
+   "متصفحات",
+   "سيرفرات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول powers production apps by Meta."
+ },
+ {
+  "id": "mobile/8/0/1#q1",
+  "lessonKey": "mobile/8/0/1",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إمتى تحتاج native module؟",
+  "options": [
+   "لما تحتاج API من المنصة مش موجودة في JS",
+   "لما تحتاج CSS",
+   "لما تحتاج قاعدة بيانات بس",
+   "لما تحتاج اختبارات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتدّي مثال Apple/Google Pay."
+ },
+ {
+  "id": "mobile/8/0/1#q2",
+  "lessonKey": "mobile/8/0/1",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "NativeModule بيعرض إيه للـ JavaScript؟",
+  "options": [
+   "نسخ من كلاسات native ككائنات JS",
+   "ملفات JSON",
+   "شاشات جاهزة",
+   "ملفات صورة"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف النظام في الصفحة."
+ },
+ {
+  "id": "mobile/8/0/1#q3",
+  "lessonKey": "mobile/8/0/1",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "المعمارية الجديدة بتستخدم إيه بدل الوحدات القديمة؟",
+  "options": [
+   "Turbo Native Modules و Fabric Native Components",
+   "Redux و MobX",
+   "Expo Go",
+   "Jest و Detox"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتسميهم."
+ },
+ {
   "id": "mobile/8/0/10#q1",
   "lessonKey": "mobile/8/0/10",
   "phaseKey": "mobile/8",
@@ -46933,6 +47023,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/9/0/5#q1",
+  "lessonKey": "mobile/9/0/5",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "Native Module هو إيه؟",
+  "options": [
+   "مكتبة native من غير واجهة للمستخدم",
+   "مكوّن UI جاهز",
+   "أداة build",
+   "قاعدة بيانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/9/0/5#q2",
+  "lessonKey": "mobile/9/0/5",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "Native Component بيوصل للتطبيق إزاي؟",
+  "options": [
+   "من خلال React Component",
+   "من خلال ملف CSS",
+   "من خلال的命令 سطر",
+   "من خلال قاعدة بيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول through React Components."
+ },
+ {
+  "id": "mobile/9/0/5#q3",
+  "lessonKey": "mobile/9/0/5",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "المكتبات القديمة مع المعمارية الجديدة؟",
+  "options": [
+   "بتشتغل عن طريق interop layers",
+   "مش بتشتغل خالص",
+   "بتشتغل على iOS بس",
+   "لازم تتحول فورًا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الـ interop."
  },
  {
   "lessonKey": "mobile/9/0/6",
