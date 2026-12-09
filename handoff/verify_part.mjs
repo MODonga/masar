@@ -361,6 +361,42 @@ if (nextLessons.length) {
     }
     return false
   }
+  // Text of one element, read to its real closing tag. A naive "<([\s\S]*?)<" stops at the first
+  // "<", and React puts an empty comment between a static child and a dynamic one, so that version
+  // silently recorded half the text. This finds the element itself (by id or by tag), reads to the
+  // matching close, drops the comment separators and decodes the entities React escapes. It fails
+  // loudly instead of recording a partial value: a truncated expected that reproduces is worse than
+  // no expected at all, because the plain pass agrees with it.
+  const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const extractText = (html, sel) => {
+    const byId = sel.startsWith('#')
+    const id = byId ? sel.slice(1) : null
+    let tag, openRe
+    if (byId) {
+      const withId = new RegExp('<([a-zA-Z][a-zA-Z0-9]*)\\b[^>]*\\bid="' + escapeRe(id) + '"', 'i').exec(html)
+      if (!withId) return { error: 'nextSelect ' + sel + ' is not in the rendered page' }
+      tag = withId[1]
+      openRe = new RegExp('<' + tag + '\\b[^>]*\\bid="' + escapeRe(id) + '"[^>]*>', 'i')
+    } else {
+      tag = sel
+      openRe = new RegExp('<' + tag + '\\b[^>]*>', 'i')
+    }
+    const open = openRe.exec(html)
+    if (!open) return { error: 'nextSelect ' + sel + ' is not in the rendered page' }
+    const start = open.index + open[0].length
+    const close = html.indexOf('</' + tag, start)
+    if (close === -1) return { error: 'the element ' + sel + ' never closes in the rendered page, so its text cannot be recorded whole' }
+    let inner = html.slice(start, close)
+    const hadComment = /<!--/.test(inner)
+    inner = inner.replace(/<!--[\s\S]*?-->/g, '')
+    const text = inner
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (hadComment && !text) return { error: 'the element ' + sel + ' rendered only React separators and no text' }
+    return { text }
+  }
   for (const l of nextLessons) {
     // Outside the repo on purpose: a temp app inside it is resolved against the repo's own lockfile
     // and workspace root, and webpack then fails on the fixture's page.
@@ -398,10 +434,9 @@ if (nextLessons.length) {
         else {
           const html = await res.text()
           const sel = String(l.nextSelect)
-          const m = sel.startsWith('#')
-            ? html.match(new RegExp('id="' + sel.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"[^>]*>([\\s\\S]*?)<'))
-            : html.match(new RegExp('<' + sel + '[^>]*>([\\s\\S]*?)</' + sel + '>'))
-          out = (m ? m[1].replace(/<[^>]+>/g, '').trim() : 'MISSING ' + sel) + '\n'
+          const got = extractText(html, sel)
+          if (got.error) { fail('next ' + l.key, got.error); continue }
+          out = got.text + '\n'
         }
       } catch (e) {
         fail('next ' + l.key, String(e.message).slice(0, 200))
