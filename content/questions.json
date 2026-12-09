@@ -3105,6 +3105,51 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
+  "id": "backend/11/2/0#q1",
+  "lessonKey": "backend/11/2/0",
+  "phaseKey": "backend/11",
+  "kind": "concept",
+  "prompt": "إيه أول حاجة تتظبط في VPS جديد؟",
+  "options": [
+   "تقفيل SSH: منع دخول root و منع كلمات السر",
+   "تنزيل داتابيز",
+   "فتح كل البورتات",
+   "تغيير اسم السيرفر"
+  ],
+  "correctIndex": 0,
+  "why": "الدخول هو السطح الأوسع للهجوم، فبيتقفل الأول: مفاتيح بس و من غير root."
+ },
+ {
+  "id": "backend/11/2/0#q2",
+  "lessonKey": "backend/11/2/0",
+  "phaseKey": "backend/11",
+  "kind": "concept",
+  "prompt": "ليه منع PasswordAuthentication مهم؟",
+  "options": [
+   "لأن كلمات السر بتتخمّن أو تتسرّب، و المفتاح مش بيتخمّن بنفس الطريقة",
+   "لأنه بيوفر رام",
+   "لأنه بيسرّع الاتصال",
+   "لأنه بيمنع الـ DNS"
+  ],
+  "correctIndex": 0,
+  "why": "المفتاح الخاص مايتسرّبش زي كلمة السر، و brute force على كلمة سر ممكن ينجح."
+ },
+ {
+  "id": "backend/11/2/0#q3",
+  "lessonKey": "backend/11/2/0",
+  "phaseKey": "backend/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيفضل مسؤوليتك بعد ما تجيب VPS؟",
+  "options": [
+   "التحديثات و الجدار الناري و المتابعة",
+   "مفيش، المضيف بيعمل كل حاجة",
+   "بس الكود",
+   "بس النسخ الاحتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "الـ VPS معناه سيرفر فاضي بصلاحيات كاملة، فالصيانة و الأمان على عاتقك."
+ },
+ {
   "id": "backend/11/2/1#q1",
   "lessonKey": "backend/11/2/1",
   "phaseKey": "backend/11",
@@ -4950,6 +4995,51 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
+  "id": "backend/13/0/11#q1",
+  "lessonKey": "backend/13/0/11",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الـ Modular Monolith عن الـ microservices؟",
+  "options": [
+   "منشور كتطبيق واحد بس بحدود موديولات واضحة",
+   "أسرع دايماً",
+   "مش بيستخدم داتابيز",
+   "بيشتغل في المتصفح"
+  ],
+  "correctIndex": 0,
+  "why": "نشر واحد، حدود واضحة: بتكسب بساطة النشر من غير ما تفقد التقسيم."
+ },
+ {
+  "id": "backend/13/0/11#q2",
+  "lessonKey": "backend/13/0/11",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "ليه الاستيراد من جوه موديول تاني مشكلة؟",
+  "options": [
+   "لأنه بيربط الموديولين من غير عقد واضح و بيكسر الحدود",
+   "لأنه ببطّأ الـ build",
+   "لأنه بيكسر الـ TypeScript",
+   "لأنه بيمنع الـ tests"
+  ],
+  "correctIndex": 0,
+  "why": "الاستيراد المباشر بيكسر الحدود، و بعدها أي تغيير داخلي بيكسر الموديول التاني."
+ },
+ {
+  "id": "backend/13/0/11#q3",
+  "lessonKey": "backend/13/0/11",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه دور الـ public API في التقسيم؟",
+  "options": [
+   "إنه العقد الوحيد المسموح للاستيراد من بره",
+   "إنه ملف README",
+   "إنه اختبار",
+   "إنه ملف config"
+  ],
+  "correctIndex": 0,
+  "why": "الـ public API هو اللي بيفصل الداخل عن الخارج و بيحمي التقسيم."
+ },
+ {
   "id": "backend/13/0/12#q1",
   "lessonKey": "backend/13/0/12",
   "phaseKey": "backend/13",
@@ -5355,6 +5445,51 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
+  "id": "backend/13/0/3#q1",
+  "lessonKey": "backend/13/0/3",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين Low-Level Design و High-Level Design؟",
+  "options": [
+   "Low-Level بيفصّل الكلاسات و المسؤوليات، High-Level بيرسم المكونات و علاقتها",
+   "Low-Level للداتابيز بس",
+   "High-Level للكود بس",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "التقسيم: مكونات النظام في المستوى العالي، و تفصيل الوحدة الواحدة في المستوى المنخفض."
+ },
+ {
+  "id": "backend/13/0/3#q2",
+  "lessonKey": "backend/13/0/3",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "ليه الـ TokenBucket بياخد الوقت كـ parameter؟",
+  "options": [
+   "عشان يبقى الاختبار محدد و مايعتمدش على ساعة الجهاز",
+   "عشان أسرع",
+   "عشان يمنع الـ async",
+   "عشان يخزّن التوكنز"
+  ],
+  "correctIndex": 0,
+  "why": "لو الوقت جاي من بره، نفس المدخلات بتدي نفس النتيجة على أي جهاز."
+ },
+ {
+  "id": "backend/13/0/3#q3",
+  "lessonKey": "backend/13/0/3",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي الكلاس ده سهل التست؟",
+  "options": [
+   "مسؤولية واحدة و حالة واضحة (tokens و last)",
+   "إنه طويل",
+   "إنه بيستخدم console.log",
+   "إنه static"
+  ],
+  "correctIndex": 0,
+  "why": "مسؤولية واحدة و حالة ظاهرة معناها تقدر تتحكم في المدخلات و تتوقع المخرجات."
+ },
+ {
   "id": "backend/13/0/4#q1",
   "lessonKey": "backend/13/0/4",
   "phaseKey": "backend/13",
@@ -5623,6 +5758,96 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/13/1/3#q1",
+  "lessonKey": "backend/13/1/3",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه معنى fan-out في نظام إشعارات؟",
+  "options": [
+   "رسالة واحدة تتوزع على قنوات كتير",
+   "رسالة تتكرر لنفس القناة",
+   "رسالة تتخزن",
+   "رسالة تتحول لـ email بس"
+  ],
+  "correctIndex": 0,
+  "why": "Fan-out يعني التوزيع على كل القنوات من حدث واحد."
+ },
+ {
+  "id": "backend/13/1/3#q2",
+  "lessonKey": "backend/13/1/3",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "ليه كل قناة ليها retry و نتيجة لوحدها؟",
+  "options": [
+   "لأن فشل قناة مايوقفش الباقي و لازم تعرف مين نجح",
+   "لأنه أسهل في الكتابة",
+   "لأن الـ SMS أسرع",
+   "لأن الـ push مش مهم"
+  ],
+  "correctIndex": 0,
+  "why": "عزل الفشل: قناة تفشل ما تسقطش الرسالة كلها، و النتيجة بتتسجل لكل قناة."
+ },
+ {
+  "id": "backend/13/1/3#q3",
+  "lessonKey": "backend/13/1/3",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه خطر retry من غير حد أقصى؟",
+  "options": [
+   "حلقة محاولات لا نهائية بتضغط على الخدمة",
+   "إن الرسالة تتنسى",
+   "إن الـ JSON يتكسر",
+   "إن الـ push يبقى SMS"
+  ],
+  "correctIndex": 0,
+  "why": "من غير حد أقصى، القناة اللي فشلت تفضل تحاول و تضغط على المزود."
+ },
+ {
+  "id": "backend/13/1/4#q1",
+  "lessonKey": "backend/13/1/4",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه أول بايت في WebSocket frame بيحدده؟",
+  "options": [
+   "FIN و الـ opcode",
+   "الطول بس",
+   "الـ payload",
+   "الـ mask key"
+  ],
+  "correctIndex": 0,
+  "why": "أول بايت: بت FIN و تلات بتات reserved و أربع بتات opcode."
+ },
+ {
+  "id": "backend/13/1/4#q2",
+  "lessonKey": "backend/13/1/4",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "لو الـ length في البايت التاني 126، يعني إيه؟",
+  "options": [
+   "الطول الحقيقي في البايتين اللي بعدهم",
+   "الطول 126 بالظبط",
+   "الرسالة نص",
+   "الرسالة مقفولة"
+  ],
+  "correctIndex": 0,
+  "why": "126 علامة إن الطول جاي في 16 بت، و 127 معناها 64 بت."
+ },
+ {
+  "id": "backend/13/1/4#q3",
+  "lessonKey": "backend/13/1/4",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "ليه الشات بيحتاج ترتيب رسائل مش مجرد إرسال؟",
+  "options": [
+   "لأن الاتصال ممكن يتقطع و العميل لازم يعرف يقرا منين تاني",
+   "لأن الترتيب بيخلي الرسائل أقصر",
+   "لأن الـ frames مش بتوصل",
+   "لأن الـ server بيفلتر"
+  ],
+  "correctIndex": 0,
+  "why": "الـ reconnect بيحتاج نقطة استئناف، و من غيرها الرسائل بتتكرر أو بتضيع."
  },
  {
   "id": "backend/13/1/5#q1",

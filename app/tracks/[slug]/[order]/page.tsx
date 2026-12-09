@@ -42,6 +42,9 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   // A draft lesson is written and ran on the author's machine, but the platform has not re-executed it.
   // Say how many of those this phase has, in the same plain voice as the missing-lesson count.
   const draftLessons = [...lessons.values()].filter((l: any) => l.status !== 'published').length
+  // The rail card must tell the same story as the body: a phase full of topics with draft lessons is
+  // not an empty phase, and "0 من 13" on its own reads as if nothing existed.
+  const verifiedLessons = [...lessons.values()].filter((l: any) => l.status === 'published').length
   return (<div className="lesson-layout"><div className="lesson-main">
     <p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>
@@ -89,8 +92,11 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
         {open ? <span className="pill pill--accent">مفتوحة</span> : <span className="pill pill--quiet">مقفولة</span>}
       </div>
       {all.length > 0 && (<>
-        <p className="big">{doneCount}<small>من {all.length} موضوع</small></p>
-        <progress className="bar" value={doneCount} max={all.length} aria-label={`خلصت ${doneCount} من ${all.length} موضوع`} />
+        <p className="big">{doneCount}<small> متحقق من {all.length} موضوع</small></p>
+        <progress className="bar" value={doneCount} max={all.length} aria-label={`${doneCount} متحقق من ${all.length} موضوع`} />
+        <p className="stat"><span>دروس متحققة</span><b>{verifiedLessons}</b></p>
+        {draftLessons > 0 && <p className="stat"><span>دروس مسودة</span><b>{draftLessons}</b></p>}
+        {noLesson > 0 && <p className="stat"><span>مواضيع من غير درس</span><b>{noLesson}</b></p>}
       </>)}
       <hr />
       <p className="stat"><span>أحسن محاولة</span><b>{bestScore == null ? 'مفيش محاولة' : `${bestScore}%`}</b></p>
