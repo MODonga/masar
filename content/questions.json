@@ -71055,6 +71055,96 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/3/0/17#q1",
+  "lessonKey": "web/3/0/17",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "ملف tsconfig.json بيعمل إيه؟",
+  "options": [
+   "بيحدد خيارات المترجم",
+   "بيشغّل الكود",
+   "بيحط أنواع وقت التشغيل",
+   "بيستبدل الـ package.json"
+  ],
+  "correctIndex": 0,
+  "why": "ده دوره."
+ },
+ {
+  "id": "web/3/0/17#q2",
+  "lessonKey": "web/3/0/17",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "خيار strict بيعمل إيه؟",
+  "options": [
+   "بيشدّد الفحص و بيظهر أخطاء أكتر",
+   "بيشيل الأنواع",
+   "بيسرّع التشغيل",
+   "بيغيّر الـ extension"
+  ],
+  "correctIndex": 0,
+  "why": "ده تأثيره."
+ },
+ {
+  "id": "web/3/0/17#q3",
+  "lessonKey": "web/3/0/17",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+  "options": [
+   "loose 0",
+   "loose 0\nstrict 1\nfirst 7006",
+   "loose 0\nstrict 1",
+   "loose 0\nstrict 1\nfirst 7006 (سطر زيادة)"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من التشغيل."
+ },
+ {
+  "id": "web/3/0/18#q1",
+  "lessonKey": "web/3/0/18",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": ".d.ts بيعمل JavaScript وقت التشغيل؟",
+  "options": [
+   "لأ، هو أنواع بس",
+   "أيوه",
+   "بس مع strict",
+   "بيتحوّل لـ JSON"
+  ],
+  "correctIndex": 0,
+  "why": "ده وضعه."
+ },
+ {
+  "id": "web/3/0/18#q2",
+  "lessonKey": "web/3/0/18",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة ملف .d.ts؟",
+  "options": [
+   "بيوصف شكل الكود عشان المترجم يفحصه",
+   "بيشغّل الكود",
+   "بيحسّن الأداء",
+   "بيغيّر الـ imports"
+  ],
+  "correctIndex": 0,
+  "why": "ده دوره."
+ },
+ {
+  "id": "web/3/0/18#q3",
+  "lessonKey": "web/3/0/18",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+  "options": [
+   "errors 1",
+   "errors 1\ncode 2345",
+   "errors 1\ncode 2345 (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من التشغيل."
+ },
+ {
   "id": "web/3/0/19#q1",
   "lessonKey": "web/3/0/19",
   "phaseKey": "web/3",

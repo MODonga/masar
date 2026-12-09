@@ -7415,7 +7415,8 @@
        },
        {
         "name": "Production Checklist",
-        "source": "next-production"
+        "source": "next-production",
+        "sourceNote": "مفيش درس هنا بالقصد: الموضوع checklist بتاعة نشر، مش كود بيتنفّذ. المصدر الرسمي متسجل و يتقرا، بس مفيش output نقدر نتحقق منه، فالدرس هيكون كلام من غير دليل."
        },
        {
         "name": "Memory Usage",
@@ -7457,7 +7458,8 @@
        },
        {
         "name": "React Developer Tools for Debugging",
-        "source": "react-devtools"
+        "source": "react-devtools",
+        "sourceNote": "مفيش درس هنا بالقصد: React Developer Tools إضافة على المتصفح، مش API. الدرس محتاج متصفح فيه الإضافة مثبتة و مستخدم بيبص على الـ panel، و مفيش طريقة نأكد بيها إن اللي مكتوب حصل فعلًا."
        }
       ]
      }
@@ -7519,7 +7521,8 @@
        },
        {
         "name": "CI Build Caching",
-        "source": "next-ci"
+        "source": "next-ci",
+        "sourceNote": "مفيش درس هنا بالقصد: الـ caching ده بيحصل جوه GitHub Actions نفسه، مش في كود بنشغّله عندنا. مفيش نسخة محلية نقدر نقيسها، فأي درس هنا هيكون نقل كلام مش تجربة."
        },
        {
         "name": "Draft Mode",

@@ -33021,6 +33021,76 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/3/0/17",
+  "trackSlug": "web",
+  "phaseOrder": 3,
+  "topic": "tsconfig.json",
+  "sourceSlug": "ts-tsconfig",
+  "lang": "ts",
+  "explanation": "ملف tsconfig.json بيحدد خيارات المترجم، و خيار زي strict بيغيّر الأخطاء اللي بتظهر أصلًا.\nبنشغّل مترجم TypeScript نفسه من الكود عشان نشوف الفرق في عدد الأخطاء بين خيارين.",
+  "code": "import ts from 'typescript'\nimport fs from 'node:fs'\nimport os from 'node:os'\nimport path from 'node:path'\n\nconst dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tsc-'))\nconst file = path.join(dir, 'main.ts')\nfs.writeFileSync(file, 'export function f(a) { return a }\\n')\n\nconst codes = (options: ts.CompilerOptions) => {\n  const program = ts.createProgram([file], options)\n  return ts.getPreEmitDiagnostics(program).map((d) => d.code)\n}\n\nconsole.log('loose', codes({ strict: false }).length)\nconst strict = codes({ strict: true })\nconsole.log('strict', strict.length)\nconsole.log('first', strict[0])",
+  "exercise": "غيّر الخيار لـ noImplicitAny: false و شوف عدد الأخطاء بقى إيه.",
+  "passCheck": [
+   "الـ loose طبع 0",
+   "الـ strict طبع عدد أكبر من صفر"
+  ],
+  "q1": [
+   "ملف tsconfig.json بيعمل إيه؟",
+   "بيحدد خيارات المترجم",
+   "بيشغّل الكود",
+   "بيحط أنواع وقت التشغيل",
+   "بيستبدل الـ package.json",
+   "ده دوره."
+  ],
+  "q2": [
+   "خيار strict بيعمل إيه؟",
+   "بيشدّد الفحص و بيظهر أخطاء أكتر",
+   "بيشيل الأنواع",
+   "بيسرّع التشغيل",
+   "بيغيّر الـ extension",
+   "ده تأثيره."
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "loose 0\nstrict 1\nfirst 7006\n"
+ },
+ {
+  "key": "web/3/0/18",
+  "trackSlug": "web",
+  "phaseOrder": 3,
+  "topic": "Declaration Files",
+  "sourceSlug": "ts-declaration",
+  "lang": "ts",
+  "explanation": "ملف .d.ts بيوصف شكل الكود الموجود أصلًا، من غير ما يولّد أي JavaScript، فمالوش أثر وقت التشغيل.\nالمترجم بيقراه عشان يفحص الاستخدام، و ده اللي بيخلي مكتبة JavaScript عادية ليها أنواع.",
+  "code": "import ts from 'typescript'\nimport fs from 'node:fs'\nimport os from 'node:os'\nimport path from 'node:path'\n\nconst dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dts-'))\nconst dts = path.join(dir, 'types.d.ts')\nconst main = path.join(dir, 'main.ts')\nfs.writeFileSync(dts, 'declare function greet(name: string): string\\n')\nfs.writeFileSync(main, 'greet(42)\\n')\n\nconst program = ts.createProgram([main, dts], { strict: true, noEmit: true })\nconst diags = ts.getPreEmitDiagnostics(program)\nconsole.log('errors', diags.length)\nconsole.log('code', diags[0].code)",
+  "exercise": "غيّر النداء لـ greet(\"Mona\") و شوف عدد الأخطاء بقى إيه.",
+  "passCheck": [
+   "عدد الأخطاء بقى 0",
+   "السطر الأول فضل errors"
+  ],
+  "q1": [
+   ".d.ts بيعمل JavaScript وقت التشغيل؟",
+   "لأ، هو أنواع بس",
+   "أيوه",
+   "بس مع strict",
+   "بيتحوّل لـ JSON",
+   "ده وضعه."
+  ],
+  "q2": [
+   "إيه فايدة ملف .d.ts؟",
+   "بيوصف شكل الكود عشان المترجم يفحصه",
+   "بيشغّل الكود",
+   "بيحسّن الأداء",
+   "بيغيّر الـ imports",
+   "ده دوره."
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "errors 1\ncode 2345\n"
+ },
+ {
   "key": "web/3/0/19",
   "trackSlug": "web",
   "phaseOrder": 3,
