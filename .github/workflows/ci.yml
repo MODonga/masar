@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [php, sql, js, ts, react, browser, python, bash, csharp]
+        lang: [php, sql, js, ts, react, browser, python, bash, csharp, reading]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -109,7 +109,9 @@ jobs:
         if: matrix.lang == 'browser'
         run: npx playwright install --with-deps chromium
       - name: Re-run every lesson in this language and compare with the recorded output
-        run: node handoff/verify_part.mjs content/lessons.json --run-only --lang ${{ matrix.lang }}
+        # --sources is only read by the reading leg, which checks each lesson's quotes against the
+        # live page; the other legs ignore it.
+        run: node handoff/verify_part.mjs content/lessons.json --run-only --lang ${{ matrix.lang }} --sources content/sources.json
   report:
     needs: [verify, lessons]
     if: failure()
