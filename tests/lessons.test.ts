@@ -36,6 +36,14 @@ describe('lessons', () => {
   })
   it('has the full approved format and a real recorded output', () => {
     for (const l of lessons) {
+      if (l.lang === 'reading') {
+        // Reading lessons are checked by the verifier against the live source, not by running code.
+        expect(l.sections.length, l.key).toBeGreaterThanOrEqual(2)
+        expect(l.exercise.length, l.key).toBeGreaterThan(20)
+        expect(l.passCheck.length, l.key).toBeGreaterThanOrEqual(2)
+        expect(l.expected ?? '', l.key).toBe('')
+        continue
+      }
       expect(l.explanation.length, l.key).toBeGreaterThan(40)
       if ((l.lang ?? 'php') === 'php') expect(l.code.includes('<?php'), l.key).toBe(true)
       else expect(l.code.length, l.key).toBeGreaterThan(20)

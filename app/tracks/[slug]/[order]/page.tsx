@@ -66,9 +66,20 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
             return (<details className="lesson" open={key === firstLessonKey}><summary>
                 <span className="lt">{l.topic}</span><span className="ld">({l.estMinutes} دقيقة)</span>
                 <span className="chev" aria-hidden="true" />{l.status === 'draft' && <span className="draftnote"> اتنفذت على جهاز المؤلف، مش متحقق تلقائيًا</span>}</summary>
+              {l.lang === 'reading' ? (<>
+                <p className="lbl">قراءة <span className="muted">(درس قراءة: مفيش كود بيتشغل، و المصدر اللي فوق هو الدليل)</span></p>
+                {JSON.parse(l.sections).map((sec: { heading: string; body: string; quotes: string[] }, si: number) => (
+                  <div className="readsec" key={si}>
+                    <p className="lbl">{sec.heading}</p>
+                    <p className="exp">{sec.body}</p>
+                    {sec.quotes.map((q, qi) => <blockquote className="quote" key={qi} dir="ltr">{q}</blockquote>)}
+                  </div>
+                ))}
+              </>) : (<>
               <p className="exp">{l.explanation}</p>
               <p className="lbl">المثال{l.lang === "sql" ? " (SQL)" : l.lang === "js" ? " (JavaScript)" : l.lang === "ts" ? " (TypeScript)" : l.lang === "python" ? " (Python)" : l.lang === "bash" ? " (Bash)" : l.lang === "react" ? " (React)" : l.lang === "csharp" ? " (C#)" : l.lang === "redis" ? " (Redis CLI)" : l.lang === "mongo" ? " (MongoDB Shell)" : " (PHP)"}:</p><pre className="code"><code>{l.code}</code></pre>
               <p className="lbl">المتوقع من التشغيل (شغّلناه فعلاً):</p><pre className="out">{l.expected}</pre>
+              </>)}
               <p className="lbl">التمرين:</p><p className="exp">{l.exercise}</p>
               <p className="lbl">تعرف إنك فهمت لما:</p><ul className="pass">{pc.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </details>) })()}

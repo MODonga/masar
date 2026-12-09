@@ -31792,6 +31792,46 @@
   "expected": "event seen true\ninp verdict: good\n"
  },
  {
+  "key": "web/10/0/4",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Web Performance Overview",
+  "sourceSlug": "mdn-perf",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الأداء مش رقم واحد",
+    "body": "الأداء عند MDN حاجتين مع بعض: قياسات موضوعية (objective measurements) زي وقت التحميل و الـ frames per second، و إحساس المستخدم (perceived experience) اللي بيبقى عن الوقت اللي حاسس إنه استناه. الرقم لوحده مش كفاية، و الإحساس لوحده مش دليل، عشان كده الاتنين بيتقاسوا.",
+    "quotes": [
+     "Web performance is the objective measurements and the perceived user experience of load time and runtime."
+    ]
+   },
+   {
+    "heading": "ليه الأداء بيتحوّل لفلوس",
+    "body": "المستخدم مش مستني. لما الموقع يتأخر في الرد، نسبة كبيرة بتسيب الموقع. يعني الأداء مش تحسين تجميلي في الآخر، هو جزء من إن الموقع يتستخدم أصلًا.",
+    "quotes": [
+     "The longer it takes for a site to respond, the more users will abandon the site."
+    ]
+   },
+   {
+    "heading": "الأرقام اللي بتتكرر في كل مقالة أداء",
+    "body": "مفيش قاعدة قاطعة بتقول إمتى الصفحة بطيئة، بس فيه أرقام إرشادية بتتكرر: ثانية إن المحتوى باين إنه جاي، 50ms للـ idle، 16.7ms للحركة، و من 50 لـ 200ms للرد على إدخال المستخدم. الأرقام دي إرشادات مش حدود مقدسة، و المصدر بيقولها كده.",
+    "quotes": [
+     "There are no clear set rules as to what constitutes a slow pace when loading pages, but there are specific guidelines for indicating content will load (1 second), idling (50ms), animating (16.7ms) and responding to user input (50 to 200ms)."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الموقع بتاعك على موبايل و شبكة 3G من الـ DevTools Network throttling، و قيس وقتين: أول محتوى بيبان، و وقت ما الصفحة بقت interactive. اكتب الرقمين في notes المحطة، و قول أنهي واحد فيهم كان أسوأ و ليه.",
+  "passCheck": [
+   "الاقتباس التلاتة موجودين في صفحة المصدر زي ما هما",
+   "الفرق بين القياس الموضوعي و إحساس المستخدم مكتوب بكلامك",
+   "الرقمين اللي قستهم مسجلين في notes المحطة"
+  ]
+ },
+ {
   "key": "web/10/0/6",
   "trackSlug": "web",
   "phaseOrder": 10,

@@ -11,7 +11,8 @@ async function main() {
   // map explicitly: part files may carry runner evidence (executedWith/executedAt) the DB does not store
   await db.lesson.createMany({ data: lessons.map((l: any) => ({
     key: l.key, trackSlug: l.trackSlug, phaseOrder: l.phaseOrder, topic: l.topic, sourceSlug: l.sourceSlug ?? '',
-    lang: l.lang ?? 'php', explanation: l.explanation, code: l.code, expected: l.expected, exercise: l.exercise,
+    lang: l.lang ?? 'php', explanation: l.explanation ?? '', code: l.code ?? '', expected: l.expected ?? '',
+    sections: JSON.stringify(l.sections ?? []), exercise: l.exercise,
     passCheck: JSON.stringify(l.passCheck), estMinutes: l.estMinutes, status: l.status ?? 'published',
     checkedAt: new Date(l.checkedAt) })) })
   const questions = read('questions.json')

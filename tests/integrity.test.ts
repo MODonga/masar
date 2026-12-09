@@ -65,7 +65,14 @@ describe('content integrity', () => {
   it('every lesson carries a recorded output, a real exercise and two pass criteria', () => {
     const bad: string[] = []
     for (const l of lessons) {
-      if (!l.expected) bad.push('empty expected: ' + l.key)
+      // A reading lesson is a different promise: it cites a page instead of running code, so it has
+      // no recorded output and must instead carry quoted sections the verifier can find on the page.
+      if (l.lang === 'reading') {
+        const sections = l.sections ?? []
+        if (sections.length < 2) bad.push('reading lesson with < 2 sections: ' + l.key)
+        if (sections.some((s: any) => !s.quotes?.length)) bad.push('reading section without a quote: ' + l.key)
+        if (l.code || l.expected) bad.push('reading lesson carries code or output: ' + l.key)
+      } else if (!l.expected) bad.push('empty expected: ' + l.key)
       if (!(l.exercise ?? '').trim()) bad.push('empty exercise: ' + l.key)
       if (!Array.isArray(l.passCheck) || l.passCheck.length < 2) bad.push('passCheck < 2: ' + l.key)
       if (!(l.estMinutes > 0)) bad.push('estMinutes: ' + l.key)

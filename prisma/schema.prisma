@@ -182,9 +182,11 @@ model Lesson {
   topic       String
   sourceSlug  String
   lang        String   @default("php")
-  explanation String
-  code        String
-  expected    String
+  explanation String   @default("")
+  code        String   @default("")
+  expected    String   @default("")
+  // Reading lessons teach a cited page instead of running code: [{heading, body, quotes[]}].
+  sections    String   @default("[]")
   exercise    String
   passCheck   String
   estMinutes  Int

@@ -13,6 +13,9 @@ if (!file) { console.error('usage: node verify_part.mjs parts/<name>.json [--wri
 // language, which is what the CI matrix does.
 const runOnly = process.argv.includes('--run-only')
 const langArg = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : null
+// Reading lessons cite a page instead of running code, so the leg needs the registry the slugs point
+// into. --run-only reads content/lessons.json, which has no registry, so it is passed explicitly.
+const sourcesArg = process.argv.includes('--sources') ? process.argv[process.argv.indexOf('--sources') + 1] : null
 const raw = JSON.parse(fs.readFileSync(file, 'utf8'))
 const part = runOnly ? { lessons: Array.isArray(raw) ? raw : (raw.lessons ?? []) } : raw
 let lessons = part.lessons ?? []
@@ -82,9 +85,23 @@ for (const l of lessons) {
     }
     if (l.nextRead === 'header' && !l.nextHeader) fail('lesson ' + l.key, 'nextRead header needs nextHeader')
   }
-  if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'next', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, next, python, bash, csharp, redis or mongo')
-  if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
-  if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
+  if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'next', 'python', 'bash', 'csharp', 'redis', 'mongo', 'reading'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, next, python, bash, csharp, redis, mongo or reading')
+  if (l.lang === 'reading') {
+    // A reading lesson teaches a page, not an API. It carries no code and no recorded output, and the
+    // schema refuses both so it can never be counted as a runnable lesson that passed.
+    if (l.code) fail('lesson ' + l.key, 'a reading lesson carries no code')
+    if (l.expected) fail('lesson ' + l.key, 'a reading lesson carries no expected output')
+    if (!Array.isArray(l.sections) || l.sections.length < 2) fail('lesson ' + l.key, 'a reading lesson needs at least 2 sections')
+    for (const [i, sec] of (l.sections ?? []).entries()) {
+      if (!sec.heading || String(sec.heading).trim().length < 3) fail('lesson ' + l.key, 'section ' + i + ' needs a heading')
+      if (!sec.body || String(sec.body).trim().length < 40) fail('lesson ' + l.key, 'section ' + i + ' body is too short to teach anything')
+      if (!Array.isArray(sec.quotes) || !sec.quotes.length) fail('lesson ' + l.key, 'section ' + i + ' needs at least one quote from the source')
+    }
+  }
+  if (l.lang !== 'reading') {
+    if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
+    if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
+  }
   if (!l.exercise || l.exercise.length < 20) fail('lesson ' + l.key, 'exercise too short')
   if (!Array.isArray(l.passCheck) || l.passCheck.length < 2) fail('lesson ' + l.key, 'passCheck needs 2 items')
   if (!(l.estMinutes > 0)) fail('lesson ' + l.key, 'estMinutes must be > 0')
@@ -519,6 +536,47 @@ if (engineSkipped.length) console.log('\n' + engineSkipped.length + ' lessons ne
 const drafts = lessons.filter(l => l.status === 'draft')
 if (drafts.length) console.log('\n' + drafts.length + ' drafts skipped: not re-runnable here (' + drafts.map(l => l.key).join(', ') + ')')
 const engineLessons = lessons.filter(l => ['redis', 'mongo'].includes(l.lang) && l.status === 'published')
+
+// ---------- reading lessons: the page is the evidence, so the page is what gets checked ----------
+const readingLessons = lessons.filter(l => l.lang === 'reading')
+if (readingLessons.length) {
+  const registry = new Map()
+  for (const s of (sourcesArg ? JSON.parse(fs.readFileSync(sourcesArg, 'utf8')) : (part.sources ?? []))) registry.set(s.slug, s)
+  if (!registry.size) {
+    fail('reading', readingLessons.length + ' reading lesson(s) but no source registry: pass --sources content/sources.json')
+  } else {
+    const plain = html => html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+      .replace(/\s+/g, ' ').trim()
+    for (const l of readingLessons) {
+      const src = registry.get(l.sourceSlug)
+      if (!src) { fail('reading ' + l.key, 'sourceSlug ' + l.sourceSlug + ' is not in the registry'); continue }
+      let page = ''
+      try {
+        const res = await fetch(src.url, { headers: { 'user-agent': 'masar-verify/1.0 (+lesson check)' } })
+        if (res.status !== 200) { fail('reading ' + l.key, 'source returned ' + res.status + ': ' + src.url); continue }
+        page = plain(await res.text())
+      } catch (e) {
+        fail('reading ' + l.key, 'could not fetch ' + src.url + ': ' + String(e.message).slice(0, 120))
+        continue
+      }
+      // Every quoted phrase has to be on the page as it is served right now. A quote that is not
+      // there means the lesson is citing something the source does not say, or the source changed
+      // under it; either way the lesson is not evidence and it fails rather than passing quietly.
+      const missing = []
+      for (const sec of l.sections) for (const q of sec.quotes) {
+        if (!page.includes(String(q).replace(/\s+/g, ' ').trim())) missing.push(String(q).slice(0, 70))
+      }
+      if (missing.length) fail('reading ' + l.key, missing.length + ' quote(s) not on ' + src.url + ': ' + missing.slice(0, 2).join(' | '))
+      else console.log('ok reading', l.key, '(' + l.sections.reduce((n, s) => n + s.quotes.length, 0) + ' quotes on the page)')
+    }
+  }
+}
+
 for (const l of engineLessons) console.log('engine', l.key, '(' + l.lang + ') -> needs a live server: run scripts/verify-engines.mjs in the repo')
 // --write persists the captured output, in a part file and in a plain lessons array alike, so a
 // recorded expected is never held only in memory.
