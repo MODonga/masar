@@ -26685,6 +26685,141 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده flex: 1؟",
+  "options": [
+   "نصيب العنصر من المساحة الفاضية",
+   "لون العنصر",
+   "ارتفاع السطر",
+   "ترتيب العناصر"
+  ],
+  "correctIndex": 0,
+  "why": "المرونة بتقسم الباقي.",
+  "lessonKey": "desktop/3/0/4",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بتتحسب gap؟",
+  "options": [
+   "بين العناصر بس",
+   "على الأطراف كمان",
+   "جوه الحشو",
+   "خارج الحاوية"
+  ],
+  "correctIndex": 0,
+  "why": "المسافة داخلية بين الأبناء.",
+  "lessonKey": "desktop/3/0/4",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/4#q2"
+ },
+ {
+  "id": "desktop/3/0/4#q3",
+  "lessonKey": "desktop/3/0/4",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "same line true\na width 100\nb width 360\ngap 20",
+   "same line true\na width 100\nb width 360\ngap 0",
+   "same line false\na width 100\nb width 360\ngap 20",
+   "same line true\na width 100\nb width 400\ngap 20"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى 1fr؟",
+  "options": [
+   "نسبة من المساحة المتاحة",
+   "بكسل ثابت",
+   "نسبة من ارتفاع الصف",
+   "وحدة زمنية"
+  ],
+  "correctIndex": 0,
+  "why": "fr نسبة من الباقي.",
+  "lessonKey": "desktop/3/0/5",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للعنصر الزيادة؟",
+  "options": [
+   "بينزل صف جديد",
+   "بيتشال",
+   "بيتصغر",
+   "بيختفي"
+  ],
+  "correctIndex": 0,
+  "why": "الشبكة بتولّد صفوف تلقائي.",
+  "lessonKey": "desktop/3/0/5",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/5#q2"
+ },
+ {
+  "id": "desktop/3/0/5#q3",
+  "lessonKey": "desktop/3/0/5",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "206.667px 413.333px\nfirst 206.667\ngap 10\nwrapped true",
+   "210px 420px\nfirst 210\ngap 10\nwrapped true",
+   "206.656px 413.344px\nfirst 206.65625\ngap 10\nwrapped true",
+   "206.667px 413.333px\nfirst 206.667\ngap 10\nwrapped false"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر absolute على المسار؟",
+  "options": [
+   "بيتشال من مسار الصفحة",
+   "بياخد مساحة كاملة",
+   "بيتحول لصف",
+   "بيوقف الصفحة"
+  ],
+  "correctIndex": 0,
+  "why": "مش بيأثر على اللي بعده.",
+  "lessonKey": "desktop/3/0/6",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "من فين بتتحسب إحداثيات absolute؟",
+  "options": [
+   "أقرب أب عنده position",
+   "أول عنصر في الصفحة",
+   "حدود الشاشة دايماً",
+   "آخر عنصر"
+  ],
+  "correctIndex": 0,
+  "why": "الأب المحدد هو المرجع.",
+  "lessonKey": "desktop/3/0/6",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/6#q2"
+ },
+ {
+  "id": "desktop/3/0/6#q3",
+  "lessonKey": "desktop/3/0/6",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "abs top 0\nabs right 10\nflow top 0\nz 2",
+   "abs top 10\nabs right 0\nflow top 0\nz 2",
+   "abs top 10\nabs right 10\nflow top 0\nz 2",
+   "abs top 10\nabs right 10\nflow top 50\nz 2"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "desktop/3/0/7",
   "kind": "concept",
   "prompt": "إمتى الـ media query بتتطبق؟",
@@ -40590,6 +40725,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إمتى بتتعرف القناة؟",
+  "options": [
+   "أول مرة بس",
+   "كل تشغيل",
+   "عند كل إشعار",
+   "عند الإغلاق"
+  ],
+  "correctIndex": 0,
+  "why": "التعريف مرة واحدة.",
+  "lessonKey": "mobile/11/0/4",
+  "phaseKey": "mobile/11",
+  "id": "mobile/11/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الإشعار بيظهر؟",
+  "options": [
+   "صلاحية ممنوحة و قناة شغالة",
+   "الصلاحية بس",
+   "القناة بس",
+   "مفيش شرط"
+  ],
+  "correctIndex": 0,
+  "why": "الشرطين مع بعض.",
+  "lessonKey": "mobile/11/0/4",
+  "phaseKey": "mobile/11",
+  "id": "mobile/11/0/4#q2"
+ },
+ {
+  "id": "mobile/11/0/4#q3",
+  "lessonKey": "mobile/11/0/4",
+  "phaseKey": "mobile/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\nlow\ndefault,chat\ntrue false false",
+   "3\nhigh\ndefault,default,chat\ntrue false false",
+   "2\nhigh\ndefault,chat\ntrue true false",
+   "2\nhigh\ndefault,chat\ntrue false false"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/11/0/5",
   "kind": "concept",
   "prompt": "مين بيعرض الإشعار لما التطبيق في الخلفية؟",
@@ -40812,6 +40992,51 @@
    "{\"versionName\":\"1.4.3\",\"versionCode\":42}\n{\"versionName\":\"1.4.2\",\"versionCode\":42}"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه الطرح على مراحل؟",
+  "options": [
+   "يحدد أثر المشكلة على عدد صغير",
+   "يزود التحميلات",
+   "يقلل الحجم",
+   "يلغي المراجعة"
+  ],
+  "correctIndex": 0,
+  "why": "التوسع التدريجي بيحمي.",
+  "lessonKey": "mobile/12/0/5",
+  "phaseKey": "mobile/12",
+  "id": "mobile/12/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيوقف الطرح؟",
+  "options": [
+   "تجاوز حد الأعطال",
+   "عدد التحميلات",
+   "حجم الحزمة",
+   "اسم الإصدار"
+  ],
+  "correctIndex": 0,
+  "why": "معدل الأعطال هو الإشارة.",
+  "lessonKey": "mobile/12/0/5",
+  "phaseKey": "mobile/12",
+  "id": "mobile/12/0/5#q2"
+ },
+ {
+  "id": "mobile/12/0/5#q3",
+  "lessonKey": "mobile/12/0/5",
+  "phaseKey": "mobile/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "50000,200000,1000000\n1000000\ntrue false",
+   "50000,200000,1000000\n1050000\ntrue false",
+   "50000,150000,250000\n1000000\ntrue false",
+   "50000,200000,1000000\n1000000\ntrue true"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -41355,6 +41580,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه شكل بيانات الـ SectionList؟",
+  "options": [
+   "أقسام كل واحد عنوان و بيانات",
+   "قائمة مسطحة",
+   "كائن واحد",
+   "نص واحد"
+  ],
+  "correctIndex": 0,
+  "why": "الأقسام بتحمل العناوين.",
+  "lessonKey": "mobile/2/0/5",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه ترتيب الأقسام؟",
+  "options": [
+   "بحسب أول ظهور",
+   "أبجدي دايماً",
+   "عشوائي",
+   "بحسب الطول"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب بيتبع البيانات.",
+  "lessonKey": "mobile/2/0/5",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/5#q2"
+ },
+ {
+  "id": "mobile/2/0/5#q3",
+  "lessonKey": "mobile/2/0/5",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "4\nVeg:AC\nFruit:BD\n4",
+   "2\nVeg:AC\nFruit:BD\n4",
+   "2\nVeg:AC\nFruit:BD\n2",
+   "2\nFruit:BD\nVeg:AC\n4"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/2/0/7",
   "kind": "concept",
   "prompt": "في مصفوفة styles، مين اللي بيكسب لو نفس الخاصية موجودة في أكتر من عنصر؟",
@@ -41397,6 +41667,51 @@
    "{\"padding\":8}"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "من إيه بتتحسب النسبة المئوية؟",
+  "options": [
+   "من العنصر الأب",
+   "من الشاشة دايماً",
+   "من حجم الخط",
+   "من الهامش"
+  ],
+  "correctIndex": 0,
+  "why": "الأب هو المرجع.",
+  "lessonKey": "mobile/2/0/8",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه علاقة العرض بالارتفاع؟",
+  "options": [
+   "مستقلين إلا لو حسبتهم",
+   "ثابتة دايماً",
+   "عكسية",
+   "مفيش عرض"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش ربط تلقائي.",
+  "lessonKey": "mobile/2/0/8",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/8#q2"
+ },
+ {
+  "id": "mobile/2/0/8#q3",
+  "lessonKey": "mobile/2/0/8",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "180 160\n1.125\n90 80\nfalse",
+   "180 160\n1.125\n90 80\ntrue",
+   "180 160\n0.889\n90 80\nfalse",
+   "180 160\n1.125\n180 160\nfalse"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -42796,6 +43111,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "إيه اللي بيجمعه الـ FormData؟",
+  "options": [
+   "حقول و ملفات في جسم واحد",
+   "ملفات بس",
+   "نصوص بس",
+   "ترويسات بس"
+  ],
+  "correctIndex": 0,
+  "why": "الجسم بيحمل الكل.",
+  "lessonKey": "mobile/5/0/8",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي الملف بيتحدد في الـ FormData؟",
+  "options": [
+   "كـ Blob مع اسم",
+   "كنص عادي",
+   "كمسار محلي",
+   "كرقم"
+  ],
+  "correctIndex": 0,
+  "why": "الملف بيتغلف كـ Blob.",
+  "lessonKey": "mobile/5/0/8",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/8#q2"
+ },
+ {
+  "id": "mobile/5/0/8#q3",
+  "lessonKey": "mobile/5/0/8",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "title:avatar|file:a.png\ntrue\nstring",
+   "title:avatar|file:3\ntrue\nstring",
+   "title:avatar|file:3\nfalse\nstring",
+   "title:avatar\ntrue\nobject"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إيه اللي بيميز الاتصال المفتوح؟",
   "options": [
    "رسائل متتابعة في نفس الاتصال",
@@ -42837,6 +43197,51 @@
    "1,2,3\n3\n1,2,3"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بيتخزن السر؟",
+  "options": [
+   "مخزن مشفر",
+   "نظام الملفات العادي",
+   "قاعدة بيانات مفتوحة",
+   "السجل"
+  ],
+  "correctIndex": 0,
+  "why": "السر محتاج تشفير.",
+  "lessonKey": "mobile/6/0/0",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بتتخزن البيانات المهيكلة؟",
+  "options": [
+   "قاعدة بيانات",
+   "مخزن مشفر",
+   "ملف نصي",
+   "السجل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفوف محتاجة استعلام.",
+  "lessonKey": "mobile/6/0/0",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/0#q2"
+ },
+ {
+  "id": "mobile/6/0/0#q3",
+  "lessonKey": "mobile/6/0/0",
+  "phaseKey": "mobile/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "securestore,sqlite,filesystem\n1\nsqlite",
+   "securestore,sqlite,filesystem\n2\nsqlite",
+   "sqlite,sqlite,filesystem\n1\nsqlite",
+   "securestore,sqlite,filesystem\n1\nfilesystem"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -43290,6 +43695,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتبعت للسيرفر بدل السر؟",
+  "options": [
+   "تحدي مشتق من السر",
+   "السر نفسه",
+   "كلمة المرور",
+   "التوكن"
+  ],
+  "correctIndex": 0,
+  "why": "الاشتقاق بيحمي السر.",
+  "lessonKey": "mobile/7/0/0",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيثبت إن السر صح؟",
+  "options": [
+   "نفس الاشتقاق بيرجع نفس التحدي",
+   "طول السر",
+   "عدد الحروف",
+   "نوع الجهاز"
+  ],
+  "correctIndex": 0,
+  "why": "الاشتقاق حتمي.",
+  "lessonKey": "mobile/7/0/0",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/0#q2"
+ },
+ {
+  "id": "mobile/7/0/0#q3",
+  "lessonKey": "mobile/7/0/0",
+  "phaseKey": "mobile/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "44\nfalse\ntrue\nfalse",
+   "43\nfalse\ntrue\nfalse",
+   "43\ntrue\ntrue\nfalse",
+   "43\nfalse\ntrue\ntrue"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/7/0/1",
   "kind": "concept",
   "prompt": "إيه اللي بيحمي الـ JWT payload؟",
@@ -43377,6 +43827,51 @@
    "ok ok ok locked\nok\n1"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتخزن بدل الـ PIN؟",
+  "options": [
+   "بصمة مشتقة بملح",
+   "النص الأصلي",
+   "طول الرقم",
+   "اسم المستخدم"
+  ],
+  "correctIndex": 0,
+  "why": "الاشتقاق بيمنع الاسترجاع.",
+  "lessonKey": "mobile/7/0/11",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه المقارنة ثابتة الزمن؟",
+  "options": [
+   "عشان الوقت ما يدلش على الحروف الصح",
+   "عشان السرعة",
+   "عشان الحجم",
+   "عشان الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "الوقت بيسرب معلومة.",
+  "lessonKey": "mobile/7/0/11",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/11#q2"
+ },
+ {
+  "id": "mobile/7/0/11#q3",
+  "lessonKey": "mobile/7/0/11",
+  "phaseKey": "mobile/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "16\ntrue\nfalse\ntrue",
+   "32\ntrue\nfalse\ntrue",
+   "32\ntrue\ntrue\ntrue",
+   "32\nfalse\nfalse\ntrue"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -43515,6 +44010,141 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتقارن بالقائمة المسموحة؟",
+  "options": [
+   "المضيف بعد التحليل",
+   "النص الكامل للرابط",
+   "اسم التطبيق",
+   "المسار"
+  ],
+  "correctIndex": 0,
+  "why": "المضيف هو الهوية.",
+  "lessonKey": "mobile/7/0/5",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر @ في الرابط؟",
+  "options": [
+   "بيدخل بيانات مستخدم مش مضيف",
+   "بيغير البروتوكول",
+   "بيوقف التحليل",
+   "بيضيف مسار"
+  ],
+  "correctIndex": 0,
+  "why": "المضيف هو اللي بعد @.",
+  "lessonKey": "mobile/7/0/5",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/5#q2"
+ },
+ {
+  "id": "mobile/7/0/5#q3",
+  "lessonKey": "mobile/7/0/5",
+  "phaseKey": "mobile/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "allow\nblock evil.com\nallow\ninvalid",
+   "allow\nblock evil.com\nblock app.example.com\ninvalid",
+   "allow\nblock evil.com\nblock evil.com\ninvalid",
+   "allow\nallow\nblock evil.com\ninvalid"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه المفتاح السري ما ينفعش في الحزمة؟",
+  "options": [
+   "الحزمة بتتفك و بتتقرا",
+   "بتبطأ التطبيق",
+   "بتكبر الحجم",
+   "بتلغي الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش سر جوه ملف العميل.",
+  "lessonKey": "mobile/7/0/6",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنكتشف السر قبل النشر؟",
+  "options": [
+   "بندور على بادئات معروفة",
+   "بنعد الحقول",
+   "بنقيس الحجم",
+   "بنطبع الحزمة"
+  ],
+  "correctIndex": 0,
+  "why": "البادئة بتدل على النوع.",
+  "lessonKey": "mobile/7/0/6",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/6#q2"
+ },
+ {
+  "id": "mobile/7/0/6#q3",
+  "lessonKey": "mobile/7/0/6",
+  "phaseKey": "mobile/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\nstripeSecret,publicKey\n4",
+   "1\npublicKey\n4",
+   "1\nstripeSecret\n3",
+   "1\nstripeSecret\n4"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتنقح في السجل؟",
+  "options": [
+   "قيم الحقول الحساسة",
+   "كل الحقول",
+   "أسماء الحقول",
+   "عدد الأسطر"
+  ],
+  "correctIndex": 0,
+  "why": "القيم هي الخطر.",
+  "lessonKey": "mobile/7/0/7",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه التنقيح قبل الكتابة؟",
+  "options": [
+   "عشان السجل بيتقرا بعدين",
+   "عشان السرعة",
+   "عشان الحجم",
+   "عشان الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "المكتوب بيفضل.",
+  "lessonKey": "mobile/7/0/7",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/7#q2"
+ },
+ {
+  "id": "mobile/7/0/7#q3",
+  "lessonKey": "mobile/7/0/7",
+  "phaseKey": "mobile/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "{\"user\":\"mona\",\"token\":\"abc\",\"password\":\"p1\"}\n0\nfalse",
+   "{\"user\":\"mona\",\"token\":\"***\",\"password\":\"p1\"}\n1\nfalse",
+   "{\"user\":\"***\",\"token\":\"***\",\"password\":\"***\"}\n3\nfalse",
+   "{\"user\":\"mona\",\"token\":\"***\",\"password\":\"***\"}\n2\nfalse"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/7/0/8",
   "kind": "concept",
   "prompt": "إيه الفرق بين logout محلي و إلغاء التوكن؟",
@@ -43647,6 +44277,51 @@
    "3\n118\n90"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيبطأ أول إطار؟",
+  "options": [
+   "حجم الكود المحمّل",
+   "عدد الألوان",
+   "عدد الملفات النصية",
+   "اسم الحزمة"
+  ],
+  "correctIndex": 0,
+  "why": "القراءة و الترجمة بتاخد وقت.",
+  "lessonKey": "mobile/8/0/12",
+  "phaseKey": "mobile/8",
+  "id": "mobile/8/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة ميزانية الحجم؟",
+  "options": [
+   "بتحول الحجم لقرار",
+   "بتسرع الشبكة",
+   "بتقلل الذاكرة",
+   "بتطبع التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "الميزانية بتفرض حدا.",
+  "lessonKey": "mobile/8/0/12",
+  "phaseKey": "mobile/8",
+  "id": "mobile/8/0/12#q2"
+ },
+ {
+  "id": "mobile/8/0/12#q3",
+  "lessonKey": "mobile/8/0/12",
+  "phaseKey": "mobile/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "400\nfalse\ncore,charts\nfalse",
+   "400\ntrue\ncore,charts\ntrue",
+   "400\ntrue\ncharts\ntrue",
+   "360\ntrue\ncore,charts\nfalse"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -43962,6 +44637,51 @@
    "granted\nundetermined\ngranted"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الحالة بتتغير؟",
+  "options": [
+   "على انتقال معروف",
+   "مع كل نداء",
+   "كل دقيقة",
+   "عند الطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "الانتقالات محددة.",
+  "lessonKey": "mobile/9/0/3",
+  "phaseKey": "mobile/9",
+  "id": "mobile/9/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر الطلب بعد الرفض؟",
+  "options": [
+   "بيفضل مرفوض",
+   "بيرجع asking",
+   "بيوافق تلقائي",
+   "بيوقف التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "الرفض بيقفل المسار.",
+  "lessonKey": "mobile/9/0/3",
+  "phaseKey": "mobile/9",
+  "id": "mobile/9/0/3#q2"
+ },
+ {
+  "id": "mobile/9/0/3#q3",
+  "lessonKey": "mobile/9/0/3",
+  "phaseKey": "mobile/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "asking,denied,asking,denied\ntrue\ngranted",
+   "asking,denied,denied,denied\nfalse\ngranted",
+   "asking,denied,denied,denied\ntrue\ngranted",
+   "asking,denied,denied,granted\ntrue\ngranted"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -64705,51 +65425,6 @@
    "block block",
    "flex 16px",
    "flex 8px\nblock block"
-  ],
-  "correctIndex": 3,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "ui-design/3/0/4#q1",
-  "lessonKey": "ui-design/3/0/4",
-  "phaseKey": "ui-design/3",
-  "kind": "concept",
-  "prompt": "الـ container query بتقيس إيه؟",
-  "options": [
-   "عرض الشاشة",
-   "عرض الحاوية",
-   "ارتفاع الشاشة",
-   "حجم الخط"
-  ],
-  "correctIndex": 1,
-  "why": "ده الفرق عن media query."
- },
- {
-  "id": "ui-design/3/0/4#q2",
-  "lessonKey": "ui-design/3/0/4",
-  "phaseKey": "ui-design/3",
-  "kind": "concept",
-  "prompt": "ليه ده مفيد للـ components؟",
-  "options": [
-   "بيقلل حجم الـ CSS",
-   "بيشتغل في المتصفحات القديمة",
-   "الـ component بيتكيّف حسب مكانه",
-   "بيغني عن الـ flexbox"
-  ],
-  "correctIndex": 2,
-  "why": "ده الهدف."
- },
- {
-  "id": "ui-design/3/0/4#q3",
-  "lessonKey": "ui-design/3/0/4",
-  "phaseKey": "ui-design/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "card (min-width: 400px)",
-   "(min-width: 400px)",
-   "panel (min-width: 400px)",
-   "card (min-width: 400px)\n.inner 16px"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

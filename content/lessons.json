@@ -11716,6 +11716,81 @@
   "expected": "334\n300\n300\n"
  },
  {
+  "lang": "browser",
+  "sourceSlug": "mdn-flexbox",
+  "explanation": "الـ flex container بيوزع المساحة الفاضية على الأبناء، و flex: 1 بياخد الباقي بعد العناصر الثابتة.\nالـ gap مسافة بين العناصر بس، مش بتتحسب على الأطراف، و align-items بيضبط المحور التاني.",
+  "code": "<!doctype html>\n<html>\n  <head>\n    <style>\n      .row { display: flex; gap: 20px; width: 600px; height: 100px;\n             align-items: center; justify-content: space-between }\n      .row div { height: 40px; background: #ddd }\n    </style>\n  </head>\n  <body>\n    <div class=\"row\">\n      <div id=\"a\" style=\"width: 100px\"></div>\n      <div id=\"b\" style=\"flex: 1\"></div>\n      <div id=\"c\" style=\"width: 100px\"></div>\n    </div>\n    <script>\n      const r = (id) => document.getElementById(id).getBoundingClientRect()\n      console.log('same line', r('a').top === r('c').top)\n      console.log('a width', r('a').width)\n      console.log('b width', r('b').width)\n      console.log('gap', r('b').left - r('a').right)\n    </script>\n  </body>\n</html>",
+  "exercise": "غيّر gap لـ 0 و اطبع عرض b.",
+  "passCheck": [
+   "flex: 1 بياخد المساحة الفاضية",
+   "gap مش بتتحسب على الأطراف",
+   "align-items بتضبط المحور التاني"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "same line true\na width 100\nb width 360\ngap 0",
+   "same line false\na width 100\nb width 360\ngap 20",
+   "same line true\na width 100\nb width 400\ngap 20"
+  ],
+  "expected": "same line true\na width 100\nb width 360\ngap 20\n",
+  "key": "desktop/3/0/4",
+  "topic": "Flexbox Layout",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "browser",
+  "sourceSlug": "mdn-grid",
+  "explanation": "الـ grid بيقسم العرض المتاح على الأعمدة بعد ما يشيل المسافات، فالفرق بين fr و px هو إن fr نسبة من الباقي.\nالعنصر اللي مالوش مكان بيكمل في الصف اللي بعده، فالشبكة بتمدد نفسها.",
+  "code": "<!doctype html>\n<html>\n  <head>\n    <style>\n      .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 10px;\n              width: 630px }\n      .grid div { height: 20px; background: #eee }\n    </style>\n  </head>\n  <body>\n    <div class=\"grid\">\n      <div id=\"g1\"></div><div id=\"g2\"></div><div id=\"g3\"></div>\n    </div>\n    <script>\n      const g = (id) => document.getElementById(id).getBoundingClientRect()\n      const cols = getComputedStyle(document.querySelector('.grid'))\n      console.log(cols.gridTemplateColumns)\n      console.log('first', g('g1').width)\n      console.log('gap', g('g2').left - g('g1').right)\n      console.log('wrapped', g('g3').top > g('g1').top)\n    </script>\n  </body>\n</html>",
+  "exercise": "غيّر gap لـ 0 و اطبع عرض العمود الأول.",
+  "passCheck": [
+   "العمودين بياخدوا المساحة بعد المسافة",
+   "1fr و 2fr نسبة من الباقي",
+   "العنصر التالت بينزل صف جديد"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "206.667px 413.333px\nfirst 206.667\ngap 10\nwrapped true",
+   "210px 420px\nfirst 210\ngap 10\nwrapped true",
+   "206.667px 413.333px\nfirst 206.667\ngap 10\nwrapped false"
+  ],
+  "expected": "206.656px 413.344px\nfirst 206.65625\ngap 10\nwrapped true\n",
+  "key": "desktop/3/0/5",
+  "topic": "CSS Grid Layout",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "browser",
+  "sourceSlug": "mdn-positioned",
+  "explanation": "العنصر بـ position: absolute بيتشال من مسار الصفحة، فمش بياخد مساحة و لا بيحرك اللي بعده.\nإحداثياته بتتحسب من أقرب أب عنده position، و z-index بيحكم اللي فوق اللي في التراكب.",
+  "code": "<!doctype html>\n<html>\n  <head>\n    <style>\n      .wrap { position: relative; width: 300px; height: 200px;\n              background: #eee }\n      .abs { position: absolute; width: 50px; height: 50px;\n             background: #333 }\n    </style>\n  </head>\n  <body>\n    <div class=\"wrap\">\n      <div id=\"one\" class=\"abs\" style=\"left: 0; z-index: 1\"></div>\n      <div id=\"two\" class=\"abs\" style=\"top: 10px; right: 10px;\n           z-index: 2\"></div>\n      <div id=\"flow\" style=\"height: 10px; background: #999\"></div>\n    </div>\n    <script>\n      const w = document.querySelector('.wrap').getBoundingClientRect()\n      const t = document.getElementById('two').getBoundingClientRect()\n      const f = document.getElementById('flow').getBoundingClientRect()\n      console.log('abs top', t.top - w.top)\n      console.log('abs right', w.right - t.right)\n      console.log('flow top', f.top - w.top)\n      console.log('z', getComputedStyle(document.getElementById('two')).zIndex)\n    </script>\n  </body>\n</html>",
+  "exercise": "شيل position: relative من .wrap و اطبع abs top.",
+  "passCheck": [
+   "absolute بيتشال من مسار الصفحة",
+   "الإحداثيات من أقرب أب positioned",
+   "z-index بيحكم التراكب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "abs top 0\nabs right 10\nflow top 0\nz 2",
+   "abs top 10\nabs right 0\nflow top 0\nz 2",
+   "abs top 10\nabs right 10\nflow top 50\nz 2"
+  ],
+  "expected": "abs top 10\nabs right 10\nflow top 0\nz 2\n",
+  "key": "desktop/3/0/6",
+  "topic": "Positioning & Stacking",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "desktop/3/0/7",
   "topic": "Media Queries & Breakpoints",
   "sourceSlug": "mdn-media-queries",
@@ -18609,6 +18684,31 @@
   "expected": "drop token | retry later\nfix server config\n"
  },
  {
+  "lang": "js",
+  "sourceSlug": "expo-notifications",
+  "explanation": "القناة بتتعرف مرة واحدة، فأول إعداد هو اللي بيفضل و التعديل بعد كده مش بيأثر.\nالإشعار بيظهر لو الصلاحية ممنوحة و القناة مش مطفية، فالشرطين لازم يتحققوا.",
+  "code": "const channels = new Map()\nconst ensure = (id, level) => {\n  if (!channels.has(id)) channels.set(id, { id, level })\n  return channels.get(id).level\n}\nensure('default', 'high')\nensure('default', 'low')\nensure('chat', 'high')\nconsole.log(channels.size)\nconsole.log(channels.get('default').level)\nconsole.log([...channels.keys()].join(','))\nconst allowed = (perm, level) => perm === 'granted' && level !== 'none'\nconsole.log(allowed('granted', 'high'), allowed('denied', 'high'),\n  allowed('granted', 'none'))",
+  "exercise": "شيل قناة chat و اطبع العدد.",
+  "passCheck": [
+   "القناة بتتعرف مرة واحدة",
+   "أول مستوى بيفضل",
+   "الصلاحية و القناة شرطين"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\nlow\ndefault,chat\ntrue false false",
+   "3\nhigh\ndefault,default,chat\ntrue false false",
+   "2\nhigh\ndefault,chat\ntrue true false"
+  ],
+  "expected": "2\nhigh\ndefault,chat\ntrue false false\n",
+  "key": "mobile/11/0/4",
+  "topic": "Notification Channels & Permissions",
+  "trackSlug": "mobile",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "mobile/11/0/5",
   "topic": "Handling Foreground vs Background",
   "sourceSlug": "expo-notifications",
@@ -18727,6 +18827,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "{\"versionName\":\"1.4.3\",\"versionCode\":42}\n{\"versionName\":\"1.4.2\",\"versionCode\":42}\n"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-signed-apk",
+  "explanation": "الطرح المرحلي بيوسع النسبة على مراحل، فلو المشكلة ظهرت بتوقف عند عدد صغير من المستخدمين.\nحد الأعطال هو اللي بيقرر الاستمرار، مش عدد التحميلات.",
+  "code": "const users = 1000000\nconst stages = [5, 20, 100]\nconst reach = (pct) => Math.round((pct / 100) * users)\nconsole.log(stages.map((p) => reach(p)).join(','))\nlet live = 0\nfor (const p of stages) live = reach(p)\nconsole.log(live)\nconst halted = (crashRate, limit) => crashRate > limit\nconsole.log(halted(0.02, 0.01), halted(0.005, 0.01))",
+  "exercise": "خلّي أول مرحلة 1% و اطبع عدد المستخدمين فيها.",
+  "passCheck": [
+   "كل مرحلة بتحسب من الإجمالي",
+   "المرحلة النهائية بتغطي الكل",
+   "حد الأعطال بيوقف الطرح"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "50000,200000,1000000\n1050000\ntrue false",
+   "50000,150000,250000\n1000000\ntrue false",
+   "50000,200000,1000000\n1000000\ntrue true"
+  ],
+  "expected": "50000,200000,1000000\n1000000\ntrue false\n",
+  "key": "mobile/12/0/5",
+  "topic": "Play Store Listing & Rollout",
+  "trackSlug": "mobile",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06"
  },
  {
   "key": "mobile/12/0/7",
@@ -19020,6 +19145,31 @@
   "expected": "[{\"length\":72,\"offset\":0,\"index\":0},{\"length\":72,\"offset\":288,\"index\":4}]\n4\n"
  },
  {
+  "lang": "js",
+  "sourceSlug": "rn-sectionlist",
+  "explanation": "الـ SectionList بياخد مصفوفة أقسام، كل قسم فيه عنوان و بياناته، بدل قائمة مسطحة.\nالتجميع بيحافظ على ترتيب الظهور، فالقسم الأول هو أول مجموعة ظهرت.",
+  "code": "const rows = [\n  { name: 'A', group: 'Veg' }, { name: 'B', group: 'Fruit' },\n  { name: 'C', group: 'Veg' }, { name: 'D', group: 'Fruit' }\n]\nconst sections = (list) => {\n  const map = new Map()\n  for (const r of list) {\n    if (!map.has(r.group)) map.set(r.group, [])\n    map.get(r.group).push(r.name)\n  }\n  return [...map.entries()].map(([title, data]) => ({ title, data }))\n}\nconst out = sections(rows)\nconsole.log(out.length)\nconsole.log(out[0].title + ':' + out[0].data.join(''))\nconsole.log(out[1].title + ':' + out[1].data.join(''))\nconsole.log(out.reduce((n, s) => n + s.data.length, 0))",
+  "exercise": "ضيف عنصر جديد لقسم Veg و اطبع طول القسم.",
+  "passCheck": [
+   "قسمين بس",
+   "الترتيب بحسب الظهور",
+   "مجموع العناصر 4"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "4\nVeg:AC\nFruit:BD\n4",
+   "2\nVeg:AC\nFruit:BD\n2",
+   "2\nFruit:BD\nVeg:AC\n4"
+  ],
+  "expected": "2\nVeg:AC\nFruit:BD\n4\n",
+  "key": "mobile/2/0/5",
+  "topic": "SectionList",
+  "trackSlug": "mobile",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "mobile/2/0/7",
   "topic": "Styling with StyleSheet",
   "sourceSlug": "rn-style",
@@ -19042,6 +19192,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "{\"padding\":8,\"color\":\"red\"}\n"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-height-and-width",
+  "explanation": "النسبة المئوية بتتحسب من الأب مش من الشاشة، فالعنصر جوه عنصر تاني بياخد نسبته منه.\nالعرض و الارتفاع مستقلين، فالنسبة بينهم مش ثابتة إلا لو حسبتها بنفسك.",
+  "code": "const size = (percent, parent) => Math.round((percent / 100) * parent)\nconst box = { width: 360, height: 640 }\nconst card = { width: size(50, box.width), height: size(25, box.height) }\nconsole.log(card.width, card.height)\nconsole.log(card.width / card.height)\nconst half = { width: size(50, card.width), height: size(50, card.height) }\nconsole.log(half.width, half.height)\nconsole.log(card.width + half.width === box.width)",
+  "exercise": "خلّي العرض 100% و اطبع العرض.",
+  "passCheck": [
+   "النسبة بتتحسب من الأب",
+   "العرض و الارتفاع مستقلين",
+   "الحساب بيرجع لنفس الأب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "180 160\n1.125\n90 80\ntrue",
+   "180 160\n0.889\n90 80\nfalse",
+   "180 160\n1.125\n180 160\nfalse"
+  ],
+  "expected": "180 160\n1.125\n90 80\nfalse\n",
+  "key": "mobile/2/0/8",
+  "topic": "Height and Width",
+  "trackSlug": "mobile",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06"
  },
  {
   "key": "mobile/3/0/11",
@@ -19803,6 +19978,31 @@
  {
   "lang": "js",
   "sourceSlug": "rn-network",
+  "explanation": "الـ FormData بيجمع الحقول و الملفات في جسم واحد، و السيرفر بيقرا كل جزء باسمه.\nالملف بيتبعت كـ Blob مع اسم، و الحقل النصي بيفضل نص، فالفصل بيبان في النوع.",
+  "code": "const form = new FormData()\nform.append('title', 'avatar')\nform.append('file', new Blob(['abc'], { type: 'image/png' }), 'a.png')\nconst parts = []\nfor (const [k, v] of form.entries()) {\n  parts.push(k + ':' + (typeof v === 'string' ? v : v.size))\n}\nconsole.log(parts.join('|'))\nconsole.log(form.has('file'))\nconsole.log(typeof form.get('title'))",
+  "exercise": "زوّد حقل وصف نصي و اطبع عدد الأجزاء.",
+  "passCheck": [
+   "الحقول و الملفات في جسم واحد",
+   "الملف بيتقرا بحجمه",
+   "الحقل النصي بيفضل نص"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "title:avatar|file:a.png\ntrue\nstring",
+   "title:avatar|file:3\nfalse\nstring",
+   "title:avatar\ntrue\nobject"
+  ],
+  "expected": "title:avatar|file:3\ntrue\nstring\n",
+  "key": "mobile/5/0/8",
+  "topic": "File Upload with FormData",
+  "trackSlug": "mobile",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-network",
   "explanation": "الاتصال المفتوح بيبعت رسائل متتابعة، و كل رسالة ليها ترتيب بيتحفظ عند الاستقبال.\nرسائل التحكم زي ping مش بتتحسب كبيانات، و الترتيب لازم يتظبط لو وصلت متأخرة.",
   "code": "const inbox = []\nconst handle = (msg) => {\n  if (msg.type === 'ping') return\n  inbox.push(msg.seq)\n}\nconst msgs = [\n  { type: 'data', seq: 1 },\n  { type: 'ping' },\n  { type: 'data', seq: 2 },\n  { type: 'data', seq: 3 }\n]\nfor (const m of msgs) handle(m)\nconsole.log(inbox.join(','))\nconsole.log(inbox.length)\nconst late = [3, 1, 2]\nconsole.log(late.slice().sort((a, b) => a - b).join(','))",
   "exercise": "شيل شرط ping و اطبع عدد الرسائل.",
@@ -19822,6 +20022,31 @@
   "topic": "WebSockets",
   "trackSlug": "mobile",
   "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "expo-securestore",
+  "explanation": "الاختيار بيتبع طبيعة القيمة: السر بيروح مخزن مشفر، و البيانات المهيكلة لقاعدة بيانات، و الملفات لنظام الملفات.\nالترتيب مهم، فالسر بياخد الأولوية حتى لو عنده صفوف.",
+  "code": "const storeFor = (value) => {\n  if (value.secret) return 'securestore'\n  if (value.rows) return 'sqlite'\n  return 'filesystem'\n}\nconst items = [\n  { name: 'token', secret: true },\n  { name: 'history', rows: true },\n  { name: 'photo', secret: false }\n]\nconsole.log(items.map((i) => storeFor(i)).join(','))\nconsole.log(items.filter((i) => storeFor(i) === 'securestore').length)\nconsole.log(storeFor({ name: 'x', secret: false, rows: true }))",
+  "exercise": "خلّي عنصر photo سري و اطبع عدد المخزن الآمن.",
+  "passCheck": [
+   "السر بيروح للمخزن المشفر",
+   "الصفوف لقاعدة البيانات",
+   "الترتيب بيدي الأولوية للسر"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "securestore,sqlite,filesystem\n2\nsqlite",
+   "sqlite,sqlite,filesystem\n1\nsqlite",
+   "securestore,sqlite,filesystem\n1\nfilesystem"
+  ],
+  "expected": "securestore,sqlite,filesystem\n1\nsqlite\n",
+  "key": "mobile/6/0/0",
+  "topic": "Storage Options: SecureStore, SQLite, FileSystem",
+  "trackSlug": "mobile",
+  "phaseOrder": 6,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
@@ -20070,6 +20295,31 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "lang": "js",
+  "sourceSlug": "rfc6749",
+  "explanation": "الـ PKCE بيبعت تحدياً مشتقاً من السر، و السيرفر بيتأكد إن نفس السر أنتج نفس التحدي.\nالاشتقاق أحادي الاتجاه، فلو التحدي اتسرق في الطريق مش بيتحول للسر.",
+  "code": "import { createHash } from 'node:crypto'\nconst verifier = 'abcd1234efgh5678'\nconst s256 = (v) => createHash('sha256').update(v).digest('base64url')\nconst challenge = s256(verifier)\nconsole.log(challenge.length)\nconsole.log(challenge.includes('=') || challenge.includes('+'))\nconsole.log(challenge === s256(verifier))\nconsole.log(s256('abcd1234efgh5679') === challenge)",
+  "exercise": "غيّر السر بحرف واحد و اطبع نتيجة المقارنة الأخيرة.",
+  "passCheck": [
+   "طول التحدي 43 حرف",
+   "مفيش حشو في base64url",
+   "تغيير حرف بيغير التحدي"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "44\nfalse\ntrue\nfalse",
+   "43\ntrue\ntrue\nfalse",
+   "43\nfalse\ntrue\ntrue"
+  ],
+  "expected": "43\nfalse\ntrue\nfalse\n",
+  "key": "mobile/7/0/0",
+  "topic": "OAuth 2.0 Flows for Mobile (PKCE)",
+  "trackSlug": "mobile",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "mobile/7/0/1",
   "topic": "JWT Structure & Claims",
   "sourceSlug": "rfc7519",
@@ -20113,6 +20363,31 @@
   "expected": "ok ok ok locked\nok\n1\n",
   "key": "mobile/7/0/10",
   "topic": "Rate Limiting & Lockout",
+  "trackSlug": "mobile",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "expo-securestore",
+  "explanation": "الـ PIN مش بيتخزن كنص، بيتخزن كبصمة مشتقة بملح، فسرقة الملف مش بتديك الرقم.\nالمقارنة بتتم بشكل ثابت الزمن عشان فرق الوقت ما يدلش على عدد الحروف الصح.",
+  "code": "import { scryptSync, timingSafeEqual } from 'node:crypto'\nconst salt = 'fixed-salt'\nconst hash = (pin) => scryptSync(pin, salt, 16).toString('hex')\nconst stored = hash('1234')\nconst check = (pin) => {\n  const a = Buffer.from(hash(pin), 'hex')\n  const b = Buffer.from(stored, 'hex')\n  return a.length === b.length && timingSafeEqual(a, b)\n}\nconsole.log(stored.length)\nconsole.log(check('1234'))\nconsole.log(check('1235'))\nconsole.log(stored === hash('1234'))",
+  "exercise": "غيّر الملح و اطبع هل البصمة اتغيرت.",
+  "passCheck": [
+   "البصمة مش نص الرقم",
+   "الرقم الصح بيعدي",
+   "الرقم الغلط بيترفض"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "16\ntrue\nfalse\ntrue",
+   "32\ntrue\ntrue\ntrue",
+   "32\nfalse\nfalse\ntrue"
+  ],
+  "expected": "32\ntrue\nfalse\ntrue\n",
+  "key": "mobile/7/0/11",
+  "topic": "Storing PINs and Biometric Unlock",
   "trackSlug": "mobile",
   "phaseOrder": 7,
   "status": "published",
@@ -20191,6 +20466,81 @@
   "expected": "true\nfalse\nfalse\n"
  },
  {
+  "lang": "js",
+  "sourceSlug": "rn-security",
+  "explanation": "المضيف الحقيقي هو آخر جزء قبل المسار، فالعنوان اللي فيه @ مش بيغير المضيف المقروء.\nالقائمة المسموحة بتتقارن بالمضيف بعد التحليل، و الرابط الغلط بيترفض بدل ما يفتح.",
+  "code": "const allow = ['app.example.com', 'auth.example.com']\nconst parse = (url) => {\n  try {\n    const u = new URL(url)\n    return { host: u.host, path: u.pathname }\n  } catch {\n    return null\n  }\n}\nconst safe = (url) => {\n  const p = parse(url)\n  if (!p) return 'invalid'\n  return allow.includes(p.host) ? 'allow' : 'block ' + p.host\n}\nconsole.log(safe('example://app.example.com/reset?token=1'))\nconsole.log(safe('example://evil.com/reset?token=1'))\nconsole.log(safe('example://app.example.com@evil.com/x'))\nconsole.log(safe('not a url'))",
+  "exercise": "ضيف evil.com للقائمة المسموحة و اطبع السطر التاني.",
+  "passCheck": [
+   "المضيف المسموح بيمر",
+   "المضيف الغريب بيتمنع",
+   "الرابط الغلط بيترفض"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "allow\nblock evil.com\nallow\ninvalid",
+   "allow\nblock evil.com\nblock app.example.com\ninvalid",
+   "allow\nallow\nblock evil.com\ninvalid"
+  ],
+  "expected": "allow\nblock evil.com\nblock evil.com\ninvalid\n",
+  "key": "mobile/7/0/5",
+  "topic": "Deep Link Hijacking Risks",
+  "trackSlug": "mobile",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-security",
+  "explanation": "أي سر مكتوب في الحزمة بيبقى مقروء لأي حد يفك التطبيق، فالمفتاح السري مش مكانه هنا.\nالفحص بيدور على بادئات المفاتيح السرية المعروفة قبل النشر.",
+  "code": "const bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: 'sk_live_9f2a',\n  publicKey: 'pk_live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) => typeof v === 'string' && /^(sk_|ghp_|AKIA)/.test(v))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
+  "exercise": "ضيف مفتاح تاني بيبدأ بـ ghp_ و اطبع العدد.",
+  "passCheck": [
+   "المفتاح السري بيتكشف",
+   "المفتاح العام مش بيتحسب",
+   "عدد الحقول بيطابق الكائن"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\nstripeSecret,publicKey\n4",
+   "1\npublicKey\n4",
+   "1\nstripeSecret\n3"
+  ],
+  "expected": "1\nstripeSecret\n4\n",
+  "key": "mobile/7/0/6",
+  "topic": "Secrets in the App Bundle",
+  "trackSlug": "mobile",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-security",
+  "explanation": "السجل بيتكتب على القرص و ممكن يتقرا، فالقيم الحساسة بتتشال قبل الطباعة.\nالتنقيح بيمشي على أسماء الحقول و بيستبدل القيمة بعلامة ثابتة.",
+  "code": "const redact = (obj) => {\n  const secret = ['token', 'password', 'authorization']\n  const out = {}\n  for (const [k, v] of Object.entries(obj)) {\n    out[k] = secret.includes(k.toLowerCase()) ? '***' : v\n  }\n  return out\n}\nconst line = redact({ user: 'mona', token: 'abc', password: 'p1' })\nconsole.log(JSON.stringify(line))\nconsole.log(Object.values(line).filter((v) => v === '***').length)\nconsole.log(JSON.stringify(line).includes('abc'))",
+  "exercise": "ضيف حقل authorization و اطبع عدد القيم المخفية.",
+  "passCheck": [
+   "القيم الحساسة بتستبدل",
+   "الحقول العادية بتفضل",
+   "النص الأصلي مش بيظهر"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "{\"user\":\"mona\",\"token\":\"abc\",\"password\":\"p1\"}\n0\nfalse",
+   "{\"user\":\"mona\",\"token\":\"***\",\"password\":\"p1\"}\n1\nfalse",
+   "{\"user\":\"***\",\"token\":\"***\",\"password\":\"***\"}\n3\nfalse"
+  ],
+  "expected": "{\"user\":\"mona\",\"token\":\"***\",\"password\":\"***\"}\n2\nfalse\n",
+  "key": "mobile/7/0/7",
+  "topic": "Logging & Sensitive Data",
+  "trackSlug": "mobile",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "mobile/7/0/8",
   "topic": "Session Logout & Revocation",
   "sourceSlug": "rfc6749",
@@ -20258,6 +20608,31 @@
   "expected": "3\n118\n90\n",
   "key": "mobile/8/0/11",
   "topic": "Performance Profiling Basics",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-performance",
+  "explanation": "الحزمة الكبيرة بتتقرا و بتترجم قبل أول إطار، فالوقت بيكبر مع حجم الكود المحمّل.\nالميزانية بتحول الحجم لقرار: أي وحدة كبيرة بتتشال أو بتتحمل بعدين.",
+  "code": "const modules = [\n  { name: 'core', kb: 120 }, { name: 'charts', kb: 240 },\n  { name: 'icons', kb: 40 }\n]\nconst budget = 300\nconst total = modules.reduce((n, m) => n + m.kb, 0)\nconsole.log(total)\nconsole.log(total > budget)\nconst heavy = modules.filter((m) => m.kb > 100).map((m) => m.name)\nconsole.log(heavy.join(','))\nconst afterDrop = modules.filter((m) => m.name !== 'charts')\n  .reduce((n, m) => n + m.kb, 0)\nconsole.log(afterDrop <= budget)",
+  "exercise": "شيل icons كمان و اطبع الحجم الكلي.",
+  "passCheck": [
+   "المجموع 400",
+   "تجاوز الميزانية بيتكشف",
+   "إسقاط الوحدة الثقيلة بيرجع تحت الميزانية"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "400\nfalse\ncore,charts\nfalse",
+   "400\ntrue\ncharts\ntrue",
+   "360\ntrue\ncore,charts\nfalse"
+  ],
+  "expected": "400\ntrue\ncore,charts\ntrue\n",
+  "key": "mobile/8/0/12",
+  "topic": "Bundle Size & Startup Time",
   "trackSlug": "mobile",
   "phaseOrder": 8,
   "status": "published",
@@ -20427,6 +20802,31 @@
   "expected": "granted\nundetermined\ngranted\n",
   "key": "mobile/9/0/2",
   "topic": "Camera Access & Permissions",
+  "trackSlug": "mobile",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "expo-location",
+  "explanation": "الحالة بتتحرك بس على الانتقالات المعروفة، و الطلب بعد الرفض بيرجع رفض تاني.\nبعد الموافقة الطلب مش بيغير حاجة، فالشاشة بتكمل على الصلاحية الموجودة.",
+  "code": "const next = (state, action) => {\n  if (action === 'ask' && state === 'undetermined') return 'asking'\n  if (action === 'allow' && state === 'asking') return 'granted'\n  if (action === 'block' && state === 'asking') return 'denied'\n  if (action === 'ask' && state === 'denied') return 'denied'\n  return state\n}\nlet s = 'undetermined'\nconst log = []\nfor (const a of ['ask', 'block', 'ask', 'allow']) {\n  s = next(s, a)\n  log.push(s)\n}\nconsole.log(log.join(','))\nconsole.log(s === 'denied')\nconsole.log(next('granted', 'ask'))",
+  "exercise": "ابدأ من granted و جرّب block، و اطبع الناتج.",
+  "passCheck": [
+   "الطلب بيروح لحالة asking",
+   "الرفض بيقفل الطلب",
+   "الطلب بعد الرفض مش بيرجع يسأل"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "asking,denied,asking,denied\ntrue\ngranted",
+   "asking,denied,denied,denied\nfalse\ngranted",
+   "asking,denied,denied,granted\ntrue\ngranted"
+  ],
+  "expected": "asking,denied,denied,denied\ntrue\ngranted\n",
+  "key": "mobile/9/0/3",
+  "topic": "Location & Permission States",
   "trackSlug": "mobile",
   "phaseOrder": 9,
   "status": "published",
@@ -30099,25 +30499,6 @@
   "passCheck": [
    "القيمة بقت 16px",
    "الـ display فضل flex"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "ui-design/3/0/4",
-  "trackSlug": "ui-design",
-  "phaseOrder": 3,
-  "topic": "Container Queries for Components",
-  "sourceSlug": "mdn-container",
-  "lang": "js",
-  "explanation": "الـ container query بتقيس عرض الحاوية نفسها مش الشاشة، فالـ component بيتكيّف حسب مكانه.\nالشرط بيحدد اسم الحاوية و العرض، و jsdom بيقراه من الـ CSSOM زي ما المتصفح بيحلله.",
-  "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.card{container-type:inline-size;container-name:card}' +\n  '@container card (min-width: 400px){.inner{padding:16px}}' +\n  '</style><div class=\"card\"><div class=\"inner\"></div></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst rule = [...sheet.cssRules].find((r) => r.conditionText)\nconst inner = rule.cssRules[0]\nconsole.log(rule.conditionText)\nconsole.log(inner.selectorText, inner.style.padding)",
-  "expected": "card (min-width: 400px)\n.inner 16px\n",
-  "exercise": "غيّر اسم الحاوية من card لـ panel في القاعدة و في الشرط، و اطبع الشرط الجديد.",
-  "passCheck": [
-   "الشرط بقى panel",
-   "العرض فضل 400px"
   ],
   "estMinutes": 30,
   "status": "published",
