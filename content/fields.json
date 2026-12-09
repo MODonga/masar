@@ -7458,8 +7458,7 @@
        },
        {
         "name": "React Developer Tools for Debugging",
-        "source": "react-devtools",
-        "sourceNote": "مفيش درس هنا بالقصد: React Developer Tools إضافة على المتصفح، مش API. الدرس محتاج متصفح فيه الإضافة مثبتة و مستخدم بيبص على الـ panel، و مفيش طريقة نأكد بيها إن اللي مكتوب حصل فعلًا."
+        "source": "react-devtools"
        }
       ]
      }

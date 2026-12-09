@@ -68580,6 +68580,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/11/0/6#q1",
+  "lessonKey": "web/11/0/6",
+  "phaseKey": "web/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمسك الخطأ قبل ما يوصل للصفحة؟",
+  "options": [
+   "onUncaughtError في createRoot",
+   "ملف CSS",
+   "الـ metadata",
+   "الـ route"
+  ],
+  "correctIndex": 0,
+  "why": "ده مكانه."
+ },
+ {
+  "id": "web/11/0/6#q2",
+  "lessonKey": "web/11/0/6",
+  "phaseKey": "web/11",
+  "kind": "concept",
+  "prompt": "الأدوات بتعتمد على إيه عشان تعرض الخطأ؟",
+  "options": [
+   "نفس مسار الأخطاء اللي بيوصلك",
+   "ملف JSON",
+   "هيدر HTTP",
+   "الـ viewport"
+  ],
+  "correctIndex": 0,
+  "why": "ده مصدرها."
+ },
+ {
+  "id": "web/11/0/6#q3",
+  "lessonKey": "web/11/0/6",
+  "phaseKey": "web/11",
+  "kind": "output",
+  "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+  "options": [
+   "caught true",
+   "caught true\nmessage Error: boom",
+   "caught true\nmessage Error: boom (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من التشغيل."
+ },
+ {
   "id": "web/12/0/0#q1",
   "lessonKey": "web/12/0/0",
   "phaseKey": "web/12",
@@ -71908,6 +71953,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/4/0/15#q1",
+  "lessonKey": "web/4/0/15",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "الـ DevTools بيكلم React عن طريق إيه؟",
+  "options": [
+   "global اسمه __REACT_DEVTOOLS_GLOBAL_HOOK__",
+   "ملف CSS",
+   "هيدر HTTP",
+   "window.location"
+  ],
+  "correctIndex": 0,
+  "why": "ده القناة."
+ },
+ {
+  "id": "web/4/0/15#q2",
+  "lessonKey": "web/4/0/15",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "React بيبلّغ الهوك بإيه؟",
+  "options": [
+   "كل commit بيحصل للـ root",
+   "الـ CSS بس",
+   "الـ route",
+   "مفيش حاجة"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيبعته."
+ },
+ {
+  "id": "web/4/0/15#q3",
+  "lessonKey": "web/4/0/15",
+  "phaseKey": "web/4",
+  "kind": "output",
+  "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+  "options": [
+   "renderers 1",
+   "renderers 1\ncommits true",
+   "renderers 1\ncommits true (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من التشغيل."
  },
  {
   "id": "web/4/0/16#q1",

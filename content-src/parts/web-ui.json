@@ -8634,6 +8634,76 @@
    "status": "published",
    "checkedAt": "2026-12-09",
    "expected": "errors 1\ncode 2345\n"
+  },
+  {
+   "key": "web/4/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 4,
+   "topic": "React Developer Tools",
+   "sourceSlug": "react-devtools",
+   "lang": "react",
+   "explanation": "الـ React DevTools مش بيدخل جوه React، بيتكلم معاه عن طريق global اسمه __REACT_DEVTOOLS_GLOBAL_HOOK__.\nReact بيسجّل نفسه في الهوك ده و بيبلّغه بكل commit، و ده اللي بيخلي الإضافة تشوف الشجرة و الـ profiler.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g = globalThis as any\ng.window = dom.window\ng.document = dom.window.document\n\nconst commits: number[] = []\ng.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {\n  supportsFiber: true,\n  renderers: new Map(),\n  inject(renderer: unknown) {\n    this.renderers.set(this.renderers.size + 1, renderer)\n    return this.renderers.size\n  },\n  onCommitFiberRoot(id: number) {\n    commits.push(id)\n  },\n}\n\nconst { createRoot } = await import('react-dom/client')\nconst React = (await import('react')).default\ncreateRoot(dom.window.document.getElementById('root')!).render(\n  React.createElement('p', null, 'hello'),\n)\nawait new Promise((r) => setTimeout(r, 100))\nconsole.log('renderers', g.__REACT_DEVTOOLS_GLOBAL_HOOK__.renderers.size)\nconsole.log('commits', commits.length > 0)",
+   "exercise": "شيل تعريف الهوك و شوف السطر الأول بيرجّع إيه.",
+   "passCheck": [
+    "الـ renderers طبع 1",
+    "الـ commits طبع true"
+   ],
+   "q1": [
+    "الـ DevTools بيكلم React عن طريق إيه؟",
+    "global اسمه __REACT_DEVTOOLS_GLOBAL_HOOK__",
+    "ملف CSS",
+    "هيدر HTTP",
+    "window.location",
+    "ده القناة."
+   ],
+   "q2": [
+    "React بيبلّغ الهوك بإيه؟",
+    "كل commit بيحصل للـ root",
+    "الـ CSS بس",
+    "الـ route",
+    "مفيش حاجة",
+    "ده اللي بيبعته."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "renderers 1\ncommits true\n"
+  },
+  {
+   "key": "web/11/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 11,
+   "topic": "React Developer Tools for Debugging",
+   "sourceSlug": "react-devtools",
+   "lang": "react",
+   "explanation": "الـ createRoot بياخد خيارات للتعامل مع الأخطاء، و منها onUncaughtError اللي بيتنادى لما component يرمي خطأ من غير error boundary.\nده نفس المسار اللي الأدوات بتعتمد عليه عشان تعرض الخطأ و مكانه، و تقدر تمسكه و تطبعه بنفسك.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g = globalThis as any\ng.window = dom.window\ng.document = dom.window.document\n\nconst captured: string[] = []\nconst { createRoot } = await import('react-dom/client')\nconst React = (await import('react')).default\n\nfunction Boom(): unknown {\n  throw new Error('boom')\n}\n\ncreateRoot(dom.window.document.getElementById('root')!, {\n  onUncaughtError: (error: unknown) => captured.push(String(error)),\n}).render(React.createElement(Boom))\n\nawait new Promise((r) => setTimeout(r, 100))\nconsole.log('caught', captured.length > 0)\nconsole.log('message', captured[0])",
+   "exercise": "غيّر الرسالة لـ failed و شوف الـ message بقى إيه.",
+   "passCheck": [
+    "الـ caught طبع true",
+    "الـ message فيه Error: boom"
+   ],
+   "q1": [
+    "تحذير الـ key بيظهر إمتى؟",
+    "لما قايمة تترندر من غير key",
+    "لما الـ CSS ناقص",
+    "لما الصفحة تبطأ",
+    "لما الـ route يغلط",
+    "ده وقته."
+   ],
+   "q2": [
+    "التحذيرات دي بتظهر في وضع إيه؟",
+    "التطوير",
+    "الإنتاج بس",
+    "في السيرفر بس",
+    "مش بتظهر",
+    "ده وضعها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "caught true\nmessage Error: boom\n"
   }
  ],
  "questions": [
@@ -17951,6 +18021,96 @@
    ],
    "correctIndex": 1,
    "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/4/0/15#q1",
+   "lessonKey": "web/4/0/15",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "الـ DevTools بيكلم React عن طريق إيه؟",
+   "options": [
+    "global اسمه __REACT_DEVTOOLS_GLOBAL_HOOK__",
+    "ملف CSS",
+    "هيدر HTTP",
+    "window.location"
+   ],
+   "correctIndex": 0,
+   "why": "ده القناة."
+  },
+  {
+   "id": "web/4/0/15#q2",
+   "lessonKey": "web/4/0/15",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "React بيبلّغ الهوك بإيه؟",
+   "options": [
+    "كل commit بيحصل للـ root",
+    "الـ CSS بس",
+    "الـ route",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيبعته."
+  },
+  {
+   "id": "web/4/0/15#q3",
+   "lessonKey": "web/4/0/15",
+   "phaseKey": "web/4",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "renderers 1",
+    "renderers 1\ncommits true",
+    "renderers 1\ncommits true (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/11/0/6#q1",
+   "lessonKey": "web/11/0/6",
+   "phaseKey": "web/11",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمسك الخطأ قبل ما يوصل للصفحة؟",
+   "options": [
+    "onUncaughtError في createRoot",
+    "ملف CSS",
+    "الـ metadata",
+    "الـ route"
+   ],
+   "correctIndex": 0,
+   "why": "ده مكانه."
+  },
+  {
+   "id": "web/11/0/6#q2",
+   "lessonKey": "web/11/0/6",
+   "phaseKey": "web/11",
+   "kind": "concept",
+   "prompt": "الأدوات بتعتمد على إيه عشان تعرض الخطأ؟",
+   "options": [
+    "نفس مسار الأخطاء اللي بيوصلك",
+    "ملف JSON",
+    "هيدر HTTP",
+    "الـ viewport"
+   ],
+   "correctIndex": 0,
+   "why": "ده مصدرها."
+  },
+  {
+   "id": "web/11/0/6#q3",
+   "lessonKey": "web/11/0/6",
+   "phaseKey": "web/11",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "caught true",
+    "caught true\nmessage Error: boom",
+    "caught true\nmessage Error: boom (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
   }
  ],
  "held": [
@@ -17965,10 +18125,6 @@
   {
    "key": "web/3/0/0",
    "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
-  },
-  {
-   "key": "web/4/0/15",
-   "reason": "Browser-extension or devtool: not a code example that can run in the runner"
   },
   {
    "key": "web/9/0/2",
@@ -17989,10 +18145,6 @@
   {
    "key": "web/10/0/8",
    "reason": "Course overview page: a syllabus topic, no single executable example"
-  },
-  {
-   "key": "web/11/0/6",
-   "reason": "Browser-extension or devtool: not a code example that can run in the runner"
   },
   {
    "key": "web/12/0/14",
