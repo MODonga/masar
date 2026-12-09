@@ -18685,6 +18685,31 @@
  },
  {
   "lang": "js",
+  "sourceSlug": "expo-push-overview",
+  "explanation": "الواجهة بتقبل عدد محدود من التوكنات في الطلب الواحد، فالقائمة بتتقسم على دفعات.\nالدفعة الأخيرة ممكن تبقى أصغر، و الشرط بيتأكد إن مفيش دفعة عدت الحد.",
+  "code": "const tokens = Array.from({ length: 250 },\n  (_, i) => 'ExponentPushToken[' + i + ']')\nconst batch = (list, size) => {\n  const out = []\n  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size))\n  return out\n}\nconst chunks = batch(tokens, 100)\nconsole.log(chunks.length)\nconsole.log(chunks[0].length)\nconsole.log(chunks[2].length)\nconsole.log(chunks.every((c) => c.length <= 100))",
+  "exercise": "غيّر الحد لـ 50 و اطبع عدد الدفعات.",
+  "passCheck": [
+   "الدفعات 3",
+   "الدفعة الأولى 100",
+   "الدفعة الأخيرة 50"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n100\n50\ntrue",
+   "3\n250\n50\ntrue",
+   "3\n100\n50\nfalse"
+  ],
+  "expected": "3\n100\n50\ntrue\n",
+  "key": "mobile/11/0/2",
+  "topic": "Sending via Expo Push API",
+  "trackSlug": "mobile",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
   "sourceSlug": "expo-notifications",
   "explanation": "القناة بتتعرف مرة واحدة، فأول إعداد هو اللي بيفضل و التعديل بعد كده مش بيأثر.\nالإشعار بيظهر لو الصلاحية ممنوحة و القناة مش مطفية، فالشرطين لازم يتحققوا.",
   "code": "const channels = new Map()\nconst ensure = (id, level) => {\n  if (!channels.has(id)) channels.set(id, { id, level })\n  return channels.get(id).level\n}\nensure('default', 'high')\nensure('default', 'low')\nensure('chat', 'high')\nconsole.log(channels.size)\nconsole.log(channels.get('default').level)\nconsole.log([...channels.keys()].join(','))\nconst allowed = (perm, level) => perm === 'granted' && level !== 'none'\nconsole.log(allowed('granted', 'high'), allowed('denied', 'high'),\n  allowed('granted', 'none'))",
@@ -18731,6 +18756,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "show in-app banner: New order\nsystem displays: New order\nqueue until open\n"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "fcm",
+  "explanation": "الرسالة اللي فيها بيانات بس بتوصل للكود في الخلفية من غير ما تظهر للمستخدم.\nوجود حقل الإشعار بيخلي النظام يعرضها، و البيانات بتبان للكود كمان.",
+  "code": "const route = (msg) => {\n  const hasNotification = msg.notification !== undefined\n  const hasData = msg.data !== undefined\n  if (!hasNotification && hasData) return 'background handler'\n  if (hasNotification && hasData) return 'system tray + data'\n  if (hasNotification) return 'system tray'\n  return 'invalid'\n}\nconsole.log(route({ data: { a: '1' } }))\nconsole.log(route({ notification: { title: 'hi' } }))\nconsole.log(route({ notification: { title: 'hi' }, data: { a: '1' } }))\nconsole.log(route({}))",
+  "exercise": "ابعت رسالة فيها بيانات بس و اطبع المسار.",
+  "passCheck": [
+   "البيانات بس بتروح للكود",
+   "الإشعار بيتعرض",
+   "الاتنين مع بعض بيمشوا في المسارين"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "system tray\nsystem tray\nsystem tray + data\ninvalid",
+   "background handler\nsystem tray\nsystem tray\ninvalid",
+   "background handler\nsystem tray\nsystem tray + data\nsystem tray"
+  ],
+  "expected": "background handler\nsystem tray\nsystem tray + data\ninvalid\n",
+  "key": "mobile/11/0/6",
+  "topic": "Data-only vs Display Messages",
+  "trackSlug": "mobile",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06"
  },
  {
   "key": "mobile/11/0/7",
@@ -18949,6 +18999,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "[{\"type\":\"Text\",\"props\":{\"text\":\"API [ok]\"}},{\"type\":\"Text\",\"props\":{\"text\":\"Tests [ok]\"}}]\n"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-image",
+  "explanation": "الـ contain بيختار أصغر معامل عشان الصورة تدخل كلها، و الـ cover بيختار أكبر معامل عشان تغطي الصندوق.\nالحساب بيحافظ على نسبة الصورة، فالطول و العرض بيتضربوا في نفس المعامل.",
+  "code": "const fit = (src, box) => {\n  const scale = Math.min(box.w / src.w, box.h / src.h)\n  return { w: Math.round(src.w * scale), h: Math.round(src.h * scale) }\n}\nconst src = { w: 1200, h: 800 }\nconsole.log(JSON.stringify(fit(src, { w: 300, h: 300 })))\nconsole.log(JSON.stringify(fit(src, { w: 600, h: 100 })))\nconst cover = (s, b) => Math.max(b.w / s.w, b.h / s.h)\nconsole.log(Math.round(src.w * cover(src, { w: 300, h: 300 })))",
+  "exercise": "غيّر الصندوق لـ 100x100 و اطبع الأبعاد.",
+  "passCheck": [
+   "contain بيختار أصغر معامل",
+   "cover بيختار أكبر معامل",
+   "النسبة محفوظة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "{\"w\":300,\"h\":300}\n{\"w\":150,\"h\":100}\n450",
+   "{\"w\":300,\"h\":200}\n{\"w\":600,\"h\":100}\n450",
+   "{\"w\":300,\"h\":200}\n{\"w\":150,\"h\":100}\n400"
+  ],
+  "expected": "{\"w\":300,\"h\":200}\n{\"w\":150,\"h\":100}\n450\n",
+  "key": "mobile/2/0/10",
+  "topic": "Images",
+  "trackSlug": "mobile",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06"
  },
  {
   "key": "mobile/2/0/12",
@@ -19219,6 +19294,31 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "lang": "js",
+  "sourceSlug": "rn-text",
+  "explanation": "عدد الأسطر بيتحسب من عدد الحروف على سعة السطر، و بيتقرب لفوق عشان آخر سطر ناقص.\nالارتفاع الكلي بيضرب عدد الأسطر في ارتفاع السطر المحسوب من حجم الخط.",
+  "code": "const lines = (text, perLine) => Math.ceil(text.length / perLine)\nconst height = (text, perLine, fontSize, lineHeight) =>\n  lines(text, perLine) * Math.round(fontSize * lineHeight)\nconst body = 'a'.repeat(95)\nconsole.log(lines(body, 40))\nconsole.log(height(body, 40, 16, 1.5))\nconsole.log(height(body, 40, 16, 1.5) > 3 * 16)",
+  "exercise": "غيّر lineHeight لـ 1.2 و اطبع الارتفاع.",
+  "passCheck": [
+   "عدد الأسطر 3",
+   "الارتفاع 72",
+   "الارتفاع بيزيد مع الأسطر"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n72\ntrue",
+   "3\n60\ntrue",
+   "3\n72\nfalse"
+  ],
+  "expected": "3\n72\ntrue\n",
+  "key": "mobile/2/0/9",
+  "topic": "Text & Typography",
+  "trackSlug": "mobile",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "mobile/3/0/11",
   "topic": "Accessibility Props",
   "sourceSlug": "rn-accessibility",
@@ -19286,6 +19386,31 @@
   "expected": "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n12\n",
   "key": "mobile/3/0/13",
   "topic": "Style Props & Inheritance",
+  "trackSlug": "mobile",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "rn-platform-specific",
+  "explanation": "الاختيار بالمفتاح بيدي إعدادات المنصة الحالية، و الافتراضي بيغطي أي منصة مش مذكورة.\nالشكل بيتغير بالخصائص، فالكود المشترك بيفضل واحد و الفرق في القيم.",
+  "code": "const pick = (spec, platform) => spec[platform] ?? spec.default\nconst theme = {\n  ios: { radius: 10, shadow: true },\n  android: { radius: 2, elevation: 4 },\n  default: { radius: 0 }\n}\nconsole.log(JSON.stringify(pick(theme, 'ios')))\nconsole.log(JSON.stringify(pick(theme, 'android')))\nconsole.log(JSON.stringify(pick(theme, 'web')))\nconsole.log(Object.keys(pick(theme, 'web')).length)",
+  "exercise": "شيل المفتاح الافتراضي و اطبع نتيجة web.",
+  "passCheck": [
+   "ios بياخد قيمه",
+   "android بياخد قيمه",
+   "الافتراضي بيغطي الغائب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "{\"radius\":10,\"shadow\":true}\n{\"radius\":2,\"elevation\":4}\n{\"radius\":0}\n2",
+   "{\"radius\":0}\n{\"radius\":2,\"elevation\":4}\n{\"radius\":0}\n1",
+   "{\"radius\":10,\"shadow\":true}\n{\"radius\":0}\n{\"radius\":0}\n1"
+  ],
+  "expected": "{\"radius\":10,\"shadow\":true}\n{\"radius\":2,\"elevation\":4}\n{\"radius\":0}\n1\n",
+  "key": "mobile/3/0/14",
+  "topic": "Platform-Specific UI Differences",
   "trackSlug": "mobile",
   "phaseOrder": 3,
   "status": "published",

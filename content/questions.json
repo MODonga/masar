@@ -40726,6 +40726,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "ليه بنقسم القائمة؟",
+  "options": [
+   "الطلب بيقبل عدد محدود",
+   "لتقليل الحجم فقط",
+   "لترتيب الإشعارات",
+   "لإلغاء التكرار"
+  ],
+  "correctIndex": 0,
+  "why": "الحد هو السبب.",
+  "lessonKey": "mobile/11/0/2",
+  "phaseKey": "mobile/11",
+  "id": "mobile/11/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه شكل الدفعة الأخيرة؟",
+  "options": [
+   "ممكن تبقى أصغر",
+   "دايماً كاملة",
+   "دايماً فاضية",
+   "دايماً أكبر"
+  ],
+  "correctIndex": 0,
+  "why": "الباقي بيقل.",
+  "lessonKey": "mobile/11/0/2",
+  "phaseKey": "mobile/11",
+  "id": "mobile/11/0/2#q2"
+ },
+ {
+  "id": "mobile/11/0/2#q3",
+  "lessonKey": "mobile/11/0/2",
+  "phaseKey": "mobile/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\n100\n50\ntrue",
+   "2\n100\n50\ntrue",
+   "3\n250\n50\ntrue",
+   "3\n100\n50\nfalse"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إمتى بتتعرف القناة؟",
   "options": [
    "أول مرة بس",
@@ -40812,6 +40857,51 @@
    "show in-app banner: New order\nsystem displays: New order\nsystem displays: New order"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الرسالة تظهر للمستخدم؟",
+  "options": [
+   "لما يكون فيها حقل إشعار",
+   "لما تكون بيانات بس",
+   "لما تكون فاضية",
+   "دايماً"
+  ],
+  "correctIndex": 0,
+  "why": "حقل الإشعار بيخلي النظام يعرض.",
+  "lessonKey": "mobile/11/0/6",
+  "phaseKey": "mobile/11",
+  "id": "mobile/11/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بتوصل رسالة البيانات بس؟",
+  "options": [
+   "لكود التطبيق في الخلفية",
+   "لشريط النظام",
+   "لصندوق الوارد",
+   "مفيش مكان"
+  ],
+  "correctIndex": 0,
+  "why": "الكود بيعالجها.",
+  "lessonKey": "mobile/11/0/6",
+  "phaseKey": "mobile/11",
+  "id": "mobile/11/0/6#q2"
+ },
+ {
+  "id": "mobile/11/0/6#q3",
+  "lessonKey": "mobile/11/0/6",
+  "phaseKey": "mobile/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "system tray\nsystem tray\nsystem tray + data\ninvalid",
+   "background handler\nsystem tray\nsystem tray + data\ninvalid",
+   "background handler\nsystem tray\nsystem tray\ninvalid",
+   "background handler\nsystem tray\nsystem tray + data\nsystem tray"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -41215,6 +41305,51 @@
    "{\"type\":\"Text\",\"props\":{\"text\":\"API [ok]\"}}",
    "[{\"type\":\"Text\",\"props\":{\"text\":\"API [ok]\"}},{\"type\":\"Text\",\"props\":{\"text\":\"Tests [ok]\"}}]",
    "[{\"type\":\"Text\",\"props\":{\"text\":\"API [neutral]\"}},{\"type\":\"Text\",\"props\":{\"text\":\"Tests [neutral]\"}}]"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيختاره contain؟",
+  "options": [
+   "أصغر معامل يحفظ النسبة",
+   "أكبر معامل",
+   "عرض الصندوق دايماً",
+   "ارتفاع الصندوق دايماً"
+  ],
+  "correctIndex": 0,
+  "why": "الدخول الكامل يحتاج التصغير.",
+  "lessonKey": "mobile/2/0/10",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحفظ في الحساب؟",
+  "options": [
+   "نسبة الصورة",
+   "حجم الملف",
+   "اللون",
+   "الاسم"
+  ],
+  "correctIndex": 0,
+  "why": "النسبة هي القيد.",
+  "lessonKey": "mobile/2/0/10",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/10#q2"
+ },
+ {
+  "id": "mobile/2/0/10#q3",
+  "lessonKey": "mobile/2/0/10",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "{\"w\":300,\"h\":300}\n{\"w\":150,\"h\":100}\n450",
+   "{\"w\":300,\"h\":200}\n{\"w\":600,\"h\":100}\n450",
+   "{\"w\":300,\"h\":200}\n{\"w\":150,\"h\":100}\n450",
+   "{\"w\":300,\"h\":200}\n{\"w\":150,\"h\":100}\n400"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -41715,6 +41850,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إزاي بيتحسب عدد الأسطر؟",
+  "options": [
+   "قسمة عدد الحروف على سعة السطر و التقريب لفوق",
+   "قسمة الارتفاع على العرض",
+   "ضرب الحجم في العدد",
+   "طرح الهوامش"
+  ],
+  "correctIndex": 0,
+  "why": "آخر سطر ناقص بيتحسب.",
+  "lessonKey": "mobile/2/0/9",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "من إيه بيتحسب ارتفاع السطر؟",
+  "options": [
+   "حجم الخط في معامل الارتفاع",
+   "عرض الشاشة",
+   "عدد الأسطر",
+   "سماكة الحد"
+  ],
+  "correctIndex": 0,
+  "why": "المعامل بيضرب الحجم.",
+  "lessonKey": "mobile/2/0/9",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/9#q2"
+ },
+ {
+  "id": "mobile/2/0/9#q3",
+  "lessonKey": "mobile/2/0/9",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\n72\ntrue",
+   "3\n60\ntrue",
+   "3\n72\ntrue",
+   "3\n72\nfalse"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/3/0/11",
   "kind": "concept",
   "prompt": "إيه اللي بيوصفه accessibilityRole؟",
@@ -41845,6 +42025,51 @@
    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n2\n12",
    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n12",
    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n8"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة المفتاح الافتراضي؟",
+  "options": [
+   "بيغطي منصة مش مذكورة",
+   "بيزود السرعة",
+   "بيقلل الحجم",
+   "بيلغي الفروق"
+  ],
+  "correctIndex": 0,
+  "why": "الغطاء للحالات الغائبة.",
+  "lessonKey": "mobile/3/0/14",
+  "phaseKey": "mobile/3",
+  "id": "mobile/3/0/14#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بيفضل الفرق بين المنصات؟",
+  "options": [
+   "في القيم",
+   "في الملفات",
+   "في الأسماء",
+   "في الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "الكود واحد و القيم مختلفة.",
+  "lessonKey": "mobile/3/0/14",
+  "phaseKey": "mobile/3",
+  "id": "mobile/3/0/14#q2"
+ },
+ {
+  "id": "mobile/3/0/14#q3",
+  "lessonKey": "mobile/3/0/14",
+  "phaseKey": "mobile/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "{\"radius\":10,\"shadow\":true}\n{\"radius\":2,\"elevation\":4}\n{\"radius\":0}\n2",
+   "{\"radius\":0}\n{\"radius\":2,\"elevation\":4}\n{\"radius\":0}\n1",
+   "{\"radius\":10,\"shadow\":true}\n{\"radius\":2,\"elevation\":4}\n{\"radius\":0}\n1",
+   "{\"radius\":10,\"shadow\":true}\n{\"radius\":0}\n{\"radius\":0}\n1"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
