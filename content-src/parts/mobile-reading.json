@@ -232,6 +232,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-security",
+   "name": "React Native: Security",
+   "url": "https://reactnative.dev/docs/security",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Security · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-linking",
+   "name": "React Native: Linking",
+   "url": "https://reactnative.dev/docs/linking",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Linking · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -1224,6 +1246,86 @@
    "passCheck": [
     "حالة الخطأ القاتل مذكورة",
     "سبب تفضيل الـ Console panel مذكور"
+   ]
+  },
+  {
+   "key": "mobile/7/0/4",
+   "trackSlug": "mobile",
+   "phaseOrder": 7,
+   "topic": "Secure Network: TLS & ATS",
+   "sourceSlug": "rn-security",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ API لازم SSL",
+     "body": "قسم Network Security في الصفحة بيبدأ بقاعدة واحدة واضحة: أي API بتكلمه لازم يكون مشفّر بـ SSL، و الصفحة بتشرح إيه اللي الحماية دي بتمنعه.",
+     "quotes": [
+      "Your APIs should always use SSL encryption",
+      "SSL encryption protects against the requested data being read in plain text between when it leaves the server and before it reaches the client."
+     ]
+    },
+    {
+     "heading": "تعرف إزاي إنه آمن",
+     "body": "العلامة العملية اللي الصفحة بتقولها: الـ endpoint الآمن بيبدأ بـ https:// مش http://.",
+     "quotes": [
+      "You’ll know the endpoint is secure, because it starts with https:// instead of http://"
+     ]
+    },
+    {
+     "heading": "اللي الصفحة مش بتغطيه",
+     "body": "الصفحة بتتكلم عن SSL عمومًا، و مش بتراجع App Transport Security بالاسم، فمفيش هنا اقتباس عن ATS نفسه. لو محتاج تفاصيل ATS، المصدر هو توثيق Apple المنشور.",
+     "quotes": [
+      "In this guide, you will learn about best practices for storing sensitive information, authentication, network security, and tools that will help you secure your app."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Security و اكتب القاعدة اللي الصفحة بتقولها عن الـ API، و بعدين اذكر العلامة اللي تعرف بيها إن الـ endpoint آمن.",
+   "passCheck": [
+    "قاعدة SSL مكتوبة",
+    "علامة https مقابل http مذكورة"
+   ]
+  },
+  {
+   "key": "mobile/9/0/1",
+   "trackSlug": "mobile",
+   "phaseOrder": 9,
+   "topic": "Deep Links into Your App",
+   "sourceSlug": "rn-linking",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "Linking بيعمل إيه",
+     "body": "الصفحة بتعرّف Linking كواجهة عامة تتعامل بيها مع روابط التطبيق الجاية و الرايحة.",
+     "quotes": [
+      "Linking gives you a general interface to interact with both incoming and outgoing app links."
+     ]
+    },
+    {
+     "heading": "Custom scheme مش كفاية",
+     "body": "لو الهدف إنك تبعت لينك باللإيميل يفتح على الموبايل، الـ custom scheme مش اختيار كويس لأن المستخدم ممكن يفتح الإيميل على جهاز مكتبي. الصفحة بتنصح بـ https عادي، و على الموبايل تقدر تظبطه يفتح تطبيقك.",
+     "quotes": [
+      "For example, if you want to email someone a link to be opened on mobile, using a custom URL scheme isn't ideal because the user might open the email on a desktop, where the link wouldn't work.",
+      "On mobile, these links can be configured to open your app."
+     ]
+    },
+    {
+     "heading": "الاسم بيختلف بين المنصتين",
+     "body": "الصفحة بتقول إن نفس الفكرة ليها اسمين: Deep Links على Android و Universal Links على iOS.",
+     "quotes": [
+      "On Android, this feature is called Deep Links , while on iOS, it is known as Universal Links ."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Linking و اكتب الفرق بين custom scheme و https link من ناحية تجربة المستخدم، و اذكر اسم الفكرة على كل منصة.",
+   "passCheck": [
+    "سبب إن custom scheme مش مثالي مذكور",
+    "الاسم على Android و iOS مكتوبين"
    ]
   }
  ],
@@ -2352,6 +2454,96 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتذكر options in LogBox."
+  },
+  {
+   "id": "mobile/7/0/4#q1",
+   "lessonKey": "mobile/7/0/4",
+   "phaseKey": "mobile/7",
+   "kind": "concept",
+   "prompt": "الصفحة بتقول الـ APIs لازم تستخدم إيه؟",
+   "options": [
+    "SSL encryption",
+    "HTTP عادي",
+    "WebSocket",
+    "FTP"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص قسم Network Security."
+  },
+  {
+   "id": "mobile/7/0/4#q2",
+   "lessonKey": "mobile/7/0/4",
+   "phaseKey": "mobile/7",
+   "kind": "concept",
+   "prompt": "SSL بيحمي من إيه؟",
+   "options": [
+    "قراءة الداتا كنص عادي بين السيرفر و العميل",
+    "نسيان الـ API key",
+    "بطء الشبكة",
+    "انقطاع الواي فاي"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتشرح الحماية دي."
+  },
+  {
+   "id": "mobile/7/0/4#q3",
+   "lessonKey": "mobile/7/0/4",
+   "phaseKey": "mobile/7",
+   "kind": "concept",
+   "prompt": "إزاي تعرف إن الـ endpoint آمن؟",
+   "options": [
+    "بيبدأ بـ https:// مش http://",
+    "لونه أخضر",
+    "بيشتغل بسرعة",
+    "بيستخدم POST"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول العلامة دي."
+  },
+  {
+   "id": "mobile/9/0/1#q1",
+   "lessonKey": "mobile/9/0/1",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "Linking بيدي واجهة للتعامل مع إيه؟",
+   "options": [
+    "روابط التطبيق الجاية و الرايحة",
+    "قاعدة البيانات",
+    "الشبكة",
+    "الأذونات"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "mobile/9/0/1#q2",
+   "lessonKey": "mobile/9/0/1",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "ليه custom scheme مش مثالي في لينك باللإيميل؟",
+   "options": [
+    "المستخدم ممكن يفتح الإيميل على جهاز مكتبي فاللينك مش هيشتغل",
+    "لأنه أبطأ",
+    "لأنه مش مدعوم على Android",
+    "لأنه بيحتاج صلاحية كاميرا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر السبب ده."
+  },
+  {
+   "id": "mobile/9/0/1#q3",
+   "lessonKey": "mobile/9/0/1",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "اسم الفكرة على iOS إيه؟",
+   "options": [
+    "Universal Links",
+    "Deep Links",
+    "App Links",
+    "Smart Links"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول Universal Links على iOS."
   }
  ]
 }

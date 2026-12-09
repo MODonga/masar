@@ -45765,6 +45765,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/7/0/4#q1",
+  "lessonKey": "mobile/7/0/4",
+  "phaseKey": "mobile/7",
+  "kind": "concept",
+  "prompt": "الصفحة بتقول الـ APIs لازم تستخدم إيه؟",
+  "options": [
+   "SSL encryption",
+   "HTTP عادي",
+   "WebSocket",
+   "FTP"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص قسم Network Security."
+ },
+ {
+  "id": "mobile/7/0/4#q2",
+  "lessonKey": "mobile/7/0/4",
+  "phaseKey": "mobile/7",
+  "kind": "concept",
+  "prompt": "SSL بيحمي من إيه؟",
+  "options": [
+   "قراءة الداتا كنص عادي بين السيرفر و العميل",
+   "نسيان الـ API key",
+   "بطء الشبكة",
+   "انقطاع الواي فاي"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشرح الحماية دي."
+ },
+ {
+  "id": "mobile/7/0/4#q3",
+  "lessonKey": "mobile/7/0/4",
+  "phaseKey": "mobile/7",
+  "kind": "concept",
+  "prompt": "إزاي تعرف إن الـ endpoint آمن؟",
+  "options": [
+   "بيبدأ بـ https:// مش http://",
+   "لونه أخضر",
+   "بيشتغل بسرعة",
+   "بيستخدم POST"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول العلامة دي."
+ },
+ {
   "kind": "concept",
   "prompt": "إيه اللي بيتقارن بالقائمة المسموحة؟",
   "options": [
@@ -46483,6 +46528,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/9/0/1#q1",
+  "lessonKey": "mobile/9/0/1",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "Linking بيدي واجهة للتعامل مع إيه؟",
+  "options": [
+   "روابط التطبيق الجاية و الرايحة",
+   "قاعدة البيانات",
+   "الشبكة",
+   "الأذونات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/9/0/1#q2",
+  "lessonKey": "mobile/9/0/1",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "ليه custom scheme مش مثالي في لينك باللإيميل؟",
+  "options": [
+   "المستخدم ممكن يفتح الإيميل على جهاز مكتبي فاللينك مش هيشتغل",
+   "لأنه أبطأ",
+   "لأنه مش مدعوم على Android",
+   "لأنه بيحتاج صلاحية كاميرا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر السبب ده."
+ },
+ {
+  "id": "mobile/9/0/1#q3",
+  "lessonKey": "mobile/9/0/1",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "اسم الفكرة على iOS إيه؟",
+  "options": [
+   "Universal Links",
+   "Deep Links",
+   "App Links",
+   "Smart Links"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول Universal Links على iOS."
  },
  {
   "id": "mobile/9/0/10#q1",
