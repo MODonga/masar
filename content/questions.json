@@ -43200,6 +43200,51 @@
   "why": "ده تعريف الصفحة للـ prop."
  },
  {
+  "id": "mobile/4/0/0#q1",
+  "lessonKey": "mobile/4/0/0",
+  "phaseKey": "mobile/4",
+  "kind": "concept",
+  "prompt": "React Navigation مكتبة بتشتغل على إيه؟",
+  "options": [
+   "React Native و الويب",
+   "iOS بس",
+   "Android بس",
+   "ويب بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول for React Native and Web."
+ },
+ {
+  "id": "mobile/4/0/0#q2",
+  "lessonKey": "mobile/4/0/0",
+  "phaseKey": "mobile/4",
+  "kind": "concept",
+  "prompt": "الوظائف الأساسية موجودة في أنهي حزمة؟",
+  "options": [
+   "@react-navigation/native",
+   "react-native-screens",
+   "react-native-safe-area-context",
+   "expo-router"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول core functionality في الحزمة دي."
+ },
+ {
+  "id": "mobile/4/0/0#q3",
+  "lessonKey": "mobile/4/0/0",
+  "phaseKey": "mobile/4",
+  "kind": "concept",
+  "prompt": "تعديل MainActivity بيمنع إيه؟",
+  "options": [
+   "crashes مرتبطة بحالة الـ View بين إعادة تشغيل الـ Activity",
+   "مشاكل الشبكة",
+   "بطء الـ build",
+   "أخطاء الـ types"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر السبب ده صريح."
+ },
+ {
   "lessonKey": "mobile/4/0/1",
   "kind": "concept",
   "prompt": "إيه سلوك الـ Stack Navigator مع الشاشات؟",
@@ -43243,6 +43288,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/4/0/10#q1",
+  "lessonKey": "mobile/4/0/10",
+  "phaseKey": "mobile/4",
+  "kind": "concept",
+  "prompt": "Redux Toolkit بيوصف نفسه إنه إيه؟",
+  "options": [
+   "الطريقة القياسية لكتابة Redux logic",
+   "بديل لـ React",
+   "مكتبة UI",
+   "أداة build"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "mobile/4/0/10#q2",
+  "lessonKey": "mobile/4/0/10",
+  "phaseKey": "mobile/4",
+  "kind": "concept",
+  "prompt": "configureStore بيضيف أنهي middleware بشكل افتراضي؟",
+  "options": [
+   "redux-thunk",
+   "redux-saga",
+   "axios",
+   "mobx"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول includes redux-thunk by default."
+ },
+ {
+  "id": "mobile/4/0/10#q3",
+  "lessonKey": "mobile/4/0/10",
+  "phaseKey": "mobile/4",
+  "kind": "concept",
+  "prompt": "البندول الموصى به لمشروع جديد إيه؟",
+  "options": [
+   "template رسمي بييجي بـ Redux Toolkit و React-Redux متظبطين",
+   "كتابة كل حاجة من الصفر",
+   "نسخ كود من مشروع قديم",
+   "استخدام CDN بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتنصح بالـ template الرسمي."
  },
  {
   "lessonKey": "mobile/4/0/11",
