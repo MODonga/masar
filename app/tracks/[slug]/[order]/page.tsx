@@ -10,7 +10,7 @@ import { mixed } from '@/lib/bidi'
 import RepoForm from './repo-form'
 import TopicForm from './topic-form'
 export const dynamic = 'force-dynamic'
-type Item = { name: string; source: string | null }
+type Item = { name: string; source: string | null; sourceNote?: string }
 type Group = { title: string; items: Item[] }
 export default async function PhasePage({ params, searchParams }: { params: Promise<{ slug: string; order: string }>; searchParams: Promise<{ err?: string }> }) {
   const { slug, order } = await params; const { err } = await searchParams; const u = await requireUser()
@@ -61,7 +61,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
           <TopicForm phaseId={p.id} k={key} done={d} open={open} label={it.name} />
           {s ? <a className="src" href={s.url} target="_blank" rel="noopener noreferrer" title={`آخر تحقق: ${s.checkedAt.toISOString().slice(0, 10)}`}>
               <span className="muted">{s.kind === "official-docs" || s.kind === "official-standard" ? "المصدر الرسمي:" : s.kind === "university-course" ? "مصدر جامعي:" : s.kind === "industry-practice" ? "مصدر ممارسة صناعية (مش معيار رسمي):" : "مصدر موثوق:"}</span> <bdi>{s.name}</bdi> <bdi className="src-date">{s.checkedAt.toISOString().slice(0, 10)}</bdi></a>
-             : <span className="src">مفيش مصدر رسمي</span>}
+             : <span className="src">{it.sourceNote ?? 'مفيش مصدر رسمي'}</span>}
           {(() => { const l = lessons.get(key); if (!l) return null; const pc: string[] = JSON.parse(l.passCheck)
             return (<details className="lesson" open={key === firstLessonKey}><summary>
                 <span className="lt">{l.topic}</span><span className="ld">({l.estMinutes} دقيقة)</span>

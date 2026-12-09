@@ -1688,15 +1688,18 @@
     "items": [
      {
       "name": "URL Shortener",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: ده تمرين تصميم مفتوح، مفيش جهة رسمية بتنشر مواصفة ليه. اللي جنبه مصادر للأدوات اللي بتتبني بيها."
      },
      {
       "name": "E-commerce Platform",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: تصميم منصة تجارة إلكترونية تمرين مفتوح، مفيش مواصفة رسمية واحدة ليه."
      },
      {
       "name": "Ride Booking System",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: تصميم نظام حجز مشاوير تمرين مفتوح، مفيش مواصفة رسمية واحدة ليه."
      },
      {
       "name": "Notification System",
@@ -1775,7 +1778,8 @@
      },
      {
       "name": "Task Estimation",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: تقدير المهام مهارة مهنية، مفيش توثيق رسمي بيحدد طريقة واحدة."
      },
      {
       "name": "Debugging Production Issues",
@@ -1783,19 +1787,23 @@
      },
      {
       "name": "Technical Interviews",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: المقابلات التقنية ممارسة شركات، مفيش توثيق رسمي بيغطيها."
      },
      {
       "name": "Backend Coding Challenges",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: تحديات الكود ممارسة مهنية، مفيش مرجع رسمي ليها."
      },
      {
       "name": "SQL Interviews",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: أسئلة SQL في المقابلات ممارسة مهنية، مفيش توثيق رسمي ليها."
      },
      {
       "name": "System Design Interviews",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: مقابلات System Design ممارسة مهنية، مفيش مواصفة رسمية ليها."
      }
     ]
    },
@@ -1804,7 +1812,8 @@
     "items": [
      {
       "name": "3 مشاريع قوية بدل 15 مشروعًا بسيطًا",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: اختيار المشاريع رأي مهني، مفيش جهة رسمية بتنظمه."
      },
      {
       "name": "GitHub منظم",
@@ -1836,11 +1845,13 @@
      },
      {
       "name": "CV وLinkedIn موجهين لوظائف Backend",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: كتابة CV و LinkedIn ممارسة مهنية، مفيش توثيق رسمي ليها."
      },
      {
       "name": "استعداد لمقابلات Junior Backend Developer",
-      "source": null
+      "source": null,
+      "sourceNote": "مفيش مصدر رسمي: الاستعداد للمقابلات ممارسة مهنية، مفيش مرجع رسمي بيغطيها."
      }
     ]
    }

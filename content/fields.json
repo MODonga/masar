@@ -2193,7 +2193,8 @@
        },
        {
         "name": "Repository Pattern for Data Access",
-        "source": null
+        "source": null,
+        "sourceNote": "مفيش مصدر رسمي: الـ Repository Pattern ممارسة عامة، و التوثيق الرسمي بيغطي الأدوات نفسها مش النمط."
        },
        {
         "name": "Normalizing State",
