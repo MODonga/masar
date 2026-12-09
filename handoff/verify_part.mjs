@@ -251,6 +251,37 @@ for (const l of tsLessons) {
   else console.log('ok ts  ', l.key)
 }
 
+// ---------- run browser examples (real Chromium via Playwright) ----------
+// A lesson with lang "browser" carries an HTML document in `code`. It runs in a real headless
+// Chromium page, and the recorded `expected` is the console output it prints, line for line. This is
+// the leg that can execute layout, container queries, matchMedia and anything else jsdom cannot
+// compute; the page viewport is fixed at 1280x720 so measurements are the same on every machine.
+const browserLessons = lessons.filter(l => l.lang === 'browser' && l.status === 'published')
+if (browserLessons.length) {
+  let chromium
+  try { ({ chromium } = await import('playwright')) } catch { fail('setup', 'playwright not installed: npm i playwright') }
+  if (chromium) {
+    const browser = await chromium.launch()
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } })
+    for (const l of browserLessons) {
+      const page = await ctx.newPage()
+      const lines = []
+      page.on('console', m => lines.push(m.text()))
+      page.on('pageerror', e => lines.push('ERROR ' + e.message))
+      try {
+        await page.setContent(l.code, { waitUntil: 'load' })
+        await page.waitForTimeout(120)
+      } catch (e) { await page.close(); fail('browser ' + l.key, String(e.message).slice(0, 200)); continue }
+      await page.close()
+      const out = lines.length ? lines.join('\n') + '\n' : ''
+      if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('browser ' + l.key, 'no expected output yet (run with --write)') }
+      else if (l.expected !== out) fail('browser ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+      else console.log('ok browser', l.key)
+    }
+    await browser.close()
+  }
+}
+
 // ---------- run React / TSX examples (tsx + react-dom/server, jsdom available) ----------
 const reactLessons = lessons.filter(l => l.lang === 'react' && l.status === 'published')
 for (const l of reactLessons) {
@@ -293,6 +324,12 @@ const drafts = lessons.filter(l => l.status === 'draft')
 if (drafts.length) console.log('\n' + drafts.length + ' drafts skipped: not re-runnable here (' + drafts.map(l => l.key).join(', ') + ')')
 const engineLessons = lessons.filter(l => ['redis', 'mongo'].includes(l.lang) && l.status === 'published')
 for (const l of engineLessons) console.log('engine', l.key, '(' + l.lang + ') -> needs a live server: run scripts/verify-engines.mjs in the repo')
-if (write && !runOnly) { fs.writeFileSync(file, JSON.stringify(part, null, 1) + '\n'); console.log('written back:', file) }
+// --write persists the captured output, in a part file and in a plain lessons array alike, so a
+// recorded expected is never held only in memory.
+if (write) {
+  const payload = runOnly ? (Array.isArray(raw) ? raw : part.lessons) : part
+  fs.writeFileSync(file, JSON.stringify(payload, null, 1) + '\n')
+  console.log('written back:', file)
+}
 console.log('\n' + sources.length + ' sources, ' + itemByKey.size + ' topics, ' + lessons.length + ' lessons, ' + questions.length + ' questions, ' + bad + ' problems')
 process.exit(bad ? 1 : 0)

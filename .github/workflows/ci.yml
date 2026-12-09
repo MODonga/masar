@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [php, sql, js, ts, react, python, bash, csharp]
+        lang: [php, sql, js, ts, react, browser, python, bash, csharp]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
