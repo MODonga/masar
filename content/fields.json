@@ -7053,7 +7053,8 @@
        },
        {
         "name": "React Compiler",
-        "source": "react-compiler"
+        "source": "react-compiler",
+        "sourceNote": "مفيش درس هنا دلوقتي بالقصد: React Compiler محتاج babel-plugin-react-compiler يتثبت في الـ fixture و يتفعّل في الـ build، و بيتحقق منه بمقارنة الـ output المترجم. التقدير ساعة، مؤجل بقرار."
        },
        {
         "name": "Escape Hatches",
@@ -7446,15 +7447,18 @@
        },
        {
         "name": "Vitest with Next.js",
-        "source": "next-vitest"
+        "source": "next-vitest",
+        "sourceNote": "مفيش درس هنا دلوقتي بالقصد: الدرس محتاج يشغّل Vitest فعلاً و يقرا نتيجته، و ده leg جديد في الـ verifier (تثبيت الـ runner، fixture باختبار حقيقي، مقارنة الـ output). التقدير نص يوم شغل هندسي، مؤجل بقرار."
        },
        {
         "name": "Jest with Next.js",
-        "source": "next-jest"
+        "source": "next-jest",
+        "sourceNote": "مفيش درس هنا دلوقتي بالقصد: نفس سبب Vitest بالظبط — Jest محتاج يشغّل runner و يقرا نتيجته، و ده leg جديد مش إعداد. التقدير نص يوم، مؤجل بقرار."
        },
        {
         "name": "Playwright with Next.js",
-        "source": "next-playwright"
+        "source": "next-playwright",
+        "sourceNote": "مفيش درس هنا دلوقتي بالقصد: Playwright محتاج يشغّل متصفح و سيناريو حقيقي و يقارن النتيجة، و ده leg جديد فوق الـ browser leg اللي عندنا. التقدير نص يوم، مؤجل بقرار."
        },
        {
         "name": "React Developer Tools for Debugging",
