@@ -10153,6 +10153,31 @@
   "expected": "verdict\nincomplete\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الريترو بيطلع أفعال ملكها ناس بأسماء، و الأفعال المفتوحة هي اللي بتقيس التحسن.\nالاجتماع اللي بلا فعل مالك بيتكرر بنفس المشاكل في الدورة الجاية.",
+  "code": "const actions = [\n  { item: 'add smoke suite', owner: 'qa', done: true },\n  { item: 'fix flaky login', owner: 'dev', done: false },\n  { item: 'shorten review', owner: 'lead', done: false }\n]\nconst open = actions.filter((a) => !a.done)\nconsole.log(open.length)\nconsole.log(open.map((a) => a.owner).join(','))\nconsole.log(actions.filter((a) => a.done).length)",
+  "exercise": "اقفل فعل واحد مفتوح، و اطبع عدد الأفعال المفتوحة الجديد.",
+  "passCheck": [
+   "الأفعال المفتوحة بتتحسب",
+   "أصحاب الأفعال المفتوحة بيبانوا",
+   "عدد المكتمل بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\nqa,dev\n2",
+   "3\ndev,lead\n1",
+   "1\ndev\n1"
+  ],
+  "key": "qa-automation/1/0/12",
+  "topic": "Retrospectives & Process Improvement",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\ndev,lead\n1\n"
+ },
+ {
   "sourceSlug": "iso-29119",
   "explanation": "في الشلال التغذية الراجعة بتيجي مرة واحدة في الآخر، و في التكراري كل دورة بترجّع معلومة.\nالفرق في زمن أول معلومة هو اللي بيحدد تكلفة التصحيح، مش شكل الخطة على الورق.",
   "code": "function firstFeedback(cycleDays, cycles, iterative) {\n  return iterative ? cycleDays : cycleDays * cycles\n}\nconsole.log(firstFeedback(10, 4, true))\nconsole.log(firstFeedback(10, 4, false))\nconsole.log(firstFeedback(5, 6, true))",
@@ -10249,6 +10274,31 @@
   "expected": "0\nacceptance\nacceptance,system,integration,unit\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار بدري بيوفر: العيب اللي بيتكشف في التصميم تكلفته أقل بكتير من اللي بيتكشف بعد الإصدار.\nالتغذية الراجعة المستمرة بتخلي الفريق يعرف المشكلة قبل ما تتحول لدين تقني.",
+  "code": "const found = [\n  { stage: 'design', cost: 1 },\n  { stage: 'build', cost: 5 },\n  { stage: 'release', cost: 50 }\n]\nfunction totalUpTo(stage) {\n  const i = found.findIndex((f) => f.stage === stage)\n  return found.slice(0, i + 1).reduce((a, f) => a + f.cost, 0)\n}\nconsole.log(totalUpTo('design'))\nconsole.log(totalUpTo('release'))\nconsole.log(found[2].cost / found[0].cost)",
+  "exercise": "احسب التكلفة لحد مرحلة build، و اطبع الناتج.",
+  "passCheck": [
+   "التكلفة بتتجمع لحد المرحلة المطلوبة",
+   "كل المراحل بتتجمع في الآخر",
+   "نسبة تكلفة الإصدار للتصميم بتتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "56\n56\n50",
+   "1\n50\n5",
+   "1\n56\n5"
+  ],
+  "key": "qa-automation/1/0/6",
+  "topic": "Shift-Left & Continuous Feedback",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\n56\n50\n"
+ },
+ {
   "key": "qa-automation/1/0/7",
   "topic": "Defect Lifecycle & Severity vs Priority",
   "sourceSlug": "istqb-ctfl",
@@ -10321,6 +10371,31 @@
   "expected": "2\nR3\n"
  },
  {
+  "sourceSlug": "k6-docs",
+  "explanation": "اختبار الأداء بيقيس معدل النجاح و زمن الرد تحت حمل، مش بيقيس الشكل.\nنسبة الفشل هي أول مؤشر، لأن الردود الغلط بتخلي الأزمنة بلا معنى.",
+  "code": "function summarize(samples) {\n  const ok = samples.filter((s) => s.status < 400).length\n  const failed = samples.length - ok\n  const rate = Math.round((failed / samples.length) * 100)\n  return ok + '/' + failed + '/' + rate + '%'\n}\nconsole.log(summarize([{ status: 200 }, { status: 200 }]))\nconsole.log(summarize([{ status: 200 }, { status: 500 }]))\nconsole.log(summarize([{ status: 500 }, { status: 500 }]))",
+  "exercise": "ضيف رد بكود 404، و اطبع الملخص الجديد.",
+  "passCheck": [
+   "الردود الناجحة بتتحسب من الكود",
+   "نسبة الفشل بتتحول لمئوية",
+   "كل الردود الفاشلة بتدي 100%"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2/0/100%\n1/1/50%\n0/2/100%",
+   "2/0/0%\n1/1/100%\n0/2/0%",
+   "2/0/0%\n1/1/50%\n0/2/50%"
+  ],
+  "key": "qa-automation/10/0/0",
+  "topic": "What Performance Testing Measures",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2/0/0%\n1/1/50%\n0/2/100%\n"
+ },
+ {
   "key": "qa-automation/10/0/1",
   "topic": "Load vs Stress vs Spike",
   "sourceSlug": "k6-docs",
@@ -10343,6 +10418,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "load\nstress\nspike\n"
+ },
+ {
+  "sourceSlug": "k6-docs",
+  "explanation": "كل مستخدم افتراضي محتاج بياناته، فالعدد المطلوب هو المستخدمين في نصيب كل واحد.\nبيانات أقل من كده بتخلي المستخدمين يتنافسوا على نفس الصفوف، فالقياس يبقى غلط.",
+  "code": "function rowsFor(vus, perVu) {\n  return vus * perVu\n}\nconsole.log(rowsFor(50, 20))\nconsole.log(rowsFor(200, 20))\nconsole.log(rowsFor(200, 20) - rowsFor(50, 20))",
+  "exercise": "احسب الصفوف لـ 300 مستخدم بنصيب 15، و اطبع الناتج.",
+  "passCheck": [
+   "الصفوف بتتحسب لكل المستخدمين",
+   "الزيادة في الحمل بتزود الصفوف",
+   "الفرق بين الحملين بيتحسب"
+  ],
+  "estMinutes": 15,
+  "wrong": [
+   "1000\n4000\n2000",
+   "70\n220\n150",
+   "1000\n4000\n5000"
+  ],
+  "key": "qa-automation/10/0/10",
+  "topic": "Test Data Volume for Load Tests",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1000\n4000\n3000\n"
+ },
+ {
+  "sourceSlug": "k6-docs",
+  "explanation": "الانحدار بيتقاس بنسبة التغير بين تشغيلين، مش بالرقم المطلق.\nالإشارة بتفرق بين تحسن و تدهور، و الصفر معناه مفيش تغيير.",
+  "code": "function delta(before, after) {\n  const pct = ((after - before) / before) * 100\n  return (pct > 0 ? '+' : '') + Math.round(pct) + '%'\n}\nconsole.log(delta(200, 260))\nconsole.log(delta(200, 150))\nconsole.log(delta(250, 250))",
+  "exercise": "احسب التغير من 400 لـ 300، و اطبع الناتج.",
+  "passCheck": [
+   "التدهور بيطلع بإشارة موجبة",
+   "التحسن بيطلع بإشارة سالبة",
+   "بلا تغيير بيطلع صفر"
+  ],
+  "estMinutes": 15,
+  "wrong": [
+   "+60%\n-50%\n0%",
+   "+30%\n+25%\n0%",
+   "-30%\n-25%\n0%"
+  ],
+  "key": "qa-automation/10/0/11",
+  "topic": "Reporting Performance Regressions",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "+30%\n-25%\n0%\n"
  },
  {
   "key": "qa-automation/10/0/12",
@@ -10417,6 +10542,56 @@
   "expected": "1200\n1500\n"
  },
  {
+  "sourceSlug": "k6-docs",
+  "explanation": "السكربت بيعرّف الإعدادات و دالة التشغيل اللي كل مستخدم افتراضي بينفذها.\nهنا بنحاكي حلقة التشغيل في JavaScript، السكربت الحقيقي بيتنفذ بأداة k6.",
+  "code": "const script = {\n  options: { vus: 2, duration: '10s' },\n  run(vu) {\n    return 'vu' + vu + ':GET /'\n  }\n}\nconst lines = []\nfor (let vu = 1; vu <= script.options.vus; vu++) {\n  lines.push(script.run(vu))\n}\nconsole.log(lines.join('|'))\nconsole.log(script.options.duration)\nconsole.log(Object.keys(script).join(','))",
+  "exercise": "خلّي عدد المستخدمين 3، و اطبع عدد السطور.",
+  "passCheck": [
+   "كل مستخدم افتراضي بينفذ دالة التشغيل",
+   "المدة بتتقري من الإعدادات",
+   "الإعدادات و الدالة الاتنين موجودين"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "vu1:GET /|vu2:GET /\n10s\nrun",
+   "vu1:GET /|vu2:GET /|vu3:GET /\n10s\noptions,run",
+   "vu0:GET /|vu1:GET /\n10s\noptions,run"
+  ],
+  "key": "qa-automation/10/0/4",
+  "topic": "Writing a k6 Script",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "vu1:GET /|vu2:GET /\n10s\noptions,run\n"
+ },
+ {
+  "sourceSlug": "k6-docs",
+  "explanation": "الحد (threshold) بيفشل لما القيمة تعديه، و التقرير بيسمي المقياس اللي عدى.\nتسمية المقياس هي اللي بتمنع النقاش: يا عدى يا لأ.",
+  "code": "function threshold(summary, limits) {\n  const fails = Object.keys(limits).filter(\n    (k) => summary[k] > limits[k]\n  )\n  return fails.length ? 'fail: ' + fails.join(',') : 'pass'\n}\nconst result = { p95: 480, error_rate: 0.02 }\nconsole.log(threshold(result, { p95: 500, error_rate: 0.01 }))\nconsole.log(threshold(result, { p95: 600, error_rate: 0.05 }))\nconsole.log(Object.keys(result).length)",
+  "exercise": "حدد الحد لـ p95 عند 400، و اطبع نتيجة التقرير.",
+  "passCheck": [
+   "المقياس اللي عدى بيتسمى",
+   "كل المقاييس في الحدود بترجع pass",
+   "عدد المقاييس بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "fail: p95\npass\n2",
+   "fail: p95,error_rate\nfail: error_rate\n2",
+   "pass\npass\n3"
+  ],
+  "key": "qa-automation/10/0/5",
+  "topic": "Reading k6 Results",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "fail: error_rate\npass\n2\n"
+ },
+ {
   "key": "qa-automation/10/0/6",
   "topic": "Percentiles vs Averages",
   "sourceSlug": "mdn-performance",
@@ -10439,6 +10614,106 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "1000\n550\n"
+ },
+ {
+  "sourceSlug": "mdn-performance",
+  "explanation": "LCP بيقيس ظهور أكبر عنصر، INP بيقيس استجابة التفاعل، CLS بيقيس حركة التخطيط.\nكل مقياس ليه حد، و المقارنة بالحد بتقولك أي مقياس عدى.",
+  "code": "const budget = { lcp: 2500, inp: 200, cls: 0.1 }\nconst measured = { lcp: 1800, inp: 320, cls: 0.05 }\nconst over = Object.keys(budget).filter((k) => measured[k] > budget[k])\nconsole.log(over.join(','))\nconsole.log(over.length)\nconsole.log(measured.lcp <= budget.lcp)",
+  "exercise": "خلّي CLS = 0.2، و اطبع المقاييس اللي عدت الحد.",
+  "passCheck": [
+   "المقياس اللي عدى بيتسمى",
+   "عدده بيتحسب",
+   "المقارنة بترجع صح أو خطأ"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "lcp,inp\n2\ntrue",
+   "inp,cls\n2\ntrue",
+   "inp\n1\nfalse"
+  ],
+  "key": "qa-automation/10/0/7",
+  "topic": "Front-End Metrics: LCP, INP, CLS",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "inp\n1\ntrue\n"
+ },
+ {
+  "sourceSlug": "mdn-performance",
+  "explanation": "قياس التحميل بيعتمد على نقطة بداية موحدة، و الوقت بيتحسب منها لكل مورد.\nهنا بنحاكي مدخلات الـ performance entries بقيم ثابتة، مش بنقيس متصفح حقيقي.",
+  "code": "function sinceNavigation(entries, start) {\n  const nav = entries.find((e) => e.name === 'navigation')\n  return entries\n    .filter((e) => e.startTime >= start)\n    .map((e) => e.name + '@' + Math.round(e.startTime - nav.startTime))\n}\nconst entries = [\n  { name: 'navigation', startTime: 100 },\n  { name: 'hero.png', startTime: 400 },\n  { name: 'chart.js', startTime: 900 }\n]\nconsole.log(sinceNavigation(entries, 400).join(','))\nconsole.log(entries.length)",
+  "exercise": "ابدأ من 100، و اطبع كل الموارد مع أوقاتها.",
+  "passCheck": [
+   "الوقت بيتحسب من نقطة البداية",
+   "الفلتر بيشيل الموارد الأقدم",
+   "عدد المدخلات بيتحسب"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "hero.png@400,chart.js@900\n3",
+   "hero.png@300,chart.js@800\n2",
+   "chart.js@800\n3"
+  ],
+  "key": "qa-automation/10/0/8",
+  "topic": "Measuring Page Load Locally",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "hero.png@300,chart.js@800\n3\n"
+ },
+ {
+  "sourceSlug": "k6-docs",
+  "explanation": "عنق الزجاجة هو المرحلة اللي بتاخد أكبر جزء من الزمن الكلي.\nنسبته للكلي بتوريك أولوية التحسين، مش أطول مرحلة بالعين.",
+  "code": "const stages = [\n  { name: 'app', ms: 40 },\n  { name: 'db', ms: 300 },\n  { name: 'cache', ms: 5 }\n]\nconst total = stages.reduce((a, s) => a + s.ms, 0)\nconst worst = [...stages].sort((a, b) => b.ms - a.ms)[0]\nconsole.log(total)\nconsole.log(worst.name)\nconsole.log(Math.round((worst.ms / total) * 100) + '%')",
+  "exercise": "خلّي app = 200، و اطبع المرحلة الأبطأ الجديدة.",
+  "passCheck": [
+   "الزمن الكلي بيتجمع",
+   "الأبطأ بيتحدد بالترتيب",
+   "النسبة بتتحسب من الكلي"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "345\ndb\n300%",
+   "345\napp\n87%",
+   "345\ndb\n12%"
+  ],
+  "key": "qa-automation/10/0/9",
+  "topic": "Bottleneck Analysis",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 10,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "345\ndb\n87%\n"
+ },
+ {
+  "sourceSlug": "gh-actions",
+  "explanation": "الـ CI بيشغل الاختبارات على كل دفعة، فالفشل بيظهر في الدقيقة اللي بعده مش بعد أسبوع.\nالحكم بيتحدد من عدد الفشل، و مش من إن التشغيل خلص.",
+  "code": "const runs = [\n  { id: 1, branch: 'main', tests: 120, failed: 0 },\n  { id: 2, branch: 'feat/x', tests: 120, failed: 3 }\n]\nfunction verdict(run) {\n  if (run.failed === 0) return 'green ' + run.id\n  return 'red ' + run.id + ' (' + run.failed + ')'\n}\nconsole.log(runs.map(verdict).join('|'))\nconsole.log(runs.filter((r) => r.failed > 0).length)\nconsole.log(runs[0].tests === runs[1].tests)",
+  "exercise": "ضيف تشغيل تالت بفشل واحد، و اطبع عدد التشغيلات الحمراء.",
+  "passCheck": [
+   "التشغيل بلا فشل بيطلع green",
+   "التشغيل بفشل بيطلع red بعدد الفشل",
+   "الفرع مش بيأثر على الحكم"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "green 1|green 2\n0\ntrue",
+   "red 1|red 2 (3)\n2\ntrue",
+   "green 1|red 2 (3)\n2\nfalse"
+  ],
+  "key": "qa-automation/11/0/0",
+  "topic": "What CI Does for Tests",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "green 1|red 2 (3)\n1\ntrue\n"
  },
  {
   "key": "qa-automation/11/0/1",
@@ -10465,6 +10740,81 @@
   "expected": "build>test>report\n"
  },
  {
+  "sourceSlug": "pw-ci",
+  "explanation": "التقرير بيتحول لقرار: نسبة نجاح مقارنة بحد أدنى.\nالحد بيخلي القرار رقم، فمفيش نقاش إذا كان التقرير كويس ولا لأ.",
+  "code": "function gate(report, minPassRate) {\n  const rate = report.passed / report.total\n  return {\n    rate: Math.round(rate * 100) + '%',\n    verdict: rate >= minPassRate ? 'gate open' : 'gate closed'\n  }\n}\nconst a = gate({ passed: 95, total: 100 }, 0.9)\nconst b = gate({ passed: 80, total: 100 }, 0.9)\nconsole.log(a.rate + ' ' + a.verdict)\nconsole.log(b.rate + ' ' + b.verdict)",
+  "exercise": "حدد الحد الأدنى 0.8، و اطبع حكم التقرير التاني.",
+  "passCheck": [
+   "النسبة بتتحول لمئوية",
+   "الحد بيفتح أو يقفل البوابة",
+   "كل تقرير بيتحسب لوحده"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "95% gate open\n80% gate open",
+   "0.95 gate open\n0.8 gate closed",
+   "95% gate closed\n80% gate open"
+  ],
+  "key": "qa-automation/11/0/10",
+  "topic": "Test Reports as a Gate",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "95% gate open\n80% gate closed\n"
+ },
+ {
+  "sourceSlug": "gh-workflow-syntax",
+  "explanation": "التشغيل الليلي بيغطي ما فاتش الدورة السريعة، زي اختبارات بطيئة.\nالفرق بالساعات هو اللي بيقول إذا كان الدور جه، مش الوقت الحالي لوحده.",
+  "code": "function due(lastRun, now, everyHours) {\n  const hours = (now - lastRun) / 3600000\n  if (hours >= everyHours) return 'run now'\n  return 'wait ' + Math.ceil(everyHours - hours) + 'h'\n}\nconst last = Date.parse('2026-12-08T22:00:00Z')\nconsole.log(due(last, Date.parse('2026-12-09T02:00:00Z'), 24))\nconsole.log(due(last, Date.parse('2026-12-09T23:00:00Z'), 24))",
+  "exercise": "اطلب دورة كل 6 ساعات من نفس آخر تشغيل، و اطبع الناتج في وقت 02:00.",
+  "passCheck": [
+   "الفرق بالساعات بيتحسب",
+   "الدورة ما جاتش قبل ميعادها",
+   "الدورة بتشتغل بعد الميعاد"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "run now\nrun now",
+   "wait 20h\nwait 1h",
+   "wait 22h\nrun now"
+  ],
+  "key": "qa-automation/11/0/11",
+  "topic": "Nightly Regression Runs",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "wait 20h\nrun now\n"
+ },
+ {
+  "sourceSlug": "pw-ci",
+  "explanation": "أول خطوة فاشلة هي اللي بتوقف الباقي، فمنها بتبدأ.\nرسالة الفشل من اللوج بتوفر جولات، بدل ما تعيد التشغيل و تستنى.",
+  "code": "const steps = [\n  { name: 'install', ok: true },\n  { name: 'build', ok: true },\n  { name: 'test', ok: false, log: 'AssertionError: expected 3' }\n]\nfunction firstFailure(list) {\n  const i = list.findIndex((s) => !s.ok)\n  if (i === -1) return 'all green'\n  return list[i].name + ': ' + list[i].log\n}\nconsole.log(firstFailure(steps))\nconsole.log(steps.filter((s) => s.ok).length)\nconsole.log(firstFailure([{ name: 'lint', ok: true }]))",
+  "exercise": "خلّي build هو الفاشل، و اطبع أول خطوة فاشلة.",
+  "passCheck": [
+   "أول فشل بيتحدد بالترتيب",
+   "رسالة اللوج بتظهر مع اسم الخطوة",
+   "كل الخطوات الناجحة بترجع all green"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "install: undefined\n2\nall green",
+   "test: AssertionError: expected 3\n3\nall green",
+   "build: undefined\n1\nall green"
+  ],
+  "key": "qa-automation/11/0/12",
+  "topic": "Debugging a Red Pipeline",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "test: AssertionError: expected 3\n2\nall green\n"
+ },
+ {
   "key": "qa-automation/11/0/2",
   "topic": "Triggers: push, PR, Schedule",
   "sourceSlug": "gh-workflow-syntax",
@@ -10487,6 +10837,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "2\ntrue,true,false\n"
+ },
+ {
+  "sourceSlug": "gh-workflow-syntax",
+  "explanation": "الـ cache بيمنع إعادة تنزيل الحزم لما ملف القفل ما اتغيرش.\nأول تشغيل بيدفع التكلفة، و اللي بعده بيلاقي المفتاح موجود.",
+  "code": "const cache = new Map()\nlet installs = 0\nfunction install(key) {\n  if (cache.has(key)) return 'hit ' + cache.get(key)\n  installs++\n  cache.set(key, 'modules-' + installs)\n  return 'miss modules-' + installs\n}\nconsole.log(install('lock-abc'))\nconsole.log(install('lock-abc'))\nconsole.log(installs)",
+  "exercise": "غيّر مفتاح القفل، و اطبع نتيجة التثبيت التانية.",
+  "passCheck": [
+   "أول طلب بيدفع التكلفة",
+   "نفس المفتاح بيرجع hit",
+   "عدد التثبيتات الحقيقية بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "hit modules-1\nhit modules-1\n0",
+   "miss modules-1\nmiss modules-2\n2",
+   "miss modules-1\nhit modules-1\n2"
+  ],
+  "key": "qa-automation/11/0/3",
+  "topic": "Caching Dependencies",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "miss modules-1\nhit modules-1\n1\n"
  },
  {
   "key": "qa-automation/11/0/4",
@@ -10537,6 +10912,31 @@
   "expected": "t1,t3,t5\nt2,t4\n"
  },
  {
+  "sourceSlug": "pw-ci",
+  "explanation": "على الـ CI مفيش شاشة، فالمتصفح بيشتغل headless و بيسجل trace للفشل.\nمحلياً بتشوف المتصفح عشان تشوف المشكلة بعينك.",
+  "code": "function launch(env) {\n  const opts = { headless: env === 'ci', trace: env === 'ci' }\n  return Object.keys(opts)\n    .filter((k) => opts[k])\n    .join(',') || 'none'\n}\nconsole.log(launch('ci'))\nconsole.log(launch('local'))\nconsole.log(launch('ci').length)",
+  "exercise": "شغّل بالبيئة staging، و اطبع الخيارات الفعّالة.",
+  "passCheck": [
+   "الـ CI بيفعّل الوضع بلا واجهة",
+   "المحلي بلا خيارات",
+   "طول النص بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "headless\nnone\n8",
+   "headless,trace\nheadless\n14",
+   "trace\nnone\n5"
+  ],
+  "key": "qa-automation/11/0/6",
+  "topic": "Headless Browsers in CI",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "headless,trace\nnone\n14\n"
+ },
+ {
   "key": "qa-automation/11/0/7",
   "topic": "Retries & Flaky Policy",
   "sourceSlug": "pw-ci",
@@ -10559,6 +10959,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "{\"result\":\"pass\",\"attempts\":2}\n{\"result\":\"fail\",\"attempts\":2}\n"
+ },
+ {
+  "sourceSlug": "gh-actions",
+  "explanation": "الأسرار بتتحقن كمتغيرات و ما بتتكتبش في الملف.\nالتنقيح في اللوج بيمنع تسريب القيمة لو ظهرت في رسالة خطأ.",
+  "code": "function redact(line, secrets) {\n  return secrets.reduce((acc, s) => acc.split(s).join('***'), line)\n}\nconst secrets = ['tkn_live_123', 'pw-9']\nconst log = 'auth tkn_live_123 ok, pass pw-9'\nconsole.log(redact(log, secrets))\nconsole.log(redact(log, secrets).includes('tkn_live_123'))\nconsole.log(secrets.length)",
+  "exercise": "ضيف سر تالت، و اطبع السطر بعد التنقيح.",
+  "passCheck": [
+   "كل سر بيتحول لنجوم",
+   "القيمة الأصلية مش بتظهر",
+   "عدد الأسرار بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "auth *** ok, pass ***\ntrue\n2",
+   "auth tkn_live_123 ok, pass ***\nfalse\n2",
+   "auth *** ok, pass ***\nfalse\n3"
+  ],
+  "key": "qa-automation/11/0/8",
+  "topic": "Secrets in CI",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "auth *** ok, pass ***\nfalse\n2\n"
+ },
+ {
+  "sourceSlug": "gh-actions",
+  "explanation": "حماية الفرع بتمنع الدمج لحد ما كل الفحوص المطلوبة تنجح.\nالفحص اللي مش pass بيمنع الدمج و بيبان باسمه، مش برسالة عامة.",
+  "code": "const rules = {\n  required: ['test', 'lint'],\n  status: { test: 'pass', lint: 'fail' }\n}\nconst blocked = rules.required.filter((c) => rules.status[c] !== 'pass')\nconsole.log(blocked.join(','))\nconsole.log(blocked.length ? 'merge blocked' : 'merge allowed')\nconsole.log(rules.required.length)",
+  "exercise": "خلّي lint = pass، و اطبع حكم الدمج.",
+  "passCheck": [
+   "الفحص الفاشل بيتسمى",
+   "وجود فحص فاشل بيمنع الدمج",
+   "عدد الفحوص المطلوبة بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "test, lint\nmerge blocked\n2",
+   "lint\nmerge allowed\n2",
+   "lint\nmerge blocked\n1"
+  ],
+  "key": "qa-automation/11/0/9",
+  "topic": "Required Checks & Branch Protection",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 11,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "lint\nmerge blocked\n2\n"
  },
  {
   "key": "qa-automation/12/0/0",
@@ -10585,6 +11035,31 @@
   "expected": "292\n4\n"
  },
  {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "كل طبقة ليها نطاق: دالة واحدة، أو خدمتين مع بعض، أو المسار كامل من الواجهة.\nزمن الطبقة بيفرق جداً، فالتوزيع بيحدد سرعة التغذية الراجعة.",
+  "code": "const layers = [\n  { name: 'unit', count: 200, ms: 5 },\n  { name: 'integration', count: 40, ms: 120 },\n  { name: 'e2e', count: 10, ms: 3000 }\n]\nconst time = layers.map((l) => l.count * l.ms)\nconsole.log(time.join(','))\nconsole.log(time.reduce((a, b) => a + b, 0))\nconsole.log(layers[2].count / layers[0].count)",
+  "exercise": "ضاعف عدد اختبارات الـ e2e، و اطبع الزمن الكلي الجديد.",
+  "passCheck": [
+   "زمن كل طبقة بيتحسب من العدد",
+   "الزمن الكلي بيتجمع",
+   "نسبة أعداد الطبقتين بتتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "1000,4800,3000\n8800\n0.05",
+   "1000,4800,30000\n35800\n0.5",
+   "1000,4800,30000\n8800\n0.05"
+  ],
+  "key": "qa-automation/12/0/1",
+  "topic": "Layer Boundaries: Unit, Integration, E2E",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1000,4800,30000\n35800\n0.05\n"
+ },
+ {
   "key": "qa-automation/12/0/10",
   "topic": "Flaky Test Ownership & Quarantine",
   "sourceSlug": "pw-best-practices",
@@ -10607,6 +11082,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "cart.spec\n1\n"
+ },
+ {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "مراجعة كود الاختبار بتدور على قواعد واضحة، مش على رأي.\nكل قاعدة متحققة بتتحول لطلب تعديل مسمى، فالنقاش بيبقى قصير.",
+  "code": "const findings = [\n  { rule: 'no-sleep', hit: true },\n  { rule: 'one-assert', hit: false },\n  { rule: 'clear-name', hit: true }\n]\nconst hits = findings.filter((f) => f.hit).map((f) => f.rule)\nconsole.log(hits.join(','))\nconsole.log(findings.length - hits.length)\nconsole.log(hits.length ? 'changes requested' : 'approved')",
+  "exercise": "خلّي كل القواعد محققة، و اطبع حكم المراجعة.",
+  "passCheck": [
+   "القواعد المحققة بتتجمع",
+   "عدد القواعد السليمة بيتحسب",
+   "وجود مخالفة بيمنع الموافقة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "no-sleep,clear-name\n2\nchanges requested",
+   "no-sleep,one-assert,clear-name\n0\nchanges requested",
+   "no-sleep,clear-name\n1\napproved"
+  ],
+  "key": "qa-automation/12/0/11",
+  "topic": "Reviewing Test Code",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "no-sleep,clear-name\n1\nchanges requested\n"
+ },
+ {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "الجودة بتتحسن لما كل دور بيملك أخطاءه و بيصلحها بنفسه.\nالملكية المشتركة بتقلل الوقت الضايع في نقل المسؤولية.",
+  "code": "const team = [\n  { role: 'dev', fixesOwnBugs: true },\n  { role: 'qa', fixesOwnBugs: true },\n  { role: 'pm', fixesOwnBugs: false }\n]\nconst owners = team.filter((t) => t.fixesOwnBugs).map((t) => t.role)\nconsole.log(owners.join(','))\nconsole.log(team.length - owners.length)\nconsole.log(Math.round((owners.length / team.length) * 100) + '%')",
+  "exercise": "خلّي كل الفريق مالك، و اطبع النسبة الجديدة.",
+  "passCheck": [
+   "الأدوار المالكة بتتجمع",
+   "عدد الأدوار غير المالكة بيتحسب",
+   "النسبة بتتحسب من الفريق كله"
+  ],
+  "estMinutes": 15,
+  "wrong": [
+   "dev,qa\n1\n66%",
+   "dev,qa,pm\n0\n67%",
+   "dev,qa\n2\n67%"
+  ],
+  "key": "qa-automation/12/0/12",
+  "topic": "Building a Quality Culture",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "dev,qa\n1\n67%\n"
  },
  {
   "key": "qa-automation/12/0/2",
@@ -10679,6 +11204,131 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "id-1\nid-2\nid-1\n"
+ },
+ {
+  "sourceSlug": "pw-pom",
+  "explanation": "الـ page object بيمثل صفحة و بيعرض أفعالها، فالتفاصيل بتفضل في مكان واحد.\nالمساعد العام بيتشارك بين الصفحات، و ده اللي بيمنع تكرار الكود.",
+  "code": "function pageObject(name, methods) {\n  return {\n    name,\n    call: (m) => (methods.includes(m) ? name + '.' + m : 'unknown ' + m)\n  }\n}\nconst cart = pageObject('cart', ['open', 'add'])\nconsole.log(cart.call('add'))\nconsole.log(cart.call('checkout'))\nconsole.log(typeof cart.call)",
+  "exercise": "ضيف الفعل checkout للصفحة، و اطبع نتيجة النداء.",
+  "passCheck": [
+   "الفعل المعروف بيرجع اسم الصفحة و الفعل",
+   "الفعل غير المعروف بيترجع باسمه",
+   "نوع الدالة بيتحقق"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "cart.add\ncheckout\nfunction",
+   "cart.add\nunknown checkout\nobject",
+   "add\nunknown checkout\nfunction"
+  ],
+  "key": "qa-automation/12/0/5",
+  "topic": "Page Objects vs Helpers",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "cart.add\nunknown checkout\nfunction\n"
+ },
+ {
+  "sourceSlug": "node-test",
+  "explanation": "الـ builder بيبدأ بقيم افتراضية و بيسمح بتعديل الحقل المطلوب بس.\nده بيخلي الاختبار يوضح الفرق المقصود بدل ما يكرر كل الحقول.",
+  "code": "const builders = {\n  user: (o) => ({ id: 1, role: 'viewer', ...o })\n}\nconst a = builders.user({})\nconst b = builders.user({ role: 'admin' })\nconsole.log(a.role + '/' + b.role)\nconsole.log(Object.keys(a).join(','))\nconsole.log(a.role === b.role)",
+  "exercise": "اعمل مستخدم بمعرّف 5، و اطبع المعرّف الجديد.",
+  "passCheck": [
+   "الافتراضي بيفضل لو ما اتعدلش",
+   "التعديل بيغلب الافتراضي",
+   "الحقول بتبان في الكائن"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "admin/admin\nid,role\ntrue",
+   "viewer/admin\nrole\nfalse",
+   "viewer/admin\nid,role\ntrue"
+  ],
+  "key": "qa-automation/12/0/6",
+  "topic": "Test Data Management Strategy",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "viewer/admin\nid,role\nfalse\n"
+ },
+ {
+  "sourceSlug": "gh-actions",
+  "explanation": "الإعداد بيتجمع من قيم افتراضية و تعديل لكل بيئة.\nكل بيئة بتعدل اللي يخصها بس، و الباقي بيفضل من الافتراضي.",
+  "code": "const defaults = { baseUrl: 'http://localhost:3000', retries: 0 }\nconst envs = {\n  ci: { ...defaults, baseUrl: 'http://app:3000', retries: 2 },\n  staging: { ...defaults, baseUrl: 'https://staging.example' }\n}\nconsole.log(envs.ci.retries)\nconsole.log(envs.staging.baseUrl)\nconsole.log(Object.keys(envs).join(','))",
+  "exercise": "ضيف بيئة local بلا تعديلات، و اطبع عنوانها.",
+  "passCheck": [
+   "تعديل البيئة بيغلب الافتراضي",
+   "البيئة اللي ما عدلتش بترجع الافتراضي",
+   "أسماء البيئات بتبان"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "0\nhttps://staging.example\nci,staging",
+   "2\nhttp://localhost:3000\nci,staging",
+   "2\nhttps://staging.example\nbaseUrl,retries"
+  ],
+  "key": "qa-automation/12/0/7",
+  "topic": "Environment Configuration",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\nhttps://staging.example\nci,staging\n"
+ },
+ {
+  "sourceSlug": "gh-actions",
+  "explanation": "تسجيل الأحداث بوقتها بيوريك الفشل جه بعد أي خطوة بكام.\nالترتيب نفسه بيثبت إن الخطوات اتنفذت زي ما متوقع.",
+  "code": "const events = [\n  { type: 'start', t: 0 },\n  { type: 'step', t: 400, name: 'login' },\n  { type: 'fail', t: 900, name: 'checkout' }\n]\nconst fails = events.filter((e) => e.type === 'fail')\nconsole.log(fails.length)\nconsole.log(fails[0].t - events[1].t)\nconsole.log(events.map((e) => e.type).join('>'))",
+  "exercise": "ضيف حدث step تاني، و اطبع تسلسل الأنواع.",
+  "passCheck": [
+   "عدد أحداث الفشل بيتحسب",
+   "الفرق الزمني بين الفشل و الخطوة بيتحسب",
+   "التسلسل بيحفظ الترتيب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "1\n900\nstart>step>fail",
+   "2\n500\nstart>step>fail",
+   "1\n500\nstart>fail>step"
+  ],
+  "key": "qa-automation/12/0/8",
+  "topic": "Observability of Test Runs",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\n500\nstart>step>fail\n"
+ },
+ {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "نسبة النجاح بلا زمن الدورة بتخبي التكلفة الحقيقية على الفريق.\nالرقم المفيد بيجمع الجودة و الوقت مع بعض.",
+  "code": "const runs = [\n  { passed: 90, failed: 10, minutes: 8 },\n  { passed: 99, failed: 1, minutes: 6 }\n]\nfunction passRate(r) {\n  return Math.round((r.passed / (r.passed + r.failed)) * 100)\n}\nconsole.log(runs.map(passRate).join(','))\nconsole.log(runs.reduce((a, r) => a + r.minutes, 0))\nconsole.log(passRate(runs[1]) > passRate(runs[0]))",
+  "exercise": "ضيف تشغيل تالت بنسبة 100% و 5 دقايق، و اطبع الزمن الكلي.",
+  "passCheck": [
+   "النسبة بتتحسب من الناجح و الفاشل",
+   "الزمن الكلي بيتجمع",
+   "المقارنة بين التشغيلين بترجع صح أو خطأ"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "90,99\n8\nfalse",
+   "9,99\n14\ntrue",
+   "90,99\n14\nfalse"
+  ],
+  "key": "qa-automation/12/0/9",
+  "topic": "Quality Metrics that Matter",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 12,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "90,99\n14\ntrue\n"
  },
  {
   "sourceSlug": "istqb-ctfl",
@@ -10799,6 +11449,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "actual,env\nneeds rework\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار بيثبت وجود عيوب، و ما يقدرش يثبت غيابها.\nعشان كده التقرير بيقول اللي اتلاقى، مش إن المنتج سليم.",
+  "code": "function canProve(defectsFound, totalPossible) {\n  if (defectsFound === 0) return 'no defects observed'\n  return 'defects exist, absence unproven'\n}\nconsole.log(canProve(0, 1000))\nconsole.log(canProve(3, 1000))\nconsole.log(canProve(3, 1000).includes('unproven'))",
+  "exercise": "اطبع نتيجة فحص لقى 10 عيوب، و شوف النص.",
+  "passCheck": [
+   "صفر عيوب مش معناه سليم",
+   "وجود عيب بيثبت وجود العيوب",
+   "النص بيقول إن الغياب مش مثبت"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "no defects observed\nno defects observed\nfalse",
+   "no defects observed\ndefects exist, absence unproven\nfalse",
+   "defects exist, absence unproven\ndefects exist, absence unproven\ntrue"
+  ],
+  "key": "qa-automation/2/0/2",
+  "topic": "The Seven Testing Principles",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "no defects observed\ndefects exist, absence unproven\ntrue\n"
  },
  {
   "sourceSlug": "iso-29119",
@@ -10945,6 +11620,31 @@
   "expected": "health,login\ntrue\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار الاستكشافي بيتنفذ حسب charter بمدة و هدف، مش سيناريو مكتوب بالكامل.\nالملاحظات المكتوبة هي الدليل، و بدونها ما فيش أثر للجلسة.",
+  "code": "const charters = [\n  { area: 'checkout', minutes: 60, notes: ['empty cart'] },\n  { area: 'login', minutes: 30, notes: [] }\n]\nconst notes = charters.flatMap((c) => c.notes)\nconsole.log(notes.length)\nconsole.log(charters.reduce((a, c) => a + c.minutes, 0))\nconst silent = charters.filter((c) => c.notes.length === 0)\nconsole.log(silent.map((c) => c.area).join(','))",
+  "exercise": "ضيف ملاحظة لجلسة login، و اطبع عدد الملاحظات.",
+  "passCheck": [
+   "الملاحظات بتتجمع من كل الجلسات",
+   "وقت الجلسات بيتجمع",
+   "الجلسات اللي بلا ملاحظات بتظهر"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n90\nlogin",
+   "1\n60\nlogin",
+   "1\n90\ncheckout"
+  ],
+  "key": "qa-automation/2/0/9",
+  "topic": "Exploratory Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\n90\nlogin\n"
+ },
+ {
   "key": "qa-automation/3/0/0",
   "topic": "Equivalence Partitioning",
   "sourceSlug": "istqb-ctfl",
@@ -11041,6 +11741,31 @@
   "expected": "T3:16,T1:15,T2:2\nT3,T2\n25\n"
  },
  {
+  "sourceSlug": "mdn-testing",
+  "explanation": "التقنية اللي ليها خطوات واضحة و نتيجة محددة بتتحول لسكربت.\nالاستكشاف بيفضل بشري لأنه بيعتمد على حكم المختبر في اللحظة.",
+  "code": "const steps = [\n  { technique: 'boundary', automated: true },\n  { technique: 'exploratory', automated: false }\n]\nfunction plan(list) {\n  return list.map(\n    (s) => s.technique + ':' + (s.automated ? 'script' : 'manual')\n  )\n}\nconsole.log(plan(steps).join('|'))\nconsole.log(steps.filter((s) => !s.automated).length)\nconsole.log(plan(steps)[0])",
+  "exercise": "ضيف تقنية decision table كسكربت، و اطبع عدد الأسكربتات.",
+  "passCheck": [
+   "التقنية الآلية بتتحول لسكربت",
+   "التقنية اليدوية بتفضل manual",
+   "العدد بيتحسب من الخطة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "boundary:manual|exploratory:script\n1\nboundary:manual",
+   "boundary:script|exploratory:manual\n2\nboundary:script",
+   "boundary:script|exploratory:manual\n1\nexploratory:manual"
+  ],
+  "key": "qa-automation/3/0/12",
+  "topic": "From Technique to Automation",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "boundary:script|exploratory:manual\n1\nboundary:script\n"
+ },
+ {
   "key": "qa-automation/3/0/2",
   "topic": "Decision Tables",
   "sourceSlug": "istqb-ctfl",
@@ -11135,6 +11860,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "chrome/s,chrome/l,firefox/s,firefox/l\n4\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "تقنيات الخبرة بتعتمد على اللي اكتشفه المختبر قبل كده، مش على قاعدة مكتوبة.\nالنتيجة بتتقاس بعدد العيوب المكتشفة في نفس الوقت، فبتوجه الجلسة الجاية.",
+  "code": "const testers = [\n  { name: 'a', years: 2, foundBugs: 4 },\n  { name: 'b', years: 9, foundBugs: 12 }\n]\nfunction best(list) {\n  return [...list].sort((x, y) => y.foundBugs - x.foundBugs)[0].name\n}\nconsole.log(best(testers))\nconsole.log(testers.reduce((a, t) => a + t.foundBugs, 0))\nconsole.log(testers[1].years > testers[0].years)",
+  "exercise": "خلّي المختبر a يكتشف 15 عيب، و اطبع الأفضل.",
+  "passCheck": [
+   "الأفضل بيتحدد بعدد العيوب",
+   "مجموع العيوب بيتحسب",
+   "الخبرة بتتقارن بين المختبرين"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "a\n16\ntrue",
+   "b\n16\nfalse",
+   "b\n4\ntrue"
+  ],
+  "key": "qa-automation/3/0/6",
+  "topic": "Experience-Based Techniques",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "b\n16\ntrue\n"
  },
  {
   "sourceSlug": "istqb-ctfl",
@@ -11304,6 +12054,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "sent to a@x\nsent to b@x\n2\na@x\n"
+ },
+ {
+  "sourceSlug": "ts-everyday-types",
+  "explanation": "الأنواع بتتكشف الأخطاء وقت الكتابة قبل التشغيل، و بتوضح شكل البيانات المتوقع.\nهنا بنحاكي فحص النوع وقت التشغيل بـ typeof، لأن المترجم نفسه مش شغال في المثال.",
+  "code": "function typed(value) {\n  if (typeof value === 'number') return 'number'\n  if (typeof value === 'string') return 'string'\n  return 'other'\n}\nconst samples = [1, 'x', null]\nconsole.log(samples.map(typed).join(','))\nconsole.log(samples.filter((s) => typed(s) === 'other').length)\nconsole.log(typed(samples[1]))",
+  "exercise": "ضيف قيمة boolean، و اطبع ناتج الفحص بتاعها.",
+  "passCheck": [
+   "الرقم و النص بيتفرقوا",
+   "القيم التانية بترجع other",
+   "عدد القيم التانية بيتحسب"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "number,string,null\n0\nstring",
+   "number,string,other\n1\nnumber",
+   "other,other,other\n3\nstring"
+  ],
+  "key": "qa-automation/4/0/12",
+  "topic": "Typed Test Code with TypeScript",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "number,string,other\n1\nstring\n"
  },
  {
   "key": "qa-automation/4/0/2",
@@ -11476,6 +12251,31 @@
   "expected": "resolved:ok\nrejected:boom\nrejected:undefined\n"
  },
  {
+  "sourceSlug": "node-test",
+  "explanation": "تجميع الملفات في مجلدات بيمشي مع حدود النظام، مش مع عدد الأسطر.\nالاسم بيدل على الطبقة، فتشغيل مجموعة واحدة بيبقى سهل.",
+  "code": "const files = [\n  'tests/cart/add.test.js',\n  'tests/cart/remove.test.js',\n  'tests/user/login.test.js'\n]\nfunction byFolder(list) {\n  const out = {}\n  for (const f of list) {\n    const key = f.split('/')[1]\n    out[key] = (out[key] || 0) + 1\n  }\n  return out\n}\nconst counts = byFolder(files)\nconsole.log(Object.keys(counts).join(','))\nconsole.log(counts.cart)\nconsole.log(files.length)",
+  "exercise": "ضيف ملف في مجلد cart، و اطبع عدد ملفات cart.",
+  "passCheck": [
+   "كل مجلد بيجمع ملفاته",
+   "عدد ملفات cart بيتحسب",
+   "إجمالي الملفات بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "cart,user\n1\n3",
+   "add.test.js,remove.test.js,login.test.js\n2\n3",
+   "cart,user\n2\n4"
+  ],
+  "key": "qa-automation/4/0/9",
+  "topic": "Organizing Test Files",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "cart,user\n2\n3\n"
+ },
+ {
   "sourceSlug": "mdn-testing",
   "explanation": "المتصفح بيحلل الـ HTML لشجرة DOM، و يبني CSSOM، بعدها يحسب التخطيط ثم يرسم.\nكل مرحلة بتعتمد على اللي قبلها، فخطأ في الـ DOM بيظهر في التخطيط مش في التحليل.",
   "code": "const stages = ['parse', 'dom', 'cssom', 'layout', 'paint']\nfunction after(stage) {\n  const i = stages.indexOf(stage)\n  return i === -1 ? 'unknown' : stages.slice(i + 1).join('>')\n}\nconsole.log(stages.length)\nconsole.log(after('cssom'))\nconsole.log(after('paint').length)",
@@ -11522,6 +12322,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "button,a\n1\n"
+ },
+ {
+  "sourceSlug": "mdn-testing",
+  "explanation": "بيانات الاختبار بتغطي الحالة السليمة و الحالات المرفوضة المقصودة.\nكل حالة ليه سبب متوقع، فالفرق بين المرفوض و المقبول يبان فوراً.",
+  "code": "const cases = [\n  { name: 'empty', email: '', ok: false },\n  { name: 'valid', email: 'a@b.co', ok: true },\n  { name: 'no-at', email: 'ab.co', ok: false }\n]\nfunction check(c) {\n  const valid = /.+@.+\\..+/.test(c.email)\n  return c.name + ':' + (valid ? 'accepted' : 'rejected')\n}\nconsole.log(cases.map(check).join('|'))\nconsole.log(cases.filter((c) => c.ok).length)\nconsole.log(check({ name: 'extra', email: 'x@y.z' }))",
+  "exercise": "ضيف حالة بريد فيه @ و بلا نقطة، و اطبع نتيجتها.",
+  "passCheck": [
+   "البريد الفاضي بيترفض",
+   "البريد السليم بيتقبل",
+   "عدد الحالات السليمة بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "empty:rejected|valid:accepted|no-at:accepted\n2\nextra:accepted",
+   "empty:accepted|valid:accepted|no-at:rejected\n2\nextra:rejected",
+   "empty:rejected|valid:accepted|no-at:rejected\n2\nextra:accepted"
+  ],
+  "key": "qa-automation/5/0/10",
+  "topic": "Test Data for Web Forms",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "empty:rejected|valid:accepted|no-at:rejected\n1\nextra:accepted\n"
+ },
+ {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "الأدلة بتتسجل عند الفشل، مش مع كل خطوة، عشان الحجم يفضل معقول.\nالصورة و الفيديو و الـ trace بيدوا صورة كاملة للي حصل.",
+  "code": "const artifacts = [\n  { kind: 'screenshot', on: 'failure' },\n  { kind: 'video', on: 'retain-on-failure' },\n  { kind: 'trace', on: 'on-first-retry' }\n]\nfunction onFailure(list) {\n  return list.filter((a) => a.on !== 'off').map((a) => a.kind)\n}\nconsole.log(onFailure(artifacts).join(','))\nconsole.log(artifacts.length - onFailure(artifacts).length)\nconsole.log(onFailure(artifacts)[0])",
+  "exercise": "خلّي الـ trace off، و اطبع قائمة الأدلة.",
+  "passCheck": [
+   "الأدلة المفعّلة بتتجمع",
+   "عدد الأدلة المعطلة بيتحسب",
+   "أول دليل في القائمة بيبان"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "screenshot,video\n1\nscreenshot",
+   "screenshot,video,trace\n1\nscreenshot",
+   "screenshot,video,trace\n0\nvideo"
+  ],
+  "key": "qa-automation/5/0/11",
+  "topic": "Screenshots & Visual Evidence",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "screenshot,video,trace\n0\nscreenshot\n"
  },
  {
   "sourceSlug": "pw-best-practices",
@@ -11836,6 +12686,31 @@
   "expected": "3\n1\n3\n"
  },
  {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "الاختبار المستقل بيقدر يتشغل بأي ترتيب و على أي شظية.\nالاختبار اللي بيعتمد على غيره بيبقى أول واحد يفشل في الـ CI و بيعطل الفريق.",
+  "code": "const suite = [\n  { name: 'a', independent: true, ms: 400 },\n  { name: 'b', independent: false, ms: 900 },\n  { name: 'c', independent: true, ms: 200 }\n]\nconst ready = suite.filter((s) => s.independent)\nconsole.log(ready.length)\nconsole.log(ready.reduce((a, s) => a + s.ms, 0))\nconsole.log(suite.filter((s) => !s.independent).map((s) => s.name).join(','))",
+  "exercise": "خلّي الاختبار b مستقلاً، و اطبع عدد الجاهزين.",
+  "passCheck": [
+   "الجاهزون بيتجمعوا",
+   "زمن الجاهزين بيتجمع",
+   "غير المستقلين بيتسموا"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n1300\nb",
+   "3\n1500",
+   "1\n400\nb"
+  ],
+  "key": "qa-automation/6/0/12",
+  "topic": "CI-Friendly Test Design",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\n600\nb\n"
+ },
+ {
   "key": "qa-automation/6/0/2",
   "topic": "Locators & Auto-Waiting",
   "sourceSlug": "pw-locators",
@@ -11980,6 +12855,31 @@
   "expected": "200\n500\n404\n"
  },
  {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "الـ trace بيتسجل لكل محاولة إلا الأخيرة، لأن الأخيرة لو فشلت الفيديو بيبقى موجود.\nالصورة بتتسجل دايماً، و ده أرخص دليل للفشل.",
+  "code": "function keep(artifact, attempt, maxAttempts) {\n  if (artifact === 'trace') return attempt < maxAttempts\n  if (artifact === 'video') return attempt === maxAttempts\n  return true\n}\nconst attempts = [1, 2, 3]\nconsole.log(attempts.map((a) => keep('trace', a, 3)).join(','))\nconsole.log(attempts.filter((a) => keep('video', a, 3)).length)\nconsole.log(keep('screenshot', 1, 3))",
+  "exercise": "خلّي عدد المحاولات 2، و اطبع قرار الـ trace للمحاولة 2.",
+  "passCheck": [
+   "الـ trace بيتمنع في آخر محاولة",
+   "الفيديو بيتحفظ في آخر محاولة",
+   "الصورة بتتحفظ دايماً"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "true,true,true\n3\ntrue",
+   "true,false\ntrue\ntrue",
+   "true,true,false\n2\nfalse"
+  ],
+  "key": "qa-automation/6/0/8",
+  "topic": "Tracing, Video & Debugging",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "true,true,false\n1\ntrue\n"
+ },
+ {
   "sourceSlug": "pw-writing-tests",
   "explanation": "التقسيم بيقسم الاختبارات على شظايا، و كل شظية بتتقسم على العمال جواها.\nالحساب بيوريك زمن الدورة المتوقع قبل ما تشغل الـ CI، فتعرف لو العمال زيادة على الشغل.",
   "code": "function plan(tests, workers, shards) {\n  const perShard = Math.ceil(tests / shards)\n  const perWorker = Math.ceil(tests / (shards * workers))\n  return perShard + '/' + perWorker\n}\nconsole.log(plan(100, 2, 4))\nconsole.log(plan(10, 1, 3))",
@@ -12004,6 +12904,31 @@
   "expected": "25/13\n4/4\n"
  },
  {
+  "sourceSlug": "pw-api-testing",
+  "explanation": "اختبار الـ API بيشتغل على الطلبات و الردود مباشرة، من غير متصفح و من غير رسم.\nعشان كده بيكشف أخطاء المنطق أسرع و بتكلفة أقل، و الـ UI بيسيب للحالات اللي محتاجة واجهة.",
+  "code": "const checks = [\n  { layer: 'api', cost: 5, ui: false },\n  { layer: 'ui', cost: 30, ui: true }\n]\nfunction total(list, onlyUi) {\n  return list\n    .filter((c) => (onlyUi ? c.ui : true))\n    .reduce((a, c) => a + c.cost, 0)\n}\nconsole.log(total(checks, false))\nconsole.log(total(checks, true))\nconsole.log(checks.filter((c) => !c.ui).length)",
+  "exercise": "ضيف فحص API تاني بتكلفة 5، و اطبع الإجمالي من غير الـ UI.",
+  "passCheck": [
+   "الإجمالي بيجمع كل الفحوص",
+   "الفلتر بيرجع فحوص الـ UI بس",
+   "عدد فحوص الـ API بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "30\n30\n1",
+   "35\n35\n1",
+   "35\n30\n2"
+  ],
+  "key": "qa-automation/7/0/0",
+  "topic": "API Testing vs UI Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "35\n30\n1\n"
+ },
+ {
   "key": "qa-automation/7/0/1",
   "topic": "HTTP Methods & Status Semantics",
   "sourceSlug": "node-http",
@@ -12026,6 +12951,81 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "ok\nunsafe\nerror\n"
+ },
+ {
+  "sourceSlug": "node-test",
+  "explanation": "الـ assertion على JSON لازم تنزل للمسار الدقيق، مش تقارن النص كله.\nالمسار بيوريك الحقل اللي اختلف بالظبط، فالتقرير بيبقى مفيد.",
+  "code": "const body = { items: [{ sku: 'x', qty: 2 }], page: 1 }\nfunction assertDeep(actual, expected, path) {\n  if (actual === expected) return 'ok ' + path\n  return 'diff ' + path\n}\nconsole.log(assertDeep(body.page, 1, 'page'))\nconsole.log(assertDeep(body.items.length, 1, 'items.length'))\nconsole.log(assertDeep(body.items[0].qty, 3, 'items[0].qty'))",
+  "exercise": "قارن sku بالقيمة الغلط، و اطبع المسار.",
+  "passCheck": [
+   "المطابقة بترجع ok مع المسار",
+   "الاختلاف بترجع diff مع المسار",
+   "المسار بيوصل للحقل المتداخل"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "ok page\nok items.length\nok items[0].qty",
+   "diff page\nok items.length\ndiff items[0].qty",
+   "ok page\ndiff items.length\ndiff items[0].qty"
+  ],
+  "key": "qa-automation/7/0/10",
+  "topic": "Assertions on JSON with node:test",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "ok page\nok items.length\ndiff items[0].qty\n"
+ },
+ {
+  "sourceSlug": "node-http",
+  "explanation": "المتوسط بيخبي الحالات البطيئة القليلة، و الـ p95 بيظهرها.\nعشان كده الحد الأقصى للرد بيتحدد على الـ percentile مش على المتوسط.",
+  "code": "function stats(ms) {\n  const sorted = [...ms].sort((a, b) => a - b)\n  const p95 = sorted[Math.ceil(0.95 * sorted.length) - 1]\n  const avg = ms.reduce((a, b) => a + b, 0) / ms.length\n  return { avg: Math.round(avg), p95 }\n}\nconst s = stats([10, 12, 11, 400, 13])\nconsole.log(s.avg)\nconsole.log(s.p95)\nconsole.log(s.p95 > 100 ? 'slow tail' : 'fast')",
+  "exercise": "شيل القراءة 400، و اطبع الـ p95 الجديد.",
+  "passCheck": [
+   "المتوسط بيتحسب من كل القراءات",
+   "الـ p95 بيظهر الحالة البطيئة",
+   "التصنيف بيتغير حسب الـ p95"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "89\n89\nfast",
+   "400\n400\nslow tail",
+   "89\n13\nfast"
+  ],
+  "key": "qa-automation/7/0/11",
+  "topic": "Performance Sanity for APIs",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "89\n400\nslow tail\n"
+ },
+ {
+  "sourceSlug": "pw-api-testing",
+  "explanation": "التاجز بتخليك تشغل مجموعة فرعية زي orders في وقت قصير.\nتنظيم الملفات بالتاج بيخلي إعادة التشغيل السريعة ممكنة من غير ما تفصل الاختبارات عن بعضها.",
+  "code": "const suite = [\n  { file: 'orders.spec.js', tags: ['api', 'orders'] },\n  { file: 'login.spec.js', tags: ['api', 'auth'] },\n  { file: 'checkout.spec.js', tags: ['api', 'orders'] }\n]\nfunction select(tag) {\n  return suite.filter((s) => s.tags.includes(tag)).map((s) => s.file)\n}\nconsole.log(select('orders').join(','))\nconsole.log(select('auth').length)\nconsole.log(suite.every((s) => s.tags.includes('api')))",
+  "exercise": "ضيف ملف بتاج auth، و اطبع عدد ملفات auth.",
+  "passCheck": [
+   "الاختيار بالتاج بيرجع الملفات الصح",
+   "العدد بيطابق الملفات الموسومة",
+   "الفحص الشامل بيغطي كل الملفات"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "orders.spec.js\n1\ntrue",
+   "orders.spec.js,checkout.spec.js\n2\ntrue",
+   "orders.spec.js,checkout.spec.js\n1\nfalse"
+  ],
+  "key": "qa-automation/7/0/12",
+  "topic": "API Test Suite Organization",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "orders.spec.js,checkout.spec.js\n1\ntrue\n"
  },
  {
   "key": "qa-automation/7/0/2",
@@ -12076,6 +13076,31 @@
   "expected": "data,page,total\ntrue\n"
  },
  {
+  "sourceSlug": "pw-api-testing",
+  "explanation": "التوكن بيتبعت مع كل طلب، و من غيره الرد بيبقى 401 مهما كان المسار صح.\nالاختبار لازم يغطي الحالتين: توكن سليم و طلب بلا توكن.",
+  "code": "function makeClient(token) {\n  const calls = []\n  const get = (path) => {\n    calls.push({ path, token })\n    return token ? '200 ' + path : '401 ' + path\n  }\n  return { get, calls }\n}\nconst c = makeClient('tkn-1')\nconsole.log(c.get('/orders'))\nconsole.log(makeClient(null).get('/orders'))\nconsole.log(c.calls.length)",
+  "exercise": "اعمل عميل بتوكن فاضي، و اطبع رد طلب واحد.",
+  "passCheck": [
+   "التوكن السليم بيرجع 200",
+   "الطلب بلا توكن بيرجع 401",
+   "النداءات بتتسجل على العميل"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "200 /orders\n200 /orders\n1",
+   "401 /orders\n401 /orders\n1",
+   "200 /orders\n401 /orders\n2"
+  ],
+  "key": "qa-automation/7/0/4",
+  "topic": "Auth Tokens in API Tests",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "200 /orders\n401 /orders\n1\n"
+ },
+ {
   "key": "qa-automation/7/0/5",
   "topic": "Testing Pagination",
   "sourceSlug": "pw-api-testing",
@@ -12098,6 +13123,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "3\ne\n"
+ },
+ {
+  "sourceSlug": "pw-api-testing",
+  "explanation": "الرد السليم مش كفاية، لازم تتأكد إن الحقل الناقص بيرجع خطأ واضح بكود 422.\nجمع الأخطاء في قائمة بيوريك كل المشاكل في رد واحد بدل ما تكتشفها واحدة واحدة.",
+  "code": "function validate(body) {\n  const errors = []\n  if (!body.name) errors.push('name required')\n  if (!Number.isInteger(body.qty) || body.qty < 1) {\n    errors.push('qty must be >= 1')\n  }\n  return errors.length ? { status: 422, errors } : { status: 201 }\n}\nconsole.log(validate({ name: 'pen', qty: 2 }).status)\nconsole.log(validate({ name: 'pen', qty: 0 }).errors.join('|'))\nconsole.log(validate({}).errors.length)",
+  "exercise": "ابعت qty = -1، و اطبع الأخطاء اللي رجعت.",
+  "passCheck": [
+   "الطلب السليم بيرجع 201",
+   "الكمية الغلط بترجع خطأ",
+   "الحقول الناقصة بتتجمع كلها"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "201\nname required\n2",
+   "422\nqty must be >= 1\n1",
+   "422\nname required|qty must be >= 1\n2"
+  ],
+  "key": "qa-automation/7/0/6",
+  "topic": "Error Paths & Negative Cases",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "201\nqty must be >= 1\n2\n"
+ },
+ {
+  "sourceSlug": "pw-api-testing",
+  "explanation": "العقد بيحدد أسماء الحقول و أنواعها اللي المستهلك بيعتمد عليها.\nالحقل الزيادة ما بيكسرش العقد، لكن النوع الغلط أو الحقل الناقص بيكسره.",
+  "code": "const contract = { id: 'number', total: 'number', items: 'array' }\nconst response = { id: 7, total: 120, items: [], note: 'ok' }\nfunction check(body) {\n  const bad = Object.keys(contract).filter(\n    (k) => !(k in body) || typeof body[k] !== contract[k]\n  )\n  return bad.length ? 'broken: ' + bad.join(',') : 'contract ok'\n}\nconsole.log(check(response))\nconsole.log(check({ id: '7', total: 120, items: [] }))\nconsole.log(check({ id: 7, total: 120 }))",
+  "exercise": "غيّر total لنص، و اطبع نتيجة العقد.",
+  "passCheck": [
+   "الرد المطابق للعقد بيعدي",
+   "النوع الغلط بيكسر العقد",
+   "الحقل الناقص بيتسمى"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "broken: note\nbroken: id\nbroken: items",
+   "contract ok\ncontract ok\nbroken: items",
+   "contract ok\nbroken: id,total\nbroken: items"
+  ],
+  "key": "qa-automation/7/0/7",
+  "topic": "Contract Testing Basics",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "broken: items\nbroken: id,items\nbroken: items\n"
  },
  {
   "key": "qa-automation/7/0/8",
@@ -12124,6 +13199,56 @@
   "expected": "200\nGET /api/users\n"
  },
  {
+  "sourceSlug": "node-http",
+  "explanation": "تجهيز البيانات من خلال الـ API بيرجع الحالة لنفس المسار اللي المستخدم بيمشي فيه.\nلو التجهيز فشل، الخطأ بيوصل للاختبار بدل ما يتجاهل و يشتغل على بيانات مش موجودة.",
+  "code": "async function setup(api) {\n  const created = []\n  for (const name of ['a', 'b']) {\n    const res = await api({ method: 'POST', name })\n    created.push(res.id)\n  }\n  return created\n}\nconst fakeApi = async (req) => ({ id: req.name.toUpperCase() })\nconsole.log((await setup(fakeApi)).join(','))\nconst failApi = async () => {\n  throw new Error('409 duplicate')\n}\ntry {\n  await setup(failApi)\n} catch (e) {\n  console.log(e.message)\n}",
+  "exercise": "خلي التجهيز ينشئ تلات عناصر، و اطبع عددهم.",
+  "passCheck": [
+   "التجهيز بيرجع المعرّفات بالترتيب",
+   "فشل التجهيز بيظهر كخطأ",
+   "الحلقة بتعمل طلب لكل عنصر"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "a,b\n409 duplicate",
+   "A,B\nno error",
+   "A\n409 duplicate"
+  ],
+  "key": "qa-automation/7/0/9",
+  "topic": "Test Data Setup via API",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 7,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "A,B\n409 duplicate\n"
+ },
+ {
+  "sourceSlug": "node-sqlite",
+  "explanation": "الرد من الـ API ممكن يبان صح و البيانات في القاعدة غلط، أو العكس.\nالاستعلام المباشر بيثبت إن الحفظ حصل فعلاً، مش إن الصفحة عرضت رقم.",
+  "code": "const apiResponse = { orderId: 12, status: 'paid' }\nconst rows = [{ id: 12, status: 'paid', amount: 50 }]\nfunction agrees() {\n  const row = rows.find((r) => r.id === apiResponse.orderId)\n  return row && row.status === apiResponse.status\n}\nconsole.log(agrees())\nconsole.log(rows.length)\nconsole.log(rows[0].amount)",
+  "exercise": "غيّر الحالة في القاعدة لـ pending، و اطبع نتيجة المطابقة.",
+  "passCheck": [
+   "المطابقة بتقارن الرد بالسطر",
+   "عدد الأسطر بيتحسب",
+   "قيمة الحقل بترجع من القاعدة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "false\n1\n50",
+   "true\n2\n50",
+   "true\n1\n12"
+  ],
+  "key": "qa-automation/8/0/0",
+  "topic": "Why Testers Query the Database",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "true\n1\n50\n"
+ },
+ {
   "key": "qa-automation/8/0/1",
   "topic": "Reading Data to Verify UI Actions",
   "sourceSlug": "node-sqlite",
@@ -12146,6 +13271,81 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "b@test.local\n2\n"
+ },
+ {
+  "sourceSlug": "sqlite-lang",
+  "explanation": "خطة الاستعلام بتقولك إذا كان بيدور على الفهرس و لا بيمسح الجدول كله.\nالمسح الكامل في اختبار بيتكرر كتير بيبطأ الدورة من غير ما تضيف تغطية.",
+  "code": "function planFor(query, hasIndex) {\n  if (query.includes('WHERE') && !hasIndex) {\n    return 'SCAN table rows'\n  }\n  if (query.includes('WHERE')) {\n    return 'SEARCH table USING INDEX'\n  }\n  return 'SCAN table rows'\n}\nconsole.log(planFor('SELECT * FROM orders WHERE id = 1', false))\nconsole.log(planFor('SELECT * FROM orders WHERE id = 1', true))\nconsole.log(planFor('SELECT * FROM users WHERE email = 1', false))",
+  "exercise": "شغّل خطة على استعلام بلا شرط، و اطبع الناتج.",
+  "passCheck": [
+   "الاستعلام بلا فهرس بيمسح الجدول",
+   "الفهرس بيحول الخطة لبحث",
+   "الاستعلام بلا شرط بيمسح الجدول"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "SEARCH table USING INDEX\nSEARCH table USING INDEX\nSCAN table rows",
+   "SCAN table rows\nSCAN table rows\nSEARCH table USING INDEX",
+   "SCAN table rows\nSEARCH table USING INDEX\nSEARCH table USING INDEX"
+  ],
+  "key": "qa-automation/8/0/10",
+  "topic": "Query Plans for Slow Checks",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "SCAN table rows\nSEARCH table USING INDEX\nSCAN table rows\n"
+ },
+ {
+  "sourceSlug": "node-sqlite",
+  "explanation": "حساب القراءة بس بيمنع الاختبار من إنه يعدل بيانات مش بتاعته بالغلط.\nالفحص على أول كلمة في الاستعلام بيمنع أوامر الكتابة قبل ما توصل للقاعدة.",
+  "code": "function guard(sql) {\n  const write = /^\\s*(insert|update|delete|drop)/i\n  return write.test(sql) ? 'blocked: write' : 'allowed: read'\n}\nconst statements = [\n  'SELECT * FROM orders',\n  'update orders set status = 1',\n  '  DELETE FROM orders'\n]\nconsole.log(statements.map(guard).join('|'))\nconsole.log(statements.filter((s) => guard(s).startsWith('blocked')).length)",
+  "exercise": "ضيف استعلام insert، و اطبع عدد الأوامر الممنوعة.",
+  "passCheck": [
+   "استعلام القراءة بيعدي",
+   "أوامر الكتابة بتتمنع",
+   "المسافات في الأول مش بتخلي الأمر يعدي"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "allowed: read|allowed: read|blocked: write\n1",
+   "allowed: read|blocked: write|blocked: write\n3",
+   "blocked: write|blocked: write|blocked: write\n3"
+  ],
+  "key": "qa-automation/8/0/11",
+  "topic": "Read-Only Access in Tests",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "allowed: read|blocked: write|blocked: write\n2\n"
+ },
+ {
+  "sourceSlug": "node-sqlite",
+  "explanation": "فحص التسريب بيدور على أسماء حقول حساسة في الرد كله، حتى المتداخلة.\nالفحص لازم ينزل جوه الكائنات، لأن الحقل الحساس غالباً بيبقى في كائن فرعي.",
+  "code": "const forbidden = ['password_hash', 'ssn', 'card_number']\nconst payload = {\n  id: 3,\n  email: 'a@x',\n  profile: { ssn: '123' }\n}\nfunction leaks(obj, path) {\n  const found = []\n  for (const [k, v] of Object.entries(obj)) {\n    const here = path ? path + '.' + k : k\n    if (forbidden.includes(k)) found.push(here)\n    if (v && typeof v === 'object') found.push(...leaks(v, here))\n  }\n  return found\n}\nconsole.log(leaks(payload, '').join(','))\nconsole.log(leaks({ id: 1 }, '').length)",
+  "exercise": "ضيف حقل password_hash في الكائن الرئيسي، و اطبع نتيجة الفحص.",
+  "passCheck": [
+   "الحقل الحساس المتداخل بيتكشف بمساره",
+   "الكائن النظيف بلا نتائج",
+   "المسار بيبين مكان الحقل"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "ssn\n1",
+   "profile.ssn\n1",
+   "profile.ssn,profile\n0"
+  ],
+  "key": "qa-automation/8/0/12",
+  "topic": "Data Leak Checks",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "profile.ssn\n0\n"
  },
  {
   "key": "qa-automation/8/0/2",
@@ -12172,6 +13372,56 @@
   "expected": "true\ntrue\n"
  },
  {
+  "sourceSlug": "sqlite-lang",
+  "explanation": "القيد بيحمي البيانات من قيم مش مسموحة، و الاختبار بيتأكد إن القيد رافض فعلاً.\nمن غير اختبار القيد، ممكن يتشال في تعديل و محدش ياخد باله.",
+  "code": "const users = new Set(['a@x', 'b@x'])\nfunction insert(email) {\n  if (!email) return 'NOT NULL failed'\n  if (users.has(email)) return 'UNIQUE failed'\n  users.add(email)\n  return 'inserted ' + email\n}\nconsole.log(insert('c@x'))\nconsole.log(insert('c@x'))\nconsole.log(insert(''))",
+  "exercise": "جرّب تدخل نفس البريد تاني بعد أول إدخال، و اطبع النتيجة.",
+  "passCheck": [
+   "الإدخال الجديد بينجح",
+   "التكرار بيرجع خطأ القيد",
+   "القيمة الفاضية بترجع خطأ"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "inserted c@x\ninserted c@x\nNOT NULL failed",
+   "inserted c@x\nUNIQUE failed\nUNIQUE failed",
+   "UNIQUE failed\nUNIQUE failed\nNOT NULL failed"
+  ],
+  "key": "qa-automation/8/0/3",
+  "topic": "Constraints: NOT NULL, UNIQUE, FK",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "inserted c@x\nUNIQUE failed\nNOT NULL failed\n"
+ },
+ {
+  "sourceSlug": "node-sqlite",
+  "explanation": "الـ transaction بتجمع خطوات التجهيز، و لو خطوة فشلت بترجع الحالة لأولها.\nده اللي بيمنع نص بيانات يفضل في القاعدة و يلوث الاختبار اللي بعده.",
+  "code": "function withTransaction(store, fn) {\n  const snapshot = [...store]\n  try {\n    return fn(store)\n  } catch (e) {\n    store.length = 0\n    store.push(...snapshot)\n    return 'rolled back'\n  }\n}\nconst rows = ['seed']\nconsole.log(withTransaction(rows, (s) => {\n  s.push('case-1')\n  return s.length\n}))\nconsole.log(rows.join(','))\nconsole.log(withTransaction(rows, (s) => {\n  s.push('case-2')\n  throw new Error('boom')\n}))\nconsole.log(rows.join(','))",
+  "exercise": "اعمل transaction تفشل قبل ما تضيف أي صف، و اطبع محتوى القاعدة.",
+  "passCheck": [
+   "النجاح بيسيب التغييرات",
+   "الفشل بيرجع الحالة لأولها",
+   "المحتوى بيتطبع بعد كل خطوة"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "2\nseed,case-1\nrolled back\nseed",
+   "2\nseed,case-1\nrolled back\nseed,case-1,case-2",
+   "3\nseed,case-1\nrolled back\nseed,case-1"
+  ],
+  "key": "qa-automation/8/0/4",
+  "topic": "Transactions in Test Setup",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\nseed,case-1\nrolled back\nseed,case-1\n"
+ },
+ {
   "key": "qa-automation/8/0/5",
   "topic": "Test Data Seeding & Cleanup",
   "sourceSlug": "node-sqlite",
@@ -12194,6 +13444,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "a,c\n2\n"
+ },
+ {
+  "sourceSlug": "node-sqlite",
+  "explanation": "الترحيل بيتحقق بالبيانات نفسها: الحقل الجديد بيتحسب من القديم قبل ما القديم يتشال.\nالترتيب مهم، لو شلت الحقول الأول مش هتلاقي حاجة تحسب منها.",
+  "code": "function migrate(rows, step) {\n  return rows.map((r) => {\n    const next = { ...r }\n    if (step === 'full-name') {\n      next.fullName = (r.first + ' ' + r.last).trim()\n    }\n    if (step === 'drop-old') {\n      delete next.first\n      delete next.last\n    }\n    return next\n  })\n}\nlet data = [{ first: 'Mona', last: 'Ali' }]\ndata = migrate(data, 'full-name')\nconsole.log(data[0].fullName)\ndata = migrate(data, 'drop-old')\nconsole.log(Object.keys(data[0]).join(','))",
+  "exercise": "جرّب تشيل الحقول القديمة الأول، و اطبع قيمة fullName.",
+  "passCheck": [
+   "الحقل الجديد بيتحسب من القديم",
+   "الحقول القديمة بتتشال في خطوة تانية",
+   "الترتيب الغلط بيدي نتيجة ناقصة"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "Mona Ali\nfirst,last",
+   "undefined\nfullName",
+   "Mona Ali\nfullName,first,last"
+  ],
+  "key": "qa-automation/8/0/6",
+  "topic": "Verifying Data Migrations",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "Mona Ali\nfullName\n"
+ },
+ {
+  "sourceSlug": "node-sqlite",
+  "explanation": "كل اختبار بيجهز حالته بنفسه، فمش بيعتمد على اللي قبله.\nالتصفير قبل كل حالة بيمنع الصفوف الزيادة من إنها تغير الأعداد.",
+  "code": "const db = { rows: [] }\nasync function runCase(seed, work) {\n  db.rows = [...seed]\n  await work(db)\n  return db.rows.length\n}\nconsole.log(await runCase([], async (d) => d.rows.push('a')))\nconsole.log(await runCase([], async (d) => {\n  d.rows.push('b')\n  d.rows.push('c')\n}))\nconsole.log(db.rows.length)",
+  "exercise": "شيل التصفير، و اطبع عدد الصفوف بعد الحالتين.",
+  "passCheck": [
+   "كل حالة بتبدأ من القيمة الأولية",
+   "الأعداد مش بتتراكم بين الحالات",
+   "الحالة الأخيرة بتسيب صفوفها"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "1\n2\n3",
+   "2\n3\n3",
+   "1\n3\n2"
+  ],
+  "key": "qa-automation/8/0/7",
+  "topic": "Isolation Between Test Cases",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 8,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\n2\n2\n"
  },
  {
   "key": "qa-automation/8/0/8",
@@ -12244,6 +13544,31 @@
   "expected": "0\n1\n"
  },
  {
+  "sourceSlug": "android-testing",
+  "explanation": "الموبايل بيشتغل على أجهزة و إصدارات كتير، و كل إصدار ليه سلوك مختلف.\nالمصفوفة بتختار الإصدارات اللي عليها أكبر نسبة مستخدمين، فالتغطية تبقى واقعية.",
+  "code": "const matrix = [\n  { os: 'android', version: 13, share: 30 },\n  { os: 'android', version: 14, share: 50 },\n  { os: 'ios', version: 17, share: 20 }\n]\nfunction top(list, n) {\n  return [...list].sort((a, b) => b.share - a.share).slice(0, n)\n}\nconsole.log(top(matrix, 2).map((d) => d.os + d.version).join(','))\nconsole.log(matrix.filter((d) => d.os === 'android').length)\nconsole.log(top(matrix, 3).length)",
+  "exercise": "اطبع أعلى إصدار واحد بس، و شوف الناتج.",
+  "passCheck": [
+   "الترتيب بيتحسب بالنسبة",
+   "الفلتر بيرجع نظام واحد بس",
+   "الاختيار بيرجع العدد المطلوب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "android13,android14\n2\n3",
+   "android14,android13\n3\n3",
+   "ios17,android14\n2\n2"
+  ],
+  "key": "qa-automation/9/0/0",
+  "topic": "Why Mobile Testing Differs",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "android14,android13\n2\n3\n"
+ },
+ {
   "key": "qa-automation/9/0/1",
   "topic": "Device & OS Fragmentation",
   "sourceSlug": "android-testing",
@@ -12268,6 +13593,56 @@
   "expected": "3\nandroid13,android14,ios17\n"
  },
  {
+  "sourceSlug": "android-testing",
+  "explanation": "العنصر اللي بلا اسم مقروء بيبقى غير مفهوم لقارئ الشاشة.\nو هدف اللمس الصغير بيصعب الضغط عليه، فالحجم الأدنى بيتحقق في الاختبار.",
+  "code": "const nodes = [\n  { label: 'Save', role: 'button', size: 44 },\n  { label: '', role: 'button', size: 30 },\n  { label: 'Title', role: 'text', size: 20 }\n]\nfunction issues(list) {\n  const out = []\n  for (const n of list) {\n    if (!n.label) out.push('missing label')\n    if (n.role === 'button' && n.size < 44) out.push('small target')\n  }\n  return out\n}\nconsole.log(issues(nodes).join(','))\nconsole.log(issues(nodes).length)",
+  "exercise": "كبّر زر التاني لـ 48، و اطبع عدد المشاكل.",
+  "passCheck": [
+   "الاسم الناقص بيتكشف",
+   "هدف اللمس الصغير بيتكشف",
+   "النص مش بيتحقق منه كزر"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "missing label\n1",
+   "small target\n1",
+   "missing label,small target\n3"
+  ],
+  "key": "qa-automation/9/0/10",
+  "topic": "Accessibility on Mobile",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "missing label,small target\n2\n"
+ },
+ {
+  "sourceSlug": "appium-docs",
+  "explanation": "اللوج بيسجل مستوى الرسالة، و مستوى E هو الخطأ اللي بيوقف الشغل.\nاسم الصورة بيتنضف من الرموز عشان يبقى صالح كاسم ملف على أي نظام.",
+  "code": "const log = [\n  '12:00:01 I/App: launch',\n  '12:00:02 E/App: crash in checkout',\n  '12:00:03 W/App: retry'\n]\nconst errors = log.filter((l) => l.includes(' E/'))\nfunction attach(name) {\n  return name.replace(/[^\\w.-]+/g, '_') + '.png'\n}\nconsole.log(errors.length)\nconsole.log(errors[0].split(': ')[1])\nconsole.log(attach('checkout crash 12:00'))",
+  "exercise": "ضيف سطر خطأ تاني، و اطبع عدد أسطر الخطأ.",
+  "passCheck": [
+   "أسطر الخطأ بس بتتحسب",
+   "رسالة الخطأ بتتقري من السطر",
+   "اسم الملف بيتنضف من المسافات"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "2\ncrash in checkout\ncheckout_crash_12_00.png",
+   "1\n12:00:02 E/App\ncheckout_crash_12:00.png",
+   "1\ncrash in checkout\ncheckout crash 12:00.png"
+  ],
+  "key": "qa-automation/9/0/11",
+  "topic": "Screenshots & Device Logs",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\ncrash in checkout\ncheckout_crash_12_00.png\n"
+ },
+ {
   "key": "qa-automation/9/0/12",
   "topic": "Mobile Test Matrix Design",
   "sourceSlug": "android-testing",
@@ -12290,6 +13665,56 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "4\nandroid/small,android/large,ios/small,ios/large\n"
+ },
+ {
+  "sourceSlug": "android-testing",
+  "explanation": "المحاكي سريع و رخيص لكنه مش بيحس بالحساسات و لا بالأداء الحقيقي.\nالاختيار بيعتمد على اللي بتختبره: منطق الواجهة على المحاكي، و الحساسات على جهاز حقيقي.",
+  "code": "const devices = [\n  { name: 'emu-a', real: false, sensors: false },\n  { name: 'pixel-7', real: true, sensors: true }\n]\nfunction suitable(needSensors) {\n  return devices\n    .filter((d) => (needSensors ? d.sensors : true))\n    .map((d) => d.name)\n}\nconsole.log(suitable(false).join(','))\nconsole.log(suitable(true).join(','))\nconsole.log(devices.filter((d) => d.real).length)",
+  "exercise": "ضيف محاكي تاني بلا حساسات، و اطبع الأجهزة المناسبة للحساسات.",
+  "passCheck": [
+   "بلا شرط حساسات بترجع الكل",
+   "مع الحساسات بترجع الأجهزة الحقيقية",
+   "عدد الأجهزة الحقيقية بيتحسب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "pixel-7\npixel-7\n1",
+   "emu-a,pixel-7\nemu-a,pixel-7\n2",
+   "emu-a,pixel-7\npixel-7\n2"
+  ],
+  "key": "qa-automation/9/0/2",
+  "topic": "Emulators vs Real Devices",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "emu-a,pixel-7\npixel-7\n1\n"
+ },
+ {
+  "sourceSlug": "appium-docs",
+  "explanation": "كل أمر من الاختبار بيروح للـ session على الجهاز، و من غير session مفيش أوامر.\nالجلسة بتحمل المنصة و الجهاز، فالأمر بيعرف يروح فين.",
+  "code": "function dispatch(client, command) {\n  if (!client.sessionId) return 'error: no session'\n  return client.sessionId + ':' + command\n}\nconst client = { sessionId: 's1', platform: 'android' }\nconsole.log(dispatch(client, 'click'))\nconsole.log(dispatch({ platform: 'ios' }, 'click'))\nconsole.log(Object.keys(client).join(','))",
+  "exercise": "ابعت أمر تاني على نفس الجلسة، و اطبع الناتج.",
+  "passCheck": [
+   "الأمر بيتبعت على الجلسة",
+   "بلا جلسة بيرجع خطأ",
+   "بيانات الجلسة بتبان"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "s1:click\ns1:click\nsessionId,platform",
+   "s1:click\nerror: no session\nplatform",
+   "click\nerror: no session\nsessionId"
+  ],
+  "key": "qa-automation/9/0/3",
+  "topic": "Appium Architecture",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "s1:click\nerror: no session\nsessionId,platform\n"
  },
  {
   "key": "qa-automation/9/0/4",
@@ -12340,6 +13765,56 @@
   "expected": "[[50,50],[100,0]]\n2\n"
  },
  {
+  "sourceSlug": "android-testing",
+  "explanation": "كل صلاحية ليها تلات حالات: ممنوحة، مرفوضة، أو لسه ما اتسألتش.\nالاختبار لازم يمشي على التلاتة، لأن الرفض بيدي مسار مختلف في التطبيق.",
+  "code": "function permissionFlow(state) {\n  if (state === 'granted') return 'proceed'\n  if (state === 'denied') return 'show rationale'\n  return 'ask system dialog'\n}\nconst cases = ['granted', 'denied', 'prompt']\nconsole.log(cases.map(permissionFlow).join('|'))\nconsole.log(cases.filter((c) => permissionFlow(c) !== 'proceed').length)",
+  "exercise": "ضيف حالة مرفوضة تانية، و اطبع عدد الحالات اللي مش proceed.",
+  "passCheck": [
+   "الحالة الممنوحة بتكمل",
+   "الرفض بيدي شرح للمستخدم",
+   "الحالة الأولى بتسأل النظام"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "proceed|proceed|proceed\n0",
+   "proceed|show rationale|ask system dialog\n3",
+   "show rationale|show rationale|ask system dialog\n2"
+  ],
+  "key": "qa-automation/9/0/6",
+  "topic": "Permissions & Notifications",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "proceed|show rationale|ask system dialog\n2\n"
+ },
+ {
+  "sourceSlug": "appium-docs",
+  "explanation": "سرعة الشبكة بتتغير على الموبايل، فالمهلة بتتحدد حسب الملف الشخصي للشبكة.\nهنا بنحاكي جدول المهل بقيم افتراضية، مش بنقيس شبكة حقيقية.",
+  "code": "function timeoutFor(profile) {\n  const base = { wifi: 2000, '4g': 5000, '3g': 15000 }\n  return base[profile] || 30000\n}\nconst profiles = ['wifi', '4g', '3g', 'edge']\nconsole.log(profiles.map(timeoutFor).join(','))\nconsole.log(timeoutFor('edge') / 1000 + 's')",
+  "exercise": "ضيف ملف شخصي جديد باسم slow، و اطبع المهلة بتاعته.",
+  "passCheck": [
+   "كل ملف شخصي بيرجع مهلته",
+   "الملف غير المعروف بيرجع الحد الأقصى",
+   "المهلة بتتحول لثواني"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2000,5000,15000,15000\n30s",
+   "2000,5000,15000,30000\n15s",
+   "30000,30000,30000,30000\n30s"
+  ],
+  "key": "qa-automation/9/0/7",
+  "topic": "Network Conditions on Mobile",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2000,5000,15000,30000\n30s\n"
+ },
+ {
   "key": "qa-automation/9/0/8",
   "topic": "Install, Upgrade & Fresh State",
   "sourceSlug": "appium-docs",
@@ -12364,6 +13839,31 @@
   "expected": "{\"version\":2,\"data\":\"token\"}\n{\"version\":2,\"data\":null}\n"
  },
  {
+  "sourceSlug": "android-testing",
+  "explanation": "الرابط العميق بيفتح شاشة معينة مباشرة، و شكله لازم يطابق المسار المتوقع.\nالرابط اللي مش على المخطط الصح بيترجع invalid، و ده اختبار سلبي مطلوب.",
+  "code": "function parse(link) {\n  const m = link.match(/^app:\\/\\/([^/]+)\\/(.+)$/)\n  if (!m) return 'invalid'\n  return m[1] + '#' + m[2]\n}\nconsole.log(parse('app://orders/42'))\nconsole.log(parse('https://shop.example/orders/42'))\nconsole.log(parse('app://cart/items/9'))",
+  "exercise": "جرّب رابط بلا مسار بعد المضيف، و اطبع الناتج.",
+  "passCheck": [
+   "الرابط الصح بيرجع المضيف و المسار",
+   "الرابط بمخطط تاني بيرجع invalid",
+   "المسار المتداخل بيفضل كامل"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "orders#42\ninvalid\nitems#9",
+   "orders#42\nshop.example#orders/42\ncart#items/9",
+   "invalid\ninvalid\ncart#items/9"
+  ],
+  "key": "qa-automation/9/0/9",
+  "topic": "Deep Links & Launch Modes",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 9,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "orders#42\ninvalid\ncart#items/9\n"
+ },
+ {
   "key": "ui-design/2/0/1",
   "trackSlug": "ui-design",
   "phaseOrder": 2,
@@ -12372,7 +13872,7 @@
   "lang": "js",
   "explanation": "اللون في CSS بيتكتب hex أو rgb أو hsl، و كلهم بيرجعوا لنفس القيم الرقمية.\nالمثال بيحوّل hex لـ rgb و بيطبع القنوات.",
   "code": "const hex = '#3b82f6'\nconst [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))\nconsole.log(r, g, b, `rgb(${r} ${g} ${b})`)",
-  "expected": "59 130 246 rgb(59 130 246)",
+  "expected": "59 130 246 rgb(59 130 246)\n",
   "exercise": "حوّل لون تاني و اطبع القنوات، و اتأكد إن كل قيمة بين 0 و 255.",
   "passCheck": [
    "القيم في المدى الصح",
@@ -12391,7 +13891,7 @@
   "lang": "js",
   "explanation": "نسبة التباين بتتحسب من الـ relative luminance للون الفاتح والغامق: (L1 + 0.05) / (L2 + 0.05).\nالـ WCAG بيطلب 4.5:1 على الأقل للنص العادي.",
   "code": "const lum = h => {\n  const c = [1, 3, 5]\n    .map(i => parseInt(h.slice(i, i + 2), 16) / 255)\n    .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))\n  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]\n}\nconst ratio = (a, b) => {\n  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)\n  return (x + 0.05) / (y + 0.05)\n}\nconsole.log(ratio('#000000', '#ffffff').toFixed(2))\nconsole.log(ratio('#777777', '#ffffff').toFixed(2))",
-  "expected": "21.00\n4.48",
+  "expected": "21.00\n4.48\n",
   "exercise": "جرّب لون رمادي تاني على الأبيض و لاقي أفتح درجة رمادي تعدّي 4.5.",
   "passCheck": [
    "النسبة اتطبعت لكل لون جربته",
@@ -12410,7 +13910,7 @@
   "lang": "js",
   "explanation": "ملف الـ tokens بيخزن القيم في $value و نوعها في $type، و ممكن قيمة تشاور على قيمة تانية بـ {group.token}.\nالمثال بيحل الـ alias لحد ما يوصل للقيمة النهائية.",
   "code": "const tokens = {\n  color: {\n    base: { $value: '#111111', $type: 'color' },\n    text: { $value: '{color.base}', $type: 'color' }\n  }\n}\nconst resolve = (t, path) => {\n  const node = path.split('.').reduce((o, k) => o[k], t)\n  const v = node.$value\n  return v.startsWith('{') ? resolve(t, v.slice(1, -1)) : v\n}\nconsole.log(resolve(tokens, 'color.text'), tokens.color.text.$type)",
-  "expected": "#111111 color",
+  "expected": "#111111 color\n",
   "exercise": "ضيف token تالت بيشاور على color.text و اطبعه.",
   "passCheck": [
    "الـ alias المزدوج اتحل",
@@ -12429,7 +13929,7 @@
   "lang": "ts",
   "explanation": "الـ HTTP بروتوكول request و response: العميل بيبعت method و path، و السيرفر بيرد بـ status و headers و body.\nالمثال بيشغّل سيرفر حقيقي على localhost و بيعمل عليه طلب فعلي.",
   "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  res.writeHead(200, { 'content-type': 'text/plain' })\n  res.end('hello ' + req.method + ' ' + req.url)\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst port = (srv.address() as any).port\nconst r = await fetch('http://127.0.0.1:' + port + '/learn')\nconsole.log(r.status, r.headers.get('content-type'), await r.text())\nsrv.close()",
-  "expected": "200 text/plain hello GET /learn",
+  "expected": "200 text/plain hello GET /learn\n",
   "exercise": "غيّر الـ path لـ /x و اطبع الـ body تاني. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الـ path الجديد ظهر في الـ body",
@@ -12448,7 +13948,7 @@
   "lang": "ts",
   "explanation": "أي صفحة HTML ليها doctype و عنصر html بـ lang و head فيه title و body فيه المحتوى.\nالـ parser بيبني شجرة من الكود و بنقدر نفحصها من document.",
   "code": "import { JSDOM } from 'jsdom'\nconst html = '<!doctype html><html lang=\"ar\"><head><title>Masar</title>'\n  + '</head><body><h1>Hi</h1></body></html>'\nconst { document } = new JSDOM(html).window\nconsole.log(document.doctype.name, document.documentElement.lang)\nconsole.log(document.title, document.head.children.length)",
-  "expected": "html ar\nMasar 1",
+  "expected": "html ar\nMasar 1\n",
   "exercise": "غيّر الـ lang لـ en و ضيف meta charset في الـ head و اطبع عدد أولاد الـ head.",
   "passCheck": [
    "lang بقت en",
@@ -12467,7 +13967,7 @@
   "lang": "ts",
   "explanation": "الـ semantic tags زي header و nav و main و footer بتوصف دور الجزء، مش بس شكله.\nالـ div مالوش معنى، فاستخدمه لما مفيش tag أنسب.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<header></header><nav></nav><main><article></article></main>'\n  + '<footer></footer><div></div>'\n).window\nconst tags = [...document.body.children].map(e => e.tagName.toLowerCase())\nconsole.log(tags.join(','), document.querySelector('main article') !== null)",
-  "expected": "header,nav,main,footer,div true",
+  "expected": "header,nav,main,footer,div true\n",
   "exercise": "ضيف aside بعد main و اتأكد إنه ظاهر في القايمة.",
   "passCheck": [
    "aside ظاهرة بعد main",
@@ -12486,7 +13986,7 @@
   "lang": "ts",
   "explanation": "الـ srcset بيدّي المتصفح قايمة صور بعرض كل واحدة، و sizes بيقوله العرض المتوقع للصورة في الصفحة.\nالمتصفح هو اللي بيختار الأنسب.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<img src=\"s.jpg\" alt=\"x\" '\n  + 'srcset=\"s.jpg 480w, l.jpg 1200w\" '\n  + 'sizes=\"(max-width: 600px) 480px, 1200px\">').window\nconst img = document.querySelector('img')\nconst widths = img.srcset.split(',').map(s => s.trim().split(' ')[1])\nconsole.log(widths.join(' '), img.sizes.split(',').length)",
-  "expected": "480w 1200w 2",
+  "expected": "480w 1200w 2\n",
   "exercise": "ضيف صورة تالتة بعرض 800w في الـ srcset و اطبع الأعراض.",
   "passCheck": [
    "الأعراض فيها 800w",
@@ -12505,7 +14005,7 @@
   "lang": "ts",
   "explanation": "الـ SVG عناصر XML ليها namespace خاص و بتتحكم فيها بـ attributes زي r و viewBox.\nالـ viewBox بيحدد نظام الإحداثيات اللي الشكل بيترسم فيه.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>'\n).window\nconst c = document.querySelector('circle')\nconsole.log(c.namespaceURI, c.getAttribute('r'))\nconsole.log(document.querySelector('svg').getAttribute('viewBox'))",
-  "expected": "http://www.w3.org/2000/svg 4\n0 0 10 10",
+  "expected": "http://www.w3.org/2000/svg 4\n0 0 10 10\n",
   "exercise": "ضيف rect جوه svg و اطبع الـ namespaceURI بتاعه.",
   "passCheck": [
    "الـ namespace هو SVG",
@@ -12524,7 +14024,7 @@
   "lang": "ts",
   "explanation": "السيرفر بيبعت cache-control و etag، و العميل بيبعت if-none-match في الطلب الجاي.\nلو الـ etag مطابق السيرفر بيرد 304 من غير body، فالعميل يستخدم النسخة المحفوظة.",
   "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  if (req.headers['if-none-match'] === '\"v1\"') {\n    res.writeHead(304, { etag: '\"v1\"', 'cache-control': 'max-age=60' })\n    return res.end()\n  }\n  res.writeHead(200, { etag: '\"v1\"', 'cache-control': 'max-age=60' })\n  res.end('body')\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst url = 'http://127.0.0.1:' + (srv.address() as any).port + '/'\nconst a = await fetch(url)\nconst tag = a.headers.get('etag')!\nconst b = await fetch(url, { headers: { 'if-none-match': tag } })\nconsole.log(a.status, b.status, b.headers.get('cache-control'))\nsrv.close()",
-  "expected": "200 304 max-age=60",
+  "expected": "200 304 max-age=60\n",
   "exercise": "غيّر الـ etag في الطلب التاني عشان مايطابقش و شوف الـ status. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الـ status التاني بقى 200",
@@ -12543,7 +14043,7 @@
   "lang": "react",
   "explanation": "الـ act بتخلي React تخلّص كل التحديثات و الـ effects قبل ما تقرا النتيجة.\nبنستخدمها في الاختبار عشان نتأكد إن الـ DOM وصل للحالة المتوقعة.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  return <b onClick={() => setN(n + 1)}>{n}</b>\n}\nact(() => { root.render(<C />) })\nclick('b')\nconst got = el.querySelector('b')!.textContent\nconsole.log(got === '1' ? 'pass' : 'fail')",
-  "expected": "pass",
+  "expected": "pass\n",
   "exercise": "غيّر الـ handler بحيث يزود 2 و حدّث التوقع، و اتأكد إن النتيجة pass تاني.",
   "passCheck": [
    "الاختبار pass بعد التعديل",
@@ -12562,7 +14062,7 @@
   "lang": "react",
   "explanation": "الـ renderToStaticMarkup بتحوّل الـ JSX لـ HTML string من غير attributes زيادة، و بتعمل escape للنص.\nده بيخلي الاختبار على الـ output بسيط و آمن.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconsole.log(render(<p title='a\"b'>{'<b>'}</p>))",
-  "expected": "<p title=\"a&quot;b\">&lt;b&gt;</p>",
+  "expected": "<p title=\"a&quot;b\">&lt;b&gt;</p>\n",
   "exercise": "جرّب نص فيه & و اتأكد إنه اتحول لـ &amp;.",
   "passCheck": [
    "& اتحولت",
@@ -12581,7 +14081,7 @@
   "lang": "ts",
   "explanation": "الـ CORS بيحدد مين يقدر يقرا رد السيرفر من origin تاني، و المتصفح بيبعت OPTIONS قبل الطلب لو محتاج.\nالسيرفر بيرد بـ access-control-allow-origin و allow-headers.",
   "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  const h = {\n    'access-control-allow-origin': 'https://app.example',\n    'access-control-allow-headers': 'content-type'\n  }\n  if (req.method === 'OPTIONS') { res.writeHead(204, h); return res.end() }\n  res.writeHead(200, { ...h, 'content-type': 'application/json' })\n  res.end('{\"ok\":true}')\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst url = 'http://127.0.0.1:' + (srv.address() as any).port + '/'\nconst pre = await fetch(url, { method: 'OPTIONS' })\nconst get = await fetch(url)\nconsole.log(pre.status, pre.headers.get('access-control-allow-origin'))\nconsole.log(get.status, get.headers.get('access-control-allow-headers'))\nsrv.close()",
-  "expected": "204 https://app.example\n200 content-type",
+  "expected": "204 https://app.example\n200 content-type\n",
   "exercise": "غيّر الـ allow-origin لـ * و اطبع الـ header تاني. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "النجمة ظهرت",
@@ -12600,7 +14100,7 @@
   "lang": "js",
   "explanation": "الـ let و const بيعرّفوا متغيرات بنطاق block، والـ const مابيسمحش بإعادة الإسناد.\nالـ typeof بيرجّع نوع القيمة كـ string، و typeof null بترجع object لأسباب تاريخية.",
   "code": "const a = 5\nlet b = 'hi'\nconsole.log(typeof a, typeof b, typeof null, typeof undefined)",
-  "expected": "number string object undefined",
+  "expected": "number string object undefined\n",
   "exercise": "غيّر المثال عشان يطبع typeof لقيمة 10n و لـ Symbol() و لـ function فاضية.",
   "passCheck": [
    "الـ output بيطبع 3 قيم إضافية جديدة",
@@ -12619,7 +14119,7 @@
   "lang": "js",
   "explanation": "الـ if و switch و الـ loops بيتحكموا في أنهي سطور تتنفذ و كام مرة.\nالـ continue بيتخطى باقي الـ iteration الحالية، و الـ break بيخرج من الـ loop كلها.",
   "code": "for (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) continue\n  console.log(i)\n}",
-  "expected": "1\n3\n5",
+  "expected": "1\n3\n5\n",
   "exercise": "عدّل الـ loop بحيث تقف بـ break أول ما توصل للرقم 4.",
   "passCheck": [
    "الأرقام بتتطبع لحد 3 بس",
@@ -12638,7 +14138,7 @@
   "lang": "js",
   "explanation": "قيمة this في method بتتحدد حسب مين نادى عليها مش مكان تعريفها.\nالـ call بتخليك تحدد this يدوياً.",
   "code": "const o = { n: 'a', f() { return this.n } }\nconst g = o.f\nconsole.log(o.f(), g.call({ n: 'b' }))",
-  "expected": "a b",
+  "expected": "a b\n",
   "exercise": "اعمل object تاني و استخدم call عشان تنادي f عليه.",
   "passCheck": [
    "الـ output بيرجّع اسم الـ object التاني",
@@ -12657,7 +14157,7 @@
   "lang": "js",
   "explanation": "الـ ?. بتوقف التسلسل و ترجّع undefined لو القيمة قبلها null أو undefined.\nبتمنع TypeError لما بتقرأ property من حاجة ممكن تكون ناقصة.",
   "code": "const u = { p: { city: 'Cairo' } }\nconsole.log(u.p?.city, u.q?.city, u.q?.city?.length)",
-  "expected": "Cairo undefined undefined",
+  "expected": "Cairo undefined undefined\n",
   "exercise": "اقرأ property من object فيه 3 مستويات و بعض المستويات ناقصة من غير ما يحصل error.",
   "passCheck": [
    "مفيش TypeError ظهر",
@@ -12676,7 +14176,7 @@
   "lang": "js",
   "explanation": "الـ ?? بترجّع القيمة اللي على اليمين بس لو اللي على الشمال null أو undefined.\nبعكس || اللي بتعتبر 0 و \"\" و false قيم فاضية.",
   "code": "console.log(0 ?? 5, null ?? 5, 0 || 5, false ?? 'x')",
-  "expected": "0 5 5 false",
+  "expected": "0 5 5 false\n",
   "exercise": "اعمل default للـ port من قيمة ممكن تكون 0 من غير ما الصفر يتستبدل.",
   "passCheck": [
    "port=0 فضل 0",
@@ -12695,7 +14195,7 @@
   "lang": "js",
   "explanation": "الـ object مجموعة key و value، و بنضيف و نحذف properties بحرية.\nالـ Object.keys و entries بيطلّعوا المفاتيح و الأزواج.",
   "code": "const o = { a: 1 }\no.b = 2\ndelete o.a\nconsole.log(Object.keys(o), 'a' in o, Object.entries(o))",
-  "expected": "[ 'b' ] false [ [ 'b', 2 ] ]",
+  "expected": "[ 'b' ] false [ [ 'b', 2 ] ]\n",
   "exercise": "اعمل object بـ 3 مفاتيح و اطبع القيم بس بـ Object.values بعد حذف مفتاح.",
   "passCheck": [
    "الـ output فيه قيمتين",
@@ -12714,7 +14214,7 @@
   "lang": "js",
   "explanation": "الـ class صيغة أنضف لعمل constructor و methods، و extends بيورّث من class تانية.\nالـ super بينادي على نسخة الـ parent.",
   "code": "class A {\n  constructor(n) { this.n = n }\n  hi() { return 'hi ' + this.n }\n}\nclass B extends A {\n  hi() { return super.hi() + '!' }\n}\nconsole.log(new B('x').hi())",
-  "expected": "hi x!",
+  "expected": "hi x!\n",
   "exercise": "ضيف method جديدة في B بتنادي على hi و ترجّعها بحروف كبيرة.",
   "passCheck": [
    "الـ output uppercase",
@@ -12733,7 +14233,7 @@
   "lang": "js",
   "explanation": "كل object ليه prototype بيدوّر فيه لما الـ property مش موجودة عليه.\nالـ Object.hasOwn بتفرّق بين property على الـ object نفسه و اللي جاية من الـ prototype.",
   "code": "function P() {}\nP.prototype.v = 1\nconst i = new P()\nconst same = Object.getPrototypeOf(i) === P.prototype\nconsole.log(i.v, Object.hasOwn(i, 'v'), same)",
-  "expected": "1 false true",
+  "expected": "1 false true\n",
   "exercise": "ضيف method على P.prototype و نادي عليها من instance.",
   "passCheck": [
    "الـ method اشتغلت",
@@ -12752,7 +14252,7 @@
   "lang": "js",
   "explanation": "الـ Map بتخزّن key و value بأي نوع key، و الـ Set بتخزّن قيم من غير تكرار.\nبتحافظ على ترتيب الإدخال و عندها خاصية size.",
   "code": "const m = new Map([['a', 1]])\nm.set('b', 5)\nconst s = new Set([1, 1, 2, 3])\nconsole.log(m.size, m.get('b'), s.size)",
-  "expected": "2 5 3",
+  "expected": "2 5 3\n",
   "exercise": "استخدم Set عشان تشيل التكرار من array و اطبع الطول قبل و بعد.",
   "passCheck": [
    "الطول بعد التنضيف أقل",
@@ -12771,7 +14271,7 @@
   "lang": "js",
   "explanation": "الـ generator function بتعلّم بـ * و بتوقف عند كل yield و تكمّل لما تطلب القيمة اللي بعدها.\nالـ spread بيستهلك الـ iterator و بيتجاهل قيمة return.",
   "code": "function* g() {\n  yield 1\n  yield 2\n  return 3\n}\nconsole.log([...g()], g().next())",
-  "expected": "[ 1, 2 ] { value: 1, done: false }",
+  "expected": "[ 1, 2 ] { value: 1, done: false }\n",
   "exercise": "اعمل generator بيطلّع الأرقام من 1 لـ 3 و اطبعها بـ for...of.",
   "passCheck": [
    "3 أرقام اتطبعت",
@@ -12790,7 +14290,7 @@
   "lang": "ts",
   "explanation": "الـ module بيصدّر بـ export و بيستورد بـ import، و كل ملف ليه نطاقه الخاص.\nلاحظ إن الموديول هنا متعرّف inline كـ data URL عشان المثال يشتغل في ملف واحد.",
   "code": "const src = 'export const x = 1\\nexport default function f() { return 2 }'\nconst url = 'data:text/javascript,' + encodeURIComponent(src)\nconst m = await import(url)\nconsole.log(m.x, m.default(), typeof m.default)",
-  "expected": "1 2 function",
+  "expected": "1 2 function\n",
   "exercise": "ضيف export تاني باسم y و اطبعه من الـ namespace. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "y اتطبعت من الـ namespace",
@@ -12809,7 +14309,7 @@
   "lang": "js",
   "explanation": "الـ Promise بتمثل نتيجة هتيجي بعدين، و then و catch بيشتغلوا كـ microtasks بعد الكود العادي.\nلو الـ Promise اترفضت بتروح لأقرب catch.",
   "code": "Promise.resolve(1)\n  .then(v => v + 1)\n  .then(v => console.log('v', v))\nPromise.reject(new Error('x'))\n  .catch(e => console.log(e.message))\nconsole.log('sync')",
-  "expected": "sync\nx\nv 2",
+  "expected": "sync\nx\nv 2\n",
   "exercise": "اعمل Promise بترفض و catch بتطبع الرسالة بعد سطر sync.",
   "passCheck": [
    "sync اتطبعت قبل رسالة الـ catch",
@@ -12828,7 +14328,7 @@
   "lang": "js",
   "explanation": "الـ arrow function صيغة أقصر للـ function، و ممكن تاخد default parameter.\nلو الـ argument ماتبعتش بتاخد الـ default، و لو بعتّه بيتستبدل.",
   "code": "const add = (a, b = 10) => a + b\nconsole.log(add(1), add(1, 2))",
-  "expected": "11 3",
+  "expected": "11 3\n",
   "exercise": "اكتب arrow function اسمها mul بـ default للـ b قيمته 2 و اطبع mul(5) و mul(5, 3).",
   "passCheck": [
    "mul(5) طبعت 10",
@@ -12847,7 +14347,7 @@
   "lang": "js",
   "explanation": "الـ await بيوقف الـ async function لحد ما الـ Promise تخلص من غير ما يقفل الـ thread.\nالـ Promise.all بتشغّل كذا Promise مع بعض و ترجّع نتايجهم بترتيبهم.",
   "code": "const sleep = (ms, v) => new Promise(r => setTimeout(() => r(v), ms))\nasync function main() {\n  const [a, b] = await Promise.all([sleep(20, 'a'), sleep(10, 'b')])\n  console.log(a, b)\n}\nmain()",
-  "expected": "a b",
+  "expected": "a b\n",
   "exercise": "غيّر المثال عشان ينفذ الاتنين ورا بعض بـ await منفصلين و قارن الوقت بـ Date.now().",
   "passCheck": [
    "الـ output بنفس الترتيب",
@@ -12866,7 +14366,7 @@
   "lang": "js",
   "explanation": "الكود العادي بيتنفذ الأول، بعده الـ microtasks زي then، وبعدها الـ macrotasks زي setTimeout.\nحتى لو الـ timeout بـ 0 هيستنى لحد ما الـ microtasks تخلص.",
   "code": "console.log(1)\nsetTimeout(() => console.log(2), 0)\nPromise.resolve().then(() => console.log(3))\nconsole.log(4)",
-  "expected": "1\n4\n3\n2",
+  "expected": "1\n4\n3\n2\n",
   "exercise": "ضيف queueMicrotask و setTimeout تاني و توقّع الترتيب قبل ما تشغّل.",
   "passCheck": [
    "توقعك طابق الـ output",
@@ -12885,7 +14385,7 @@
   "lang": "js",
   "explanation": "الـ try بيجرب الكود، و catch بيمسك الـ error، و finally بيتنفذ في كل الحالات.\nالـ error.name بيقولك نوع الخطأ زي SyntaxError.",
   "code": "function f() {\n  try {\n    JSON.parse('{bad')\n    return 'ok'\n  } catch (e) {\n    return e.name\n  } finally {\n    console.log('done')\n  }\n}\nconsole.log(f())",
-  "expected": "done\nSyntaxError",
+  "expected": "done\nSyntaxError\n",
   "exercise": "ارمي Error بنفسك بـ throw و امسكه و اطبع message بتاعه.",
   "passCheck": [
    "الـ message اتطبعت",
@@ -12904,7 +14404,7 @@
   "lang": "js",
   "explanation": "الـ JSON.stringify بتحوّل object لنص و بتشيل undefined و الـ functions.\nالـ JSON.parse بترجّع النص لـ object.",
   "code": "const s = JSON.stringify({ a: 1, b: [1, 2], c: undefined, d: () => 1 })\nconsole.log(s, JSON.parse(s).b[1])",
-  "expected": "{\"a\":1,\"b\":[1,2]} 2",
+  "expected": "{\"a\":1,\"b\":[1,2]} 2\n",
   "exercise": "حوّل object فيه Date لـ JSON و اقرأه تاني و شوف نوع الـ Date بعد parse.",
   "passCheck": [
    "الـ Date رجعت string",
@@ -12923,7 +14423,7 @@
   "lang": "js",
   "explanation": "الـ regex بتوصف نمط نصي، و الأقواس بتعمل capture groups.\nالـ flag g بيخلّي replace يشتغل على كل التطابقات.",
   "code": "const m = '2026-12-06'.match(/(\\d{4})-(\\d{2})-(\\d{2})/)\nconsole.log(m[1], m[3], /^a.c$/.test('abc'), 'a1b22'.replace(/\\d+/g, '#'))",
-  "expected": "2026 06 true a#b#",
+  "expected": "2026 06 true a#b#\n",
   "exercise": "اكتب regex تمسك الساعة و الدقيقة من \"14:30\".",
   "passCheck": [
    "الساعة 14 اتطبعت",
@@ -12942,7 +14442,7 @@
   "lang": "js",
   "explanation": "الـ Date.UTC بتبني تاريخ من غير تأثير timezone، و الـ getUTC* بتقرا منه.\nالشهور بتبدأ من 0 يعني ديسمبر = 11.",
   "code": "const d = new Date(Date.UTC(2026, 11, 6, 13, 30))\nconsole.log(d.toISOString(), d.getUTCDay(), d.getUTCMonth())",
-  "expected": "2026-12-06T13:30:00.000Z 0 11",
+  "expected": "2026-12-06T13:30:00.000Z 0 11\n",
   "exercise": "ضيف 30 يوم للتاريخ ده بـ setUTCDate و اطبعه.",
   "passCheck": [
    "التاريخ الجديد بعد 6 ديسمبر بـ 30 يوم",
@@ -12961,7 +14461,7 @@
   "lang": "js",
   "explanation": "الـ Intl بيفرمت الأرقام و التواريخ حسب الـ locale.\nبنحدد الـ style و الـ currency و الـ timeZone عشان الناتج يبقى متوقع.",
   "code": "const money = new Intl.NumberFormat('en-US', {\n  style: 'currency', currency: 'USD'\n}).format(1234.5)\nconst day = new Intl.DateTimeFormat('en-US', {\n  timeZone: 'UTC', dateStyle: 'medium'\n}).format(new Date(Date.UTC(2026, 11, 6)))\nconsole.log(money, day)",
-  "expected": "$1,234.50 Dec 6, 2026",
+  "expected": "$1,234.50 Dec 6, 2026\n",
   "exercise": "غيّر الـ currency لـ EUR و اطبع الرقم.",
   "passCheck": [
    "الرمز تغيّر",
@@ -12980,7 +14480,7 @@
   "lang": "ts",
   "explanation": "الـ DOM شجرة من nodes، و كل عنصر ليه parent و children و nodeType.\nالـ childNodes بتحسب كل node و الـ children بتحسب العناصر بس.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<ul id=\"l\"><li>a</li><li>b</li></ul>').window\nconst ul = document.getElementById('l')\nconsole.log(ul.childNodes.length, ul.firstChild.nodeType)\nconsole.log(ul.lastElementChild.textContent, ul.parentElement.tagName)",
-  "expected": "2 1\nb BODY",
+  "expected": "2 1\nb BODY\n",
   "exercise": "ضيف مسافات بين الـ li في الـ HTML و قارن childNodes و children.",
   "passCheck": [
    "childNodes أكبر من children",
@@ -12999,7 +14499,7 @@
   "lang": "ts",
   "explanation": "الـ querySelector بترجّع أول عنصر بيطابق الـ CSS selector، و querySelectorAll بترجّع كل العناصر.\nالـ textContent بتقرا النص جوه العنصر.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<ul><li class=\"a\">x</li><li>y</li></ul>'\n).window\nconsole.log(document.querySelector('.a')?.textContent)\nconsole.log(document.querySelectorAll('li').length)",
-  "expected": "x\n2",
+  "expected": "x\n2\n",
   "exercise": "اختار العنصر التاني و اطبع نصه.",
   "passCheck": [
    "y اتطبعت",
@@ -13018,7 +14518,7 @@
   "lang": "ts",
   "explanation": "الـ createElement بتعمل عنصر جديد، و appendChild بتحطه في الصفحة.\nالـ innerHTML بتوريك الشكل النهائي للـ body.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<body></body>').window\nconst el = document.createElement('p')\nel.textContent = 'hi'\ndocument.body.appendChild(el)\nconsole.log(document.body.innerHTML)",
-  "expected": "<p>hi</p>",
+  "expected": "<p>hi</p>\n",
   "exercise": "اعمل عنصرين و حطهم ورا بعض.",
   "passCheck": [
    "الاتنين ظاهرين في innerHTML",
@@ -13037,7 +14537,7 @@
   "lang": "js",
   "explanation": "الـ closure هي function فاكرة المتغيرات اللي اتعرّفت حواليها حتى بعد ما النطاق الخارجي يخلص.\nبنستخدمها عشان نعمل private state زي counter.",
   "code": "function counter() {\n  let n = 0\n  return () => ++n\n}\nconst c = counter()\nc()\nc()\nconsole.log(c())",
-  "expected": "3",
+  "expected": "3\n",
   "exercise": "اعمل counter تاني باسم d و اتأكد إنه بيبدأ من 1 لوحده من غير ما يتأثر بـ c.",
   "passCheck": [
    "d() الأولى طبعت 1",
@@ -13056,7 +14556,7 @@
   "lang": "ts",
   "explanation": "الـ classList بتضيف و تشيل و تبدّل classes من غير ما تلمس باقي الـ classes.\nالـ toggle بتضيف الـ class لو مش موجودة و تشيلها لو موجودة.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<div class=\"a\"></div>').window\nconst d = document.querySelector('div')\nd.classList.add('b')\nd.classList.toggle('a')\nconsole.log(d.className, d.classList.contains('b'))",
-  "expected": "b true",
+  "expected": "b true\n",
   "exercise": "استخدم remove عشان تشيل b.",
   "passCheck": [
    "className فاضية أو فيها a",
@@ -13075,7 +14575,7 @@
   "lang": "ts",
   "explanation": "الـ attributes اللي بتبدأ بـ data- بتتقرا من dataset بـ camelCase.\nالقيم بتيجي دايماً strings.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<div data-user-id=\"7\"></div>').window\nconst d = document.querySelector('div')\nconsole.log(d.dataset.userId, typeof d.dataset.userId)",
-  "expected": "7 string",
+  "expected": "7 string\n",
   "exercise": "ضيف data-role و اقراها.",
   "passCheck": [
    "role اتطبعت",
@@ -13094,7 +14594,7 @@
   "lang": "ts",
   "explanation": "الحدث بيطلع من العنصر اللي حصل عليه لأبوه (bubbling) لو bubbles مفعّلة.\nبنقدر نسجّل listener على الـ parent و يسمع أحداث أولاده.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document, Event } = new JSDOM(\n  '<div id=\"p\"><button id=\"c\"></button></div>'\n).window\nconst log = []\nconst p = document.getElementById('p')\nconst c = document.getElementById('c')\np.addEventListener('click', () => log.push('parent'))\nc.addEventListener('click', () => log.push('child'))\nc.dispatchEvent(new Event('click', { bubbles: true }))\nconsole.log(log.join(' > '))",
-  "expected": "child > parent",
+  "expected": "child > parent\n",
   "exercise": "اعمل الحدث من غير bubbles و شوف مين اتنفذ.",
   "passCheck": [
    "الـ parent ماظهرش",
@@ -13113,7 +14613,7 @@
   "lang": "ts",
   "explanation": "الـ addEventListener بتسجّل function تتنفذ لما الحدث يحصل على العنصر.\nبنستخدم dispatchEvent عشان نحاكي الحدث في الاختبار.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document, MouseEvent } = new JSDOM('<button></button>').window\nconst b = document.querySelector('button')\nlet clicks = 0\nb.addEventListener('click', () => { clicks++ })\nb.dispatchEvent(new MouseEvent('click'))\nb.dispatchEvent(new MouseEvent('click'))\nconsole.log(clicks)",
-  "expected": "2",
+  "expected": "2\n",
   "exercise": "ضيف listener تاني بيطبع كل click.",
   "passCheck": [
    "الاتنين اشتغلوا",
@@ -13132,7 +14632,7 @@
   "lang": "js",
   "explanation": "الـ template literal بتتكتب بـ backticks و بتحط تعبير جواها بـ ${ }.\nأي JavaScript expression جواها بيتحسب و بيتحوّل لـ string.",
   "code": "const name = 'Masar', v = 2\nconsole.log(`${name} v${v + 1}`)",
-  "expected": "Masar v3",
+  "expected": "Masar v3\n",
   "exercise": "اطبع جملة فيها اسمك و سنك بعد 5 سنين باستخدام template literal.",
   "passCheck": [
    "الـ output فيه اسمك",
@@ -13151,7 +14651,7 @@
   "lang": "js",
   "explanation": "الـ destructuring بيفك الـ array أو الـ object لمتغيرات في سطر واحد.\nبتقدر تتخطى عناصر بـ فاصلة فاضية و تنزل جوه nested object.",
   "code": "const { a, b: { c } } = { a: 1, b: { c: 2 } }\nconst [x, , z] = [7, 8, 9]\nconsole.log(a, c, x, z)",
-  "expected": "1 2 7 9",
+  "expected": "1 2 7 9\n",
   "exercise": "فك object فيه name و city و اطبعهم، و غيّر اسم المتغير بتاع city لـ town.",
   "passCheck": [
    "الـ output فيه القيمتين",
@@ -13170,7 +14670,7 @@
   "lang": "js",
   "explanation": "الـ ... في الـ call أو الـ array بتنشر العناصر (spread)، و في الـ parameters بتجمّعهم (rest).\nبنستخدمها لعمل copy و دمج arrays من غير ما نعدّل الأصل.",
   "code": "const a = [1, 2]\nconst b = [...a, 3]\nconst f = (...r) => r.length\nconsole.log(b, f(...b, 4))",
-  "expected": "[ 1, 2, 3 ] 4",
+  "expected": "[ 1, 2, 3 ] 4\n",
   "exercise": "ادمج object في object تاني بـ spread و غيّر قيمة واحدة، و اتأكد إن الأصل ماتغيرش.",
   "passCheck": [
    "الـ object الجديد فيه القيمة المعدلة",
@@ -13189,7 +14689,7 @@
   "lang": "js",
   "explanation": "الـ array بتخزّن عناصر مترتبة بـ index يبدأ من 0.\nمن أشهر الـ methods: push و slice و indexOf، و slice مابتغيرش الأصل.",
   "code": "const a = [3, 1, 2]\na.push(4)\nconsole.log(a.length, a.slice(1, 3), a.indexOf(2))",
-  "expected": "4 [ 1, 2 ] 2",
+  "expected": "4 [ 1, 2 ] 2\n",
   "exercise": "استخدم splice عشان تشيل عنصر من النص و اطبع الـ array قبل و بعد.",
   "passCheck": [
    "الطول نقص بواحد",
@@ -13208,7 +14708,7 @@
   "lang": "js",
   "explanation": "الـ map بترجّع array جديدة بنفس الطول بعد ما تطبّق function على كل عنصر.\nالـ filter بترجّع بس العناصر اللي الشرط فيها true.",
   "code": "console.log([1, 2, 3].map(n => n * 2), [1, 2, 3].filter(n => n > 1))",
-  "expected": "[ 2, 4, 6 ] [ 2, 3 ]",
+  "expected": "[ 2, 4, 6 ] [ 2, 3 ]\n",
   "exercise": "من array أسماء، اعمل array للأسماء اللي أطول من 3 حروف و بعدين حوّلها لـ uppercase.",
   "passCheck": [
    "الـ output فيه أسماء طويلة بس",
@@ -13227,7 +14727,7 @@
   "lang": "js",
   "explanation": "الـ reduce بتلف على الـ array و بتجمّعها في قيمة واحدة باستخدام accumulator.\nالقيمة التانية للـ reduce هي القيمة الابتدائية للـ accumulator.",
   "code": "const sum = [1, 2, 3, 4].reduce((s, n) => s + n, 0)\nconst flat = [[1], [2]].reduce((a, b) => a.concat(b), [])\nconsole.log(sum, flat)",
-  "expected": "10 [ 1, 2 ]",
+  "expected": "10 [ 1, 2 ]\n",
   "exercise": "استخدم reduce لحساب أكبر رقم في array.",
   "passCheck": [
    "الـ output هو أكبر رقم فعلاً",
@@ -13246,7 +14746,7 @@
   "lang": "ts",
   "explanation": "TypeScript هو JavaScript مع types، و أي ملف JS صالح بيشتغل زي ما هو.\nالـ types بتتفحص وقت الـ compile و بتتشال من الناتج، فالكود اللي بيشتغل هو JS.",
   "code": "function add(a: number, b: number): number {\n  return a + b\n}\nconsole.log(add(2, 3), typeof add(2, 3))",
-  "expected": "5 number",
+  "expected": "5 number\n",
   "exercise": "غيّر الـ return type لـ string و اجمع نصين، و اطبع الناتج. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الناتج نص متجمّع",
@@ -13265,7 +14765,7 @@
   "lang": "ts",
   "explanation": "الـ mapped type بيلف على مفاتيح نوع و يعمل نوع جديد بنفس المفاتيح و نوع قيم مختلف.\nده أساس الـ utility types زي Partial و Readonly.",
   "code": "type Flags = { a: boolean; b: boolean }\ntype Counts = { [K in keyof Flags]: number }\nconst c: Counts = { a: 1, b: 2 }\nconsole.log(Object.keys(c).join(','), c.a + c.b)",
-  "expected": "a,b 3",
+  "expected": "a,b 3\n",
   "exercise": "اعمل mapped type بيحوّل كل قيمة لـ string و اطبع المفاتيح. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "كل القيم بقت strings",
@@ -13284,7 +14784,7 @@
   "lang": "ts",
   "explanation": "T extends U ? A : B بيختار نوع حسب الشرط، و ده بيشتغل وقت الـ compile.\nبنستخدمه لبناء أنواع بتتغير حسب النوع المدخل.",
   "code": "type IsString<T> = T extends string ? 'yes' : 'no'\nconst a: IsString<string> = 'yes'\nconst b: IsString<number> = 'no'\nconsole.log(a, b)",
-  "expected": "yes no",
+  "expected": "yes no\n",
   "exercise": "اعمل type IsArray<T> بترجّع yes لو النوع array. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الـ type اشتغل على نوعين",
@@ -13303,7 +14803,7 @@
   "lang": "ts",
   "explanation": "الـ template literal type بيبني أنواع نصية من union، زي `btn-${Size}`.\nالنتيجة نوع نصي محدود، فأي قيمة برّاه بتبقى خطأ compile.",
   "code": "type Size = 'sm' | 'lg'\ntype Cls = `btn-${Size}`\nconst c: Cls = 'btn-sm'\nconsole.log(c, c.toUpperCase())",
-  "expected": "btn-sm BTN-SM",
+  "expected": "btn-sm BTN-SM\n",
   "exercise": "ضيف مقاس md للـ union و جرّب القيمة الجديدة. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "md اشتغلت",
@@ -13322,7 +14822,7 @@
   "lang": "ts",
   "explanation": "TypeScript جاهزة بأنواع جاهزة زي Partial و Pick و Omit و Required.\nبتعدل نوع موجود من غير ما تعيد كتابته.",
   "code": "type User = { id: number; name: string; age: number }\nconst p: Partial<User> = { name: 'Mona' }\nconst o: Omit<User, 'age'> = { id: 1, name: 'Mona' }\nconst pk: Pick<User, 'id'> = { id: 2 }\nconsole.log(Object.keys(p).join(','), Object.keys(o).join(','), pk.id)",
-  "expected": "name id,name 2",
+  "expected": "name id,name 2\n",
   "exercise": "استخدم Required على Partial و اطبع المفاتيح. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "كل المفاتيح بقت مطلوبة",
@@ -13341,7 +14841,7 @@
   "lang": "ts",
   "explanation": "الـ public و private في الـ constructor بيعرّفوا الـ property تلقائياً.\nالـ return this بتسمح بـ method chaining.",
   "code": "class Acc {\n  constructor(public owner: string, private bal = 0) {}\n  dep(n: number) { this.bal += n; return this }\n  get balance() { return this.bal }\n}\nconsole.log(new Acc('a').dep(5).dep(2).balance)",
-  "expected": "7",
+  "expected": "7\n",
   "exercise": "ضيف method withdraw بتنقص الرصيد. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الرصيد قلّ بعد withdraw",
@@ -13360,7 +14860,7 @@
   "lang": "ts",
   "explanation": "الـ enum بيدّي أسامي لقيم ثابتة، و الأرقام بتبدأ من 0 وتزيد تلقائياً.\nالـ numeric enum بيعمل mapping عكسي من الرقم للاسم.",
   "code": "enum Dir { Up, Down = 5, Left }\nconsole.log(Dir.Up, Dir.Left, Dir[5])",
-  "expected": "0 6 Down",
+  "expected": "0 6 Down\n",
   "exercise": "اعمل enum بـ 3 حالات و اطبع اسم القيمة 1 بالـ reverse mapping. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الاسم اتطبع من الرقم",
@@ -13379,7 +14879,7 @@
   "lang": "react",
   "explanation": "JSX في TypeScript بيتفحص: الـ props الغلط أو الناقصة بتبقى خطأ compile.\nالـ props الاختيارية بتتعلم بـ ? و بتاخد default في الـ destructuring.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\ntype Props = { title: string; count?: number }\nfunction Card({ title, count = 0 }: Props) {\n  return <h2>{title} ({count})</h2>\n}\nact(() => { root.render(<Card title=\"A\" />) })\nconsole.log(el.innerHTML)\nact(() => { root.render(<Card title=\"B\" count={2} />) })\nconsole.log(el.innerHTML)",
-  "expected": "<h2>A (0)</h2>\n<h2>B (2)</h2>",
+  "expected": "<h2>A (0)</h2>\n<h2>B (2)</h2>\n",
   "exercise": "ضيف prop اختيارية اسمها note و اظهرها في الـ output.",
   "passCheck": [
    "note ظهرت لما اتبعتت",
@@ -13398,7 +14898,7 @@
   "lang": "ts",
   "explanation": "الـ TypeScript بيضيف types فوق JavaScript و بتتشال وقت التشغيل.\nالـ union زي string | number بيسمح بنوعين.",
   "code": "const n: number = 42\nconst tags: string[] = ['a', 'b']\nlet id: string | number = 'x1'\nid = 7\nconsole.log(typeof n, tags.length, typeof id)",
-  "expected": "number 2 number",
+  "expected": "number 2 number\n",
   "exercise": "اعمل type alias لـ union و استخدمه في متغير. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الـ alias معرّف",
@@ -13417,7 +14917,7 @@
   "lang": "react",
   "explanation": "بنوع الـ state و الـ event handlers، فالـ handler بيعرف شكل الـ event و الحقول اللي فيه.\nده بيمنع أخطاء زي قراءة e.target.value من عنصر مش input.",
   "code": "import type { ChangeEvent } from 'react'\nimport { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [v, setV] = useState('')\n  const onChange = (e: ChangeEvent<HTMLInputElement>) => setV(e.target.value)\n  return (\n    <div>\n      <input value={v} onChange={onChange} />\n      <button onClick={() => setV(v + '!')}>add</button>\n      <p>{v}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nconsole.log(el.querySelector('p')!.textContent)",
-  "expected": "!",
+  "expected": "!\n",
   "exercise": "ضيف state تانية من نوع number و اطبعها.",
   "passCheck": [
    "النوع محدد بـ number",
@@ -13436,7 +14936,7 @@
   "lang": "ts",
   "explanation": "الـ narrowing بيضيّق النوع جوه الـ if بـ typeof و غيره.\nبعد الفحص TypeScript بيعرف النوع بالظبط فتقدر تستخدم methods بتاعته.",
   "code": "function show(v: string | number) {\n  if (typeof v === 'string') return v.toUpperCase()\n  return v.toFixed(1)\n}\nconsole.log(show('ab'), show(3))",
-  "expected": "AB 3.0",
+  "expected": "AB 3.0\n",
   "exercise": "ضيف حالة boolean للدالة بـ typeof. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الدالة بتتعامل مع 3 أنواع",
@@ -13455,7 +14955,7 @@
   "lang": "ts",
   "explanation": "بنكتب types للـ parameters و الـ return، و ? معناها parameter اختياري.\nالـ rest parameter بياخد array من نوع محدد.",
   "code": "function greet(name: string, greeting?: string, ...rest: number[]): string {\n  return `${greeting ?? 'Hi'} ${name} ${rest.length}`\n}\nconsole.log(greet('Sam'), greet('Sam', 'Yo', 1, 2))",
-  "expected": "Hi Sam 0 Yo Sam 2",
+  "expected": "Hi Sam 0 Yo Sam 2\n",
   "exercise": "ضيف default value بدل ? للـ greeting. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الاستدعاء من غير greeting اشتغل",
@@ -13474,7 +14974,7 @@
   "lang": "ts",
   "explanation": "بنوصف شكل الـ object بـ type، و ? معناها property اختيارية.\nلو نسيت property مطلوبة أو كتبت نوع غلط، الـ compile بيفشل قبل التشغيل.",
   "code": "type User = { id: number; name: string; tag?: string }\nconst u: User = { id: 1, name: 'Mona' }\nconsole.log(u.id, u.name, u.tag === undefined)",
-  "expected": "1 Mona true",
+  "expected": "1 Mona true\n",
   "exercise": "ضيف property اختيارية تانية اسمها bio و اطبع هل هي undefined. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "الـ output فيه true للـ bio",
@@ -13493,7 +14993,7 @@
   "lang": "ts",
   "explanation": "الـ generic بيخلي function تشتغل على أي نوع و تحافظ على علاقته بالنتيجة.\nT هو placeholder للنوع بيتحدد وقت الاستدعاء.",
   "code": "function first<T>(a: T[]): T | undefined {\n  return a[0]\n}\nconsole.log(first([5, 6]), first(['x']), first([]))",
-  "expected": "5 x undefined",
+  "expected": "5 x undefined\n",
   "exercise": "اكتب generic function last<T> بترجّع آخر عنصر. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "last طبعت آخر عنصر",
@@ -13512,7 +15012,7 @@
   "lang": "ts",
   "explanation": "keyof T بترجّع union بأسماء مفاتيح النوع T.\nبنستخدمها لما نكتب function بتاخد اسم مفتاح و ترجّع قيمته بأمان.",
   "code": "type U = { id: number; name: string }\nfunction get(u: U, k: keyof U) {\n  return u[k]\n}\nconst u: U = { id: 1, name: 'Mona' }\nconsole.log(get(u, 'name'), get(u, 'id'))",
-  "expected": "Mona 1",
+  "expected": "Mona 1\n",
   "exercise": "استخدم keyof عشان تعمل function بترجّع عدد المفاتيح من غير ما تكتب أسماءها. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "العدد اتطبع",
@@ -13531,7 +15031,7 @@
   "lang": "ts",
   "explanation": "typeof على قيمة في سياق النوع بيطلّع نوعها، فتقدر تعيد استخدام شكل object موجود.\nده بيمنع تكرار تعريف نفس الشكل مرتين.",
   "code": "const cfg = { host: 'localhost', port: 5432 }\ntype Cfg = typeof cfg\nconst c: Cfg = { host: 'db', port: 1 }\nconsole.log(c.host, c.port, Object.keys(c).join(','))",
-  "expected": "db 1 host,port",
+  "expected": "db 1 host,port\n",
   "exercise": "ضيف حقل user للنوع من غير ما تكتب النوع بالإيد. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "user ظهر في المفاتيح",
@@ -13550,7 +15050,7 @@
   "lang": "ts",
   "explanation": "T[\"k\"] بتجيب نوع property معينة، و T[number] بتجيب نوع عناصر الـ array.\nبنستخدمها عشان نستخرج أنواع جزئية من نوع كبير.",
   "code": "type User = { id: number; roles: string[] }\ntype Role = User['roles'][number]\nconst r: Role = 'admin'\nconst id: User['id'] = 7\nconsole.log(r, typeof id)",
-  "expected": "admin number",
+  "expected": "admin number\n",
   "exercise": "استخرج نوع أول عنصر من tuple و اطبعه. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
   "passCheck": [
    "النوع المستخرج صح",
@@ -13569,7 +15069,7 @@
   "lang": "react",
   "explanation": "أول component هو function بترجّع JSX، و بتركبها في الصفحة بـ createRoot و render.\nالـ innerHTML بعد الـ render بيوريك الـ HTML اللي React طلعته فعلاً.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction App() {\n  return <h1>Hello, Masar</h1>\n}\nact(() => { root.render(<App />) })\nconsole.log(el.innerHTML, el.tagName)",
-  "expected": "<h1>Hello, Masar</h1> DIV",
+  "expected": "<h1>Hello, Masar</h1> DIV\n",
   "exercise": "غيّر النص و ضيف <p> تحت الـ h1 و اطبع الـ innerHTML تاني.",
   "passCheck": [
    "الـ h1 و الـ p الاتنين في الـ output",
@@ -13588,7 +15088,7 @@
   "lang": "react",
   "explanation": "الـ UI بتتوصف كشجرة components، كل واحد بيرجّع جزء صغير و بتركبهم جوه بعض.\nالـ parent بيبعت props و الـ child بيرجّع markup.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Item({ label }: { label: string }) {\n  return <li>{label}</li>\n}\nfunction List() {\n  return <ul><Item label=\"a\" /><Item label=\"b\" /></ul>\n}\nact(() => { root.render(<List />) })\nconsole.log(el.innerHTML)",
-  "expected": "<ul><li>a</li><li>b</li></ul>",
+  "expected": "<ul><li>a</li><li>b</li></ul>\n",
   "exercise": "ضيف Item تالتة و اطبع الشجرة.",
   "passCheck": [
    "3 عناصر li في الـ output",
@@ -13607,7 +15107,7 @@
   "lang": "react",
   "explanation": "الـ useState بترجّع القيمة الحالية و setter، و كل نداء للـ setter بيعمل render جديد بالقيمة الجديدة.\nلو التحديث بيعتمد على القيمة السابقة استخدم الشكل الدالّي setN(v => v + 1).",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  const [name] = useState('Masar')\n  return (\n    <div>\n      <button onClick={() => setN(v => v + 1)}>{n}</button>\n      <p>{name}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('button')\nclick('button')\nconsole.log(el.innerHTML)",
-  "expected": "<div><button>0</button><p>Masar</p></div>\n<div><button>2</button><p>Masar</p></div>",
+  "expected": "<div><button>0</button><p>Masar</p></div>\n<div><button>2</button><p>Masar</p></div>\n",
   "exercise": "ضيف state تالتة لـ boolean و زرار بيقلبها.",
   "passCheck": [
    "الـ boolean بيتقلب مع كل ضغطة",
@@ -13626,7 +15126,7 @@
   "lang": "react",
   "explanation": "الـ useRef بتحتفظ بقيمة قابلة للتعديل بين الـ renders من غير ما تعمل re-render لما تتغير.\nالقيمة بتتقرا من .current.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useRef } from 'react'\nfunction C() {\n  const r = useRef(7)\n  return <p>{r.current}</p>\n}\nconsole.log(render(<C />))",
-  "expected": "<p>7</p>",
+  "expected": "<p>7</p>\n",
   "exercise": "غيّر القيمة الابتدائية لـ 0 و اطبع.",
   "passCheck": [
    "الـ output فيه 0",
@@ -13645,7 +15145,7 @@
   "lang": "react",
   "explanation": "الـ ref بيحفظ قيمة بين الـ renders من غير ما يعمل re-render لما تتغير.\nالـ state بتعمل re-render، الـ ref لأ، و ده الفرق الأساسي.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const r = useRef(0)\n  const [tick, setTick] = useState(0)\n  return (\n    <button onClick={() => { r.current++; setTick(tick) }}>{r.current}</button>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nconsole.log(el.innerHTML)",
-  "expected": "<button>0</button>",
+  "expected": "<button>0</button>\n",
   "exercise": "خلّي الزرار يطبع r.current في console كمان و شوف الفرق عن الـ DOM.",
   "passCheck": [
    "الـ DOM فضل 0",
@@ -13664,7 +15164,7 @@
   "lang": "react",
   "explanation": "الـ useEffect بتشتغل بعد ما الـ DOM يتحدث، و الـ cleanup بترجعها بتتنفذ قبل التشغيل الجاي أو عند الـ unmount.\nالـ dependency array بتحدد إمتى تتشغل تاني.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  useEffect(() => {\n    console.log('effect', n)\n    return () => console.log('cleanup', n)\n  }, [n])\n  return <p onClick={() => setN(n + 1)}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nact(() => { root.unmount() })\nconsole.log('done')",
-  "expected": "effect 0\ncleanup 0\neffect 1\ncleanup 1\ndone",
+  "expected": "effect 0\ncleanup 0\neffect 1\ncleanup 1\ndone\n",
   "exercise": "شيل الـ dependency array و شوف الفرق في عدد مرات الـ effect.",
   "passCheck": [
    "الـ effect اشتغلت بعد كل render",
@@ -13683,7 +15183,7 @@
   "lang": "react",
   "explanation": "الـ useEffect بتشتغل بعد ما الـ component يتعرض في الـ browser مش وقت الـ render على السيرفر.\nعشان كده renderToStaticMarkup مابينفذهاش.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useEffect } from 'react'\nlet ran = false\nfunction C() {\n  useEffect(() => { ran = true })\n  return <p>x</p>\n}\nconsole.log(render(<C />), ran)",
-  "expected": "<p>x</p> false",
+  "expected": "<p>x</p> false\n",
   "exercise": "غيّر المثال عشان تطبع ran قبل و بعد الـ render.",
   "passCheck": [
    "ran فضل false",
@@ -13702,7 +15202,7 @@
   "lang": "react",
   "explanation": "بنبدأ من البيانات: نحدد الـ state الأدنى، و نشتق منها الـ UI بالـ filter و map.\nمفيش state مكررة، اللي يتشيّر بيطلع فوق.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst rows = [{ n: 'a', on: true }, { n: 'b', on: false }]\nfunction Table() {\n  return (\n    <table><tbody>\n      {rows.filter(r => r.on).map(r => <tr key={r.n}><td>{r.n}</td></tr>)}\n    </tbody></table>\n  )\n}\nact(() => { root.render(<Table />) })\nconsole.log(el.innerHTML)",
-  "expected": "<table><tbody><tr><td>a</td></tr></tbody></table>",
+  "expected": "<table><tbody><tr><td>a</td></tr></tbody></table>\n",
   "exercise": "خلي الصفوف كلها on: true و اطبع الجدول تاني.",
   "passCheck": [
    "الصفين ظهروا",
@@ -13721,7 +15221,7 @@
   "lang": "react",
   "explanation": "الـ component في React هو function بترجّع markup، واسمها لازم يبدأ بحرف كبير.\nبتستخدمها كأنها tag زي <Greeting /> و الـ renderToStaticMarkup بيحوّلها لـ HTML.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction Greeting() {\n  return <h1>Hello, Masar</h1>\n}\nconsole.log(render(<Greeting />))",
-  "expected": "<h1>Hello, Masar</h1>",
+  "expected": "<h1>Hello, Masar</h1>\n",
   "exercise": "اعمل component تانية اسمها Footer و اطبعها جنب Greeting.",
   "passCheck": [
    "الـ output فيه HTML للـ component التانية",
@@ -13740,7 +15240,7 @@
   "lang": "react",
   "explanation": "الـ JSX بيشبه HTML بس بيستخدم className بدل class و بيقبل تعبيرات JavaScript جوه { }.\nالـ key لازم تتحط على العناصر اللي بتطلع من map.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconst items = ['a', 'b']\nconst el = (\n  <ul className=\"x\">\n    {items.map(i => <li key={i}>{i.toUpperCase()}</li>)}\n  </ul>\n)\nconsole.log(render(el))",
-  "expected": "<ul class=\"x\"><li>A</li><li>B</li></ul>",
+  "expected": "<ul class=\"x\"><li>A</li><li>B</li></ul>\n",
   "exercise": "غيّر الـ className لـ list و ضيف عنصر تالت للـ array.",
   "passCheck": [
    "الـ output فيه class=\"list\"",
@@ -13759,7 +15259,7 @@
   "lang": "react",
   "explanation": "الـ props بتتبعت للـ component كأنها attributes و بتتقرا كـ object.\nتقدر تحط default value بالـ destructuring زي size = 1.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction Card({ title, size = 1 }) {\n  return <div data-size={size}>{title}</div>\n}\nconsole.log(render(<Card title=\"T\" />))\nconsole.log(render(<Card title=\"U\" size={3} />))",
-  "expected": "<div data-size=\"1\">T</div>\n<div data-size=\"3\">U</div>",
+  "expected": "<div data-size=\"1\">T</div>\n<div data-size=\"3\">U</div>\n",
   "exercise": "ضيف prop تالتة اسمها tone و اظهرها كـ data-tone.",
   "passCheck": [
    "data-tone ظاهرة في الـ output",
@@ -13778,7 +15278,7 @@
   "lang": "react",
   "explanation": "بتستخدم && أو ?: جوه JSX عشان تظهر أو تخفي جزء.\nالـ false و null مابيتطبعوش في الـ HTML خالص.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction Badge({ on }) {\n  return <div>{on && <b>on</b>}</div>\n}\nconsole.log(render(<Badge on />), render(<Badge on={false} />))",
-  "expected": "<div><b>on</b></div> <div></div>",
+  "expected": "<div><b>on</b></div> <div></div>\n",
   "exercise": "استخدم ?: عشان تظهر off لما on تبقى false.",
   "passCheck": [
    "المثال بيظهر on أو off",
@@ -13797,7 +15297,7 @@
   "lang": "react",
   "explanation": "بنعمل map على array عشان نطلّع عنصر JSX لكل قيمة، و key فريد لكل واحد.\nالـ key المفروض يكون id ثابت مش index لو الترتيب ممكن يتغير.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction List({ xs }) {\n  return <ol>{xs.map(x => <li key={x.id}>{x.n}</li>)}</ol>\n}\nconsole.log(render(<List xs={[{ id: 1, n: 'x' }, { id: 2, n: 'y' }]} />))",
-  "expected": "<ol><li>x</li><li>y</li></ol>",
+  "expected": "<ol><li>x</li><li>y</li></ol>\n",
   "exercise": "ضيف عنصر تالت و رتّب القايمة بـ sort قبل الـ map.",
   "passCheck": [
    "العناصر طالعة مرتبة",
@@ -13816,7 +15316,7 @@
   "lang": "react",
   "explanation": "الـ component النقي بيرجّع نفس الـ output لنفس الـ props من غير ما يغيّر حاجة برّاه.\nعشان كده الـ render مرتين بنفس الـ props بيدّي نفس HTML.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction A({ n }) {\n  return <p>{n * 2}</p>\n}\nconsole.log(render(<A n={2} />))\nconsole.log(render(<A n={2} />) === render(<A n={2} />))",
-  "expected": "<p>4</p>\ntrue",
+  "expected": "<p>4</p>\ntrue\n",
   "exercise": "جرّب n مختلفة و اتأكد إن كل قيمة بتدّي نفس HTML كل مرة.",
   "passCheck": [
    "كل n بتدّي نتيجة ثابتة",
@@ -13835,7 +15335,7 @@
   "lang": "react",
   "explanation": "الـ event handler زي onClick بتتحط على الـ element كـ function.\nفي الـ render على السيرفر الـ handlers مابتظهرش في الـ HTML، بتتربط بعدين في الـ browser.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconst btn = <button onClick={() => console.log('hi')}>Go</button>\nconsole.log(render(btn))",
-  "expected": "<button>Go</button>",
+  "expected": "<button>Go</button>\n",
   "exercise": "غيّر الـ button لـ div بـ onClick و اطبع الـ HTML.",
   "passCheck": [
    "الـ HTML ماظهرش فيه onClick",
@@ -13854,7 +15354,7 @@
   "lang": "react",
   "explanation": "الـ state بتخلي الـ component يعيد الرسم لما تتغير، و الـ event handler بيغيّرها.\nكل setState بيعمل render جديد و الصفحة بتتحدّث بالـ HTML الجديد.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Counter() {\n  const [n, setN] = useState(0)\n  return <button onClick={() => setN(n + 1)}>{n}</button>\n}\nact(() => { root.render(<Counter />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
-  "expected": "<button>0</button>\n<button>1</button>",
+  "expected": "<button>0</button>\n<button>1</button>\n",
   "exercise": "ضيف زرار تاني بيقلل بـ 1 و اطبع بعد كل ضغطة.",
   "passCheck": [
    "الزرارين بيغيّروا نفس الـ state",
@@ -13873,7 +15373,7 @@
   "lang": "react",
   "explanation": "الـ reducer function نقية بتاخد state و action و ترجّع state جديدة.\nبتتجرب لوحدها من غير React، و بعدين useReducer بتربطها بالـ component.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useReducer } from 'react'\nconst reducer = (s, a) => (a.type === 'inc' ? s + 1 : s)\nconst acts = [{ type: 'inc' }, { type: 'inc' }, { type: 'x' }]\nfunction C() {\n  const [n] = useReducer(reducer, 0)\n  return <p>{n}</p>\n}\nconsole.log(acts.reduce(reducer, 0), render(<C />))",
-  "expected": "2 <p>0</p>",
+  "expected": "2 <p>0</p>\n",
   "exercise": "ضيف action من نوع dec بتنقص 1 و جرّبها على acts.",
   "passCheck": [
    "الـ reducer بيتعامل مع dec",
@@ -13892,7 +15392,7 @@
   "lang": "react",
   "explanation": "الـ context بيمرر قيمة لكل الشجرة تحت الـ Provider من غير props في كل مستوى.\nأي component تحت الـ Provider بيقراها بـ useContext و بيتحدث لما تتغير.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst Theme = createContext('light')\nfunction Label() {\n  const t = useContext(Theme)\n  return <b>{t}</b>\n}\nfunction Mid() { return <span><Label /></span> }\nfunction App() {\n  const [t, setT] = useState('light')\n  return (\n    <Theme.Provider value={t}>\n      <button onClick={() => setT('dark')}>swap</button>\n      <Mid />\n    </Theme.Provider>\n  )\n}\nact(() => { root.render(<App />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
-  "expected": "<button>swap</button><span><b>light</b></span>\n<button>swap</button><span><b>dark</b></span>",
+  "expected": "<button>swap</button><span><b>light</b></span>\n<button>swap</button><span><b>dark</b></span>\n",
   "exercise": "ضيف component تالتة في العمق بتقرا نفس الـ context و اتأكد إنها بتتحدث مع الضغط.",
   "passCheck": [
    "التالتة اتحدثت",
@@ -13911,7 +15411,7 @@
   "lang": "react",
   "explanation": "الـ startTransition بيعلّم تحديث إنه غير مستعجل، فـ React تقدر تسبقه بتحديث أهم.\nالنتيجة النهائية هي هي، الفرق في الأولوية مش في القيمة.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [s, setS] = useState('a')\n  return <p onClick={() => startTransition(() => setS('b'))}>{s}</p>\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('p')\nconsole.log(el.innerHTML)",
-  "expected": "<p>a</p>\n<p>b</p>",
+  "expected": "<p>a</p>\n<p>b</p>\n",
   "exercise": "ضيف تحديث عادي جنبه (setS مباشرة) و شوف الترتيب.",
   "passCheck": [
    "التحديث العادي نافذ",
@@ -13930,7 +15430,7 @@
   "lang": "react",
   "explanation": "الـ useDeferredValue بترجّع نسخة متأخرة من القيمة، فبتخلي الجزء التقيل يتحدث بعدين.\nالقيمة المتأخرة بتلحق القيمة الأصلية في الآخر.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [s, setS] = useState('a')\n  const d = useDeferredValue(s)\n  return <p onClick={() => setS('b')}>{s}:{d}</p>\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('p')\nconsole.log(el.innerHTML)",
-  "expected": "<p>a:a</p>\n<p>b:b</p>",
+  "expected": "<p>a:a</p>\n<p>b:b</p>\n",
   "exercise": "غيّر المثال عشان تطبع الاتنين و انت بتكتب حرف حرف.",
   "passCheck": [
    "القيمة المتأخرة لحقت",
@@ -13949,7 +15449,7 @@
   "lang": "react",
   "explanation": "الـ StrictMode بيفحص الـ component مرتين في التطوير عشان يكشف side effects مش نقية.\nفي نسخة الـ production الفحص ده مابيحصلش.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet plain = 0\nlet strict = 0\nfunction A() { plain++; return <p>a</p> }\nfunction B() { strict++; return <p>b</p> }\nact(() => { root.render(<><A /><StrictMode><B /></StrictMode></>) })\nconsole.log(plain, strict)",
-  "expected": "1 2",
+  "expected": "1 2\n",
   "exercise": "حط A جوه StrictMode كمان و قارن الأرقام.",
   "passCheck": [
    "الرقمين بقوا 2",
@@ -13968,7 +15468,7 @@
   "lang": "react",
   "explanation": "الـ Profiler بيقيس وقت الـ render و بينادي onRender بـ id و phase (mount أو update).\nبنستخدمه لتحديد الأجزاء البطيئة مش لتغيير السلوك.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst seen: string[] = []\nfunction C() { return <p>c</p> }\nact(() => {\n  root.render(\n    <Profiler id=\"app\" onRender={(id, phase) => seen.push(id + ':' + phase)}>\n      <C />\n    </Profiler>\n  )\n})\nconsole.log(seen.join(','))",
-  "expected": "app:mount",
+  "expected": "app:mount\n",
   "exercise": "خلي C فيها state و اضغط زرار و اطبع الـ phases التانية.",
   "passCheck": [
    "ظهر update بعد mount",
@@ -13987,7 +15487,7 @@
   "lang": "react",
   "explanation": "الـ escape hatches هي الـ refs و الـ effects: بتخرج بيهم عن تدفق الـ props و الـ state لما تحتاج تتعامل مع DOM أو نظام خارجي.\nالـ ref بيتحط على عنصر و بيديك العنصر نفسه بعد الـ render.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const r = useRef<HTMLInputElement>(null)\n  useEffect(() => { r.current?.focus() })\n  return <input ref={r} />\n}\nact(() => { root.render(<C />) })\nconst d = dom.window.document\nconsole.log(d.activeElement?.tagName, el.innerHTML)",
-  "expected": "INPUT <input>",
+  "expected": "INPUT <input>\n",
   "exercise": "شيل الـ focus و اتأكد إن الـ activeElement بيتغير.",
   "passCheck": [
    "الـ focus مابقاش على الـ input",
@@ -14006,7 +15506,7 @@
   "lang": "react",
   "explanation": "الـ context بيوصّل قيمة لأي component تحت الـ Provider من غير ما تمررها props واحدة واحدة.\nلو مفيش Provider بتتستخدم القيمة الافتراضية.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { createContext, useContext } from 'react'\nconst T = createContext('light')\nfunction B() {\n  return <i>{useContext(T)}</i>\n}\nconst p = <T.Provider value=\"dark\"><B /></T.Provider>\nconsole.log(render(<B />), render(p))",
-  "expected": "<i>light</i> <i>dark</i>",
+  "expected": "<i>light</i> <i>dark</i>\n",
   "exercise": "اعمل context تاني للغة و اقراه جوه نفس B.",
   "passCheck": [
    "الاتنين ظاهرين في الـ output",
@@ -14025,7 +15525,7 @@
   "lang": "react",
   "explanation": "الـ custom hook هو function اسمها يبدأ بـ use و بتنادي hooks تانية جواها.\nبتخليك تعيد استخدام منطق بين أكتر من component.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useMemo } from 'react'\nfunction useLabel(first, last) {\n  return useMemo(() => first + ' ' + last, [first, last])\n}\nfunction V({ a, b }) {\n  return <p>{useLabel(a, b)}</p>\n}\nconsole.log(render(<V a=\"Mo\" b=\"E\" />))",
-  "expected": "<p>Mo E</p>",
+  "expected": "<p>Mo E</p>\n",
   "exercise": "اكتب hook تاني useUpper بيرجّع الـ label بحروف كبيرة.",
   "passCheck": [
    "الـ output uppercase",
@@ -14044,7 +15544,7 @@
   "lang": "react",
   "explanation": "الـ hooks دوال بتبدأ بـ use و بتشتغل جوه الـ component بس.\nكل واحد ليه غرض: useState للـ state، useEffect للـ side effects، useRef للقيمة الثابتة، useMemo للحساب المحفوظ.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(1)\n  const r = useRef(0)\n  const m = useMemo(() => n * 10, [n])\n  useEffect(() => { r.current++ })\n  return <p onClick={() => setN(n + 1)}>{n}-{m}-{r.current}</p>\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('p')\nconsole.log(el.innerHTML)",
-  "expected": "<p>1-10-0</p>\n<p>2-20-1</p>",
+  "expected": "<p>1-10-0</p>\n<p>2-20-1</p>\n",
   "exercise": "ضيف useCallback و اطبعه في الـ output.",
   "passCheck": [
    "الـ hook الجديد ظاهر",
@@ -14063,7 +15563,7 @@
   "lang": "react",
   "explanation": "الـ memo بيمنع re-render للـ component لو الـ props ماغيرتش (مقارنة سطحية).\nبيفيد لما الـ parent بيتعمل render كتير و الـ child تقيل.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet childRuns = 0\nconst Child = memo(({ label }: { label: string }) => {\n  childRuns++\n  return <i>{label}</i>\n})\nfunction Parent() {\n  const [n, setN] = useState(0)\n  return (\n    <div>\n      <button onClick={() => setN(n + 1)}>{n}</button>\n      <Child label=\"fixed\" />\n    </div>\n  )\n}\nact(() => { root.render(<Parent />) })\nclick('button')\nclick('button')\nconsole.log(childRuns, el.innerHTML)",
-  "expected": "1 <div><button>2</button><i>fixed</i></div>",
+  "expected": "1 <div><button>2</button><i>fixed</i></div>\n",
   "exercise": "شيل memo و اعمل نفس الضغطات و قارن عدد مرات الـ child.",
   "passCheck": [
    "من غير memo العدد زاد",
@@ -14082,7 +15582,7 @@
   "lang": "react",
   "explanation": "الـ useMemo بتحفظ نتيجة حساب و ماتعيدوش غير لما الـ dependencies تتغير.\nفي أول render الحساب بيتنفذ مرة واحدة.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useMemo } from 'react'\nlet calls = 0\nfunction C() {\n  const v = useMemo(() => { calls++; return 5 }, [])\n  return <p>{v}</p>\n}\nconsole.log(render(<C />), calls)",
-  "expected": "<p>5</p> 1",
+  "expected": "<p>5</p> 1\n",
   "exercise": "ضيف dependency واحدة و قارن عدد المرات.",
   "passCheck": [
    "calls اتطبعت",
@@ -14101,7 +15601,7 @@
   "lang": "react",
   "explanation": "الـ useCallback بترجّع نفس الـ function reference طول ما الـ dependencies ماغيرتش.\nده بيخلي memo يفيد لما الـ child بياخد function كـ prop.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet childRuns = 0\nconst Child = memo(({ onPick }: { onPick: () => void }) => {\n  childRuns++\n  return <i onClick={onPick}>pick</i>\n})\nfunction Parent() {\n  const [n, setN] = useState(0)\n  const onPick = useCallback(() => setN(v => v + 1), [])\n  return (\n    <div>\n      <button onClick={() => setN(v => v + 1)}>{n}</button>\n      <Child onPick={onPick} />\n    </div>\n  )\n}\nact(() => { root.render(<Parent />) })\nclick('button')\nclick('button')\nconsole.log(childRuns, el.innerHTML)",
-  "expected": "1 <div><button>2</button><i>pick</i></div>",
+  "expected": "1 <div><button>2</button><i>pick</i></div>\n",
   "exercise": "شيل useCallback و قارن عدد مرات render الـ child.",
   "passCheck": [
    "من غيرها الـ child اتعمل له render كل مرة",
@@ -14120,7 +15620,7 @@
   "lang": "react",
   "explanation": "الـ useState بترجّع القيمة الحالية و function تغيّرها، و بتفضل محفوظة بين الـ renders.\nأول render بيستخدم القيمة الابتدائية اللي بعتّها.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useState } from 'react'\nfunction C() {\n  const [n, setN] = useState(3)\n  return <p onClick={() => setN(n + 1)}>{n}</p>\n}\nconsole.log(render(<C />))",
-  "expected": "<p>3</p>",
+  "expected": "<p>3</p>\n",
   "exercise": "غيّر القيمة الابتدائية لـ 10 و اتأكد إن الـ output اتغير.",
   "passCheck": [
    "الـ output فيه 10",
@@ -14139,7 +15639,7 @@
   "lang": "react",
   "explanation": "كل render بينفذ جسم الـ component من الأول و بيرجّع شجرة JSX جديدة.\nبعدها React بيقارن و بيحدّث الـ DOM بالفرق بس (commit).",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet renders = 0\nfunction C() {\n  renders++\n  const [n, setN] = useState(0)\n  return <p onClick={() => setN(n + 1)}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nclick('p')\nconsole.log(el.innerHTML, renders)",
-  "expected": "<p>2</p> 3",
+  "expected": "<p>2</p> 3\n",
   "exercise": "ضيف زرار بيعمل setN بنفس القيمة و شوف عدد الـ renders.",
   "passCheck": [
    "renders مازادش مع نفس القيمة",
@@ -14158,7 +15658,7 @@
   "lang": "js",
   "explanation": "الـ Response object في Fetch API بتمثل رد الـ HTTP و ليها status و ok و headers.\nالـ json() بترجّع Promise بالبيانات بعد التحليل.",
   "code": "const r = new Response(JSON.stringify({ ok: true }), {\n  status: 201,\n  headers: { 'content-type': 'application/json' }\n})\nconsole.log(r.status, r.ok, r.headers.get('content-type'))\nr.json().then(j => console.log(j.ok))",
-  "expected": "201 true application/json\ntrue",
+  "expected": "201 true application/json\ntrue\n",
   "exercise": "ابنِ Response بـ status 404 و اطبع ok.",
   "passCheck": [
    "ok طبعت false",
@@ -14177,7 +15677,7 @@
   "lang": "js",
   "explanation": "الـ URL بتحلل العنوان لأجزاء زي pathname و searchParams.\nالـ searchParams.set بتعدّل الـ query و الـ href بيتحدّث لوحده.",
   "code": "const u = new URL('https://masar.dev/learn?id=7&tab=a#top')\nu.searchParams.set('tab', 'b')\nconsole.log(u.pathname, u.searchParams.get('id'), u.href)",
-  "expected": "/learn 7 https://masar.dev/learn?id=7&tab=b#top",
+  "expected": "/learn 7 https://masar.dev/learn?id=7&tab=b#top\n",
   "exercise": "ضيف parameter جديد page=2 و اطبع الـ href.",
   "passCheck": [
    "page=2 ظاهرة في الـ href",
@@ -14196,7 +15696,7 @@
   "lang": "js",
   "explanation": "الـ AbortController بيدّيك signal تبعته لأي عملية async و تلغيها بـ abort().\nلما بيتلغي الـ signal.aborted بتبقى true و بيتبعت حدث abort.",
   "code": "const c = new AbortController()\nc.signal.addEventListener('abort', () => console.log('aborted'))\nconsole.log(c.signal.aborted)\nc.abort()\nconsole.log(c.signal.aborted, c.signal.reason.name)",
-  "expected": "false\naborted\ntrue AbortError",
+  "expected": "false\naborted\ntrue AbortError\n",
   "exercise": "اعمل abort بسبب مخصص و اطبع reason.",
   "passCheck": [
    "reason بتاعك اتطبع",
@@ -14215,7 +15715,7 @@
   "lang": "ts",
   "explanation": "الـ localStorage بتخزّن أزواج key و value كـ strings بس.\nالـ getItem بترجّع null لو المفتاح مش موجود.",
   "code": "import { JSDOM } from 'jsdom'\nconst { localStorage } = new JSDOM('', { url: 'https://example.com' }).window\nlocalStorage.setItem('theme', 'dark')\nlocalStorage.setItem('n', 5)\nconsole.log(localStorage.getItem('theme'), typeof localStorage.getItem('n'))\nconsole.log(localStorage.length)\nlocalStorage.removeItem('theme')\nconsole.log(localStorage.getItem('theme'))",
-  "expected": "dark string\n2\nnull",
+  "expected": "dark string\n2\nnull\n",
   "exercise": "خزّن object بـ JSON.stringify و اقرأه بـ JSON.parse.",
   "passCheck": [
    "الـ object رجع كامل",
@@ -14234,7 +15734,7 @@
   "lang": "react",
   "explanation": "الـ state بتتقرا كـ snapshot ثابتة جوه الـ render الحالي، مش بتتحدث في نص التنفيذ.\nعشان كده تلات setN(n + 1) في نفس الـ handler بتزود 1 بس.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  const go = () => { setN(n + 1); setN(n + 1); setN(n + 1) }\n  return <p onClick={go}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nconsole.log(el.innerHTML)",
-  "expected": "<p>1</p>",
+  "expected": "<p>1</p>\n",
   "exercise": "غيّر الـ handler لـ setN(n => n + 1) تلات مرات و قارن.",
   "passCheck": [
    "النتيجة بقت 3",
@@ -14253,7 +15753,7 @@
   "lang": "react",
   "explanation": "لما التحديث بيعتمد على القيمة السابقة بنستخدم الشكل setN(n => n + 1).\nالـ updater بياخد أحدث قيمة، فالتحديثات بتتراكم في نفس الـ handler.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  const go = () => { setN(v => v + 1); setN(v => v + 1); setN(v => v + 1) }\n  return <p onClick={go}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nconsole.log(el.innerHTML)",
-  "expected": "<p>3</p>",
+  "expected": "<p>3</p>\n",
   "exercise": "خلط بين setN(v => v + 1) و setN(n + 1) في نفس الـ handler و توقّع الناتج.",
   "passCheck": [
    "النتيجة اتغيرت",
@@ -14272,7 +15772,7 @@
   "lang": "react",
   "explanation": "الـ state بتتعامل كـ read-only، فبنعمل object جديد بـ spread و نغيّر الحقل المطلوب.\nتعديل الـ object الأصلي مباشرة مابيعملش render جديد.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [u, setU] = useState({ name: 'a', age: 1 })\n  const bump = () => setU({ ...u, age: u.age + 1 })\n  return <p onClick={bump}>{u.name}:{u.age}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nconsole.log(el.innerHTML)",
-  "expected": "<p>a:2</p>",
+  "expected": "<p>a:2</p>\n",
   "exercise": "ضيف حقل city في نفس التحديث من غير ما تلمس الـ object القديم.",
   "passCheck": [
    "city ظهرت",
@@ -14291,7 +15791,7 @@
   "lang": "react",
   "explanation": "بنضيف بـ spread و بنشيل بـ filter من غير ما نعدّل الـ array الأصلية.\nالـ push و splice بيعدلوا الأصل فمابيضمنوش render صح.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [xs, setXs] = useState(['a'])\n  return (\n    <div>\n      <button onClick={() => setXs([...xs, 'b'])}>add</button>\n      <button onClick={() => setXs(xs.filter(x => x !== 'a'))}>del</button>\n      <p>{xs.join('|')}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nconsole.log(el.innerHTML)\nclick('button:nth-of-type(2)')\nconsole.log(el.innerHTML)",
-  "expected": "<div><button>add</button><button>del</button><p>a|b</p></div>\n<div><button>add</button><button>del</button><p>b</p></div>",
+  "expected": "<div><button>add</button><button>del</button><p>a|b</p></div>\n<div><button>add</button><button>del</button><p>b</p></div>\n",
   "exercise": "غيّر الـ filter عشان يشيل b بدل a و اطبع تاني.",
   "passCheck": [
    "b اختفت",
@@ -14310,7 +15810,7 @@
   "lang": "react",
   "explanation": "بنحتفظ بالـ state الأدنى بس، و الباقي بيتحسب في الـ render.\nتخزين قيمة مشتقة بيعرّضك لتناقض بينها و بين الأصل.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [q, setQ] = useState('')\n  const xs = ['apple', 'banana']\n  const shown = xs.filter(x => x.startsWith(q))\n  return (\n    <div>\n      <button onClick={() => setQ('b')}>b</button>\n      <p>{shown.join('|')}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
-  "expected": "<div><button>b</button><p>apple|banana</p></div>\n<div><button>b</button><p>banana</p></div>",
+  "expected": "<div><button>b</button><p>apple|banana</p></div>\n<div><button>b</button><p>banana</p></div>\n",
   "exercise": "ضيف زرار بيرجّع q لـ \"\" و اطبع بعد كل ضغطة.",
   "passCheck": [
    "القايمة رجعت كاملة",
@@ -14329,7 +15829,7 @@
   "lang": "react",
   "explanation": "لما اتنين components يحتاجوا نفس الـ state بنرفعها للـ parent المشترك و نبعتها props.\nكده الاتنين دايماً متزامنين.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useState } from 'react'\nconst Pane = ({ n }) => <p>{n}</p>\nfunction App() {\n  const [n] = useState(2)\n  return <><Pane n={n} /><Pane n={n} /></>\n}\nconsole.log(render(<App />))",
-  "expected": "<p>2</p><p>2</p>",
+  "expected": "<p>2</p><p>2</p>\n",
   "exercise": "ضيف Pane تالتة بتعرض n * 2.",
   "passCheck": [
    "التالتة بتعرض ضعف القيمة",
@@ -14348,7 +15848,7 @@
   "lang": "react",
   "explanation": "الـ state بتفضل مع نفس الـ component في نفس المكان، و بتتصفّر لو الـ key اتغير.\nالـ key بيقول لـ React إن ده component تاني.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Box() {\n  const [n, setN] = useState(0)\n  return <i onClick={() => setN(n + 1)}>{n}</i>\n}\nfunction App() {\n  const [k, setK] = useState('a')\n  return (\n    <div><Box key={k} /><b onClick={() => setK('b')}>swap</b></div>\n  )\n}\nact(() => { root.render(<App />) })\nclick('i')\nclick('i')\nconsole.log(el.innerHTML)\nclick('b')\nconsole.log(el.innerHTML)",
-  "expected": "<div><i>2</i><b>swap</b></div>\n<div><i>0</i><b>swap</b></div>",
+  "expected": "<div><i>2</i><b>swap</b></div>\n<div><i>0</i><b>swap</b></div>\n",
   "exercise": "شيل الـ key و اعمل نفس الضغطات و قارن.",
   "passCheck": [
    "من غير key الحالة فضلت",
@@ -14367,7 +15867,7 @@
   "lang": "react",
   "explanation": "لما الـ state تكتر، بنجمعها في reducer و نوزّعها على الشجرة بـ context بدل props.\nده نفس فكرة مكتبات إدارة الحالة، من غير مكتبة.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst reducer = (s: number, a: { type: string }) =>\n  a.type === 'inc' ? s + 1 : a.type === 'dec' ? s - 1 : s\nfunction C() {\n  const [n, dispatch] = useReducer(reducer, 0)\n  return (\n    <div>\n      <button onClick={() => dispatch({ type: 'inc' })}>+</button>\n      <button onClick={() => dispatch({ type: 'dec' })}>-</button>\n      <p>{n}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nclick('button')\nclick('button:nth-of-type(2)')\nconsole.log(el.innerHTML)",
-  "expected": "<div><button>+</button><button>-</button><p>1</p></div>",
+  "expected": "<div><button>+</button><button>-</button><p>1</p></div>\n",
   "exercise": "ضيف action من نوع reset و زرار ليه.",
   "passCheck": [
    "reset رجّع القيمة 0",
@@ -14386,7 +15886,7 @@
   "lang": "ts",
   "explanation": "الـ input بياخد type زي email و number، و لو النوع مش معروف المتصفح بيعامله كـ text.\nالـ form.elements بيدّيك كل الحقول بالاسم.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<form><input name=\"a\" type=\"email\"><input name=\"b\" type=\"foo\">'\n  + '<select name=\"s\"></select></form>'\n).window\nconst f = document.forms[0]\nconsole.log(f.elements.length, f.elements.a.type)\nconsole.log(f.elements.b.type, f.elements.s.type)",
-  "expected": "3 email\ntext select-one",
+  "expected": "3 email\ntext select-one\n",
   "exercise": "ضيف input type=\"number\" و اطبع type بتاعه.",
   "passCheck": [
    "type اتطبعت number",
@@ -14405,7 +15905,7 @@
   "lang": "ts",
   "explanation": "الـ constraint validation بتفحص required و type و pattern من غير JavaScript إضافي.\nالـ validity بتقولك سبب الفشل، و setCustomValidity بتحط رسالتك.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<input id=\"e\" type=\"email\" required>').window\nconst i = document.getElementById('e')\nconsole.log(i.checkValidity(), i.validity.valueMissing)\ni.value = 'bad'\nconsole.log(i.validity.typeMismatch)\ni.setCustomValidity('nope')\nconsole.log(i.validationMessage)",
-  "expected": "false true\ntrue\nnope",
+  "expected": "false true\ntrue\nnope\n",
   "exercise": "اكتب قيمة إيميل صح و اتأكد إن checkValidity بترجّع true.",
   "passCheck": [
    "checkValidity طبعت true",
@@ -14424,7 +15924,7 @@
   "lang": "js",
   "explanation": "الـ FormData بتجمع حقول الفورم كأزواج name و value، و ممكن الاسم يتكرر.\nالـ getAll بترجّع كل القيم لنفس الاسم.",
   "code": "const fd = new FormData()\nfd.append('a', '1')\nfd.append('a', '2')\nfd.set('b', 'x')\nconsole.log(fd.getAll('a'), fd.get('b'), [...fd.keys()])",
-  "expected": "[ '1', '2' ] x [ 'a', 'a', 'b' ]",
+  "expected": "[ '1', '2' ] x [ 'a', 'a', 'b' ]\n",
   "exercise": "استخدم set على a و اطبع getAll تاني.",
   "passCheck": [
    "getAll رجّعت قيمة واحدة",
@@ -14443,7 +15943,7 @@
   "lang": "react",
   "explanation": "بنربط الـ input بالـ state بـ value و onChange، فالقيمة تبقى مصدرها الـ state.\nده controlled component: أي كتابة بتعدي على الـ state الأول.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [v, setV] = useState('')\n  return (\n    <div>\n      <input value={v} onChange={e => setV(e.target.value)} />\n      <button onClick={() => setV('hi')}>fill</button>\n      <p>{v.length}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nconst inp = el.querySelector('input') as HTMLInputElement\nconsole.log(inp.value, el.querySelector('p')!.textContent)\nclick('button')\nconsole.log(inp.value, el.querySelector('p')!.textContent)",
-  "expected": " 0\nhi 2",
+  "expected": " 0\nhi 2\n",
   "exercise": "غيّر النص اللي الزرار بيحطه و اتأكد إن عدد الحروف بيتغير.",
   "passCheck": [
    "العدد بيتحدث مع الكتابة",
@@ -14462,7 +15962,7 @@
   "lang": "react",
   "explanation": "الـ input اللي بتتحكم فيه بـ value بيبقى controlled و لازم تدّيه onChange أو readOnly.\nالـ readOnly بتطلع كـ attribute فاضي في الـ HTML.",
   "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconsole.log(render(<input value=\"abc\" readOnly />))",
-  "expected": "<input readOnly=\"\" value=\"abc\"/>",
+  "expected": "<input readOnly=\"\" value=\"abc\"/>\n",
   "exercise": "اعمل input بـ type=\"email\" و placeholder و اطبع الـ HTML.",
   "passCheck": [
    "type و placeholder ظاهرين",
@@ -14481,7 +15981,7 @@
   "lang": "ts",
   "explanation": "كل حقل لازم label مربوط بـ for و id، و رسالة الخطأ تتوصل بالحقل بـ aria-describedby.\nالـ aria-invalid بيقول للقارئ إن القيمة الحالية غلط.",
   "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<form><label for=\"e\">Email</label>'\n  + '<input id=\"e\" aria-describedby=\"hint\" aria-invalid=\"true\">'\n  + '<p id=\"hint\">Use your work email</p></form>')\nconst d = dom.window.document\nconst i = d.getElementById('e')!\nconst hint = d.getElementById(i.getAttribute('aria-describedby')!)!\nconsole.log(i.labels![0].textContent, i.getAttribute('aria-invalid'))\nconsole.log(hint.textContent)",
-  "expected": "Email true\nUse your work email",
+  "expected": "Email true\nUse your work email\n",
   "exercise": "غيّر aria-invalid لـ false و اطبع تاني.",
   "passCheck": [
    "القيمة بقت false",
@@ -14500,7 +16000,7 @@
   "lang": "ts",
   "explanation": "الـ label مربوط بالـ input بـ for و id عشان القارئات تقرا اسم الحقل.\nالصورة لازم تبقى ليها alt، و alt فاضية معناها صورة تزيينية.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<label for=\"n\">Name</label><input id=\"n\"><img src=\"a.png\">'\n  + '<img src=\"b.png\" alt=\"\">'\n).window\nconst imgs = [...document.images]\nconsole.log(document.getElementById('n').labels[0].textContent)\nconsole.log(imgs.map(i => i.hasAttribute('alt')))",
-  "expected": "Name\n[ false, true ]",
+  "expected": "Name\n[ false, true ]\n",
   "exercise": "ضيف alt مناسب للصورة الأولى و اتأكد إن القايمة بقت true و true.",
   "passCheck": [
    "القايمة طلعت true و true",
@@ -14519,7 +16019,7 @@
   "lang": "ts",
   "explanation": "الـ ARIA attributes زي role و aria-label بتوصف العنصر للـ assistive tech لما HTML العادي مش كفاية.\nالـ role وحدها مابتضيفش سلوك الكيبورد، لازم tabindex و JavaScript.",
   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<div role=\"button\" aria-label=\"Close\" '\n  + 'aria-pressed=\"false\" tabindex=\"0\"></div>'\n).window\nconst d = document.querySelector('[role=button]')\nconst a = n => d.getAttribute(n)\nconsole.log(a('aria-label'), a('aria-pressed'), d.tabIndex)",
-  "expected": "Close false 0",
+  "expected": "Close false 0\n",
   "exercise": "غيّر aria-pressed لـ true بـ setAttribute و اطبع.",
   "passCheck": [
    "aria-pressed بقت true",
@@ -14538,7 +16038,7 @@
   "lang": "react",
   "explanation": "العنصر اللي بيتعامل بالكيبورد لازم يبقى قابل للتركيز (tabindex) و يسمع keydown.\nفي المثال بنحاكي ضغطة Enter على عنصر بـ role=button.",
   "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nfunction C() {\n  const [k, setK] = useState('none')\n  return (\n    <div role=\"button\" tabIndex={0} onKeyDown={e => setK(e.key)}>{k}</div>\n  )\n}\nact(() => { root.render(<C />) })\nconst d = el.querySelector('div')!\nconst ev = new dom.window.KeyboardEvent('keydown',\n  { key: 'Enter', bubbles: true })\nact(() => { d.dispatchEvent(ev) })\nconsole.log(el.innerHTML)",
-  "expected": "<div role=\"button\" tabindex=\"0\">Enter</div>",
+  "expected": "<div role=\"button\" tabindex=\"0\">Enter</div>\n",
   "exercise": "جرّب مفتاح Space كمان و اطبع الـ output.",
   "passCheck": [
    "Space ظهرت في الـ output",

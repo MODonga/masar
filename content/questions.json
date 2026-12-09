@@ -21826,6 +21826,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "إيه اللي بيخلي الريترو مفيد؟",
+  "options": [
+   "أفعال ملكها ناس بأسماء",
+   "ملاحظات كتير بلا مالك",
+   "اجتماع أطول",
+   "حضور أكتر"
+  ],
+  "correctIndex": 0,
+  "why": "الملكية بتخلي الفعل يتنفذ.",
+  "lessonKey": "qa-automation/1/0/12",
+  "phaseKey": "qa-automation/1",
+  "id": "qa-automation/1/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيقيس التحسن؟",
+  "options": [
+   "الأفعال المفتوحة اللي بتتقفل",
+   "عدد الحضور",
+   "مدة الاجتماع",
+   "عدد الشرائح"
+  ],
+  "correctIndex": 0,
+  "why": "الأثر هو المقياس.",
+  "lessonKey": "qa-automation/1/0/12",
+  "phaseKey": "qa-automation/1",
+  "id": "qa-automation/1/0/12#q2"
+ },
+ {
+  "id": "qa-automation/1/0/12#q3",
+  "lessonKey": "qa-automation/1/0/12",
+  "phaseKey": "qa-automation/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\nqa,dev\n2",
+   "3\ndev,lead\n1",
+   "1\ndev\n1",
+   "2\ndev,lead\n1"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إيه الفرق الأساسي بين الشلال و التكراري؟",
   "options": [
    "زمن أول تغذية راجعة",
@@ -22005,6 +22050,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه فايدة الاختبار البدري؟",
+  "options": [
+   "تكلفة إصلاح أقل",
+   "عدد اختبارات أقل",
+   "ملفات أقل",
+   "سرعة شبكة أعلى"
+  ],
+  "correctIndex": 0,
+  "why": "العيب بيتكشف قبل ما يكبر.",
+  "lessonKey": "qa-automation/1/0/6",
+  "phaseKey": "qa-automation/1",
+  "id": "qa-automation/1/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز التغذية الراجعة المستمرة؟",
+  "options": [
+   "معرفة المشكلة قبل ما تتحول لدين تقني",
+   "إلغاء المراجعة",
+   "تقليل الفريق",
+   "زيادة الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الاستمرار بيمنع التراكم.",
+  "lessonKey": "qa-automation/1/0/6",
+  "phaseKey": "qa-automation/1",
+  "id": "qa-automation/1/0/6#q2"
+ },
+ {
+  "id": "qa-automation/1/0/6#q3",
+  "lessonKey": "qa-automation/1/0/6",
+  "phaseKey": "qa-automation/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "56\n56\n50",
+   "1\n56\n50",
+   "1\n50\n5",
+   "1\n56\n5"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/1/0/7",
   "kind": "concept",
   "prompt": "إيه الفرق بين severity و priority؟",
@@ -22140,6 +22230,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيقيسه اختبار الأداء؟",
+  "options": [
+   "الاستجابة و معدل الفشل تحت حمل",
+   "الألوان",
+   "حجم الملفات",
+   "عدد المطورين"
+  ],
+  "correctIndex": 0,
+  "why": "السلوك تحت حمل هو الهدف.",
+  "lessonKey": "qa-automation/10/0/0",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه نسبة الفشل مهمة أولاً؟",
+  "options": [
+   "الردود الغلط بتخلي الأزمنة بلا معنى",
+   "عشان السرعة",
+   "عشان الحجم",
+   "عشان التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "قياس على ردود فاشلة مضلل.",
+  "lessonKey": "qa-automation/10/0/0",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/0#q2"
+ },
+ {
+  "id": "qa-automation/10/0/0#q3",
+  "lessonKey": "qa-automation/10/0/0",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2/0/0%\n1/1/50%\n0/2/100%",
+   "2/0/100%\n1/1/50%\n0/2/100%",
+   "2/0/0%\n1/1/100%\n0/2/0%",
+   "2/0/0%\n1/1/50%\n0/2/50%"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/10/0/1",
   "kind": "concept",
   "prompt": "إيه هدف الـ stress test؟",
@@ -22180,6 +22315,96 @@
    "load\nload\nspike",
    "load\nstress\nspike",
    "load\nstress\nstress"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أساس حساب الصفوف؟",
+  "options": [
+   "المستخدمين في نصيب كل واحد",
+   "عدد الملفات",
+   "عدد المطورين",
+   "حجم القرص"
+  ],
+  "correctIndex": 0,
+  "why": "كل مستخدم محتاج بياناته.",
+  "lessonKey": "qa-automation/10/0/10",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو البيانات أقل؟",
+  "options": [
+   "المستخدمين يتنافسوا على نفس الصفوف",
+   "الاختبار يسرع",
+   "التغطية تزيد",
+   "الملفات تقل"
+  ],
+  "correctIndex": 0,
+  "why": "التنافس بيغير القياس.",
+  "lessonKey": "qa-automation/10/0/10",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/10#q2"
+ },
+ {
+  "id": "qa-automation/10/0/10#q3",
+  "lessonKey": "qa-automation/10/0/10",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1000\n4000\n3000",
+   "1000\n4000\n2000",
+   "70\n220\n150",
+   "1000\n4000\n5000"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنقيس الانحدار؟",
+  "options": [
+   "بنسبة التغير بين تشغيلين",
+   "بالرقم المطلق",
+   "بعدد الاختبارات",
+   "بحجم التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "النسبة بتخلي المقارنة عادلة.",
+  "lessonKey": "qa-automation/10/0/11",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى +30%؟",
+  "options": [
+   "تدهور في الزمن",
+   "تحسن",
+   "مفيش تغيير",
+   "خطأ في القياس"
+  ],
+  "correctIndex": 0,
+  "why": "الزيادة في الزمن تدهور.",
+  "lessonKey": "qa-automation/10/0/11",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/11#q2"
+ },
+ {
+  "id": "qa-automation/10/0/11#q3",
+  "lessonKey": "qa-automation/10/0/11",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "+60%\n-50%\n0%",
+   "+30%\n+25%\n0%",
+   "+30%\n-25%\n0%",
+   "-30%\n-25%\n0%"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -22320,6 +22545,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيعرّفه السكربت؟",
+  "options": [
+   "الإعدادات و دالة التشغيل",
+   "الشاشة و الألوان",
+   "قاعدة البيانات",
+   "الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الإعدادات و السلوك.",
+  "lessonKey": "qa-automation/10/0/4",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "مين بينفذ دالة التشغيل؟",
+  "options": [
+   "كل مستخدم افتراضي",
+   "السيرفر",
+   "المتصفح",
+   "المطور"
+  ],
+  "correctIndex": 0,
+  "why": "كل VU بيكرر الدالة.",
+  "lessonKey": "qa-automation/10/0/4",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/4#q2"
+ },
+ {
+  "id": "qa-automation/10/0/4#q3",
+  "lessonKey": "qa-automation/10/0/4",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "vu1:GET /|vu2:GET /\n10s\nrun",
+   "vu1:GET /|vu2:GET /|vu3:GET /\n10s\noptions,run",
+   "vu0:GET /|vu1:GET /\n10s\noptions,run",
+   "vu1:GET /|vu2:GET /\n10s\noptions,run"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بيفشل الحد؟",
+  "options": [
+   "لما القيمة تعديه",
+   "لما القيمة تقل عنه",
+   "لما يساوي",
+   "لما يبقى صفر"
+  ],
+  "correctIndex": 0,
+  "why": "الحد سقف مسموح.",
+  "lessonKey": "qa-automation/10/0/5",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة تسمية المقياس؟",
+  "options": [
+   "بتحدد سبب الفشل",
+   "بتسرع التنفيذ",
+   "بتقلل الحجم",
+   "بتزود التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "التقرير بيبقى قابل للتنفيذ.",
+  "lessonKey": "qa-automation/10/0/5",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/5#q2"
+ },
+ {
+  "id": "qa-automation/10/0/5#q3",
+  "lessonKey": "qa-automation/10/0/5",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "fail: p95\npass\n2",
+   "fail: p95,error_rate\nfail: error_rate\n2",
+   "fail: error_rate\npass\n2",
+   "pass\npass\n3"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/10/0/6",
   "kind": "concept",
   "prompt": "ليه المتوسط مضلل؟",
@@ -22362,6 +22677,186 @@
    "550\n1000"
   ],
   "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيقيسه LCP؟",
+  "options": [
+   "ظهور أكبر عنصر",
+   "استجابة التفاعل",
+   "حركة التخطيط",
+   "حجم الصفحة"
+  ],
+  "correctIndex": 0,
+  "why": "مؤشر التحميل المرئي.",
+  "lessonKey": "qa-automation/10/0/7",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيقيسه CLS؟",
+  "options": [
+   "حركة التخطيط",
+   "سرعة الاستجابة",
+   "عدد الطلبات",
+   "حجم الصور"
+  ],
+  "correctIndex": 0,
+  "why": "الاستقرار البصري.",
+  "lessonKey": "qa-automation/10/0/7",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/7#q2"
+ },
+ {
+  "id": "qa-automation/10/0/7#q3",
+  "lessonKey": "qa-automation/10/0/7",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "inp\n1\ntrue",
+   "lcp,inp\n2\ntrue",
+   "inp,cls\n2\ntrue",
+   "inp\n1\nfalse"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنحتاج نقطة بداية موحدة؟",
+  "options": [
+   "عشان الأوقات تبقى قابلة للمقارنة",
+   "عشان السرعة",
+   "عشان الحجم",
+   "عشان اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "المقارنة بلا مرجع مضللة.",
+  "lessonKey": "qa-automation/10/0/8",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتقاس لكل مورد؟",
+  "options": [
+   "وقته من نقطة البداية",
+   "لونه",
+   "حجمه بس",
+   "اسمه بس"
+  ],
+  "correctIndex": 0,
+  "why": "الوقت النسبي هو المهم.",
+  "lessonKey": "qa-automation/10/0/8",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/8#q2"
+ },
+ {
+  "id": "qa-automation/10/0/8#q3",
+  "lessonKey": "qa-automation/10/0/8",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "hero.png@400,chart.js@900\n3",
+   "hero.png@300,chart.js@800\n2",
+   "chart.js@800\n3",
+   "hero.png@300,chart.js@800\n3"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه عنق الزجاجة؟",
+  "options": [
+   "المرحلة اللي بتاخد أكبر جزء من الزمن",
+   "أول مرحلة",
+   "آخر مرحلة",
+   "أصغر مرحلة"
+  ],
+  "correctIndex": 0,
+  "why": "النسبة للكلي بتحدد الأولوية.",
+  "lessonKey": "qa-automation/10/0/9",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنحسب النسبة؟",
+  "options": [
+   "عشان نعرف أولوية التحسين",
+   "عشان السرعة",
+   "عشان الحجم",
+   "عشان التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "الرقم المطلق مش كفاية.",
+  "lessonKey": "qa-automation/10/0/9",
+  "phaseKey": "qa-automation/10",
+  "id": "qa-automation/10/0/9#q2"
+ },
+ {
+  "id": "qa-automation/10/0/9#q3",
+  "lessonKey": "qa-automation/10/0/9",
+  "phaseKey": "qa-automation/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "345\ndb\n300%",
+   "345\ndb\n87%",
+   "345\napp\n87%",
+   "345\ndb\n12%"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أهم نتيجة للـ CI؟",
+  "options": [
+   "الفشل بيظهر بسرعة على كل دفعة",
+   "عدد الملفات بيقل",
+   "الوقت بيطول",
+   "التغطية بتقل"
+  ],
+  "correctIndex": 0,
+  "why": "التغذية الراجعة السريعة.",
+  "lessonKey": "qa-automation/11/0/0",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد حكم التشغيل؟",
+  "options": [
+   "عدد الفشل",
+   "اسم الفرع",
+   "وقت التشغيل",
+   "حجم اللوج"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة مش الشكل.",
+  "lessonKey": "qa-automation/11/0/0",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/0#q2"
+ },
+ {
+  "id": "qa-automation/11/0/0#q3",
+  "lessonKey": "qa-automation/11/0/0",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "green 1|green 2\n0\ntrue",
+   "red 1|red 2 (3)\n2\ntrue",
+   "green 1|red 2 (3)\n2\nfalse",
+   "green 1|red 2 (3)\n1\ntrue"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -22410,6 +22905,141 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحول التقرير لقرار؟",
+  "options": [
+   "حد أدنى لنسبة النجاح",
+   "حجم الملف",
+   "عدد الأسطر",
+   "اسم الأداة"
+  ],
+  "correctIndex": 0,
+  "why": "الرقم بيقطع النقاش.",
+  "lessonKey": "qa-automation/11/0/10",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو النسبة أقل من الحد؟",
+  "options": [
+   "البوابة بتتقفل",
+   "البوابة بتفتح",
+   "التقرير بيتشال",
+   "الاختبار بيتكرر"
+  ],
+  "correctIndex": 0,
+  "why": "الشرط مش متحقق.",
+  "lessonKey": "qa-automation/11/0/10",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/10#q2"
+ },
+ {
+  "id": "qa-automation/11/0/10#q3",
+  "lessonKey": "qa-automation/11/0/10",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "95% gate open\n80% gate open",
+   "0.95 gate open\n0.8 gate closed",
+   "95% gate closed\n80% gate open",
+   "95% gate open\n80% gate closed"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بتغطيه الجولة الليلية؟",
+  "options": [
+   "اختبارات بطيئة ما بتلحقش الدورة السريعة",
+   "الواجهة بس",
+   "الملفات بس",
+   "التقارير بس"
+  ],
+  "correctIndex": 0,
+  "why": "تغطية إضافية بلا تعطيل الفريق.",
+  "lessonKey": "qa-automation/11/0/11",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنعرف إن الدور جه؟",
+  "options": [
+   "بمقارنة الفرق بالساعات بالميعاد",
+   "بالساعة الحالية بس",
+   "بعدد التشغيلات",
+   "بحجم اللوج"
+  ],
+  "correctIndex": 0,
+  "why": "الفرق من آخر تشغيل.",
+  "lessonKey": "qa-automation/11/0/11",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/11#q2"
+ },
+ {
+  "id": "qa-automation/11/0/11#q3",
+  "lessonKey": "qa-automation/11/0/11",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "run now\nrun now",
+   "wait 20h\nwait 1h",
+   "wait 20h\nrun now",
+   "wait 22h\nrun now"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "منين بتبدأ التحليل؟",
+  "options": [
+   "من أول خطوة فاشلة",
+   "من آخر خطوة",
+   "من أول خطوة ناجحة",
+   "من التقرير النهائي"
+  ],
+  "correctIndex": 0,
+  "why": "الباقي متوقف عليها.",
+  "lessonKey": "qa-automation/11/0/12",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيوفر وقت؟",
+  "options": [
+   "قراءة رسالة الفشل من اللوج",
+   "إعادة التشغيل دايماً",
+   "تغيير الفرع",
+   "زيادة المهل"
+  ],
+  "correctIndex": 0,
+  "why": "الدليل موجود بالفعل.",
+  "lessonKey": "qa-automation/11/0/12",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/12#q2"
+ },
+ {
+  "id": "qa-automation/11/0/12#q3",
+  "lessonKey": "qa-automation/11/0/12",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "test: AssertionError: expected 3\n2\nall green",
+   "install: undefined\n2\nall green",
+   "test: AssertionError: expected 3\n3\nall green",
+   "build: undefined\n1\nall green"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/11/0/2",
   "kind": "concept",
   "prompt": "إيه اللي بيمنع تشغيل زايد؟",
@@ -22452,6 +23082,51 @@
    "1\ntrue,true,false"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بيتستخدم الـ cache؟",
+  "options": [
+   "لما المفتاح موجود من تشغيل سابق",
+   "دايماً",
+   "أبداً",
+   "لما الملف يتغير"
+  ],
+  "correctIndex": 0,
+  "why": "المفتاح بيمثل حالة التبعيات.",
+  "lessonKey": "qa-automation/11/0/3",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي الـ cache يبوظ؟",
+  "options": [
+   "تغير ملف القفل",
+   "اسم الفرع",
+   "وقت التشغيل",
+   "حجم المشروع"
+  ],
+  "correctIndex": 0,
+  "why": "المفتاح بيتغير فيتعمل miss.",
+  "lessonKey": "qa-automation/11/0/3",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/3#q2"
+ },
+ {
+  "id": "qa-automation/11/0/3#q3",
+  "lessonKey": "qa-automation/11/0/3",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "miss modules-1\nhit modules-1\n1",
+   "hit modules-1\nhit modules-1\n0",
+   "miss modules-1\nmiss modules-2\n2",
+   "miss modules-1\nhit modules-1\n2"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -22545,6 +23220,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "ليه المتصفح بيشتغل headless على الـ CI؟",
+  "options": [
+   "مفيش شاشة على السيرفر",
+   "لأنه أبطأ",
+   "لأنه أرخص",
+   "لأنه أدق"
+  ],
+  "correctIndex": 0,
+  "why": "البيئة بلا واجهة.",
+  "lessonKey": "qa-automation/11/0/6",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الـ trace؟",
+  "options": [
+   "بيوريك اللي حصل وقت الفشل",
+   "بيزود السرعة",
+   "بيقلل الحجم",
+   "بيلغي الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "دليل للتحليل بعد الفشل.",
+  "lessonKey": "qa-automation/11/0/6",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/6#q2"
+ },
+ {
+  "id": "qa-automation/11/0/6#q3",
+  "lessonKey": "qa-automation/11/0/6",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "headless\nnone\n8",
+   "headless,trace\nheadless\n14",
+   "headless,trace\nnone\n14",
+   "trace\nnone\n5"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/11/0/7",
   "kind": "concept",
   "prompt": "إيه اللي لازم يظهر لما اختبار ينجح بإعادة؟",
@@ -22587,6 +23307,96 @@
    "{\"result\":\"fail\",\"attempts\":3}\n{\"result\":\"fail\",\"attempts\":2}"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بتتحفظ الأسرار؟",
+  "options": [
+   "في إعدادات المستودع مش في الملف",
+   "في الملف مباشرة",
+   "في اللوج",
+   "في الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "الملف بيتقرا من الجميع.",
+  "lessonKey": "qa-automation/11/0/8",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بننقح اللوج؟",
+  "options": [
+   "نمنع ظهور القيمة لو طبعت بالغلط",
+   "نقلل الحجم",
+   "نسرع التنفيذ",
+   "نزود التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "التسريب ممكن يحصل من رسالة خطأ.",
+  "lessonKey": "qa-automation/11/0/8",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/8#q2"
+ },
+ {
+  "id": "qa-automation/11/0/8#q3",
+  "lessonKey": "qa-automation/11/0/8",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "auth *** ok, pass ***\ntrue\n2",
+   "auth tkn_live_123 ok, pass ***\nfalse\n2",
+   "auth *** ok, pass ***\nfalse\n2",
+   "auth *** ok, pass ***\nfalse\n3"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الدمج بيتمنع؟",
+  "options": [
+   "لما فحص مطلوب ما يبقاش pass",
+   "لما الفرع جديد",
+   "لما الاختبارات كتير",
+   "لما الوقت متأخر"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية بتشترط النجاح.",
+  "lessonKey": "qa-automation/11/0/9",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيبان في المنع؟",
+  "options": [
+   "اسم الفحص الفاشل",
+   "رقم الطلب",
+   "اسم المطور",
+   "حجم التغيير"
+  ],
+  "correctIndex": 0,
+  "why": "التسمية بتوجه الإصلاح.",
+  "lessonKey": "qa-automation/11/0/9",
+  "phaseKey": "qa-automation/11",
+  "id": "qa-automation/11/0/9#q2"
+ },
+ {
+  "id": "qa-automation/11/0/9#q3",
+  "lessonKey": "qa-automation/11/0/9",
+  "phaseKey": "qa-automation/11",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "lint\nmerge blocked\n2",
+   "test, lint\nmerge blocked\n2",
+   "lint\nmerge allowed\n2",
+   "lint\nmerge blocked\n1"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -22635,6 +23445,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه نطاق اختبار الوحدة؟",
+  "options": [
+   "دالة أو وحدة واحدة",
+   "المسار كامل",
+   "قاعدة البيانات",
+   "الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "أصغر نطاق و أسرع زمن.",
+  "lessonKey": "qa-automation/12/0/1",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/1#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه زمن الطبقة مهم في التوزيع؟",
+  "options": [
+   "بيحدد سرعة التغذية الراجعة",
+   "بيقلل الملفات",
+   "بيزود التغطية",
+   "بيغير اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "الدورة السريعة محتاجة أعداد متوازنة.",
+  "lessonKey": "qa-automation/12/0/1",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/1#q2"
+ },
+ {
+  "id": "qa-automation/12/0/1#q3",
+  "lessonKey": "qa-automation/12/0/1",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1000,4800,3000\n8800\n0.05",
+   "1000,4800,30000\n35800\n0.5",
+   "1000,4800,30000\n35800\n0.05",
+   "1000,4800,30000\n8800\n0.05"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/12/0/10",
   "kind": "concept",
   "prompt": "إيه اللي بيستحق الحجر؟",
@@ -22677,6 +23532,96 @@
    "cart.spec\n1"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أساس المراجعة؟",
+  "options": [
+   "قواعد واضحة قابلة للتحقق",
+   "الرأي الشخصي",
+   "حجم الملف",
+   "لغة الكود"
+  ],
+  "correctIndex": 0,
+  "why": "القواعد بتخلي النقاش قصير.",
+  "lessonKey": "qa-automation/12/0/11",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل عند وجود مخالفة؟",
+  "options": [
+   "طلب تعديل مسمى",
+   "موافقة فورية",
+   "إلغاء الاختبار",
+   "تجاهل"
+  ],
+  "correctIndex": 0,
+  "why": "التسمية بتوجه الإصلاح.",
+  "lessonKey": "qa-automation/12/0/11",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/11#q2"
+ },
+ {
+  "id": "qa-automation/12/0/11#q3",
+  "lessonKey": "qa-automation/12/0/11",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "no-sleep,clear-name\n2\nchanges requested",
+   "no-sleep,one-assert,clear-name\n0\nchanges requested",
+   "no-sleep,clear-name\n1\napproved",
+   "no-sleep,clear-name\n1\nchanges requested"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحسن الجودة على المدى الطويل؟",
+  "options": [
+   "ملكية كل دور لأخطائه",
+   "زيادة عدد الاختبارات بس",
+   "تغيير الأدوات دايماً",
+   "تقليل المراجعات"
+  ],
+  "correctIndex": 0,
+  "why": "الملكية بتقلل نقل المسؤولية.",
+  "lessonKey": "qa-automation/12/0/12",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر الملكية المشتركة؟",
+  "options": [
+   "وقت أقل يضيع في نقل المسؤولية",
+   "ملفات أقل",
+   "تغطية أعلى",
+   "لغة أسرع"
+  ],
+  "correctIndex": 0,
+  "why": "الفريق بيصلح بدل ما يشرح.",
+  "lessonKey": "qa-automation/12/0/12",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/12#q2"
+ },
+ {
+  "id": "qa-automation/12/0/12#q3",
+  "lessonKey": "qa-automation/12/0/12",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "dev,qa\n1\n67%",
+   "dev,qa\n1\n66%",
+   "dev,qa,pm\n0\n67%",
+   "dev,qa\n2\n67%"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -22810,6 +23755,231 @@
    "id-1\nid-2\nid-2",
    "id-1\nid-2\nid-1",
    "id-0\nid-1\nid-0"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيمثله الـ page object؟",
+  "options": [
+   "صفحة و أفعالها",
+   "ملف الإعداد",
+   "قاعدة البيانات",
+   "تقرير الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "تفاصيل الصفحة في مكان واحد.",
+  "lessonKey": "qa-automation/12/0/5",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه دور المساعد العام؟",
+  "options": [
+   "يتشارك بين الصفحات",
+   "يستبدل الاختبار",
+   "يقلل التغطية",
+   "يشغل المتصفح"
+  ],
+  "correctIndex": 0,
+  "why": "يمنع تكرار الكود.",
+  "lessonKey": "qa-automation/12/0/5",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/5#q2"
+ },
+ {
+  "id": "qa-automation/12/0/5#q3",
+  "lessonKey": "qa-automation/12/0/5",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "cart.add\ncheckout\nfunction",
+   "cart.add\nunknown checkout\nobject",
+   "cart.add\nunknown checkout\nfunction",
+   "add\nunknown checkout\nfunction"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الـ builder؟",
+  "options": [
+   "قيم افتراضية و تعديل الحقل المطلوب",
+   "بيانات عشوائية دايماً",
+   "إلغاء التجهيز",
+   "زيادة الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبار بيوضح الفرق المقصود.",
+  "lessonKey": "qa-automation/12/0/6",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للحقول اللي ما اتعدلتش؟",
+  "options": [
+   "بتفضل على الافتراضي",
+   "بتتشال",
+   "بتبقى null",
+   "بتتكرر"
+  ],
+  "correctIndex": 0,
+  "why": "الدمج بيحفظ الافتراضي.",
+  "lessonKey": "qa-automation/12/0/6",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/6#q2"
+ },
+ {
+  "id": "qa-automation/12/0/6#q3",
+  "lessonKey": "qa-automation/12/0/6",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "admin/admin\nid,role\ntrue",
+   "viewer/admin\nid,role\nfalse",
+   "viewer/admin\nrole\nfalse",
+   "viewer/admin\nid,role\ntrue"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بتتجمع إعدادات البيئة؟",
+  "options": [
+   "افتراضي ثم تعديل البيئة",
+   "تعديل البيئة بس",
+   "افتراضي بس",
+   "ملف لكل اختبار"
+  ],
+  "correctIndex": 0,
+  "why": "الافتراضي مرجع مشترك.",
+  "lessonKey": "qa-automation/12/0/7",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيغلب عند التعارض؟",
+  "options": [
+   "تعديل البيئة",
+   "الافتراضي",
+   "أول قيمة",
+   "آخر مفتاح في الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الخاص بيغلب العام.",
+  "lessonKey": "qa-automation/12/0/7",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/7#q2"
+ },
+ {
+  "id": "qa-automation/12/0/7#q3",
+  "lessonKey": "qa-automation/12/0/7",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "0\nhttps://staging.example\nci,staging",
+   "2\nhttps://staging.example\nci,staging",
+   "2\nhttp://localhost:3000\nci,staging",
+   "2\nhttps://staging.example\nbaseUrl,retries"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيضيفه تسجيل الوقت؟",
+  "options": [
+   "معرفة الفشل جه بعد أي خطوة",
+   "تقليل الحجم",
+   "زيادة التغطية",
+   "إلغاء اللوج"
+  ],
+  "correctIndex": 0,
+  "why": "الزمن بيحدد السياق.",
+  "lessonKey": "qa-automation/12/0/8",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه الترتيب مهم؟",
+  "options": [
+   "بيثبت إن الخطوات اتنفذت زي المتوقع",
+   "بيقلل الملفات",
+   "بيسرع التنفيذ",
+   "بيغير النتيجة"
+  ],
+  "correctIndex": 0,
+  "why": "التسلسل دليل على المسار.",
+  "lessonKey": "qa-automation/12/0/8",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/8#q2"
+ },
+ {
+  "id": "qa-automation/12/0/8#q3",
+  "lessonKey": "qa-automation/12/0/8",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\n900\nstart>step>fail",
+   "2\n500\nstart>step>fail",
+   "1\n500\nstart>fail>step",
+   "1\n500\nstart>step>fail"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيخبيه نسبة النجاح لوحدها؟",
+  "options": [
+   "زمن الدورة",
+   "عدد الملفات",
+   "اسم الأداة",
+   "لغة الكود"
+  ],
+  "correctIndex": 0,
+  "why": "التكلفة الحقيقية على الفريق.",
+  "lessonKey": "qa-automation/12/0/9",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه المقياس المفيد؟",
+  "options": [
+   "الجودة و الوقت مع بعض",
+   "عدد الأسطر",
+   "عدد الملفات",
+   "عدد المطورين"
+  ],
+  "correctIndex": 0,
+  "why": "الصورة الكاملة بتحتاج الاتنين.",
+  "lessonKey": "qa-automation/12/0/9",
+  "phaseKey": "qa-automation/12",
+  "id": "qa-automation/12/0/9#q2"
+ },
+ {
+  "id": "qa-automation/12/0/9#q3",
+  "lessonKey": "qa-automation/12/0/9",
+  "phaseKey": "qa-automation/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "90,99\n8\nfalse",
+   "9,99\n14\ntrue",
+   "90,99\n14\ntrue",
+   "90,99\n14\nfalse"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -23035,6 +24205,51 @@
    "env\nneeds rework",
    "actual,env\ntriaged",
    "\nneeds rework"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيثبته الاختبار؟",
+  "options": [
+   "وجود عيوب",
+   "غياب العيوب",
+   "جودة الكود",
+   "سرعة النظام"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبار مش إثبات كمال.",
+  "lessonKey": "qa-automation/2/0/2",
+  "phaseKey": "qa-automation/2",
+  "id": "qa-automation/2/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى صفر عيوب في تشغيل؟",
+  "options": [
+   "ما اتلاقاش عيوب، مش إن مفيش عيوب",
+   "المنتج سليم",
+   "التغطية كاملة",
+   "الاختبار انتهى"
+  ],
+  "correctIndex": 0,
+  "why": "الغياب مش مثبت.",
+  "lessonKey": "qa-automation/2/0/2",
+  "phaseKey": "qa-automation/2",
+  "id": "qa-automation/2/0/2#q2"
+ },
+ {
+  "id": "qa-automation/2/0/2#q3",
+  "lessonKey": "qa-automation/2/0/2",
+  "phaseKey": "qa-automation/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "no defects observed\ndefects exist, absence unproven\ntrue",
+   "no defects observed\nno defects observed\nfalse",
+   "no defects observed\ndefects exist, absence unproven\nfalse",
+   "defects exist, absence unproven\ndefects exist, absence unproven\ntrue"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -23310,6 +24525,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الجلسة الاستكشافية؟",
+  "options": [
+   "charter بمدة و هدف",
+   "سيناريو كامل مكتوب",
+   "تشغيل آلي",
+   "تقرير بلا ملاحظات"
+  ],
+  "correctIndex": 0,
+  "why": "الحرية داخل نطاق محدد.",
+  "lessonKey": "qa-automation/2/0/9",
+  "phaseKey": "qa-automation/2",
+  "id": "qa-automation/2/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيعتبر دليل الجلسة؟",
+  "options": [
+   "الملاحظات المكتوبة",
+   "عدد الدقايق",
+   "اسم المختبر",
+   "وقت التشغيل"
+  ],
+  "correctIndex": 0,
+  "why": "بلا ملاحظات مفيش أثر.",
+  "lessonKey": "qa-automation/2/0/9",
+  "phaseKey": "qa-automation/2",
+  "id": "qa-automation/2/0/9#q2"
+ },
+ {
+  "id": "qa-automation/2/0/9#q3",
+  "lessonKey": "qa-automation/2/0/9",
+  "phaseKey": "qa-automation/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\n90\nlogin",
+   "1\n60\nlogin",
+   "1\n90\nlogin",
+   "1\n90\ncheckout"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/3/0/0",
   "kind": "concept",
   "prompt": "إيه فايدة equivalence partitioning؟",
@@ -23490,6 +24750,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إمتى التقنية بتتحول لسكربت؟",
+  "options": [
+   "لما خطواتها و نتيجتها واضحة",
+   "لما تكون جديدة",
+   "لما تكون صعبة",
+   "لما المختبر مشغول"
+  ],
+  "correctIndex": 0,
+  "why": "الوضوح شرط الأتمتة.",
+  "lessonKey": "qa-automation/3/0/12",
+  "phaseKey": "qa-automation/3",
+  "id": "qa-automation/3/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيفضل بشري؟",
+  "options": [
+   "الاستكشاف",
+   "التحقق من الحدود",
+   "جدول القرار",
+   "فحص القيم الحدية"
+  ],
+  "correctIndex": 0,
+  "why": "الحكم في اللحظة صعب أتمتته.",
+  "lessonKey": "qa-automation/3/0/12",
+  "phaseKey": "qa-automation/3",
+  "id": "qa-automation/3/0/12#q2"
+ },
+ {
+  "id": "qa-automation/3/0/12#q3",
+  "lessonKey": "qa-automation/3/0/12",
+  "phaseKey": "qa-automation/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "boundary:manual|exploratory:script\n1\nboundary:manual",
+   "boundary:script|exploratory:manual\n2\nboundary:script",
+   "boundary:script|exploratory:manual\n1\nexploratory:manual",
+   "boundary:script|exploratory:manual\n1\nboundary:script"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/3/0/2",
   "kind": "concept",
   "prompt": "إيه اللي بيكشفه جدول القرار؟",
@@ -23665,6 +24970,51 @@
    "chrome/s,firefox/l\n2",
    "chrome/s,chrome/l,firefox/s,firefox/l\n6",
    "chrome/s,chrome/l,firefox/s,firefox/l,m\n5"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "على إيه بتعتمد تقنيات الخبرة؟",
+  "options": [
+   "معرفة المختبر السابقة",
+   "قاعدة رياضية",
+   "ملف الإعداد",
+   "عدد الأسطر"
+  ],
+  "correctIndex": 0,
+  "why": "الخبرة بتوجه الاختيار.",
+  "lessonKey": "qa-automation/3/0/6",
+  "phaseKey": "qa-automation/3",
+  "id": "qa-automation/3/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنقيس نتيجة الجلسة؟",
+  "options": [
+   "عدد العيوب المكتشفة",
+   "عدد الدقايق",
+   "عدد الملفات",
+   "عدد الحضور"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة بتوجه الجلسة الجاية.",
+  "lessonKey": "qa-automation/3/0/6",
+  "phaseKey": "qa-automation/3",
+  "id": "qa-automation/3/0/6#q2"
+ },
+ {
+  "id": "qa-automation/3/0/6#q3",
+  "lessonKey": "qa-automation/3/0/6",
+  "phaseKey": "qa-automation/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "b\n16\ntrue",
+   "a\n16\ntrue",
+   "b\n16\nfalse",
+   "b\n4\ntrue"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -23985,6 +25335,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إمتى الأنواع بتكشف الخطأ؟",
+  "options": [
+   "وقت الكتابة قبل التشغيل",
+   "وقت النشر",
+   "وقت المراجعة",
+   "وقت التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "المترجم بيمسكها بدري.",
+  "lessonKey": "qa-automation/4/0/12",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الأنواع في الاختبار؟",
+  "options": [
+   "بتوضح شكل البيانات المتوقع",
+   "بتقلل الملفات",
+   "بتزود السرعة",
+   "بتلغي الـ assertions"
+  ],
+  "correctIndex": 0,
+  "why": "العقد بيبان في الكود.",
+  "lessonKey": "qa-automation/4/0/12",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/12#q2"
+ },
+ {
+  "id": "qa-automation/4/0/12#q3",
+  "lessonKey": "qa-automation/4/0/12",
+  "phaseKey": "qa-automation/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "number,string,null\n0\nstring",
+   "number,string,other\n1\nstring",
+   "number,string,other\n1\nnumber",
+   "other,other,other\n3\nstring"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/4/0/2",
   "kind": "concept",
   "prompt": "إيه اللي بتعمله الـ assertion؟",
@@ -24301,6 +25696,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "إيه أساس تنظيم ملفات الاختبار؟",
+  "options": [
+   "حدود النظام",
+   "عدد الأسطر",
+   "اسم المطور",
+   "حجم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "التنظيم بيمشي مع المعمار.",
+  "lessonKey": "qa-automation/4/0/9",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الاسم الواضح للملف؟",
+  "options": [
+   "تشغيل مجموعة واحدة بسهولة",
+   "تقليل الحجم",
+   "زيادة السرعة",
+   "إلغاء التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "الاختيار بيبقى سهل.",
+  "lessonKey": "qa-automation/4/0/9",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/9#q2"
+ },
+ {
+  "id": "qa-automation/4/0/9#q3",
+  "lessonKey": "qa-automation/4/0/9",
+  "phaseKey": "qa-automation/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "cart,user\n1\n3",
+   "cart,user\n2\n3",
+   "add.test.js,remove.test.js,login.test.js\n2\n3",
+   "cart,user\n2\n4"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إيه ترتيب مراحل الرسم؟",
   "options": [
    "تحليل ثم DOM ثم CSSOM ثم تخطيط ثم رسم",
@@ -24385,6 +25825,96 @@
    "button,a\n2",
    "div\n1",
    "button,a\n1"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تغطيه بيانات النموذج؟",
+  "options": [
+   "الحالة السليمة و المرفوضة",
+   "الحالة السليمة بس",
+   "المرفوضة بس",
+   "بيانات عشوائية بس"
+  ],
+  "correctIndex": 0,
+  "why": "التغطية محتاجة الاتنين.",
+  "lessonKey": "qa-automation/5/0/10",
+  "phaseKey": "qa-automation/5",
+  "id": "qa-automation/5/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه كل حالة ليها سبب متوقع؟",
+  "options": [
+   "عشان الفرق يبان فوراً",
+   "عشان الحجم",
+   "عشان السرعة",
+   "عشان التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "السبب بيخلي الفشل مفهوم.",
+  "lessonKey": "qa-automation/5/0/10",
+  "phaseKey": "qa-automation/5",
+  "id": "qa-automation/5/0/10#q2"
+ },
+ {
+  "id": "qa-automation/5/0/10#q3",
+  "lessonKey": "qa-automation/5/0/10",
+  "phaseKey": "qa-automation/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "empty:rejected|valid:accepted|no-at:accepted\n2\nextra:accepted",
+   "empty:rejected|valid:accepted|no-at:rejected\n1\nextra:accepted",
+   "empty:accepted|valid:accepted|no-at:rejected\n2\nextra:rejected",
+   "empty:rejected|valid:accepted|no-at:rejected\n2\nextra:accepted"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بتتسجل الأدلة؟",
+  "options": [
+   "عند الفشل",
+   "مع كل خطوة",
+   "في النهاية بس",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "الحجم يفضل معقول.",
+  "lessonKey": "qa-automation/5/0/11",
+  "phaseKey": "qa-automation/5",
+  "id": "qa-automation/5/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيديه الـ trace؟",
+  "options": [
+   "تسلسل الأحداث و الطلبات",
+   "حجم الملف",
+   "اسم المطور",
+   "لغة الكود"
+  ],
+  "correctIndex": 0,
+  "why": "دليل كامل للتحليل.",
+  "lessonKey": "qa-automation/5/0/11",
+  "phaseKey": "qa-automation/5",
+  "id": "qa-automation/5/0/11#q2"
+ },
+ {
+  "id": "qa-automation/5/0/11#q3",
+  "lessonKey": "qa-automation/5/0/11",
+  "phaseKey": "qa-automation/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "screenshot,video\n1\nscreenshot",
+   "screenshot,video,trace\n1\nscreenshot",
+   "screenshot,video,trace\n0\nvideo",
+   "screenshot,video,trace\n0\nscreenshot"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -24975,6 +26505,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه صفة الاختبار الصديق للـ CI؟",
+  "options": [
+   "مستقل و بيشتغل بأي ترتيب",
+   "بيعتمد على اللي قبله",
+   "بيحتاج ترتيب ثابت",
+   "بيشتغل محلي بس"
+  ],
+  "correctIndex": 0,
+  "why": "العزل شرط التوازي.",
+  "lessonKey": "qa-automation/6/0/12",
+  "phaseKey": "qa-automation/6",
+  "id": "qa-automation/6/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر الاختبار غير المستقل؟",
+  "options": [
+   "بيفشل في الـ CI و بيعطل الفريق",
+   "بيسرع الدورة",
+   "بيزود التغطية",
+   "بيقلل الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماد بيسبب فشل متسلسل.",
+  "lessonKey": "qa-automation/6/0/12",
+  "phaseKey": "qa-automation/6",
+  "id": "qa-automation/6/0/12#q2"
+ },
+ {
+  "id": "qa-automation/6/0/12#q3",
+  "lessonKey": "qa-automation/6/0/12",
+  "phaseKey": "qa-automation/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\n600\nb",
+   "2\n1300\nb",
+   "3\n1500",
+   "1\n400\nb"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/6/0/2",
   "kind": "concept",
   "prompt": "إيه فايدة الـ locator بالدور؟",
@@ -25246,6 +26821,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "إمتى بيتحفظ الفيديو؟",
+  "options": [
+   "في آخر محاولة",
+   "في كل محاولة",
+   "في أول محاولة",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "الأخيرة هي الحالة النهائية.",
+  "lessonKey": "qa-automation/6/0/8",
+  "phaseKey": "qa-automation/6",
+  "id": "qa-automation/6/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه الصورة بتتسجل دايماً؟",
+  "options": [
+   "أرخص دليل للفشل",
+   "لأنها أدق",
+   "لأنها أسرع",
+   "لأنها مطلوبة"
+  ],
+  "correctIndex": 0,
+  "why": "تكلفتها قليلة و فايدتها كبيرة.",
+  "lessonKey": "qa-automation/6/0/8",
+  "phaseKey": "qa-automation/6",
+  "id": "qa-automation/6/0/8#q2"
+ },
+ {
+  "id": "qa-automation/6/0/8#q3",
+  "lessonKey": "qa-automation/6/0/8",
+  "phaseKey": "qa-automation/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "true,true,true\n3\ntrue",
+   "true,false\ntrue\ntrue",
+   "true,true,false\n1\ntrue",
+   "true,true,false\n2\nfalse"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إيه اللي بيحدده عدد الشظايا؟",
   "options": [
    "عدد الاختبارات لكل شظية",
@@ -25285,6 +26905,51 @@
    "25/13\n4/4",
    "100/50\n10/3",
    "25/13\n3/3"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه ميزة اختبار الـ API عن الـ UI؟",
+  "options": [
+   "أسرع و أرخص و بيكشف المنطق مباشرة",
+   "بيغطي الألوان",
+   "بيشتغل بلا كود",
+   "بيغني عن الاختبارات التانية"
+  ],
+  "correctIndex": 0,
+  "why": "من غير متصفح و من غير رسم.",
+  "lessonKey": "qa-automation/7/0/0",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى تحتاج اختبار UI؟",
+  "options": [
+   "لما السلوك معتمد على الواجهة نفسها",
+   "لما الـ API بطيء",
+   "لما البيانات كبيرة",
+   "لما الفريق كبير"
+  ],
+  "correctIndex": 0,
+  "why": "فيه أخطاء بتظهر في الواجهة بس.",
+  "lessonKey": "qa-automation/7/0/0",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/0#q2"
+ },
+ {
+  "id": "qa-automation/7/0/0#q3",
+  "lessonKey": "qa-automation/7/0/0",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "30\n30\n1",
+   "35\n30\n1",
+   "35\n35\n1",
+   "35\n30\n2"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -25332,6 +26997,141 @@
    "ok\nunsafe\nok"
   ],
   "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أفضل شكل للـ assertion على JSON؟",
+  "options": [
+   "مقارنة الحقل بمساره",
+   "مقارنة النص كله",
+   "مقارنة الحجم",
+   "مقارنة الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "المسار بيوضح مكان الاختلاف.",
+  "lessonKey": "qa-automation/7/0/10",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة المسار في الرسالة؟",
+  "options": [
+   "بيوريك الحقل اللي اختلف",
+   "بيقلل الحجم",
+   "بيسرع التنفيذ",
+   "بيمنع الأخطاء"
+  ],
+  "correctIndex": 0,
+  "why": "التقرير بيبقى قابل للتنفيذ.",
+  "lessonKey": "qa-automation/7/0/10",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/10#q2"
+ },
+ {
+  "id": "qa-automation/7/0/10#q3",
+  "lessonKey": "qa-automation/7/0/10",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "ok page\nok items.length\nok items[0].qty",
+   "diff page\nok items.length\ndiff items[0].qty",
+   "ok page\ndiff items.length\ndiff items[0].qty",
+   "ok page\nok items.length\ndiff items[0].qty"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه المتوسط مش كفاية؟",
+  "options": [
+   "بيخبي الحالات البطيئة القليلة",
+   "بيتحسب غلط",
+   "بياخد وقت",
+   "بيحتاج شبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الذيل البطيء بيأثر على المستخدم.",
+  "lessonKey": "qa-automation/7/0/11",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيظهر الحالات البطيئة؟",
+  "options": [
+   "الـ p95",
+   "المتوسط",
+   "الوسيط",
+   "أصغر قيمة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ percentile بيقيس الذيل.",
+  "lessonKey": "qa-automation/7/0/11",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/11#q2"
+ },
+ {
+  "id": "qa-automation/7/0/11#q3",
+  "lessonKey": "qa-automation/7/0/11",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "89\n89\nfast",
+   "89\n400\nslow tail",
+   "400\n400\nslow tail",
+   "89\n13\nfast"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة التاجز؟",
+  "options": [
+   "تشغيل مجموعة فرعية بسرعة",
+   "تقليل الملفات",
+   "إلغاء الـ assertions",
+   "زيادة التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "الاختيار بيوفر وقت الدورة.",
+  "lessonKey": "qa-automation/7/0/12",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تشترك فيه كل ملفات الـ API؟",
+  "options": [
+   "تاج api",
+   "نفس الاسم",
+   "نفس الحجم",
+   "نفس المالك"
+  ],
+  "correctIndex": 0,
+  "why": "التاج بيجمع الطبقة كلها.",
+  "lessonKey": "qa-automation/7/0/12",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/12#q2"
+ },
+ {
+  "id": "qa-automation/7/0/12#q3",
+  "lessonKey": "qa-automation/7/0/12",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "orders.spec.js\n1\ntrue",
+   "orders.spec.js,checkout.spec.js\n2\ntrue",
+   "orders.spec.js,checkout.spec.js\n1\ntrue",
+   "orders.spec.js,checkout.spec.js\n1\nfalse"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -25425,6 +27225,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للطلب بلا توكن؟",
+  "options": [
+   "بيرجع 401",
+   "بيرجع 200",
+   "بيتجاهل",
+   "بيتحول لطلب تاني"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية مطلوبة.",
+  "lessonKey": "qa-automation/7/0/4",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنختبر الحالتين مع بعض؟",
+  "options": [
+   "عشان نتأكد إن الحماية فعلاً شغالة",
+   "عشان السرعة",
+   "عشان الحجم",
+   "عشان التغطية العددية"
+  ],
+  "correctIndex": 0,
+  "why": "غياب الحماية بيبان في الحالة السلبية.",
+  "lessonKey": "qa-automation/7/0/4",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/4#q2"
+ },
+ {
+  "id": "qa-automation/7/0/4#q3",
+  "lessonKey": "qa-automation/7/0/4",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "200 /orders\n200 /orders\n1",
+   "401 /orders\n401 /orders\n1",
+   "200 /orders\n401 /orders\n1",
+   "200 /orders\n401 /orders\n2"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/7/0/5",
   "kind": "concept",
   "prompt": "إيه شكل آخر صفحة؟",
@@ -25467,6 +27312,96 @@
    "4\ne"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه كود الرد للمدخلات الغلط؟",
+  "options": [
+   "422",
+   "201",
+   "200",
+   "500"
+  ],
+  "correctIndex": 0,
+  "why": "خطأ من المستخدم مش من السيرفر.",
+  "lessonKey": "qa-automation/7/0/6",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنجمع كل الأخطاء؟",
+  "options": [
+   "عشان المستهلك يصلح كل حاجة مرة واحدة",
+   "عشان الحجم",
+   "عشان السرعة",
+   "عشان الاختبار يعدي"
+  ],
+  "correctIndex": 0,
+  "why": "جولة واحدة بدل جولات.",
+  "lessonKey": "qa-automation/7/0/6",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/6#q2"
+ },
+ {
+  "id": "qa-automation/7/0/6#q3",
+  "lessonKey": "qa-automation/7/0/6",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "201\nname required\n2",
+   "201\nqty must be >= 1\n2",
+   "422\nqty must be >= 1\n1",
+   "422\nname required|qty must be >= 1\n2"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيكسر العقد؟",
+  "options": [
+   "نوع حقل غلط أو حقل ناقص",
+   "حقل زيادة",
+   "ترتيب الحقول",
+   "اسم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "المستهلك بيعتمد على النوع و الوجود.",
+  "lessonKey": "qa-automation/7/0/7",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه موقف الحقل الزيادة؟",
+  "options": [
+   "ما بيكسرش العقد",
+   "بيكسر العقد",
+   "بيلغي الرد",
+   "بيتحول لخطأ"
+  ],
+  "correctIndex": 0,
+  "why": "الإضافة متوافقة مع الوراء.",
+  "lessonKey": "qa-automation/7/0/7",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/7#q2"
+ },
+ {
+  "id": "qa-automation/7/0/7#q3",
+  "lessonKey": "qa-automation/7/0/7",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "broken: items\nbroken: id,items\nbroken: items",
+   "broken: note\nbroken: id\nbroken: items",
+   "contract ok\ncontract ok\nbroken: items",
+   "contract ok\nbroken: id,total\nbroken: items"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -25515,6 +27450,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "ليه التجهيز بيحصل عن طريق الـ API؟",
+  "options": [
+   "بيمشي على نفس مسار المستخدم و قواعده",
+   "أسرع من الكود",
+   "أرخص",
+   "بلا صلاحيات"
+  ],
+  "correctIndex": 0,
+  "why": "القواعد بتتطبق زي الإنتاج.",
+  "lessonKey": "qa-automation/7/0/9",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يحصل لو التجهيز فشل؟",
+  "options": [
+   "الاختبار يفشل برسالة واضحة",
+   "يتجاهل و يكمل",
+   "يعيد المحاولة للأبد",
+   "يطبع تحذير بس"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات الناقصة بتدي نتائج كاذبة.",
+  "lessonKey": "qa-automation/7/0/9",
+  "phaseKey": "qa-automation/7",
+  "id": "qa-automation/7/0/9#q2"
+ },
+ {
+  "id": "qa-automation/7/0/9#q3",
+  "lessonKey": "qa-automation/7/0/9",
+  "phaseKey": "qa-automation/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "A,B\n409 duplicate",
+   "a,b\n409 duplicate",
+   "A,B\nno error",
+   "A\n409 duplicate"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنستعلم من القاعدة؟",
+  "options": [
+   "نتأكد إن البيانات اتحفظت فعلاً",
+   "نقيس سرعة الصفحة",
+   "نشوف الألوان",
+   "نقفل الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "الواجهة مش دليل على الحفظ.",
+  "lessonKey": "qa-automation/8/0/0",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي ممكن يحصل لو الرد بس اتفحص؟",
+  "options": [
+   "حفظ ناقص يعدي من غير ما يبان",
+   "بطء في التنفيذ",
+   "زيادة التغطية",
+   "فشل في الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الرد ممكن يبان صح و القاعدة غلط.",
+  "lessonKey": "qa-automation/8/0/0",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/0#q2"
+ },
+ {
+  "id": "qa-automation/8/0/0#q3",
+  "lessonKey": "qa-automation/8/0/0",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "false\n1\n50",
+   "true\n2\n50",
+   "true\n1\n50",
+   "true\n1\n12"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/8/0/1",
   "kind": "concept",
   "prompt": "ليه بنقرأ من قاعدة البيانات بعد إجراء الواجهة؟",
@@ -25557,6 +27582,141 @@
    "b@test.local\n2"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى SCAN في الخطة؟",
+  "options": [
+   "مسح الجدول كله",
+   "بحث بالفهرس",
+   "إلغاء الاستعلام",
+   "نسخ الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "قراءة كل الصفوف.",
+  "lessonKey": "qa-automation/8/0/10",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بنحتاج فهرس في اختبار؟",
+  "options": [
+   "لما الاستعلام بيتكرر و بيبطأ الدورة",
+   "دايماً",
+   "أبداً",
+   "لما الجدول صغير"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار بيضاعف التكلفة.",
+  "lessonKey": "qa-automation/8/0/10",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/10#q2"
+ },
+ {
+  "id": "qa-automation/8/0/10#q3",
+  "lessonKey": "qa-automation/8/0/10",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "SEARCH table USING INDEX\nSEARCH table USING INDEX\nSCAN table rows",
+   "SCAN table rows\nSCAN table rows\nSEARCH table USING INDEX",
+   "SCAN table rows\nSEARCH table USING INDEX\nSCAN table rows",
+   "SCAN table rows\nSEARCH table USING INDEX\nSEARCH table USING INDEX"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة حساب القراءة بس؟",
+  "options": [
+   "يمنع تعديل بيانات بالغلط",
+   "بيسرع التنفيذ",
+   "بيزود التغطية",
+   "بيقلل الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "أقل صلاحية ممكنة.",
+  "lessonKey": "qa-automation/8/0/11",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الفحص لازم يشتغل؟",
+  "options": [
+   "قبل ما الأمر يوصل للقاعدة",
+   "بعد التنفيذ",
+   "في التقرير بس",
+   "وقت المراجعة"
+  ],
+  "correctIndex": 0,
+  "why": "المنع قبل الأثر.",
+  "lessonKey": "qa-automation/8/0/11",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/11#q2"
+ },
+ {
+  "id": "qa-automation/8/0/11#q3",
+  "lessonKey": "qa-automation/8/0/11",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "allowed: read|allowed: read|blocked: write\n1",
+   "allowed: read|blocked: write|blocked: write\n2",
+   "allowed: read|blocked: write|blocked: write\n3",
+   "blocked: write|blocked: write|blocked: write\n3"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "فين بيدور فحص التسريب؟",
+  "options": [
+   "في كل الرد بما فيه الكائنات المتداخلة",
+   "في أول مستوى بس",
+   "في الهيدر بس",
+   "في اللوج بس"
+  ],
+  "correctIndex": 0,
+  "why": "الحقل الحساس ممكن يتخبى جوه كائن.",
+  "lessonKey": "qa-automation/8/0/12",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي النتيجة قابلة للتنفيذ؟",
+  "options": [
+   "مسار الحقل الحساس",
+   "عدد الحقول",
+   "حجم الرد",
+   "زمن الرد"
+  ],
+  "correctIndex": 0,
+  "why": "المسار بيحدد مكان التسريب.",
+  "lessonKey": "qa-automation/8/0/12",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/12#q2"
+ },
+ {
+  "id": "qa-automation/8/0/12#q3",
+  "lessonKey": "qa-automation/8/0/12",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "ssn\n1",
+   "profile.ssn\n0",
+   "profile.ssn\n1",
+   "profile.ssn,profile\n0"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -25605,6 +27765,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنعه قيد NOT NULL؟",
+  "options": [
+   "قيمة فاضية",
+   "قيمة مكررة",
+   "مرجع مش موجود",
+   "قيمة كبيرة"
+  ],
+  "correctIndex": 0,
+  "why": "الحقل مطلوب دايماً.",
+  "lessonKey": "qa-automation/8/0/3",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنعه قيد UNIQUE؟",
+  "options": [
+   "تكرار القيمة",
+   "القيمة الفاضية",
+   "الحقل الزيادة",
+   "الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة فريدة في العمود.",
+  "lessonKey": "qa-automation/8/0/3",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/3#q2"
+ },
+ {
+  "id": "qa-automation/8/0/3#q3",
+  "lessonKey": "qa-automation/8/0/3",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "inserted c@x\ninserted c@x\nNOT NULL failed",
+   "inserted c@x\nUNIQUE failed\nNOT NULL failed",
+   "inserted c@x\nUNIQUE failed\nUNIQUE failed",
+   "UNIQUE failed\nUNIQUE failed\nNOT NULL failed"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بتعمله الـ transaction عند الفشل؟",
+  "options": [
+   "بترجع الحالة لأولها",
+   "بتسيب التغييرات",
+   "بتمسح الجدول",
+   "بتقفل الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "إما الكل أو لا شيء.",
+  "lessonKey": "qa-automation/8/0/4",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه ده مهم في الاختبارات؟",
+  "options": [
+   "يمنع نص بيانات يلوث الاختبار التالي",
+   "بيسرع التنفيذ",
+   "بيقلل الملفات",
+   "بيزود التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة الناقصة بتدي نتائج كاذبة.",
+  "lessonKey": "qa-automation/8/0/4",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/4#q2"
+ },
+ {
+  "id": "qa-automation/8/0/4#q3",
+  "lessonKey": "qa-automation/8/0/4",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\nseed,case-1\nrolled back\nseed",
+   "2\nseed,case-1\nrolled back\nseed,case-1,case-2",
+   "2\nseed,case-1\nrolled back\nseed,case-1",
+   "3\nseed,case-1\nrolled back\nseed,case-1"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/8/0/5",
   "kind": "concept",
   "prompt": "ليه الاختبار بيحضّر بياناته؟",
@@ -25647,6 +27897,96 @@
    "b\n1"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه ترتيب خطوات الترحيل الصح؟",
+  "options": [
+   "تحسب الجديد بعدين تشيل القديم",
+   "تشيل القديم الأول",
+   "تشيل و تحسب في نفس الوقت",
+   "مش مهم الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "الحساب محتاج الحقول القديمة.",
+  "lessonKey": "qa-automation/8/0/6",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي نتحقق من الترحيل؟",
+  "options": [
+   "نقارن البيانات قبل و بعد",
+   "نشوف عدد الملفات",
+   "نقيس الزمن",
+   "نقرا اللوج بس"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات هي الدليل.",
+  "lessonKey": "qa-automation/8/0/6",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/6#q2"
+ },
+ {
+  "id": "qa-automation/8/0/6#q3",
+  "lessonKey": "qa-automation/8/0/6",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Mona Ali\nfirst,last",
+   "Mona Ali\nfullName",
+   "undefined\nfullName",
+   "Mona Ali\nfullName,first,last"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى عزل الاختبارات؟",
+  "options": [
+   "كل اختبار بيجهز حالته بنفسه",
+   "كل اختبار في ملف",
+   "كل اختبار في جهاز",
+   "كل اختبار في فرع"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش اعتماد على ترتيب.",
+  "lessonKey": "qa-automation/8/0/7",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيسببه غياب العزل؟",
+  "options": [
+   "نتائج بتعتمد على اللي قبله",
+   "بطء في التنفيذ",
+   "زيادة التغطية",
+   "نقص في الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة بتتراكم.",
+  "lessonKey": "qa-automation/8/0/7",
+  "phaseKey": "qa-automation/8",
+  "id": "qa-automation/8/0/7#q2"
+ },
+ {
+  "id": "qa-automation/8/0/7#q3",
+  "lessonKey": "qa-automation/8/0/7",
+  "phaseKey": "qa-automation/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\n2\n3",
+   "1\n2\n2",
+   "2\n3\n3",
+   "1\n3\n2"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -25740,6 +28080,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "ليه الموبايل محتاج مصفوفة أجهزة؟",
+  "options": [
+   "إصدارات و أحجام كتير بسلوك مختلف",
+   "الشبكة أسرع",
+   "الشاشة أصغر بس",
+   "الكود مختلف"
+  ],
+  "correctIndex": 0,
+  "why": "التنوع بيغطي حالات مختلفة.",
+  "lessonKey": "qa-automation/9/0/0",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أساس اختيار الإصدارات؟",
+  "options": [
+   "نسبة المستخدمين",
+   "الأحدث دايماً",
+   "الأقدم دايماً",
+   "رأي المطور"
+  ],
+  "correctIndex": 0,
+  "why": "التغطية تبقى واقعية.",
+  "lessonKey": "qa-automation/9/0/0",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/0#q2"
+ },
+ {
+  "id": "qa-automation/9/0/0#q3",
+  "lessonKey": "qa-automation/9/0/0",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "android14,android13\n2\n3",
+   "android13,android14\n2\n3",
+   "android14,android13\n3\n3",
+   "ios17,android14\n2\n2"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/9/0/1",
   "kind": "concept",
   "prompt": "إزاي بنختار الأجهزة؟",
@@ -25785,6 +28170,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه مشكلة الزر بلا اسم؟",
+  "options": [
+   "قارئ الشاشة مش هيعرف وظيفته",
+   "بيمنع اللمس",
+   "بيبطأ التطبيق",
+   "بيكبر الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "الاسم هو الوصف الوحيد.",
+  "lessonKey": "qa-automation/9/0/10",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه حجم هدف اللمس مهم؟",
+  "options": [
+   "بيصعب الضغط لو صغير",
+   "بيغير اللون",
+   "بيزيد الذاكرة",
+   "بيبطأ الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "سهولة الاستخدام بتتحقق بالقياس.",
+  "lessonKey": "qa-automation/9/0/10",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/10#q2"
+ },
+ {
+  "id": "qa-automation/9/0/10#q3",
+  "lessonKey": "qa-automation/9/0/10",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "missing label,small target\n2",
+   "missing label\n1",
+   "small target\n1",
+   "missing label,small target\n3"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز سطر الخطأ في اللوج؟",
+  "options": [
+   "مستوى الرسالة E",
+   "وقت الرسالة",
+   "طول السطر",
+   "اسم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "المستوى بيحدد الخطورة.",
+  "lessonKey": "qa-automation/9/0/11",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بننضف اسم الصورة؟",
+  "options": [
+   "عشان يبقى صالح كاسم ملف",
+   "عشان الحجم",
+   "عشان السرعة",
+   "عشان اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "الرموز ممنوعة في بعض الأنظمة.",
+  "lessonKey": "qa-automation/9/0/11",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/11#q2"
+ },
+ {
+  "id": "qa-automation/9/0/11#q3",
+  "lessonKey": "qa-automation/9/0/11",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\ncrash in checkout\ncheckout_crash_12_00.png",
+   "2\ncrash in checkout\ncheckout_crash_12_00.png",
+   "1\n12:00:02 E/App\ncheckout_crash_12:00.png",
+   "1\ncrash in checkout\ncheckout crash 12:00.png"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/9/0/12",
   "kind": "concept",
   "prompt": "إيه اللي بيحدد حجم الـ matrix؟",
@@ -25825,6 +28300,96 @@
    "4\nandroid/small,ios/small,android/large,ios/large",
    "4\nandroid/small,android/large,ios/small,ios/large",
    "3\nandroid/small,android/large,ios/small"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيفضل للمحاكي؟",
+  "options": [
+   "منطق الواجهة السريع",
+   "اختبار الحساسات",
+   "اختبار البطارية",
+   "اختبار الأداء الحقيقي"
+  ],
+  "correctIndex": 0,
+  "why": "المحاكي مش بيحس بالعتاد.",
+  "lessonKey": "qa-automation/9/0/2",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى تحتاج جهاز حقيقي؟",
+  "options": [
+   "لما الاختبار يعتمد على حساسات أو أداء",
+   "لما الملف كبير",
+   "لما الفريق كبير",
+   "لما الوقت ضيق"
+  ],
+  "correctIndex": 0,
+  "why": "الجهاز الحقيقي بيدي سلوك فعلي.",
+  "lessonKey": "qa-automation/9/0/2",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/2#q2"
+ },
+ {
+  "id": "qa-automation/9/0/2#q3",
+  "lessonKey": "qa-automation/9/0/2",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "pixel-7\npixel-7\n1",
+   "emu-a,pixel-7\nemu-a,pixel-7\n2",
+   "emu-a,pixel-7\npixel-7\n1",
+   "emu-a,pixel-7\npixel-7\n2"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الأوامر في Appium؟",
+  "options": [
+   "الجلسة",
+   "اسم الملف",
+   "لون الشاشة",
+   "حجم التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "الجلسة بتربط الأمر بالجهاز.",
+  "lessonKey": "qa-automation/9/0/3",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل بلا جلسة؟",
+  "options": [
+   "الأمر بيترجع بخطأ",
+   "الأمر بينفذ عادي",
+   "الأمر بيتأجل",
+   "الأمر بيتكرر"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش سياق للتنفيذ.",
+  "lessonKey": "qa-automation/9/0/3",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/3#q2"
+ },
+ {
+  "id": "qa-automation/9/0/3#q3",
+  "lessonKey": "qa-automation/9/0/3",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "s1:click\ns1:click\nsessionId,platform",
+   "s1:click\nerror: no session\nplatform",
+   "s1:click\nerror: no session\nsessionId,platform",
+   "click\nerror: no session\nsessionId"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -25920,6 +28485,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه حالات الصلاحية؟",
+  "options": [
+   "ممنوحة و مرفوضة و لسه ما اتسألتش",
+   "ممنوحة بس",
+   "مرفوضة بس",
+   "حسب الجهاز"
+  ],
+  "correctIndex": 0,
+  "why": "التلاتة مسارات مختلفة.",
+  "lessonKey": "qa-automation/9/0/6",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يعمله التطبيق عند الرفض؟",
+  "options": [
+   "يشرح السبب و يوجه للإعدادات",
+   "يتجاهل",
+   "يقفل نفسه",
+   "يكرر الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الشرح بيحافظ على المستخدم.",
+  "lessonKey": "qa-automation/9/0/6",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/6#q2"
+ },
+ {
+  "id": "qa-automation/9/0/6#q3",
+  "lessonKey": "qa-automation/9/0/6",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "proceed|proceed|proceed\n0",
+   "proceed|show rationale|ask system dialog\n2",
+   "proceed|show rationale|ask system dialog\n3",
+   "show rationale|show rationale|ask system dialog\n2"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه المهل بتختلف؟",
+  "options": [
+   "سرعة الشبكة بتتغير",
+   "الجهاز أبطأ",
+   "الملفات أكبر",
+   "الاختبار أطول"
+  ],
+  "correctIndex": 0,
+  "why": "الملف الشخصي بيحدد المهلة.",
+  "lessonKey": "qa-automation/9/0/7",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لملف شخصي غير معروف؟",
+  "options": [
+   "بيرجع المهلة الافتراضية القصوى",
+   "بيرجع صفر",
+   "بيفشل",
+   "بيتجاهل الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "الاحتياط بيحمي من الانقطاع.",
+  "lessonKey": "qa-automation/9/0/7",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/7#q2"
+ },
+ {
+  "id": "qa-automation/9/0/7#q3",
+  "lessonKey": "qa-automation/9/0/7",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2000,5000,15000,15000\n30s",
+   "2000,5000,15000,30000\n15s",
+   "2000,5000,15000,30000\n30s",
+   "30000,30000,30000,30000\n30s"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "qa-automation/9/0/8",
   "kind": "concept",
   "prompt": "إيه الفرق بين التحديث و التثبيت الجديد؟",
@@ -25962,6 +28617,51 @@
    "{\"version\":2,\"data\":\"token\"}\n{\"version\":1,\"data\":null}"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يطابقه الرابط العميق؟",
+  "options": [
+   "المخطط و شكل المسار",
+   "اسم الملف",
+   "حجم التطبيق",
+   "لغة الجهاز"
+  ],
+  "correctIndex": 0,
+  "why": "المخطط بيحدد التطبيق.",
+  "lessonKey": "qa-automation/9/0/9",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنختبر رابط بمخطط تاني؟",
+  "options": [
+   "نتأكد إنه بيترفض بأمان",
+   "نقيس السرعة",
+   "نزيد التغطية العددية",
+   "نشوف الألوان"
+  ],
+  "correctIndex": 0,
+  "why": "السلوك السلبي جزء من العقد.",
+  "lessonKey": "qa-automation/9/0/9",
+  "phaseKey": "qa-automation/9",
+  "id": "qa-automation/9/0/9#q2"
+ },
+ {
+  "id": "qa-automation/9/0/9#q3",
+  "lessonKey": "qa-automation/9/0/9",
+  "phaseKey": "qa-automation/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "orders#42\ninvalid\nitems#9",
+   "orders#42\nshop.example#orders/42\ncart#items/9",
+   "orders#42\ninvalid\ncart#items/9",
+   "invalid\ninvalid\ncart#items/9"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
