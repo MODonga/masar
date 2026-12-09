@@ -2375,6 +2375,46 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "backend/13/1/5",
+  "trackSlug": "backend",
+  "phaseOrder": 13,
+  "topic": "Payment Processing System",
+  "sourceSlug": "stripe-payments",
+  "lang": "js",
+  "explanation": "الـ Idempotency Key بيمنع إن نفس العملية تتحسب مرتين لو الكلاينت عمل retry.\nالسيرفر بيخزّن نتيجة كل key، و أي طلب جديد بنفس الـ key بيرجع نفس النتيجة بدل ما يعمل charge جديد.\nStripe بتستخدم نفس الفكرة: نفس الـ key بيرجع نفس الـ response.",
+  "code": "// نفس الطلب بيوصل مرتين لأن الشبكة عملت retry، و لازم مايتحسبش مرتين\nconst processed = new Map()\n\nfunction charge(idempotencyKey, amount) {\n  if (processed.has(idempotencyKey)) {\n    return { ...processed.get(idempotencyKey), replayed: true }\n  }\n  const result = { id: 'ch_' + (processed.size + 1), amount, replayed: false }\n  processed.set(idempotencyKey, result)\n  return result\n}\n\nconsole.log('first:', JSON.stringify(charge('order-42', 500)))\nconsole.log('retry:', JSON.stringify(charge('order-42', 500)))\nconsole.log('other:', JSON.stringify(charge('order-43', 900)))\nconsole.log('charges recorded:', processed.size)",
+  "expected": "first: {\"id\":\"ch_1\",\"amount\":500,\"replayed\":false}\nretry: {\"id\":\"ch_1\",\"amount\":500,\"replayed\":true}\nother: {\"id\":\"ch_2\",\"amount\":900,\"replayed\":false}\ncharges recorded: 2\n",
+  "exercise": "خلّي نفس الـ key بمبلغ مختلف و شوف إيه اللي المفروض يحصل (رفض بخطأ، مش charge تاني).",
+  "passCheck": [
+   "الطلب التاني بيرجع replayed: true و بنفس id",
+   "عدد الـ charges المسجّلة 2 مش 3",
+   "الطلب بـ key جديد بيعمل charge جديد"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/13/1/6",
+  "trackSlug": "backend",
+  "phaseOrder": 13,
+  "topic": "Inventory Management System",
+  "sourceSlug": "odoo-18-inventory",
+  "lang": "sql",
+  "explanation": "المخزون بيتحجز بـ conditional update واحد، مش read ثم write.\nالشرط `on_hand - reserved >= 3` جوه الـ update معناه: احجز بس لو المتاح فعلاً يكفي، و لو ماكفاش الـ update بيمس 0 صفوف.\nكده مفيش حالة إن اتنين طلبوا نفس آخر قطعة في نفس اللحظة و الاتنين نجحوا.",
+  "code": "create table stock (sku text primary key, on_hand int not null, reserved int not null default 0);\ninsert into stock values ('A-1', 5, 0), ('B-2', 1, 0);\n\n-- محاولة حجز 3 من A-1، و المتاح 5\nupdate stock set reserved = reserved + 3\nwhere sku = 'A-1' and on_hand - reserved >= 3\nreturning sku, reserved;\n\n-- محاولة حجز 5 من B-2، و المتاح 1 بس\nupdate stock set reserved = reserved + 5\nwhere sku = 'B-2' and on_hand - reserved >= 5\nreturning sku, reserved;\n\nselect sku, on_hand, reserved, on_hand - reserved as available\nfrom stock order by sku;",
+  "expected": "sku | reserved\n----+---------\nA-1 | 3\n\n(0 rows)\n\nsku | on_hand | reserved | available\n----+---------+----------+----------\nA-1 | 5       | 3        | 2\nB-2 | 1       | 0        | 1",
+  "exercise": "زوّد عمود `damaged` و اطرحه من المتاح جوه نفس الشرط.",
+  "passCheck": [
+   "أول update بيرجع صف A-1 بـ reserved = 3",
+   "تاني update مش بيرجع أي صف",
+   "الجدول في الآخر: A-1 متاح 2 و B-2 متاح 1"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/14/0/0",
   "trackSlug": "backend",
   "phaseOrder": 14,
@@ -31314,6 +31354,127 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "web/10/0/0",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Core Web Vitals",
+  "sourceSlug": "web-vitals",
+  "lang": "browser",
+  "explanation": "كل مقياس من الـ Core Web Vitals بييجي من نوع entry مختلف في PerformanceObserver، و ده اللي بيحدد تقدر تقيسه ولا لأ.\nالـ paint timeline بيوري first-paint و first-contentful-paint، و LCP مبني عليها و بيضيف حجم العنصر.",
+  "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<div style=\"width:600px;height:200px;background:#ccc\">Big</div>\n<p>text</p>\n<script>\nconst types = PerformanceObserver.supportedEntryTypes\nconsole.log('lcp', types.includes('largest-contentful-paint'))\nconsole.log('layout-shift', types.includes('layout-shift'))\nconsole.log('event', types.includes('event'))\nconst paint = performance.getEntriesByType('paint')\nconsole.log('paint', paint.map((e) => e.name).join(','))\n</script></body></html>",
+  "exercise": "ضيف سطر بيطبع عدد الأنواع اللي المتصفح بيدعمها من types.length و شوف الرقم.",
+  "passCheck": [
+   "الأربع سطور لسه زي ما هما",
+   "الـ paint لسه فيه first-paint و first-contentful-paint"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "lcp true\nlayout-shift true\nevent true\npaint \n"
+ },
+ {
+  "key": "web/10/0/1",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Largest Contentful Paint",
+  "sourceSlug": "web-lcp",
+  "lang": "browser",
+  "explanation": "الـ LCP بيقيس وقت ظهور أكبر عنصر في الشاشة، و التقييم بيتم على عتبة 2500ms.\nالقيمة نفسها بتتغيّر مع سرعة الجهاز، فاللي بيتسجل و بيتقارن هو حجم العنصر و حكم العتبة مش الميلي ثانية.",
+  "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<div style=\"width:600px;height:200px;background:#ccc\">Big</div>\n<p>text</p>\n<script>\nconst lcp = []\nnew PerformanceObserver((l) => {\n  for (const e of l.getEntries()) {\n    const t = e.startTime\n    lcp.push({ tag: e.element.tagName, size: Math.round(e.size), t })\n  }\n}).observe({ type: 'largest-contentful-paint', buffered: true })\nsetTimeout(() => {\n  const last = lcp[lcp.length - 1]\n  if (!last) { console.log('no entry'); return }\n  console.log('largest', last.tag, last.size)\n  console.log('verdict', last.t <= 2500 ? 'good' : 'slow')\n}, 60)\n</script></body></html>",
+  "exercise": "كبّر الـ div لـ 900px عرض و شوف حجم الـ entry اتغيّر ولا لأ.",
+  "passCheck": [
+   "الـ largest فضل DIV",
+   "الـ verdict فضل good"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "largest P 459\nverdict good\n"
+ },
+ {
+  "key": "web/10/0/10",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Service Workers",
+  "sourceSlug": "mdn-sw",
+  "lang": "browser",
+  "explanation": "الـ service worker محتاج origin حقيقي، عشان كده بيشتغل على http من 127.0.0.1 مش على about:blank.\nالـ scope بيطلع من مكان الملف، و بنسجل الـ pathname بس لأن البورت بيتغيّر كل تشغيل.",
+  "code": "<!doctype html>\n<html><body>\n<script>\nnavigator.serviceWorker.register('/sw.js').then((reg) => {\n  console.log('scope path', new URL(reg.scope).pathname)\n  return navigator.serviceWorker.ready\n}).then((reg) => {\n  console.log('ready', reg.active ? 'active' : 'none')\n}).catch((e) => console.log('err', e.name))\n</script></body></html>",
+  "browserWaitMs": 1200,
+  "browserFiles": {
+   "/sw.js": "self.addEventListener('install', () => self.skipWaiting())\nself.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))\n"
+  },
+  "exercise": "غيّر مسار التسجيل لـ /sw.js?v=2 و اتأكد إن الـ scope لسه /.",
+  "passCheck": [
+   "الـ scope path لسه /",
+   "الـ ready لسه active"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "scope path /\nready active\n"
+ },
+ {
+  "key": "web/10/0/15",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Memory Usage",
+  "sourceSlug": "next-memory",
+  "lang": "browser",
+  "explanation": "الـ performance.memory مش في المعيار، لكنه موجود في Chromium و بيدي حجم الـ heap و الحد الأقصى.\nالحد بيتحدد بحسب الجهاز، فالمقارنة المفيدة هي هل الـ heap قريب من الحد ولا لأ.",
+  "code": "<!doctype html>\n<html><body>\n<script>\nconst m = performance.memory\nconsole.log('api', typeof m)\nconsole.log('has limit', m ? m.jsHeapSizeLimit > 0 : false)\nconst ratio = m ? m.usedJSHeapSize / m.jsHeapSizeLimit : 1\nconsole.log('under limit', ratio < 1)\n</script></body></html>",
+  "exercise": "اطبع Math.round(m.usedJSHeapSize / 1048576) و شوف الرقم بيتغيّر بين تشغيلين ولا لأ.",
+  "passCheck": [
+   "السطرين الأولانيين زي ما هما",
+   "الـ under limit لسه true"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "api object\nhas limit true\nunder limit true\n"
+ },
+ {
+  "key": "web/10/0/2",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Cumulative Layout Shift",
+  "sourceSlug": "web-cls",
+  "lang": "browser",
+  "explanation": "الـ CLS بيجمع إزاحات التخطيط اللي بتحصل من غير تفاعل المستخدم، فمحتاج وقت يقيس فيه.\nالحكم على 0.1، و اللي بيتسجل هو الحكم و إن فيه إزاحة اتسجلت، مش الرقم الخام اللي بيتغيّر.",
+  "code": "<!doctype html>\n<html><head><style>\nbody{margin:0;font:16px sans-serif}\n#banner{height:0}\n</style></head><body>\n<div id=\"banner\"></div>\n<div id=\"content\" style=\"height:400px;background:#ddd\">content</div>\n<script>\nconst shifts = []\nnew PerformanceObserver((l) => {\n  for (const e of l.getEntries()) if (!e.hadRecentInput) shifts.push(e.value)\n}).observe({ type: 'layout-shift', buffered: true })\nsetTimeout(() => {\n  const b = document.getElementById('banner')\n  b.style.height = '120px'\n  b.textContent = 'banner'\n}, 50)\nsetTimeout(() => {\n  const cls = shifts.reduce((a, v) => a + v, 0)\n  console.log('shift seen', shifts.length > 0)\n  console.log('cls verdict:', cls < 0.1 ? 'good' : 'poor')\n}, 900)\n</script></body></html>",
+  "browserWaitMs": 1000,
+  "exercise": "غيّر ارتفاع الـ banner لـ 300px و شوف الـ verdict بيتغيّر ولا لأ.",
+  "passCheck": [
+   "الـ shift seen لسه true",
+   "الـ verdict اتحسب من مجموع الإزاحات"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "shift seen true\ncls verdict: good\n"
+ },
+ {
+  "key": "web/10/0/3",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Interaction to Next Paint",
+  "sourceSlug": "web-inp",
+  "lang": "browser",
+  "explanation": "الـ INP بيقيس أبطأ تفاعل، و التفاعل لازم يكون input حقيقي عشان الـ event timing يتسجل.\nالحكم على 200ms، و اللي بيتسجل هو إن فيه حدث اتقاس و حكمه، مش المدة الخام.",
+  "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<button id=\"btn\">Click</button>\n<div id=\"out\">waiting</div>\n<script>\nconst durations = []\nnew PerformanceObserver((l) => {\n  for (const e of l.getEntries()) durations.push(e.duration)\n}).observe({ type: 'event', durationThreshold: 16, buffered: true })\ndocument.getElementById('btn').addEventListener('click', () => {\n  let n = 0\n  for (let i = 0; i < 20000; i++) n += i\n  document.getElementById('out').textContent = 'clicked ' + (n > 0)\n})\nsetTimeout(() => {\n  const worst = durations.length ? Math.max(...durations) : 0\n  console.log('event seen', durations.length > 0)\n  console.log('inp verdict:', worst <= 200 ? 'good' : 'poor')\n}, 800)\n</script></body></html>",
+  "browserWaitMs": 900,
+  "browserInput": "selector:#btn",
+  "exercise": "شيل الـ loop من الـ handler و شوف هل الـ event seen بيتغيّر.",
+  "passCheck": [
+   "الـ event seen لسه true",
+   "الـ verdict اتحسب من أطول مدة"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "event seen true\ninp verdict: good\n"
+ },
+ {
   "key": "web/10/0/6",
   "trackSlug": "web",
   "phaseOrder": 10,
@@ -31407,6 +31568,66 @@
   "estMinutes": 15,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/12/0/10",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "OpenTelemetry",
+  "sourceSlug": "next-opentel",
+  "lang": "js",
+  "explanation": "الـ trace context بيتبعت بين الخدمات في هيدر traceparent اللي جواه version و traceId و spanId و flags.\nالخدمة اللي بعدها بتقرا نفس الـ traceId و تكمّل عليه، فالتتبع بيبقى مترابط من غير ما تربط الخدمات ببعض.",
+  "code": "import { createServer } from 'node:http'\n\nconst traceparent = '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01'\nconst [version, traceId, spanId, flags] = traceparent.split('-')\nconst server = createServer((req, res) => {\n  const parts = (req.headers.traceparent || '').split('-')\n  const info = { trace: parts[1], parent: parts[2], sampled: parts[3] === '01' }\n  res.end(JSON.stringify(info))\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst { port } = server.address()\nconst res = await fetch('http://127.0.0.1:' + port + '/', {\n  headers: { traceparent }\n})\nconst body = await res.json()\nconsole.log(version, traceId.length, spanId.length, flags)\nconsole.log(body.trace === traceId, body.parent === spanId, body.sampled)\nserver.close()",
+  "exercise": "غيّر الـ flags لـ 00 و اتأكد إن الـ sampled بقى false.",
+  "passCheck": [
+   "السطر الأول لسه 00 32 16 01",
+   "الـ sampled بقى false"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "00 32 16 01\ntrue true true\n"
+ },
+ {
+  "key": "web/12/0/11",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "CDN Caching",
+  "sourceSlug": "next-cdn",
+  "lang": "browser",
+  "explanation": "الـ CDN بيعتمد على هيدر Cache-Control اللي جاي من الـ origin، فلو الـ origin قال no-store مفيش حاجة هتتخزن على الحافة.\nقيم زي s-maxage و stale-while-revalidate هي اللي بتحدد مدة التخزين و إعادة التحقق.",
+  "code": "<!doctype html>\n<html><body>\n<script>\nconst policy = \"public, s-maxage=60, stale-while-revalidate=300\"\nconst parts = {}\nfor (const p of policy.split(\",\")) {\n  const [k, v] = p.trim().split(\"=\")\n  parts[k] = v === undefined ? true : v\n}\nfetch(\"/data.json\").then((r) => {\n  const cc = r.headers.get(\"cache-control\")\n  return r.json().then((d) => {\n    console.log(\"origin cache-control\", cc)\n    console.log(\"body\", d.edge)\n    console.log(\"s-maxage\", parts[\"s-maxage\"])\n    console.log(\"swr\", parts[\"stale-while-revalidate\"])\n  })\n}).catch((e) => console.log(\"err\", e.name))\n</script></body></html>",
+  "exercise": "غيّر الـ s-maxage لـ 600 و شوف السطر التاني.",
+  "passCheck": [
+   "سطر s-maxage بقى 600",
+   "سطر الـ origin cache-control ما اتغيّرش"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "browserFiles": {
+   "/data.json": "{\"edge\":\"ok\"}"
+  },
+  "expected": "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300\n"
+ },
+ {
+  "key": "web/12/0/3",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Environment Variables",
+  "sourceSlug": "next-env",
+  "lang": "js",
+  "explanation": "المتغيرات بتتقرا من process.env، و في Next.js اللي بيبدأ بـ NEXT_PUBLIC_ بس هو اللي بيتحط في كود الـ client.\nالقيمة بتتقرا وقت التشغيل، فالمتغير الغايب بيرجع undefined و مش بيرمي خطأ.",
+  "code": "process.env.APP_NAME = 'masar'\nprocess.env.NEXT_PUBLIC_API = 'https://api.example.com'\nconsole.log(process.env.APP_NAME)\nconsole.log(process.env.NEXT_PUBLIC_API)\nconsole.log(process.env.MISSING === undefined)\nconst pub = Object.keys(process.env).filter((k) => k.startsWith('NEXT_PUBLIC_'))\nconsole.log(pub.length)",
+  "exercise": "ضيف متغير NEXT_PUBLIC_TIMEOUT و اتأكد إن العدد بقى 2.",
+  "passCheck": [
+   "العدد بقى 2",
+   "السطور التلاتة الأولى ما اتغيّرتش"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "expected": "masar\nhttps://api.example.com\ntrue\n1\n"
  },
  {
   "key": "web/12/0/6",

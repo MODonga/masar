@@ -7620,6 +7620,187 @@
    "status": "published",
    "checkedAt": "2026-12-09",
    "expected": "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"}\n"
+  },
+  {
+   "key": "web/10/0/0",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Core Web Vitals",
+   "sourceSlug": "web-vitals",
+   "lang": "browser",
+   "explanation": "كل مقياس من الـ Core Web Vitals بييجي من نوع entry مختلف في PerformanceObserver، و ده اللي بيحدد تقدر تقيسه ولا لأ.\nالـ paint timeline بيوري first-paint و first-contentful-paint، و LCP مبني عليها و بيضيف حجم العنصر.",
+   "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<div style=\"width:600px;height:200px;background:#ccc\">Big</div>\n<p>text</p>\n<script>\nconst types = PerformanceObserver.supportedEntryTypes\nconsole.log('lcp', types.includes('largest-contentful-paint'))\nconsole.log('layout-shift', types.includes('layout-shift'))\nconsole.log('event', types.includes('event'))\nconst paint = performance.getEntriesByType('paint')\nconsole.log('paint', paint.map((e) => e.name).join(','))\n</script></body></html>",
+   "exercise": "ضيف سطر بيطبع عدد الأنواع اللي المتصفح بيدعمها من types.length و شوف الرقم.",
+   "passCheck": [
+    "الأربع سطور لسه زي ما هما",
+    "الـ paint لسه فيه first-paint و first-contentful-paint"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "lcp true\nlayout-shift true\nevent true\npaint \n"
+  },
+  {
+   "key": "web/10/0/1",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Largest Contentful Paint",
+   "sourceSlug": "web-lcp",
+   "lang": "browser",
+   "explanation": "الـ LCP بيقيس وقت ظهور أكبر عنصر في الشاشة، و التقييم بيتم على عتبة 2500ms.\nالقيمة نفسها بتتغيّر مع سرعة الجهاز، فاللي بيتسجل و بيتقارن هو حجم العنصر و حكم العتبة مش الميلي ثانية.",
+   "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<div style=\"width:600px;height:200px;background:#ccc\">Big</div>\n<p>text</p>\n<script>\nconst lcp = []\nnew PerformanceObserver((l) => {\n  for (const e of l.getEntries()) {\n    const t = e.startTime\n    lcp.push({ tag: e.element.tagName, size: Math.round(e.size), t })\n  }\n}).observe({ type: 'largest-contentful-paint', buffered: true })\nsetTimeout(() => {\n  const last = lcp[lcp.length - 1]\n  if (!last) { console.log('no entry'); return }\n  console.log('largest', last.tag, last.size)\n  console.log('verdict', last.t <= 2500 ? 'good' : 'slow')\n}, 60)\n</script></body></html>",
+   "exercise": "كبّر الـ div لـ 900px عرض و شوف حجم الـ entry اتغيّر ولا لأ.",
+   "passCheck": [
+    "الـ largest فضل DIV",
+    "الـ verdict فضل good"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "largest P 459\nverdict good\n"
+  },
+  {
+   "key": "web/10/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Memory Usage",
+   "sourceSlug": "next-memory",
+   "lang": "browser",
+   "explanation": "الـ performance.memory مش في المعيار، لكنه موجود في Chromium و بيدي حجم الـ heap و الحد الأقصى.\nالحد بيتحدد بحسب الجهاز، فالمقارنة المفيدة هي هل الـ heap قريب من الحد ولا لأ.",
+   "code": "<!doctype html>\n<html><body>\n<script>\nconst m = performance.memory\nconsole.log('api', typeof m)\nconsole.log('has limit', m ? m.jsHeapSizeLimit > 0 : false)\nconst ratio = m ? m.usedJSHeapSize / m.jsHeapSizeLimit : 1\nconsole.log('under limit', ratio < 1)\n</script></body></html>",
+   "exercise": "اطبع Math.round(m.usedJSHeapSize / 1048576) و شوف الرقم بيتغيّر بين تشغيلين ولا لأ.",
+   "passCheck": [
+    "السطرين الأولانيين زي ما هما",
+    "الـ under limit لسه true"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "api object\nhas limit true\nunder limit true\n"
+  },
+  {
+   "key": "web/12/0/3",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "Environment Variables",
+   "sourceSlug": "next-env",
+   "lang": "js",
+   "explanation": "المتغيرات بتتقرا من process.env، و في Next.js اللي بيبدأ بـ NEXT_PUBLIC_ بس هو اللي بيتحط في كود الـ client.\nالقيمة بتتقرا وقت التشغيل، فالمتغير الغايب بيرجع undefined و مش بيرمي خطأ.",
+   "code": "process.env.APP_NAME = 'masar'\nprocess.env.NEXT_PUBLIC_API = 'https://api.example.com'\nconsole.log(process.env.APP_NAME)\nconsole.log(process.env.NEXT_PUBLIC_API)\nconsole.log(process.env.MISSING === undefined)\nconst pub = Object.keys(process.env).filter((k) => k.startsWith('NEXT_PUBLIC_'))\nconsole.log(pub.length)",
+   "exercise": "ضيف متغير NEXT_PUBLIC_TIMEOUT و اتأكد إن العدد بقى 2.",
+   "passCheck": [
+    "العدد بقى 2",
+    "السطور التلاتة الأولى ما اتغيّرتش"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "masar\nhttps://api.example.com\ntrue\n1\n"
+  },
+  {
+   "key": "web/12/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "OpenTelemetry",
+   "sourceSlug": "next-opentel",
+   "lang": "js",
+   "explanation": "الـ trace context بيتبعت بين الخدمات في هيدر traceparent اللي جواه version و traceId و spanId و flags.\nالخدمة اللي بعدها بتقرا نفس الـ traceId و تكمّل عليه، فالتتبع بيبقى مترابط من غير ما تربط الخدمات ببعض.",
+   "code": "import { createServer } from 'node:http'\n\nconst traceparent = '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01'\nconst [version, traceId, spanId, flags] = traceparent.split('-')\nconst server = createServer((req, res) => {\n  const parts = (req.headers.traceparent || '').split('-')\n  const info = { trace: parts[1], parent: parts[2], sampled: parts[3] === '01' }\n  res.end(JSON.stringify(info))\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst { port } = server.address()\nconst res = await fetch('http://127.0.0.1:' + port + '/', {\n  headers: { traceparent }\n})\nconst body = await res.json()\nconsole.log(version, traceId.length, spanId.length, flags)\nconsole.log(body.trace === traceId, body.parent === spanId, body.sampled)\nserver.close()",
+   "exercise": "غيّر الـ flags لـ 00 و اتأكد إن الـ sampled بقى false.",
+   "passCheck": [
+    "السطر الأول لسه 00 32 16 01",
+    "الـ sampled بقى false"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "00 32 16 01\ntrue true true\n"
+  },
+  {
+   "key": "web/10/0/2",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Cumulative Layout Shift",
+   "sourceSlug": "web-cls",
+   "lang": "browser",
+   "explanation": "الـ CLS بيجمع إزاحات التخطيط اللي بتحصل من غير تفاعل المستخدم، فمحتاج وقت يقيس فيه.\nالحكم على 0.1، و اللي بيتسجل هو الحكم و إن فيه إزاحة اتسجلت، مش الرقم الخام اللي بيتغيّر.",
+   "code": "<!doctype html>\n<html><head><style>\nbody{margin:0;font:16px sans-serif}\n#banner{height:0}\n</style></head><body>\n<div id=\"banner\"></div>\n<div id=\"content\" style=\"height:400px;background:#ddd\">content</div>\n<script>\nconst shifts = []\nnew PerformanceObserver((l) => {\n  for (const e of l.getEntries()) if (!e.hadRecentInput) shifts.push(e.value)\n}).observe({ type: 'layout-shift', buffered: true })\nsetTimeout(() => {\n  const b = document.getElementById('banner')\n  b.style.height = '120px'\n  b.textContent = 'banner'\n}, 50)\nsetTimeout(() => {\n  const cls = shifts.reduce((a, v) => a + v, 0)\n  console.log('shift seen', shifts.length > 0)\n  console.log('cls verdict:', cls < 0.1 ? 'good' : 'poor')\n}, 900)\n</script></body></html>",
+   "browserWaitMs": 1000,
+   "exercise": "غيّر ارتفاع الـ banner لـ 300px و شوف الـ verdict بيتغيّر ولا لأ.",
+   "passCheck": [
+    "الـ shift seen لسه true",
+    "الـ verdict اتحسب من مجموع الإزاحات"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "shift seen true\ncls verdict: good\n"
+  },
+  {
+   "key": "web/10/0/3",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Interaction to Next Paint",
+   "sourceSlug": "web-inp",
+   "lang": "browser",
+   "explanation": "الـ INP بيقيس أبطأ تفاعل، و التفاعل لازم يكون input حقيقي عشان الـ event timing يتسجل.\nالحكم على 200ms، و اللي بيتسجل هو إن فيه حدث اتقاس و حكمه، مش المدة الخام.",
+   "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<button id=\"btn\">Click</button>\n<div id=\"out\">waiting</div>\n<script>\nconst durations = []\nnew PerformanceObserver((l) => {\n  for (const e of l.getEntries()) durations.push(e.duration)\n}).observe({ type: 'event', durationThreshold: 16, buffered: true })\ndocument.getElementById('btn').addEventListener('click', () => {\n  let n = 0\n  for (let i = 0; i < 20000; i++) n += i\n  document.getElementById('out').textContent = 'clicked ' + (n > 0)\n})\nsetTimeout(() => {\n  const worst = durations.length ? Math.max(...durations) : 0\n  console.log('event seen', durations.length > 0)\n  console.log('inp verdict:', worst <= 200 ? 'good' : 'poor')\n}, 800)\n</script></body></html>",
+   "browserWaitMs": 900,
+   "browserInput": "selector:#btn",
+   "exercise": "شيل الـ loop من الـ handler و شوف هل الـ event seen بيتغيّر.",
+   "passCheck": [
+    "الـ event seen لسه true",
+    "الـ verdict اتحسب من أطول مدة"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "event seen true\ninp verdict: good\n"
+  },
+  {
+   "key": "web/10/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Service Workers",
+   "sourceSlug": "mdn-sw",
+   "lang": "browser",
+   "explanation": "الـ service worker محتاج origin حقيقي، عشان كده بيشتغل على http من 127.0.0.1 مش على about:blank.\nالـ scope بيطلع من مكان الملف، و بنسجل الـ pathname بس لأن البورت بيتغيّر كل تشغيل.",
+   "code": "<!doctype html>\n<html><body>\n<script>\nnavigator.serviceWorker.register('/sw.js').then((reg) => {\n  console.log('scope path', new URL(reg.scope).pathname)\n  return navigator.serviceWorker.ready\n}).then((reg) => {\n  console.log('ready', reg.active ? 'active' : 'none')\n}).catch((e) => console.log('err', e.name))\n</script></body></html>",
+   "browserWaitMs": 1200,
+   "browserFiles": {
+    "/sw.js": "self.addEventListener('install', () => self.skipWaiting())\nself.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))\n"
+   },
+   "exercise": "غيّر مسار التسجيل لـ /sw.js?v=2 و اتأكد إن الـ scope لسه /.",
+   "passCheck": [
+    "الـ scope path لسه /",
+    "الـ ready لسه active"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "scope path /\nready active\n"
+  },
+  {
+   "key": "web/12/0/11",
+   "trackSlug": "web",
+   "phaseOrder": 12,
+   "topic": "CDN Caching",
+   "sourceSlug": "next-cdn",
+   "lang": "browser",
+   "explanation": "الـ CDN بيعتمد على هيدر Cache-Control اللي جاي من الـ origin، فلو الـ origin قال no-store مفيش حاجة هتتخزن على الحافة.\nقيم زي s-maxage و stale-while-revalidate هي اللي بتحدد مدة التخزين و إعادة التحقق.",
+   "code": "<!doctype html>\n<html><body>\n<script>\nconst policy = \"public, s-maxage=60, stale-while-revalidate=300\"\nconst parts = {}\nfor (const p of policy.split(\",\")) {\n  const [k, v] = p.trim().split(\"=\")\n  parts[k] = v === undefined ? true : v\n}\nfetch(\"/data.json\").then((r) => {\n  const cc = r.headers.get(\"cache-control\")\n  return r.json().then((d) => {\n    console.log(\"origin cache-control\", cc)\n    console.log(\"body\", d.edge)\n    console.log(\"s-maxage\", parts[\"s-maxage\"])\n    console.log(\"swr\", parts[\"stale-while-revalidate\"])\n  })\n}).catch((e) => console.log(\"err\", e.name))\n</script></body></html>",
+   "exercise": "غيّر الـ s-maxage لـ 600 و شوف السطر التاني.",
+   "passCheck": [
+    "سطر s-maxage بقى 600",
+    "سطر الـ origin cache-control ما اتغيّرش"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "browserFiles": {
+    "/data.json": "{\"edge\":\"ok\"}"
+   },
+   "expected": "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300\n"
   }
  ],
  "questions": [
@@ -7660,12 +7841,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "number string null undefined",
-    "number string object object",
-    "int string object undefined",
-    "number string object undefined"
+    "number string object undefined (سطر زيادة)",
+    "number string object undefined",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7705,12 +7886,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "2\n4",
-    "1\n2\n3\n4\n5",
+    "1",
+    "1\n3\n5",
     "1\n3",
-    "1\n3\n5"
+    "1\n3\n5 (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7750,12 +7931,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "1 3",
-    "NaN 3",
-    "11 12",
-    "11 3"
+    "11 3 (سطر زيادة)",
+    "11 3",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7795,12 +7976,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "1",
-    "2",
-    "0",
-    "3"
+    "3 (سطر زيادة)",
+    "3",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7840,12 +8021,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "Masar v2",
-    "Masar v21",
-    "${name} v3",
-    "Masar v3"
+    "Masar v3 (سطر زيادة)",
+    "Masar v3",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7885,12 +8066,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "1 2 7 8",
-    "1 { c: 2 } 7 9",
-    "1 2 8 9",
-    "1 2 7 9"
+    "1 2 7 9 (سطر زيادة)",
+    "1 2 7 9",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7930,12 +8111,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "[ 1, 2 ] 4",
-    "[ 1, 2, 3 ] 3",
-    "[ [ 1, 2 ], 3 ] 4",
-    "[ 1, 2, 3 ] 4"
+    "[ 1, 2, 3 ] 4 (سطر زيادة)",
+    "[ 1, 2, 3 ] 4",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -7975,12 +8156,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "3 [ 1, 2, 4 ] 2",
-    "4 [ 1, 2 ] 3",
-    "4 [ 3, 1 ] 2",
-    "4 [ 1, 2 ] 2"
+    "4 [ 1, 2 ] 2 (سطر زيادة)",
+    "4 [ 1, 2 ] 2",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8020,12 +8201,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "[ 2, 4, 6 ] [ 1, 2, 3 ]",
-    "[ 1, 2, 3 ] [ 2, 3 ]",
-    "[ 2, 4 ] [ 2, 3 ]",
-    "[ 2, 4, 6 ] [ 2, 3 ]"
+    "[ 2, 4, 6 ] [ 2, 3 ] (سطر زيادة)",
+    "[ 2, 4, 6 ] [ 2, 3 ]",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8065,12 +8246,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "10 [ [ 1 ], [ 2 ] ]",
-    "24 [ 1, 2 ]",
-    "4 [ 1, 2 ]",
-    "10 [ 1, 2 ]"
+    "10 [ 1, 2 ] (سطر زيادة)",
+    "10 [ 1, 2 ]",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8110,12 +8291,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "a a",
-    "a undefined",
-    "b b",
-    "a b"
+    "a b (سطر زيادة)",
+    "a b",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8155,12 +8336,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "Cairo null undefined",
-    "Cairo undefined 0",
-    "Cairo TypeError undefined",
-    "Cairo undefined undefined"
+    "Cairo undefined undefined (سطر زيادة)",
+    "Cairo undefined undefined",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8200,12 +8381,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "5 5 5 false",
-    "0 5 0 false",
-    "0 5 5 x",
-    "0 5 5 false"
+    "0 5 5 false (سطر زيادة)",
+    "0 5 5 false",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8245,12 +8426,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "[ 'a', 'b' ] true [ [ 'b', 2 ] ]",
-    "[ 'b' ] true [ [ 'b', 2 ] ]",
-    "[ 'b' ] false [ 'b', 2 ]",
-    "[ 'b' ] false [ [ 'b', 2 ] ]"
+    "[ 'b' ] false [ [ 'b', 2 ] ] (سطر زيادة)",
+    "[ 'b' ] false [ [ 'b', 2 ] ]",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8290,12 +8471,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "hi x",
-    "hi undefined!",
-    "B hi x!",
-    "hi x!"
+    "hi x! (سطر زيادة)",
+    "hi x!",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8335,12 +8516,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "1 true true",
-    "undefined false true",
-    "1 false false",
-    "1 false true"
+    "1 false true (سطر زيادة)",
+    "1 false true",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8380,12 +8561,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "2 5 4",
-    "3 5 3",
-    "2 undefined 3",
-    "2 5 3"
+    "2 5 3 (سطر زيادة)",
+    "2 5 3",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8425,12 +8606,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "[ 1, 2, 3 ] { value: 1, done: false }",
-    "[ 1, 2 ] { value: 1, done: true }",
-    "[ 1, 2 ] 1",
-    "[ 1, 2 ] { value: 1, done: false }"
+    "[ 1, 2 ] { value: 1, done: false } (سطر زيادة)",
+    "[ 1, 2 ] { value: 1, done: false }",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8470,12 +8651,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "sync\nv 2\nx",
-    "v 2\nx\nsync",
-    "x\nsync\nv 2",
-    "sync\nx\nv 2"
+    "sync",
+    "sync\nx\nv 2",
+    "sync\nx",
+    "sync\nx\nv 2 (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8515,12 +8696,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "b a",
-    "a",
-    "undefined undefined",
-    "a b"
+    "a b (سطر زيادة)",
+    "a b",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8560,12 +8741,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "1\n2\n3\n4",
-    "1\n4\n2\n3",
-    "1\n3\n4\n2",
-    "1\n4\n3\n2"
+    "1",
+    "1\n4\n3\n2",
+    "1\n4",
+    "1\n4\n3\n2 (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8605,12 +8786,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "SyntaxError\ndone",
-    "done\nok",
-    "SyntaxError",
-    "done\nSyntaxError"
+    "done",
+    "done\nSyntaxError",
+    "done\nSyntaxError (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8650,12 +8831,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "{\"a\":1,\"b\":[1,2],\"c\":null} 2",
-    "{\"a\":1,\"b\":[1,2]} 1",
-    "{a:1,b:[1,2]} 2",
-    "{\"a\":1,\"b\":[1,2]} 2"
+    "{\"a\":1,\"b\":[1,2]} 2 (سطر زيادة)",
+    "{\"a\":1,\"b\":[1,2]} 2",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8695,12 +8876,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "2026 12 true a#b#",
-    "2026 06 false a#b#",
-    "2026 06 true a#b22",
-    "2026 06 true a#b#"
+    "2026 06 true a#b# (سطر زيادة)",
+    "2026 06 true a#b#",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8740,12 +8921,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "2026-12-06T13:30:00.000Z 0 12",
-    "2026-12-06T13:30:00.000Z 1 11",
-    "2026-11-06T13:30:00.000Z 0 11",
-    "2026-12-06T13:30:00.000Z 0 11"
+    "2026-12-06T13:30:00.000Z 0 11 (سطر زيادة)",
+    "2026-12-06T13:30:00.000Z 0 11",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8785,12 +8966,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "$1234.5 Dec 6, 2026",
-    "$1,234.50 6/12/2026",
-    "1,234.50$ Dec 6, 2026",
-    "$1,234.50 Dec 6, 2026"
+    "$1,234.50 Dec 6, 2026 (سطر زيادة)",
+    "$1,234.50 Dec 6, 2026",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8830,12 +9011,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "201 false application/json\ntrue",
-    "200 true application/json\ntrue",
-    "201 true application/json\nundefined",
-    "201 true application/json\ntrue"
+    "201 true application/json",
+    "201 true application/json\ntrue",
+    "201 true application/json\ntrue (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8875,12 +9056,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "/learn 7 https://masar.dev/learn?id=7&tab=a#top",
-    "/learn?id=7 7 https://masar.dev/learn?id=7&tab=b#top",
-    "/learn 7 https://masar.dev/learn?id=7&tab=b",
-    "/learn 7 https://masar.dev/learn?id=7&tab=b#top"
+    "/learn 7 https://masar.dev/learn?id=7&tab=b#top (سطر زيادة)",
+    "/learn 7 https://masar.dev/learn?id=7&tab=b#top",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8920,12 +9101,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "false\ntrue AbortError",
-    "false\naborted\ntrue Error",
-    "true\naborted\ntrue AbortError",
-    "false\naborted\ntrue AbortError"
+    "false",
+    "false\naborted\ntrue AbortError",
+    "false\naborted",
+    "false\naborted\ntrue AbortError (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9235,12 +9416,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "21 4.48",
-    "1.00 4.48",
-    "21.00 4.50",
-    "21.00\n4.48"
+    "21.00",
+    "21.00\n4.48",
+    "21.00\n4.48 (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10270,12 +10451,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "[ '1' ] x [ 'a', 'b' ]",
-    "[ '1', '2' ] x [ 'a', 'b' ]",
-    "[ '1', '2' ] undefined [ 'a', 'a', 'b' ]",
-    "[ '1', '2' ] x [ 'a', 'a', 'b' ]"
+    "[ '1', '2' ] x [ 'a', 'a', 'b' ] (سطر زيادة)",
+    "[ '1', '2' ] x [ 'a', 'a', 'b' ]",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12745,12 +12926,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "{color.base} color",
-    "#111111 {color.base}",
-    "#111111 color ",
-    "#111111 color"
+    "#111111 color (سطر زيادة)",
+    "#111111 color",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12790,12 +12971,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "3 8 2 rgb(3 8 2)",
-    "59 130 246 #3b82f6",
-    "59 130 246 rgb(59 130 246) ",
-    "59 130 246 rgb(59 130 246)"
+    "59 130 246 rgb(59 130 246) (سطر زيادة)",
+    "59 130 246 rgb(59 130 246)",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -12835,12 +13016,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "21.00 fail\n2.85 pass",
-    "4.50 pass\n2.85 fail",
     "21.00 pass",
-    "21.00 pass\n2.85 fail"
+    "21.00 pass\n2.85 fail",
+    "21.00 pass\n2.85 fail (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13195,12 +13376,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "city=Cairo",
-    "24",
-    "city=Cairo&age=24 ",
-    "city=Cairo&age=24"
+    "city=Cairo&age=24 (سطر زيادة)",
+    "city=Cairo&age=24",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13330,12 +13511,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "rgb(26,51,77)",
-    "hsl(210, 50%, 20%)",
-    "rgb(26, 51, 77, 1)",
-    "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)"
+    "rgb(26, 51, 77)",
+    "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)",
+    "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5) (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13376,11 +13557,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "rgb(10, 20, 30)",
-    "rgb(1, 2, 3)",
-    "rgb(0, 0, 0)",
-    "rgb(10, 20, 30)\nrgb(1, 2, 3)"
+    "rgb(10, 20, 30)\nrgb(1, 2, 3)",
+    "rgb(10, 20, 30)\nrgb(1, 2, 3) (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13420,12 +13601,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "16px 24px 700",
-    "20px 20px 700",
-    "20px 30px 400",
-    "20px 30px 700"
+    "20px 30px 700 (سطر زيادة)",
+    "20px 30px 700",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13465,12 +13646,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "12px 12px",
-    "0px 0px",
     "12px 0px",
-    "12px 0px\n0px 12px"
+    "12px 0px\n0px 12px",
+    "12px 0px\n0px 12px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13510,12 +13691,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "rgb(17, 17, 17)",
-    "rgb(0, 0, 0)",
     "rgb(255, 255, 255)",
-    "rgb(255, 255, 255)\nrgb(17, 17, 17)"
+    "rgb(255, 255, 255)\nrgb(17, 17, 17)",
+    "rgb(255, 255, 255)\nrgb(17, 17, 17) (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13555,12 +13736,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "Georgia, serif 18px",
-    "Inter 16px",
-    "sans-serif 18px",
-    "Inter, system-ui, sans-serif\nGeorgia, serif 18px"
+    "Inter, system-ui, sans-serif",
+    "Inter, system-ui, sans-serif\nGeorgia, serif 18px",
+    "Inter, system-ui, sans-serif\nGeorgia, serif 18px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13600,12 +13781,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "opacity 200ms cubic-bezier(0.4, 0, 0.2, 1)",
-    "transform 1s ease-out",
-    "opacity 0.2s ease-in",
-    "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)\ntransform 1s ease-out"
+    "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+    "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)\ntransform 1s ease-out",
+    "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)\ntransform 1s ease-out (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13645,12 +13826,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "16px 16px",
-    "0px 0px",
     "16px 0px",
-    "16px 0px\n0px 16px"
+    "16px 0px\n0px 16px",
+    "16px 0px\n0px 16px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13690,12 +13871,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "0px 1px 2px rgba(0, 0, 0, 0.3)",
-    "rgba(0, 0, 0, 0.5) 0px 1px 2px",
-    "none",
-    "rgba(0, 0, 0, 0.3) 0px 1px 2px\nrgba(0, 0, 0, 0.5) 0px 6px 16px"
+    "rgba(0, 0, 0, 0.3) 0px 1px 2px",
+    "rgba(0, 0, 0, 0.3) 0px 1px 2px\nrgba(0, 0, 0, 0.5) 0px 6px 16px",
+    "rgba(0, 0, 0, 0.3) 0px 1px 2px\nrgba(0, 0, 0, 0.5) 0px 6px 16px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13735,12 +13916,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "rgb(255, 0, 0)",
     "rgb(0, 0, 255) 4px",
-    "rgb(255, 0, 0) 4px",
-    "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)"
+    "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)",
+    "rgb(0, 0, 255) 4px\nrgb(255, 0, 0) (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13780,12 +13961,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "uppercase 0px",
-    "NEW 1px",
-    "italic underline",
-    "uppercase 1px\nitalic underline"
+    "uppercase 1px",
+    "uppercase 1px\nitalic underline",
+    "uppercase 1px\nitalic underline (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13826,11 +14007,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "(prefers-reduced-motion: reduce)",
-    ".anim transform 300ms",
-    "reduce none",
-    "(prefers-reduced-motion: reduce)\n.anim none"
+    "(prefers-reduced-motion: reduce)\n.anim none",
+    "(prefers-reduced-motion: reduce)\n.anim none (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13870,12 +14051,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "https://example.com/submit post",
-    "/submit post",
-    "https://example.com/cart post",
-    "https://example.com/submit post /submit"
+    "https://example.com/submit post /submit (سطر زيادة)",
+    "https://example.com/submit post /submit",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13916,11 +14097,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "0",
-    "1",
-    "2",
-    "0\n1\n1"
+    "0\n1\n1",
+    "0\n1",
+    "0\n1\n1 (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13961,11 +14142,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "fade 2",
-    "fade 3",
-    "0% 0",
-    "fade 2\n0% 0\n100% 1"
+    "fade 2\n0% 0\n100% 1",
+    "fade 2\n0% 0",
+    "fade 2\n0% 0\n100% 1 (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14005,12 +14186,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "8px 12px 2px 4px border-box ",
-    "8px 12px 2px 4px content-box",
-    "8px 12px 2px 4px",
-    "8px 12px 2px 4px border-box"
+    "8px 12px 2px 4px border-box (سطر زيادة)",
+    "8px 12px 2px 4px border-box",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14050,12 +14231,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "[\"close\",\"Save\",\"button\"]",
-    "[\"close\",\"Save\"]",
-    "1",
-    "[\"close\",\"Save\",\"\"]\n1"
+    "[\"close\",\"Save\",\"\"]",
+    "[\"close\",\"Save\",\"\"]\n1",
+    "[\"close\",\"Save\",\"\"]\n1 (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14096,11 +14277,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "16px 24px 16px",
-    "24px 24px 24px",
-    "1",
-    "16px 24px 16px\n2"
+    "16px 24px 16px\n2",
+    "16px 24px 16px\n2 (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14140,12 +14321,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "missing",
-    "(max-width: 768px)",
-    "covered missing",
-    "(max-width: 768px) | (max-width: 320px)\ncovered"
+    "(max-width: 768px) | (max-width: 320px)",
+    "(max-width: 768px) | (max-width: 320px)\ncovered",
+    "(max-width: 768px) | (max-width: 320px)\ncovered (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14185,12 +14366,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "1rem 1.5rem",
     "1rem 1.5rem 18px",
-    "18px",
-    "1rem 1.5rem 18px\n1rem 1.5rem"
+    "1rem 1.5rem 18px\n1rem 1.5rem",
+    "1rem 1.5rem 18px\n1rem 1.5rem (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14230,12 +14411,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "Inter block",
     "Inter swap",
-    "Inter",
-    "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")"
+    "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")",
+    "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\") (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14275,12 +14456,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    ".btn none",
-    "opacity 0.24s",
     "(prefers-reduced-motion: reduce)",
-    "(prefers-reduced-motion: reduce)\n.btn none\nopacity 0.12s"
+    "(prefers-reduced-motion: reduce)\n.btn none\nopacity 0.12s",
+    "(prefers-reduced-motion: reduce)\n.btn none",
+    "(prefers-reduced-motion: reduce)\n.btn none\nopacity 0.12s (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14321,11 +14502,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "none 3px",
-    "solid 3px",
-    "solid 3px 4px",
-    "none 3px\nsolid 3px 2px"
+    "none 3px\nsolid 3px 2px",
+    "none 3px\nsolid 3px 2px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14365,12 +14546,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "rtl 16px 0px",
-    "ltr 0px 16px",
-    "rtl 0px 0px",
-    "rtl 0px 16px"
+    "rtl 0px 16px (سطر زيادة)",
+    "rtl 0px 16px",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14411,11 +14592,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "opacity 0.12s ease-out",
-    "transform 0.3s cubic-bezier(0.2, 0, 0, 1)",
-    "opacity 0.4s linear",
-    "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)\nopacity 0.4s linear"
+    "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)\nopacity 0.4s linear",
+    "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)",
+    "opacity 0.12s ease-out\ntransform 0.24s cubic-bezier(0.2, 0, 0, 1)\nopacity 0.4s linear (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14455,12 +14636,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "from 0 | to 1",
     "0% 0 | 100% 1",
-    "translateY(8px)",
-    "0% 0 | 100% 1\ntranslateY(8px)"
+    "0% 0 | 100% 1\ntranslateY(8px)",
+    "0% 0 | 100% 1\ntranslateY(8px) (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14501,11 +14682,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "(prefers-color-scheme: dark)",
-    ":root rgb(18, 18, 18)",
-    "rgb(18, 18, 18)",
-    "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)\nrgb(255, 255, 255)"
+    "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)\nrgb(255, 255, 255)",
+    "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)",
+    "(prefers-color-scheme: dark)\n:root rgb(18, 18, 18)\nrgb(255, 255, 255) (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14545,12 +14726,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "3 1",
-    "3 3",
-    "2 1",
-    "3 2\nsm,icon"
+    "3 2",
+    "3 2\nsm,icon",
+    "3 2\nsm,icon (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14590,12 +14771,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "hero 960px",
-    "table 600px",
-    "card 100%",
-    "hero 960px, table 600px"
+    "hero 960px, table 600px (سطر زيادة)",
+    "hero 960px, table 600px",
+    "خطأ في الـ console",
+    null
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14636,11 +14817,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "1rem 1.5rem 18px",
-    "18px 32 48",
-    "1rem 1.5rem",
-    "1rem 1.5rem 18px\n18px 32 48"
+    "1rem 1.5rem 18px\n18px 32 48",
+    "1rem 1.5rem 18px\n18px 32 48 (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14680,12 +14861,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "block inline flex grid contents",
     "block inline flex grid none",
-    "block inline",
-    "block inline flex grid none\n1"
+    "block inline flex grid none\n1",
+    "block inline flex grid none\n1 (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14725,12 +14906,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "flex",
-    "block block",
-    "flex 16px",
-    "flex 8px\nblock block"
+    "flex 8px",
+    "flex 8px\nblock block",
+    "flex 8px\nblock block (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14771,11 +14952,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "--color-bg:rgb(255, 255, 255);--space-2:8px",
-    "rgb(255, 255, 255)",
-    "rgb(255, 255, 255) 8px",
-    "--color-bg:rgb(255, 255, 255);--space-2:8px\nrgb(255, 255, 255) 8px"
+    "--color-bg:rgb(255, 255, 255);--space-2:8px\nrgb(255, 255, 255) 8px",
+    "--color-bg:rgb(255, 255, 255);--space-2:8px\nrgb(255, 255, 255) 8px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14816,11 +14997,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "idle rgb(238, 238, 238)",
-    "busy rgb(255, 235, 59)",
-    "done rgb(76, 175, 80)",
-    "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)\ndone rgb(76, 175, 80)"
+    "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)\ndone rgb(76, 175, 80)",
+    "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)",
+    "idle rgb(238, 238, 238)\nbusy rgb(255, 235, 59)\ndone rgb(76, 175, 80) (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14861,11 +15042,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "(min-width: 768px) | (min-width: 1440px)",
-    "1024 32px",
-    "8px",
-    "(min-width: 768px) | (min-width: 1440px)\n1024 8px"
+    "(min-width: 768px) | (min-width: 1440px)\n1024 8px",
+    "(min-width: 768px) | (min-width: 1440px)\n1024 8px (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14905,12 +15086,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "rgb(0, 128, 0)",
-    "rgb(0, 0, 255)",
     "rgb(255, 0, 0)",
-    "rgb(255, 0, 0)\nrgb(255, 0, 0)"
+    "rgb(255, 0, 0)\nrgb(255, 0, 0)",
+    "rgb(255, 0, 0)\nrgb(255, 0, 0) (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14951,11 +15132,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "a button 0",
-    "b div -1",
-    "c div 0",
-    "a button 0\nb div -1\nc div 0"
+    "a button 0\nb div -1\nc div 0",
+    "a button 0\nb div -1",
+    "a button 0\nb div -1\nc div 0 (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -14996,11 +15177,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "lbl Delete file",
-    "Cannot be undone",
-    "hint Cannot be undone",
-    "lbl Delete file\nCannot be undone"
+    "lbl Delete file\nCannot be undone",
+    "lbl Delete file\nCannot be undone (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -15041,11 +15222,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "[\"Invoice\",\"320\",\"180\",null]",
-    "[\"\",null,null,\"lazy\"]",
-    "[\"Invoice\",null,null,null]",
-    "[\"Invoice\",\"320\",\"180\",null]\n[\"\",null,null,\"lazy\"]"
+    "[\"Invoice\",\"320\",\"180\",null]\n[\"\",null,null,\"lazy\"]",
+    "[\"Invoice\",\"320\",\"180\",null]\n[\"\",null,null,\"lazy\"] (سطر زيادة)",
+    "خطأ في الـ console"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -15130,12 +15311,12 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "2",
     "3",
-    "default-src 'self'",
-    "3\ndefault-src 'self'\nimg-src 'self' data:"
+    "3\ndefault-src 'self'\nimg-src 'self' data:",
+    "3\ndefault-src 'self'",
+    "3\ndefault-src 'self'\nimg-src 'self' data: (سطر زيادة)"
    ],
-   "correctIndex": 3,
+   "correctIndex": 1,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -15587,6 +15768,411 @@
    ],
    "correctIndex": 1,
    "why": "ده الـ output الحقيقي من المتصفح."
+  },
+  {
+   "id": "web/10/0/0#q1",
+   "lessonKey": "web/10/0/0",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ LCP بييجي من أنهي entry type؟",
+   "options": [
+    "largest-contentful-paint",
+    "paint",
+    "layout-shift",
+    "navigation"
+   ],
+   "correctIndex": 0,
+   "why": "ده نوعه."
+  },
+  {
+   "id": "web/10/0/0#q2",
+   "lessonKey": "web/10/0/0",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ INP بيقيس إيه؟",
+   "options": [
+    "زمن الاستجابة لتفاعل المستخدم",
+    "وقت التحميل",
+    "حجم الصفحة",
+    "عدد الطلبات"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقيسه."
+  },
+  {
+   "id": "web/10/0/0#q3",
+   "lessonKey": "web/10/0/0",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "lcp true",
+    "lcp true\nlayout-shift true\nevent true\npaint ",
+    "lcp true\nlayout-shift true",
+    "lcp true\nlayout-shift true\nevent true\npaint  (سطر زيادة)"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/10/0/1#q1",
+   "lessonKey": "web/10/0/1",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ LCP بيقيس إيه؟",
+   "options": [
+    "وقت ظهور أكبر عنصر في الشاشة",
+    "عدد العناصر",
+    "حجم الصفحة",
+    "وقت أول طلب شبكة"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفه."
+  },
+  {
+   "id": "web/10/0/1#q2",
+   "lessonKey": "web/10/0/1",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "ليه بنقارن بعتبة 2500ms؟",
+   "options": [
+    "لأن ده حد الـ good في التقييم",
+    "لأن ده أقصى وقت مسموح في المتصفح",
+    "لأن ده وقت التحميل",
+    "مفيش سبب"
+   ],
+   "correctIndex": 0,
+   "why": "ده حد التقييم."
+  },
+  {
+   "id": "web/10/0/1#q3",
+   "lessonKey": "web/10/0/1",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "largest P 459",
+    "largest P 459\nverdict good",
+    "largest P 459\nverdict good (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/10/0/15#q1",
+   "lessonKey": "web/10/0/15",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "performance.memory موجود في كل المتصفحات؟",
+   "options": [
+    "لأ، في Chromium بس",
+    "أيوه في كلهم",
+    "في Firefox بس",
+    "في Safari بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده وضعه."
+  },
+  {
+   "id": "web/10/0/15#q2",
+   "lessonKey": "web/10/0/15",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "إيه أنفع مقارنة من الرقم الخام؟",
+   "options": [
+    "نسبة الـ heap من الحد الأقصى",
+    "الرقم بالبايت",
+    "عدد الـ objects",
+    "وقت التشغيل"
+   ],
+   "correctIndex": 0,
+   "why": "ده الأنفع."
+  },
+  {
+   "id": "web/10/0/15#q3",
+   "lessonKey": "web/10/0/15",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "api object",
+    "api object\nhas limit true\nunder limit true",
+    "api object\nhas limit true",
+    "api object\nhas limit true\nunder limit true (سطر زيادة)"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/12/0/3#q1",
+   "lessonKey": "web/12/0/3",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيتحط في كود الـ client في Next.js؟",
+   "options": [
+    "المتغيرات اللي بتبدأ بـ NEXT_PUBLIC_",
+    "كل المتغيرات",
+    "مفيش ولا واحد",
+    "اللي بتبدأ بـ SECRET_"
+   ],
+   "correctIndex": 0,
+   "why": "ده القاعدة."
+  },
+  {
+   "id": "web/12/0/3#q2",
+   "lessonKey": "web/12/0/3",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "متغير مش موجود بيرجع إيه؟",
+   "options": [
+    "undefined",
+    "null",
+    "خطأ",
+    "string فاضية"
+   ],
+   "correctIndex": 0,
+   "why": "ده سلوكه."
+  },
+  {
+   "id": "web/12/0/3#q3",
+   "lessonKey": "web/12/0/3",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "masar",
+    "masar\nhttps://api.example.com\ntrue\n1",
+    "masar\nhttps://api.example.com",
+    "masar\nhttps://api.example.com\ntrue\n1 (سطر زيادة)"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/12/0/10#q1",
+   "lessonKey": "web/12/0/10",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "هيدر traceparent فيه إيه؟",
+   "options": [
+    "version و traceId و spanId و flags",
+    "اسم الخدمة و الوقت",
+    "الـ URL و الـ status",
+    "مفتاح API"
+   ],
+   "correctIndex": 0,
+   "why": "ده محتواه."
+  },
+  {
+   "id": "web/12/0/10#q2",
+   "lessonKey": "web/12/0/10",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "الخدمة اللي بعدها بتعمل إيه بالـ traceId؟",
+   "options": [
+    "بتقراه و تكمّل عليه في نفس التتبع",
+    "بتولّد واحد جديد",
+    "بتحذفه",
+    "بتحوّله لـ JSON"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيخلي التتبع مترابط."
+  },
+  {
+   "id": "web/12/0/10#q3",
+   "lessonKey": "web/12/0/10",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "00 32 16 01",
+    "00 32 16 01\ntrue true true",
+    "00 32 16 01\ntrue true true (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/10/0/2#q1",
+   "lessonKey": "web/10/0/2",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ CLS بيجمع إيه؟",
+   "options": [
+    "إزاحات التخطيط اللي من غير تفاعل",
+    "كل التمريرات",
+    "أوقات التحميل",
+    "عدد الصور"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفه."
+  },
+  {
+   "id": "web/10/0/2#q2",
+   "lessonKey": "web/10/0/2",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "ليه محتاج وقت أطول في القياس؟",
+   "options": [
+    "لأن الإزاحة بتحصل بعد الـ load",
+    "لأن المتصفح بطيء",
+    "لأن الـ CSS بيتحمّل متأخر",
+    "مش محتاج"
+   ],
+   "correctIndex": 0,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/10/0/2#q3",
+   "lessonKey": "web/10/0/2",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "shift seen true",
+    "shift seen true\ncls verdict: good",
+    "shift seen true\ncls verdict: good (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/10/0/3#q1",
+   "lessonKey": "web/10/0/3",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ INP محتاج إيه عشان يتقاس؟",
+   "options": [
+    "تفاعل مستخدم حقيقي",
+    "إعادة تحميل الصفحة",
+    "سيرفر شغال",
+    "صورة كبيرة"
+   ],
+   "correctIndex": 0,
+   "why": "ده شرطه."
+  },
+  {
+   "id": "web/10/0/3#q2",
+   "lessonKey": "web/10/0/3",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ durationThreshold: 16 معناها إيه؟",
+   "options": [
+    "الأحداث الأقصر من 16ms متتسجلش",
+    "الحدث لازم ياخد 16 ثانية",
+    "بيتكرر 16 مرة",
+    "مفيش معنى"
+   ],
+   "correctIndex": 0,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/10/0/3#q3",
+   "lessonKey": "web/10/0/3",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "event seen true",
+    "event seen true\ninp verdict: good",
+    "event seen true\ninp verdict: good (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/10/0/10#q1",
+   "lessonKey": "web/10/0/10",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "ليه الـ service worker مش بيشتغل على about:blank؟",
+   "options": [
+    "لأنه محتاج origin حقيقي",
+    "لأن الـ JS مش شغال",
+    "لأن الـ HTML ناقص",
+    "لأن الـ scope فاضي"
+   ],
+   "correctIndex": 0,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/10/0/10#q2",
+   "lessonKey": "web/10/0/10",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ scope بيتحدد إزاي؟",
+   "options": [
+    "من مكان ملف الـ worker",
+    "من الـ viewport",
+    "من الـ manifest",
+    "من الـ CSS"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيحدده."
+  },
+  {
+   "id": "web/10/0/10#q3",
+   "lessonKey": "web/10/0/10",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "scope path /",
+    "scope path /\nready active",
+    "scope path /\nready active (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/12/0/11#q1",
+   "lessonKey": "web/12/0/11",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "الـ CDN بيقرا التخزين من أنهي هيدر؟",
+   "options": [
+    "Cache-Control من الـ origin",
+    "الـ HTML",
+    "ملف الـ JS",
+    "الـ cookie"
+   ],
+   "correctIndex": 0,
+   "why": "ده مصدره."
+  },
+  {
+   "id": "web/12/0/11#q2",
+   "lessonKey": "web/12/0/11",
+   "phaseKey": "web/12",
+   "kind": "concept",
+   "prompt": "stale-while-revalidate بتعمل إيه؟",
+   "options": [
+    "بتخدم نسخة قديمة و تحدّثها في الخلفية",
+    "بتمسح الكاش",
+    "بتوقف الكاش",
+    "بتغيّر الـ URL"
+   ],
+   "correctIndex": 0,
+   "why": "ده عملها."
+  },
+  {
+   "id": "web/12/0/11#q3",
+   "lessonKey": "web/12/0/11",
+   "phaseKey": "web/12",
+   "kind": "output",
+   "prompt": "الـ output اللي المثال هيطبعه لما تشغله زي ما هو؟",
+   "options": [
+    "origin cache-control no-store",
+    "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300",
+    "origin cache-control no-store\nbody ok",
+    "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300 (سطر زيادة)"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من التشغيل."
   }
  ]
 }

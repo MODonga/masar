@@ -462,7 +462,8 @@ for (const l of engineLessons) console.log('engine', l.key, '(' + l.lang + ') ->
 // --write persists the captured output, in a part file and in a plain lessons array alike, so a
 // recorded expected is never held only in memory.
 if (write) {
-  const payload = runOnly ? (Array.isArray(raw) ? raw : part.lessons) : part
+  // Keep the file's own shape: a part file stays an object, a bare lessons array stays an array.
+  const payload = Array.isArray(raw) ? raw : (runOnly ? { ...part, lessons: part.lessons } : part)
   fs.writeFileSync(file, JSON.stringify(payload, null, 1) + '\n')
   console.log('written back:', file)
 }

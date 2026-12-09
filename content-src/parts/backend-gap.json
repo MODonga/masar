@@ -1,0 +1,137 @@
+{
+ "sources": [],
+ "lessons": [
+  {
+   "key": "backend/13/1/6",
+   "trackSlug": "backend",
+   "phaseOrder": 13,
+   "topic": "Inventory Management System",
+   "sourceSlug": "odoo-18-inventory",
+   "lang": "sql",
+   "explanation": "المخزون بيتحجز بـ conditional update واحد، مش read ثم write.\nالشرط `on_hand - reserved >= 3` جوه الـ update معناه: احجز بس لو المتاح فعلاً يكفي، و لو ماكفاش الـ update بيمس 0 صفوف.\nكده مفيش حالة إن اتنين طلبوا نفس آخر قطعة في نفس اللحظة و الاتنين نجحوا.",
+   "code": "create table stock (sku text primary key, on_hand int not null, reserved int not null default 0);\ninsert into stock values ('A-1', 5, 0), ('B-2', 1, 0);\n\n-- محاولة حجز 3 من A-1، و المتاح 5\nupdate stock set reserved = reserved + 3\nwhere sku = 'A-1' and on_hand - reserved >= 3\nreturning sku, reserved;\n\n-- محاولة حجز 5 من B-2، و المتاح 1 بس\nupdate stock set reserved = reserved + 5\nwhere sku = 'B-2' and on_hand - reserved >= 5\nreturning sku, reserved;\n\nselect sku, on_hand, reserved, on_hand - reserved as available\nfrom stock order by sku;",
+   "expected": "sku | reserved\n----+---------\nA-1 | 3\n\n(0 rows)\n\nsku | on_hand | reserved | available\n----+---------+----------+----------\nA-1 | 5       | 3        | 2\nB-2 | 1       | 0        | 1",
+   "exercise": "زوّد عمود `damaged` و اطرحه من المتاح جوه نفس الشرط.",
+   "passCheck": [
+    "أول update بيرجع صف A-1 بـ reserved = 3",
+    "تاني update مش بيرجع أي صف",
+    "الجدول في الآخر: A-1 متاح 2 و B-2 متاح 1"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "backend/13/1/5",
+   "trackSlug": "backend",
+   "phaseOrder": 13,
+   "topic": "Payment Processing System",
+   "sourceSlug": "stripe-payments",
+   "lang": "js",
+   "explanation": "الـ Idempotency Key بيمنع إن نفس العملية تتحسب مرتين لو الكلاينت عمل retry.\nالسيرفر بيخزّن نتيجة كل key، و أي طلب جديد بنفس الـ key بيرجع نفس النتيجة بدل ما يعمل charge جديد.\nStripe بتستخدم نفس الفكرة: نفس الـ key بيرجع نفس الـ response.",
+   "code": "// نفس الطلب بيوصل مرتين لأن الشبكة عملت retry، و لازم مايتحسبش مرتين\nconst processed = new Map()\n\nfunction charge(idempotencyKey, amount) {\n  if (processed.has(idempotencyKey)) {\n    return { ...processed.get(idempotencyKey), replayed: true }\n  }\n  const result = { id: 'ch_' + (processed.size + 1), amount, replayed: false }\n  processed.set(idempotencyKey, result)\n  return result\n}\n\nconsole.log('first:', JSON.stringify(charge('order-42', 500)))\nconsole.log('retry:', JSON.stringify(charge('order-42', 500)))\nconsole.log('other:', JSON.stringify(charge('order-43', 900)))\nconsole.log('charges recorded:', processed.size)",
+   "expected": "first: {\"id\":\"ch_1\",\"amount\":500,\"replayed\":false}\nretry: {\"id\":\"ch_1\",\"amount\":500,\"replayed\":true}\nother: {\"id\":\"ch_2\",\"amount\":900,\"replayed\":false}\ncharges recorded: 2\n",
+   "exercise": "خلّي نفس الـ key بمبلغ مختلف و شوف إيه اللي المفروض يحصل (رفض بخطأ، مش charge تاني).",
+   "passCheck": [
+    "الطلب التاني بيرجع replayed: true و بنفس id",
+    "عدد الـ charges المسجّلة 2 مش 3",
+    "الطلب بـ key جديد بيعمل charge جديد"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  }
+ ],
+ "questions": [
+  {
+   "id": "backend/13/1/6#q1",
+   "lessonKey": "backend/13/1/6",
+   "phaseKey": "backend/13",
+   "kind": "concept",
+   "prompt": "ليه بنحط شرط الكمية جوه الـ UPDATE نفسه؟",
+   "options": [
+    "عشان الـ update مايحجزش أكتر من المتاح حتى لو طلبين وصلوا في نفس اللحظة",
+    "عشان الـ query تبقى أسرع بس",
+    "عشان نمنع الـ transaction",
+    "عشان الـ index يشتغل"
+   ],
+   "correctIndex": 0,
+   "why": "الشرط جوه الـ update بيخلي الداتابيز هي اللي تقرر، فمفيش فجوة بين القراءة و الكتابة."
+  },
+  {
+   "id": "backend/13/1/6#q2",
+   "lessonKey": "backend/13/1/6",
+   "phaseKey": "backend/13",
+   "kind": "concept",
+   "prompt": "لو الـ update مالاقاش صفوف مطابقة، بيرجع إيه مع `returning`؟",
+   "options": [
+    "مفيش صفوف خالص",
+    "صف بقيمة null",
+    "خطأ في الـ SQL",
+    "صف بـ 0"
+   ],
+   "correctIndex": 0,
+   "why": "`returning` بيرجع الصفوف اللي اتغيرت بس، و لو مفيش تغيير يبقى مفيش صفوف."
+  },
+  {
+   "id": "backend/13/1/6#q3",
+   "lessonKey": "backend/13/1/6",
+   "phaseKey": "backend/13",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع البيع الزيادة (overselling) في التصميم ده؟",
+   "options": [
+    "إن الحجز و التحقق من المتاح في نفس الـ statement",
+    "إن الجدول فيه primary key",
+    "إن الكود مكتوب بـ SQL",
+    "إن الـ select في الآخر"
+   ],
+   "correctIndex": 0,
+   "why": "التحقق و الحجز في statement واحد هو اللي بيمنع السباق بين طلبين."
+  },
+  {
+   "id": "backend/13/1/5#q1",
+   "lessonKey": "backend/13/1/5",
+   "phaseKey": "backend/13",
+   "kind": "concept",
+   "prompt": "إيه وظيفة الـ Idempotency Key؟",
+   "options": [
+    "إن نفس العملية تتنفّذ مرة واحدة مهما وصلت طلبات مكررة",
+    "إن العملية تتنفّذ أسرع",
+    "إن المبلغ يتقسم على طلبات",
+    "إن الـ response يبقى مشفّر"
+   ],
+   "correctIndex": 0,
+   "why": "المفتاح بيربط الطلبات المكررة بنفس النتيجة المسجّلة، فمفيش charge تاني."
+  },
+  {
+   "id": "backend/13/1/5#q2",
+   "lessonKey": "backend/13/1/5",
+   "phaseKey": "backend/13",
+   "kind": "concept",
+   "prompt": "لو نفس الـ key جه بمبلغ مختلف، الصح إيه؟",
+   "options": [
+    "نرفض الطلب بخطأ بدل ما نعمل charge بمبلغ تاني",
+    "نعمل charge بالمبلغ الجديد",
+    "نعمل charge بالاتنين",
+    "نرجّع النتيجة القديمة و نكمل عادي"
+   ],
+   "correctIndex": 0,
+   "why": "المفتاح معناه نفس العملية بالظبط، فاختلاف المبلغ تناقض لازم يترفض."
+  },
+  {
+   "id": "backend/13/1/5#q3",
+   "lessonKey": "backend/13/1/5",
+   "phaseKey": "backend/13",
+   "kind": "concept",
+   "prompt": "ليه الـ retry من الشبكة خطر في المدفوعات؟",
+   "options": [
+    "لأنه ممكن يعمل charge مرتين لنفس الطلب",
+    "لأنه بيبطّأ السيرفر",
+    "لأنه بيكسر الـ JSON",
+    "لأنه بيمنع الـ logging"
+   ],
+   "correctIndex": 0,
+   "why": "من غير مفتاح، كل retry بيبقى عملية جديدة و العميل بيتخصم منه مرتين."
+  }
+ ]
+}
