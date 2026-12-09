@@ -570,7 +570,17 @@ if (readingLessons.length) {
         let lastErr = ''
         for (let attempt = 1; attempt <= 3; attempt++) {
           try {
-            const res = await fetch(src.url, { headers: { 'user-agent': 'masar-verify/1.0 (+lesson check)' } })
+            // Some docs sites serve a nav-only shell unless the request looks like a browser asking for
+          // HTML in English: firebase.google.com answered with the page body 1 time in 3 until these
+          // were added, which made a true quote fail. The comparison is untouched; only the request is.
+          const res = await fetch(src.url, {
+            headers: {
+              'user-agent': 'masar-verify/1.0 (+lesson check)',
+              accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+              'accept-language': 'en-US,en;q=0.9',
+              'cache-control': 'no-cache',
+            },
+          })
             if (res.status === 200) { page = plain(await res.text()); lastErr = ''; break }
             lastErr = 'source returned ' + res.status + ': ' + src.url
             if (res.status !== 429 && res.status < 500) break

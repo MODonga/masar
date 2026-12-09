@@ -8048,17 +8048,6 @@
   "humanUrl": ""
  },
  {
-  "slug": "rn-intro",
-  "name": "React Native: Introduction",
-  "url": "https://reactnative.dev/docs/getting-started",
-  "version": "",
-  "kind": "official-docs",
-  "pageTitle": "Introduction · React Native",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
   "slug": "rn-js-env",
   "name": "React Native: JavaScript Environment",
   "url": "https://reactnative.dev/docs/javascript-environment",
@@ -9887,6 +9876,17 @@
   "pageTitle": "Publishing to Google Play Store · React Native",
   "httpStatus": 200,
   "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "rn-hermes",
+  "name": "React Native: Using Hermes",
+  "url": "https://reactnative.dev/docs/hermes",
+  "version": "",
+  "kind": "official-docs",
+  "pageTitle": "Using Hermes · React Native",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09",
+  "humanUrl": ""
  },
  {
   "slug": "do-droplets",

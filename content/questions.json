@@ -40320,6 +40320,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/1/0/0#q1",
+  "lessonKey": "mobile/1/0/0",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "إيه Hermes؟",
+  "options": [
+   "JavaScript engine معمول لـ React Native و هو الافتراضي",
+   "مكتبة UI",
+   "قاعدة بيانات محلية",
+   "أداة بناء للـ Android"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعرّفه كـ JS engine مفتوح المصدر و بيقول إنه بيستخدم افتراضيًا."
+ },
+ {
+  "id": "mobile/1/0/0#q2",
+  "lessonKey": "mobile/1/0/0",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "بيحصل إيه للـ JavaScript وقت الـ build؟",
+  "options": [
+   "بيتحوّل لـ Hermes Bytecode",
+   "بيتحوّل لـ Swift",
+   "بيتشال خالص",
+   "بيتحوّل لـ HTML"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن البناء بيجمّع الـ JS لـ Hermes Bytecode."
+ },
+ {
+  "id": "mobile/1/0/0#q3",
+  "lessonKey": "mobile/1/0/0",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "إزاي تتأكد إن Hermes شغّال؟",
+  "options": [
+   "تقيس وقت الإقلاع بس",
+   "تسأل عن الـ HermesInternal global",
+   "تبص على package.json",
+   "تفتح الـ Dev Menu"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إن HermesInternal متاح في الـ JavaScript لهذا الغرض."
+ },
+ {
   "kind": "concept",
   "prompt": "إيه اللي بترجعه دالة المكوّن؟",
   "options": [
@@ -41083,6 +41128,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/10/0/10#q1",
+  "lessonKey": "mobile/10/0/10",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "إيه اللي الصفحة بتربطه بـ Hermes من ناحية وقت الإقلاع؟",
+  "options": [
+   "إن تحسين الـ start-up بيجي من تجميع الـ bytecode وقت البناء",
+   "إن الإقلاع بيعتمد على حجم الشاشة",
+   "إن الإقلاع بيتحسّن في dev mode",
+   "إن Hermes بيأجّل تحميل الكود"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر improved start-up time و إن الكود بيتجمّع وقت البناء."
+ },
+ {
+  "id": "mobile/10/0/10#q2",
+  "lessonKey": "mobile/10/0/10",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "الصفحة بتقول إيه عن حجم التطبيق؟",
+  "options": [
+   "أصغر من JavaScriptCore في حالات كتير",
+   "أكبر دايمًا",
+   "مش بتتكلم عن الحجم",
+   "الحجم بيعتمد على عدد الشاشات"
+  ],
+  "correctIndex": 0,
+  "why": "الجملة بتذكر smaller app size في المقارنة مع JavaScriptCore."
+ },
+ {
+  "id": "mobile/10/0/10#q3",
+  "lessonKey": "mobile/10/0/10",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "إيه اللي مش موجود في الصفحة؟",
+  "options": [
+   "أرقام محددة لوقت الإقلاع و أدوات تحليل bundle",
+   "ذكر الـ bytecode",
+   "ذكر JavaScriptCore",
+   "ذكر الذاكرة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتطلب benchmark قبل و بعد بس، من غير أرقام أو أدوات تحليل bundle."
  },
  {
   "lessonKey": "mobile/10/0/11",

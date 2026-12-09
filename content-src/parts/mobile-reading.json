@@ -375,6 +375,17 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-09",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-hermes",
+   "name": "React Native: Using Hermes",
+   "url": "https://reactnative.dev/docs/hermes",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Using Hermes · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -2032,6 +2043,110 @@
    "passCheck": [
     "الفرق بين notification و data message مذكور",
     "حد 4096 بايت و المكوّنين مذكورين"
+   ]
+  },
+  {
+   "key": "mobile/1/0/0",
+   "trackSlug": "mobile",
+   "phaseOrder": 1,
+   "topic": "How React Native Runs Your Code",
+   "sourceSlug": "rn-hermes",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الكود بيشتغل على JavaScript engine",
+     "body": "الكود اللي بتكتبه JavaScript بيتنفّذ على JS engine جوه التطبيق. الصفحة بتعرّف Hermes على إنه engine مفتوح المصدر معمول مخصوص لـ React Native، و إنه الافتراضي من غير أي إعداد.",
+     "quotes": [
+      "Hermes is an open-source JavaScript engine optimized for React Native.",
+      "Hermes is used by default by React Native and no additional configuration is required to enable it."
+     ]
+    },
+    {
+     "heading": "Hermes مش مجرد تفسير للكود",
+     "body": "في البناء للـ release الكود بيتحوّل لـ Hermes Bytecode وقت الـ build، و ده اللي بيخفف شغل الإقلاع على الجهاز. الصفحة بتحذّر إنك لو بتحمّل الـ bundle بطريقة غير قياسية ممكن تلاقي HermesInternal موجود و انت مش مستفيد من الـ bytecode المتجمّع.",
+     "quotes": [
+      "This will compile JavaScript to Hermes Bytecode during build time which will improve your app",
+      "If you are using a non-standard way of loading the JS bundle, it is possible that the HermesInternal variable is available but you aren't using the highly optimised pre-compiled bytecode."
+     ]
+    },
+    {
+     "heading": "نسخة Hermes بتيجي مع نسخة React Native",
+     "body": "React Native بيجي مع نسخة Hermes مبنية معاه، بتتعمل مع كل إصدار جديد، عشان النسختين يبقوا متوافقين من غير ما تجمّع حاجة بنفسك.",
+     "quotes": [
+      "React Native comes with a bundled version of Hermes.",
+      "We are building a version of Hermes for you whenever we release a new version of React Native."
+     ]
+    },
+    {
+     "heading": "إزاي تتأكد إن Hermes هو الشغّال",
+     "body": "فيه global اسمه HermesInternal في الـ JavaScript تقدر تسأل بيه هل Hermes شغّال فعلاً، بدل ما تفترض.",
+     "quotes": [
+      "A HermesInternal global variable will be available in JavaScript that can be used to verify that Hermes is in use:"
+     ]
+    },
+    {
+     "heading": "بديل: JavaScriptCore",
+     "body": "React Native بيدعم كمان JavaScriptCore كـ JS engine، بس لازم تخرج من Hermes بنفسك.",
+     "quotes": [
+      "React Native also supports using JavaScriptCore as the JavaScript engine ."
+     ]
+    }
+   ],
+   "exercise": "اكتب فحص واحد في تطبيقك بيطبع هل Hermes شغّال ولا لأ، و بعدين قول إيه اللي بيتغيّر في الإقلاع لو بنيت نسخة release.",
+   "passCheck": [
+    "Hermes كـ JS engine افتراضي مذكور",
+    "فرق الـ bytecode وقت البناء مذكور"
+   ]
+  },
+  {
+   "key": "mobile/10/0/10",
+   "trackSlug": "mobile",
+   "phaseOrder": 10,
+   "topic": "Startup Time & Bundle",
+   "sourceSlug": "rn-hermes",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "وقت الإقلاع",
+     "body": "الصفحة بتربط Hermes بوقت الإقلاع: تحسين في الـ start-up، و السبب إن الكود بيتجمّع لـ bytecode وقت الـ build فالشغل بيبقى اتعمل قبل ما التطبيق يفتح على الجهاز.",
+     "quotes": [
+      "For many apps, using Hermes will result in improved start-up time, decreased memory usage, and smaller app size when compared to JavaScriptCore.",
+      "This will compile JavaScript to Hermes Bytecode during build time which will improve your app"
+     ]
+    },
+    {
+     "heading": "حجم التطبيق",
+     "body": "نفس الجملة بتحط حجم التطبيق في القايمة: أصغر من JavaScriptCore. الصفحة بتتكلم عن الحجم كجزء من المقارنة، مش كرقم.",
+     "quotes": [
+      "decreased memory usage, and smaller app size when compared to JavaScriptCore."
+     ]
+    },
+    {
+     "heading": "متقيسهاش بالتخمين",
+     "body": "الصفحة بتقول اعمل release build و قارن، و بتطلب منك تعمل benchmark قبل و بعد. مفيش رقم محدد هنا، و مفيش أداة قياس مذكورة في الصفحة دي.",
+     "quotes": [
+      "To see the benefits of Hermes, try making a release build/deployment of your app to compare.",
+      "Confirm that you are using the .hbc file and also benchmark the before/after as detailed below."
+     ]
+    },
+    {
+     "heading": "إيه اللي الصفحة مش بتغطيه",
+     "body": "الصفحة دي بتغطي المحرّك و إن الـ bytecode بيتجمّع وقت البناء. مش فيها تفكيك لحجم الـ bundle و لا خطوات تحليل bundle و لا أرقام متوقعة لوقت الإقلاع، فمتستنّاش منها كده.",
+     "quotes": [
+      "Hermes is an open-source JavaScript engine optimized for React Native."
+     ]
+    }
+   ],
+   "exercise": "خد تطبيق عندك، ابني نسخة release، و اكتب فرق وقت الإقلاع قبل و بعد ما تتأكد إن Hermes شغّال، مع الأمر اللي استخدمته.",
+   "passCheck": [
+    "الربط بين Hermes و وقت الإقلاع مذكور",
+    "شرط المقارنة بـ release build مذكور"
    ]
   }
  ],
@@ -3790,6 +3905,96 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتقول مكوّنين: بيئة موثوقة للإرسال و تطبيق عميل للاستقبال."
+  },
+  {
+   "id": "mobile/1/0/0#q1",
+   "lessonKey": "mobile/1/0/0",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "إيه Hermes؟",
+   "options": [
+    "JavaScript engine معمول لـ React Native و هو الافتراضي",
+    "مكتبة UI",
+    "قاعدة بيانات محلية",
+    "أداة بناء للـ Android"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتعرّفه كـ JS engine مفتوح المصدر و بيقول إنه بيستخدم افتراضيًا."
+  },
+  {
+   "id": "mobile/1/0/0#q2",
+   "lessonKey": "mobile/1/0/0",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "بيحصل إيه للـ JavaScript وقت الـ build؟",
+   "options": [
+    "بيتحوّل لـ Hermes Bytecode",
+    "بيتحوّل لـ Swift",
+    "بيتشال خالص",
+    "بيتحوّل لـ HTML"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن البناء بيجمّع الـ JS لـ Hermes Bytecode."
+  },
+  {
+   "id": "mobile/1/0/0#q3",
+   "lessonKey": "mobile/1/0/0",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "إزاي تتأكد إن Hermes شغّال؟",
+   "options": [
+    "تقيس وقت الإقلاع بس",
+    "تسأل عن الـ HermesInternal global",
+    "تبص على package.json",
+    "تفتح الـ Dev Menu"
+   ],
+   "correctIndex": 1,
+   "why": "الصفحة بتقول إن HermesInternal متاح في الـ JavaScript لهذا الغرض."
+  },
+  {
+   "id": "mobile/10/0/10#q1",
+   "lessonKey": "mobile/10/0/10",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "إيه اللي الصفحة بتربطه بـ Hermes من ناحية وقت الإقلاع؟",
+   "options": [
+    "إن تحسين الـ start-up بيجي من تجميع الـ bytecode وقت البناء",
+    "إن الإقلاع بيعتمد على حجم الشاشة",
+    "إن الإقلاع بيتحسّن في dev mode",
+    "إن Hermes بيأجّل تحميل الكود"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر improved start-up time و إن الكود بيتجمّع وقت البناء."
+  },
+  {
+   "id": "mobile/10/0/10#q2",
+   "lessonKey": "mobile/10/0/10",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "الصفحة بتقول إيه عن حجم التطبيق؟",
+   "options": [
+    "أصغر من JavaScriptCore في حالات كتير",
+    "أكبر دايمًا",
+    "مش بتتكلم عن الحجم",
+    "الحجم بيعتمد على عدد الشاشات"
+   ],
+   "correctIndex": 0,
+   "why": "الجملة بتذكر smaller app size في المقارنة مع JavaScriptCore."
+  },
+  {
+   "id": "mobile/10/0/10#q3",
+   "lessonKey": "mobile/10/0/10",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "إيه اللي مش موجود في الصفحة؟",
+   "options": [
+    "أرقام محددة لوقت الإقلاع و أدوات تحليل bundle",
+    "ذكر الـ bytecode",
+    "ذكر JavaScriptCore",
+    "ذكر الذاكرة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتطلب benchmark قبل و بعد بس، من غير أرقام أو أدوات تحليل bundle."
   }
  ]
 }
