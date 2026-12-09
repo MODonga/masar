@@ -71,7 +71,13 @@ for (const l of lessons) {
   if (l.browserWaitMs !== undefined && (typeof l.browserWaitMs !== 'number' || l.browserWaitMs < 0 || l.browserWaitMs > 5000)) fail('lesson ' + l.key, 'browserWaitMs must be a number of milliseconds between 0 and 5000')
   if (l.browserInput !== undefined && typeof l.browserInput !== 'string') fail('lesson ' + l.key, 'browserInput must be a string')
   if (l.browserFiles !== undefined && (typeof l.browserFiles !== 'object' || Array.isArray(l.browserFiles))) fail('lesson ' + l.key, 'browserFiles must be an object of path -> file content')
-  if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, python, bash, csharp, redis or mongo')
+  if (l.lang === 'next') {
+    if (!l.nextFiles || typeof l.nextFiles !== 'object' || Array.isArray(l.nextFiles) || !Object.keys(l.nextFiles).length) fail('lesson ' + l.key, 'a next lesson needs nextFiles: an object of app-relative path -> file content')
+    if (!['text', 'status', 'header', 'build'].includes(l.nextRead || 'text')) fail('lesson ' + l.key, "nextRead must be text, status, header or build")
+    if ((l.nextRead || 'text') === 'text' && !l.nextSelect) fail('lesson ' + l.key, 'nextRead text needs nextSelect, the id of the element to read')
+    if (l.nextRead === 'header' && !l.nextHeader) fail('lesson ' + l.key, 'nextRead header needs nextHeader')
+  }
+  if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'next', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, next, python, bash, csharp, redis or mongo')
   if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
   if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
   if (!l.exercise || l.exercise.length < 20) fail('lesson ' + l.key, 'exercise too short')
@@ -313,6 +319,101 @@ if (browserLessons.length) {
     }
     await browser.close()
     await new Promise(r => server.close(r))
+  }
+}
+
+// ---------- run Next.js lessons (a real production build, served, then read back) ----------
+// A lesson with lang "next" carries `nextFiles` (path -> file content, at least one route), and the
+// recorded expected is what the running app returns: rendered text of `nextSelect`, a status code, a
+// header value, or the build's own verdict. Turbopack cannot resolve `next` through a symlinked
+// node_modules outside the workspace root, so the build always runs webpack, which is also what the
+// platform's own build uses. Each lesson gets its own temp app and its own hard timeouts.
+const nextLessons = lessons.filter(l => l.lang === 'next' && l.status === 'published')
+if (nextLessons.length) {
+  const { spawn } = await import('node:child_process')
+  const net = await import('node:net')
+  const os = await import('node:os')
+  const here = path.dirname(new URL(import.meta.url).pathname)
+  const fixture = path.resolve(here, 'next-fixture')
+  const repoModules = path.resolve(here, '..', 'node_modules')
+  const freePort = () => new Promise(resolve => {
+    const srv = net.createServer()
+    srv.listen(0, '127.0.0.1', () => { const p = srv.address().port; srv.close(() => resolve(p)) })
+  })
+  const copy = (from, to) => {
+    fs.mkdirSync(to, { recursive: true })
+    for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+      const a = path.join(from, e.name), b = path.join(to, e.name)
+      if (e.isDirectory()) copy(a, b)
+      else fs.copyFileSync(a, b)
+    }
+  }
+  const waitForPort = async (port, ms) => {
+    const until = Date.now() + ms
+    while (Date.now() < until) {
+      const ok = await new Promise(resolve => {
+        const s = net.connect(port, '127.0.0.1')
+        s.once('connect', () => { s.destroy(); resolve(true) })
+        s.once('error', () => { s.destroy(); resolve(false) })
+      })
+      if (ok) return true
+      await new Promise(r => setTimeout(r, 250))
+    }
+    return false
+  }
+  for (const l of nextLessons) {
+    // Outside the repo on purpose: a temp app inside it is resolved against the repo's own lockfile
+    // and workspace root, and webpack then fails on the fixture's page.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'next-lesson-'))
+    copy(fixture, dir)
+    fs.symlinkSync(repoModules, path.join(dir, 'node_modules'), 'dir')
+    for (const [rel, body] of Object.entries(l.nextFiles)) {
+      const target = path.join(dir, rel)
+      fs.mkdirSync(path.dirname(target), { recursive: true })
+      fs.writeFileSync(target, body)
+    }
+    const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1', NODE_ENV: 'production' }
+    let built = true, buildOut = ''
+    try {
+      buildOut = execFileSync('npx', ['next', 'build', '--webpack'], { cwd: dir, encoding: 'utf8', timeout: 180000, env, stdio: ['ignore', 'pipe', 'pipe'] })
+    } catch (e) {
+      built = false
+      buildOut = String((e.stdout || '') + (e.stderr || e.message))
+    }
+    let out = null
+    if (l.nextRead === 'build') {
+      out = built ? 'build ok\n' : 'build failed\n'
+    } else if (!built) {
+      fail('next ' + l.key, 'build failed: ' + buildOut.split('\n').filter(Boolean).slice(-3).join(' | ').slice(0, 200))
+      continue
+    } else {
+      const port = await freePort()
+      const child = spawn('npx', ['next', 'start', '-p', String(port)], { cwd: dir, env, detached: true, stdio: 'ignore' })
+      try {
+        const up = await waitForPort(port, 30000)
+        if (!up) { fail('next ' + l.key, 'next start did not answer within 30s'); continue }
+        const res = await fetch('http://127.0.0.1:' + port + (l.nextRoute || '/'), { redirect: 'manual' })
+        if (l.nextRead === 'status') out = String(res.status) + '\n'
+        else if (l.nextRead === 'header') out = (res.headers.get(l.nextHeader) ?? '') + '\n'
+        else {
+          const html = await res.text()
+          const sel = String(l.nextSelect)
+          const m = sel.startsWith('#')
+            ? html.match(new RegExp('id="' + sel.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"[^>]*>([\\s\\S]*?)<'))
+            : html.match(new RegExp('<' + sel + '[^>]*>([\\s\\S]*?)</' + sel + '>'))
+          out = (m ? m[1].replace(/<[^>]+>/g, '').trim() : 'MISSING ' + sel) + '\n'
+        }
+      } catch (e) {
+        fail('next ' + l.key, String(e.message).slice(0, 200))
+      } finally {
+        try { process.kill(-child.pid, 'SIGKILL') } catch {}
+        fs.rmSync(dir, { recursive: true, force: true })
+      }
+      if (out === null) continue
+    }
+    if (!l.expected) { if (write) { l.expected = out; console.log('FILLED', l.key, JSON.stringify(out.slice(0, 60))) } else fail('next ' + l.key, 'no expected output yet (run with --write)') }
+    else if (l.expected !== out) fail('next ' + l.key, 'expected does not match the real output: ' + JSON.stringify(out.slice(0, 80)))
+    else console.log('ok next   ', l.key)
   }
 }
 

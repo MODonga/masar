@@ -50,6 +50,21 @@ Recorded values must be identical on a second machine, so anything the framework
 a port, a temp path or a duration is stripped before comparison. That is the same rule that already
 keeps the python, sql and php legs stable.
 
+## Measured, after the leg was built
+
+Three probe lessons (a server component, a dynamic route segment, a route handler) build, serve and
+read in 28.5 s total, about 9.5 s each, and reproduce on a plain pass. So 37 lessons is roughly six
+minutes for a full run, not the twenty to thirty-five estimated below.
+
+Two findings that cost the first attempts:
+
+- Turbopack cannot resolve `next` through a symlinked `node_modules` outside the workspace root:
+  "Could not find the Next.js package (next/package.json)". `next build --webpack` works, and it is
+  what the platform's own build already uses.
+- A temp app created inside the repo is resolved against the repo's lockfile and workspace root and
+  the build fails on the fixture's own page. The temp app must live outside the repo, in the system
+  temp directory.
+
 ## Cost
 
 - One build per lesson: about 30 to 60 s each, so 37 lessons is roughly 20 to 35 minutes for a full
