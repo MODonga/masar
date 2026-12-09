@@ -42885,6 +42885,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/3/0/3#q1",
+  "lessonKey": "mobile/3/0/3",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "alignItems بيحاذي الـ children في أنهي اتجاه؟",
+  "options": [
+   "الاتجاه العرضي (cross direction)",
+   "الاتجاه الرئيسي (main)",
+   "اتجاه النص بس",
+   "مفيش اتجاه محدد"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/3/0/3#q2",
+  "lessonKey": "mobile/3/0/3",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيفرق بين alignSelf و alignItems؟",
+  "options": [
+   "alignSelf بيغلب محاذاة الأب للابن",
+   "alignSelf للأب بس",
+   "alignItems بيغلب الابن",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول overriding the alignItems of the parent."
+ },
+ {
+  "id": "mobile/3/0/3#q3",
+  "lessonKey": "mobile/3/0/3",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "aspectRatio بيتحكم في إيه؟",
+  "options": [
+   "حجم البعد غير المحدد",
+   "لون العنصر",
+   "ترتيب العناصر",
+   "سرعة الرندر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول undefined dimension."
+ },
+ {
   "lessonKey": "mobile/3/0/4",
   "kind": "concept",
   "prompt": "إيه المقصود بـ logical pixels في React Native؟",
@@ -43783,6 +43828,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/5/0/1#q1",
+  "lessonKey": "mobile/5/0/1",
+  "phaseKey": "mobile/5",
+  "kind": "concept",
+  "prompt": "React Native بيوفر أنهي API للشبكة؟",
+  "options": [
+   "Fetch API",
+   "axios",
+   "XMLHttpRequest بس",
+   "WebSocket بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول provides the Fetch API."
+ },
+ {
+  "id": "mobile/5/0/1#q2",
+  "lessonKey": "mobile/5/0/1",
+  "phaseKey": "mobile/5",
+  "kind": "concept",
+  "prompt": "إزاي تعمل POST بـ fetch؟",
+  "options": [
+   "بتبعت object فيه method و headers و body",
+   "fetch مش بيعمل POST",
+   "لازم مكتبة خارجية",
+   "بـ XMLHttpRequest بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوضح الشكل ده."
+ },
+ {
+  "id": "mobile/5/0/1#q3",
+  "lessonKey": "mobile/5/0/1",
+  "phaseKey": "mobile/5",
+  "kind": "concept",
+  "prompt": "لو اشتغلت قبل كده بـ XMLHttpRequest، Fetch هيبان إيه؟",
+  "options": [
+   "مألوف",
+   "غريب تمامًا",
+   "مش موجود",
+   "أبطأ دايمًا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول will seem familiar."
  },
  {
   "kind": "concept",

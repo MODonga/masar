@@ -111,6 +111,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-layout-props",
+   "name": "React Native: Layout Props",
+   "url": "https://reactnative.dev/docs/layout-props",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Layout Props · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-network",
+   "name": "React Native: Networking",
+   "url": "https://reactnative.dev/docs/network",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Networking · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -514,6 +536,80 @@
    "passCheck": [
     "قيم behavior الثلاثة مكتوبة",
     "سبب الحاجة لـ keyboardVerticalOffset مذكور بكلامك"
+   ]
+  },
+  {
+   "key": "mobile/3/0/3",
+   "trackSlug": "mobile",
+   "phaseOrder": 3,
+   "topic": "Layout Props: margin, padding, position",
+   "sourceSlug": "rn-layout-props",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الاتجاه العرضي (cross axis)",
+     "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده، و لو الـ children بتمشي رأسي، فده بيحاذيهم أفقيًا.",
+     "quotes": [
+      "alignItems aligns children in the cross direction.",
+      "For example, if children are flowing vertically, alignItems controls how they align horizontally."
+     ]
+    },
+    {
+     "heading": "الابن يقدر يغلب الأب",
+     "body": "alignSelf بيعمل نفس شغل alignItems بس على مستوى الابن نفسه، و بيغلب اللي الأب حدده.",
+     "quotes": [
+      "alignSelf controls how a child aligns in the cross direction, overriding the alignItems of the parent."
+     ]
+    },
+    {
+     "heading": "الأبعاد و النسبة",
+     "body": "لو بعد واحد مش محدد، aspectRatio هو اللي بيتحكم في حجم البعد التاني بناءً على النسبة.",
+     "quotes": [
+      "Aspect ratio controls the size of the undefined dimension of a node."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Layout Props و اكتب الفرق بين alignItems و alignSelf، و بعدين اذكر إمتى aspectRatio بيفيدك.",
+   "passCheck": [
+    "الفرق مبني على مين بيحدد المحاذاة (الأب ولا الابن)",
+    "aspectRatio مربوط ببعد غير محدد"
+   ]
+  },
+  {
+   "key": "mobile/5/0/1",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "topic": "Networking in React Native",
+   "sourceSlug": "rn-network",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "التطبيق محتاج يقرا من بعيد",
+     "body": "الصفحة بتبدأ من الحاجة العملية: تطبيقات كتير بتحتاج تجيب resources من remote URL، سواء POST لـ REST API أو محتوى ثابت من سيرفر تاني.",
+     "quotes": [
+      "Many mobile apps need to load resources from a remote URL.",
+      "You may want to make a POST request to a REST API, or you may need to fetch a chunk of static content from another server."
+     ]
+    },
+    {
+     "heading": "Fetch هو الأداة",
+     "body": "React Native بيوفر Fetch API للشغل ده، و الصفحة بتقول إنه هيبان مألوف لو اشتغلت قبل كده بـ XMLHttpRequest.",
+     "quotes": [
+      "React Native provides the Fetch API for your networking needs.",
+      "Fetch will seem familiar if you have used XMLHttpRequest or other networking APIs before."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Networking و اكتب طلب fetch واحد بيجيب JSON من URL، و اذكر إزاي تبعت POST بـ headers.",
+   "passCheck": [
+    "الطلب فيه URL و استدعاء fetch",
+    "الـ POST موضح بالـ method و الـ headers"
    ]
   }
  ],
@@ -967,6 +1063,96 @@
    ],
    "correctIndex": 0,
    "why": "ده تعريف الصفحة للـ prop."
+  },
+  {
+   "id": "mobile/3/0/3#q1",
+   "lessonKey": "mobile/3/0/3",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "alignItems بيحاذي الـ children في أنهي اتجاه؟",
+   "options": [
+    "الاتجاه العرضي (cross direction)",
+    "الاتجاه الرئيسي (main)",
+    "اتجاه النص بس",
+    "مفيش اتجاه محدد"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "mobile/3/0/3#q2",
+   "lessonKey": "mobile/3/0/3",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "إيه اللي بيفرق بين alignSelf و alignItems؟",
+   "options": [
+    "alignSelf بيغلب محاذاة الأب للابن",
+    "alignSelf للأب بس",
+    "alignItems بيغلب الابن",
+    "مفيش فرق"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول overriding the alignItems of the parent."
+  },
+  {
+   "id": "mobile/3/0/3#q3",
+   "lessonKey": "mobile/3/0/3",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "aspectRatio بيتحكم في إيه؟",
+   "options": [
+    "حجم البعد غير المحدد",
+    "لون العنصر",
+    "ترتيب العناصر",
+    "سرعة الرندر"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول undefined dimension."
+  },
+  {
+   "id": "mobile/5/0/1#q1",
+   "lessonKey": "mobile/5/0/1",
+   "phaseKey": "mobile/5",
+   "kind": "concept",
+   "prompt": "React Native بيوفر أنهي API للشبكة؟",
+   "options": [
+    "Fetch API",
+    "axios",
+    "XMLHttpRequest بس",
+    "WebSocket بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول provides the Fetch API."
+  },
+  {
+   "id": "mobile/5/0/1#q2",
+   "lessonKey": "mobile/5/0/1",
+   "phaseKey": "mobile/5",
+   "kind": "concept",
+   "prompt": "إزاي تعمل POST بـ fetch؟",
+   "options": [
+    "بتبعت object فيه method و headers و body",
+    "fetch مش بيعمل POST",
+    "لازم مكتبة خارجية",
+    "بـ XMLHttpRequest بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوضح الشكل ده."
+  },
+  {
+   "id": "mobile/5/0/1#q3",
+   "lessonKey": "mobile/5/0/1",
+   "phaseKey": "mobile/5",
+   "kind": "concept",
+   "prompt": "لو اشتغلت قبل كده بـ XMLHttpRequest، Fetch هيبان إيه؟",
+   "options": [
+    "مألوف",
+    "غريب تمامًا",
+    "مش موجود",
+    "أبطأ دايمًا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول will seem familiar."
   }
  ]
 }
