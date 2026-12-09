@@ -16234,7 +16234,7 @@
   "lessonKey": "data-engineering/10/0/1",
   "phaseKey": "data-engineering/10",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "records 4 | distinct_parts 2 | same_key_same_part True",
    "records 4 | distinct_parts 4 | same_key_same_part False",
@@ -16279,7 +16279,7 @@
   "lessonKey": "data-engineering/10/0/10",
   "phaseKey": "data-engineering/10",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "partitions 24 | brokers 3 | copies 48 | per_broker 16",
    "partitions 24 | brokers 3 | copies 24 | per_broker 8",
@@ -16549,7 +16549,7 @@
   "lessonKey": "data-engineering/10/0/6",
   "phaseKey": "data-engineering/10",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "replicas 3 | min_isr 2 | in_sync 2 | writable True",
    "replicas 3 | min_isr 2 | in_sync 2 | writable False",
@@ -16639,7 +16639,7 @@
   "lessonKey": "data-engineering/10/0/8",
   "phaseKey": "data-engineering/10",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "v1_fields 2 | v2_fields 3 | backward True | forward False",
    "v1_fields 2 | v2_fields 3 | backward False | forward True",
@@ -16729,7 +16729,7 @@
   "lessonKey": "data-engineering/11/0/0",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "prefixes 6 | sample dt=2026-12-08/hour=0 | depth 2",
    "prefixes 6 | sample dt=2026-12-08/hour=0 | depth 3",
@@ -16774,7 +16774,7 @@
   "lessonKey": "data-engineering/11/0/1",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "partitions 100 | days_scanned 3 | rows_scanned 30000 | saved 970000",
    "partitions 100 | days_scanned 3 | rows_scanned 300000 | saved 700000",
@@ -16819,7 +16819,7 @@
   "lessonKey": "data-engineering/11/0/10",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "datasets 3 | allowed 2 | violations 1 | ok False",
    "datasets 3 | allowed 2 | violations 0 | ok True",
@@ -16864,7 +16864,7 @@
   "lessonKey": "data-engineering/11/0/11",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "checks 4 | done True | waited_s 240 | left 8",
    "checks 4 | done True | waited_s 240 | left 4",
@@ -16954,7 +16954,7 @@
   "lessonKey": "data-engineering/11/0/3",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "nodes 4 | slices 8 | per_node 2 | leader 1",
    "nodes 4 | slices 8 | per_node 2 | leader 0",
@@ -16999,7 +16999,7 @@
   "lessonKey": "data-engineering/11/0/4",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "files 12 | slices 8 | per_slice 1 | balanced False",
    "files 12 | slices 8 | per_slice 2 | balanced True",
@@ -17044,7 +17044,7 @@
   "lessonKey": "data-engineering/11/0/5",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "ext_copied 0 | ext_files 40 | mg_copied 1000000",
    "ext_copied 40 | ext_files 40 | mg_copied 1000000",
@@ -17089,7 +17089,7 @@
   "lessonKey": "data-engineering/11/0/6",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "raw_mb 800 | parquet_mb 120 | ratio 6.7 | saves_mb 680",
    "raw_mb 800 | parquet_mb 120 | ratio 6.7 | saves_mb 920",
@@ -17134,7 +17134,7 @@
   "lessonKey": "data-engineering/11/0/7",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "queries 40 | slot_seconds 1200 | util 0.2 | underused True",
    "queries 40 | slot_seconds 1200 | util 0.2 | underused False",
@@ -17179,7 +17179,7 @@
   "lessonKey": "data-engineering/11/0/8",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "actions 2 | read True | write False | denied 1",
    "actions 2 | read False | write True | denied 1",
@@ -17224,7 +17224,7 @@
   "lessonKey": "data-engineering/11/0/9",
   "phaseKey": "data-engineering/11",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "daily 40 | monthly 1200 | cap 100 | over True | days_left 2",
    "daily 40 | monthly 1200 | cap 100 | over False | days_left 2",
@@ -17269,7 +17269,7 @@
   "lessonKey": "data-engineering/12/0/0",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "fields 3 | missing 0 | types_ok False",
    "fields 3 | missing 0 | types_ok True",
@@ -17359,7 +17359,7 @@
   "lessonKey": "data-engineering/12/0/10",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "mtta 15 | mttr 80 | within_sla False",
    "mtta 15 | mttr 80 | within_sla True",
@@ -17404,7 +17404,7 @@
   "lessonKey": "data-engineering/12/0/11",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "runs 200 | failed 3 | availability 98.5 | meets False",
    "runs 200 | failed 3 | availability 98.5 | meets True",
@@ -17539,7 +17539,7 @@
   "lessonKey": "data-engineering/12/0/4",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "checks 3 | failed 1 | suite_ok False",
    "checks 3 | failed 0 | suite_ok True",
@@ -17584,7 +17584,7 @@
   "lessonKey": "data-engineering/12/0/5",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "rows 3 | not_null_fail 1 | unique_fail 1 | tests_ok False",
    "rows 3 | not_null_fail 1 | unique_fail 0 | tests_ok False",
@@ -17629,7 +17629,7 @@
   "lessonKey": "data-engineering/12/0/6",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "avg 100 | spread 4 | dev 7.5 | alert True",
    "avg 100 | spread 4 | dev 7.5 | alert False",
@@ -17674,7 +17674,7 @@
   "lessonKey": "data-engineering/12/0/7",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "nodes 4 | children_of_stg 1 | roots 1",
    "nodes 4 | children_of_stg 2 | roots 1",
@@ -17719,7 +17719,7 @@
   "lessonKey": "data-engineering/12/0/8",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "cols 4 | pii 2 | public 2 | masked 2",
    "cols 4 | pii 3 | public 1 | masked 3",
@@ -17764,7 +17764,7 @@
   "lessonKey": "data-engineering/12/0/9",
   "phaseKey": "data-engineering/12",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "partitions 3 | expired 1 | kept 2 | oldest 2026-11-01",
    "partitions 3 | expired 2 | kept 1 | oldest 2026-11-01",
@@ -22084,7 +22084,7 @@
   "lessonKey": "data-engineering/8/0/9",
   "phaseKey": "data-engineering/8",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "groups 2 | a_top 30 | ties 1",
    "groups 2 | a_top 30 | ties 0",
@@ -22534,7 +22534,7 @@
   "lessonKey": "data-engineering/9/0/7",
   "phaseKey": "data-engineering/9",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "retries 3 | waits [30, 60, 120] | total 210 | within_sla True",
    "retries 3 | waits [30, 60, 90] | total 180 | within_sla True",
@@ -25560,6 +25560,141 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيوصف بنية المستند؟",
+  "options": [
+   "شجرة عناصر ليها أب و أبناء",
+   "ملف نصي مسطح",
+   "قائمة ألوان",
+   "جدول خطوط"
+  ],
+  "correctIndex": 0,
+  "why": "الشجرة هي أساس الوصول.",
+  "lessonKey": "desktop/3/0/0",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه querySelector؟",
+  "options": [
+   "أول عنصر مطابق",
+   "كل العناصر",
+   "آخر عنصر",
+   "نص العنصر"
+  ],
+  "correctIndex": 0,
+  "why": "الاختيار بيقف على أول تطابق.",
+  "lessonKey": "desktop/3/0/0",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/0#q2"
+ },
+ {
+  "id": "desktop/3/0/0#q3",
+  "lessonKey": "desktop/3/0/0",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Shop\n2\nStore\nen",
+   "Store\n1\nStore\nen",
+   "Shop\n1\nStore\nen",
+   "Shop\n1\nStore\nar"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنستخدم عناصر دلالية؟",
+  "options": [
+   "عشان الدور يبقى مفهوم",
+   "عشان الحجم يقل",
+   "عشان السرعة",
+   "عشان الألوان"
+  ],
+  "correctIndex": 0,
+  "why": "الدور بيوصف البنية.",
+  "lessonKey": "desktop/3/0/1",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/1#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحسب كدور في الصفحة؟",
+  "options": [
+   "nav و main و header",
+   "div بس",
+   "span بس",
+   "p بس"
+  ],
+  "correctIndex": 0,
+  "why": "أسماء العناصر بتحدد الدور.",
+  "lessonKey": "desktop/3/0/1",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/1#q2"
+ },
+ {
+  "id": "desktop/3/0/1#q3",
+  "lessonKey": "desktop/3/0/1",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "4\nheader,nav,main,article\n2\n/",
+   "5\nheader,nav,main,article,footer\n3\n/",
+   "5\nheader,nav,main,article,footer\n2",
+   "5\nheader,nav,main,article,footer\n2\n/"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه وظيفة aria-label؟",
+  "options": [
+   "توفير اسم مقروء للعنصر",
+   "تغيير اللون",
+   "تحديد الحجم",
+   "إخفاء العنصر"
+  ],
+  "correctIndex": 0,
+  "why": "الاسم بيوصف الغرض.",
+  "lessonKey": "desktop/3/0/10",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة role على عنصر مش HTML معروف؟",
+  "options": [
+   "بيوضح نوعه للمساعد الصوتي",
+   "بيسرع الرسم",
+   "بيقلل الحجم",
+   "بيغير الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "الدور بيوصف السلوك.",
+  "lessonKey": "desktop/3/0/10",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/10#q2"
+ },
+ {
+  "id": "desktop/3/0/10#q3",
+  "lessonKey": "desktop/3/0/10",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Close dialog\n-1\n40\n2",
+   "Close dialog\n0\n40\n2",
+   "Close dialog\n0\n4\n2",
+   "dialog\n0\n40\n1"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "desktop/3/0/11",
   "kind": "concept",
   "prompt": "إيه أقل نسبة تباين للنص العادي في WCAG؟",
@@ -25602,6 +25737,51 @@
    "21\n3.9"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "من إيه بيتحسب الـ em؟",
+  "options": [
+   "حجم خط العنصر نفسه",
+   "حجم خط الجذر",
+   "عرض الشاشة",
+   "ارتفاع الصفحة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ em نسبي للعنصر.",
+  "lessonKey": "desktop/3/0/12",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده box-sizing؟",
+  "options": [
+   "هل العرض شامل الحشو",
+   "لون الخلفية",
+   "نوع الحد",
+   "مكان العنصر"
+  ],
+  "correctIndex": 0,
+  "why": "النموذج بيحدد الحساب.",
+  "lessonKey": "desktop/3/0/12",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/12#q2"
+ },
+ {
+  "id": "desktop/3/0/12#q3",
+  "lessonKey": "desktop/3/0/12",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
+   "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
+   "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)",
+   "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -25782,6 +25962,51 @@
    "#0a7\n12px\n12px"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله المتصفح بصيغة اللون؟",
+  "options": [
+   "بيوحدها لـ rgb",
+   "بيحولها لصورة",
+   "بيحذفها",
+   "بيحولها لنص"
+  ],
+  "correctIndex": 0,
+  "why": "التوحيد بيخلي الحساب ممكن.",
+  "lessonKey": "desktop/3/0/9",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بتقيسه نسبة التباين؟",
+  "options": [
+   "فرق الإضاءة بين اللونين",
+   "حجم الخط",
+   "سماكة الحد",
+   "المسافة"
+  ],
+  "correctIndex": 0,
+  "why": "الإضاءة هي الأساس.",
+  "lessonKey": "desktop/3/0/9",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/9#q2"
+ },
+ {
+  "id": "desktop/3/0/9#q3",
+  "lessonKey": "desktop/3/0/9",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
+   "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
+   "rgb(0, 128, 0)\n0.1544\n4.50\ntrue",
+   "rgb(0, 128, 0)\n0.1544\n5.14\ntrue"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -43144,7 +43369,7 @@
   "lessonKey": "odoo/1/0/0",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "total 358 | master 120 | duplicates 238",
    "total 358 | master 358 | duplicates 0",
@@ -43189,7 +43414,7 @@
   "lessonKey": "odoo/1/0/1",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "catalog 5 | installed 4 | missing 1",
    "catalog 5 | installed 5 | missing 0",
@@ -43234,7 +43459,7 @@
   "lessonKey": "odoo/1/0/10",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "states 5 | draft_to_done True | done_to_draft False",
    "states 5 | draft_to_done True | done_to_draft True",
@@ -43279,7 +43504,7 @@
   "lessonKey": "odoo/1/0/11",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "phases 5 | first discovery | last go_live | ordered True",
    "phases 5 | first configuration | last go_live | ordered True",
@@ -43324,7 +43549,7 @@
   "lessonKey": "odoo/1/0/2",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "untaxed 300 | tax 42.0 | total 342.0 | invoiced True",
    "untaxed 300 | tax 42.0 | total 300 | invoiced False",
@@ -43369,7 +43594,7 @@
   "lessonKey": "odoo/1/0/3",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "lines 2 | done 1 | partial 1",
    "lines 2 | done 2 | partial 0",
@@ -43414,7 +43639,7 @@
   "lessonKey": "odoo/1/0/4",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "moves 4 | on_hand 60 | negative False",
    "moves 4 | on_hand 100 | negative False",
@@ -43459,7 +43684,7 @@
   "lessonKey": "odoo/1/0/5",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "lines 4 | debits 620 | credits 620 | balanced True",
    "lines 4 | debits 620 | credits 500 | balanced False",
@@ -43504,7 +43729,7 @@
   "lessonKey": "odoo/1/0/6",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "accounts 5 | types 4 | assets 2",
    "accounts 5 | types 5 | assets 2",
@@ -43549,7 +43774,7 @@
   "lessonKey": "odoo/1/0/7",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "contracts 3 | open 2 | employees 2",
    "contracts 3 | open 1 | employees 2",
@@ -43594,7 +43819,7 @@
   "lessonKey": "odoo/1/0/8",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "records 5 | master 2 | transactions 3",
    "records 5 | master 3 | transactions 2",
@@ -43639,7 +43864,7 @@
   "lessonKey": "odoo/1/0/9",
   "phaseKey": "odoo/1",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "companies 2 | orders 4 | main_total 125 | branch_total 250",
    "companies 2 | orders 4 | main_total 125 | branch_total 200",
@@ -43648,6 +43873,726 @@
   ],
   "correctIndex": 0,
   "why": "الفرع 250 و الرئيسية 125 من أربع طلبات."
+ },
+ {
+  "id": "odoo/10/0/0#q1",
+  "lessonKey": "odoo/10/0/0",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه شرط ترحيل القيد؟",
+  "options": [
+   "تساوي المدين و الدائن",
+   "وجود عميل",
+   "موافقة المدير",
+   "ملف مرفق"
+  ],
+  "correctIndex": 0,
+  "why": "التوازن شرط."
+ },
+ {
+  "id": "odoo/10/0/0#q2",
+  "lessonKey": "odoo/10/0/0",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه مصدر القيود عادة؟",
+  "options": [
+   "الفواتير و المدفوعات المرحلة",
+   "إدخال يدوي فقط",
+   "ملف Excel",
+   "البنك فقط"
+  ],
+  "correctIndex": 0,
+  "why": "المستندات بتولد القيود."
+ },
+ {
+  "id": "odoo/10/0/0#q3",
+  "lessonKey": "odoo/10/0/0",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lines 2 | debit 500 | credit 500 | posted True",
+   "lines 2 | debit 500 | credit 0 | posted False",
+   "lines 2 | debit 500 | credit 500 | posted False",
+   "lines 2 | debit 500 | credit 501 | posted True"
+  ],
+  "correctIndex": 0,
+  "why": "سطرين متوازنين فالقيد مرحّل."
+ },
+ {
+  "id": "odoo/10/0/1#q1",
+  "lessonKey": "odoo/10/0/1",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إمتى تبقى الفاتورة مدفوعة؟",
+  "options": [
+   "لما المدفوع يساوي الإجمالي",
+   "لما تترحل",
+   "لما تتبعت",
+   "لما تُطبع"
+  ],
+  "correctIndex": 0,
+  "why": "التساوي هو الشرط."
+ },
+ {
+  "id": "odoo/10/0/1#q2",
+  "lessonKey": "odoo/10/0/1",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه معنى حالة partial؟",
+  "options": [
+   "دفعة جزئية و باقي متبقي",
+   "مدفوعة كاملة",
+   "ملغاة",
+   "مسودة"
+  ],
+  "correctIndex": 0,
+  "why": "الجزئية بتسيب رصيدًا."
+ },
+ {
+  "id": "odoo/10/0/1#q3",
+  "lessonKey": "odoo/10/0/1",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "total 1200 | paid 800 | residual 400 | state partial",
+   "total 1200 | paid 800 | residual 400 | state paid",
+   "total 1200 | paid 1200 | residual 0 | state paid",
+   "total 1200 | paid 800 | residual 401 | state partial"
+  ],
+  "correctIndex": 0,
+  "why": "دفع 800 من 1200 فالباقي 400 و الحالة جزئية."
+ },
+ {
+  "id": "odoo/10/0/10#q1",
+  "lessonKey": "odoo/10/0/10",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إمتى بيتم التعويض؟",
+  "options": [
+   "بعد الموافقة",
+   "فور التقديم",
+   "بعد سنة",
+   "عند الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الموافقة شرط."
+ },
+ {
+  "id": "odoo/10/0/10#q2",
+  "lessonKey": "odoo/10/0/10",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه فايدة سير الموافقة؟",
+  "options": [
+   "منع صرف بدون مراجعة",
+   "تسريع الشبكة",
+   "تقليل التخزين",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "المراجعة بتحمي المال."
+ },
+ {
+  "id": "odoo/10/0/10#q3",
+  "lessonKey": "odoo/10/0/10",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "expenses 3 | approved 280 | pending 1",
+   "expenses 3 | approved 430 | pending 0",
+   "expenses 3 | approved 200 | pending 2",
+   "expenses 3 | approved 280 | pending 2"
+  ],
+  "correctIndex": 0,
+  "why": "المعتمد 280 و واحد معلق."
+ },
+ {
+  "id": "odoo/10/0/11#q1",
+  "lessonKey": "odoo/10/0/11",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "ليه الراتب بيتقيد بمجموعة؟",
+  "options": [
+   "لأنه بيانات شخصية حساسة",
+   "لأنه رقم كبير",
+   "لأنه يتغير",
+   "لأنه محسوب"
+  ],
+  "correctIndex": 0,
+  "why": "الخصوصية هي السبب."
+ },
+ {
+  "id": "odoo/10/0/11#q2",
+  "lessonKey": "odoo/10/0/11",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق غير إخفاء الحقل؟",
+  "options": [
+   "صلاحية الوصول للسجل نفسه",
+   "تغيير اللغة",
+   "ضغط الملفات",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية متعددة المستويات."
+ },
+ {
+  "id": "odoo/10/0/11#q3",
+  "lessonKey": "odoo/10/0/11",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "fields 3 | visible 2 | hidden 1",
+   "fields 3 | visible 3 | hidden 0",
+   "fields 3 | visible 1 | hidden 2",
+   "fields 3 | visible 2 | hidden 2"
+  ],
+  "correctIndex": 0,
+  "why": "حقلين ظاهرين و الراتب مخفي."
+ },
+ {
+  "id": "odoo/10/0/2#q1",
+  "lessonKey": "odoo/10/0/2",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين شامل و غير شامل؟",
+  "options": [
+   "الشامل فيه الضريبة داخل السعر",
+   "مفيش فرق",
+   "الشامل أرخص",
+   "غير الشامل غير قانوني"
+  ],
+  "correctIndex": 0,
+  "why": "الموضع هو الفرق."
+ },
+ {
+  "id": "odoo/10/0/2#q2",
+  "lessonKey": "odoo/10/0/2",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه خطر الخلط بينهما؟",
+  "options": [
+   "فاتورة بقيمة ضريبة غلط",
+   "بطء النظام",
+   "نقص المساحة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الخطأ محاسبي و مالي."
+ },
+ {
+  "id": "odoo/10/0/2#q3",
+  "lessonKey": "odoo/10/0/2",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "untaxed 100.0 | tax 14.0 | total 114",
+   "untaxed 114.0 | tax 14.0 | total 114",
+   "untaxed 100.0 | tax 15.96 | total 114",
+   "untaxed 100.0 | tax 14.0 | total 115"
+  ],
+  "correctIndex": 0,
+  "why": "114 شامل 14% يعني صافي 100 و ضريبة 14."
+ },
+ {
+  "id": "odoo/10/0/3#q1",
+  "lessonKey": "odoo/10/0/3",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده الموضع الضريبي؟",
+  "options": [
+   "الضريبة المطبقة حسب العميل أو المنطقة",
+   "سعر المنتج",
+   "طريقة الدفع",
+   "نوع المخزون"
+  ],
+  "correctIndex": 0,
+  "why": "الموضع بيغير الضريبة."
+ },
+ {
+  "id": "odoo/10/0/3#q2",
+  "lessonKey": "odoo/10/0/3",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "ليه التصدير معفى عادة؟",
+  "options": [
+   "لأن الضريبة بتفرض في بلد الاستهلاك",
+   "لأنه أرخص",
+   "لأنه أسرع",
+   "لأنه غير قانوني"
+  ],
+  "correctIndex": 0,
+  "why": "مكان الاستهلاك هو المعيار."
+ },
+ {
+  "id": "odoo/10/0/3#q3",
+  "lessonKey": "odoo/10/0/3",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "partner export | rate 0.0 | tax 0.0",
+   "partner export | rate 0.14 | tax 70.0",
+   "partner domestic | rate 0.0 | tax 0.0",
+   "partner export | rate 0.0 | tax 0.1"
+  ],
+  "correctIndex": 0,
+  "why": "التصدير بنسبة صفر فالضريبة صفر."
+ },
+ {
+  "id": "odoo/10/0/4#q1",
+  "lessonKey": "odoo/10/0/4",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه هدف المطابقة؟",
+  "options": [
+   "التأكد إن كل حركة بنكية مسجلة",
+   "تسريع الشبكة",
+   "تقليل المساحة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الاتساق بين البنك و الدفاتر."
+ },
+ {
+  "id": "odoo/10/0/4#q2",
+  "lessonKey": "odoo/10/0/4",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه سبب حركة غير مطابقة؟",
+  "options": [
+   "دفعة مسجلة بشكل مختلف أو ناقصة",
+   "زيادة السرعة",
+   "نقص البيانات",
+   "خطأ في الطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "الاختلاف بيحتاج مراجعة."
+ },
+ {
+  "id": "odoo/10/0/4#q3",
+  "lessonKey": "odoo/10/0/4",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lines 3 | matched 2 | unmatched 1",
+   "lines 3 | matched 3 | unmatched 0",
+   "lines 3 | matched 1 | unmatched 2",
+   "lines 3 | matched 2 | unmatched 2"
+  ],
+  "correctIndex": 0,
+  "why": "حركتين مطابقتين و واحدة لا."
+ },
+ {
+  "id": "odoo/10/0/5#q1",
+  "lessonKey": "odoo/10/0/5",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه مصدر أرقام التقارير؟",
+  "options": [
+   "القيود المرحلة",
+   "ملفات Excel",
+   "تقدير المدير",
+   "الفواتير غير المرحلة"
+  ],
+  "correctIndex": 0,
+  "why": "المرحل فقط بيدخل التقارير."
+ },
+ {
+  "id": "odoo/10/0/5#q2",
+  "lessonKey": "odoo/10/0/5",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه معنى هامش الربح؟",
+  "options": [
+   "نسبة الربح من الإيراد",
+   "نسبة المصروف من الربح",
+   "حجم الإيراد",
+   "عدد العمليات"
+  ],
+  "correctIndex": 0,
+  "why": "النسبة بتوضح الكفاءة."
+ },
+ {
+  "id": "odoo/10/0/5#q3",
+  "lessonKey": "odoo/10/0/5",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "income 5000 | expense 3200 | profit 1800 | margin 36.0",
+   "income 5000 | expense 3200 | profit 1800 | margin 64.0",
+   "income 5000 | expense 3200 | profit 3200 | margin 36.0",
+   "income 5000 | expense 3200 | profit 1800 | margin 36.1"
+  ],
+  "correctIndex": 0,
+  "why": "ربح 1800 و هامش 36%."
+ },
+ {
+  "id": "odoo/10/0/6#q1",
+  "lessonKey": "odoo/10/0/6",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيربط الموظف بالقسم؟",
+  "options": [
+   "حقل القسم في سجل الموظف",
+   "العقد",
+   "الراتب",
+   "المسمى فقط"
+  ],
+  "correctIndex": 0,
+  "why": "القسم جزء من السجل."
+ },
+ {
+  "id": "odoo/10/0/6#q2",
+  "lessonKey": "odoo/10/0/6",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "ليه نفصل الموظف عن العقد؟",
+  "options": [
+   "لأن بيانات الموظف تبقى ثابتة و العقود تتغير",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيحفظ التاريخ."
+ },
+ {
+  "id": "odoo/10/0/6#q3",
+  "lessonKey": "odoo/10/0/6",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "employees 3 | depts 2 | biggest sales",
+   "employees 3 | depts 3 | biggest sales",
+   "employees 3 | depts 2 | biggest hr",
+   "employees 5 | depts 2 | biggest sales"
+  ],
+  "correctIndex": 0,
+  "why": "تلات موظفين على قسمين و sales أكبرها."
+ },
+ {
+  "id": "odoo/10/0/7#q1",
+  "lessonKey": "odoo/10/0/7",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين الإجمالي و الصافي؟",
+  "options": [
+   "الصافي بعد الخصومات",
+   "مفيش فرق",
+   "الصافي أعلى",
+   "الإجمالي بعد الضريبة"
+  ],
+  "correctIndex": 0,
+  "why": "الخصومات هي الفرق."
+ },
+ {
+  "id": "odoo/10/0/7#q2",
+  "lessonKey": "odoo/10/0/7",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "ليه قواعد الرواتب بتتحدث؟",
+  "options": [
+   "لتغير القوانين و الشرائح",
+   "لأنها أسرع",
+   "لأنها أصغر",
+   "لأنها مطلوبة تقنيًا"
+  ],
+  "correctIndex": 0,
+  "why": "التشريع بيتغير."
+ },
+ {
+  "id": "odoo/10/0/7#q3",
+  "lessonKey": "odoo/10/0/7",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "gross 10000 | deductions 2 | deducted 1500.0 | net 8500.0",
+   "gross 10000 | deductions 2 | deducted 1000.0 | net 9000.0",
+   "gross 10000 | deductions 2 | deducted 1500.0 | net 10000.0",
+   "gross 10000 | deductions 2 | deducted 1500.0 | net 8500.1"
+  ],
+  "correctIndex": 0,
+  "why": "خصم 1500 من 10000 يعني صافي 8500."
+ },
+ {
+  "id": "odoo/10/0/8#q1",
+  "lessonKey": "odoo/10/0/8",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد الرصيد؟",
+  "options": [
+   "المخصص السنوي ناقص المستهلك",
+   "عدد الموظفين",
+   "الراتب",
+   "القسم"
+  ],
+  "correctIndex": 0,
+  "why": "المخصص هو الحد."
+ },
+ {
+  "id": "odoo/10/0/8#q2",
+  "lessonKey": "odoo/10/0/8",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "ليه الرصيد مرتبط بالسنة؟",
+  "options": [
+   "لأن الاستحقاق سنوي",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب تقنيًا"
+  ],
+  "correctIndex": 0,
+  "why": "الدورة السنوية هي الأساس."
+ },
+ {
+  "id": "odoo/10/0/8#q3",
+  "lessonKey": "odoo/10/0/8",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "allocation 21 | taken 8 | balance 13",
+   "allocation 21 | taken 8 | balance 8",
+   "allocation 21 | taken 3 | balance 18",
+   "allocation 21 | taken 8 | balance 14"
+  ],
+  "correctIndex": 0,
+  "why": "21 ناقص 8 يعني 13 يومًا متبقية."
+ },
+ {
+  "id": "odoo/10/0/9#q1",
+  "lessonKey": "odoo/10/0/9",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه فايدة مراحل التوظيف؟",
+  "options": [
+   "قياس التسرب بين المراحل",
+   "تسريع المقابلات",
+   "تقليل الرواتب",
+   "زيادة المتقدمين"
+  ],
+  "correctIndex": 0,
+  "why": "المراحل بتكشف الضعف."
+ },
+ {
+  "id": "odoo/10/0/9#q2",
+  "lessonKey": "odoo/10/0/9",
+  "phaseKey": "odoo/10",
+  "kind": "concept",
+  "prompt": "إيه مؤشر مشكلة في المراحل المبكرة؟",
+  "options": [
+   "تسرب كبير بين التقديم و المقابلة",
+   "زيادة الرواتب",
+   "نقص الملفات",
+   "طول الأسماء"
+  ],
+  "correctIndex": 0,
+  "why": "التسرب المبكر بيكلف."
+ },
+ {
+  "id": "odoo/10/0/9#q3",
+  "lessonKey": "odoo/10/0/9",
+  "phaseKey": "odoo/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "stages 4 | applied 40 | hired 1 | conv_pct 2.5",
+   "stages 4 | applied 40 | hired 1 | conv_pct 25.0",
+   "stages 4 | applied 40 | hired 2 | conv_pct 2.5",
+   "stages 4 | applied 40 | hired 1 | conv_pct 2.6"
+  ],
+  "correctIndex": 0,
+  "why": "معين واحد من 40 يعني 2.5%."
+ },
+ {
+  "id": "odoo/11/0/0#q1",
+  "lessonKey": "odoo/11/0/0",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده الطلب في واجهة JSON-2؟",
+  "options": [
+   "الموديل و الدالة و المعاملات",
+   "اسم المستخدم فقط",
+   "الواجهة الرسومية",
+   "نوع القاعدة"
+  ],
+  "correctIndex": 0,
+  "why": "الطلب بيوصف العملية."
+ },
+ {
+  "id": "odoo/11/0/0#q2",
+  "lessonKey": "odoo/11/0/0",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة تحديد الحقول المطلوبة؟",
+  "options": [
+   "تقليل حجم الاستجابة",
+   "زيادة السرعة فقط",
+   "تقليل المساحة",
+   "تحسين الضغط"
+  ],
+  "correctIndex": 0,
+  "why": "أقل بيانات تتنقل."
+ },
+ {
+  "id": "odoo/11/0/0#q3",
+  "lessonKey": "odoo/11/0/0",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "keys 3 | model res.partner | method search_read | has_id False",
+   "keys 4 | model res.partner | method search_read | has_id False",
+   "keys 4 | model res.partner | method create | has_id False",
+   "keys 5 | model res.partner | method search_read | has_id False"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مفاتيح في الطلب و الدالة search_read و لا يوجد id."
+ },
+ {
+  "id": "odoo/11/0/1#q1",
+  "lessonKey": "odoo/11/0/1",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة مفتاح API بدل كلمة المرور؟",
+  "options": [
+   "صلاحيات محددة و إمكانية إلغاء مستقلة",
+   "أسرع",
+   "أصغر",
+   "أجمل"
+  ],
+  "correctIndex": 0,
+  "why": "التحكم الدقيق هو الفايدة."
+ },
+ {
+  "id": "odoo/11/0/1#q2",
+  "lessonKey": "odoo/11/0/1",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتعمل عند تسريب مفتاح؟",
+  "options": [
+   "إلغاؤه و إصدار جديد",
+   "تغيير كلمة المرور فقط",
+   "حذف القاعدة",
+   "إيقاف الخادم"
+  ],
+  "correctIndex": 0,
+  "why": "الإلغاء بيمنع سوء الاستخدام."
+ },
+ {
+  "id": "odoo/11/0/1#q3",
+  "lessonKey": "odoo/11/0/1",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "headers 2 | has_auth True | scheme Bearer | no_password True",
+   "headers 2 | has_auth True | scheme Basic | no_password True",
+   "headers 2 | has_auth False | scheme Bearer | no_password True",
+   "headers 3 | has_auth True | scheme Bearer | no_password True"
+  ],
+  "correctIndex": 0,
+  "why": "ترويستين و المصادقة Bearer و بدون كلمة مرور."
+ },
+ {
+  "id": "odoo/11/0/10#q1",
+  "lessonKey": "odoo/11/0/10",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتقيد للوصول الخارجي؟",
+  "options": [
+   "العنوان و الصلاحيات و المفتاح",
+   "اسم المستخدم فقط",
+   "نوع المتصفح",
+   "حجم الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية متعددة الطبقات."
+ },
+ {
+  "id": "odoo/11/0/10#q2",
+  "lessonKey": "odoo/11/0/10",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "ليه التقييد بالعنوان وحده مش كفاية؟",
+  "options": [
+   "لأن المفتاح المسرب يعمل من عنوان مسموح",
+   "لأنه بطيء",
+   "لأنه صغير",
+   "لأنه مكلف"
+  ],
+  "correctIndex": 0,
+  "why": "المفتاح و الصلاحيات ضرورية."
+ },
+ {
+  "id": "odoo/11/0/10#q3",
+  "lessonKey": "odoo/11/0/10",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "requests 3 | blocked 1 | allowed 2",
+   "requests 3 | blocked 0 | allowed 3",
+   "requests 3 | blocked 2 | allowed 1",
+   "requests 3 | blocked 1 | allowed 3"
+  ],
+  "correctIndex": 0,
+  "why": "طلب واحد من عنوان غير مسموح."
+ },
+ {
+  "id": "odoo/11/0/11#q1",
+  "lessonKey": "odoo/11/0/11",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة الويبهوك؟",
+  "options": [
+   "إبلاغ النظام الخارجي فورًا عند الحدث",
+   "تقليل البيانات",
+   "تسريع الشبكة",
+   "تشفير الرسائل"
+  ],
+  "correctIndex": 0,
+  "why": "الإبلاغ الفوري هو الهدف."
+ },
+ {
+  "id": "odoo/11/0/11#q2",
+  "lessonKey": "odoo/11/0/11",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "ليه الويبهوك لازم يكون آمن التكرار؟",
+  "options": [
+   "لأن التسليم قد يتكرر عند الفشل",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار وارد فالمستقبل لازم يتحمله."
+ },
+ {
+  "id": "odoo/11/0/11#q3",
+  "lessonKey": "odoo/11/0/11",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "events 3 | kinds 2 | total_delivered 3 | matched True",
+   "events 3 | kinds 3 | total_delivered 3 | matched True",
+   "events 3 | kinds 2 | total_delivered 2 | matched False",
+   "events 3 | kinds 2 | total_delivered 4 | matched True"
+  ],
+  "correctIndex": 0,
+  "why": "تلات أحداث من نوعين و تلات تسليمات."
  },
  {
   "id": "odoo/11/0/2#q1",
@@ -43740,6 +44685,816 @@
   "why": "الناتج الحقيقي من نداء API حقيقي."
  },
  {
+  "id": "odoo/11/0/4#q1",
+  "lessonKey": "odoo/11/0/4",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه ميزة RPC في Odoo؟",
+  "options": [
+   "وصول مباشر لدوال الموديل بدون تصميم موارد",
+   "أسرع شبكة",
+   "أقل بيانات",
+   "تشفير أقوى"
+  ],
+  "correctIndex": 0,
+  "why": "الوصول المباشر بيوفر طبقة."
+ },
+ {
+  "id": "odoo/11/0/4#q2",
+  "lessonKey": "odoo/11/0/4",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه ميزة REST؟",
+  "options": [
+   "واجهة موحدة معروفة لأي عميل",
+   "أسرع",
+   "أصغر",
+   "أكثر أمانًا"
+  ],
+  "correctIndex": 0,
+  "why": "التوافق مع الأدوات هو الفايدة."
+ },
+ {
+  "id": "odoo/11/0/4#q3",
+  "lessonKey": "odoo/11/0/4",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "rpc 3 | rest 2 | verbs 2 | rpc_verbs 3",
+   "rpc 3 | rest 2 | verbs 2 | rpc_verbs 2",
+   "rpc 3 | rest 3 | verbs 2 | rpc_verbs 3",
+   "rpc 3 | rest 2 | verbs 2 | rpc_verbs 4"
+  ],
+  "correctIndex": 0,
+  "why": "تلات نداءات RPC و اتنين REST بفعلين مختلفين."
+ },
+ {
+  "id": "odoo/11/0/5#q1",
+  "lessonKey": "odoo/11/0/5",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتطابق في الاستيراد؟",
+  "options": [
+   "عدد الأعمدة و القيم المطلوبة",
+   "اسم الملف",
+   "حجم الملف",
+   "نوع الترميز فقط"
+  ],
+  "correctIndex": 0,
+  "why": "التطابق شرط النجاح."
+ },
+ {
+  "id": "odoo/11/0/5#q2",
+  "lessonKey": "odoo/11/0/5",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "ليه نتحقق قبل الاستيراد؟",
+  "options": [
+   "لتقليل الإدخال الجزئي و الأخطاء",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق المبكر بيوفر وقتًا."
+ },
+ {
+  "id": "odoo/11/0/5#q3",
+  "lessonKey": "odoo/11/0/5",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "cols 2 | rows 3 | bad 1",
+   "cols 2 | rows 3 | bad 0",
+   "cols 2 | rows 4 | bad 1",
+   "cols 2 | rows 3 | bad 2"
+  ],
+  "correctIndex": 0,
+  "why": "عمودين و تلات صفوف و صف واحد ناقص القيمة."
+ },
+ {
+  "id": "odoo/11/0/6#q1",
+  "lessonKey": "odoo/11/0/6",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد معدل المزامنة؟",
+  "options": [
+   "الفاصل الزمني للمهمة",
+   "اسم المهمة",
+   "حجم البيانات",
+   "نوع الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "الفاصل هو المعدل."
+ },
+ {
+  "id": "odoo/11/0/6#q2",
+  "lessonKey": "odoo/11/0/6",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه خطر المزامنة المتكررة جدًا؟",
+  "options": [
+   "حمل على النظام و حدود الواجهة",
+   "نقص البيانات",
+   "زيادة المستخدمين",
+   "بطء القرص"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار بيكلف."
+ },
+ {
+  "id": "odoo/11/0/6#q3",
+  "lessonKey": "odoo/11/0/6",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "interval_hours 6 | runs_per_day 4 | weekly 28",
+   "interval_hours 6 | runs_per_day 6 | weekly 42",
+   "interval_hours 6 | runs_per_day 4 | weekly 24",
+   "interval_hours 6 | runs_per_day 4 | weekly 29"
+  ],
+  "correctIndex": 0,
+  "why": "كل 6 ساعات يعني 4 يوميًا و 28 أسبوعيًا."
+ },
+ {
+  "id": "odoo/11/0/7#q1",
+  "lessonKey": "odoo/11/0/7",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إمتى تعيد المحاولة؟",
+  "options": [
+   "لما الخطأ مؤقت زي المهلة",
+   "لما البيانات غير صالحة",
+   "دائمًا",
+   "أبدًا"
+  ],
+  "correctIndex": 0,
+  "why": "المؤقت بس بيستحق الإعادة."
+ },
+ {
+  "id": "odoo/11/0/7#q2",
+  "lessonKey": "odoo/11/0/7",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه خطر إعادة المحاولة على خطأ دائم؟",
+  "options": [
+   "تكرار الفشل و إهدار الوقت",
+   "زيادة السرعة",
+   "نقص البيانات",
+   "تحسن الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "الإعادة بلا فايدة بتضيع وقتًا."
+ },
+ {
+  "id": "odoo/11/0/7#q3",
+  "lessonKey": "odoo/11/0/7",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "errors 3 | retried 2 | failed_fast 1",
+   "errors 3 | retried 3 | failed_fast 0",
+   "errors 3 | retried 1 | failed_fast 2",
+   "errors 3 | retried 2 | failed_fast 2"
+  ],
+  "correctIndex": 0,
+  "why": "خطأين مؤقتين و واحد دائم."
+ },
+ {
+  "id": "odoo/11/0/8#q1",
+  "lessonKey": "odoo/11/0/8",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة الدفعات في التكامل؟",
+  "options": [
+   "تقليل حجم الطلب و تجنب حدود الواجهة",
+   "تشفير البيانات",
+   "تقليل المساحة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "التحكم في الحمل هو الهدف."
+ },
+ {
+  "id": "odoo/11/0/8#q2",
+  "lessonKey": "odoo/11/0/8",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه نتيجة تجاوز الحد؟",
+  "options": [
+   "رفض الطلبات و انتظار",
+   "زيادة السرعة",
+   "نقص البيانات",
+   "تحسن الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "الحد بيحمي الخدمة."
+ },
+ {
+  "id": "odoo/11/0/8#q3",
+  "lessonKey": "odoo/11/0/8",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "records 250 | batches 3 | over_limit False",
+   "records 250 | batches 3 | over_limit True",
+   "records 250 | batches 2 | over_limit False",
+   "records 250 | batches 4 | over_limit False"
+  ],
+  "correctIndex": 0,
+  "why": "250 على دفعات 100 تعني 3 دفعات."
+ },
+ {
+  "id": "odoo/11/0/9#q1",
+  "lessonKey": "odoo/11/0/9",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "إيه هدف اختبار التكامل؟",
+  "options": [
+   "التأكد من عمل المسار كاملًا",
+   "اختبار الواجهة فقط",
+   "قياس السرعة",
+   "قياس الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "المسار كاملًا هو الهدف."
+ },
+ {
+  "id": "odoo/11/0/9#q2",
+  "lessonKey": "odoo/11/0/9",
+  "phaseKey": "odoo/11",
+  "kind": "concept",
+  "prompt": "ليه نختبر الحالات السلبية؟",
+  "options": [
+   "للتأكد من رفض المدخلات غير الصالحة",
+   "لأنها أسرع",
+   "لأنها أصغر",
+   "لأنها مطلوبة"
+  ],
+  "correctIndex": 0,
+  "why": "الرفض الصحيح جزء من السلوك."
+ },
+ {
+  "id": "odoo/11/0/9#q3",
+  "lessonKey": "odoo/11/0/9",
+  "phaseKey": "odoo/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "cases 3 | passed 2 | failed 1 | green False",
+   "cases 3 | passed 3 | failed 0 | green True",
+   "cases 3 | passed 1 | failed 2 | green False",
+   "cases 3 | passed 2 | failed 2 | green False"
+  ],
+  "correctIndex": 0,
+  "why": "حالتين ناجحتين و واحدة فاشلة فالمجموعة ليست خضراء."
+ },
+ {
+  "id": "odoo/12/0/0#q1",
+  "lessonKey": "odoo/12/0/0",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بتضمنه السقالة؟",
+  "options": [
+   "بنية صحيحة للموديول من البداية",
+   "تشفير الكود",
+   "ضغط الملفات",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "البنية الصحيحة تمنع أخطاء التحميل."
+ },
+ {
+  "id": "odoo/12/0/0#q2",
+  "lessonKey": "odoo/12/0/0",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه أهمية ملف البيان؟",
+  "options": [
+   "الخادم بيقراه ليعرف الموديول",
+   "بيشفر الكود",
+   "بيضغط الملفات",
+   "بيحذف الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "البيان تعريف الموديول."
+ },
+ {
+  "id": "odoo/12/0/0#q3",
+  "lessonKey": "odoo/12/0/0",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "files 6 | dirs 3 | manifest True",
+   "files 6 | dirs 2 | manifest True",
+   "files 6 | dirs 3 | manifest False",
+   "files 6 | dirs 4 | manifest True"
+  ],
+  "correctIndex": 0,
+  "why": "ست ملفات في تلات مجلدات و ملف بيان موجود."
+ },
+ {
+  "id": "odoo/12/0/1#q1",
+  "lessonKey": "odoo/12/0/1",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة TransactionCase؟",
+  "options": [
+   "عزل كل اختبار و رجوع البيانات بعده",
+   "تسريع التنفيذ",
+   "تقليل الملفات",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "العزل بيمنع التلوث بين الاختبارات."
+ },
+ {
+  "id": "odoo/12/0/1#q2",
+  "lessonKey": "odoo/12/0/1",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يغطيه الاختبار؟",
+  "options": [
+   "المنطق و الحالات الحدية",
+   "الواجهة فقط",
+   "السجلات فقط",
+   "الملفات فقط"
+  ],
+  "correctIndex": 0,
+  "why": "التغطية المنطقية هي الهدف."
+ },
+ {
+  "id": "odoo/12/0/1#q3",
+  "lessonKey": "odoo/12/0/1",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "tests 3 | passed 2 | failed 1",
+   "tests 3 | passed 3 | failed 0",
+   "tests 3 | passed 1 | failed 2",
+   "tests 3 | passed 2 | failed 2"
+  ],
+  "correctIndex": 0,
+  "why": "اختبارين ناجحين و واحد فاشل."
+ },
+ {
+  "id": "odoo/12/0/10#q1",
+  "lessonKey": "odoo/12/0/10",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "ليه خطة الرجوع ضرورية؟",
+  "options": [
+   "للتعافي السريع لو ظهر خطأ",
+   "لتسريع النشر",
+   "لتقليل الملفات",
+   "لأنها مطلوبة تقنيًا"
+  ],
+  "correctIndex": 0,
+  "why": "التعافي هو الضمان."
+ },
+ {
+  "id": "odoo/12/0/10#q2",
+  "lessonKey": "odoo/12/0/10",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق قبل النشر؟",
+  "options": [
+   "الاختبارات و النسخة الاحتياطية و سكربت الترقية",
+   "اسم المستخدم",
+   "حجم القرص",
+   "نوع المتصفح"
+  ],
+  "correctIndex": 0,
+  "why": "البنود الأساسية."
+ },
+ {
+  "id": "odoo/12/0/10#q3",
+  "lessonKey": "odoo/12/0/10",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "checks 4 | done 3 | ready False",
+   "checks 4 | done 4 | ready True",
+   "checks 4 | done 3 | ready True",
+   "checks 4 | done 4 | ready False"
+  ],
+  "correctIndex": 0,
+  "why": "تلات بنود مكتملة من أربعة فالنشر مش جاهز."
+ },
+ {
+  "id": "odoo/12/0/11#q1",
+  "lessonKey": "odoo/12/0/11",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه مؤشر نجاح النشر؟",
+  "options": [
+   "انخفاض التذاكر يومًا بعد يوم",
+   "زيادة التذاكر",
+   "ثباتها",
+   "اختفاء السجلات"
+  ],
+  "correctIndex": 0,
+  "why": "الانخفاض بيبين استقرار النظام."
+ },
+ {
+  "id": "odoo/12/0/11#q2",
+  "lessonKey": "odoo/12/0/11",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتابع بعد النشر؟",
+  "options": [
+   "التذاكر و الأخطاء و الأداء",
+   "عدد الملفات",
+   "نوع القرص",
+   "اسم المستخدم"
+  ],
+  "correctIndex": 0,
+  "why": "المتابعة الشاملة هي الضمان."
+ },
+ {
+  "id": "odoo/12/0/11#q3",
+  "lessonKey": "odoo/12/0/11",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "days 3 | tickets 9 | trend_down True",
+   "days 3 | tickets 9 | trend_down False",
+   "days 3 | tickets 8 | trend_down True",
+   "days 3 | tickets 10 | trend_down True"
+  ],
+  "correctIndex": 0,
+  "why": "تسع تذاكر في تلات أيام باتجاه نازل."
+ },
+ {
+  "id": "odoo/12/0/2#q1",
+  "lessonKey": "odoo/12/0/2",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيختبره اختبار الجولة؟",
+  "options": [
+   "مسار المستخدم في الواجهة",
+   "أداء قاعدة البيانات",
+   "حجم الملفات",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "المسار الوظيفي هو الهدف."
+ },
+ {
+  "id": "odoo/12/0/2#q2",
+  "lessonKey": "odoo/12/0/2",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه فايدته فوق اختبار الوحدة؟",
+  "options": [
+   "بيكشف مشاكل الواجهة و التكامل",
+   "أسرع",
+   "أصغر",
+   "أكثر أمانًا"
+  ],
+  "correctIndex": 0,
+  "why": "الواجهة مش مغطاة في اختبار الوحدة."
+ },
+ {
+  "id": "odoo/12/0/2#q3",
+  "lessonKey": "odoo/12/0/2",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "steps 4 | completed 3 | remaining 1",
+   "steps 4 | completed 4 | remaining 0",
+   "steps 4 | completed 2 | remaining 2",
+   "steps 4 | completed 3 | remaining 2"
+  ],
+  "correctIndex": 0,
+  "why": "أربع خطوات اكتمل منها 3."
+ },
+ {
+  "id": "odoo/12/0/3#q1",
+  "lessonKey": "odoo/12/0/3",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة التشغيل في CI؟",
+  "options": [
+   "كشف الكسر قبل النشر",
+   "تسريع الشبكة",
+   "تقليل الملفات",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الكشف المبكر بيوفر تكلفة."
+ },
+ {
+  "id": "odoo/12/0/3#q2",
+  "lessonKey": "odoo/12/0/3",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يحدد عند التشغيل؟",
+  "options": [
+   "الموديول و الوسوم المطلوبة",
+   "اسم المستخدم",
+   "حجم القرص",
+   "نوع المتصفح"
+  ],
+  "correctIndex": 0,
+  "why": "التحديد بيقلل الوقت."
+ },
+ {
+  "id": "odoo/12/0/3#q3",
+  "lessonKey": "odoo/12/0/3",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "modules 2 | tests 17 | per_module [12, 5]",
+   "modules 2 | tests 17 | per_module [5, 12]",
+   "modules 2 | tests 12 | per_module [12, 5]",
+   "modules 2 | tests 17 | per_module [12, 6]"
+  ],
+  "correctIndex": 0,
+  "why": "موديولين و 17 اختبار."
+ },
+ {
+  "id": "odoo/12/0/4#q1",
+  "lessonKey": "odoo/12/0/4",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه خطر المعرفات الثابتة؟",
+  "options": [
+   "ممكن تتغير بعد الترقية فتفشل العمليات",
+   "تسريع التنفيذ",
+   "تقليل الملفات",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات المرجعية بتتغير."
+ },
+ {
+  "id": "odoo/12/0/4#q2",
+  "lessonKey": "odoo/12/0/4",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه البديل الآمن؟",
+  "options": [
+   "البحث بالحقول المرجعية",
+   "رقم أعلى",
+   "تخمين المعرف",
+   "حذف السجل"
+  ],
+  "correctIndex": 0,
+  "why": "البحث بالمرجع بيصمد."
+ },
+ {
+  "id": "odoo/12/0/4#q3",
+  "lessonKey": "odoo/12/0/4",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "checks 3 | risky 1 | safe False",
+   "checks 3 | risky 0 | safe True",
+   "checks 3 | risky 2 | safe False",
+   "checks 5 | risky 1 | safe False"
+  ],
+  "correctIndex": 0,
+  "why": "نمط واحد خطر فالكود مش آمن."
+ },
+ {
+  "id": "odoo/12/0/5#q1",
+  "lessonKey": "odoo/12/0/5",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة القراءة المسبقة؟",
+  "options": [
+   "تقليل عدد الاستعلامات على القاعدة",
+   "تقليل المساحة",
+   "تشفير البيانات",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الأداء هو الهدف."
+ },
+ {
+  "id": "odoo/12/0/5#q2",
+  "lessonKey": "odoo/12/0/5",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إمتى تكون مش مفيدة؟",
+  "options": [
+   "لما الحقول بتتقرا بشكل متفرق",
+   "لما السجلات قليلة",
+   "لما الجدول صغير",
+   "لما الحقل رقمي"
+  ],
+  "correctIndex": 0,
+  "why": "التجميع هو شرط الفايدة."
+ },
+ {
+  "id": "odoo/12/0/5#q3",
+  "lessonKey": "odoo/12/0/5",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "records 100 | queries_without 100 | queries_with 1 | saved 99",
+   "records 100 | queries_without 100 | queries_with 100 | saved 0",
+   "records 100 | queries_without 1 | queries_with 1 | saved 0",
+   "records 100 | queries_without 100 | queries_with 1 | saved 100"
+  ],
+  "correctIndex": 0,
+  "why": "100 استعلام مقابل واحد بتوفير 99."
+ },
+ {
+  "id": "odoo/12/0/6#q1",
+  "lessonKey": "odoo/12/0/6",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده عدد العمال؟",
+  "options": [
+   "عدد الطلبات المتزامنة",
+   "حجم القاعدة",
+   "عدد المستخدمين",
+   "نوع البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "العمال بيخدموا الطلبات."
+ },
+ {
+  "id": "odoo/12/0/6#q2",
+  "lessonKey": "odoo/12/0/6",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة وضع البروكسي؟",
+  "options": [
+   "احترام ترويسات الخادم الوسيط",
+   "تشفير البيانات",
+   "ضغط الملفات",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "العنوان الحقيقي للعميل بيجي من الوسيط."
+ },
+ {
+  "id": "odoo/12/0/6#q3",
+  "lessonKey": "odoo/12/0/6",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "params 4 | missing 0 | workers 4",
+   "params 4 | missing 1 | workers 4",
+   "params 3 | missing 0 | workers 4",
+   "params 4 | missing 0 | workers 5"
+  ],
+  "correctIndex": 0,
+  "why": "أربع إعدادات و لا ناقص و 4 عمال."
+ },
+ {
+  "id": "odoo/12/0/7#q1",
+  "lessonKey": "odoo/12/0/7",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إمتى تكون النسخة موثوقة؟",
+  "options": [
+   "بعد استعادة تجريبية ناجحة",
+   "بعد إنشائها",
+   "بعد ضغطها",
+   "بعد نقلها"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبار هو الضمان."
+ },
+ {
+  "id": "odoo/12/0/7#q2",
+  "lessonKey": "odoo/12/0/7",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه خطر نسخة غير مختبرة؟",
+  "options": [
+   "اكتشاف الفشل وقت الحاجة",
+   "زيادة المساحة",
+   "بطء الشبكة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الحاجة وقتها حرجة."
+ },
+ {
+  "id": "odoo/12/0/7#q3",
+  "lessonKey": "odoo/12/0/7",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "dumps 2 | verified 2 | all_ok True",
+   "dumps 2 | verified 1 | all_ok False",
+   "dumps 2 | verified 2 | all_ok False",
+   "dumps 2 | verified 3 | all_ok True"
+  ],
+  "correctIndex": 0,
+  "why": "نسختين متحقق منهما."
+ },
+ {
+  "id": "odoo/12/0/8#q1",
+  "lessonKey": "odoo/12/0/8",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يختلف بين الاختبار و الإنتاج؟",
+  "options": [
+   "البيانات و التصحيح و الحمل",
+   "لغة الواجهة",
+   "اسم الشركة",
+   "نوع المنتج"
+  ],
+  "correctIndex": 0,
+  "why": "الفروق مقصودة."
+ },
+ {
+  "id": "odoo/12/0/8#q2",
+  "lessonKey": "odoo/12/0/8",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "ليه نستخدم بيانات مجهولة الهوية في الاختبار؟",
+  "options": [
+   "حماية بيانات العملاء",
+   "تسريع التنفيذ",
+   "تقليل المساحة",
+   "تحسين الضغط"
+  ],
+  "correctIndex": 0,
+  "why": "الخصوصية شرط."
+ },
+ {
+  "id": "odoo/12/0/8#q3",
+  "lessonKey": "odoo/12/0/8",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "keys 3 | differences 3 | prod_workers 4",
+   "keys 3 | differences 0 | prod_workers 4",
+   "keys 3 | differences 2 | prod_workers 0",
+   "keys 3 | differences 3 | prod_workers 5"
+  ],
+  "correctIndex": 0,
+  "why": "تلات إعدادات كلها مختلفة و الإنتاج بأربعة عمال."
+ },
+ {
+  "id": "odoo/12/0/9#q1",
+  "lessonKey": "odoo/12/0/9",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة حدود التنبيه؟",
+  "options": [
+   "كشف التدهور قبل تأثيره على المستخدم",
+   "تسريع الشبكة",
+   "تقليل الملفات",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الكشف المبكر هو الهدف."
+ },
+ {
+  "id": "odoo/12/0/9#q2",
+  "lessonKey": "odoo/12/0/9",
+  "phaseKey": "odoo/12",
+  "kind": "concept",
+  "prompt": "إيه خطر حدود غير واقعية؟",
+  "options": [
+   "تنبيهات كاذبة أو غياب تنبيه حقيقي",
+   "زيادة السرعة",
+   "نقص البيانات",
+   "تحسن الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "الضبط الخاطئ بيضلل."
+ },
+ {
+  "id": "odoo/12/0/9#q3",
+  "lessonKey": "odoo/12/0/9",
+  "phaseKey": "odoo/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "metrics 3 | alerts 1 | worst slow_queries",
+   "metrics 3 | alerts 2 | worst errors",
+   "metrics 3 | alerts 0 | worst none",
+   "metrics 3 | alerts 2 | worst slow_queries"
+  ],
+  "correctIndex": 0,
+  "why": "تنبيه واحد لتجاوز الاستعلامات البطيئة."
+ },
+ {
   "id": "odoo/2/0/0#q1",
   "lessonKey": "odoo/2/0/0",
   "phaseKey": "odoo/2",
@@ -43819,7 +45574,7 @@
   "lessonKey": "odoo/2/0/1",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "orders 2 | sum 350 | max_id 2 | lookup 250",
    "orders 2 | sum 250 | max_id 2 | lookup 250",
@@ -43864,7 +45619,7 @@
   "lessonKey": "odoo/2/0/10",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "found 100 | missing True",
    "found 100 | missing False",
@@ -43909,7 +45664,7 @@
   "lessonKey": "odoo/2/0/11",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "root /opt/odoo | is_venv True | depth 6 | inside True",
    "root /opt/odoo | is_venv False | depth 6 | inside True",
@@ -43954,7 +45709,7 @@
   "lessonKey": "odoo/2/0/2",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "plain 100.0 | disc 90.0 | kw 24.0",
    "plain 100.0 | disc 90.0 | kw 30.0",
@@ -44089,7 +45844,7 @@
   "lessonKey": "odoo/2/0/5",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "sqrt 12 | date 2026-12-09 | common ('a', 2)",
    "sqrt 12 | date 2026-12-09 | common ('b', 1)",
@@ -44134,7 +45889,7 @@
   "lessonKey": "odoo/2/0/6",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "values 3 | ok 2 | failed 1",
    "values 3 | ok 3 | failed 0",
@@ -44179,7 +45934,7 @@
   "lessonKey": "odoo/2/0/7",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "value 30 | calls 1",
    "value 30 | calls 2",
@@ -44224,7 +45979,7 @@
   "lessonKey": "odoo/2/0/8",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "lines 3 | kept 2 | total 48",
    "lines 3 | kept 3 | total 48",
@@ -44269,7 +46024,7 @@
   "lessonKey": "odoo/2/0/9",
   "phaseKey": "odoo/2",
   "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
   "options": [
    "steps ['begin', 'work', 'commit'] | closed True",
    "steps ['begin', 'work', 'rollback'] | closed False",
@@ -44278,6 +46033,51 @@
   ],
   "correctIndex": 0,
   "why": "ثلاث خطوات آخرها commit."
+ },
+ {
+  "id": "odoo/3/0/0#q1",
+  "lessonKey": "odoo/3/0/0",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز قاعدة Odoo عن قواعد أخرى؟",
+  "options": [
+   "اسم القاعدة بيحدد نسخة البيانات و المستخدمين",
+   "كلها نفس الشيء",
+   "المنفذ مختلف",
+   "لا يوجد فرق"
+  ],
+  "correctIndex": 0,
+  "why": "اسم القاعدة هو التمييز."
+ },
+ {
+  "id": "odoo/3/0/0#q2",
+  "lessonKey": "odoo/3/0/0",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "ليه ما نطبعش كلمة السر؟",
+  "options": [
+   "حماية بيانات الدخول",
+   "لأنها طويلة",
+   "لأنها مش مهمة",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "الأسرار مش بتتطبع."
+ },
+ {
+  "id": "odoo/3/0/0#q3",
+  "lessonKey": "odoo/3/0/0",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "params 4 | host 127.0.0.1 | dsn_ok True | db odoo",
+   "params 4 | host localhost | dsn_ok True | db odoo",
+   "params 3 | host 127.0.0.1 | dsn_ok True | db odoo",
+   "params 4 | host 127.0.0.2 | dsn_ok True | db odoo"
+  ],
+  "correctIndex": 0,
+  "why": "أربع معاملات و اسم القاعدة odoo."
  },
  {
   "id": "odoo/3/0/1#q1",
@@ -44323,6 +46123,186 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output الحقيقي من تشغيل الـ SQL على PostgreSQL."
+ },
+ {
+  "id": "odoo/3/0/10#q1",
+  "lessonKey": "odoo/3/0/10",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بتوضحه خطة التنفيذ؟",
+  "options": [
+   "ترتيب قراءة الجداول و طرق الوصول",
+   "حجم القرص",
+   "عدد المستخدمين",
+   "اسم الجدول فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الخطة بتوضح مسار التنفيذ."
+ },
+ {
+  "id": "odoo/3/0/10#q2",
+  "lessonKey": "odoo/3/0/10",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إمتى المسح الكامل يبقى منطقيًا؟",
+  "options": [
+   "لما الجدول صغير أو معظم صفوفه مطلوبة",
+   "لما الجدول كبير جدًا",
+   "لما فيه فهرس",
+   "لما الاستعلام بسيط"
+  ],
+  "correctIndex": 0,
+  "why": "التكلفة بتعتمد على الحجم."
+ },
+ {
+  "id": "odoo/3/0/10#q3",
+  "lessonKey": "odoo/3/0/10",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "nodes 2 | has_seq_scan True | joins 1",
+   "nodes 2 | has_seq_scan False | joins 1",
+   "nodes 3 | has_seq_scan True | joins 1",
+   "nodes 2 | has_seq_scan True | joins 2"
+  ],
+  "correctIndex": 0,
+  "why": "عقدتين، واحدة مسح كامل و واحدة جمع."
+ },
+ {
+  "id": "odoo/3/0/11#q1",
+  "lessonKey": "odoo/3/0/11",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة التسلسل؟",
+  "options": [
+   "أرقام فريدة متزايدة للمستندات",
+   "ضغط البيانات",
+   "تسريع الشبكة",
+   "تشفير الأرقام"
+  ],
+  "correctIndex": 0,
+  "why": "الفرادة هي الهدف."
+ },
+ {
+  "id": "odoo/3/0/11#q2",
+  "lessonKey": "odoo/3/0/11",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للرقم بعد حذف المستند؟",
+  "options": [
+   "مش بيرجع للتسلسل",
+   "بيتكرر",
+   "بيتصفر",
+   "بيتحذف"
+  ],
+  "correctIndex": 0,
+  "why": "التسلسل مش بيرجع لورا."
+ },
+ {
+  "id": "odoo/3/0/11#q3",
+  "lessonKey": "odoo/3/0/11",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
+  "options": [
+   "first_id | second_id\n---------+----------\n1000     | 1001",
+   "first_id | second_id\n----------+-----------\n     1000 |      1001",
+   "first_id | second_id\n----------+-----------\n        1 |         2",
+   "first_id | second_id\n----------+-----------\n     1001 |      1002"
+  ],
+  "correctIndex": 0,
+  "why": "التسلسل يبدأ من 1000 فيدي 1000 ثم 1001."
+ },
+ {
+  "id": "odoo/3/0/12#q1",
+  "lessonKey": "odoo/3/0/12",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة عمود JSON؟",
+  "options": [
+   "حقول متغيرة بدون تغيير المخطط",
+   "تسريع الاستعلام",
+   "ضغط البيانات",
+   "تشفير القيم"
+  ],
+  "correctIndex": 0,
+  "why": "المرونة هي الفايدة."
+ },
+ {
+  "id": "odoo/3/0/12#q2",
+  "lessonKey": "odoo/3/0/12",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إمتى JSON مش مناسب؟",
+  "options": [
+   "لما الحقل بيتفلتر عليه كتير و له علاقات",
+   "لما البيانات قليلة",
+   "لما القيم نصية",
+   "لما الحقول قليلة"
+  ],
+  "correctIndex": 0,
+  "why": "الفلترة المتكررة بتحتاج عمودًا عاديًا."
+ },
+ {
+  "id": "odoo/3/0/12#q3",
+  "lessonKey": "odoo/3/0/12",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
+  "options": [
+   "a | b_len\n--+------\n1 | 2",
+   "a | b_len\n---+-------\n1 |     2",
+   "a | b_len\n---+-------\n1 |     3",
+   "a | b_len\n---+-------\n2 |     2"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة النصية 1 و طول المصفوفة 2."
+ },
+ {
+  "id": "odoo/3/0/13#q1",
+  "lessonKey": "odoo/3/0/13",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتعمل بعد النسخ؟",
+  "options": [
+   "استعادة تجريبية و تحقق",
+   "حذف النسخة",
+   "ضغط الملف فقط",
+   "نسخها لقرص تاني"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق هو الضمان."
+ },
+ {
+  "id": "odoo/3/0/13#q2",
+  "lessonKey": "odoo/3/0/13",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة النسخة المضغوطة -Fc؟",
+  "options": [
+   "ملف واحد مناسب لـ pg_restore",
+   "أسرع شبكة",
+   "أقل ذاكرة",
+   "تشفير تلقائي"
+  ],
+  "correctIndex": 0,
+  "why": "الصيغة المخصصة للاستعادة."
+ },
+ {
+  "id": "odoo/3/0/13#q3",
+  "lessonKey": "odoo/3/0/13",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "steps 3 | checks 3 | all_ok True | first pg_dump",
+   "steps 3 | checks 3 | all_ok False | first pg_dump",
+   "steps 3 | checks 3 | all_ok True | first createdb",
+   "steps 3 | checks 4 | all_ok True | first pg_dump"
+  ],
+  "correctIndex": 0,
+  "why": "تلات خطوات و تلات فحوص كلها ناجحة، أولها pg_dump."
  },
  {
   "id": "odoo/3/0/2#q1",
@@ -44460,6 +46440,51 @@
   "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
  },
  {
+  "id": "odoo/3/0/5#q1",
+  "lessonKey": "odoo/3/0/5",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة الاستعلام الفرعي هنا؟",
+  "options": [
+   "حساب قيمة مرجعية للفلترة",
+   "حذف الصفوف",
+   "إنشاء جدول",
+   "تعديل القيم"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة المرجعية هي الهدف."
+ },
+ {
+  "id": "odoo/3/0/5#q2",
+  "lessonKey": "odoo/3/0/5",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إمتى يفضل join؟",
+  "options": [
+   "لما تحتاج أعمدة من الجدول التاني في الناتج",
+   "لما تحتاج متوسط",
+   "لما تحتاج ترتيب",
+   "لما تحتاج فلتر"
+  ],
+  "correctIndex": 0,
+  "why": "الجوين بيضيف أعمدة."
+ },
+ {
+  "id": "odoo/3/0/5#q3",
+  "lessonKey": "odoo/3/0/5",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
+  "options": [
+   "customer | total\n---------+------\nsara     | 100",
+   "customer | total\n----------+-------\nsara     |   100",
+   "customer | total\n----------+-------\nomar     |    50",
+   "customer | total\n----------+-------\nsara     |   100\nsara     |    70"
+  ],
+  "correctIndex": 0,
+  "why": "المتوسط 73.3 و الصف الوحيد الأعلى هو sara بـ 100."
+ },
+ {
   "id": "odoo/3/0/6#q1",
   "lessonKey": "odoo/3/0/6",
   "phaseKey": "odoo/3",
@@ -44548,6 +46573,636 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
+ },
+ {
+  "id": "odoo/3/0/8#q1",
+  "lessonKey": "odoo/3/0/8",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه وظيفة المفتاح الأجنبي؟",
+  "options": [
+   "منع سطر بدون طلب موجود",
+   "منع القيم الفارغة",
+   "تسريع الاستعلام",
+   "ضغط البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المرجعية شرط التكامل."
+ },
+ {
+  "id": "odoo/3/0/8#q2",
+  "lessonKey": "odoo/3/0/8",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "ليه القيد في القاعدة أفضل من التحقق في الكود؟",
+  "options": [
+   "بيغطي كل مسارات الإدخال",
+   "أسرع",
+   "أصغر",
+   "أسهل كتابة"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية على مستوى البيانات."
+ },
+ {
+  "id": "odoo/3/0/8#q3",
+  "lessonKey": "odoo/3/0/8",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
+  "options": [
+   "cons\n----\n3",
+   "cons\n------\n3",
+   "cons\n------\n2",
+   "cons\n------\n4"
+  ],
+  "correctIndex": 0,
+  "why": "تلات قيود: أساسي و تحقق و مرجعي."
+ },
+ {
+  "id": "odoo/3/0/9#q1",
+  "lessonKey": "odoo/3/0/9",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين view و جدول؟",
+  "options": [
+   "الـ view بيحفظ الاستعلام مش البيانات",
+   "الـ view أسرع دايمًا",
+   "الـ view بيخزن نسخة",
+   "لا فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الـ view تعريف استعلام."
+ },
+ {
+  "id": "odoo/3/0/9#q2",
+  "lessonKey": "odoo/3/0/9",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إمتى الـ view يفيد؟",
+  "options": [
+   "لما نفس الفلترة تتكرر",
+   "لما البيانات ثابتة",
+   "لما تحتاج نسخ احتياطي",
+   "لما تحتاج فهرس"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار بيبرر الـ view."
+ },
+ {
+  "id": "odoo/3/0/9#q3",
+  "lessonKey": "odoo/3/0/9",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
+  "options": [
+   "rows_in_view | total\n-------------+------\n2            | 170",
+   "rows_in_view | total\n-------------+-------\n           2 |   170",
+   "rows_in_view | total\n-------------+-------\n           3 |   220",
+   "rows_in_view | total\n-------------+-------\n           2 |   100"
+  ],
+  "correctIndex": 0,
+  "why": "صفين لـ sara بمجموع 170."
+ },
+ {
+  "id": "odoo/4/0/0#q1",
+  "lessonKey": "odoo/4/0/0",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخدمه خادم Odoo؟",
+  "options": [
+   "أكثر من قاعدة بيانات بنفس الكود",
+   "قاعدة واحدة فقط",
+   "ملف واحد",
+   "مستخدم واحد"
+  ],
+  "correctIndex": 0,
+  "why": "الكود مشترك و البيانات منفصلة."
+ },
+ {
+  "id": "odoo/4/0/0#q2",
+  "lessonKey": "odoo/4/0/0",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه وظيفة مسار الإضافات؟",
+  "options": [
+   "تحديد أماكن البحث عن الموديولات",
+   "تحديد المستخدمين",
+   "تحديد النسخ الاحتياطي",
+   "تحديد المنفذ"
+  ],
+  "correctIndex": 0,
+  "why": "البحث عن الموديولات بيبدأ من المسار."
+ },
+ {
+  "id": "odoo/4/0/0#q3",
+  "lessonKey": "odoo/4/0/0",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "components 3 | dbs 3 | addons_paths 2 | single_server True",
+   "components 3 | dbs 1 | addons_paths 2 | single_server True",
+   "components 3 | dbs 3 | addons_paths 2 | single_server False",
+   "components 3 | dbs 3 | addons_paths 3 | single_server True"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مكونات و خادم واحد و تلات قواعد."
+ },
+ {
+  "id": "odoo/4/0/1#q1",
+  "lessonKey": "odoo/4/0/1",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه أول ملف بيدخل الخادم للموديول؟",
+  "options": [
+   "ملف التهيئة في الجذر",
+   "ملف النموذج",
+   "ملف الواجهة",
+   "ملف البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التهيئة بتستورد الباقي."
+ },
+ {
+  "id": "odoo/4/0/1#q2",
+  "lessonKey": "odoo/4/0/1",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "ليه كل مجلد له __init__.py؟",
+  "options": [
+   "عشان يستورد محتواه",
+   "لتشفيره",
+   "لضغطه",
+   "لنسخه"
+  ],
+  "correctIndex": 0,
+  "why": "الاستيراد بيحتاج التهيئة."
+ },
+ {
+  "id": "odoo/4/0/1#q3",
+  "lessonKey": "odoo/4/0/1",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "files 5 | dirs 2 | root_init True",
+   "files 5 | dirs 3 | root_init True",
+   "files 5 | dirs 2 | root_init False",
+   "files 7 | dirs 2 | root_init True"
+  ],
+  "correctIndex": 0,
+  "why": "خمس ملفات في مجلدين و ملف تهيئة في الجذر."
+ },
+ {
+  "id": "odoo/4/0/10#q1",
+  "lessonKey": "odoo/4/0/10",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه فايدة مستويات السجل؟",
+  "options": [
+   "التحكم في كمية التفاصيل المسجلة",
+   "تشفير الرسائل",
+   "ضغط الملفات",
+   "نسخ البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المستوى بيحدد التفاصيل."
+ },
+ {
+  "id": "odoo/4/0/10#q2",
+  "lessonKey": "odoo/4/0/10",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "ليه نقلل السجلات في الإنتاج؟",
+  "options": [
+   "تقليل الحجم و الضوضاء",
+   "لأنها غير مهمة",
+   "لتسريع الشبكة",
+   "لأنها سرية"
+  ],
+  "correctIndex": 0,
+  "why": "التوازن بين التفاصيل و الحجم."
+ },
+ {
+  "id": "odoo/4/0/10#q3",
+  "lessonKey": "odoo/4/0/10",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "records 4 | kept 3 | dropped 1",
+   "records 4 | kept 4 | dropped 0",
+   "records 4 | kept 2 | dropped 2",
+   "records 4 | kept 3 | dropped 2"
+  ],
+  "correctIndex": 0,
+  "why": "سجل debug وحده اتستبعد."
+ },
+ {
+  "id": "odoo/4/0/11#q1",
+  "lessonKey": "odoo/4/0/11",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إمتى بيتنفذ سكربت الترقية؟",
+  "options": [
+   "عند رفع إصدار الموديول",
+   "عند كل تسجيل دخول",
+   "كل ساعة",
+   "عند النسخ الاحتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "الترقية مرتبطة بالإصدار."
+ },
+ {
+  "id": "odoo/4/0/11#q2",
+  "lessonKey": "odoo/4/0/11",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "ليه السكربت لازم يكون آمن التكرار؟",
+  "options": [
+   "لأنه قد يتنفذ أكثر من مرة",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب قانونيًا"
+  ],
+  "correctIndex": 0,
+  "why": "التنفيذ المتكرر لازم ما يفسدش البيانات."
+ },
+ {
+  "id": "odoo/4/0/11#q3",
+  "lessonKey": "odoo/4/0/11",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "versions 3 | scripts 2 | steps 2 | covered True",
+   "versions 3 | scripts 2 | steps 3 | covered False",
+   "versions 3 | scripts 1 | steps 2 | covered False",
+   "versions 3 | scripts 2 | steps 3 | covered True"
+  ],
+  "correctIndex": 0,
+  "why": "تلات إصدارات يعني خطوتين، و السكربتات بتغطيهم."
+ },
+ {
+  "id": "odoo/4/0/2#q1",
+  "lessonKey": "odoo/4/0/2",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده المفتاح depends؟",
+  "options": [
+   "الموديولات اللي لازم تتثبت قبله",
+   "اسم الملف",
+   "لغة الواجهة",
+   "المستخدم"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماديات بتحكم الترتيب."
+ },
+ {
+  "id": "odoo/4/0/2#q2",
+  "lessonKey": "odoo/4/0/2",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده المفتاح data؟",
+  "options": [
+   "ملفات الواجهات و البيانات",
+   "ملفات بايثون",
+   "اسم القاعدة",
+   "المنفذ"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات بتتحمل من هذه الملفات."
+ },
+ {
+  "id": "odoo/4/0/2#q3",
+  "lessonKey": "odoo/4/0/2",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "keys 5 | missing 0 | depends 1 | installable True",
+   "keys 5 | missing 1 | depends 1 | installable True",
+   "keys 5 | missing 0 | depends 2 | installable True",
+   "keys 7 | missing 0 | depends 1 | installable True"
+  ],
+  "correctIndex": 0,
+  "why": "خمس مفاتيح و لا ناقص و اعتمادية واحدة."
+ },
+ {
+  "id": "odoo/4/0/3#q1",
+  "lessonKey": "odoo/4/0/3",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده ترتيب المسارات؟",
+  "options": [
+   "أي نسخة موديول تتحمل عند التكرار",
+   "اسم القاعدة",
+   "لغة الواجهة",
+   "نوع الخادم"
+  ],
+  "correctIndex": 0,
+  "why": "الأولوية للمسار الأول."
+ },
+ {
+  "id": "odoo/4/0/3#q2",
+  "lessonKey": "odoo/4/0/3",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه خطر تكرار اسم الموديول؟",
+  "options": [
+   "تحميل نسخة غير مقصودة",
+   "زيادة السرعة",
+   "نقص المساحة",
+   "تحسن الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "الالتباس بيسبب أخطاء غامضة."
+ },
+ {
+  "id": "odoo/4/0/3#q3",
+  "lessonKey": "odoo/4/0/3",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "paths 2 | first /opt/odoo/addons | searchable 2 | order_ok True",
+   "paths 2 | first /opt/custom/addons | searchable 2 | order_ok False",
+   "paths 2 | first /opt/odoo/addons | searchable 1 | order_ok True",
+   "paths 2 | first /opt/odoo/addons | searchable 3 | order_ok True"
+  ],
+  "correctIndex": 0,
+  "why": "مسارين و الأول هو مسار Odoo."
+ },
+ {
+  "id": "odoo/4/0/4#q1",
+  "lessonKey": "odoo/4/0/4",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحمله السجل؟",
+  "options": [
+   "تعريفات النماذج و الحقول",
+   "بيانات المستخدمين",
+   "ملفات النسخ الاحتياطي",
+   "إعدادات الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "السجل تعريفات مش بيانات."
+ },
+ {
+  "id": "odoo/4/0/4#q2",
+  "lessonKey": "odoo/4/0/4",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إمتى بيتبني السجل؟",
+  "options": [
+   "عند تحميل القاعدة أو تحديث الموديولات",
+   "كل استعلام",
+   "كل ساعة",
+   "عند كل تسجيل دخول"
+  ],
+  "correctIndex": 0,
+  "why": "البناء نادر و مقصود."
+ },
+ {
+  "id": "odoo/4/0/4#q3",
+  "lessonKey": "odoo/4/0/4",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "modules 3 | models 3 | last_loaded sale_ext",
+   "modules 3 | models 3 | last_loaded base",
+   "modules 3 | models 1 | last_loaded sale_ext",
+   "modules 3 | models 4 | last_loaded sale_ext"
+  ],
+  "correctIndex": 0,
+  "why": "تلات موديولات و تلات نماذج و آخر المحمل sale_ext."
+ },
+ {
+  "id": "odoo/4/0/5#q1",
+  "lessonKey": "odoo/4/0/5",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بتحمله البيئة؟",
+  "options": [
+   "المؤشر و المستخدم و السياق",
+   "بيانات الجداول",
+   "ملفات الواجهة",
+   "سجلات النظام"
+  ],
+  "correctIndex": 0,
+  "why": "البيئة سياق التنفيذ."
+ },
+ {
+  "id": "odoo/4/0/5#q2",
+  "lessonKey": "odoo/4/0/5",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه فايدة السياق؟",
+  "options": [
+   "تمرير قيم زي اللغة و الشركة الحالية",
+   "تشفير البيانات",
+   "ضغط الملفات",
+   "نسخ الجداول"
+  ],
+  "correctIndex": 0,
+  "why": "السياق بيغير سلوك العمليات."
+ },
+ {
+  "id": "odoo/4/0/5#q3",
+  "lessonKey": "odoo/4/0/5",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "keys 4 | uid 2 | superuser False | lang en_US",
+   "keys 4 | uid 1 | superuser False | lang en_US",
+   "keys 4 | uid 2 | superuser True | lang en_US",
+   "keys 4 | uid 3 | superuser False | lang en_US"
+  ],
+  "correctIndex": 0,
+  "why": "أربع مفاتيح و المستخدم 2 و ليس سوبر يوزر."
+ },
+ {
+  "id": "odoo/4/0/6#q1",
+  "lessonKey": "odoo/4/0/6",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه نتيجة خطأ داخل معاملة؟",
+  "options": [
+   "تراجع كل تغييرات الطلب",
+   "ترحيل التغييرات السابقة",
+   "حذف الجدول",
+   "إيقاف الخادم"
+  ],
+  "correctIndex": 0,
+  "why": "المعاملة وحدة واحدة."
+ },
+ {
+  "id": "odoo/4/0/6#q2",
+  "lessonKey": "odoo/4/0/6",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "ليه المعاملة مهمة في Odoo؟",
+  "options": [
+   "بتمنع بيانات جزئية عند الخطأ",
+   "بتسريع الاستعلام",
+   "بتقلل الحجم",
+   "بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاتساق هو الهدف."
+ },
+ {
+  "id": "odoo/4/0/6#q3",
+  "lessonKey": "odoo/4/0/6",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "ops 4 | would_commit 2 | rollbacks 1 | atomic True",
+   "ops 4 | would_commit 3 | rollbacks 1 | atomic True",
+   "ops 4 | would_commit 2 | rollbacks 0 | atomic False",
+   "ops 4 | would_commit 2 | rollbacks 2 | atomic True"
+  ],
+  "correctIndex": 0,
+  "why": "عمليتين كانت هتترحل و واحدة تراجعت."
+ },
+ {
+  "id": "odoo/4/0/7#q1",
+  "lessonKey": "odoo/4/0/7",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه فايدة الكاش في ORM؟",
+  "options": [
+   "تقليل الاستعلامات المتكررة",
+   "زيادة المساحة",
+   "تشفير القيم",
+   "ترتيب الصفوف"
+  ],
+  "correctIndex": 0,
+  "why": "الأداء هو الهدف."
+ },
+ {
+  "id": "odoo/4/0/7#q2",
+  "lessonKey": "odoo/4/0/7",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إمتى الكاش بيبقى خطر؟",
+  "options": [
+   "لما القيم تتغير من خارج المسار العادي",
+   "لما القراءة كتيرة",
+   "لما الجدول صغير",
+   "لما الحقل رقمي"
+  ],
+  "correctIndex": 0,
+  "why": "التحديث الخارجي بيفسد الكاش."
+ },
+ {
+  "id": "odoo/4/0/7#q3",
+  "lessonKey": "odoo/4/0/7",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "reads 10 | db_queries 3 | hits 7 | hit_rate 0.7",
+   "reads 10 | db_queries 3 | hits 3 | hit_rate 0.3",
+   "reads 10 | db_queries 7 | hits 3 | hit_rate 0.3",
+   "reads 10 | db_queries 3 | hits 7 | hit_rate 0.8"
+  ],
+  "correctIndex": 0,
+  "why": "سبع إصابات من عشر قراءات بنسبة 0.7."
+ },
+ {
+  "id": "odoo/4/0/8#q1",
+  "lessonKey": "odoo/4/0/8",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيفصل قاعدتين؟",
+  "options": [
+   "بيانات و مستخدمون مستقلون",
+   "نفس الملف",
+   "نفس الكاش",
+   "نفس الجلسة"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيحمي البيانات."
+ },
+ {
+  "id": "odoo/4/0/8#q2",
+  "lessonKey": "odoo/4/0/8",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إمتى تحتاج قاعدة منفصلة؟",
+  "options": [
+   "عند اختلاف النسخة أو متطلبات الفصل",
+   "لزيادة السرعة",
+   "لتقليل التكلفة",
+   "لأنها أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "الاستقلال سبب الفصل."
+ },
+ {
+  "id": "odoo/4/0/8#q3",
+  "lessonKey": "odoo/4/0/8",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "databases 2 | users 17 | biggest company_a",
+   "databases 2 | users 17 | biggest company_b",
+   "databases 2 | users 12 | biggest company_a",
+   "databases 2 | users 18 | biggest company_a"
+  ],
+  "correctIndex": 0,
+  "why": "قاعدتين و 17 مستخدم و الأكبر company_a."
+ },
+ {
+  "id": "odoo/4/0/9#q1",
+  "lessonKey": "odoo/4/0/9",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "ليه قاعدة تطوير منفصلة؟",
+  "options": [
+   "حماية بيانات الإنتاج من التجارب",
+   "لتسريع الإنتاج",
+   "لتقليل التكلفة",
+   "لأنها أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "التجارب مش على بيانات حقيقية."
+ },
+ {
+  "id": "odoo/4/0/9#q2",
+  "lessonKey": "odoo/4/0/9",
+  "phaseKey": "odoo/4",
+  "kind": "concept",
+  "prompt": "إيه فايدة وضع dev؟",
+  "options": [
+   "إعادة تحميل الكود و أدوات تصحيح",
+   "زيادة السرعة",
+   "تشفير البيانات",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "بيوفر وقت التطوير."
+ },
+ {
+  "id": "odoo/4/0/9#q3",
+  "lessonKey": "odoo/4/0/9",
+  "phaseKey": "odoo/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "params 4 | dev all | workers 0 | db odoo_dev",
+   "params 4 | dev all | workers 2 | db odoo_dev",
+   "params 4 | dev none | workers 0 | db odoo_dev",
+   "params 4 | dev all | workers 1 | db odoo_dev"
+  ],
+  "correctIndex": 0,
+  "why": "أربع معاملات و وضع dev مفعل و بدون عمال."
  },
  {
   "id": "odoo/5/0/0#q1",
@@ -45225,6 +47880,411 @@
   "why": "الناتج الحقيقي من odoo-bin shell على 18.0."
  },
  {
+  "id": "odoo/6/0/10#q1",
+  "lessonKey": "odoo/6/0/10",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة حزم الأصول؟",
+  "options": [
+   "تقليل عدد الطلبات و تنظيم التحميل",
+   "تشفير الملفات",
+   "ضغط البيانات",
+   "نسخ الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "التحميل بيبقى أنظف."
+ },
+ {
+  "id": "odoo/6/0/10#q2",
+  "lessonKey": "odoo/6/0/10",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "ليه نفصل حزم الواجهة الخلفية و الأمامية؟",
+  "options": [
+   "لأن كل سياق بيحتاج ملفات مختلفة",
+   "لأنها أسرع",
+   "لأنها أصغر",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيقلل التحميل غير الضروري."
+ },
+ {
+  "id": "odoo/6/0/10#q3",
+  "lessonKey": "odoo/6/0/10",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "bundles 2 | files 4 | biggest web.assets_backend",
+   "bundles 2 | files 4 | biggest web.assets_frontend",
+   "bundles 2 | files 3 | biggest web.assets_backend",
+   "bundles 2 | files 5 | biggest web.assets_backend"
+  ],
+  "correctIndex": 0,
+  "why": "حزمتين و أربع ملفات و الأكبر الخلفية."
+ },
+ {
+  "id": "odoo/6/0/11#q1",
+  "lessonKey": "odoo/6/0/11",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه مصدر بيانات التقرير؟",
+  "options": [
+   "سجلات القاعدة عبر القالب",
+   "ملف ثابت",
+   "إدخال يدوي",
+   "ملف Excel"
+  ],
+  "correctIndex": 0,
+  "why": "القالب بيقرا من البيانات."
+ },
+ {
+  "id": "odoo/6/0/11#q2",
+  "lessonKey": "odoo/6/0/11",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "ليه نحسب الإجمالي في الكود؟",
+  "options": [
+   "لضمان الدقة و التوافق مع القاعدة",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "الحساب في مصدر واحد."
+ },
+ {
+  "id": "odoo/6/0/11#q3",
+  "lessonKey": "odoo/6/0/11",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lines 2 | total 60 | items pen, book",
+   "lines 2 | total 60 | items book, pen",
+   "lines 2 | total 100 | items pen, book",
+   "lines 2 | total 61 | items pen, book"
+  ],
+  "correctIndex": 0,
+  "why": "سطرين بإجمالي 60 و الأصناف pen ثم book."
+ },
+ {
+  "id": "odoo/6/0/2#q1",
+  "lessonKey": "odoo/6/0/2",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعرضه view list؟",
+  "options": [
+   "سجلات في صفوف و حقول في أعمدة",
+   "بطاقات",
+   "رسم بياني",
+   "تقرير PDF"
+  ],
+  "correctIndex": 0,
+  "why": "القائمة جدول سجلات."
+ },
+ {
+  "id": "odoo/6/0/2#q2",
+  "lessonKey": "odoo/6/0/2",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة ترتيب الحقول؟",
+  "options": [
+   "قراءة أسرع و أهم معلومة أولًا",
+   "تسريع الاستعلام",
+   "تقليل المساحة",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب بيخدم القارئ."
+ },
+ {
+  "id": "odoo/6/0/2#q3",
+  "lessonKey": "odoo/6/0/2",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "fields 4 | first name | last state | has_state True",
+   "fields 4 | first state | last name | has_state True",
+   "fields 4 | first name | last state | has_state False",
+   "fields 5 | first name | last state | has_state True"
+  ],
+  "correctIndex": 0,
+  "why": "أربع حقول أولها name و آخرها state."
+ },
+ {
+  "id": "odoo/6/0/3#q1",
+  "lessonKey": "odoo/6/0/3",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين الفلتر و التجميع؟",
+  "options": [
+   "الفلتر يقلل السجلات و التجميع يرتبها في مجموعات",
+   "مفيش فرق",
+   "الفلتر أسرع",
+   "التجميع يحذف"
+  ],
+  "correctIndex": 0,
+  "why": "الفلتر تصفية و التجميع تنظيم."
+ },
+ {
+  "id": "odoo/6/0/3#q2",
+  "lessonKey": "odoo/6/0/3",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة حقول البحث؟",
+  "options": [
+   "البحث النصي السريع عن سجل",
+   "تجميع السجلات",
+   "ترتيب الأعمدة",
+   "طباعة التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "البحث بيتم على هذه الحقول."
+ },
+ {
+  "id": "odoo/6/0/3#q3",
+  "lessonKey": "odoo/6/0/3",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "filters 2 | groups 2 | search_fields 2 | total 6",
+   "filters 2 | groups 2 | search_fields 2 | total 2",
+   "filters 3 | groups 2 | search_fields 2 | total 7",
+   "filters 2 | groups 2 | search_fields 2 | total 7"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مجموعات بعنصرين لكل واحدة فالإجمالي 6."
+ },
+ {
+  "id": "odoo/6/0/4#q1",
+  "lessonKey": "odoo/6/0/4",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد أعمدة الكانبان؟",
+  "options": [
+   "قيم حقل الحالة أو حقل تجميع",
+   "عدد الحقول",
+   "اسم المستخدم",
+   "حجم البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التجميع على حقل بيحدد الأعمدة."
+ },
+ {
+  "id": "odoo/6/0/4#q2",
+  "lessonKey": "odoo/6/0/4",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إمتى الكانبان أنسب؟",
+  "options": [
+   "لما تتابع مراحل العمل بصريًا",
+   "لما تحتاج تقرير مالي",
+   "لما تحتاج تصدير",
+   "لما تحتاج بحث"
+  ],
+  "correctIndex": 0,
+  "why": "المراحل بتظهر كأعمدة."
+ },
+ {
+  "id": "odoo/6/0/4#q3",
+  "lessonKey": "odoo/6/0/4",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "cards 5 | columns 3 | widest 2",
+   "cards 5 | columns 5 | widest 2",
+   "cards 5 | columns 3 | widest 3",
+   "cards 7 | columns 3 | widest 2"
+  ],
+  "correctIndex": 0,
+  "why": "خمس بطاقات في تلات أعمدة أعرضها بطاقتين."
+ },
+ {
+  "id": "odoo/6/0/5#q1",
+  "lessonKey": "odoo/6/0/5",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة وراثة العروض؟",
+  "options": [
+   "إضافة تعديلات بدون نسخ العرض الأصلي",
+   "تسريع الواجهة",
+   "تقليل البيانات",
+   "تشفير الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "التعديل بيبقى إضافيًا."
+ },
+ {
+  "id": "odoo/6/0/5#q2",
+  "lessonKey": "odoo/6/0/5",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة xpath؟",
+  "options": [
+   "تحديد مكان العقدة اللي تتعدل بدقة",
+   "ضغط الملف",
+   "تشفير XML",
+   "حذف الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "التحديد الدقيق بيمنع الكسر."
+ },
+ {
+  "id": "odoo/6/0/5#q3",
+  "lessonKey": "odoo/6/0/5",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "nodes 3 | ops 2 | result 5",
+   "nodes 3 | ops 2 | result 3",
+   "nodes 5 | ops 2 | result 5",
+   "nodes 3 | ops 2 | result 6"
+  ],
+  "correctIndex": 0,
+  "why": "تلات عقد أصلية و عمليتين إضافة فالناتج 5."
+ },
+ {
+  "id": "odoo/6/0/6#q1",
+  "lessonKey": "odoo/6/0/6",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله الأكشن؟",
+  "options": [
+   "بيحدد العرض أو العملية اللي تتفتح",
+   "بيخزن البيانات",
+   "بيشفر الواجهة",
+   "بيحذف السجلات"
+  ],
+  "correctIndex": 0,
+  "why": "الربط بين القائمة و السلوك."
+ },
+ {
+  "id": "odoo/6/0/6#q2",
+  "lessonKey": "odoo/6/0/6",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه عناصر القائمة الرئيسية؟",
+  "options": [
+   "مجموعات بتجمع عناصر فرعية",
+   "سجلات",
+   "حقول",
+   "تقارير"
+  ],
+  "correctIndex": 0,
+  "why": "القوائم شجرة تنظيم."
+ },
+ {
+  "id": "odoo/6/0/6#q3",
+  "lessonKey": "odoo/6/0/6",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "top_menus 2 | items 3 | with_action 3",
+   "top_menus 2 | items 3 | with_action 2",
+   "top_menus 3 | items 3 | with_action 3",
+   "top_menus 2 | items 3 | with_action 4"
+  ],
+  "correctIndex": 0,
+  "why": "قائمتين رئيسيتين و تلات عناصر كلها مربوطة بأكشنات."
+ },
+ {
+  "id": "odoo/6/0/7#q1",
+  "lessonKey": "odoo/6/0/7",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة QWeb؟",
+  "options": [
+   "توليد HTML أو PDF من بيانات",
+   "تشفير البيانات",
+   "ضغط الملفات",
+   "نسخ الجداول"
+  ],
+  "correctIndex": 0,
+  "why": "العرض من البيانات."
+ },
+ {
+  "id": "odoo/6/0/7#q2",
+  "lessonKey": "odoo/6/0/7",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "ليه نستخدم t-out بدل t-raw؟",
+  "options": [
+   "لأنه بيهرب المحتوى و يمنع الحقن",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه أدق"
+  ],
+  "correctIndex": 0,
+  "why": "التهريب بيحمي من الحقن."
+ },
+ {
+  "id": "odoo/6/0/7#q3",
+  "lessonKey": "odoo/6/0/7",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "Hello Sara, total 120 | rendered True",
+   "Hello Sara, total 120 | rendered False",
+   "Hello , total  | rendered True",
+   "Hello Sara, total 121 | rendered True"
+  ],
+  "correctIndex": 0,
+  "why": "القيم اتحقنت و مفيش عناصر t متبقية."
+ },
+ {
+  "id": "odoo/6/0/8#q1",
+  "lessonKey": "odoo/6/0/8",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "إيه دور المكون في الواجهة؟",
+  "options": [
+   "إدارة الحالة و التفاعل مع المستخدم",
+   "تخزين البيانات الدائمة",
+   "جدولة المهام",
+   "نسخ الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الواجهة بتحتاج حالة و تفاعل."
+ },
+ {
+  "id": "odoo/6/0/8#q2",
+  "lessonKey": "odoo/6/0/8",
+  "phaseKey": "odoo/6",
+  "kind": "concept",
+  "prompt": "ليه ترتيب الأحداث مهم؟",
+  "options": [
+   "لأن التحديث بيعتمد على الحالة السابقة",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة بتتبني بالترتيب."
+ },
+ {
+  "id": "odoo/6/0/8#q3",
+  "lessonKey": "odoo/6/0/8",
+  "phaseKey": "odoo/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "events 3 | count 2 | loaded True",
+   "events 3 | count 3 | loaded True",
+   "events 3 | count 0 | loaded False",
+   "events 5 | count 2 | loaded True"
+  ],
+  "correctIndex": 0,
+  "why": "حدثين زيادة بعد التحميل فالناتج 2."
+ },
+ {
   "id": "odoo/6/0/9#q1",
   "lessonKey": "odoo/6/0/9",
   "phaseKey": "odoo/6",
@@ -45268,6 +48328,1446 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من odoo-bin shell على 18.0."
+ },
+ {
+  "id": "odoo/7/0/0#q1",
+  "lessonKey": "odoo/7/0/0",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "ليه الصلاحيات بتتمنح لمجموعة؟",
+  "options": [
+   "لتقليل التكرار و تسهيل الإدارة",
+   "لأنها أسرع",
+   "لأنها أصغر",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "الإدارة بتتم على مستوى المجموعة."
+ },
+ {
+  "id": "odoo/7/0/0#q2",
+  "lessonKey": "odoo/7/0/0",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه نتيجة وجود مستخدم في مجموعتين؟",
+  "options": [
+   "بيجمع صلاحيات المجموعتين",
+   "بيفقد الصلاحيات",
+   "بيتم حظره",
+   "بيتكرر"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحيات بتتجمع."
+ },
+ {
+  "id": "odoo/7/0/0#q3",
+  "lessonKey": "odoo/7/0/0",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "users 3 | groups 3 | biggest sales",
+   "users 3 | groups 2 | biggest sales",
+   "users 3 | groups 3 | biggest inventory",
+   "users 3 | groups 4 | biggest sales"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مستخدمين و تلات مجموعات و sales أكبرها."
+ },
+ {
+  "id": "odoo/7/0/1#q1",
+  "lessonKey": "odoo/7/0/1",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بتحدده صلاحيات الوصول؟",
+  "options": [
+   "العمليات المسموحة لكل نموذج",
+   "عدد المستخدمين",
+   "حجم البيانات",
+   "نوع الواجهة"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية على مستوى النموذج و العملية."
+ },
+ {
+  "id": "odoo/7/0/1#q2",
+  "lessonKey": "odoo/7/0/1",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "ليه الحذف بيتقفل عادة؟",
+  "options": [
+   "لأنه أخطر عملية على البيانات",
+   "لأنه أبطأ",
+   "لأنه أصغر",
+   "لأنه غير مفيد"
+  ],
+  "correctIndex": 0,
+  "why": "الحذف مش قابل للتراجع."
+ },
+ {
+  "id": "odoo/7/0/1#q3",
+  "lessonKey": "odoo/7/0/1",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "model sale.order | allowed 3 | denied 1 | can_delete False",
+   "model sale.order | allowed 4 | denied 0 | can_delete True",
+   "model sale.order | allowed 3 | denied 1 | can_delete True",
+   "model sale.order | allowed 3 | denied 2 | can_delete False"
+  ],
+  "correctIndex": 0,
+  "why": "تلات عمليات مسموحة و الحذف ممنوع."
+ },
+ {
+  "id": "odoo/7/0/2#q1",
+  "lessonKey": "odoo/7/0/2",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين صلاحية الوصول و قاعدة السجل؟",
+  "options": [
+   "الأولى على النموذج و التانية على الصفوف",
+   "مفيش فرق",
+   "التانية أسرع",
+   "الأولى للقراءة فقط"
+  ],
+  "correctIndex": 0,
+  "why": "المستوى مختلف."
+ },
+ {
+  "id": "odoo/7/0/2#q2",
+  "lessonKey": "odoo/7/0/2",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده domain في القاعدة؟",
+  "options": [
+   "شرط ظهور السجل للمستخدم",
+   "نوع الحقل",
+   "لغة الواجهة",
+   "اسم التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "الشرط هو الفلتر."
+ },
+ {
+  "id": "odoo/7/0/2#q3",
+  "lessonKey": "odoo/7/0/2",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "records 3 | visible 2 | hidden 1",
+   "records 3 | visible 1 | hidden 2",
+   "records 3 | visible 3 | hidden 0",
+   "records 3 | visible 2 | hidden 2"
+  ],
+  "correctIndex": 0,
+  "why": "سجلين لشركة المستخدم و واحد مخفي."
+ },
+ {
+  "id": "odoo/7/0/3#q1",
+  "lessonKey": "odoo/7/0/3",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه فايدة تقييد الحقول؟",
+  "options": [
+   "منع رؤية بيانات حساسة لغير المصرح",
+   "تسريع الواجهة",
+   "تقليل المساحة",
+   "تشفير الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية على مستوى الحقل."
+ },
+ {
+  "id": "odoo/7/0/3#q2",
+  "lessonKey": "odoo/7/0/3",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده الحقل بدون مجموعات؟",
+  "options": [
+   "متاح لكل من يرى النموذج",
+   "مخفي دائمًا",
+   "للمدير فقط",
+   "للقراءة فقط"
+  ],
+  "correctIndex": 0,
+  "why": "بدون تقييد يبقى ظاهرًا."
+ },
+ {
+  "id": "odoo/7/0/3#q3",
+  "lessonKey": "odoo/7/0/3",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "fields 3 | visible 2 | hidden 1",
+   "fields 3 | visible 3 | hidden 0",
+   "fields 3 | visible 1 | hidden 2",
+   "fields 3 | visible 2 | hidden 2"
+  ],
+  "correctIndex": 0,
+  "why": "حقلين ظاهرين و حقل التكلفة مخفي."
+ },
+ {
+  "id": "odoo/7/0/4#q1",
+  "lessonKey": "odoo/7/0/4",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله sudo()؟",
+  "options": [
+   "بيشغل العملية بصلاحيات كاملة",
+   "بيحذف السجل",
+   "بيغير المستخدم",
+   "بيقفل النموذج"
+  ],
+  "correctIndex": 0,
+  "why": "التجاوز هو السلوك."
+ },
+ {
+  "id": "odoo/7/0/4#q2",
+  "lessonKey": "odoo/7/0/4",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه خطر sudo الزائد؟",
+  "options": [
+   "تجاوز قواعد الأمان بدون قصد",
+   "بطء الشبكة",
+   "نقص المساحة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحيات الكاملة بتخفي المخاطر."
+ },
+ {
+  "id": "odoo/7/0/4#q3",
+  "lessonKey": "odoo/7/0/4",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "calls 3 | sudo 1 | user 2",
+   "calls 3 | sudo 2 | user 1",
+   "calls 3 | sudo 1 | user 3",
+   "calls 5 | sudo 1 | user 2"
+  ],
+  "correctIndex": 0,
+  "why": "نداء واحد بالسوبر يوزر و اتنين عاديين."
+ },
+ {
+  "id": "odoo/7/0/5#q1",
+  "lessonKey": "odoo/7/0/5",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه هدف قاعدة تعدد الشركات؟",
+  "options": [
+   "منع رؤية بيانات شركة غير مسموحة",
+   "تسريع البحث",
+   "تقليل التخزين",
+   "ترتيب الأعمدة"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بين الشركات."
+ },
+ {
+  "id": "odoo/7/0/5#q2",
+  "lessonKey": "odoo/7/0/5",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد الشركات المسموحة؟",
+  "options": [
+   "إعدادات المستخدم و صلاحياته",
+   "اسم النموذج",
+   "عدد الحقول",
+   "نوع القاعدة"
+  ],
+  "correctIndex": 0,
+  "why": "الإعدادات هي المصدر."
+ },
+ {
+  "id": "odoo/7/0/5#q3",
+  "lessonKey": "odoo/7/0/5",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "records 3 | allowed 2 | blocked 1",
+   "records 3 | allowed 1 | blocked 2",
+   "records 3 | allowed 3 | blocked 0",
+   "records 3 | allowed 2 | blocked 2"
+  ],
+  "correctIndex": 0,
+  "why": "شركتين مسموحتين و سجل واحد ممنوع."
+ },
+ {
+  "id": "odoo/7/0/6#q1",
+  "lessonKey": "odoo/7/0/6",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين مستخدم البوابة و الداخلي؟",
+  "options": [
+   "البوابة بيشوف بياناته فقط",
+   "مفيش فرق",
+   "البوابة أقوى",
+   "الداخلي محدود"
+  ],
+  "correctIndex": 0,
+  "why": "النطاق هو الفرق."
+ },
+ {
+  "id": "odoo/7/0/6#q2",
+  "lessonKey": "odoo/7/0/6",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "ليه المستخدم العام محدود؟",
+  "options": [
+   "لأنه غير موثوق و غير مسجل",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مشفر"
+  ],
+  "correctIndex": 0,
+  "why": "الثقة محدودة."
+ },
+ {
+  "id": "odoo/7/0/6#q3",
+  "lessonKey": "odoo/7/0/6",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "roles 3 | portal_backend False | public_portal False",
+   "roles 3 | portal_backend True | public_portal False",
+   "roles 3 | portal_backend False | public_portal True",
+   "roles 4 | portal_backend False | public_portal False"
+  ],
+  "correctIndex": 0,
+  "why": "تلات أدوار و البوابة بلا واجهة خلفية و العام بلا بوابة."
+ },
+ {
+  "id": "odoo/7/0/7#q1",
+  "lessonKey": "odoo/7/0/7",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "ليه ما نطبعش كلمة المرور في السجل؟",
+  "options": [
+   "لأنها سر و تسريبها خطر",
+   "لأنها طويلة",
+   "لأنها غير مهمة",
+   "لأنها مشفرة أصلًا"
+  ],
+  "correctIndex": 0,
+  "why": "السجلات بتتقرا من ناس كتير."
+ },
+ {
+  "id": "odoo/7/0/7#q2",
+  "lessonKey": "odoo/7/0/7",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه فايدة شرط الطول؟",
+  "options": [
+   "زيادة مقاومة التخمين",
+   "تسريع الدخول",
+   "تقليل التخزين",
+   "تحسين الواجهة"
+  ],
+  "correctIndex": 0,
+  "why": "الطول بيصعب التخمين."
+ },
+ {
+  "id": "odoo/7/0/7#q3",
+  "lessonKey": "odoo/7/0/7",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "candidates 3 | passing 1 | rejected 2",
+   "candidates 3 | passing 2 | rejected 1",
+   "candidates 3 | passing 0 | rejected 3",
+   "candidates 3 | passing 1 | rejected 3"
+  ],
+  "correctIndex": 0,
+  "why": "مرشح واحد بس يحقق الطول و الرقم."
+ },
+ {
+  "id": "odoo/7/0/8#q1",
+  "lessonKey": "odoo/7/0/8",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه فايدة سجل التتبع؟",
+  "options": [
+   "معرفة من غيّر ماذا و متى",
+   "تسريع الاستعلام",
+   "تقليل التخزين",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المراجعة بتحتاج سجلًا."
+ },
+ {
+  "id": "odoo/7/0/8#q2",
+  "lessonKey": "odoo/7/0/8",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتسجل؟",
+  "options": [
+   "نوع العملية و المستخدم و الوقت",
+   "حجم الملف",
+   "نوع القرص",
+   "اسم الخادم"
+  ],
+  "correctIndex": 0,
+  "why": "هوية التغيير و توقيته."
+ },
+ {
+  "id": "odoo/7/0/8#q3",
+  "lessonKey": "odoo/7/0/8",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "entries 3 | models 2 | writes 1",
+   "entries 3 | models 3 | writes 1",
+   "entries 3 | models 2 | writes 2",
+   "entries 5 | models 2 | writes 1"
+  ],
+  "correctIndex": 0,
+  "why": "تلات سجلات على نموذجين و تعديل واحد."
+ },
+ {
+  "id": "odoo/7/0/9#q1",
+  "lessonKey": "odoo/7/0/9",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه معنى أقل صلاحية؟",
+  "options": [
+   "أقل صلاحية تكفي للعمل",
+   "كل الصلاحيات",
+   "بدون صلاحيات",
+   "صلاحية القراءة فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الحد الأدنى هو المبدأ."
+ },
+ {
+  "id": "odoo/7/0/9#q2",
+  "lessonKey": "odoo/7/0/9",
+  "phaseKey": "odoo/7",
+  "kind": "concept",
+  "prompt": "إيه خطر الصلاحية الزيادة؟",
+  "options": [
+   "توسيع أثر الخطأ أو الاختراق",
+   "بطء الشبكة",
+   "نقص المساحة",
+   "زيادة التكلفة فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الأثر بيتوسع مع الصلاحية."
+ },
+ {
+  "id": "odoo/7/0/9#q3",
+  "lessonKey": "odoo/7/0/9",
+  "phaseKey": "odoo/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "granted 4 | needed 1 | extra 3",
+   "granted 4 | needed 1 | extra 1",
+   "granted 3 | needed 1 | extra 2",
+   "granted 4 | needed 1 | extra 4"
+  ],
+  "correctIndex": 0,
+  "why": "أربع صلاحيات ممنوحة مقابل واحدة مطلوبة، فالزيادة 3."
+ },
+ {
+  "id": "odoo/8/0/0#q1",
+  "lessonKey": "odoo/8/0/0",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيشغل الأكشن الآلي؟",
+  "options": [
+   "حدث على السجل زي الإنشاء أو التعديل",
+   "تسجيل الدخول",
+   "نسخ احتياطي",
+   "تشغيل الخادم"
+  ],
+  "correctIndex": 0,
+  "why": "الحدث هو المشغل."
+ },
+ {
+  "id": "odoo/8/0/0#q2",
+  "lessonKey": "odoo/8/0/0",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه خطر تكرار الأكشنات؟",
+  "options": [
+   "حلقات تحديث لا نهائية",
+   "نقص المساحة",
+   "بطء الشبكة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "التعديل بيشغل القاعدة تاني."
+ },
+ {
+  "id": "odoo/8/0/0#q3",
+  "lessonKey": "odoo/8/0/0",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "rules 3 | triggers 2 | on_write 2",
+   "rules 3 | triggers 3 | on_write 2",
+   "rules 3 | triggers 2 | on_write 1",
+   "rules 3 | triggers 2 | on_write 3"
+  ],
+  "correctIndex": 0,
+  "why": "تلات قواعد على حدثين، و حدثين للتعديل."
+ },
+ {
+  "id": "odoo/8/0/1#q1",
+  "lessonKey": "odoo/8/0/1",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه نطاق الأكشن الخادمي؟",
+  "options": [
+   "مجموعة السجلات المحددة",
+   "سجل واحد فقط",
+   "كل قواعد البيانات",
+   "ملف واحد"
+  ],
+  "correctIndex": 0,
+  "why": "بيشتغل على مجموعة."
+ },
+ {
+  "id": "odoo/8/0/1#q2",
+  "lessonKey": "odoo/8/0/1",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "ليه الكود لازم يتحمل مجموعة كبيرة؟",
+  "options": [
+   "لأن عدد السجلات غير معروف مسبقًا",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب"
+  ],
+  "correctIndex": 0,
+  "why": "الحجم متغير."
+ },
+ {
+  "id": "odoo/8/0/1#q3",
+  "lessonKey": "odoo/8/0/1",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "records 3 | processed 2 | skipped 1",
+   "records 3 | processed 1 | skipped 2",
+   "records 3 | processed 3 | skipped 0",
+   "records 3 | processed 2 | skipped 2"
+  ],
+  "correctIndex": 0,
+  "why": "سجلين أرقامهم فردية و واحد متخطى."
+ },
+ {
+  "id": "odoo/8/0/2#q1",
+  "lessonKey": "odoo/8/0/2",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده تكرار الأكشن المجدول؟",
+  "options": [
+   "الفاصل بالدقائق",
+   "اسم المستخدم",
+   "حجم الجدول",
+   "لغة الواجهة"
+  ],
+  "correctIndex": 0,
+  "why": "الفاصل هو المعدل."
+ },
+ {
+  "id": "odoo/8/0/2#q2",
+  "lessonKey": "odoo/8/0/2",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه خطر الفاصل الصغير؟",
+  "options": [
+   "حمل مستمر على قاعدة البيانات",
+   "نقص المساحة",
+   "بطء الشبكة فقط",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "التنفيذ المتكرر بيكلف."
+ },
+ {
+  "id": "odoo/8/0/2#q3",
+  "lessonKey": "odoo/8/0/2",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "interval 15 | per_hour 4 | runs_per_day 96",
+   "interval 15 | per_hour 2 | runs_per_day 48",
+   "interval 15 | per_hour 4 | runs_per_day 24",
+   "interval 15 | per_hour 4 | runs_per_day 97"
+  ],
+  "correctIndex": 0,
+  "why": "كل 15 دقيقة يعني 4 في الساعة و 96 في اليوم."
+ },
+ {
+  "id": "odoo/8/0/3#q1",
+  "lessonKey": "odoo/8/0/3",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع انتقالًا غير صحيح؟",
+  "options": [
+   "تعريف الانتقالات المسموحة",
+   "اسم الحقل",
+   "نوع القاعدة",
+   "الواجهة"
+  ],
+  "correctIndex": 0,
+  "why": "التعريف هو الحارس."
+ },
+ {
+  "id": "odoo/8/0/3#q2",
+  "lessonKey": "odoo/8/0/3",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه أثر حالة نهائية على التعديل؟",
+  "options": [
+   "بتمنع أي تعديل لاحق",
+   "بتسمح بالكل",
+   "بتسرع الحفظ",
+   "بتحذف السجل"
+  ],
+  "correctIndex": 0,
+  "why": "النهاية بتقفل التغيير."
+ },
+ {
+  "id": "odoo/8/0/3#q3",
+  "lessonKey": "odoo/8/0/3",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "states 4 | edges 3 | terminal 2",
+   "states 4 | edges 4 | terminal 2",
+   "states 4 | edges 4 | terminal 1",
+   "states 4 | edges 3 | terminal 3"
+  ],
+  "correctIndex": 0,
+  "why": "أربع حالات و أربع انتقالات و حالتين نهائيتين."
+ },
+ {
+  "id": "odoo/8/0/4#q1",
+  "lessonKey": "odoo/8/0/4",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "ليه الأزرار بتتخفي حسب الحالة؟",
+  "options": [
+   "لمنع خطوة غير مسموحة",
+   "لتسريع الواجهة",
+   "لتقليل البيانات",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "الإخفاء بيمنع الخطأ."
+ },
+ {
+  "id": "odoo/8/0/4#q2",
+  "lessonKey": "odoo/8/0/4",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق غير الإخفاء؟",
+  "options": [
+   "التحقق في الخادم كذلك",
+   "لا شيء",
+   "تغيير اللغة",
+   "ضغط الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية لازم تكون على الخادم."
+ },
+ {
+  "id": "odoo/8/0/4#q3",
+  "lessonKey": "odoo/8/0/4",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "visible 2 | first validate | any True",
+   "visible 1 | first cancel | any True",
+   "visible 0 | first  | any False",
+   "visible 3 | first validate | any True"
+  ],
+  "correctIndex": 0,
+  "why": "زرين في حالة confirmed أولهما validate."
+ },
+ {
+  "id": "odoo/8/0/5#q1",
+  "lessonKey": "odoo/8/0/5",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه فايدة التعبئة بالأصفار؟",
+  "options": [
+   "ترتيب نصي صحيح للأرقام",
+   "تشفير الرقم",
+   "تقليل الحجم",
+   "تسريع البحث"
+  ],
+  "correctIndex": 0,
+  "why": "الطول الثابت بيحفظ الترتيب."
+ },
+ {
+  "id": "odoo/8/0/5#q2",
+  "lessonKey": "odoo/8/0/5",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يكون فريدًا؟",
+  "options": [
+   "الرقم التسلسلي للمستند",
+   "السنة",
+   "البادئة",
+   "المستخدم"
+  ],
+  "correctIndex": 0,
+  "why": "الفرادة على الرقم."
+ },
+ {
+  "id": "odoo/8/0/5#q3",
+  "lessonKey": "odoo/8/0/5",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "number SO/2026/00042 | length 13 | padded True",
+   "number SO/2026/42 | length 10 | padded False",
+   "number SO/2026/00042 | length 12 | padded True",
+   "number SO/2026/00042 | length 14 | padded True"
+  ],
+  "correctIndex": 0,
+  "why": "الرقم 13 حرفًا و معبأ بخمسة خانات."
+ },
+ {
+  "id": "odoo/8/0/6#q1",
+  "lessonKey": "odoo/8/0/6",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "ليه الموافقات متعددة الخطوات؟",
+  "options": [
+   "لتوزيع المسؤولية حسب القيمة أو المخاطر",
+   "لتسريع الطلب",
+   "لتقليل البيانات",
+   "لأنها أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "المراجعة بتزيد مع المخاطر."
+ },
+ {
+  "id": "odoo/8/0/6#q2",
+  "lessonKey": "odoo/8/0/6",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد اكتمال الموافقة؟",
+  "options": [
+   "انتهاء كل الخطوات المطلوبة",
+   "أول موافقة",
+   "عدد المستخدمين",
+   "حجم الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الاكتمال بعد كل الخطوات."
+ },
+ {
+  "id": "odoo/8/0/6#q3",
+  "lessonKey": "odoo/8/0/6",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "steps 3 | approved 2 | remaining 1 | complete False",
+   "steps 3 | approved 2 | remaining 1 | complete True",
+   "steps 3 | approved 3 | remaining 0 | complete True",
+   "steps 3 | approved 2 | remaining 2 | complete False"
+  ],
+  "correctIndex": 0,
+  "why": "خطوة واحدة متبقية فالطلب مش مكتمل."
+ },
+ {
+  "id": "odoo/8/0/7#q1",
+  "lessonKey": "odoo/8/0/7",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز قيد العمل عن قيد القاعدة؟",
+  "options": [
+   "قيد العمل بيحقق منطق أعمال عبر حقول",
+   "قيد القاعدة أسرع",
+   "قيد العمل أصغر",
+   "لا فرق"
+  ],
+  "correctIndex": 0,
+  "why": "منطق الأعمال بيحتاج كود."
+ },
+ {
+  "id": "odoo/8/0/7#q2",
+  "lessonKey": "odoo/8/0/7",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه اللي يحصل عند رفض القيد؟",
+  "options": [
+   "تراجع العملية كلها",
+   "حذف السطر فقط",
+   "تجاهل الخطأ",
+   "إيقاف الخادم"
+  ],
+  "correctIndex": 0,
+  "why": "الرفض بيمنع الحفظ."
+ },
+ {
+  "id": "odoo/8/0/7#q3",
+  "lessonKey": "odoo/8/0/7",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lines 3 | valid 1 | invalid 2",
+   "lines 3 | valid 2 | invalid 1",
+   "lines 3 | valid 0 | invalid 3",
+   "lines 3 | valid 1 | invalid 3"
+  ],
+  "correctIndex": 0,
+  "why": "سطر واحد صالح و اتنين غير صالحين."
+ },
+ {
+  "id": "odoo/8/0/8#q1",
+  "lessonKey": "odoo/8/0/8",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه هدف حدود المعاملة؟",
+  "options": [
+   "ضمان ترحيل العمليات المترابطة معًا",
+   "تسريع الشبكة",
+   "تقليل الحجم",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاتساق هو الهدف."
+ },
+ {
+  "id": "odoo/8/0/8#q2",
+  "lessonKey": "odoo/8/0/8",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه خطر الترحيل الجزئي؟",
+  "options": [
+   "بقاء بيانات غير متسقة",
+   "بطء القراءة",
+   "نقص المساحة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة النصفية بتضر."
+ },
+ {
+  "id": "odoo/8/0/8#q3",
+  "lessonKey": "odoo/8/0/8",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "ops 4 | blocks 2 | single_commit False",
+   "ops 4 | blocks 1 | single_commit True",
+   "ops 4 | blocks 4 | single_commit False",
+   "ops 4 | blocks 3 | single_commit False"
+  ],
+  "correctIndex": 0,
+  "why": "أربع عمليات في كتلتين فمش ترحيل واحد."
+ },
+ {
+  "id": "odoo/8/0/9#q1",
+  "lessonKey": "odoo/8/0/9",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين النشاط و الإشعار؟",
+  "options": [
+   "النشاط مهمة متابعة و الإشعار تنبيه",
+   "مفيش فرق",
+   "الإشعار أطول",
+   "النشاط تلقائي"
+  ],
+  "correctIndex": 0,
+  "why": "النشاط عمل مطلوب."
+ },
+ {
+  "id": "odoo/8/0/9#q2",
+  "lessonKey": "odoo/8/0/9",
+  "phaseKey": "odoo/8",
+  "kind": "concept",
+  "prompt": "ليه الأنشطة مهمة؟",
+  "options": [
+   "بتمنع نسيان المتابعة",
+   "بتسريع الشبكة",
+   "بتقلل التخزين",
+   "بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المتابعة بتبقى مسجلة."
+ },
+ {
+  "id": "odoo/8/0/9#q3",
+  "lessonKey": "odoo/8/0/9",
+  "phaseKey": "odoo/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "activities 3 | users 2 | busiest u1",
+   "activities 3 | users 3 | busiest u1",
+   "activities 3 | users 2 | busiest u2",
+   "activities 5 | users 2 | busiest u1"
+  ],
+  "correctIndex": 0,
+  "why": "تلات أنشطة على مستخدمين و u1 الأكثر."
+ },
+ {
+  "id": "odoo/9/0/0#q1",
+  "lessonKey": "odoo/9/0/0",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل عند تأكيد أمر البيع؟",
+  "options": [
+   "بيتحول لعرض تسليم و التزام بيع",
+   "بيتحذف العرض",
+   "بيتغير العميل",
+   "بيتوقف المخزون"
+  ],
+  "correctIndex": 0,
+  "why": "التأكيد بيولد الالتزامات."
+ },
+ {
+  "id": "odoo/9/0/0#q2",
+  "lessonKey": "odoo/9/0/0",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين draft و sent؟",
+  "options": [
+   "sent اتبعت للعميل و draft لسه مسودة",
+   "مفيش فرق",
+   "draft مؤكد",
+   "sent ملغي"
+  ],
+  "correctIndex": 0,
+  "why": "الإرسال خطوة تواصل."
+ },
+ {
+  "id": "odoo/9/0/0#q3",
+  "lessonKey": "odoo/9/0/0",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "docs 3 | confirmed 1 | open 2",
+   "docs 3 | confirmed 2 | open 1",
+   "docs 3 | confirmed 1 | open 1",
+   "docs 3 | confirmed 1 | open 3"
+  ],
+  "correctIndex": 0,
+  "why": "مستند واحد مؤكد و اتنين مفتوحين."
+ },
+ {
+  "id": "odoo/9/0/1#q1",
+  "lessonKey": "odoo/9/0/1",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بتحدده قائمة الأسعار؟",
+  "options": [
+   "سعر البيع حسب العميل أو الكمية",
+   "تكلفة الشراء",
+   "سعر الصرف",
+   "نسبة الضريبة"
+  ],
+  "correctIndex": 0,
+  "why": "القائمة بتحكم سعر البيع."
+ },
+ {
+  "id": "odoo/9/0/1#q2",
+  "lessonKey": "odoo/9/0/1",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه خطر تراكم الخصومات؟",
+  "options": [
+   "هامش ربح سالب",
+   "بطء النظام",
+   "نقص المساحة",
+   "زيادة المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "التراكم بيأكل الهامش."
+ },
+ {
+  "id": "odoo/9/0/1#q3",
+  "lessonKey": "odoo/9/0/1",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "discount 0.15 | final 85.0",
+   "discount 0.1 | final 90.0",
+   "discount 0.15 | final 100.0",
+   "discount 0.15 | final 85.1"
+  ],
+  "correctIndex": 0,
+  "why": "خصم 10% و 5% معًا يعني 15% و السعر 85."
+ },
+ {
+  "id": "odoo/9/0/10#q1",
+  "lessonKey": "odoo/9/0/10",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه أثر التحويل بين المستودعات على الإجمالي؟",
+  "options": [
+   "ثابت",
+   "يقل",
+   "يزيد",
+   "يصفر"
+  ],
+  "correctIndex": 0,
+  "why": "النقل مش تغيير."
+ },
+ {
+  "id": "odoo/9/0/10#q2",
+  "lessonKey": "odoo/9/0/10",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "ليه نحسب رصيد كل مستودع؟",
+  "options": [
+   "لأن التسليم والطلب بيتم في موقع محدد",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه مطلوب"
+  ],
+  "correctIndex": 0,
+  "why": "الموقع بيحدد القدرة على التسليم."
+ },
+ {
+  "id": "odoo/9/0/10#q3",
+  "lessonKey": "odoo/9/0/10",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "warehouses 2 | total 100 | wh2 65",
+   "warehouses 2 | total 100 | wh2 40",
+   "warehouses 2 | total 75 | wh2 65",
+   "warehouses 2 | total 100 | wh2 66"
+  ],
+  "correctIndex": 0,
+  "why": "الإجمالي ثابت و WH2 بقى 65."
+ },
+ {
+  "id": "odoo/9/0/11#q1",
+  "lessonKey": "odoo/9/0/11",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه فايدة الحقل المحسوب في السطر؟",
+  "options": [
+   "معلومات فورية للمندوب دون إدخال يدوي",
+   "تسريع الشبكة",
+   "تقليل البيانات",
+   "تشفير الحقل"
+  ],
+  "correctIndex": 0,
+  "why": "الحساب التلقائي بيمنع الخطأ."
+ },
+ {
+  "id": "odoo/9/0/11#q2",
+  "lessonKey": "odoo/9/0/11",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "ليه الحساب على الخادم؟",
+  "options": [
+   "لمنع التلاعب و توحيد النتيجة",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "الخادم هو المرجع."
+ },
+ {
+  "id": "odoo/9/0/11#q3",
+  "lessonKey": "odoo/9/0/11",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "subtotal 270.0 | margin 108.0 | cost 162.0",
+   "subtotal 300.0 | margin 120.0 | cost 180.0",
+   "subtotal 270.0 | margin 270.0 | cost 0.0",
+   "subtotal 270.0 | margin 108.0 | cost 162.1"
+  ],
+  "correctIndex": 0,
+  "why": "270 بعد خصم 10% و هامش 108 و تكلفة 162."
+ },
+ {
+  "id": "odoo/9/0/2#q1",
+  "lessonKey": "odoo/9/0/2",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد الكمية المنفذة؟",
+  "options": [
+   "المخزون المتاح وقت التسليم",
+   "سعر المنتج",
+   "اسم العميل",
+   "نوع الدفع"
+  ],
+  "correctIndex": 0,
+  "why": "المتاح هو الحد."
+ },
+ {
+  "id": "odoo/9/0/2#q2",
+  "lessonKey": "odoo/9/0/2",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه فايدة الأمر المؤجل؟",
+  "options": [
+   "تسجيل الالتزام بالكمية الباقية",
+   "حذف الطلب",
+   "تغيير السعر",
+   "إلغاء الفاتورة"
+  ],
+  "correctIndex": 0,
+  "why": "الالتزام بيفضل مسجل."
+ },
+ {
+  "id": "odoo/9/0/2#q3",
+  "lessonKey": "odoo/9/0/2",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lines 2 | picking 13 | backorder 2",
+   "lines 2 | picking 15 | backorder 0",
+   "lines 2 | picking 8 | backorder 7",
+   "lines 2 | picking 13 | backorder 3"
+  ],
+  "correctIndex": 0,
+  "why": "13 وحدة متاحة و 2 مؤجلة."
+ },
+ {
+  "id": "odoo/9/0/3#q1",
+  "lessonKey": "odoo/9/0/3",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحدد في أمر الشراء؟",
+  "options": [
+   "المورد و المنتجات و الأسعار و الشروط",
+   "العميل فقط",
+   "الموظف",
+   "الحساب البنكي"
+  ],
+  "correctIndex": 0,
+  "why": "الأمر بيلزم المورد."
+ },
+ {
+  "id": "odoo/9/0/3#q2",
+  "lessonKey": "odoo/9/0/3",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "ليه تجميع الأوامر مفيد؟",
+  "options": [
+   "حجم أكبر و تفاوض أفضل",
+   "تقليل التخزين",
+   "زيادة المستخدمين",
+   "تسريع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الحجم بيفتح تفاوضًا."
+ },
+ {
+  "id": "odoo/9/0/3#q3",
+  "lessonKey": "odoo/9/0/3",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "orders 3 | vendors 2 | top_vendor v1 | top_total 125",
+   "orders 3 | vendors 3 | top_vendor v1 | top_total 125",
+   "orders 3 | vendors 2 | top_vendor v2 | top_total 50",
+   "orders 3 | vendors 2 | top_vendor v1 | top_total 126"
+  ],
+  "correctIndex": 0,
+  "why": "تلات أوامر لموردين و v1 بإجمالي 125."
+ },
+ {
+  "id": "odoo/9/0/4#q1",
+  "lessonKey": "odoo/9/0/4",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه أثر التحويل الداخلي على الإجمالي؟",
+  "options": [
+   "لا يغير الإجمالي",
+   "ينقصه",
+   "يزيده",
+   "يصفرّه"
+  ],
+  "correctIndex": 0,
+  "why": "التحويل نقل مش تغيير."
+ },
+ {
+  "id": "odoo/9/0/4#q2",
+  "lessonKey": "odoo/9/0/4",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز موقع الإدخال؟",
+  "options": [
+   "منطقة استقبال قبل التخزين",
+   "موقع بيع",
+   "موقع تصنيع",
+   "موقع حذف"
+  ],
+  "correctIndex": 0,
+  "why": "الاستقبال خطوة وسيطة."
+ },
+ {
+  "id": "odoo/9/0/4#q3",
+  "lessonKey": "odoo/9/0/4",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "locations 2 | total 100 | moved 30 | balanced True",
+   "locations 2 | total 70 | moved 30 | balanced False",
+   "locations 2 | total 130 | moved 30 | balanced False",
+   "locations 2 | total 100 | moved 31 | balanced True"
+  ],
+  "correctIndex": 0,
+  "why": "الإجمالي ثابت 100 بعد نقل 30."
+ },
+ {
+  "id": "odoo/9/0/5#q1",
+  "lessonKey": "odoo/9/0/5",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين اللوت و الرقم التسلسلي؟",
+  "options": [
+   "اللوت لدفعة و التسلسلي لوحدة واحدة",
+   "مفيش فرق",
+   "اللوت أصغر",
+   "التسلسلي للتصنيع فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الوحدة مقابل الدفعة."
+ },
+ {
+  "id": "odoo/9/0/5#q2",
+  "lessonKey": "odoo/9/0/5",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إمتى تحتاج تتبعًا تفصيليًا؟",
+  "options": [
+   "لما الجودة أو الضمان بيتطلب تتبع الوحدة",
+   "لما الكمية كبيرة",
+   "لما السعر منخفض",
+   "لما المستودع واحد"
+  ],
+  "correctIndex": 0,
+  "why": "التتبع بيحمي المسؤولية."
+ },
+ {
+  "id": "odoo/9/0/5#q3",
+  "lessonKey": "odoo/9/0/5",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lots 2 | remaining 6 | empty 0",
+   "lots 2 | remaining 6 | empty 1",
+   "lots 2 | remaining 5 | empty 0",
+   "lots 4 | remaining 6 | empty 0"
+  ],
+  "correctIndex": 0,
+  "why": "المتبقي 6 و لا لوت فاضي."
+ },
+ {
+  "id": "odoo/9/0/6#q1",
+  "lessonKey": "odoo/9/0/6",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إمتى تتفعل قاعدة إعادة الطلب؟",
+  "options": [
+   "لما الرصيد يقل عن الحد الأدنى",
+   "كل يوم",
+   "عند كل بيع",
+   "عند كل شراء"
+  ],
+  "correctIndex": 0,
+  "why": "الحد الأدنى هو المشغل."
+ },
+ {
+  "id": "odoo/9/0/6#q2",
+  "lessonKey": "odoo/9/0/6",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "ليه الكمية للحد الأقصى؟",
+  "options": [
+   "لتقليل عدد أوامر الشراء",
+   "لتقليل التخزين",
+   "لأنها أرخص",
+   "لأنها أسرع"
+  ],
+  "correctIndex": 0,
+  "why": "التعبئة الكاملة بتقلل التكرار."
+ },
+ {
+  "id": "odoo/9/0/6#q3",
+  "lessonKey": "odoo/9/0/6",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "on_hand 12 | min 20 | to_order 38",
+   "on_hand 12 | min 20 | to_order 8",
+   "on_hand 12 | min 20 | to_order 50",
+   "on_hand 12 | min 20 | to_order 39"
+  ],
+  "correctIndex": 0,
+  "why": "38 وحدة توصل للحد الأقصى 50."
+ },
+ {
+  "id": "odoo/9/0/7#q1",
+  "lessonKey": "odoo/9/0/7",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بتعتمد عليه الفاتورة؟",
+  "options": [
+   "سياسة الفوترة: الطلب أو التسليم",
+   "اسم المورد",
+   "نوع المخزون",
+   "عدد الموظفين"
+  ],
+  "correctIndex": 0,
+  "why": "السياسة بتحدد الأساس."
+ },
+ {
+  "id": "odoo/9/0/7#q2",
+  "lessonKey": "odoo/9/0/7",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه خطر الفوترة قبل التسليم؟",
+  "options": [
+   "بيع شيء لم يخرج بعد",
+   "زيادة المخزون",
+   "نقص السعر",
+   "إلغاء الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الالتزام بيفضل معلقًا."
+ },
+ {
+  "id": "odoo/9/0/7#q3",
+  "lessonKey": "odoo/9/0/7",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "lines 2 | invoiced 64 | pending 14",
+   "lines 2 | invoiced 78 | pending 0",
+   "lines 2 | invoiced 50 | pending 28",
+   "lines 2 | invoiced 64 | pending 15"
+  ],
+  "correctIndex": 0,
+  "why": "المفوتر 64 و المتبقي 14."
+ },
+ {
+  "id": "odoo/9/0/8#q1",
+  "lessonKey": "odoo/9/0/8",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه وظيفة إشعار الدائن؟",
+  "options": [
+   "تسجيل قيمة مرتجع على العميل",
+   "إنشاء أمر بيع",
+   "حذف الفاتورة",
+   "تعديل السعر"
+  ],
+  "correctIndex": 0,
+  "why": "الإشعار مستند تصحيحي."
+ },
+ {
+  "id": "odoo/9/0/8#q2",
+  "lessonKey": "odoo/9/0/8",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "ليه ما نعدلش الفاتورة الأصلية؟",
+  "options": [
+   "للحفاظ على أثر التدقيق",
+   "لأنها أسرع",
+   "لأنها أصغر",
+   "لأنها مطلوبة"
+  ],
+  "correctIndex": 0,
+  "why": "التاريخ المحاسبي بيفضل سليم."
+ },
+ {
+  "id": "odoo/9/0/8#q3",
+  "lessonKey": "odoo/9/0/8",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "invoiced 200 | credit 60 | net 140",
+   "invoiced 200 | credit 60 | net 200",
+   "invoiced 140 | credit 60 | net 140",
+   "invoiced 200 | credit 60 | net 141"
+  ],
+  "correctIndex": 0,
+  "why": "الفاتورة 200 و الإشعار 60 و الصافي 140."
+ },
+ {
+  "id": "odoo/9/0/9#q1",
+  "lessonKey": "odoo/9/0/9",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه أساس المتوسط المرجح؟",
+  "options": [
+   "إجمالي القيمة على إجمالي الكمية",
+   "أول سعر شراء",
+   "آخر سعر شراء",
+   "سعر البيع"
+  ],
+  "correctIndex": 0,
+  "why": "المتوسط بيجمع الكل."
+ },
+ {
+  "id": "odoo/9/0/9#q2",
+  "lessonKey": "odoo/9/0/9",
+  "phaseKey": "odoo/9",
+  "kind": "concept",
+  "prompt": "إيه فرق المتوسط عن FIFO؟",
+  "options": [
+   "FIFO بيطلع أقدم تكلفة أولًا",
+   "مفيش فرق",
+   "FIFO أسرع",
+   "FIFO للخدمات"
+  ],
+  "correctIndex": 0,
+  "why": "ترتيب الخروج مختلف."
+ },
+ {
+  "id": "odoo/9/0/9#q3",
+  "lessonKey": "odoo/9/0/9",
+  "phaseKey": "odoo/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "qty 20 | avg 150.0 | cogs 750.0 | left 2250.0",
+   "qty 20 | avg 150.0 | cogs 750.0 | left 3000.0",
+   "qty 20 | avg 100.0 | cogs 500.0 | left 2500.0",
+   "qty 20 | avg 150.0 | cogs 750.0 | left 2250.1"
+  ],
+  "correctIndex": 0,
+  "why": "20 وحدة بمتوسط 150 و تكلفة بيع 750."
  },
  {
   "id": "pentesting/1/0/0#q1",

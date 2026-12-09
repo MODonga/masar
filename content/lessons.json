@@ -11202,6 +11202,81 @@
   "expected": "/srv/app/config.json\ntrue\ntrue\n"
  },
  {
+  "lang": "js",
+  "sourceSlug": "mdn-html-elements",
+  "explanation": "المستند بيتبني في شجرة واحدة: html جوه head و body، و كل عنصر ليه أب و أبناء.\nالوصول بالـ selector بيرجع أول عنصر مطابق، و النص جواه بيتقرا من textContent.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html>\n<html lang=\"en\">\n  <head><title>Shop</title></head>\n  <body><main><h1>Store</h1><p>Two items</p></main></body>\n</html>`)\nconst doc = dom.window.document\nconsole.log(doc.title)\nconsole.log(doc.body.children.length)\nconsole.log(doc.querySelector('main h1').textContent)\nconsole.log(doc.documentElement.getAttribute('lang'))",
+  "exercise": "زوّد h1 تاني جوه main و اطبع عدد الأبناء.",
+  "passCheck": [
+   "العنوان بيتقرا من title",
+   "body فيه عنصر واحد",
+   "الـ selector بيرجع أول تطابق"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "Shop\n2\nStore\nen",
+   "Store\n1\nStore\nen",
+   "Shop\n1\nStore\nar"
+  ],
+  "expected": "Shop\n1\nStore\nen\n",
+  "key": "desktop/3/0/0",
+  "topic": "HTML Document Structure & Elements",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "mdn-html-elements",
+  "explanation": "العناصر الدلالية بتوصف دور الجزء في الصفحة، فالقارئ الصوتي و محرك البحث بيفهموا البنية من غير div.\nكل دور ليه اسم عنصر معروف، و العد بيتأكد إن البنية كاملة.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html>\n<body>\n  <header><nav><a href=\"/\">home</a></nav></header>\n  <main><article><h2>Post</h2></article></main>\n  <footer>end</footer>\n</body>`)\nconst doc = dom.window.document\nconst tags = ['header', 'nav', 'main', 'article', 'footer']\nconst found = tags.filter((t) => doc.querySelector(t) !== null)\nconsole.log(found.length)\nconsole.log(found.join(','))\nconsole.log(doc.querySelectorAll('main, footer').length)\nconsole.log(doc.querySelector('nav a').getAttribute('href'))",
+  "exercise": "شيل footer و اطبع عدد الأدوار الموجودة.",
+  "passCheck": [
+   "الخمسة أدوار موجودة",
+   "main و footer بيتعدوا مع بعض",
+   "الرابط جوه nav"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "4\nheader,nav,main,article\n2\n/",
+   "5\nheader,nav,main,article,footer\n3\n/",
+   "5\nheader,nav,main,article,footer\n2"
+  ],
+  "expected": "5\nheader,nav,main,article,footer\n2\n/\n",
+  "key": "desktop/3/0/1",
+  "topic": "Semantic HTML & Landmarks",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "mdn-aria",
+  "explanation": "الـ role بيقول للمساعد الصوتي نوع العنصر لما يكون مش عنصر HTML معروف.\nالـ aria-label بيوفر الاسم، و قيم progressbar بتوصف الحالة الحالية للنسبة.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><body>\n  <div role=\"button\" aria-label=\"Close dialog\" tabindex=\"0\">x</div>\n  <div role=\"progressbar\" aria-valuenow=\"40\"\n       aria-valuemin=\"0\" aria-valuemax=\"100\"></div>\n</body>`)\nconst doc = dom.window.document\nconst btn = doc.querySelector('[role=\"button\"]')\nconsole.log(btn.getAttribute('aria-label'))\nconsole.log(btn.getAttribute('tabindex'))\nconst bar = doc.querySelector('[role=\"progressbar\"]')\nconst now = Number(bar.getAttribute('aria-valuenow'))\nconst max = Number(bar.getAttribute('aria-valuemax'))\nconsole.log(Math.round((now / max) * 100))\nconsole.log(doc.querySelectorAll('[role]').length)",
+  "exercise": "غيّر aria-valuenow لـ 80 و اطبع النسبة.",
+  "passCheck": [
+   "الاسم بيتقرا من aria-label",
+   "العنصر بيبقى قابل للتركيز",
+   "النسبة بتتحسب من القيم"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "Close dialog\n-1\n40\n2",
+   "Close dialog\n0\n4\n2",
+   "dialog\n0\n40\n1"
+  ],
+  "expected": "Close dialog\n0\n40\n2\n",
+  "key": "desktop/3/0/10",
+  "topic": "ARIA Roles & Labels",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "desktop/3/0/11",
   "topic": "WCAG Contrast & Focus States",
   "sourceSlug": "wcag22",
@@ -11224,6 +11299,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "21\n4.48\n"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "mdn-box-model",
+  "explanation": "الـ em بيتحسب من حجم خط العنصر نفسه، و الـ rem من حجم خط الجذر المعلن في html.\nالـ box-sizing بيحدد إذا كان العرض شامل الحشو، و clamp بتحصر القيمة بين حدين.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><head><style>\nhtml { font-size: 10px }\n.a { font-size: 20px; padding: 2em }\n.b { box-sizing: border-box; padding: 1rem; width: 10rem }\n.c { width: clamp(10rem, 50%, 20rem) }\n</style></head><body>\n<p class=\"a\">a</p><p class=\"b\">b</p><p class=\"c\">c</p>\n</body>`)\nconst w = dom.window\nconst cs = (s) => w.getComputedStyle(w.document.querySelector(s))\nconsole.log(cs('.a').getPropertyValue('padding'))\nconsole.log(cs('.b').getPropertyValue('box-sizing'))\nconsole.log(cs('.b').getPropertyValue('width'))\nconsole.log(cs('.c').getPropertyValue('width'))",
+  "exercise": "غيّر font-size لـ 10px و اطبع الحشو.",
+  "passCheck": [
+   "em بيتحسب من خط العنصر",
+   "rem بيتحسب من خط الجذر",
+   "clamp بتحصر القيمة بين حدين"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
+   "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
+   "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
+  ],
+  "expected": "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)\n",
+  "key": "desktop/3/0/12",
+  "topic": "Sizing & box-sizing",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
  },
  {
   "key": "desktop/3/0/2",
@@ -11320,6 +11420,31 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "#0a7\nunset\n12px\n"
+ },
+ {
+  "lang": "js",
+  "sourceSlug": "mdn-color",
+  "explanation": "المتصفح بيوحد اللون لصيغة rgb واحدة، فالتحويل من hsl لـ rgb بيخلي الحساب ممكن.\nنسبة التباين بتتحسب من إضاءة اللونين و بتتقارن بحد WCAG العادي.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<!doctype html><body><p id=\"a\">x</p></body>')\nconst w = dom.window\nconst p = w.document.getElementById('a')\np.style.color = 'hsl(120, 100%, 25%)'\nconst cs = w.getComputedStyle(p)\nconst rgb = cs.getPropertyValue('color')\nconsole.log(rgb)\nconst [r, g, b] = rgb.match(/\\d+/g).map(Number)\nconst lum = (c) => {\n  const s = c / 255\n  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4\n}\nconst L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b)\nconst ratio = 1.05 / (L + 0.05)\nconsole.log(L.toFixed(4))\nconsole.log(ratio.toFixed(2))\nconsole.log(ratio >= 4.5)",
+  "exercise": "غيّر اللون لـ hsl(120, 100%, 75%) و اطبع النسبة.",
+  "passCheck": [
+   "اللون بيتوحد لـ rgb",
+   "التباين بيتحسب من إضاءة اللون",
+   "النسبة بتتقارن بحد 4.5"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
+   "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
+   "rgb(0, 128, 0)\n0.1544\n4.50\ntrue"
+  ],
+  "expected": "rgb(0, 128, 0)\n0.1544\n5.14\ntrue\n",
+  "key": "desktop/3/0/9",
+  "topic": "Color Values & Contrast",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
  },
  {
   "key": "desktop/4/0/0",
@@ -20290,6 +20415,310 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "odoo/10/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Journal Entries",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "القيد اليومي بيتكون من سطور مدين و دائن متساوية.\nالكود بيتحقق من التوازن قبل الترحيل.",
+  "code": "entry = [('110000', 500, 0), ('400000', 0, 500)]\ntot_d = sum(d for _, d, _ in entry)\ntot_c = sum(c for _, _, c in entry)\nprint('lines', len(entry), '| debit', tot_d, '| credit', tot_c,\n      '| posted', tot_d == tot_c)",
+  "expected": "lines 2 | debit 500 | credit 500 | posted True\n",
+  "exercise": "أضف سطرًا ثالثًا يجعل القيد غير متوازن و شوف النتيجة، و اشرح ليه القيد لازم يتوازن.",
+  "passCheck": [
+   "بيجمع المدين و الدائن",
+   "بيتحقق من إمكانية الترحيل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Invoices & Payments",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "الفاتورة بتفضل مفتوحة لحد ما المدفوعات تغطيها.\nالكود بيحسب المتبقي و حالة الفاتورة.",
+  "code": "invoice_total = 1200\npayments = [500, 300]\npaid = sum(payments)\nresidual = invoice_total - paid\nstate = 'paid' if residual == 0 else ('partial' if payments else 'open')\nprint('total', invoice_total, '| paid', paid, '| residual', residual,\n      '| state', state)",
+  "expected": "total 1200 | paid 800 | residual 400 | state partial\n",
+  "exercise": "أضف دفعة 400 و شوف الحالة، و اشرح الفرق بين حالة الفاتورة و حالة الدفع.",
+  "passCheck": [
+   "بيحسب المدفوع و المتبقي",
+   "بيحدد حالة الفاتورة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Expenses",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "المصروفات بتترحل للتعويض بعد الموافقة.\nالكود بيجمع المعتمد و يعد المعلق.",
+  "code": "expenses = [{'amt': 200, 'state': 'approved'},\n            {'amt': 150, 'state': 'to_approve'},\n            {'amt': 80, 'state': 'approved'}]\napproved = [e['amt'] for e in expenses if e['state'] == 'approved']\nprint('expenses', len(expenses), '| approved', sum(approved),\n      '| pending', len(expenses) - len(approved))",
+  "expected": "expenses 3 | approved 280 | pending 1\n",
+  "exercise": "اعتمد المصروف المعلق و شوف الإجمالي، و اشرح ليه الموافقة قبل التعويض ضرورية.",
+  "passCheck": [
+   "بيجمع المصروفات المعتمدة",
+   "بيعد المعلقة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Access to Sensitive Data",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "بيانات الموظف فيها حقول حساسة زي الراتب بتظهر لمجموعة محددة بس.\nالكود بيحسب الحقول المرئية لمستخدم في مجموعة معينة.",
+  "code": "fields = {'name': ['employee'], 'salary': ['hr_manager'],\n          'address': ['employee']}\nuser_groups = {'employee'}\nvisible = [f for f, gs in fields.items() if set(gs) & user_groups]\nprint('fields', len(fields), '| visible', len(visible),\n      '| hidden', len(fields) - len(visible))",
+  "expected": "fields 3 | visible 2 | hidden 1\n",
+  "exercise": "أضف المستخدم لمجموعة hr_manager و شوف الناتج، و اشرح ليه الراتب بيتقيد بمجموعة.",
+  "passCheck": [
+   "بتحدد الحقول الحساسة",
+   "بتعد الحقول المخفية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Taxes",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "الضريبة ممكن تكون مشمولة في السعر أو مضافة عليه.\nالكود بيستخرج الصافي من سعر شامل الضريبة.",
+  "code": "price = 114\nrate = 0.14\nuntaxed = round(price / (1 + rate), 2)\ntax = round(price - untaxed, 2)\nprint('untaxed', untaxed, '| tax', tax, '| total', price)",
+  "expected": "untaxed 100.0 | tax 14.0 | total 114\n",
+  "exercise": "غيّر السعر الشامل إلى 228 و شوف الضريبة، و اشرح خطر الخلط بين الشامل و غير الشامل.",
+  "passCheck": [
+   "بيستخرج الصافي من سعر شامل",
+   "بيحسب قيمة الضريبة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Fiscal Positions",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "الموضع الضريبي بيغير نسبة الضريبة حسب نوع العميل أو المنطقة.\nالكود بيطبق نسبة الموضع على أساس المبلغ.",
+  "code": "positions = {'domestic': 0.14, 'export': 0.0}\npartner_type = 'export'\nrate = positions[partner_type]\nbase = 500\nprint('partner', partner_type, '| rate', rate,\n      '| tax', round(base * rate, 2))",
+  "expected": "partner export | rate 0.0 | tax 0.0\n",
+  "exercise": "غيّر نوع العميل إلى domestic و شوف الضريبة، و اشرح ليه التصدير غالبًا معفى.",
+  "passCheck": [
+   "بيختار نسبة حسب الموضع",
+   "بيحسب الضريبة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Bank Reconciliation",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "المطابقة البنكية بتربط حركات كشف الحساب بالمدفوعات المسجلة.\nالكود بيعد المطابق و غير المطابق.",
+  "code": "statement = [100, 250, 75]\npayments = [100, 250]\nmatched = [s for s in statement if s in payments]\nunmatched = [s for s in statement if s not in payments]\nprint('lines', len(statement), '| matched', len(matched),\n      '| unmatched', len(unmatched))",
+  "expected": "lines 3 | matched 2 | unmatched 1\n",
+  "exercise": "أضف حركة 75 للمدفوعات و شوف النتيجة، و اشرح ليه الحركة غير المطابقة محتاجة مراجعة.",
+  "passCheck": [
+   "بيقارن الكشف بالمدفوعات",
+   "بيعد غير المطابق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Financial Reports",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "قائمة الأرباح و الخسائر بتجمع الإيرادات و تطرح المصروفات.\nالكود بيحسب الربح و هامش الربح.",
+  "code": "income = 5000\nexpense = 3200\nprofit = income - expense\nmargin = round(profit / income * 100, 1)\nprint('income', income, '| expense', expense, '| profit', profit,\n      '| margin', margin)",
+  "expected": "income 5000 | expense 3200 | profit 1800 | margin 36.0\n",
+  "exercise": "ارفع المصروفات إلى 5000 و شوف الهامش، و اشرح ليه التقارير بتتحسب من القيود المرحلة.",
+  "passCheck": [
+   "بيحسب الربح",
+   "بيحسب هامش الربح"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Employee Directory",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "دليل الموظفين بيجمع بيانات الموظف و قسمه.\nالكود بيوزع الموظفين على الأقسام و بيحدد أكبرها.",
+  "code": "employees = [('e1', 'sales'), ('e2', 'sales'), ('e3', 'hr')]\nby_dept = {}\nfor e, d in employees:\n    by_dept[d] = by_dept.get(d, 0) + 1\nprint('employees', len(employees), '| depts', len(by_dept),\n      '| biggest', max(by_dept, key=lambda k: by_dept[k]))",
+  "expected": "employees 3 | depts 2 | biggest sales\n",
+  "exercise": "أضف موظفًا لقسم hr و شوف أكبرها، و اشرح ليه بيانات الموظف مرتبطة بالقسم مش بالعقد.",
+  "passCheck": [
+   "بتوزع الموظفين على الأقسام",
+   "بتحدد أكبر قسم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Contracts & Payroll Basics",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "الراتب الإجمالي بيقل بعد الخصومات القانونية للوصول للصافي.\nالكود بيحسب إجمالي الخصم و الصافي.",
+  "code": "gross = 10000\ndeductions = {'tax': 0.1, 'insurance': 0.05}\ntotal_ded = sum(gross * r for r in deductions.values())\nnet = round(gross - total_ded, 2)\nprint('gross', gross, '| deductions', len(deductions),\n      '| deducted', total_ded, '| net', net)",
+  "expected": "gross 10000 | deductions 2 | deducted 1500.0 | net 8500.0\n",
+  "exercise": "أضف خصمًا بنسبة 0.02 و شوف الصافي، و اشرح ليه قواعد الرواتب بتتحدث سنويًا.",
+  "passCheck": [
+   "بيحسب الخصومات",
+   "بيحسب صافي الراتب"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Time Off & Attendance",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "رصيد الإجازات بيتحسب من المخصص ناقص المستهلك.\nالكود بيجمع أيام الإجازة المأخوذة و يحدد الباقي.",
+  "code": "allocation = 21\ntaken = [3, 5]\nbalance = allocation - sum(taken)\nprint('allocation', allocation, '| taken', sum(taken),\n      '| balance', balance)",
+  "expected": "allocation 21 | taken 8 | balance 13\n",
+  "exercise": "أضف 13 يومًا إجازة و شوف الرصيد، و اشرح ليه الرصيد بيتحسب لكل سنة.",
+  "passCheck": [
+   "بيجمع الإجازات المأخوذة",
+   "بيحسب الرصيد المتبقي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/10/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 10,
+  "topic": "Recruitment Pipeline",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "مسار التوظيف بيمشي بمراحل من التقديم للتعيين.\nالكود بيحسب نسبة التحويل من التقديم للتعيين.",
+  "code": "pipeline = {'applied': 40, 'interview': 12, 'offer': 3, 'hired': 1}\nconv = round(pipeline['hired'] / pipeline['applied'] * 100, 1)\nprint('stages', len(pipeline), '| applied', pipeline['applied'],\n      '| hired', pipeline['hired'], '| conv_pct', conv)",
+  "expected": "stages 4 | applied 40 | hired 1 | conv_pct 2.5\n",
+  "exercise": "ارفع عدد المعينين إلى 2 و شوف النسبة، و اشرح ليه نسبة التحويل بتتحسن بتحديد المرحلة الضعيفة.",
+  "passCheck": [
+   "بيعد المتقدمين و المعينين",
+   "بيحسب نسبة التحويل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "External JSON-2 API",
+  "sourceSlug": "od-api",
+  "lang": "python",
+  "explanation": "واجهة JSON-2 بتستقبل طلبًا فيه الموديل و الدالة و المعاملات.\nالكود بيبني طلب بحث و قراءة و بيتحقق من مكوناته.",
+  "code": "req = {'jsonrpc': '2.0', 'method': 'call',\n       'params': {'model': 'res.partner', 'method': 'search_read',\n                  'args': [[]], 'kwargs': {'limit': 5}}}\nprint('keys', len(req), '| model', req['params']['model'],\n      '| method', req['params']['method'], '| has_id', 'id' in req)",
+  "expected": "keys 3 | model res.partner | method search_read | has_id False\n",
+  "exercise": "أضف معامل حقل للقراءة و شوف الناتج، و اشرح ليه الطلب بيحدد الموديل و الدالة صراحة.",
+  "passCheck": [
+   "بتبني طلب JSON-2",
+   "بتتحقق من مكونات الطلب"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Authentication & API Keys",
+  "sourceSlug": "od-api",
+  "lang": "python",
+  "explanation": "الوصول الخارجي بيستخدم مفتاح API في ترويسة الطلب بدل كلمة مرور.\nالكود بيتحقق من شكل الترويسة بدون طباعة المفتاح.",
+  "code": "headers = {'Content-Type': 'application/json',\n           'Authorization': 'Bearer key'}\nprint('headers', len(headers), '| has_auth', 'Authorization' in headers,\n      '| scheme', headers['Authorization'].split()[0],\n      '| no_password', 'password' not in headers)",
+  "expected": "headers 2 | has_auth True | scheme Bearer | no_password True\n",
+  "exercise": "أضف ترويسة قبول JSON و شوف العدد، و اشرح ليه المفتاح بيتقيد بصلاحيات محددة.",
+  "passCheck": [
+   "بتبني ترويسة مصادقة",
+   "بتتحقق من عدم وجود كلمة مرور"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Security of External Access",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "الوصول الخارجي بيتقيد بعناوين و صلاحيات محددة.\nالكود بيفلتر الطلبات حسب العناوين المسموحة.",
+  "code": "allowed_ips = {'10.0.0.1', '10.0.0.2'}\nrequests = [('10.0.0.1', 'read'), ('192.168.1.5', 'read'),\n            ('10.0.0.2', 'write')]\nblocked = [r for r in requests if r[0] not in allowed_ips]\nprint('requests', len(requests), '| blocked', len(blocked),\n      '| allowed', len(requests) - len(blocked))",
+  "expected": "requests 3 | blocked 1 | allowed 2\n",
+  "exercise": "أضف العنوان 192.168.1.5 للقائمة و شوف النتيجة، و اشرح ليه تقييد العنوان وحده مش كفاية.",
+  "passCheck": [
+   "بتفلتر الطلبات حسب العنوان",
+   "بتعد الطلبات المسموحة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Webhooks & Callbacks",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الويب هوك بيبلغ نظامًا خارجيًا عند حدث، و التسليم بيتكرر عند الفشل.\nالكود بيقارن عدد الأحداث بالتسليمات.",
+  "code": "events = ['order.created', 'order.paid', 'order.created']\ndelivered = {'order.created': 2, 'order.paid': 1}\nprint('events', len(events), '| kinds', len(delivered),\n      '| total_delivered', sum(delivered.values()),\n      '| matched', sum(delivered.values()) == len(events))",
+  "expected": "events 3 | kinds 2 | total_delivered 3 | matched True\n",
+  "exercise": "أضف حدثًا ثالثًا من نوع جديد و شوف الأرقام، و اشرح ليه الويبهوك لازم يكون آمن التكرار.",
+  "passCheck": [
+   "بتعد الأحداث و التسليمات",
+   "بتتحقق من التطابق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "odoo/11/0/2",
   "trackSlug": "odoo",
   "phaseOrder": 11,
@@ -20330,6 +20759,348 @@
   "checkedAt": "2026-12-06",
   "executedWith": "Odoo 18.0 LTS XML-RPC API | python 3.10.12",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "odoo/11/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "RPC vs REST Tradeoffs",
+  "sourceSlug": "od-api",
+  "lang": "python",
+  "explanation": "RPC بينادي دوال الموديل مباشرة، و REST بيستخدم موارد و أفعال HTTP.\nالكود بيقارن عدد العمليات و الأفعال في الأسلوبين.",
+  "code": "rpc_calls = ['search_read', 'create', 'write']\nrest_calls = [('POST', '/partners'), ('GET', '/partners/1')]\nprint('rpc', len(rpc_calls), '| rest', len(rest_calls),\n      '| verbs', len({m for m, _ in rest_calls}),\n      '| rpc_verbs', len({c.split('_')[0] for c in rpc_calls}))",
+  "expected": "rpc 3 | rest 2 | verbs 2 | rpc_verbs 3\n",
+  "exercise": "أضف نداء RPC رابع و شوف عدد الأفعال، و اشرح إمتى تختار RPC و إمتى REST.",
+  "passCheck": [
+   "بتقارن أسلوبي التكامل",
+   "بتعد الأفعال المستخدمة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Importing Data with CSV & XML",
+  "sourceSlug": "od-data",
+  "lang": "python",
+  "explanation": "استيراد CSV بيقرا الصفوف و بيتحقق من اكتمال الأعمدة و القيم.\nالكود بيعد الصفوف و الصفوف المرفوضة.",
+  "code": "rows = ['id,name', '1,pen', '2,', '3,book']\nheader = rows[0].split(',')\ndata = [r.split(',') for r in rows[1:]]\nbad = [r for r in data if len(r) != len(header) or not r[1]]\nprint('cols', len(header), '| rows', len(data), '| bad', len(bad))",
+  "expected": "cols 2 | rows 3 | bad 1\n",
+  "exercise": "أضف صفًا بعمود زائد و شوف عدد المرفوض، و اشرح ليه التحقق قبل الاستيراد أفضل.",
+  "passCheck": [
+   "بتقرا صفوف CSV",
+   "بتكشف الصفوف غير الصالحة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Scheduled Sync Jobs",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "مهام المزامنة المجدولة بتشغل التكامل كل فترة محددة.\nالكود بيحسب عدد التشغيلات اليومية و الأسبوعية.",
+  "code": "interval_hours = 6\nruns_per_day = 24 // interval_hours\nprint('interval_hours', interval_hours, '| runs_per_day', runs_per_day,\n      '| weekly', runs_per_day * 7)",
+  "expected": "interval_hours 6 | runs_per_day 4 | weekly 28\n",
+  "exercise": "خلّي الفاصل 3 ساعات و شوف الأرقام، و اشرح ليه المزامنة المتكررة بتحتاج مراقبة.",
+  "passCheck": [
+   "بيحسب التشغيلات حسب الفاصل",
+   "بيحسب الإجمالي الأسبوعي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Error Handling & Retries",
+  "sourceSlug": "od-api",
+  "lang": "python",
+  "explanation": "الأخطاء المؤقتة بتستحق إعادة محاولة، و الأخطاء الدائمة بترفض فورًا.\nالكود بيفصل النوعين و بيعد كل فئة.",
+  "code": "errors = [('timeout', True), ('invalid_data', False), ('rate_limited', True)]\nretried = [e for e, transient in errors if transient]\nprint('errors', len(errors), '| retried', len(retried),\n      '| failed_fast', len(errors) - len(retried))",
+  "expected": "errors 3 | retried 2 | failed_fast 1\n",
+  "exercise": "اجعل invalid_data مؤقتًا و شوف النتيجة، و اشرح خطر إعادة المحاولة على خطأ دائم.",
+  "passCheck": [
+   "بتصنف الأخطاء مؤقتة و دائمة",
+   "بتعد المحاولات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Batching & Rate Limits",
+  "sourceSlug": "od-api",
+  "lang": "python",
+  "explanation": "التقسيم لدفعات بيقلل حجم كل طلب و بيحترم حدود الواجهة.\nالكود بيحسب عدد الدفعات المطلوبة.",
+  "code": "records = 250\nbatch_size = 100\nlimit_per_min = 120\nbatches = (records + batch_size - 1) // batch_size\nprint('records', records, '| batches', batches,\n      '| over_limit', batches > limit_per_min)",
+  "expected": "records 250 | batches 3 | over_limit False\n",
+  "exercise": "خلّي حجم الدفعة 40 و شوف عدد الدفعات، و اشرح إيه اللي يحصل عند تجاوز الحد.",
+  "passCheck": [
+   "بيحسب عدد الدفعات",
+   "بيقارنها بالحد"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/11/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 11,
+  "topic": "Integration Testing",
+  "sourceSlug": "od-testing",
+  "lang": "python",
+  "explanation": "اختبار التكامل بيتحقق من المسار كامل بين النظامين.\nالكود بيعد الحالات الناجحة و الفاشلة و بيحدد الحالة العامة.",
+  "code": "cases = [('create_partner', True), ('update_price', True),\n         ('delete_order', False)]\npassed = [c for c, ok in cases if ok]\nprint('cases', len(cases), '| passed', len(passed),\n      '| failed', len(cases) - len(passed),\n      '| green', len(passed) == len(cases))",
+  "expected": "cases 3 | passed 2 | failed 1 | green False\n",
+  "exercise": "أصلح الحالة الفاشلة و شوف النتيجة، و اشرح ليه الاختبار لازم يغطي الحالات السلبية.",
+  "passCheck": [
+   "بيعد الحالات الناجحة و الفاشلة",
+   "بيحدد نجاح المجموعة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Module Scaffolding",
+  "sourceSlug": "od-manifest",
+  "lang": "python",
+  "explanation": "سقالة الموديول بتولد الملفات الأساسية: التهيئة و البيان و مجلدات النماذج و الواجهات.\nالكود بيتحقق من اكتمال البنية.",
+  "code": "files = ['__init__.py', '__manifest__.py', 'models/__init__.py',\n         'models/model.py', 'views/views.xml',\n         'security/ir.model.access.csv']\ndirs = {f.split('/')[0] for f in files if '/' in f}\nprint('files', len(files), '| dirs', len(dirs),\n      '| manifest', '__manifest__.py' in files)",
+  "expected": "files 6 | dirs 3 | manifest True\n",
+  "exercise": "أضف مجلد بيانات و شوف عدد المجلدات، و اشرح ليه السقالة بتوفر وقت و تمنع النسيان.",
+  "passCheck": [
+   "بتعد ملفات السقالة",
+   "بتتحقق من ملف البيان"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Unit Tests with TransactionCase",
+  "sourceSlug": "od-testing",
+  "lang": "python",
+  "explanation": "اختبارات الوحدة بتشتغل داخل معاملة و بترجع الحالة بعد كل اختبار.\nالكود بيعد الاختبارات الناجحة و الفاشلة.",
+  "code": "tests = ['test_create', 'test_write', 'test_unlink']\nresults = {'test_create': True, 'test_write': True, 'test_unlink': False}\nfailed = [t for t in tests if not results[t]]\nprint('tests', len(tests), '| passed', len(tests) - len(failed),\n      '| failed', len(failed))",
+  "expected": "tests 3 | passed 2 | failed 1\n",
+  "exercise": "أصلح الاختبار الفاشل و شوف النتيجة، و اشرح ليه رجوع المعاملة بعد كل اختبار مهم.",
+  "passCheck": [
+   "بتعد نتائج الاختبارات",
+   "بتفصل الناجح عن الفاشل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Release Checklist",
+  "sourceSlug": "od-manifest",
+  "lang": "python",
+  "explanation": "قائمة الإصدار بتتأكد من اكتمال كل البنود قبل النشر.\nالكود بيحدد البنود المتبقية و جاهزية النشر.",
+  "code": "checks = ['tests_pass', 'migration_script', 'backup_taken',\n          'rollback_plan']\ndone = {'tests_pass': True, 'migration_script': True,\n        'backup_taken': True, 'rollback_plan': False}\npending = [c for c in checks if not done[c]]\nprint('checks', len(checks), '| done', len(checks) - len(pending),\n      '| ready', not pending)",
+  "expected": "checks 4 | done 3 | ready False\n",
+  "exercise": "أكمل خطة الرجوع و شوف النتيجة، و اشرح ليه خطة الرجوع شرط للنشر.",
+  "passCheck": [
+   "بتتحقق من بنود الإصدار",
+   "بتحدد جاهزية النشر"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Post-Deploy Support",
+  "sourceSlug": "od-admin",
+  "lang": "python",
+  "explanation": "دعم ما بعد النشر بيمشي على تذاكر المستخدمين و اتجاهها.\nالكود بيجمع التذاكر و بيقارن أول يوم بآخر يوم.",
+  "code": "tickets = [('2026-12-10', 5), ('2026-12-11', 3), ('2026-12-12', 1)]\ntotal = sum(t for _, t in tickets)\nprint('days', len(tickets), '| tickets', total,\n      '| trend_down', tickets[-1][1] < tickets[0][1])",
+  "expected": "days 3 | tickets 9 | trend_down True\n",
+  "exercise": "اجعل تذاكر آخر يوم 6 و شوف الاتجاه، و اشرح ليه انخفاض التذاكر مؤشر نجاح.",
+  "passCheck": [
+   "بيجمع التذاكر اليومية",
+   "بيقارن الاتجاه"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Form & Tour Tests",
+  "sourceSlug": "od-testing",
+  "lang": "python",
+  "explanation": "اختبارات النماذج و الجولات بتحاكي خطوات المستخدم في الواجهة.\nالكود بيعد الخطوات المكتملة و المتبقية.",
+  "code": "steps = ['open_form', 'fill_name', 'click_save', 'check_value']\ncompleted = steps[:3]\nprint('steps', len(steps), '| completed', len(completed),\n      '| remaining', len(steps) - len(completed))",
+  "expected": "steps 4 | completed 3 | remaining 1\n",
+  "exercise": "أكمل كل الخطوات و شوف المتبقي، و اشرح ليه اختبار الجولة بيكشف أخطاء الواجهة.",
+  "passCheck": [
+   "بتعد خطوات الجولة",
+   "بتحدد الخطوات المتبقية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Running Test Suites",
+  "sourceSlug": "od-testing",
+  "lang": "python",
+  "explanation": "تشغيل مجموعات الاختبار بيتحدد بموديول أو وسم معين.\nالكود بيجمع عدد الاختبارات لكل موديول.",
+  "code": "suites = [('sale_ext', 12), ('stock_ext', 5)]\ntotal_tests = sum(t for _, t in suites)\nprint('modules', len(suites), '| tests', total_tests,\n      '| per_module', [t for _, t in suites])",
+  "expected": "modules 2 | tests 17 | per_module [12, 5]\n",
+  "exercise": "أضف موديول باختبارات جديدة و شوف الإجمالي، و اشرح ليه تشغيل الاختبارات في CI مهم.",
+  "passCheck": [
+   "بيجمع الاختبارات لكل موديول",
+   "بيتحقق من الإجمالي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Upgrade-Safe Code",
+  "sourceSlug": "od-perf",
+  "lang": "python",
+  "explanation": "الكود الآمن للترقية بيتجنب الأنماط اللي بتتكسر مع الإصدارات الجديدة.\nالكود بيفحص الأنماط و بيحدد الخطير منها.",
+  "code": "patterns = {'raw_sql': False, 'hardcoded_ids': True,\n            'deprecated_api': False}\nrisky = [k for k, v in patterns.items() if v]\nprint('checks', len(patterns), '| risky', len(risky),\n      '| safe', not risky)",
+  "expected": "checks 3 | risky 1 | safe False\n",
+  "exercise": "اجعل raw_sql خطرًا و شوف النتيجة، و اشرح ليه المعرفات الثابتة بتتكسر بعد الترقية.",
+  "passCheck": [
+   "بيفحص أنماط الكود",
+   "بيحدد الأنماط الخطرة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Performance: prefetch & read_group",
+  "sourceSlug": "od-perf",
+  "lang": "python",
+  "explanation": "القراءة المسبقة (prefetch) بتقلل عدد الاستعلامات لما الحقول بتتقرا مع بعض.\nالكود بيقارن عدد الاستعلامات قبل و بعد.",
+  "code": "records = 100\nwithout_prefetch = records\nwith_prefetch = 1\nprint('records', records, '| queries_without', without_prefetch,\n      '| queries_with', with_prefetch,\n      '| saved', without_prefetch - with_prefetch)",
+  "expected": "records 100 | queries_without 100 | queries_with 1 | saved 99\n",
+  "exercise": "خلّي السجلات 500 و شوف التوفير، و اشرح إمتى القراءة المسبقة مش بتفيد.",
+  "passCheck": [
+   "بيقارن عدد الاستعلامات",
+   "بيحسب التوفير"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "System Configuration",
+  "sourceSlug": "od-deploy",
+  "lang": "python",
+  "explanation": "إعداد النظام بيحدد اتصال القاعدة و عدد العمال و وضع البروكسي.\nالكود بيتحقق من وجود الإعدادات المطلوبة.",
+  "code": "conf = {'db_host': 'db', 'db_port': 5432, 'workers': 4,\n        'proxy_mode': True}\nrequired = ['db_host', 'db_port', 'workers']\nmissing = [k for k in required if k not in conf]\nprint('params', len(conf), '| missing', len(missing),\n      '| workers', conf['workers'])",
+  "expected": "params 4 | missing 0 | workers 4\n",
+  "exercise": "احذف db_port و شوف الناتج، و اشرح ليه وضع البروكسي بيتفعل خلف خادم وسيط.",
+  "passCheck": [
+   "بتتحقق من إعدادات مطلوبة",
+   "بتعد عدد العمال"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Database Backup & Restore",
+  "sourceSlug": "od-admin",
+  "lang": "python",
+  "explanation": "النسخ الاحتياطي لازم يتحقق قبل الاعتماد عليه.\nالكود بيعد النسخ و بيتحقق من سلامتها.",
+  "code": "dumps = [{'name': 'daily', 'ok': True}, {'name': 'weekly', 'ok': True}]\nverified = [d for d in dumps if d['ok']]\nprint('dumps', len(dumps), '| verified', len(verified),\n      '| all_ok', len(verified) == len(dumps))",
+  "expected": "dumps 2 | verified 2 | all_ok True\n",
+  "exercise": "اجعل نسخة غير سليمة و شوف النتيجة، و اشرح ليه نسخة غير مختبرة خطر.",
+  "passCheck": [
+   "بيعد النسخ المتاحة",
+   "بيتحقق من سلامتها"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Staging vs Production",
+  "sourceSlug": "od-deploy",
+  "lang": "python",
+  "explanation": "بيئة الاختبار بتختلف عن الإنتاج في البيانات و التصحيح و عدد العمال.\nالكود بيقارن الإعدادات و بيعد الفروق.",
+  "code": "staging = {'data': 'anonymized', 'debug': True, 'workers': 0}\nprod = {'data': 'real', 'debug': False, 'workers': 4}\ndiffs = [k for k in staging if staging[k] != prod[k]]\nprint('keys', len(staging), '| differences', len(diffs),\n      '| prod_workers', prod['workers'])",
+  "expected": "keys 3 | differences 3 | prod_workers 4\n",
+  "exercise": "وحّد عدد العمال بين البيئتين و شوف الفروق، و اشرح ليه بيانات الإنتاج مش بتتنسخ للاختبار.",
+  "passCheck": [
+   "بيقارن إعدادات البيئتين",
+   "بيعد الفروق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/12/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 12,
+  "topic": "Logging & Monitoring",
+  "sourceSlug": "od-deploy",
+  "lang": "python",
+  "explanation": "المراقبة بتقارن المؤشرات بحدود مقبولة و بتصدر تنبيهًا عند التجاوز.\nالكود بيفحص المؤشرات و بيحدد أول تنبيه.",
+  "code": "metrics = {'errors': 3, 'slow_queries': 12, 'uptime_pct': 99.9}\nthresholds = {'errors': 5, 'slow_queries': 10}\nalerts = [k for k in thresholds if metrics[k] > thresholds[k]]\nprint('metrics', len(metrics), '| alerts', len(alerts),\n      '| worst', alerts[0] if alerts else 'none')",
+  "expected": "metrics 3 | alerts 1 | worst slow_queries\n",
+  "exercise": "ارفع عدد الأخطاء إلى 8 و شوف التنبيهات، و اشرح ليه الحدود لازم تكون واقعية.",
+  "passCheck": [
+   "بيقارن المؤشرات بالحدود",
+   "بيحدد التنبيهات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "odoo/2/0/0",
@@ -20566,6 +21337,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "odoo/3/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "Connecting with psql",
+  "sourceSlug": "de-pg-tutorial",
+  "lang": "python",
+  "explanation": "الاتصال بقاعدة Odoo بيتم بمعاملات: المضيف، المنفذ، اسم القاعدة، المستخدم.\nالكود بيبني سلسلة الاتصال من المعاملات بدون طباعة أي كلمة سر.",
+  "code": "conn = {'host': '127.0.0.1', 'port': 5432, 'dbname': 'odoo',\n        'user': 'odoo'}\ndsn = 'postgresql://{user}@{host}:{port}/{dbname}'.format(**conn)\nprint('params', len(conn), '| host', conn['host'],\n      '| dsn_ok', dsn.startswith('postgresql://'), '| db', conn['dbname'])",
+  "expected": "params 4 | host 127.0.0.1 | dsn_ok True | db odoo\n",
+  "exercise": "أضف معاملًا لاسم المخطط و شوف العد، و اشرح ليه كلمة السر مش بتتحط في سلسلة الاتصال.",
+  "passCheck": [
+   "بتبني سلسلة اتصال من معاملات",
+   "بتتحقق من شكل السلسلة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "odoo/3/0/1",
   "trackSlug": "odoo",
   "phaseOrder": 3,
@@ -20583,6 +21373,82 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "odoo/3/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "EXPLAIN & Query Plans",
+  "sourceSlug": "de-pg-explain",
+  "lang": "python",
+  "explanation": "خطة التنفيذ بتوضح إزاي المحرك بيقرا الجداول و يرتب الجمع.\nبنحلل أنواع العقد من الخطة بدل طباعة نصها، لأن الصيغة بتختلف بين الإصدارات.",
+  "code": "plan = [{'node': 'Seq Scan', 'rows': 50}, {'node': 'Hash Join', 'rows': 50}]\nscans = [p['node'] for p in plan]\nprint('nodes', len(plan), '| has_seq_scan', 'Seq Scan' in scans,\n      '| joins', sum(1 for s in scans if 'Join' in s))",
+  "expected": "nodes 2 | has_seq_scan True | joins 1\n",
+  "exercise": "أضف عقدة Index Scan للخطة و شوف النتيجة، و اشرح إمتى المسح الكامل يبقى مقبولًا.",
+  "passCheck": [
+   "بتقرا أنواع العقد من الخطة",
+   "بتعد عقد الجمع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/3/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "Sequences & IDs",
+  "sourceSlug": "de-pg-ddl",
+  "lang": "sql",
+  "explanation": "التسلسل بيولد أرقامًا متزايدة زي أرقام المستندات في Odoo.\nالكود بيطلب قيمتين متتاليتين من تسلسل يبدأ من 1000.",
+  "code": "create sequence order_seq start 1000;\nselect nextval('order_seq') as first_id,\n       nextval('order_seq') as second_id;",
+  "expected": "first_id | second_id\n---------+----------\n1000     | 1001",
+  "exercise": "أضف طلبًا ثالثًا من نفس التسلسل و شوف القيمة، و اشرح ليه الأرقام مش بتتكرر بعد الحذف.",
+  "passCheck": [
+   "بتنشئ تسلسل ببداية محددة",
+   "بتطلب قيمتين متتاليتين"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/3/0/12",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "JSON Columns",
+  "sourceSlug": "de-pg-json",
+  "lang": "sql",
+  "explanation": "أعمدة JSON بتخزن بيانات مرنة زي خصائص المنتج.\nالكود بيستخرج قيمة نصية و طول مصفوفة من العمود.",
+  "code": "create table rec (id int, data jsonb);\ninsert into rec values (1, '{\"a\": 1, \"b\": [2, 3]}');\nselect data->>'a' as a, jsonb_array_length(data->'b') as b_len from rec;",
+  "expected": "a | b_len\n--+------\n1 | 2",
+  "exercise": "أضف عنصرًا للمصفوفة و شوف الطول، و اشرح إمتى تستخدم JSON بدل جدول مرتبط.",
+  "passCheck": [
+   "بتخزن JSON في عمود",
+   "بتستخرج قيمة و طول مصفوفة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/3/0/13",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "Database Backup & Restore",
+  "sourceSlug": "od-admin",
+  "lang": "python",
+  "explanation": "النسخ الاحتياطي بيتم بأداة pg_dump، و الاستعادة في قاعدة جديدة بـ pg_restore.\nالكود بيوثق الخطوات و بيتحقق من نجاحها قبل الاعتماد على النسخة.",
+  "code": "steps = ['pg_dump -Fc odoo > odoo.dump', 'createdb odoo_restore',\n         'pg_restore -d odoo_restore odoo.dump']\nchecks = {'dump_created': True, 'restore_db_created': True,\n          'verified': True}\nprint('steps', len(steps), '| checks', len(checks),\n      '| all_ok', all(checks.values()), '| first', steps[0].split()[0])",
+  "expected": "steps 3 | checks 3 | all_ok True | first pg_dump\n",
+  "exercise": "اجعل verified False و شوف النتيجة، و اشرح ليه النسخة لازم تتحقق قبل الاعتماد عليها.",
+  "passCheck": [
+   "بتوثق خطوات النسخ و الاستعادة",
+   "بتتحقق من نجاح الخطوات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "odoo/3/0/2",
@@ -20642,6 +21508,25 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "odoo/3/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "Subqueries",
+  "sourceSlug": "de-pg-tableexpr",
+  "lang": "sql",
+  "explanation": "الاستعلام الفرعي بيحسب قيمة وسيطة زي المتوسط، و الاستعلام الخارجي بيقارن بيها.\nده بيستخدم في تقارير Odoo اللي بتقارن سطر بالمتوسط.",
+  "code": "create table orders (id int, customer text, total int);\ninsert into orders values (1, 'sara', 100), (2, 'omar', 50), (3, 'sara', 70);\nselect customer, total from orders\nwhere total > (select avg(total) from orders)\norder by customer;",
+  "expected": "customer | total\n---------+------\nsara     | 100",
+  "exercise": "غيّر الشرط لأقل من المتوسط و شوف الناتج، و اشرح إمتى تفضل join بدل استعلام فرعي.",
+  "passCheck": [
+   "بتستخدم استعلام فرعي في المقارنة",
+   "بتفلتر الصفوف بالنتيجة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "odoo/3/0/6",
   "trackSlug": "odoo",
   "phaseOrder": 3,
@@ -20678,6 +21563,272 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "odoo/3/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "Constraints",
+  "sourceSlug": "de-pg-constraints",
+  "lang": "sql",
+  "explanation": "القيود بتحمي بيانات Odoo: مفتاح أساسي، شرط على القيمة، و مفتاح أجنبي.\nالكود بينشئ الجدول و بيتحقق من عدد القيود عليه.",
+  "code": "create table orders (id int primary key);\ncreate table lines (id int primary key, qty int check (qty > 0),\n                    order_id int references orders(id));\ninsert into orders values (1);\ninsert into lines values (1, 5, 1);\nselect count(*) as cons from pg_constraint\nwhere conrelid = 'lines'::regclass and contype in ('p', 'c', 'f');",
+  "expected": "cons\n----\n3",
+  "exercise": "أضف قيدًا فريدًا على عمود جديد و شوف العدد، و اشرح ليه القيد على مستوى القاعدة أقوى من التحقق في الكود.",
+  "passCheck": [
+   "بتنشئ قيود تحقق و مرجعية",
+   "بتتحقق من وجودها على الجدول"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/3/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
+  "topic": "Views",
+  "sourceSlug": "de-pg-view",
+  "lang": "sql",
+  "explanation": "الـ view بيحفظ استعلامًا باسم، و بيستخدم في تقارير متكررة.\nالقراءة من الـ view بتنفذ الاستعلام وقت الاستخدام.",
+  "code": "create table orders (id int, customer text, total int);\ninsert into orders values (1, 'sara', 100), (2, 'omar', 50), (3, 'sara', 70);\ncreate view v_sara as select id, total from orders where customer = 'sara';\nselect count(*) as rows_in_view, sum(total) as total from v_sara;",
+  "expected": "rows_in_view | total\n-------------+------\n2            | 170",
+  "exercise": "أضف طلبًا جديدًا لـ sara و استعلم من الـ view، و اشرح الفرق بين view و جدول مادي.",
+  "passCheck": [
+   "بتنشئ view بفلتر",
+   "بتقرا منه مجمّع"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Server, Database & Addons",
+  "sourceSlug": "od-dev",
+  "lang": "python",
+  "explanation": "خادم Odoo بيقرا الكود من مسارات الإضافات و بيخدم قواعد بيانات متعددة.\nالكود بيعد مكونات التركيبة و بيتحقق إن فيه خادم واحد.",
+  "code": "parts = {'server': 1, 'databases': 3, 'addons_paths': 2}\nprint('components', len(parts), '| dbs', parts['databases'],\n      '| addons_paths', parts['addons_paths'],\n      '| single_server', parts['server'] == 1)",
+  "expected": "components 3 | dbs 3 | addons_paths 2 | single_server True\n",
+  "exercise": "أضف مسار إضافات تالت و شوف العد، و اشرح ليه الخادم بيخدم أكتر من قاعدة بنفس الكود.",
+  "passCheck": [
+   "بتعد مكونات التركيبة",
+   "بتتحقق من وجود خادم واحد"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Module Structure",
+  "sourceSlug": "od-sf101",
+  "lang": "python",
+  "explanation": "الموديول بيبدأ بملف تهيئة في الجذر، ثم مجلدات للنماذج و الواجهات.\nالكود بيستخرج المجلدات من قائمة الملفات.",
+  "code": "files = ['__init__.py', '__manifest__.py', 'models/__init__.py',\n         'models/sale_ext.py', 'views/sale_view.xml']\ndirs = sorted({f.split('/')[0] for f in files if '/' in f})\nprint('files', len(files), '| dirs', len(dirs),\n      '| root_init', '__init__.py' in files)",
+  "expected": "files 5 | dirs 2 | root_init True\n",
+  "exercise": "أضف مجلد security و شوف العد، و اشرح ليه كل مجلد له ملف تهيئة.",
+  "passCheck": [
+   "بتستخرج بنية الموديول",
+   "بتتحقق من ملف التهيئة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Debugging & Logs",
+  "sourceSlug": "od-perf",
+  "lang": "python",
+  "explanation": "مستويات السجل مرتبة، و الإعداد بيحدد أقل مستوى بيتسجل.\nالكود بيفلتر السجلات حسب الحد المطلوب.",
+  "code": "levels = {'debug': 10, 'info': 20, 'warning': 30, 'error': 40}\nthreshold = 20\nrecords = [('debug', 'x'), ('info', 'y'), ('warning', 'z'), ('error', 'w')]\nkept = [r for r in records if levels[r[0]] >= threshold]\nprint('records', len(records), '| kept', len(kept),\n      '| dropped', len(records) - len(kept))",
+  "expected": "records 4 | kept 3 | dropped 1\n",
+  "exercise": "خلّي الحد 30 و شوف عدد المسجل، و اشرح ليه سجلات debug بتتوقف في الإنتاج.",
+  "passCheck": [
+   "بيفلتر السجلات حسب المستوى",
+   "بيعد المسجل و المستبعد"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Upgrade Scripts",
+  "sourceSlug": "od-dev",
+  "lang": "python",
+  "explanation": "سكربتات الترقية بتتنفذ عند الانتقال بين إصدارات الموديول.\nكل خطوة ترقية ليها سكربت قبل أو بعد التحميل.",
+  "code": "versions = ['1.0.0', '1.1.0', '2.0.0']\nscripts = ['migrations/1.1.0/pre-migrate.py',\n           'migrations/2.0.0/post-migrate.py']\nsteps = len(versions) - 1\nprint('versions', len(versions), '| scripts', len(scripts),\n      '| steps', steps, '| covered', len(scripts) == steps)",
+  "expected": "versions 3 | scripts 2 | steps 2 | covered True\n",
+  "exercise": "أضف نسخة جديدة و سكربت لها و شوف العد، و اشرح ليه سكربتات الترقية لازم تكون قابلة لإعادة التنفيذ.",
+  "passCheck": [
+   "بيعد خطوات الترقية",
+   "بيتحقق من تغطية السكربتات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Module Manifests",
+  "sourceSlug": "od-manifest",
+  "lang": "python",
+  "explanation": "ملف البيان بيوصف الموديول: الاسم، الاعتماديات، الملفات، و قابلية التثبيت.\nالكود بيتحقق من وجود المفاتيح المطلوبة.",
+  "code": "manifest = {'name': 'Sale Extension', 'version': '1.0.0',\n            'depends': ['sale'], 'data': ['views/sale_view.xml'],\n            'installable': True}\nrequired = ['name', 'version', 'depends', 'data']\nmissing = [k for k in required if k not in manifest]\nprint('keys', len(manifest), '| missing', len(missing),\n      '| depends', len(manifest['depends']),\n      '| installable', manifest['installable'])",
+  "expected": "keys 5 | missing 0 | depends 1 | installable True\n",
+  "exercise": "احذف depends و شوف المفتاح الناقص، و اشرح ليه الاعتماديات بتحكم ترتيب التثبيت.",
+  "passCheck": [
+   "بتتحقق من مفاتيح البيان",
+   "بتعد الاعتماديات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Addons Path",
+  "sourceSlug": "od-dev",
+  "lang": "python",
+  "explanation": "مسار الإضافات قائمة مرتبة، و البحث عن الموديول بيمشي عليها بالترتيب.\nترتيب المسارات بيحدد أي نسخة من موديول مكرر تتحمل.",
+  "code": "addons = ['/opt/odoo/addons', '/opt/custom/addons']\nprint('paths', len(addons), '| first', addons[0],\n      '| searchable', sum(1 for p in addons if p.endswith('addons')),\n      '| order_ok', addons.index('/opt/odoo/addons') == 0)",
+  "expected": "paths 2 | first /opt/odoo/addons | searchable 2 | order_ok True\n",
+  "exercise": "اعكس ترتيب المسارات و شوف الناتج، و اشرح خطر وجود موديول بنفس الاسم في مسارين.",
+  "passCheck": [
+   "بتعد مسارات الإضافات",
+   "بتتحقق من ترتيب البحث"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Registry & Model Loading",
+  "sourceSlug": "od-sf101",
+  "lang": "python",
+  "explanation": "السجل (registry) بيتبني مرة عند تحميل القواعد، و بيحمل تعريفات النماذج.\nالكود بيحاكي ترتيب تحميل الموديولات حسب الاعتماديات.",
+  "code": "registry = {}\nmodules = ['base', 'sale', 'sale_ext']\nfor m in modules:\n    registry[m] = [m + '.model_a']\nmodels = [x for v in registry.values() for x in v]\nprint('modules', len(modules), '| models', len(models),\n      '| last_loaded', list(registry)[-1])",
+  "expected": "modules 3 | models 3 | last_loaded sale_ext\n",
+  "exercise": "أضف موديول جديد و شوف عدد النماذج، و اشرح ليه السجل بيتبني مرة واحدة لكل قاعدة.",
+  "passCheck": [
+   "بتحاكي تحميل الموديولات",
+   "بتعد النماذج المسجلة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Environment (env)",
+  "sourceSlug": "od-orm",
+  "lang": "python",
+  "explanation": "البيئة (env) بتحمل المؤشر و المستخدم و السياق و حالة السوبر يوزر.\nالكود بيبين مكونات البيئة اللي بتتنقل بين دوال النماذج.",
+  "code": "env = {'cr': 'cursor', 'uid': 2, 'context': {'lang': 'en_US'},\n       'su': False}\nprint('keys', len(env), '| uid', env['uid'],\n      '| superuser', env['su'], '| lang', env['context']['lang'])",
+  "expected": "keys 4 | uid 2 | superuser False | lang en_US\n",
+  "exercise": "غيّر اللغة في السياق و شوف الناتج، و اشرح ليه البيئة بتتمرر لكل عملية.",
+  "passCheck": [
+   "بتعد مكونات البيئة",
+   "بتقرا قيمة من السياق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Cursors & Transactions",
+  "sourceSlug": "od-orm",
+  "lang": "python",
+  "explanation": "كل طلب Odoo بيمشي في معاملة: إما تتعمل كل التغييرات أو تترجع.\nالكود بيحاكي المسار و بيعد العمليات اللي كانت هتترحل.",
+  "code": "ops = ['insert', 'update', 'raise', 'rollback']\ncommitted = 0\nrolled = 0\nfor op in ops:\n    if op == 'rollback':\n        rolled += 1\n    elif op != 'raise':\n        committed += 1\nprint('ops', len(ops), '| would_commit', committed,\n      '| rollbacks', rolled, '| atomic', rolled > 0)",
+  "expected": "ops 4 | would_commit 2 | rollbacks 1 | atomic True\n",
+  "exercise": "احذف خطوة rollback و شوف الفرق، و اشرح ليه التراجع بيحمي من البيانات النصف مكتوبة.",
+  "passCheck": [
+   "بيحاكي مسار المعاملة",
+   "بيعد عمليات الترحيل و التراجع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "ORM Caching",
+  "sourceSlug": "od-perf",
+  "lang": "python",
+  "explanation": "الكاش بيحفظ قيم الحقول المقروءة فبيقلل الاستعلامات على القاعدة.\nنسبة الإصابات بتوضح كفاءة الكاش.",
+  "code": "reads = 10\ndb_queries = 3\nhits = reads - db_queries\nprint('reads', reads, '| db_queries', db_queries, '| hits', hits,\n      '| hit_rate', round(hits / reads, 2))",
+  "expected": "reads 10 | db_queries 3 | hits 7 | hit_rate 0.7\n",
+  "exercise": "خلّي الاستعلامات 7 و شوف النسبة، و اشرح إمتى الكاش بيبقى قديم و لازم يتحدث.",
+  "passCheck": [
+   "بيحسب إصابات الكاش",
+   "بيقيس نسبة الإصابة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Multi-Database Setup",
+  "sourceSlug": "od-admin",
+  "lang": "python",
+  "explanation": "الإعداد متعدد القواعد بيخلي خادمًا واحدًا يخدم قواعد مختلفة.\nالكود بيقارن عدد المستخدمين في كل قاعدة.",
+  "code": "dbs = {'company_a': {'users': 12}, 'company_b': {'users': 5}}\ntotal = sum(v['users'] for v in dbs.values())\nprint('databases', len(dbs), '| users', total,\n      '| biggest', max(dbs, key=lambda k: dbs[k]['users']))",
+  "expected": "databases 2 | users 17 | biggest company_a\n",
+  "exercise": "أضف قاعدة تالتة و شوف الإجمالي، و اشرح إمتى تحتاج قاعدة منفصلة بدل شركة إضافية.",
+  "passCheck": [
+   "بتعد مستخدمي كل قاعدة",
+   "بتحدد أكبر قاعدة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/4/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 4,
+  "topic": "Development Setup",
+  "sourceSlug": "od-sf101",
+  "lang": "python",
+  "explanation": "إعداد التطوير بيستخدم قاعدة تجريبية و وضع dev لتفعيل أدوات التصحيح.\nعدد العمال صفر معناه تشغيل مباشر بدون تعدد عمليات.",
+  "code": "conf = {'addons_path': '/opt/odoo/addons,/opt/custom',\n        'db_name': 'odoo_dev', 'dev': 'all', 'workers': 0}\nprint('params', len(conf), '| dev', conf['dev'],\n      '| workers', conf['workers'], '| db', conf['db_name'])",
+  "expected": "params 4 | dev all | workers 0 | db odoo_dev\n",
+  "exercise": "غيّر عدد العمال إلى 2 و شوف الناتج، و اشرح ليه قاعدة التطوير منفصلة عن الإنتاج.",
+  "passCheck": [
+   "بتعد إعدادات التطوير",
+   "بتقرا وضع dev و عدد العمال"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "odoo/5/0/0",
@@ -20995,6 +22146,177 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "odoo/6/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "Asset Bundles",
+  "sourceSlug": "od-owl",
+  "lang": "python",
+  "explanation": "حزم الأصول بتجمع ملفات JS و CSS في مجموعات لكل سياق.\nالكود بيعد الملفات في كل حزمة و بيحدد أكبرها.",
+  "code": "bundles = {'web.assets_backend': ['a.js', 'b.js', 'c.css'],\n           'web.assets_frontend': ['d.js']}\nprint('bundles', len(bundles),\n      '| files', sum(len(v) for v in bundles.values()),\n      '| biggest', max(bundles, key=lambda k: len(bundles[k])))",
+  "expected": "bundles 2 | files 4 | biggest web.assets_backend\n",
+  "exercise": "أضف ملفًا للواجهة الأمامية و شوف العد، و اشرح ليه تجميع الأصول بيقلل الطلبات.",
+  "passCheck": [
+   "بتعد ملفات كل حزمة",
+   "بتحدد أكبر حزمة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "Report Templates",
+  "sourceSlug": "od-qweb",
+  "lang": "python",
+  "explanation": "قالب التقرير بيطبع السطور و يحسب الإجمالي.\nالكود بيجمع قيمة كل سطر و يبني قائمة الأصناف.",
+  "code": "lines = [{'name': 'pen', 'qty': 2, 'price': 10},\n         {'name': 'book', 'qty': 1, 'price': 40}]\ntotal = sum(l['qty'] * l['price'] for l in lines)\nprint('lines', len(lines), '| total', total,\n      '| items', ', '.join(l['name'] for l in lines))",
+  "expected": "lines 2 | total 60 | items pen, book\n",
+  "exercise": "أضف سطرًا ثالثًا و شوف الإجمالي، و اشرح ليه الإجمالي بيتحسب في التقرير مش في القالب.",
+  "passCheck": [
+   "بيجمع قيمة السطور",
+   "بيبني قائمة الأصناف"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "List Views",
+  "sourceSlug": "od-views",
+  "lang": "python",
+  "explanation": "عرض القائمة بيعرض الحقول في أعمدة مرتبة.\nالكود بيعد الحقول و بيتحقق من وجود حقل الحالة.",
+  "code": "fields = ['name', 'partner_id', 'amount_total', 'state']\nprint('fields', len(fields), '| first', fields[0],\n      '| last', fields[-1], '| has_state', 'state' in fields)",
+  "expected": "fields 4 | first name | last state | has_state True\n",
+  "exercise": "أضف حقل التاريخ في الآخر و شوف الناتج، و اشرح ليه ترتيب الأعمدة مهم للمستخدم.",
+  "passCheck": [
+   "بتعد حقول عرض القائمة",
+   "بتتحقق من حقل الحالة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "Search Views & Filters",
+  "sourceSlug": "od-views",
+  "lang": "python",
+  "explanation": "عرض البحث بيجمع الفلاتر و التجميع و حقول البحث في مكان واحد.\nالكود بيعد عناصر كل مجموعة.",
+  "code": "view = {'filters': ['my_orders', 'late'], 'group_by': ['customer', 'month'],\n        'search_fields': ['name', 'customer']}\nprint('filters', len(view['filters']), '| groups', len(view['group_by']),\n      '| search_fields', len(view['search_fields']),\n      '| total', sum(len(v) for v in view.values()))",
+  "expected": "filters 2 | groups 2 | search_fields 2 | total 6\n",
+  "exercise": "أضف فلترًا جديدًا و شوف الإجمالي، و اشرح الفرق بين الفلتر و التجميع.",
+  "passCheck": [
+   "بتعد فلاتر البحث",
+   "بتجمع عدد العناصر"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "Kanban Views",
+  "sourceSlug": "od-views",
+  "lang": "python",
+  "explanation": "عرض الكانبان بيرتب السجلات في أعمدة حسب حقل الحالة.\nالكود بيوزع السجلات على الأعمدة و بيحدد أعرض عمود.",
+  "code": "records = [('draft', 1), ('draft', 2), ('sale', 3), ('done', 4), ('done', 5)]\ncolumns = {}\nfor state, rid in records:\n    columns.setdefault(state, []).append(rid)\nprint('cards', len(records), '| columns', len(columns),\n      '| widest', max(len(v) for v in columns.values()))",
+  "expected": "cards 5 | columns 3 | widest 2\n",
+  "exercise": "انقل سجلًا لحالة جديدة و شوف عدد الأعمدة، و اشرح إمتى يكون الكانبان أنسب من القائمة.",
+  "passCheck": [
+   "بتوزع السجلات على أعمدة",
+   "بتحدد أعرض عمود"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "View Inheritance with xpath",
+  "sourceSlug": "od-views",
+  "lang": "python",
+  "explanation": "وراثة العروض بتعدل العرض الأصلي بعمليات xpath: إضافة عقدة بعد أخرى أو داخلها.\nالكود بيطبق نفس العمليات على قائمة عقد و بيعد النتيجة.",
+  "code": "base = ['field:name', 'field:partner_id', 'group:totals']\nops = [('after', 'field:partner_id', 'field:date_order'),\n       ('inside', 'group:totals', 'field:amount_total')]\nout = list(base)\nfor kind, target, new in ops:\n    i = out.index(target)\n    out.insert(i + 1, new) if kind == 'after' else out.insert(i, new)\nprint('nodes', len(base), '| ops', len(ops), '| result', len(out))",
+  "expected": "nodes 3 | ops 2 | result 5\n",
+  "exercise": "أضف عملية تالتة و شوف النتيجة، و اشرح ليه الوراثة بتحافظ على التحديثات المستقبلية.",
+  "passCheck": [
+   "بتطبق عمليات إضافة على العرض",
+   "بتعد العقد الناتجة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "Actions & Menus",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الأكشن هو اللي بيتنفذ لما تختار عنصر قائمة: يفتح عرض أو يشغل كود.\nالكود بيربط عناصر القوائم بالأكشنات.",
+  "code": "menus = {'Sales': ['Orders', 'Customers'], 'Inventory': ['Products']}\nactions = {'Orders': 'action_orders', 'Customers': 'action_partners',\n           'Products': 'action_products'}\nitems = [i for v in menus.values() for i in v]\nprint('top_menus', len(menus), '| items', len(items),\n      '| with_action', sum(1 for i in items if i in actions))",
+  "expected": "top_menus 2 | items 3 | with_action 3\n",
+  "exercise": "أضف عنصر قائمة بدون أكشن و شوف العد، و اشرح ليه القائمة بدون أكشن مش مفيدة.",
+  "passCheck": [
+   "بتعد عناصر القوائم",
+   "بتتحقق من ربط الأكشنات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "QWeb Templates",
+  "sourceSlug": "od-qweb",
+  "lang": "python",
+  "explanation": "قوالب QWeb بتخلط النص ببيانات السياق وقت العرض.\nالكود بيطبق نفس فكرة t-out على قالب نصي.",
+  "code": "tpl = 'Hello <t t-out=\"name\"/>, total <t t-out=\"total\"/>'\nctx = {'name': 'Sara', 'total': 120}\nout = tpl.replace('<t t-out=\"name\"/>', str(ctx['name'])).replace(\n    '<t t-out=\"total\"/>', str(ctx['total']))\nprint(out, '| rendered', '<t' not in out)",
+  "expected": "Hello Sara, total 120 | rendered True\n",
+  "exercise": "أضف حقلًا ثالثًا للقالب و شوف الناتج، و اشرح ليه t-out بيهرب القيم بدل t-raw.",
+  "passCheck": [
+   "بتعرض قالب بقيم السياق",
+   "بتتحقق من استبدال كل العناصر"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/6/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 6,
+  "topic": "Owl Components",
+  "sourceSlug": "od-owl",
+  "lang": "python",
+  "explanation": "مكونات Owl بتدير حالة الواجهة: تحميل البيانات ثم تحديث العرض.\nالكود بيطبق نفس منطق الحالة على أحداث متتالية.",
+  "code": "state = {'count': 0, 'loaded': False}\nevents = ['load', 'increment', 'increment']\nfor e in events:\n    if e == 'load':\n        state['loaded'] = True\n    elif e == 'increment' and state['loaded']:\n        state['count'] += 1\nprint('events', len(events), '| count', state['count'],\n      '| loaded', state['loaded'])",
+  "expected": "events 3 | count 2 | loaded True\n",
+  "exercise": "ضع increment قبل load و شوف الناتج، و اشرح ليه ترتيب الأحداث مهم في الواجهة.",
+  "passCheck": [
+   "بتدير حالة مكون بسيطة",
+   "بتتحقق من أثر ترتيب الأحداث"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "odoo/6/0/9",
   "trackSlug": "odoo",
   "phaseOrder": 6,
@@ -21014,6 +22336,614 @@
   "checkedAt": "2026-12-06",
   "executedWith": "Odoo 18.0 LTS shell | python 3.10.12",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "odoo/7/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Groups & Categories",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "المجموعات بتنظم صلاحيات المستخدمين، و كل مستخدم ممكن يكون في أكثر من مجموعة.\nالكود بيوزع المستخدمين على المجموعات و بيحدد أكبرها.",
+  "code": "users = {'u1': ['sales', 'inventory'], 'u2': ['sales'], 'u3': ['accounting']}\ngroups = {}\nfor u, gs in users.items():\n    for g in gs:\n        groups.setdefault(g, []).append(u)\nprint('users', len(users), '| groups', len(groups),\n      '| biggest', max(groups, key=lambda k: len(groups[k])))",
+  "expected": "users 3 | groups 3 | biggest sales\n",
+  "exercise": "أضف مستخدمًا لمجموعة sales و شوف أكبرها، و اشرح ليه الصلاحية بتتمنح لمجموعة مش لفرد.",
+  "passCheck": [
+   "بتوزع المستخدمين على المجموعات",
+   "بتحدد أكبر مجموعة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Access Rights (ir.model.access)",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "صلاحيات الوصول بتحدد لكل نموذج: قراءة، تعديل، إنشاء، حذف.\nالكود بيتحقق من العمليات المسموحة لنموذج معين.",
+  "code": "acl = {'sale.order': {'read': True, 'write': True, 'create': True,\n                      'unlink': False}}\nallowed = [k for k, v in acl['sale.order'].items() if v]\nprint('model', 'sale.order', '| allowed', len(allowed),\n      '| denied', 4 - len(allowed),\n      '| can_delete', acl['sale.order']['unlink'])",
+  "expected": "model sale.order | allowed 3 | denied 1 | can_delete False\n",
+  "exercise": "اسمح بالحذف و شوف الناتج، و اشرح ليه الحذف غالبًا بيتقفل للمستخدم العادي.",
+  "passCheck": [
+   "بتقرا مصفوفة الصلاحيات",
+   "بتعد العمليات المسموحة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Record Rules",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "قواعد السجلات بتفلتر الصفوف اللي المستخدم يشوفها داخل النموذج.\nالكود بيطبق نفس الفلتر على قائمة سجلات.",
+  "code": "records = [{'id': 1, 'company': 1}, {'id': 2, 'company': 2},\n           {'id': 3, 'company': 1}]\nuser_company = 1\nvisible = [r['id'] for r in records if r['company'] == user_company]\nprint('records', len(records), '| visible', len(visible),\n      '| hidden', len(records) - len(visible))",
+  "expected": "records 3 | visible 2 | hidden 1\n",
+  "exercise": "غيّر شركة المستخدم إلى 2 و شوف الناتج، و اشرح الفرق بين صلاحية النموذج و قاعدة السجل.",
+  "passCheck": [
+   "بتطبق قاعدة سجل",
+   "بتعد السجلات المرئية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Field-Level Groups",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "بعض الحقول بتظهر لمجموعات محددة بس، زي التكلفة للمدير.\nالكود بيحسب الحقول المرئية لمستخدم في مجموعة معينة.",
+  "code": "fields = {'amount_total': ['sales'], 'cost': ['manager'], 'name': []}\nuser_groups = ['sales']\nvisible = [f for f, gs in fields.items()\n           if not gs or set(gs) & set(user_groups)]\nprint('fields', len(fields), '| visible', len(visible),\n      '| hidden', len(fields) - len(visible))",
+  "expected": "fields 3 | visible 2 | hidden 1\n",
+  "exercise": "أضف المستخدم لمجموعة manager و شوف الناتج، و اشرح ليه حقل التكلفة بيتقيد.",
+  "passCheck": [
+   "بتعد الحقول المتاحة لكل مجموعة",
+   "بتحدد الحقول المخفية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Superuser & sudo()",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "السوبر يوزر بيتجاوز القواعد، و sudo() بيشغل الكود بصلاحيته.\nالكود بيعد العمليات اللي اتنفذت بالسوبر يوزر.",
+  "code": "calls = [('read', 'user'), ('write', 'sudo'), ('read', 'user')]\nsudo_calls = [c for c in calls if c[1] == 'sudo']\nprint('calls', len(calls), '| sudo', len(sudo_calls),\n      '| user', len(calls) - len(sudo_calls))",
+  "expected": "calls 3 | sudo 1 | user 2\n",
+  "exercise": "أضف نداءً ثالثًا بـ sudo و شوف العد، و اشرح خطر استخدام sudo في كل مكان.",
+  "passCheck": [
+   "بتعد نداءات السوبر يوزر",
+   "بتقارنها بالنداءات العادية"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Multi-Company Rules",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "قواعد تعدد الشركات بتحدد الشركات المسموحة للمستخدم.\nالكود بيفلتر السجلات حسب شركات المستخدم.",
+  "code": "user_companies = {1, 2}\nrecords = [(1, 'a'), (3, 'b'), (2, 'c')]\nallowed = [r for r in records if r[0] in user_companies]\nprint('records', len(records), '| allowed', len(allowed),\n      '| blocked', len(records) - len(allowed))",
+  "expected": "records 3 | allowed 2 | blocked 1\n",
+  "exercise": "أضف شركة 3 للمستخدم و شوف الناتج، و اشرح ليه القاعدة بتتفعل في كل استعلام.",
+  "passCheck": [
+   "بتطبق قاعدة الشركات",
+   "بتعد السجلات المسموحة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Portal & Public Users",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "مستخدم البوابة بيشوف بياناته بس، و المستخدم العام بيشوف صفحات عامة.\nالكود بيقارن القدرات المتاحة لكل دور.",
+  "code": "caps = {'internal': {'backend': True, 'portal': True},\n        'portal': {'backend': False, 'portal': True},\n        'public': {'backend': False, 'portal': False}}\nprint('roles', len(caps), '| portal_backend', caps['portal']['backend'],\n      '| public_portal', caps['public']['portal'])",
+  "expected": "roles 3 | portal_backend False | public_portal False\n",
+  "exercise": "اسمح للمستخدم العام بالبوابة و شوف الناتج، و اشرح ليه المستخدم العام بيحتاج أقل صلاحيات.",
+  "passCheck": [
+   "بتقارن قدرات الأدوار",
+   "بتحدد صلاحية الواجهة الخلفية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Password & Session Security",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "سياسة كلمات المرور بتحدد أقل طول و شروط إضافية.\nالكود بيتحقق من المرشحين بدون طباعة أي كلمة مرور.",
+  "code": "policy = {'min_length': 12, 'require_digit': True}\ncandidates = ['short', 'longenough12', 'longenough!']\ndef ok(pw):\n    long_enough = len(pw) >= policy['min_length']\n    has_digit = any(c.isdigit() for c in pw)\n    return long_enough and (has_digit or not policy['require_digit'])\npassing = [p for p in candidates if ok(p)]\nprint('candidates', len(candidates), '| passing', len(passing),\n      '| rejected', len(candidates) - len(passing))",
+  "expected": "candidates 3 | passing 1 | rejected 2\n",
+  "exercise": "خفّض أقل طول إلى 8 و شوف الناتج، و اشرح ليه ما نطبعش كلمات المرور في السجلات.",
+  "passCheck": [
+   "بتطبق سياسة الطول و الرقم",
+   "بتعد المرشحين الناجحين"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Audit Trail",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "سجل التتبع بيسجل من عدل أو أنشأ أو حذف، و على أي نموذج.\nالكود بيجمع السجلات حسب النموذج و نوع العملية.",
+  "code": "changes = [('write', 'sale.order', 1), ('create', 'res.partner', 2),\n           ('unlink', 'sale.order', 3)]\nby_model = {}\nfor op, model, rid in changes:\n    by_model[model] = by_model.get(model, 0) + 1\nprint('entries', len(changes), '| models', len(by_model),\n      '| writes', sum(1 for c in changes if c[0] == 'write'))",
+  "expected": "entries 3 | models 2 | writes 1\n",
+  "exercise": "أضف تعديلًا جديدًا و شوف العد، و اشرح ليه التتبع ضروري في المراجعة.",
+  "passCheck": [
+   "بتجمع التغييرات حسب النموذج",
+   "بتعد عمليات التعديل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/7/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 7,
+  "topic": "Least Privilege in Odoo",
+  "sourceSlug": "od-security",
+  "lang": "python",
+  "explanation": "مبدأ أقل صلاحية معناه نمنح المستخدم أقل صلاحية تكفي لعمله.\nالكود بيقارن الصلاحيات الممنوحة بالمطلوبة و بيعد الزيادة.",
+  "code": "granted = {'read': True, 'write': True, 'create': True, 'unlink': True}\nneeded = {'read': True, 'write': False, 'create': False, 'unlink': False}\nextra = [k for k in granted if granted[k] and not needed[k]]\nprint('granted', sum(granted.values()), '| needed', sum(needed.values()),\n      '| extra', len(extra))",
+  "expected": "granted 4 | needed 1 | extra 3\n",
+  "exercise": "قلّل الصلاحيات الممنوحة للحد المطلوب و شوف الناتج، و اشرح ليه الصلاحية الزيادة خطر.",
+  "passCheck": [
+   "بتقارن الممنوح بالمطلوب",
+   "بتعد الصلاحيات الزيادة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Automated Actions",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الأكشنات الآلية بتتنفذ عند حدث معين زي الإنشاء أو التعديل.\nالكود بيوزع القواعد على الأحداث و بيعد كل حدث.",
+  "code": "rules = [('on_create', 'send_email'), ('on_write', 'update_field'),\n         ('on_write', 'send_email')]\nby_trigger = {}\nfor t, a in rules:\n    by_trigger[t] = by_trigger.get(t, 0) + 1\nprint('rules', len(rules), '| triggers', len(by_trigger),\n      '| on_write', by_trigger['on_write'])",
+  "expected": "rules 3 | triggers 2 | on_write 2\n",
+  "exercise": "أضف قاعدة على الحذف و شوف عدد الأحداث، و اشرح خطر تكرار الأكشنات الآلية.",
+  "passCheck": [
+   "بتوزع القواعد على الأحداث",
+   "بتعد قواعد كل حدث"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Server Actions",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الأكشن الخادمي بيشغل كود على مجموعة سجلات محددة.\nالكود بيطبق شرطًا على كل سجل و بيعد المعالج و المتخطى.",
+  "code": "ids = [1, 2, 3]\nprocessed = []\nfor rid in ids:\n    if rid % 2 == 1:\n        processed.append(rid)\nprint('records', len(ids), '| processed', len(processed),\n      '| skipped', len(ids) - len(processed))",
+  "expected": "records 3 | processed 2 | skipped 1\n",
+  "exercise": "غيّر الشرط ليشمل كل السجلات و شوف الناتج، و اشرح ليه الأكشن الخادمي لازم يتعامل مع مجموعة مش سجل واحد.",
+  "passCheck": [
+   "بتطبق شرطًا على سجلات",
+   "بتعد المعالج و المتخطى"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Scheduled Actions (ir.cron)",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الأكشن المجدول بيتنفذ كل فترة محددة بالدقائق.\nالكود بيحسب عدد التنفيذات في الساعة و في اليوم.",
+  "code": "interval_minutes = 15\nper_hour = 60 // interval_minutes\nper_day = 24 * 60 // interval_minutes\nprint('interval', interval_minutes, '| per_hour', per_hour,\n      '| runs_per_day', per_day)",
+  "expected": "interval 15 | per_hour 4 | runs_per_day 96\n",
+  "exercise": "خلّي الفاصل 30 دقيقة و شوف الأرقام، و اشرح ليه الفاصل الصغير جدًا بيحمل النظام.",
+  "passCheck": [
+   "بيحسب التنفيذات لكل ساعة",
+   "بيحسب التنفيذات اليومية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "State Fields & Transitions",
+  "sourceSlug": "od-orm",
+  "lang": "python",
+  "explanation": "حقل الحالة بيمشي بين قيم محددة، و بعض الحالات نهائية.\nالكود بيعد الحالات و الانتقالات و الحالات النهائية.",
+  "code": "states = {'draft': ['confirmed'], 'confirmed': ['done', 'cancel'],\n          'done': [], 'cancel': []}\nedges = sum(len(v) for v in states.values())\nterminal = [s for s, v in states.items() if not v]\nprint('states', len(states), '| edges', edges, '| terminal', len(terminal))",
+  "expected": "states 4 | edges 3 | terminal 2\n",
+  "exercise": "أضف انتقالًا من cancel إلى draft و شوف النتيجة، و اشرح ليه الحالة النهائية بتمنع التعديل.",
+  "passCheck": [
+   "بتعد الحالات و الانتقالات",
+   "بتحدد الحالات النهائية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Workflow Buttons",
+  "sourceSlug": "od-views",
+  "lang": "python",
+  "explanation": "أزرار سير العمل بتظهر حسب الحالة، فالمستخدم بيشوف الخطوة الممكنة بس.\nالكود بيعد الأزرار المتاحة في حالة معينة.",
+  "code": "buttons = {'draft': ['confirm'], 'confirmed': ['validate', 'cancel'],\n           'done': [], 'cancel': []}\nstate = 'confirmed'\nprint('visible', len(buttons[state]), '| first', buttons[state][0],\n      '| any', bool(buttons[state]))",
+  "expected": "visible 2 | first validate | any True\n",
+  "exercise": "غيّر الحالة إلى done و شوف الناتج، و اشرح ليه إخفاء الزر بيقلل الأخطاء.",
+  "passCheck": [
+   "بتقرا أزرار الحالة",
+   "بتتحقق من وجود أزرار"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Sequence Numbers",
+  "sourceSlug": "od-data",
+  "lang": "python",
+  "explanation": "أرقام المستندات بتتكون من بادئة و سنة و رقم متسلسل معبأ بأصفار.\nالكود بيبني الرقم و بيتحقق من التعبئة.",
+  "code": "prefix = 'SO'\nyear = 2026\nseq = 42\nnumber = '%s/%d/%05d' % (prefix, year, seq)\nprint('number', number, '| length', len(number),\n      '| padded', number.endswith('00042'))",
+  "expected": "number SO/2026/00042 | length 13 | padded True\n",
+  "exercise": "خلّي الرقم 1234 و شوف التعبئة، و اشرح ليه التعبئة بتخلي الترتيب النصي صحيحًا.",
+  "passCheck": [
+   "بتبني رقم مستند من أجزاء",
+   "بتتحقق من التعبئة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Multi-Step Approvals",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الموافقات متعددة الخطوات بتطلب موافقة كل مستوى بالترتيب.\nالكود بيحدد الخطوات المتبقية و هل الطلب اكتمل.",
+  "code": "steps = ['manager', 'finance', 'director']\napprovals = ['manager', 'finance']\nremaining = [s for s in steps if s not in approvals]\nprint('steps', len(steps), '| approved', len(approvals),\n      '| remaining', len(remaining), '| complete', not remaining)",
+  "expected": "steps 3 | approved 2 | remaining 1 | complete False\n",
+  "exercise": "أضف موافقة director و شوف الناتج، و اشرح ليه ترتيب الموافقات مهم.",
+  "passCheck": [
+   "بتعد خطوات الموافقة",
+   "بتحدد اكتمال الطلب"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Business Constraints",
+  "sourceSlug": "od-orm",
+  "lang": "python",
+  "explanation": "قيود العمل بتتحقق من منطق الأعمال قبل الحفظ.\nالكود بيفحص كل سطر و بيعد الصالح و غير الصالح.",
+  "code": "def valid(line):\n    return line['qty'] > 0 and line['price'] >= 0\nlines = [{'qty': 2, 'price': 10}, {'qty': 0, 'price': 5},\n         {'qty': 1, 'price': -1}]\nbad = [i for i, l in enumerate(lines) if not valid(l)]\nprint('lines', len(lines), '| valid', len(lines) - len(bad),\n      '| invalid', len(bad))",
+  "expected": "lines 3 | valid 1 | invalid 2\n",
+  "exercise": "اسمح بكمية صفر و شوف الناتج، و اشرح ليه القيد لازم يرفض العملية كلها مش السطر بس.",
+  "passCheck": [
+   "بتفحص منطق الأعمال",
+   "بتعد السطور الصالحة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Transaction Boundaries",
+  "sourceSlug": "od-orm",
+  "lang": "python",
+  "explanation": "حدود المعاملة بتحدد العمليات اللي بتترحل مع بعض.\nلو العملية اتقسمت لكتل، كل كتلة ليها نتيجة مستقلة.",
+  "code": "ops = ['create_order', 'create_line', 'create_line', 'create_invoice']\nper_block = 2\nblocks = [ops[i:i + per_block] for i in range(0, len(ops), per_block)]\nprint('ops', len(ops), '| blocks', len(blocks),\n      '| single_commit', len(blocks) == 1)",
+  "expected": "ops 4 | blocks 2 | single_commit False\n",
+  "exercise": "خلّي حجم الكتلة 4 و شوف النتيجة، و اشرح إمتى تحتاج ترحيلًا واحدًا.",
+  "passCheck": [
+   "بتقسم العمليات لكتل",
+   "بتحدد إن كان فيه ترحيل واحد"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/8/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 8,
+  "topic": "Notifications & Activities",
+  "sourceSlug": "od-actions",
+  "lang": "python",
+  "explanation": "الأنشطة بتتوزع على المستخدمين كمهام متابعة.\nالكود بيعد الأنشطة لكل مستخدم و بيحدد الأكثر انشغالًا.",
+  "code": "activities = [('u1', 'call'), ('u1', 'email'), ('u2', 'meeting')]\nby_user = {}\nfor u, kind in activities:\n    by_user[u] = by_user.get(u, 0) + 1\nprint('activities', len(activities), '| users', len(by_user),\n      '| busiest', max(by_user, key=lambda k: by_user[k]))",
+  "expected": "activities 3 | users 2 | busiest u1\n",
+  "exercise": "أضف نشاطًا لـ u2 و شوف الأكثر انشغالًا، و اشرح ليه الأنشطة أهم من الإشعارات.",
+  "passCheck": [
+   "بتوزع الأنشطة على المستخدمين",
+   "بتحدد الأكثر انشغالًا"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Quotations & Sales Orders",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "عرض السعر بيتحول لأمر بيع بعد تأكيد العميل.\nالكود بيعد المستندات و يفصل المؤكد عن المفتوح.",
+  "code": "docs = [('Q1', 'draft'), ('Q2', 'sent'), ('Q3', 'sale')]\nconfirmed = [d for d in docs if d[1] == 'sale']\nprint('docs', len(docs), '| confirmed', len(confirmed),\n      '| open', len(docs) - len(confirmed))",
+  "expected": "docs 3 | confirmed 1 | open 2\n",
+  "exercise": "أكّد عرض سعر تاني و شوف العد، و اشرح إيه اللي بيتغير في المخزون بعد التأكيد.",
+  "passCheck": [
+   "بتعد المستندات حسب الحالة",
+   "بتفصل المؤكد عن المفتوح"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Pricing & Pricelists",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "قوائم الأسعار بتطبق خصومات حسب الكمية أو شريحة العميل.\nالكود بيجمع الخصومات المطبقة و بيحسب السعر النهائي.",
+  "code": "base_price = 100\nqty = 12\nvip = True\ndiscount = 0.0\nif qty >= 10:\n    discount += 0.1\nif vip:\n    discount += 0.05\nfinal = round(base_price * (1 - discount), 2)\nprint('discount', round(discount, 2), '| final', final)",
+  "expected": "discount 0.15 | final 85.0\n",
+  "exercise": "غيّر الكمية إلى 5 و شوف السعر، و اشرح إمتى تحتاج قائمة أسعار منفصلة.",
+  "passCheck": [
+   "بتطبق قواعد خصم متعددة",
+   "بتحسب السعر النهائي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Multi-Warehouse",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "المستودعات المتعددة ليها أرصدة منفصلة، و التحويل بينها بينقل الكمية.\nالكود بيطبق تحويلًا و بيتحقق من ثبات الإجمالي.",
+  "code": "warehouses = {'WH1': 60, 'WH2': 40}\ntransfer = 25\nwarehouses['WH1'] -= transfer\nwarehouses['WH2'] += transfer\nprint('warehouses', len(warehouses), '| total', sum(warehouses.values()),\n      '| wh2', warehouses['WH2'])",
+  "expected": "warehouses 2 | total 100 | wh2 65\n",
+  "exercise": "انقل 40 بدل 25 و شوف الناتج، و اشرح ليه رصيد كل مستودع بيتحسب لوحده.",
+  "passCheck": [
+   "بتنقل كمية بين مستودعين",
+   "بتتحقق من الإجمالي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Customizing Sale Order Lines",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "تخصيص سطور أمر البيع بيضيف حقولًا محسوبة زي الهامش.\nالكود بيحسب الصافي بعد الخصم و الهامش و التكلفة.",
+  "code": "line = {'qty': 3, 'price': 100, 'discount': 0.1}\nsubtotal = round(line['qty'] * line['price'] * (1 - line['discount']), 2)\nmargin_pct = 0.4\nmargin = round(subtotal * margin_pct, 2)\nprint('subtotal', subtotal, '| margin', margin,\n      '| cost', round(subtotal - margin, 2))",
+  "expected": "subtotal 270.0 | margin 108.0 | cost 162.0\n",
+  "exercise": "غيّر الخصم إلى 0.2 و شوف الهامش، و اشرح ليه الحقل المحسوب بيتحسب على الخادم.",
+  "passCheck": [
+   "بيحسب الصافي بعد الخصم",
+   "بيحسب الهامش و التكلفة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Delivery Orders",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "أمر التسليم بيتولد من سطور أمر البيع، و الكمية المتاحة بتحدد المنفذ.\nالباقي بيتسجل كأمر مؤجل.",
+  "code": "lines = [{'product': 'pen', 'qty': 10}, {'product': 'book', 'qty': 5}]\nstock = {'pen': 8, 'book': 5}\npicking = {l['product']: min(l['qty'], stock[l['product']]) for l in lines}\nbackorder = {l['product']: l['qty'] - picking[l['product']]\n             for l in lines if l['qty'] > picking[l['product']]}\nprint('lines', len(lines), '| picking', sum(picking.values()),\n      '| backorder', sum(backorder.values()))",
+  "expected": "lines 2 | picking 13 | backorder 2\n",
+  "exercise": "قلّل مخزون pen إلى 3 و شوف الباقي، و اشرح ليه الأمر المؤجل بيحمي التزام العميل.",
+  "passCheck": [
+   "بتقارن المطلوب بالمخزون",
+   "بتحدد الكمية المؤجلة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Purchase Orders",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "أوامر الشراء بتتجمع حسب المورد، و الإجمالي بيحدد حجم التعامل.\nالكود بيجمع قيمة كل مورد و بيحدد الأكبر.",
+  "code": "po = [('v1', 100), ('v2', 50), ('v1', 25)]\nby_vendor = {}\nfor v, amt in po:\n    by_vendor[v] = by_vendor.get(v, 0) + amt\nprint('orders', len(po), '| vendors', len(by_vendor),\n      '| top_vendor', max(by_vendor, key=lambda k: by_vendor[k]),\n      '| top_total', by_vendor['v1'])",
+  "expected": "orders 3 | vendors 2 | top_vendor v1 | top_total 125\n",
+  "exercise": "أضف أمرًا للمورد v2 بقيمة 80 و شوف الأكبر، و اشرح ليه تجميع الأوامر بيحسن التفاوض.",
+  "passCheck": [
+   "بتجمع الأوامر حسب المورد",
+   "بتحدد أكبر مورد"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Stock Locations & Transfers",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "التحويل بين المواقع بينقل الكمية بدون ما يغير الإجمالي.\nالكود بيطبق تحويلًا و بيتحقق من ثبات الإجمالي.",
+  "code": "stock = {'WH/Stock': 100, 'WH/Input': 0}\nmoved = 30\nstock['WH/Stock'] -= moved\nstock['WH/Input'] += moved\nprint('locations', len(stock), '| total', sum(stock.values()),\n      '| moved', moved, '| balanced', sum(stock.values()) == 100)",
+  "expected": "locations 2 | total 100 | moved 30 | balanced True\n",
+  "exercise": "انقل 50 بدل 30 و شوف الناتج، و اشرح ليه التحويل الداخلي مش بيع و لا شراء.",
+  "passCheck": [
+   "بتنقل كمية بين موقعين",
+   "بتتحقق من ثبات الإجمالي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Lots & Serials",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "اللوتات و الأرقام التسلسلية بتتتبع الكميات على مستوى الدفعة.\nالكود بيحسب المتبقي بعد الاستهلاك لكل لوت.",
+  "code": "lots = {'L1': 5, 'L2': 3}\nconsumed = {'L1': 2}\nremaining = {k: v - consumed.get(k, 0) for k, v in lots.items()}\nprint('lots', len(lots), '| remaining', sum(remaining.values()),\n      '| empty', sum(1 for v in remaining.values() if v == 0))",
+  "expected": "lots 2 | remaining 6 | empty 0\n",
+  "exercise": "استهلك كل اللوت L2 و شوف عدد اللوتات الفاضية، و اشرح إمتى تحتاج رقمًا تسلسليًا لكل وحدة.",
+  "passCheck": [
+   "بتعد الكميات لكل لوت",
+   "بتحدد اللوتات الفاضية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Reordering Rules",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "قاعدة إعادة الطلب بتحدد حدًا أدنى و كمية مستهدفة.\nلما الرصيد يقل عن الحد الأدنى، بيتحسب الفرق للحد الأقصى.",
+  "code": "on_hand = 12\nmin_qty = 20\nmax_qty = 50\nto_order = max(0, max_qty - on_hand) if on_hand < min_qty else 0\nprint('on_hand', on_hand, '| min', min_qty, '| to_order', to_order)",
+  "expected": "on_hand 12 | min 20 | to_order 38\n",
+  "exercise": "خلّي الرصيد 25 و شوف الكمية المطلوبة، و اشرح ليه الكمية بتتحسب للحد الأقصى مش للأدنى.",
+  "passCheck": [
+   "بتقارن الرصيد بالحد الأدنى",
+   "بتحسب كمية الشراء"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Invoicing from Sales",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "الفاتورة من أمر البيع بتتحسب على الكمية المسلمة أو المطلوبة حسب السياسة.\nالكود بيحسب المفوتر و المتبقي للفاتورة.",
+  "code": "lines = [{'qty_ordered': 10, 'qty_delivered': 10, 'price': 5},\n         {'qty_ordered': 4, 'qty_delivered': 2, 'price': 7}]\ninvoiced = sum(l['qty_delivered'] * l['price'] for l in lines)\npending = sum((l['qty_ordered'] - l['qty_delivered']) * l['price']\n              for l in lines)\nprint('lines', len(lines), '| invoiced', invoiced, '| pending', pending)",
+  "expected": "lines 2 | invoiced 64 | pending 14\n",
+  "exercise": "اجعل كل الكميات مسلمة و شوف المتبقي، و اشرح الفرق بين الفاتورة على الطلب و على التسليم.",
+  "passCheck": [
+   "بتجمع المفوتر و المتبقي",
+   "بتقارن المطلوب بالمسلم"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Returns & Credit Notes",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "المرتجع بيقلل الكمية المفوترة، و إشعار الدائن بيسجل القيمة المرتجعة.\nالكود بيحسب الإشعار و الصافي.",
+  "code": "invoiced_qty = 10\nreturned_qty = 3\nprice = 20\ncredit = returned_qty * price\nnet = (invoiced_qty - returned_qty) * price\nprint('invoiced', invoiced_qty * price, '| credit', credit, '| net', net)",
+  "expected": "invoiced 200 | credit 60 | net 140\n",
+  "exercise": "اجعل المرتجع 5 و شوف الصافي، و اشرح ليه الإشعار بيتسجل كمستند مستقل.",
+  "passCheck": [
+   "بيحسب قيمة المرتجع",
+   "بيحسب الصافي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/9/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 9,
+  "topic": "Inventory Valuation",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "تقييم المخزون بالمتوسط المرجح بيجمع التكلفة و يقسمها على الكمية.\nالكود بيحسب المتوسط و تكلفة البيع و القيمة المتبقية.",
+  "code": "purchases = [(10, 100), (10, 200)]\nqty = sum(q for q, _ in purchases)\nvalue = sum(q * p for q, p in purchases)\navg = value / qty\nsold = 5\ncogs = round(avg * sold, 2)\nleft = round(value - cogs, 2)\nprint('qty', qty, '| avg', avg, '| cogs', cogs, '| left', left)",
+  "expected": "qty 20 | avg 150.0 | cogs 750.0 | left 2250.0\n",
+  "exercise": "أضف شراءً ثالثًا بـ 300 و شوف المتوسط، و اشرح الفرق بين المتوسط و FIFO.",
+  "passCheck": [
+   "بيحسب المتوسط المرجح",
+   "بيحسب تكلفة البيع و المتبقي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "pentesting/1/0/0",

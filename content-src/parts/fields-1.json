@@ -5450,6 +5450,131 @@
    "expected": "21\n4.48\n"
   },
   {
+   "lang": "js",
+   "sourceSlug": "mdn-html-elements",
+   "explanation": "المستند بيتبني في شجرة واحدة: html جوه head و body، و كل عنصر ليه أب و أبناء.\nالوصول بالـ selector بيرجع أول عنصر مطابق، و النص جواه بيتقرا من textContent.",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html>\n<html lang=\"en\">\n  <head><title>Shop</title></head>\n  <body><main><h1>Store</h1><p>Two items</p></main></body>\n</html>`)\nconst doc = dom.window.document\nconsole.log(doc.title)\nconsole.log(doc.body.children.length)\nconsole.log(doc.querySelector('main h1').textContent)\nconsole.log(doc.documentElement.getAttribute('lang'))",
+   "exercise": "زوّد h1 تاني جوه main و اطبع عدد الأبناء.",
+   "passCheck": [
+    "العنوان بيتقرا من title",
+    "body فيه عنصر واحد",
+    "الـ selector بيرجع أول تطابق"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Shop\n2\nStore\nen",
+    "Store\n1\nStore\nen",
+    "Shop\n1\nStore\nar"
+   ],
+   "expected": "Shop\n1\nStore\nen\n",
+   "key": "desktop/3/0/0",
+   "topic": "HTML Document Structure & Elements",
+   "trackSlug": "desktop",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "mdn-html-elements",
+   "explanation": "العناصر الدلالية بتوصف دور الجزء في الصفحة، فالقارئ الصوتي و محرك البحث بيفهموا البنية من غير div.\nكل دور ليه اسم عنصر معروف، و العد بيتأكد إن البنية كاملة.",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html>\n<body>\n  <header><nav><a href=\"/\">home</a></nav></header>\n  <main><article><h2>Post</h2></article></main>\n  <footer>end</footer>\n</body>`)\nconst doc = dom.window.document\nconst tags = ['header', 'nav', 'main', 'article', 'footer']\nconst found = tags.filter((t) => doc.querySelector(t) !== null)\nconsole.log(found.length)\nconsole.log(found.join(','))\nconsole.log(doc.querySelectorAll('main, footer').length)\nconsole.log(doc.querySelector('nav a').getAttribute('href'))",
+   "exercise": "شيل footer و اطبع عدد الأدوار الموجودة.",
+   "passCheck": [
+    "الخمسة أدوار موجودة",
+    "main و footer بيتعدوا مع بعض",
+    "الرابط جوه nav"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "4\nheader,nav,main,article\n2\n/",
+    "5\nheader,nav,main,article,footer\n3\n/",
+    "5\nheader,nav,main,article,footer\n2"
+   ],
+   "expected": "5\nheader,nav,main,article,footer\n2\n/\n",
+   "key": "desktop/3/0/1",
+   "topic": "Semantic HTML & Landmarks",
+   "trackSlug": "desktop",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "mdn-color",
+   "explanation": "المتصفح بيوحد اللون لصيغة rgb واحدة، فالتحويل من hsl لـ rgb بيخلي الحساب ممكن.\nنسبة التباين بتتحسب من إضاءة اللونين و بتتقارن بحد WCAG العادي.",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<!doctype html><body><p id=\"a\">x</p></body>')\nconst w = dom.window\nconst p = w.document.getElementById('a')\np.style.color = 'hsl(120, 100%, 25%)'\nconst cs = w.getComputedStyle(p)\nconst rgb = cs.getPropertyValue('color')\nconsole.log(rgb)\nconst [r, g, b] = rgb.match(/\\d+/g).map(Number)\nconst lum = (c) => {\n  const s = c / 255\n  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4\n}\nconst L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b)\nconst ratio = 1.05 / (L + 0.05)\nconsole.log(L.toFixed(4))\nconsole.log(ratio.toFixed(2))\nconsole.log(ratio >= 4.5)",
+   "exercise": "غيّر اللون لـ hsl(120, 100%, 75%) و اطبع النسبة.",
+   "passCheck": [
+    "اللون بيتوحد لـ rgb",
+    "التباين بيتحسب من إضاءة اللون",
+    "النسبة بتتقارن بحد 4.5"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
+    "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
+    "rgb(0, 128, 0)\n0.1544\n4.50\ntrue"
+   ],
+   "expected": "rgb(0, 128, 0)\n0.1544\n5.14\ntrue\n",
+   "key": "desktop/3/0/9",
+   "topic": "Color Values & Contrast",
+   "trackSlug": "desktop",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "mdn-aria",
+   "explanation": "الـ role بيقول للمساعد الصوتي نوع العنصر لما يكون مش عنصر HTML معروف.\nالـ aria-label بيوفر الاسم، و قيم progressbar بتوصف الحالة الحالية للنسبة.",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><body>\n  <div role=\"button\" aria-label=\"Close dialog\" tabindex=\"0\">x</div>\n  <div role=\"progressbar\" aria-valuenow=\"40\"\n       aria-valuemin=\"0\" aria-valuemax=\"100\"></div>\n</body>`)\nconst doc = dom.window.document\nconst btn = doc.querySelector('[role=\"button\"]')\nconsole.log(btn.getAttribute('aria-label'))\nconsole.log(btn.getAttribute('tabindex'))\nconst bar = doc.querySelector('[role=\"progressbar\"]')\nconst now = Number(bar.getAttribute('aria-valuenow'))\nconst max = Number(bar.getAttribute('aria-valuemax'))\nconsole.log(Math.round((now / max) * 100))\nconsole.log(doc.querySelectorAll('[role]').length)",
+   "exercise": "غيّر aria-valuenow لـ 80 و اطبع النسبة.",
+   "passCheck": [
+    "الاسم بيتقرا من aria-label",
+    "العنصر بيبقى قابل للتركيز",
+    "النسبة بتتحسب من القيم"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Close dialog\n-1\n40\n2",
+    "Close dialog\n0\n4\n2",
+    "dialog\n0\n40\n1"
+   ],
+   "expected": "Close dialog\n0\n40\n2\n",
+   "key": "desktop/3/0/10",
+   "topic": "ARIA Roles & Labels",
+   "trackSlug": "desktop",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "mdn-box-model",
+   "explanation": "الـ em بيتحسب من حجم خط العنصر نفسه، و الـ rem من حجم خط الجذر المعلن في html.\nالـ box-sizing بيحدد إذا كان العرض شامل الحشو، و clamp بتحصر القيمة بين حدين.",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><head><style>\nhtml { font-size: 10px }\n.a { font-size: 20px; padding: 2em }\n.b { box-sizing: border-box; padding: 1rem; width: 10rem }\n.c { width: clamp(10rem, 50%, 20rem) }\n</style></head><body>\n<p class=\"a\">a</p><p class=\"b\">b</p><p class=\"c\">c</p>\n</body>`)\nconst w = dom.window\nconst cs = (s) => w.getComputedStyle(w.document.querySelector(s))\nconsole.log(cs('.a').getPropertyValue('padding'))\nconsole.log(cs('.b').getPropertyValue('box-sizing'))\nconsole.log(cs('.b').getPropertyValue('width'))\nconsole.log(cs('.c').getPropertyValue('width'))",
+   "exercise": "غيّر font-size لـ 10px و اطبع الحشو.",
+   "passCheck": [
+    "em بيتحسب من خط العنصر",
+    "rem بيتحسب من خط الجذر",
+    "clamp بتحصر القيمة بين حدين"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
+    "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
+    "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
+   ],
+   "expected": "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)\n",
+   "key": "desktop/3/0/12",
+   "topic": "Sizing & box-sizing",
+   "trackSlug": "desktop",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
    "key": "desktop/4/0/1",
    "topic": "Context & Providers",
    "sourceSlug": "react-context",
@@ -16924,6 +17049,156 @@
    "why": "بدون focus واضح التنقل بالكيبورد بيبقى أعمى.",
    "phaseKey": "desktop/3",
    "id": "desktop/3/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيوصف بنية المستند؟",
+   "options": [
+    "شجرة عناصر ليها أب و أبناء",
+    "ملف نصي مسطح",
+    "قائمة ألوان",
+    "جدول خطوط"
+   ],
+   "correctIndex": 0,
+   "why": "الشجرة هي أساس الوصول.",
+   "lessonKey": "desktop/3/0/0",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجعه querySelector؟",
+   "options": [
+    "أول عنصر مطابق",
+    "كل العناصر",
+    "آخر عنصر",
+    "نص العنصر"
+   ],
+   "correctIndex": 0,
+   "why": "الاختيار بيقف على أول تطابق.",
+   "lessonKey": "desktop/3/0/0",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنستخدم عناصر دلالية؟",
+   "options": [
+    "عشان الدور يبقى مفهوم",
+    "عشان الحجم يقل",
+    "عشان السرعة",
+    "عشان الألوان"
+   ],
+   "correctIndex": 0,
+   "why": "الدور بيوصف البنية.",
+   "lessonKey": "desktop/3/0/1",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/1#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيتحسب كدور في الصفحة؟",
+   "options": [
+    "nav و main و header",
+    "div بس",
+    "span بس",
+    "p بس"
+   ],
+   "correctIndex": 0,
+   "why": "أسماء العناصر بتحدد الدور.",
+   "lessonKey": "desktop/3/0/1",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/1#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله المتصفح بصيغة اللون؟",
+   "options": [
+    "بيوحدها لـ rgb",
+    "بيحولها لصورة",
+    "بيحذفها",
+    "بيحولها لنص"
+   ],
+   "correctIndex": 0,
+   "why": "التوحيد بيخلي الحساب ممكن.",
+   "lessonKey": "desktop/3/0/9",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بتقيسه نسبة التباين؟",
+   "options": [
+    "فرق الإضاءة بين اللونين",
+    "حجم الخط",
+    "سماكة الحد",
+    "المسافة"
+   ],
+   "correctIndex": 0,
+   "why": "الإضاءة هي الأساس.",
+   "lessonKey": "desktop/3/0/9",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/9#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه وظيفة aria-label؟",
+   "options": [
+    "توفير اسم مقروء للعنصر",
+    "تغيير اللون",
+    "تحديد الحجم",
+    "إخفاء العنصر"
+   ],
+   "correctIndex": 0,
+   "why": "الاسم بيوصف الغرض.",
+   "lessonKey": "desktop/3/0/10",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة role على عنصر مش HTML معروف؟",
+   "options": [
+    "بيوضح نوعه للمساعد الصوتي",
+    "بيسرع الرسم",
+    "بيقلل الحجم",
+    "بيغير الترتيب"
+   ],
+   "correctIndex": 0,
+   "why": "الدور بيوصف السلوك.",
+   "lessonKey": "desktop/3/0/10",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "من إيه بيتحسب الـ em؟",
+   "options": [
+    "حجم خط العنصر نفسه",
+    "حجم خط الجذر",
+    "عرض الشاشة",
+    "ارتفاع الصفحة"
+   ],
+   "correctIndex": 0,
+   "why": "الـ em نسبي للعنصر.",
+   "lessonKey": "desktop/3/0/12",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدده box-sizing؟",
+   "options": [
+    "هل العرض شامل الحشو",
+    "لون الخلفية",
+    "نوع الحد",
+    "مكان العنصر"
+   ],
+   "correctIndex": 0,
+   "why": "النموذج بيحدد الحساب.",
+   "lessonKey": "desktop/3/0/12",
+   "phaseKey": "desktop/3",
+   "id": "desktop/3/0/12#q2"
   },
   {
    "lessonKey": "desktop/4/0/1",
@@ -30168,6 +30443,81 @@
     "21\n3.9"
    ],
    "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "desktop/3/0/0#q3",
+   "lessonKey": "desktop/3/0/0",
+   "phaseKey": "desktop/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Shop\n2\nStore\nen",
+    "Store\n1\nStore\nen",
+    "Shop\n1\nStore\nen",
+    "Shop\n1\nStore\nar"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "desktop/3/0/1#q3",
+   "lessonKey": "desktop/3/0/1",
+   "phaseKey": "desktop/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "4\nheader,nav,main,article\n2\n/",
+    "5\nheader,nav,main,article,footer\n3\n/",
+    "5\nheader,nav,main,article,footer\n2",
+    "5\nheader,nav,main,article,footer\n2\n/"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "desktop/3/0/9#q3",
+   "lessonKey": "desktop/3/0/9",
+   "phaseKey": "desktop/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
+    "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
+    "rgb(0, 128, 0)\n0.1544\n4.50\ntrue",
+    "rgb(0, 128, 0)\n0.1544\n5.14\ntrue"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "desktop/3/0/10#q3",
+   "lessonKey": "desktop/3/0/10",
+   "phaseKey": "desktop/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Close dialog\n-1\n40\n2",
+    "Close dialog\n0\n40\n2",
+    "Close dialog\n0\n4\n2",
+    "dialog\n0\n40\n1"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "desktop/3/0/12#q3",
+   "lessonKey": "desktop/3/0/12",
+   "phaseKey": "desktop/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
+    "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
+    "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)",
+    "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
+   ],
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
