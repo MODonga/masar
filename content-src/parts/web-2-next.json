@@ -4309,31 +4309,6 @@
    "status": "published"
   },
   {
-   "key": "web/6/0/15",
-   "topic": "TypeScript in Next.js",
-   "lang": "ts",
-   "explanation": "الـ satisfies بيتأكد إن الشكل مطابق للنوع من غير ما يغير النوع المستنتج.\nالباراميترات بتيجي كائن، و القراءة منها بتحتاج تحقق من الوجود قبل الاستخدام.",
-   "code": "type PageProps = {\n  params: { slug: string }\n  searchParams?: Record<string, string>\n}\ntype NextConfig = {\n  reactStrictMode: boolean\n  images?: { domains: string[] }\n}\n\nconst config = {\n  reactStrictMode: true,\n  images: { domains: ['cdn.example.com'] }\n} satisfies NextConfig\n\nconst props: PageProps = {\n  params: { slug: 'boots' },\n  searchParams: { page: '2' }\n}\nconst url = `/${props.params.slug}?page=${props.searchParams?.page ?? '1'}`\nconsole.log(url)\nconsole.log(Object.keys(config).join(','))\nconsole.log(props.params.slug.length)",
-   "exercise": "شيل searchParams و اطبع الرابط.",
-   "passCheck": [
-    "الرابط فيه السلاج",
-    "المفاتيح مطابقة",
-    "التحقق من الغياب بيشتغل"
-   ],
-   "estMinutes": 20,
-   "wrong": [
-    "/boots?page=1\nreactStrictMode,images\n5",
-    "/boots\nreactStrictMode,images\n5",
-    "/boots?page=2\nimages\n5"
-   ],
-   "expected": "/boots?page=2\nreactStrictMode,images\n5\n",
-   "sourceSlug": "next-ts",
-   "checkedAt": "2026-12-06",
-   "trackSlug": "web",
-   "phaseOrder": 6,
-   "status": "published"
-  },
-  {
    "key": "web/10/0/11",
    "trackSlug": "web",
    "phaseOrder": 10,
@@ -4818,36 +4793,6 @@
    "phaseKey": "web/7"
   },
   {
-   "kind": "concept",
-   "prompt": "إيه اللي بيعمله satisfies؟",
-   "options": [
-    "يتحقق من الشكل و يحفظ النوع",
-    "يحذف الأنواع",
-    "يشغل الكود",
-    "يغير القيم"
-   ],
-   "correctIndex": 0,
-   "why": "التحقق بدون تغيير.",
-   "lessonKey": "web/6/0/15",
-   "id": "web/6/0/15#q1",
-   "phaseKey": "web/6"
-  },
-  {
-   "kind": "concept",
-   "prompt": "إزاي بنقرا باراميتر ممكن يكون غايب؟",
-   "options": [
-    "بتحقق من الوجود قبل الاستخدام",
-    "بنداء مباشر",
-    "بتحويل لنص",
-    "بتجاهل"
-   ],
-   "correctIndex": 0,
-   "why": "الغياب بيتعامل معه.",
-   "lessonKey": "web/6/0/15",
-   "id": "web/6/0/15#q2",
-   "phaseKey": "web/6"
-  },
-  {
    "id": "web/8/0/7#q3",
    "lessonKey": "web/8/0/7",
    "phaseKey": "web/8",
@@ -4873,21 +4818,6 @@
     "false\ntrue\n<!DOCTYPE html",
     "true\ntrue\n<h1>Shop</h1>",
     "true\ntrue\n<main><h1>Shop<"
-   ],
-   "correctIndex": 3,
-   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
-  },
-  {
-   "id": "web/6/0/15#q3",
-   "lessonKey": "web/6/0/15",
-   "phaseKey": "web/6",
-   "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "/boots?page=1\nreactStrictMode,images\n5",
-    "/boots\nreactStrictMode,images\n5",
-    "/boots?page=2\nimages\n5",
-    "/boots?page=2\nreactStrictMode,images\n5"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -5979,5 +5909,5 @@
    "reason": "Registering a service worker throws TypeError on the runner origin (about:blank); without an http(s) origin it cannot run."
   }
  ],
- "_note": "Only D's own 19 new web keys. The 180 keys that overlap web-ui.json were dropped at merge time: 177 were byte-identical copies and 3 were D's older 2026-12-06 versions of lessons C revised today, so C's versions stand."
+ "_note": "Only D's own 19 new web keys. The 180 keys that overlap web-ui.json were dropped at merge time: 177 were byte-identical copies and 3 were D's older 2026-12-06 versions of lessons C revised today, so C's versions stand. web/6/0/15 is dropped too: C delivered its own next-lang version of the same topic today, newer and about Next itself, and that one stands."
 }

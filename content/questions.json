@@ -72405,6 +72405,96 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/5/0/12#q1",
+  "lessonKey": "web/5/0/12",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "الـ Server Component بيتنفّذ فين؟",
+  "options": [
+   "على السيرفر",
+   "في المتصفح",
+   "في الاثنين",
+   "وقت البناء بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفه."
+ },
+ {
+  "id": "web/5/0/12#q2",
+  "lessonKey": "web/5/0/12",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "ليه بنقدر نستخدم await جوه Server Component؟",
+  "options": [
+   "لأنه async component بيتنفّذ على السيرفر",
+   "لأن المتصفح بيدعم await",
+   "لأنه client component",
+   "مش بنقدر"
+  ],
+  "correctIndex": 0,
+  "why": "ده السبب."
+ },
+ {
+  "id": "web/5/0/12#q3",
+  "lessonKey": "web/5/0/12",
+  "phaseKey": "web/5",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "alpha,beta (سطر زيادة)",
+   "alpha,beta",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/5/0/13#q1",
+  "lessonKey": "web/5/0/13",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "الـ \"use client\" بتعمل إيه؟",
+  "options": [
+   "بتخلي الملف client component بيتبعت للمتصفح",
+   "بتخلي الصفحة static",
+   "بتشيل الـ HTML",
+   "بتوقف الـ hydration"
+  ],
+  "correctIndex": 0,
+  "why": "ده عملها."
+ },
+ {
+  "id": "web/5/0/13#q2",
+  "lessonKey": "web/5/0/13",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "الـ client component بيتولّد HTML أولي على السيرفر؟",
+  "options": [
+   "أيوه، عشان الصفحة ترجع HTML كامل",
+   "لأ، بيوصل فاضي",
+   "بس لو فيه useEffect",
+   "بيوصل بعد ثانية"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيحصل."
+ },
+ {
+  "id": "web/5/0/13#q3",
+  "lessonKey": "web/5/0/13",
+  "phaseKey": "web/5",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "count 0 (سطر زيادة)",
+   "count 0",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
   "id": "web/5/0/14#q1",
   "lessonKey": "web/5/0/14",
   "phaseKey": "web/5",
@@ -72448,6 +72538,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/5/0/15#q1",
+  "lessonKey": "web/5/0/15",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "الـ cache بيعمل إيه؟",
+  "options": [
+   "بيعمل memoize للدالة جوه نفس الـ render pass",
+   "بيخزن على القرص",
+   "بيبطّأ الصفحة",
+   "بيغيّر الـ route"
+  ],
+  "correctIndex": 0,
+  "why": "ده عمله."
+ },
+ {
+  "id": "web/5/0/15#q2",
+  "lessonKey": "web/5/0/15",
+  "phaseKey": "web/5",
+  "kind": "concept",
+  "prompt": "لو نديت الدالة مرتين في نفس الطلب؟",
+  "options": [
+   "بتنفّذ مرة واحدة و ترجّع نفس القيمة",
+   "بتنفّذ مرتين",
+   "بترمي خطأ",
+   "بترجّع undefined"
+  ],
+  "correctIndex": 0,
+  "why": "ده الفرق."
+ },
+ {
+  "id": "web/5/0/15#q3",
+  "lessonKey": "web/5/0/15",
+  "phaseKey": "web/5",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "Mona #1 | Mona #1 (سطر زيادة)",
+   "Mona #1 | Mona #1",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
  },
  {
   "id": "web/5/0/16#q1",
@@ -72945,49 +73080,589 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/6/0/0#q1",
+  "lessonKey": "web/6/0/0",
+  "phaseKey": "web/6",
   "kind": "concept",
-  "prompt": "إيه اللي بيعمله satisfies؟",
+  "prompt": "app/about/page.tsx بيتحوّل لـ أنهي route؟",
   "options": [
-   "يتحقق من الشكل و يحفظ النوع",
-   "يحذف الأنواع",
-   "يشغل الكود",
-   "يغير القيم"
+   "/about",
+   "/",
+   "/about/page",
+   "/app/about"
   ],
   "correctIndex": 0,
-  "why": "التحقق بدون تغيير.",
-  "lessonKey": "web/6/0/15",
-  "id": "web/6/0/15#q1",
-  "phaseKey": "web/6"
+  "why": "ده مساره."
  },
  {
+  "id": "web/6/0/0#q2",
+  "lessonKey": "web/6/0/0",
+  "phaseKey": "web/6",
   "kind": "concept",
-  "prompt": "إزاي بنقرا باراميتر ممكن يكون غايب؟",
+  "prompt": "الـ layout.tsx لازم يكون فيه إيه؟",
   "options": [
-   "بتحقق من الوجود قبل الاستخدام",
-   "بنداء مباشر",
-   "بتحويل لنص",
-   "بتجاهل"
+   "html و body",
+   "head بس",
+   "script بس",
+   "مفيش حاجة"
   ],
   "correctIndex": 0,
-  "why": "الغياب بيتعامل معه.",
+  "why": "ده شرطه."
+ },
+ {
+  "id": "web/6/0/0#q3",
+  "lessonKey": "web/6/0/0",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "about page (سطر زيادة)",
+   "about page",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/1#q1",
+  "lessonKey": "web/6/0/1",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ layout بيلف أنهي صفحات؟",
+  "options": [
+   "كل الصفحات اللي تحته",
+   "الصفحة الجذرية بس",
+   "مفيش صفحات",
+   "الـ API بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده نطاقه."
+ },
+ {
+  "id": "web/6/0/1#q2",
+  "lessonKey": "web/6/0/1",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الصفحة بتتحط فين جوه الـ layout؟",
+  "options": [
+   "مكان children",
+   "قبل html",
+   "جوه الـ head",
+   "بره الـ body"
+  ],
+  "correctIndex": 0,
+  "why": "ده مكانها."
+ },
+ {
+  "id": "web/6/0/1#q3",
+  "lessonKey": "web/6/0/1",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "site (سطر زيادة)",
+   "site",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/10#q1",
+  "lessonKey": "web/6/0/10",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ usePathname بيرجّع إيه؟",
+  "options": [
+   "المسار الحالي",
+   "الـ query string",
+   "اسم الملف",
+   "الـ host"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيرجّعه."
+ },
+ {
+  "id": "web/6/0/10#q2",
+  "lessonKey": "web/6/0/10",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ usePathname بيتستخدم فين؟",
+  "options": [
+   "جوه client component",
+   "جوه layout بس",
+   "جوه route handler",
+   "في next.config"
+  ],
+  "correctIndex": 0,
+  "why": "ده مكانه."
+ },
+ {
+  "id": "web/6/0/10#q3",
+  "lessonKey": "web/6/0/10",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "/about (سطر زيادة)",
+   "/about",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/11#q1",
+  "lessonKey": "web/6/0/11",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "ليه الـ CSS Modules بتعمل hash للأسماء؟",
+  "options": [
+   "عشان الـ classes ماتتعارضش",
+   "عشان الملف يبقى أصغر",
+   "عشان الـ JS يقراها",
+   "عشان الـ SEO"
+  ],
+  "correctIndex": 0,
+  "why": "ده السبب."
+ },
+ {
+  "id": "web/6/0/11#q2",
+  "lessonKey": "web/6/0/11",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ CSS المستورد في الـ layout بيتطبّق على إيه؟",
+  "options": [
+   "كل الصفحات",
+   "صفحة واحدة",
+   "الـ API بس",
+   "مفيش حاجة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نطاقه."
+ },
+ {
+  "id": "web/6/0/11#q3",
+  "lessonKey": "web/6/0/11",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "css ok (سطر زيادة)",
+   "css ok",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/14#q1",
+  "lessonKey": "web/6/0/14",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ metadata بتتحوّل لإيه؟",
+  "options": [
+   "title و meta tags في الـ head",
+   "ملف JSON",
+   "هيدر بس",
+   "ملف CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيحصل."
+ },
+ {
+  "id": "web/6/0/14#q2",
+  "lessonKey": "web/6/0/14",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ metadata بتتولد فين؟",
+  "options": [
+   "على السيرفر وقت الطلب",
+   "في المتصفح بعد التحميل",
+   "وقت الـ build بس",
+   "في next.config"
+  ],
+  "correctIndex": 0,
+  "why": "ده مكانها."
+ },
+ {
+  "id": "web/6/0/14#q3",
+  "lessonKey": "web/6/0/14",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "Lesson title (سطر زيادة)",
+   "Lesson title",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/15#q1",
   "lessonKey": "web/6/0/15",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "ملف الصفحة في Next بيتكتب بأي امتداد عشان TypeScript؟",
+  "options": [
+   "tsx",
+   "js",
+   "mjs",
+   "ts بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده الامتداد."
+ },
+ {
   "id": "web/6/0/15#q2",
-  "phaseKey": "web/6"
+  "lessonKey": "web/6/0/15",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة تعريف types للبيانات؟",
+  "options": [
+   "بيمنع أخطاء وقت البناء",
+   "بيسرّع الصفحة",
+   "بيغيّر الـ route",
+   "بيشيل الـ HTML"
+  ],
+  "correctIndex": 0,
+  "why": "ده دورها."
  },
  {
   "id": "web/6/0/15#q3",
   "lessonKey": "web/6/0/15",
   "phaseKey": "web/6",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
   "options": [
-   "/boots?page=1\nreactStrictMode,images\n5",
-   "/boots\nreactStrictMode,images\n5",
-   "/boots?page=2\nimages\n5",
-   "/boots?page=2\nreactStrictMode,images\n5"
+   "1 done (سطر زيادة)",
+   "1 done",
+   "خطأ في الـ console",
+   null
   ],
-  "correctIndex": 3,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/2#q1",
+  "lessonKey": "web/6/0/2",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ Link بيرندر إيه في الـ HTML؟",
+  "options": [
+   "<a> حقيقي",
+   "<div>",
+   "مفيش عنصر",
+   "<button>"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيرندره."
+ },
+ {
+  "id": "web/6/0/2#q2",
+  "lessonKey": "web/6/0/2",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة إنه <a> حقيقي؟",
+  "options": [
+   "الصفحة بتشتغل قبل ما الـ JS يتحمّل",
+   "بيسرّع الـ build",
+   "بيشيل الـ CSS",
+   "بيغيّر الـ route"
+  ],
+  "correctIndex": 0,
+  "why": "ده السبب."
+ },
+ {
+  "id": "web/6/0/2#q3",
+  "lessonKey": "web/6/0/2",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "About (سطر زيادة)",
+   "About",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/3#q1",
+  "lessonKey": "web/6/0/3",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "[slug] في اسم المجلد معناها إيه؟",
+  "options": [
+   "segment ديناميكي بيمسك قيمة من الـ URL",
+   "مجلد مخفي",
+   "ملف ثابت",
+   "route للـ API"
+  ],
+  "correctIndex": 0,
+  "why": "ده معناها."
+ },
+ {
+  "id": "web/6/0/3#q2",
+  "lessonKey": "web/6/0/3",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ params في Next 16 بتيجي إزاي؟",
+  "options": [
+   "Promise لازم تستناها بـ await",
+   "object جاهز",
+   "string",
+   "function"
+  ],
+  "correctIndex": 0,
+  "why": "ده شكلها."
+ },
+ {
+  "id": "web/6/0/3#q3",
+  "lessonKey": "web/6/0/3",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "post hello (سطر زيادة)",
+   "post hello",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/4#q1",
+  "lessonKey": "web/6/0/4",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "إيه اللي ينفع يتبعت كـ prop من server لـ client؟",
+  "options": [
+   "قيم قابلة للتسلسل زي النصوص",
+   "أي دالة",
+   "اتصال قاعدة بيانات",
+   "مفيش حاجة"
+  ],
+  "correctIndex": 0,
+  "why": "ده الشرط."
+ },
+ {
+  "id": "web/6/0/4#q2",
+  "lessonKey": "web/6/0/4",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ client component ليه HTML أولي من السيرفر؟",
+  "options": [
+   "أيوه، عشان الصفحة ترجع كاملة",
+   "لأ",
+   "بس مع useEffect",
+   "بعد hydration بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيحصل."
+ },
+ {
+  "id": "web/6/0/4#q3",
+  "lessonKey": "web/6/0/4",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "server says hi (سطر زيادة)",
+   "server says hi",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/6#q1",
+  "lessonKey": "web/6/0/6",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ notFound() بترجّع أنهي كود حالة؟",
+  "options": [
+   "404",
+   "200",
+   "500",
+   "307"
+  ],
+  "correctIndex": 0,
+  "why": "ده كودها."
+ },
+ {
+  "id": "web/6/0/6#q2",
+  "lessonKey": "web/6/0/6",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "ملف error.tsx لازم يكون إيه؟",
+  "options": [
+   "client component",
+   "route handler",
+   "server component بس",
+   "ملف CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده شرطه."
+ },
+ {
+  "id": "web/6/0/6#q3",
+  "lessonKey": "web/6/0/6",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "404 (سطر زيادة)",
+   "404",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/7#q1",
+  "lessonKey": "web/6/0/7",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "إيه اسم الملف اللي بيعرّف route handler؟",
+  "options": [
+   "route.ts",
+   "page.ts",
+   "api.ts",
+   "handler.ts"
+  ],
+  "correctIndex": 0,
+  "why": "ده اسمه."
+ },
+ {
+  "id": "web/6/0/7#q2",
+  "lessonKey": "web/6/0/7",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ route handler بيرجّع إيه؟",
+  "options": [
+   "Response",
+   "JSX",
+   "string بس",
+   "مفيش حاجة"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيرجّعه."
+ },
+ {
+  "id": "web/6/0/7#q3",
+  "lessonKey": "web/6/0/7",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "on (سطر زيادة)",
+   "on",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/8#q1",
+  "lessonKey": "web/6/0/8",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ proxy بيتنفّذ إمتى؟",
+  "options": [
+   "قبل الـ route",
+   "بعد الرندر",
+   "في المتصفح بس",
+   "وقت البناء"
+  ],
+  "correctIndex": 0,
+  "why": "ده توقيته."
+ },
+ {
+  "id": "web/6/0/8#q2",
+  "lessonKey": "web/6/0/8",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ NextResponse.next() بتعمل إيه؟",
+  "options": [
+   "بتكمّل الطلب للـ route",
+   "بترجّع 404",
+   "بتوقف الطلب",
+   "بتحوّل المسار"
+  ],
+  "correctIndex": 0,
+  "why": "ده عملها."
+ },
+ {
+  "id": "web/6/0/8#q3",
+  "lessonKey": "web/6/0/8",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "on (سطر زيادة)",
+   "on",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/9#q1",
+  "lessonKey": "web/6/0/9",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "permanent: false بترجّع أنهي كود؟",
+  "options": [
+   "307",
+   "301",
+   "200",
+   "404"
+  ],
+  "correctIndex": 0,
+  "why": "ده كودها."
+ },
+ {
+  "id": "web/6/0/9#q2",
+  "lessonKey": "web/6/0/9",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ redirects بتتنفّذ إمتى؟",
+  "options": [
+   "قبل ما الصفحة تترندر",
+   "بعد الرندر",
+   "في المتصفح بس",
+   "وقت البناء بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده توقيتها."
+ },
+ {
+  "id": "web/6/0/9#q3",
+  "lessonKey": "web/6/0/9",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "307 (سطر زيادة)",
+   "307",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
  },
  {
   "id": "web/7/0/0#q1",

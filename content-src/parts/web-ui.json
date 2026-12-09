@@ -7801,6 +7801,642 @@
     "/data.json": "{\"edge\":\"ok\"}"
    },
    "expected": "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300\n"
+  },
+  {
+   "key": "web/5/0/12",
+   "trackSlug": "web",
+   "phaseOrder": 5,
+   "topic": "Server Components",
+   "sourceSlug": "react-server-components",
+   "lang": "next",
+   "explanation": "الـ Server Component بيتنفّذ على السيرفر، فبيقدر يقرا البيانات بـ await مباشرة من غير useEffect.\nالكود ده مش بيتبعت للمتصفح، فاللي بيوصل للـ client هو الـ HTML الجاهز بس.",
+   "code": "// app/page.tsx\nasync function getItems() {\n  return ['alpha', 'beta']\n}\n\nexport default async function Page() {\n  const items = await getItems()\n  return <p id=\"out\">{items.join(',')}</p>\n}",
+   "nextFiles": {
+    "app/page.tsx": "async function getItems() {\n  return ['alpha', 'beta']\n}\n\nexport default async function Page() {\n  const items = await getItems()\n  return <p id=\"out\">{items.join(',')}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "exercise": "رجّع 3 عناصر من getItems و شوف النص اللي الصفحة بترجّعه.",
+   "passCheck": [
+    "النص فيه العناصر التلاتة مفصولة بفاصلة",
+    "مفيش useEffect في الملف"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "alpha,beta\n"
+  },
+  {
+   "key": "web/5/0/13",
+   "trackSlug": "web",
+   "phaseOrder": 5,
+   "topic": "use client Directive",
+   "sourceSlug": "react-use-client",
+   "lang": "next",
+   "explanation": "الـ \"use client\" بتحدد إن الملف ده client component، فبيتبعت للمتصفح و بيشتغل بالـ state.\nالصفحة اللي بتستورده لسه server component، و الـ HTML الأولي بيتولد على السيرفر برضه.",
+   "code": "// app/counter.tsx\n'use client'\nimport { useState } from 'react'\n\nexport default function Counter() {\n  const [n, setN] = useState(0)\n  const label = 'count ' + n\n  return <button id=\"count\" onClick={() => setN(n + 1)}>{label}</button>\n}\n",
+   "nextFiles": {
+    "app/page.tsx": "import Counter from './counter'\n\nexport default function Page() {\n  return <Counter />\n}\n",
+    "app/counter.tsx": "'use client'\nimport { useState } from 'react'\n\nexport default function Counter() {\n  const [n, setN] = useState(0)\n  const label = 'count ' + n\n  return <button id=\"count\" onClick={() => setN(n + 1)}>{label}</button>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#count",
+   "exercise": "خلي الحالة تبدأ من 5 و شوف النص الأولي اللي الصفحة بترجّعه.",
+   "passCheck": [
+    "النص الأولي فيه count 5",
+    "الملف فيه use client"
+   ],
+   "q1": [
+    "الـ \"use client\" بتعمل إيه؟",
+    "بتخلي الملف client component بيتبعت للمتصفح",
+    "بتخلي الصفحة static",
+    "بتشيل الـ HTML",
+    "بتوقف الـ hydration",
+    "ده عملها."
+   ],
+   "q2": [
+    "الـ client component بيتولّد HTML أولي على السيرفر؟",
+    "أيوه، عشان الصفحة ترجع HTML كامل",
+    "لأ، بيوصل فاضي",
+    "بس لو فيه useEffect",
+    "بيوصل بعد ثانية",
+    "ده اللي بيحصل."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "count 0\n"
+  },
+  {
+   "key": "web/5/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 5,
+   "topic": "cache",
+   "sourceSlug": "react-cache",
+   "lang": "next",
+   "explanation": "الـ cache من React بيعمل memoize للدالة جوه نفس الـ render pass، فلو ندتها مرتين بتنفّذ مرة واحدة.\nده بيفيد لما أكتر من component محتاج نفس البيانات في نفس الطلب.",
+   "code": "// app/page.tsx\nimport { cache } from 'react'\n\nlet calls = 0\nconst getUser = cache(() => {\n  calls++\n  return 'Mona #' + calls\n})\n\nexport default function Page() {\n  const a = getUser()\n  const b = getUser()\n  return <p id=\"out\">{a + ' | ' + b}</p>\n}",
+   "nextFiles": {
+    "app/page.tsx": "import { cache } from 'react'\n\nlet calls = 0\nconst getUser = cache(() => {\n  calls++\n  return 'Mona #' + calls\n})\n\nexport default function Page() {\n  const a = getUser()\n  const b = getUser()\n  return <p id=\"out\">{a + ' | ' + b}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "exercise": "شيل الـ cache و شوف الرقمين في النص بقوا إيه.",
+   "passCheck": [
+    "الرقمين في النص زي بعض",
+    "الملف فيه cache من react"
+   ],
+   "q1": [
+    "الـ cache بيعمل إيه؟",
+    "بيعمل memoize للدالة جوه نفس الـ render pass",
+    "بيخزن على القرص",
+    "بيبطّأ الصفحة",
+    "بيغيّر الـ route",
+    "ده عمله."
+   ],
+   "q2": [
+    "لو نديت الدالة مرتين في نفس الطلب؟",
+    "بتنفّذ مرة واحدة و ترجّع نفس القيمة",
+    "بتنفّذ مرتين",
+    "بترمي خطأ",
+    "بترجّع undefined",
+    "ده الفرق."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "Mona #1 | Mona #1\n"
+  },
+  {
+   "key": "web/6/0/0",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Installation and Project Structure",
+   "sourceSlug": "next-install",
+   "lang": "next",
+   "explanation": "أي ملف page.tsx جوه app بيتحوّل لـ route، و app/page.tsx هي الـ route الجذري.\nالـ layout.tsx بيلف كل الصفحات اللي تحته و لازم يكون فيه html و body.",
+   "code": "// app/about/page.tsx\nexport default function About() {\n  return <p id=\"out\">about page</p>\n}",
+   "nextFiles": {
+    "app/about/page.tsx": "export default function About() {\n  return <p id=\"out\">about page</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "nextRoute": "/about",
+   "exercise": "ضيف app/contact/page.tsx بنفس الشكل و شوف /contact بيرجّع إيه.",
+   "passCheck": [
+    "/about بيرجّع about page",
+    "الـ layout لسه فيه html و body"
+   ],
+   "q1": [
+    "app/about/page.tsx بيتحوّل لـ أنهي route؟",
+    "/about",
+    "/",
+    "/about/page",
+    "/app/about",
+    "ده مساره."
+   ],
+   "q2": [
+    "الـ layout.tsx لازم يكون فيه إيه؟",
+    "html و body",
+    "head بس",
+    "script بس",
+    "مفيش حاجة",
+    "ده شرطه."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "about page\n"
+  },
+  {
+   "key": "web/6/0/1",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Layouts and Pages",
+   "sourceSlug": "next-layouts",
+   "lang": "next",
+   "explanation": "الـ layout.tsx بيلف كل الصفحات اللي في نفس المجلد و اللي تحته، فبيترندر مع كل route.\nالصفحة بتتحط مكان children جوه الـ layout، عشان كده العناصر المشتركة زي الـ header مش بتتكرر في كل ملف.",
+   "code": "// app/layout.tsx\ntype Props = { children: React.ReactNode }\n\nexport default function RootLayout({ children }: Props) {\n  return (\n    <html lang=\"en\">\n      <body>\n        <header id=\"nav\">site</header>\n        {children}\n      </body>\n    </html>\n  )\n}\n",
+   "nextFiles": {
+    "app/layout.tsx": "type Props = { children: React.ReactNode }\n\nexport default function RootLayout({ children }: Props) {\n  return (\n    <html lang=\"en\">\n      <body>\n        <header id=\"nav\">site</header>\n        {children}\n      </body>\n    </html>\n  )\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return <p id=\"out\">about</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#nav",
+   "nextRoute": "/about",
+   "exercise": "شيل الـ header من الـ layout و شوف /about بيرجّع إيه مكانه.",
+   "passCheck": [
+    "/about بيرجّع نص الـ header",
+    "الصفحة نفسها لسه فيها out"
+   ],
+   "q1": [
+    "الـ layout بيلف أنهي صفحات؟",
+    "كل الصفحات اللي تحته",
+    "الصفحة الجذرية بس",
+    "مفيش صفحات",
+    "الـ API بس",
+    "ده نطاقه."
+   ],
+   "q2": [
+    "الصفحة بتتحط فين جوه الـ layout؟",
+    "مكان children",
+    "قبل html",
+    "جوه الـ head",
+    "بره الـ body",
+    "ده مكانها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "site\n"
+  },
+  {
+   "key": "web/6/0/3",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Dynamic Route Segments",
+   "sourceSlug": "next-dynamic-routes",
+   "lang": "next",
+   "explanation": "المجلد اللي بين قوسين زي [slug] بيمسك أي قيمة في الـ URL و بيوصّلها كـ params.\nفي Next 16 الـ params بتيجي Promise، فبتستنى بـ await قبل ما تقرا الـ slug.",
+   "code": "// app/blog/[slug]/page.tsx\ntype Props = { params: Promise<{ slug: string }> }\n\nexport default async function Post(props: Props) {\n  const { slug } = await props.params\n  const label = 'post ' + slug\n  return <p id=\"out\">{label}</p>\n}\n",
+   "nextFiles": {
+    "app/blog/[slug]/page.tsx": "type Props = { params: Promise<{ slug: string }> }\n\nexport default async function Post(props: Props) {\n  const { slug } = await props.params\n  const label = 'post ' + slug\n  return <p id=\"out\">{label}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "nextRoute": "/blog/hello",
+   "exercise": "روح على /blog/world و شوف النص بيتغيّر إزاي.",
+   "passCheck": [
+    "/blog/hello بيرجّع post hello",
+    "الملف بيستنى الـ params بـ await"
+   ],
+   "q1": [
+    "[slug] في اسم المجلد معناها إيه؟",
+    "segment ديناميكي بيمسك قيمة من الـ URL",
+    "مجلد مخفي",
+    "ملف ثابت",
+    "route للـ API",
+    "ده معناها."
+   ],
+   "q2": [
+    "الـ params في Next 16 بتيجي إزاي؟",
+    "Promise لازم تستناها بـ await",
+    "object جاهز",
+    "string",
+    "function",
+    "ده شكلها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "post hello\n"
+  },
+  {
+   "key": "web/6/0/4",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Server and Client Components in Next.js",
+   "sourceSlug": "next-server-client",
+   "lang": "next",
+   "explanation": "الـ server component بيقدر يستورد client component و يبعتله props قابلة للتسلسل زي النصوص.\nالـ client component بيتحط عليه \"use client\" و بيشتغل في المتصفح، لكن أول HTML ليه بيتولد على السيرفر.",
+   "code": "// app/hello.tsx\n'use client'\n\nexport default function Hello({ msg }: { msg: string }) {\n  return <p id=\"out\">{msg}</p>\n}",
+   "nextFiles": {
+    "app/hello.tsx": "'use client'\n\nexport default function Hello({ msg }: { msg: string }) {\n  return <p id=\"out\">{msg}</p>\n}\n",
+    "app/page.tsx": "import Hello from './hello'\n\nexport default function Page() {\n  return <Hello msg=\"server says hi\" />\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "exercise": "بعت prop تاني رقم و اطبعه في نفس الـ client component.",
+   "passCheck": [
+    "النص اللي رجع هو الـ prop",
+    "الصفحة نفسها server component"
+   ],
+   "q1": [
+    "إيه اللي ينفع يتبعت كـ prop من server لـ client؟",
+    "قيم قابلة للتسلسل زي النصوص",
+    "أي دالة",
+    "اتصال قاعدة بيانات",
+    "مفيش حاجة",
+    "ده الشرط."
+   ],
+   "q2": [
+    "الـ client component ليه HTML أولي من السيرفر؟",
+    "أيوه، عشان الصفحة ترجع كاملة",
+    "لأ",
+    "بس مع useEffect",
+    "بعد hydration بس",
+    "ده اللي بيحصل."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "server says hi\n"
+  },
+  {
+   "key": "web/6/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "usePathname",
+   "sourceSlug": "next-usepathname",
+   "lang": "next",
+   "explanation": "الـ usePathname بيشتغل جوه client component و بيرجّع المسار الحالي من غير query string.\nبيتحدّث لوحده لما التنقل يحصل، فمش محتاج تمرر المسار كـ prop.",
+   "code": "// app/nav.tsx\n'use client'\nimport { usePathname } from 'next/navigation'\n\nexport default function Nav() {\n  const path = usePathname()\n  return <p id=\"out\">{path}</p>\n}",
+   "nextFiles": {
+    "app/nav.tsx": "'use client'\nimport { usePathname } from 'next/navigation'\n\nexport default function Nav() {\n  const path = usePathname()\n  return <p id=\"out\">{path}</p>\n}\n",
+    "app/about/page.tsx": "import Nav from '../nav'\n\nexport default function About() {\n  return <Nav />\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "nextRoute": "/about",
+   "exercise": "اعمل صفحة تانية و حط فيها نفس الـ Nav و شوف المسار بيتغيّر.",
+   "passCheck": [
+    "/about بيرجّع /about",
+    "الملف فيه use client"
+   ],
+   "q1": [
+    "الـ usePathname بيرجّع إيه؟",
+    "المسار الحالي",
+    "الـ query string",
+    "اسم الملف",
+    "الـ host",
+    "ده اللي بيرجّعه."
+   ],
+   "q2": [
+    "الـ usePathname بيتستخدم فين؟",
+    "جوه client component",
+    "جوه layout بس",
+    "جوه route handler",
+    "في next.config",
+    "ده مكانه."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "/about\n"
+  },
+  {
+   "key": "web/6/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "TypeScript in Next.js",
+   "sourceSlug": "next-ts",
+   "lang": "next",
+   "explanation": "الـ page ملف tsx عادي، فتقدر تعرّف types للـ props و للبيانات اللي بترجعها.\nالـ props بتاعت الصفحة زي params و searchParams ليها شكل محدد، و تعريفها الصح بيمنع أخطاء وقت البناء.",
+   "code": "// app/page.tsx\ntype Item = { name: string; done: boolean }\n\nexport default function Page() {\n  const items: Item[] = [{ name: 'write', done: true }]\n  const label = items.filter((i) => i.done).length + ' done'\n  return <p id=\"out\">{label}</p>\n}",
+   "nextFiles": {
+    "app/page.tsx": "type Item = { name: string; done: boolean }\n\nexport default function Page() {\n  const items: Item[] = [{ name: 'write', done: true }]\n  const label = items.filter((i) => i.done).length + ' done'\n  return <p id=\"out\">{label}</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "exercise": "ضيف عنصر تاني و خلي done بتاعه false و شوف الرقم بيتغيّر ولا لأ.",
+   "passCheck": [
+    "النص اللي رجع 1 done",
+    "الملف tsx فيه type"
+   ],
+   "q1": [
+    "ملف الصفحة في Next بيتكتب بأي امتداد عشان TypeScript؟",
+    "tsx",
+    "js",
+    "mjs",
+    "ts بس",
+    "ده الامتداد."
+   ],
+   "q2": [
+    "إيه فايدة تعريف types للبيانات؟",
+    "بيمنع أخطاء وقت البناء",
+    "بيسرّع الصفحة",
+    "بيغيّر الـ route",
+    "بيشيل الـ HTML",
+    "ده دورها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "1 done\n"
+  },
+  {
+   "key": "web/6/0/2",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Linking and Navigating",
+   "sourceSlug": "next-link",
+   "lang": "next",
+   "explanation": "الـ Link من next/link بيرندر <a> حقيقي في الـ HTML، عشان الصفحة تشتغل حتى قبل ما الـ JS يتحمّل.\nبعد الـ hydration بيتحوّل لتنقل داخلي من غير تحميل صفحة كاملة.",
+   "code": "// app/page.tsx\nimport Link from 'next/link'\n\nexport default function Page() {\n  return <Link href=\"/about\">About</Link>\n}",
+   "nextFiles": {
+    "app/page.tsx": "import Link from 'next/link'\n\nexport default function Page() {\n  return <Link href=\"/about\">About</Link>\n}\n",
+    "app/about/page.tsx": "export default function About() {\n  return <p id=\"out\">about</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "a",
+   "exercise": "غيّر النص جوه الـ Link و شوف الـ anchor بيرجّع إيه.",
+   "passCheck": [
+    "الصفحة بترجّع نص الـ Link",
+    "الملف بيستورد Link من next/link"
+   ],
+   "q1": [
+    "الـ Link بيرندر إيه في الـ HTML؟",
+    "<a> حقيقي",
+    "<div>",
+    "مفيش عنصر",
+    "<button>",
+    "ده اللي بيرندره."
+   ],
+   "q2": [
+    "إيه فايدة إنه <a> حقيقي؟",
+    "الصفحة بتشتغل قبل ما الـ JS يتحمّل",
+    "بيسرّع الـ build",
+    "بيشيل الـ CSS",
+    "بيغيّر الـ route",
+    "ده السبب."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "About\n"
+  },
+  {
+   "key": "web/6/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Error Handling in Next.js",
+   "sourceSlug": "next-error",
+   "lang": "next",
+   "explanation": "الـ notFound() بتوقّف الرندر و ترجّع 404 من غير ما الصفحة تكمل.\nو ملف error.tsx بياخد الحالات اللي بترمي خطأ و بيعرض بديل، و لازم يكون client component.",
+   "code": "// app/page.tsx\nimport { notFound } from 'next/navigation'\n\nexport default function Page() {\n  notFound()\n}",
+   "nextFiles": {
+    "app/page.tsx": "import { notFound } from 'next/navigation'\n\nexport default function Page() {\n  notFound()\n}\n"
+   },
+   "nextRead": "status",
+   "exercise": "شيل الـ notFound و شوف كود الحالة بقى إيه.",
+   "passCheck": [
+    "الصفحة بترجّع 404",
+    "الملف بيستورد notFound"
+   ],
+   "q1": [
+    "الـ notFound() بترجّع أنهي كود حالة؟",
+    "404",
+    "200",
+    "500",
+    "307",
+    "ده كودها."
+   ],
+   "q2": [
+    "ملف error.tsx لازم يكون إيه؟",
+    "client component",
+    "route handler",
+    "server component بس",
+    "ملف CSS",
+    "ده شرطه."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "404\n"
+  },
+  {
+   "key": "web/6/0/7",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Route Handlers",
+   "sourceSlug": "next-route-handlers",
+   "lang": "next",
+   "explanation": "الملف route.ts جوه app/api بيعرّف endpoint بـ GET و POST بدل ما يرندر صفحة.\nاللي بترجّعه من الـ Response بيوصل زي ما هو، و تقدر تحط هيدرز مخصصة عليه.",
+   "code": "// app/api/hello/route.ts\nexport function GET() {\n  return Response.json({ ok: true }, { headers: { 'x-lesson': 'on' } })\n}",
+   "nextFiles": {
+    "app/api/hello/route.ts": "export function GET() {\n  return Response.json({ ok: true }, { headers: { 'x-lesson': 'on' } })\n}\n"
+   },
+   "nextRead": "header",
+   "nextHeader": "x-lesson",
+   "nextRoute": "/api/hello",
+   "exercise": "غيّر قيمة الهيدر لـ off و شوف الـ output.",
+   "passCheck": [
+    "الهيدر بيرجّع on",
+    "المسار /api/hello شغال"
+   ],
+   "q1": [
+    "إيه اسم الملف اللي بيعرّف route handler؟",
+    "route.ts",
+    "page.ts",
+    "api.ts",
+    "handler.ts",
+    "ده اسمه."
+   ],
+   "q2": [
+    "الـ route handler بيرجّع إيه؟",
+    "Response",
+    "JSX",
+    "string بس",
+    "مفيش حاجة",
+    "ده اللي بيرجّعه."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "on\n"
+  },
+  {
+   "key": "web/6/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Redirects",
+   "sourceSlug": "next-redirecting",
+   "lang": "next",
+   "explanation": "الـ redirects في next.config.mjs بتحوّل مسار لمسار تاني قبل ما الصفحة تترندر.\npermanent: false بترجّع 307، و permanent: true بترجّع 308 اللي المتصفح بيكاشها.",
+   "code": "// next.config.mjs\nconst nextConfig = {\n  async redirects() {\n    return [{ source: '/old', destination: '/about', permanent: false }]\n  },\n}\n\nexport default nextConfig",
+   "nextFiles": {
+    "next.config.mjs": "const nextConfig = {\n  async redirects() {\n    return [{ source: '/old', destination: '/about', permanent: false }]\n  },\n}\n\nexport default nextConfig\n",
+    "app/about/page.tsx": "export default function About() {\n  return <p id=\"out\">about</p>\n}\n"
+   },
+   "nextRead": "status",
+   "nextRoute": "/old",
+   "exercise": "خلي permanent: true و شوف كود الحالة بقى إيه.",
+   "passCheck": [
+    "/old بترجّع 307",
+    "الـ redirect متعرّف في next.config"
+   ],
+   "q1": [
+    "permanent: false بترجّع أنهي كود؟",
+    "307",
+    "301",
+    "200",
+    "404",
+    "ده كودها."
+   ],
+   "q2": [
+    "الـ redirects بتتنفّذ إمتى؟",
+    "قبل ما الصفحة تترندر",
+    "بعد الرندر",
+    "في المتصفح بس",
+    "وقت البناء بس",
+    "ده توقيتها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "307\n"
+  },
+  {
+   "key": "web/6/0/14",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "Metadata and OG Images",
+   "sourceSlug": "next-metadata",
+   "lang": "next",
+   "explanation": "الـ metadata object اللي بتصدّره من الصفحة أو الـ layout بيتحوّل لـ title و meta tags في الـ head.\nده بيشتغل على السيرفر، فالـ HTML بيوصل و فيه الـ metadata من أول طلب.",
+   "code": "// app/page.tsx\nexport const metadata = { title: 'Lesson title' }\n\nexport default function Page() {\n  return <p id=\"out\">body</p>\n}",
+   "nextFiles": {
+    "app/page.tsx": "export const metadata = { title: 'Lesson title' }\n\nexport default function Page() {\n  return <p id=\"out\">body</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "title",
+   "exercise": "غيّر الـ title و شوف الـ head بيرجّع إيه.",
+   "passCheck": [
+    "الـ title بقى النص الجديد",
+    "الصفحة نفسها لسه فيها out"
+   ],
+   "q1": [
+    "الـ metadata بتتحوّل لإيه؟",
+    "title و meta tags في الـ head",
+    "ملف JSON",
+    "هيدر بس",
+    "ملف CSS",
+    "ده اللي بيحصل."
+   ],
+   "q2": [
+    "الـ metadata بتتولد فين؟",
+    "على السيرفر وقت الطلب",
+    "في المتصفح بعد التحميل",
+    "وقت الـ build بس",
+    "في next.config",
+    "ده مكانها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "Lesson title\n"
+  },
+  {
+   "key": "web/6/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "proxy.js",
+   "sourceSlug": "next-proxy",
+   "lang": "next",
+   "explanation": "ملف proxy.ts بيتنفّذ قبل الـ route، فبيقدر يقرا الطلب و يعدّل الرد زي ما بيحصل في الـ middleware.\nالـ NextResponse.next() بتكمّل الطلب و بتسمح تضيف هيدرز عليه.",
+   "code": "// proxy.ts\nimport { NextResponse } from 'next/server'\n\nexport function proxy() {\n  const res = NextResponse.next()\n  res.headers.set('x-proxy', 'on')\n  return res\n}",
+   "nextFiles": {
+    "proxy.ts": "import { NextResponse } from 'next/server'\n\nexport function proxy() {\n  const res = NextResponse.next()\n  res.headers.set('x-proxy', 'on')\n  return res\n}\n",
+    "app/page.tsx": "export default function Page() {\n  return <p id=\"out\">home</p>\n}\n"
+   },
+   "nextRead": "header",
+   "nextHeader": "x-proxy",
+   "exercise": "غيّر قيمة الهيدر لـ off و شوف الـ output.",
+   "passCheck": [
+    "الهيدر بيرجّع on",
+    "الصفحة نفسها لسه شغالة"
+   ],
+   "q1": [
+    "الـ proxy بيتنفّذ إمتى؟",
+    "قبل الـ route",
+    "بعد الرندر",
+    "في المتصفح بس",
+    "وقت البناء",
+    "ده توقيته."
+   ],
+   "q2": [
+    "الـ NextResponse.next() بتعمل إيه؟",
+    "بتكمّل الطلب للـ route",
+    "بترجّع 404",
+    "بتوقف الطلب",
+    "بتحوّل المسار",
+    "ده عملها."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "on\n"
+  },
+  {
+   "key": "web/6/0/11",
+   "trackSlug": "web",
+   "phaseOrder": 6,
+   "topic": "CSS in Next.js",
+   "sourceSlug": "next-css",
+   "lang": "next",
+   "explanation": "ملف بامتداد .module.css بيتستورد كـ object، و كل class بتاخد اسم فريد عشان ماتتعارضش مع غيرها.\nالـ CSS العادي المستورد في الـ layout بيتطبّق على كل الصفحات.",
+   "code": "// app/card.module.css\n.title {\n  color: rgb(1, 2, 3);\n}",
+   "nextFiles": {
+    "app/card.module.css": ".title {\n  color: rgb(1, 2, 3);\n}\n",
+    "app/page.tsx": "import styles from './card.module.css'\n\nexport default function Page() {\n  return <p id=\"out\" className={styles.title}>css ok</p>\n}\n"
+   },
+   "nextRead": "text",
+   "nextSelect": "#out",
+   "exercise": "ضيف class تانية في نفس الملف و استخدمها في عنصر تاني.",
+   "passCheck": [
+    "الصفحة بترجّع css ok",
+    "الملف بيستورد .module.css"
+   ],
+   "q1": [
+    "ليه الـ CSS Modules بتعمل hash للأسماء؟",
+    "عشان الـ classes ماتتعارضش",
+    "عشان الملف يبقى أصغر",
+    "عشان الـ JS يقراها",
+    "عشان الـ SEO",
+    "ده السبب."
+   ],
+   "q2": [
+    "الـ CSS المستورد في الـ layout بيتطبّق على إيه؟",
+    "كل الصفحات",
+    "صفحة واحدة",
+    "الـ API بس",
+    "مفيش حاجة",
+    "ده نطاقه."
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "css ok\n"
   }
  ],
  "questions": [
@@ -16173,6 +16809,1084 @@
    ],
    "correctIndex": 1,
    "why": "ده الـ output الحقيقي من التشغيل."
+  },
+  {
+   "id": "web/5/0/12#q1",
+   "lessonKey": "web/5/0/12",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ Server Component بيتنفّذ فين؟",
+   "options": [
+    "على السيرفر",
+    "في المتصفح",
+    "في الاثنين",
+    "وقت البناء بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفه."
+  },
+  {
+   "id": "web/5/0/12#q2",
+   "lessonKey": "web/5/0/12",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "ليه بنقدر نستخدم await جوه Server Component؟",
+   "options": [
+    "لأنه async component بيتنفّذ على السيرفر",
+    "لأن المتصفح بيدعم await",
+    "لأنه client component",
+    "مش بنقدر"
+   ],
+   "correctIndex": 0,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/5/0/12#q3",
+   "lessonKey": "web/5/0/12",
+   "phaseKey": "web/5",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "alpha,beta (سطر زيادة)",
+    "alpha,beta",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/5/0/13#q1",
+   "lessonKey": "web/5/0/13",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ \"use client\" بتعمل إيه؟",
+   "options": [
+    "بتخلي الملف client component بيتبعت للمتصفح",
+    "بتخلي الصفحة static",
+    "بتشيل الـ HTML",
+    "بتوقف الـ hydration"
+   ],
+   "correctIndex": 0,
+   "why": "ده عملها."
+  },
+  {
+   "id": "web/5/0/13#q2",
+   "lessonKey": "web/5/0/13",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ client component بيتولّد HTML أولي على السيرفر؟",
+   "options": [
+    "أيوه، عشان الصفحة ترجع HTML كامل",
+    "لأ، بيوصل فاضي",
+    "بس لو فيه useEffect",
+    "بيوصل بعد ثانية"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيحصل."
+  },
+  {
+   "id": "web/5/0/13#q3",
+   "lessonKey": "web/5/0/13",
+   "phaseKey": "web/5",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "count 0 (سطر زيادة)",
+    "count 0",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/5/0/15#q1",
+   "lessonKey": "web/5/0/15",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ cache بيعمل إيه؟",
+   "options": [
+    "بيعمل memoize للدالة جوه نفس الـ render pass",
+    "بيخزن على القرص",
+    "بيبطّأ الصفحة",
+    "بيغيّر الـ route"
+   ],
+   "correctIndex": 0,
+   "why": "ده عمله."
+  },
+  {
+   "id": "web/5/0/15#q2",
+   "lessonKey": "web/5/0/15",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "لو نديت الدالة مرتين في نفس الطلب؟",
+   "options": [
+    "بتنفّذ مرة واحدة و ترجّع نفس القيمة",
+    "بتنفّذ مرتين",
+    "بترمي خطأ",
+    "بترجّع undefined"
+   ],
+   "correctIndex": 0,
+   "why": "ده الفرق."
+  },
+  {
+   "id": "web/5/0/15#q3",
+   "lessonKey": "web/5/0/15",
+   "phaseKey": "web/5",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "Mona #1 | Mona #1 (سطر زيادة)",
+    "Mona #1 | Mona #1",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/0#q1",
+   "lessonKey": "web/6/0/0",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "app/about/page.tsx بيتحوّل لـ أنهي route؟",
+   "options": [
+    "/about",
+    "/",
+    "/about/page",
+    "/app/about"
+   ],
+   "correctIndex": 0,
+   "why": "ده مساره."
+  },
+  {
+   "id": "web/6/0/0#q2",
+   "lessonKey": "web/6/0/0",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ layout.tsx لازم يكون فيه إيه؟",
+   "options": [
+    "html و body",
+    "head بس",
+    "script بس",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 0,
+   "why": "ده شرطه."
+  },
+  {
+   "id": "web/6/0/0#q3",
+   "lessonKey": "web/6/0/0",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "about page (سطر زيادة)",
+    "about page",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/1#q1",
+   "lessonKey": "web/6/0/1",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ layout بيلف أنهي صفحات؟",
+   "options": [
+    "كل الصفحات اللي تحته",
+    "الصفحة الجذرية بس",
+    "مفيش صفحات",
+    "الـ API بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده نطاقه."
+  },
+  {
+   "id": "web/6/0/1#q2",
+   "lessonKey": "web/6/0/1",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الصفحة بتتحط فين جوه الـ layout؟",
+   "options": [
+    "مكان children",
+    "قبل html",
+    "جوه الـ head",
+    "بره الـ body"
+   ],
+   "correctIndex": 0,
+   "why": "ده مكانها."
+  },
+  {
+   "id": "web/6/0/1#q3",
+   "lessonKey": "web/6/0/1",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "site (سطر زيادة)",
+    "site",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/3#q1",
+   "lessonKey": "web/6/0/3",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "[slug] في اسم المجلد معناها إيه؟",
+   "options": [
+    "segment ديناميكي بيمسك قيمة من الـ URL",
+    "مجلد مخفي",
+    "ملف ثابت",
+    "route للـ API"
+   ],
+   "correctIndex": 0,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/6/0/3#q2",
+   "lessonKey": "web/6/0/3",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ params في Next 16 بتيجي إزاي؟",
+   "options": [
+    "Promise لازم تستناها بـ await",
+    "object جاهز",
+    "string",
+    "function"
+   ],
+   "correctIndex": 0,
+   "why": "ده شكلها."
+  },
+  {
+   "id": "web/6/0/3#q3",
+   "lessonKey": "web/6/0/3",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "post hello (سطر زيادة)",
+    "post hello",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/4#q1",
+   "lessonKey": "web/6/0/4",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "إيه اللي ينفع يتبعت كـ prop من server لـ client؟",
+   "options": [
+    "قيم قابلة للتسلسل زي النصوص",
+    "أي دالة",
+    "اتصال قاعدة بيانات",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 0,
+   "why": "ده الشرط."
+  },
+  {
+   "id": "web/6/0/4#q2",
+   "lessonKey": "web/6/0/4",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ client component ليه HTML أولي من السيرفر؟",
+   "options": [
+    "أيوه، عشان الصفحة ترجع كاملة",
+    "لأ",
+    "بس مع useEffect",
+    "بعد hydration بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيحصل."
+  },
+  {
+   "id": "web/6/0/4#q3",
+   "lessonKey": "web/6/0/4",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "server says hi (سطر زيادة)",
+    "server says hi",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/10#q1",
+   "lessonKey": "web/6/0/10",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ usePathname بيرجّع إيه؟",
+   "options": [
+    "المسار الحالي",
+    "الـ query string",
+    "اسم الملف",
+    "الـ host"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيرجّعه."
+  },
+  {
+   "id": "web/6/0/10#q2",
+   "lessonKey": "web/6/0/10",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ usePathname بيتستخدم فين؟",
+   "options": [
+    "جوه client component",
+    "جوه layout بس",
+    "جوه route handler",
+    "في next.config"
+   ],
+   "correctIndex": 0,
+   "why": "ده مكانه."
+  },
+  {
+   "id": "web/6/0/10#q3",
+   "lessonKey": "web/6/0/10",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "/about (سطر زيادة)",
+    "/about",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/15#q1",
+   "lessonKey": "web/6/0/15",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "ملف الصفحة في Next بيتكتب بأي امتداد عشان TypeScript؟",
+   "options": [
+    "tsx",
+    "js",
+    "mjs",
+    "ts بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده الامتداد."
+  },
+  {
+   "id": "web/6/0/15#q2",
+   "lessonKey": "web/6/0/15",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "إيه فايدة تعريف types للبيانات؟",
+   "options": [
+    "بيمنع أخطاء وقت البناء",
+    "بيسرّع الصفحة",
+    "بيغيّر الـ route",
+    "بيشيل الـ HTML"
+   ],
+   "correctIndex": 0,
+   "why": "ده دورها."
+  },
+  {
+   "id": "web/6/0/15#q3",
+   "lessonKey": "web/6/0/15",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "1 done (سطر زيادة)",
+    "1 done",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/2#q1",
+   "lessonKey": "web/6/0/2",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ Link بيرندر إيه في الـ HTML؟",
+   "options": [
+    "<a> حقيقي",
+    "<div>",
+    "مفيش عنصر",
+    "<button>"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيرندره."
+  },
+  {
+   "id": "web/6/0/2#q2",
+   "lessonKey": "web/6/0/2",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "إيه فايدة إنه <a> حقيقي؟",
+   "options": [
+    "الصفحة بتشتغل قبل ما الـ JS يتحمّل",
+    "بيسرّع الـ build",
+    "بيشيل الـ CSS",
+    "بيغيّر الـ route"
+   ],
+   "correctIndex": 0,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/6/0/2#q3",
+   "lessonKey": "web/6/0/2",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "About (سطر زيادة)",
+    "About",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/6#q1",
+   "lessonKey": "web/6/0/6",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ notFound() بترجّع أنهي كود حالة؟",
+   "options": [
+    "404",
+    "200",
+    "500",
+    "307"
+   ],
+   "correctIndex": 0,
+   "why": "ده كودها."
+  },
+  {
+   "id": "web/6/0/6#q2",
+   "lessonKey": "web/6/0/6",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "ملف error.tsx لازم يكون إيه؟",
+   "options": [
+    "client component",
+    "route handler",
+    "server component بس",
+    "ملف CSS"
+   ],
+   "correctIndex": 0,
+   "why": "ده شرطه."
+  },
+  {
+   "id": "web/6/0/6#q3",
+   "lessonKey": "web/6/0/6",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "404 (سطر زيادة)",
+    "404",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/7#q1",
+   "lessonKey": "web/6/0/7",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "إيه اسم الملف اللي بيعرّف route handler؟",
+   "options": [
+    "route.ts",
+    "page.ts",
+    "api.ts",
+    "handler.ts"
+   ],
+   "correctIndex": 0,
+   "why": "ده اسمه."
+  },
+  {
+   "id": "web/6/0/7#q2",
+   "lessonKey": "web/6/0/7",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ route handler بيرجّع إيه؟",
+   "options": [
+    "Response",
+    "JSX",
+    "string بس",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيرجّعه."
+  },
+  {
+   "id": "web/6/0/7#q3",
+   "lessonKey": "web/6/0/7",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "on (سطر زيادة)",
+    "on",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/9#q1",
+   "lessonKey": "web/6/0/9",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "permanent: false بترجّع أنهي كود؟",
+   "options": [
+    "307",
+    "301",
+    "200",
+    "404"
+   ],
+   "correctIndex": 0,
+   "why": "ده كودها."
+  },
+  {
+   "id": "web/6/0/9#q2",
+   "lessonKey": "web/6/0/9",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ redirects بتتنفّذ إمتى؟",
+   "options": [
+    "قبل ما الصفحة تترندر",
+    "بعد الرندر",
+    "في المتصفح بس",
+    "وقت البناء بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده توقيتها."
+  },
+  {
+   "id": "web/6/0/9#q3",
+   "lessonKey": "web/6/0/9",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "307 (سطر زيادة)",
+    "307",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/14#q1",
+   "lessonKey": "web/6/0/14",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ metadata بتتحوّل لإيه؟",
+   "options": [
+    "title و meta tags في الـ head",
+    "ملف JSON",
+    "هيدر بس",
+    "ملف CSS"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيحصل."
+  },
+  {
+   "id": "web/6/0/14#q2",
+   "lessonKey": "web/6/0/14",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ metadata بتتولد فين؟",
+   "options": [
+    "على السيرفر وقت الطلب",
+    "في المتصفح بعد التحميل",
+    "وقت الـ build بس",
+    "في next.config"
+   ],
+   "correctIndex": 0,
+   "why": "ده مكانها."
+  },
+  {
+   "id": "web/6/0/14#q3",
+   "lessonKey": "web/6/0/14",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "Lesson title (سطر زيادة)",
+    "Lesson title",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/8#q1",
+   "lessonKey": "web/6/0/8",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ proxy بيتنفّذ إمتى؟",
+   "options": [
+    "قبل الـ route",
+    "بعد الرندر",
+    "في المتصفح بس",
+    "وقت البناء"
+   ],
+   "correctIndex": 0,
+   "why": "ده توقيته."
+  },
+  {
+   "id": "web/6/0/8#q2",
+   "lessonKey": "web/6/0/8",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ NextResponse.next() بتعمل إيه؟",
+   "options": [
+    "بتكمّل الطلب للـ route",
+    "بترجّع 404",
+    "بتوقف الطلب",
+    "بتحوّل المسار"
+   ],
+   "correctIndex": 0,
+   "why": "ده عملها."
+  },
+  {
+   "id": "web/6/0/8#q3",
+   "lessonKey": "web/6/0/8",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "on (سطر زيادة)",
+    "on",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  },
+  {
+   "id": "web/6/0/11#q1",
+   "lessonKey": "web/6/0/11",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "ليه الـ CSS Modules بتعمل hash للأسماء؟",
+   "options": [
+    "عشان الـ classes ماتتعارضش",
+    "عشان الملف يبقى أصغر",
+    "عشان الـ JS يقراها",
+    "عشان الـ SEO"
+   ],
+   "correctIndex": 0,
+   "why": "ده السبب."
+  },
+  {
+   "id": "web/6/0/11#q2",
+   "lessonKey": "web/6/0/11",
+   "phaseKey": "web/6",
+   "kind": "concept",
+   "prompt": "الـ CSS المستورد في الـ layout بيتطبّق على إيه؟",
+   "options": [
+    "كل الصفحات",
+    "صفحة واحدة",
+    "الـ API بس",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 0,
+   "why": "ده نطاقه."
+  },
+  {
+   "id": "web/6/0/11#q3",
+   "lessonKey": "web/6/0/11",
+   "phaseKey": "web/6",
+   "kind": "output",
+   "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+   "options": [
+    "css ok (سطر زيادة)",
+    "css ok",
+    "خطأ في الـ console",
+    null
+   ],
+   "correctIndex": 1,
+   "why": "ده اللي الصفحة بترجّعه فعلاً."
+  }
+ ],
+ "held": [
+  {
+   "key": "web/1/0/5",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/1/0/17",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/3/0/0",
+   "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
+  },
+  {
+   "key": "web/3/0/17",
+   "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
+  },
+  {
+   "key": "web/3/0/18",
+   "reason": "Type-only: the topic is about the compiler, and the runner has no tsc leg"
+  },
+  {
+   "key": "web/4/0/15",
+   "reason": "Browser-extension or devtool: not a code example that can run in the runner"
+  },
+  {
+   "key": "web/9/0/2",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/9/0/12",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/10/0/4",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/10/0/5",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/10/0/8",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "web/11/0/6",
+   "reason": "Browser-extension or devtool: not a code example that can run in the runner"
+  },
+  {
+   "key": "web/12/0/14",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "ui-design/1/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/3",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "ui-design/1/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/1/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/3",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/2/0/6",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/3/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/3/0/5",
+   "reason": "Course overview page: a syllabus topic, no single executable example"
+  },
+  {
+   "key": "ui-design/3/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/3/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/0",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/1",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/2",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/4",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/5",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/8",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/9",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/10",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/4/0/11",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/3",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/8",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/9",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/5/0/11",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/5/0/12",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/6/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/6/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/6/0/6",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/6/0/7",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/7/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/3",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/6",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/7/0/7",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/8/0/0",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/1",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/2",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/8/0/4",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/8/0/5",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/9/0/7",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/9/0/8",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/10/0/0",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/1",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/2",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/5",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/10/0/6",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/11/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/11/0/4",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "ui-design/12/0/0",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/12/0/1",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/12/0/2",
+   "reason": "Guideline or research theory: no measurable output, nothing to execute"
+  },
+  {
+   "key": "ui-design/12/0/3",
+   "reason": "Figma/tool UI: the work happens inside a design tool, there is no runnable artefact to capture"
+  },
+  {
+   "key": "web/6/0/5",
+   "reason": "The loading.tsx fallback never appears in the served HTML: with a 300ms and a 4000ms await in the page, the runner fetch found no #fallback element, so the convention cannot be verified from one response."
+  },
+  {
+   "key": "web/6/0/12",
+   "reason": "next/image optimisation is served by /_next/image from a real image file; nextFiles carries text only, so no image can be shipped and the optimiser response cannot be read."
+  },
+  {
+   "key": "web/6/0/13",
+   "reason": "next/font needs a font file (next/font/local) or network access at build (next/font/google); neither is available to a text-only nextFiles lesson."
   }
  ]
 }
