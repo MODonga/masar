@@ -15831,7 +15831,7 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
+   "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
    "id | day        | plus_week\n---+------------+---------------------\n 1 | 2026-01-10 | 2026-01-17 10:00:00\n 2 | 2026-01-12 | 2026-01-19 09:00:00",
    "id | day        | plus_week\n---+------------+-----------\n 1 | 2026-01-10 | 2026-01-17\n 2 | 2026-01-12 | 2026-01-19",
    "id | day | plus_week\n---+-----+-----------\n 1 |   7 |        10"
@@ -26901,7 +26901,7 @@
   "kind": "output",
   "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
   "options": [
-   "CN = masar.local | (2048 bit)",
+   "CN=masar.local\n1",
    "CN = masar.local | (4096 bit)",
    "CN=masar.local | (2048 bit)",
    "masar.local | (2048 bit)"
@@ -30915,6 +30915,141 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "lessonKey": "game-dev/1/0/10",
+  "kind": "concept",
+  "prompt": "إيه فايدة الدالة الصغيرة؟",
+  "options": [
+   "بتجمع قاعدة واحدة",
+   "بتقلل الملفات",
+   "بتسرع البناء",
+   "بتلغي الأخطاء"
+  ],
+  "correctIndex": 0,
+  "why": "قاعدة واحدة لكل دالة.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/10#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع الاستثناء في الحالة الحدية؟",
+  "options": [
+   "إرجاع قيمة بدل الرمي",
+   "تعليق",
+   "زيادة الأسطر",
+   "اسم أطول"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة بتترجع بقيمة.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/10#q2"
+ },
+ {
+  "id": "game-dev/1/0/10#q3",
+  "lessonKey": "game-dev/1/0/10",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\n0\n2",
+   "3\n0\n3",
+   "5\n-2\n2",
+   "3\n-2\n3"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "game-dev/1/0/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لما int يتجاوز حده؟",
+  "options": [
+   "بيلف للحد الأدنى",
+   "بيمسك استثناء",
+   "بيتحول double",
+   "بيقف البرنامج"
+  ],
+  "correctIndex": 0,
+  "why": "اللف بدون خطأ.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/11#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/11",
+  "kind": "concept",
+  "prompt": "ليه المقارنة العشرية ممكن تفشل؟",
+  "options": [
+   "التخزين تقريبي",
+   "الحروف الكبيرة",
+   "نوع bool",
+   "الطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "الأرقام العشرية بتتخزن تقريباً فالمقارنة بتفشل.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/11#q2"
+ },
+ {
+  "id": "game-dev/1/0/11#q3",
+  "lessonKey": "game-dev/1/0/11",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2147483647\n2147483647\n0.3\nTrue",
+   "2147483648\n-2147483648\n0.30000000000000004\nFalse",
+   "2147483647\n-2147483648\n0.30000000000000004\nFalse",
+   "2147483647\n-2147483648\n0.3\nFalse"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "game-dev/1/0/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحدث كل إطار؟",
+  "options": [
+   "الحالة بمقدار الزمن",
+   "الملف",
+   "الشاشة فقط",
+   "اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "التحديث تدريجي.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/12#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد مقدار الحركة؟",
+  "options": [
+   "السرعة في الزمن",
+   "عدد الأسطر",
+   "اسم المتغير",
+   "عدد الإطارات"
+  ],
+  "correctIndex": 0,
+  "why": "المقدار بيتحسب من السرعة مضروبة في الزمن.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/12#q2"
+ },
+ {
+  "id": "game-dev/1/0/12#q3",
+  "lessonKey": "game-dev/1/0/12",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "frame 0: x=1\nframe 1: x=2\nframe 2: x=3",
+   "frame 0: x=2\nframe 1: x=4\nframe 2: x=6",
+   "frame 1: x=0.5\nframe 2: x=1\nframe 3: x=1.5",
+   "frame 0: x=0.5\nframe 1: x=1\nframe 2: x=1.5"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/1/0/2",
   "kind": "concept",
   "prompt": "إيه اللي لازم ينتهي بيه كل فرع في switch؟",
@@ -31050,6 +31185,546 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "lessonKey": "game-dev/1/0/5",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين المصفوفة و القائمة؟",
+  "options": [
+   "المصفوفة حجمها ثابت و القائمة بتكبر",
+   "القائمة أسرع دايماً",
+   "المصفوفة بتحتاج using",
+   "القائمة للقراءة بس"
+  ],
+  "correctIndex": 0,
+  "why": "المصفوفة حجمها ثابت و القائمة بتكبر بالعناصر.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/5#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/5",
+  "kind": "concept",
+  "prompt": "إزاي بنعرف عدد عناصر القائمة؟",
+  "options": [
+   "Count",
+   "Length",
+   "Size",
+   "Total"
+  ],
+  "correctIndex": 0,
+  "why": "عدد عناصر القائمة بيتقري بخاصية Count.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/5#q2"
+ },
+ {
+  "id": "game-dev/1/0/5#q3",
+  "lessonKey": "game-dev/1/0/5",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\n2\n60",
+   "3\n3\n55",
+   "3\n2\n55",
+   "3\n3\n65"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "game-dev/1/0/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله $ قبل النص؟",
+  "options": [
+   "بيدخل المتغيرات جوه النص",
+   "بيحول النص لرقم",
+   "بيقص النص",
+   "بيغير حالة الحروف"
+  ],
+  "correctIndex": 0,
+  "why": "علامة $ بتدخل قيم المتغيرات جوه النص.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/6#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بترجعه Length؟",
+  "options": [
+   "عدد الحروف",
+   "عدد الكلمات",
+   "عدد الأسطر",
+   "حجم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "Length بترجع عدد الحروف في النص.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/6#q2"
+ },
+ {
+  "id": "game-dev/1/0/6#q3",
+  "lessonKey": "game-dev/1/0/6",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Mona: 42\n87%\n7\nx,y",
+   "Mona: 42\n87%\n8\nx,y",
+   "Ali: 42\n87%\n7\nx,y",
+   "Mona: 42\n87\n8\nx,y"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "game-dev/1/0/7",
+  "kind": "concept",
+  "prompt": "إيه شكل المدخل من لوحة المفاتيح؟",
+  "options": [
+   "نص لازم يتحول",
+   "رقم جاهز",
+   "مصفوفة",
+   "ملف"
+  ],
+  "correctIndex": 0,
+  "why": "المدخل من الكونسول بيوصل كنص مهما كان شكله.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/7#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بترجعه TryParse عند الفشل؟",
+  "options": [
+   "False و القيمة صفر",
+   "استثناء",
+   "True و القيمة صفر",
+   "null"
+  ],
+  "correctIndex": 0,
+  "why": "بدون استثناء.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/7#q2"
+ },
+ {
+  "id": "game-dev/1/0/7#q3",
+  "lessonKey": "game-dev/1/0/7",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "42\n12x30\nFalse\n0",
+   "42\n12x30\nFalse\n-1",
+   "42\n12x30\nTrue\n0",
+   "57\n12x30\nFalse\n0"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "game-dev/1/0/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للفهرس بره الحدود؟",
+  "options": [
+   "استثناء IndexOutOfRangeException",
+   "بيرجع صفر",
+   "بيتجاهل",
+   "بيقص للحد الأخير"
+  ],
+  "correctIndex": 0,
+  "why": "الفهرس بيتفحص قبل القراءة فبيرمي استثناء.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/8#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيساعدك تلاقي الخطأ؟",
+  "options": [
+   "اسم نوع الاستثناء",
+   "حجم الملف",
+   "اسم المطور",
+   "لغة الكود"
+  ],
+  "correctIndex": 0,
+  "why": "النوع بيوجه البحث.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/8#q2"
+ },
+ {
+  "id": "game-dev/1/0/8#q3",
+  "lessonKey": "game-dev/1/0/8",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "IndexOutOfRangeException\n5",
+   "System.IndexOutOfRangeException\n3",
+   "IndexOutOfRangeException\n3",
+   "IndexOutOfRangeException\n2"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "game-dev/1/0/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يشرحه التعليق؟",
+  "options": [
+   "السبب مش السطر",
+   "كل سطر",
+   "الألوان",
+   "الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "السبب بيفضل مفيد.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/9#q1"
+ },
+ {
+  "lessonKey": "game-dev/1/0/9",
+  "kind": "concept",
+  "prompt": "إزاي بنكتب أسماء الأنواع؟",
+  "options": [
+   "بحرف كبير في الأول",
+   "بحروف صغيرة",
+   "بأرقام",
+   "بشرطة"
+  ],
+  "correctIndex": 0,
+  "why": "أسماء الأنواع بتبدأ بحرف كبير في C#.",
+  "phaseKey": "game-dev/1",
+  "id": "game-dev/1/0/9#q2"
+ },
+ {
+  "id": "game-dev/1/0/9#q3",
+  "lessonKey": "game-dev/1/0/9",
+  "phaseKey": "game-dev/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "4\n3\n2",
+   "4\n2\n1",
+   "4\n2\n2",
+   "2\n4\n2"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة فصل البيانات عن السلوك؟",
+  "options": [
+   "نفس السلوك يخدم بيانات مختلفة",
+   "زيادة حجم الكود",
+   "إخفاء البيانات",
+   "إلغاء الأنواع"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيرفع إعادة الاستخدام.",
+  "lessonKey": "game-dev/10/0/0",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي السلوك بياخد البيانات؟",
+  "options": [
+   "كمدخل للدالة",
+   "كملف خارجي",
+   "كتعليق",
+   "باسم الكلاس"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات بتمر كباراميتر.",
+  "lessonKey": "game-dev/10/0/0",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/0#q2"
+ },
+ {
+  "id": "game-dev/10/0/0#q3",
+  "lessonKey": "game-dev/10/0/0",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "9\n30",
+   "8\n30",
+   "6\n30",
+   "8\n15"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه الوصول لعنصر struct في قائمة؟",
+  "options": [
+   "نسخة من القيمة",
+   "مرجع للعنصر",
+   "قيمة فاضية",
+   "خطأ وقت التشغيل"
+  ],
+  "correctIndex": 0,
+  "why": "الـ struct بيتنسخ بالوصول.",
+  "lessonKey": "game-dev/10/0/12",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي نثبت التعديل في القائمة؟",
+  "options": [
+   "نكتب النسخة مكان العنصر",
+   "بالطباعة",
+   "بالتعليق",
+   "باسم الكلاس"
+  ],
+  "correctIndex": 0,
+  "why": "الكتابة بترجع القيمة للعنصر.",
+  "lessonKey": "game-dev/10/0/12",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/12#q2"
+ },
+ {
+  "id": "game-dev/10/0/12#q3",
+  "lessonKey": "game-dev/10/0/12",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "10\n0\n0",
+   "0\n0\n0",
+   "10\n10\n10",
+   "10\n0\n10"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع نسخة تانية؟",
+  "options": [
+   "constructor خاص",
+   "اسم الكلاس",
+   "الحقل العام",
+   "التعليق"
+  ],
+  "correctIndex": 0,
+  "why": "الإنشاء محصور جوه الكلاس.",
+  "lessonKey": "game-dev/10/0/3",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه تكلفة النسخة العامة؟",
+  "options": [
+   "الاعتماد عليها بيصعّب الاختبار",
+   "بطء الطباعة",
+   "كسر الترجمة",
+   "زيادة الذاكرة"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماد المخفي بيمنع الاستبدال.",
+  "lessonKey": "game-dev/10/0/3",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/3#q2"
+ },
+ {
+  "id": "game-dev/10/0/3#q3",
+  "lessonKey": "game-dev/10/0/3",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "True\n4",
+   "True\n3",
+   "True\n1",
+   "False\n3"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه علاقة المُصدر بالمستمعين؟",
+  "options": [
+   "مش محتاج يعرفهم",
+   "لازم يعرف أسماءهم",
+   "لازم يناديهم بالاسم",
+   "مش بيبعت حدث"
+  ],
+  "correctIndex": 0,
+  "why": "التسجيل هو الوسيط.",
+  "lessonKey": "game-dev/10/0/5",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لحدث مفيش له مستمعين؟",
+  "options": [
+   "مفيش حاجة بتتنفذ",
+   "البرنامج بيقف",
+   "بيطبع خطأ",
+   "بيتحول لاستثناء"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص بيرجع بدون تنفيذ.",
+  "lessonKey": "game-dev/10/0/5",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/5#q2"
+ },
+ {
+  "id": "game-dev/10/0/5#q3",
+  "lessonKey": "game-dev/10/0/5",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "hp-6\nfx-5\n2",
+   "hp-5\nfx-5\n1",
+   "hp-5\n2",
+   "hp-5\nfx-5\n2"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتخزن في المكدس؟",
+  "options": [
+   "الأوامر المنفذة",
+   "النصوص",
+   "الألوان",
+   "الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "كل أمر بيتحفظ عشان التراجع.",
+  "lessonKey": "game-dev/10/0/6",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي التراجع بيشتغل؟",
+  "options": [
+   "بينفذ العملية العكسية",
+   "بيعيد التنفيذ",
+   "بيمسح المكدس",
+   "بيوقف البرنامج"
+  ],
+  "correctIndex": 0,
+  "why": "كل أمر بيعرف يرجّع نفسه.",
+  "lessonKey": "game-dev/10/0/6",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/6#q2"
+ },
+ {
+  "id": "game-dev/10/0/6#q3",
+  "lessonKey": "game-dev/10/0/6",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "8\n3",
+   "7\n3",
+   "7\n4",
+   "3\n7"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "مين بيعرف الحالة اللي بعدها؟",
+  "options": [
+   "الحالة الحالية",
+   "المستخدم",
+   "الملف",
+   "الطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "كل حالة بتحدد الانتقال.",
+  "lessonKey": "game-dev/10/0/7",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر الحالة اللي بترجع نفسها؟",
+  "options": [
+   "النظام بيثبت",
+   "حلقة لا نهائية",
+   "خطأ ترجمة",
+   "يتحول لحالة أولى"
+  ],
+  "correctIndex": 0,
+  "why": "الرجوع الذاتي بيقفل المسار.",
+  "lessonKey": "game-dev/10/0/7",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/7#q2"
+ },
+ {
+  "id": "game-dev/10/0/7#q3",
+  "lessonKey": "game-dev/10/0/7",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "xplay\nover\nover",
+   "play\nover\nmenu",
+   "play\nover\nover",
+   "menu\nplay\nover"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه وظيفة المصنع؟",
+  "options": [
+   "يجمع منطق الإنشاء",
+   "يطبع النتيجة",
+   "يحفظ الملف",
+   "يقرأ المدخل"
+  ],
+  "correctIndex": 0,
+  "why": "النداء مش محتاج التفاصيل.",
+  "lessonKey": "game-dev/10/0/8",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الحالة الافتراضية؟",
+  "options": [
+   "تغطي نوع مش معروف",
+   "تسرع الحلقة",
+   "تقلل الذاكرة",
+   "تلغي العداد"
+  ],
+  "correctIndex": 0,
+  "why": "النظام بيكمل بدل ما يقف.",
+  "lessonKey": "game-dev/10/0/8",
+  "phaseKey": "game-dev/10",
+  "id": "game-dev/10/0/8#q2"
+ },
+ {
+  "id": "game-dev/10/0/8#q3",
+  "lessonKey": "game-dev/10/0/8",
+  "phaseKey": "game-dev/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "20 40 100\n3",
+   "10 40 100\n3",
+   "10 40 100\n1",
+   "10 40 50\n3"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/2/0/0",
   "kind": "concept",
   "prompt": "إيه الفرق بين vector و scalar؟",
@@ -31090,6 +31765,51 @@
    "<3, 6>\n<8, 12>",
    "<4, 6>\n<8, 6>",
    "<4, 6>\n<8, 12>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنجمع متجهين؟",
+  "options": [
+   "محور بمحور",
+   "بضرب الأطوال",
+   "بطرح الزوايا",
+   "بجمع الطولين"
+  ],
+  "correctIndex": 0,
+  "why": "كل محور لوحده.",
+  "lessonKey": "game-dev/2/0/1",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/1#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر ضرب المتجه في رقم موجب؟",
+  "options": [
+   "بيطول من غير ما يغير الاتجاه",
+   "بيقلب الاتجاه",
+   "بيتحول لنقطة",
+   "بيصغر دايماً"
+  ],
+  "correctIndex": 0,
+  "why": "الاتجاه ثابت.",
+  "lessonKey": "game-dev/2/0/1",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/1#q2"
+ },
+ {
+  "id": "game-dev/2/0/1#q3",
+  "lessonKey": "game-dev/2/0/1",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "4.5,1\n1,-2",
+   "3.5,1\n0.5,-1",
+   "2.5,2\n1,-2",
+   "3.5,1\n1,-2"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -31140,6 +31860,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "ليه بنستخدم بذرة ثابتة؟",
+  "options": [
+   "عشان النتيجة تتكرر",
+   "عشان أسرع",
+   "عشان أأمن",
+   "عشان الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "قابلية التكرار.",
+  "lessonKey": "game-dev/2/0/11",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد نطاق الرقم؟",
+  "options": [
+   "باقي القسمة",
+   "طول الكود",
+   "عدد الأسطر",
+   "اسم المتغير"
+  ],
+  "correctIndex": 0,
+  "why": "الباقي هو النطاق.",
+  "lessonKey": "game-dev/2/0/11",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/11#q2"
+ },
+ {
+  "id": "game-dev/2/0/11#q3",
+  "lessonKey": "game-dev/2/0/11",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "True\nTrue\nFalse",
+   "True\nTrue\nTrue",
+   "True\nFalse\nTrue",
+   "False\nTrue\nTrue"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بيتحدث الموضع كل إطار؟",
+  "options": [
+   "السرعة في الزمن",
+   "عدد الأسطر",
+   "اسم المتغير",
+   "لون الشاشة"
+  ],
+  "correctIndex": 0,
+  "why": "الزمن عامل.",
+  "lessonKey": "game-dev/2/0/12",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنستخدم زمن الإطار؟",
+  "options": [
+   "عشان الحركة مستقلة عن سرعة الجهاز",
+   "عشان الحجم",
+   "عشان اللغة",
+   "عشان التقرير"
+  ],
+  "correctIndex": 0,
+  "why": "الزمن بيعادل الفروق.",
+  "lessonKey": "game-dev/2/0/12",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/12#q2"
+ },
+ {
+  "id": "game-dev/2/0/12#q3",
+  "lessonKey": "game-dev/2/0/12",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1: 1,-0.5\n1: 2,-1\n2: 3,-1.5",
+   "0: 2,-1\n1: 4,-2\n2: 6,-3",
+   "0: 1,-0.5\n1: 2,-1\n2: 3,-1.5",
+   "0: 4,-2\n1: 8,-4\n2: 12,-6"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/2/0/2",
   "kind": "concept",
   "prompt": "إيه نوع ناتج dot product؟",
@@ -31182,6 +31992,186 @@
    "0\n180"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنحسب طول المتجه؟",
+  "options": [
+   "جذر مجموع المربعات",
+   "مجموع المحورين",
+   "الفرق بينهم",
+   "ضرب المحورين"
+  ],
+  "correctIndex": 0,
+  "why": "نظرية فيثاغورس.",
+  "lessonKey": "game-dev/2/0/3",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه طول المتجه المطبع؟",
+  "options": [
+   "واحد",
+   "صفر",
+   "يساوي الطول الأصلي",
+   "حسب الاتجاه"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف التطبيع.",
+  "lessonKey": "game-dev/2/0/3",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/3#q2"
+ },
+ {
+  "id": "game-dev/2/0/3#q3",
+  "lessonKey": "game-dev/2/0/3",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "6\n0.6,0.8\n1",
+   "5\n0.6,0.8\n5",
+   "5\n0.6,0.8\n1",
+   "3\n0.6,0.8\n1"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه وحدة الزاوية في دوال الرياضة؟",
+  "options": [
+   "الراديان",
+   "الدرجة",
+   "النسبة المئوية",
+   "البكسل"
+  ],
+  "correctIndex": 0,
+  "why": "الدوال بتاخد راديان.",
+  "lessonKey": "game-dev/2/0/4",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحفظ عند الدوران حول الأصل؟",
+  "options": [
+   "طول المتجه",
+   "إشارة المحور",
+   "وحدة الزمن",
+   "اسم المتغير"
+  ],
+  "correctIndex": 0,
+  "why": "الدوران مش بيطول.",
+  "lessonKey": "game-dev/2/0/4",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/4#q2"
+ },
+ {
+  "id": "game-dev/2/0/4#q3",
+  "lessonKey": "game-dev/2/0/4",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1,1\n1",
+   "0,1\n1",
+   "1,0\n1",
+   "0,1\n0"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه إحداثي y بيتقلب في الشاشة؟",
+  "options": [
+   "الشاشة بتبدأ من فوق",
+   "الشاشة أصغر",
+   "الماوس أسرع",
+   "اللون مختلف"
+  ],
+  "correctIndex": 0,
+  "why": "أصل الشاشة أعلى الشمال.",
+  "lessonKey": "game-dev/2/0/5",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيفضل زي ما هو عند التحويل؟",
+  "options": [
+   "الإحداثي الأفقي",
+   "الإحداثي الرأسي",
+   "الاتنين",
+   "لا شيء"
+  ],
+  "correctIndex": 0,
+  "why": "القلب على y بس.",
+  "lessonKey": "game-dev/2/0/5",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/5#q2"
+ },
+ {
+  "id": "game-dev/2/0/5#q3",
+  "lessonKey": "game-dev/2/0/5",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "20,95\n100",
+   "10,80\n100",
+   "10,95\n95",
+   "10,95\n100"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "كام درجة تساوي باي راديان؟",
+  "options": [
+   "180",
+   "90",
+   "360",
+   "100"
+  ],
+  "correctIndex": 0,
+  "why": "نص الدورة.",
+  "lessonKey": "game-dev/2/0/6",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنحول من درجة لراديان؟",
+  "options": [
+   "نضرب في باي و نقسم على 180",
+   "نقسم على باي",
+   "نضرب في 180",
+   "نجمع باي"
+  ],
+  "correctIndex": 0,
+  "why": "التحويل القياسي.",
+  "lessonKey": "game-dev/2/0/6",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/6#q2"
+ },
+ {
+  "id": "game-dev/2/0/6#q3",
+  "lessonKey": "game-dev/2/0/6",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "4.1416\n180\n3.14",
+   "3.1416\n90\n3.14",
+   "1.5708\n180\n3.14",
+   "3.1416\n180\n3.14"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -31275,6 +32265,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه تقريب 2.5 افتراضياً؟",
+  "options": [
+   "2",
+   "3",
+   "2.5",
+   "1"
+  ],
+  "correctIndex": 0,
+  "why": "النصف الزوجي.",
+  "lessonKey": "game-dev/2/0/9",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بنستخدم AwayFromZero؟",
+  "options": [
+   "لما محتاجين النصف يطلع لفوق",
+   "لما محتاجين رقم صحيح",
+   "لما الرقم سالب",
+   "لما النص طويل"
+  ],
+  "correctIndex": 0,
+  "why": "اختيار صريح.",
+  "lessonKey": "game-dev/2/0/9",
+  "phaseKey": "game-dev/2",
+  "id": "game-dev/2/0/9#q2"
+ },
+ {
+  "id": "game-dev/2/0/9#q3",
+  "lessonKey": "game-dev/2/0/9",
+  "phaseKey": "game-dev/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\n4\n3\n1",
+   "2\n4\n2\n1",
+   "2\n4\n3\n1.01",
+   "2\n4\n3\n1"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه ترتيب التحديث الصح؟",
+  "options": [
+   "السرعة بعدين الموضع",
+   "الموضع بعدين السرعة",
+   "الاتنين في نفس اللحظة",
+   "التسارع الأول بس"
+  ],
+  "correctIndex": 0,
+  "why": "كل خطوة بتستخدم اللي قبلها.",
+  "lessonKey": "game-dev/3/0/0",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر التسارع على السرعة؟",
+  "options": [
+   "بيغيرها بمقدار الزمن",
+   "بيغير الموضع بس",
+   "مالوش أثر",
+   "بيقللها دايماً"
+  ],
+  "correctIndex": 0,
+  "why": "التسارع تغير في السرعة.",
+  "lessonKey": "game-dev/3/0/0",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/0#q2"
+ },
+ {
+  "id": "game-dev/3/0/0#q3",
+  "lessonKey": "game-dev/3/0/0",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1: v=4 x=2\n1: v=6 x=5\n2: v=8 x=9",
+   "0: v=4 x=2\n1: v=6 x=5\n2: v=8 x=9",
+   "0: v=2 x=1\n1: v=2 x=2\n2: v=2 x=3",
+   "0: v=4 x=1\n1: v=6 x=3\n2: v=8 x=6"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/3/0/1",
   "kind": "concept",
   "prompt": "ليه بنضرب السرعة في dt؟",
@@ -31317,6 +32397,141 @@
    "6\n3"
   ],
   "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الجسم بينام؟",
+  "options": [
+   "لما سرعته تقل عن حد",
+   "لما يتصادم",
+   "لما يتحرك",
+   "لما يتغير لونه"
+  ],
+  "correctIndex": 0,
+  "why": "الحد بيمنع الحساب الزايد.",
+  "lessonKey": "game-dev/3/0/10",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة السكون؟",
+  "options": [
+   "توفير الحساب",
+   "زيادة السرعة",
+   "تقليل الحجم",
+   "تغيير اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "الأجسام الساكنة مش بتتحسب.",
+  "lessonKey": "game-dev/3/0/10",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/10#q2"
+ },
+ {
+  "id": "game-dev/3/0/10#q3",
+  "lessonKey": "game-dev/3/0/10",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "4\nTrue\n0.006",
+   "0\nFalse\n0.05",
+   "3\nFalse\n0.006",
+   "3\nTrue\n0.006"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي التحويل صح؟",
+  "options": [
+   "معامل ثابت واحد",
+   "الضرب في مية دايماً",
+   "الطرح",
+   "التقريب"
+  ],
+  "correctIndex": 0,
+  "why": "الخلط بيكسر المعادلات.",
+  "lessonKey": "game-dev/3/0/11",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنرجع للوحدة الأصلية؟",
+  "options": [
+   "بالقسمة على المعامل",
+   "بالضرب في المعامل",
+   "بالجمع",
+   "بالتقريب"
+  ],
+  "correctIndex": 0,
+  "why": "العملية العكسية.",
+  "lessonKey": "game-dev/3/0/11",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/11#q2"
+ },
+ {
+  "id": "game-dev/3/0/11#q3",
+  "lessonKey": "game-dev/3/0/11",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\n150\n200",
+   "4\n150\n300",
+   "3\n200\n200",
+   "3\n150\n300"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنتأكد إن الخطوة صح؟",
+  "options": [
+   "نقارنها برقم متوقع",
+   "نشوف لون الشاشة",
+   "نقيس حجم الملف",
+   "نغير اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "المقارنة بهامش.",
+  "lessonKey": "game-dev/3/0/12",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر خطوة كبيرة؟",
+  "options": [
+   "حركة بتقفز بين الإطارات",
+   "حركة أبطأ",
+   "مفيش أثر",
+   "التصادم بيتجاهل"
+  ],
+  "correctIndex": 0,
+  "why": "الخطوة الكبيرة بتكسر الاستمرارية.",
+  "lessonKey": "game-dev/3/0/12",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/12#q2"
+ },
+ {
+  "id": "game-dev/3/0/12#q3",
+  "lessonKey": "game-dev/3/0/12",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\nTrue\nTrue",
+   "1\nTrue\nFalse",
+   "0.017\nTrue\nTrue",
+   "2\nTrue\nTrue"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -31410,6 +32625,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إمتى الدايرتين بيتصادموا؟",
+  "options": [
+   "لما المسافة تساوي أو تقل عن مجموع الأنصاف",
+   "لما المراكز تتطابق بس",
+   "لما المسافة تساوي صفر",
+   "لما الأنصاف تتساوى"
+  ],
+  "correctIndex": 0,
+  "why": "مجموع الأنصاف هو الحد.",
+  "lessonKey": "game-dev/3/0/4",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحسب الأول؟",
+  "options": [
+   "المسافة بين المركزين",
+   "المساحة",
+   "المحيط",
+   "الزمن"
+  ],
+  "correctIndex": 0,
+  "why": "المسافة أساس المقارنة.",
+  "lessonKey": "game-dev/3/0/4",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/4#q2"
+ },
+ {
+  "id": "game-dev/3/0/4#q3",
+  "lessonKey": "game-dev/3/0/4",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "True\nFalse\nTrue",
+   "xTrue\nFalse\nTrue",
+   "False\nFalse\nTrue",
+   "True\nTrue\nTrue"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/3/0/5",
   "kind": "concept",
   "prompt": "إيه اللي بيعمله معامل الارتداد؟",
@@ -31452,6 +32712,141 @@
    "-3\n-1.5"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه الفرق بين الطرح الثابت و النسبة؟",
+  "options": [
+   "النسبة بتقل مع الوقت",
+   "الطرح أسرع",
+   "مفيش فرق",
+   "النسبة بتزود السرعة"
+  ],
+  "correctIndex": 0,
+  "why": "التناسب مع القيمة الحالية.",
+  "lessonKey": "game-dev/3/0/6",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للسرعة مع الوقت؟",
+  "options": [
+   "بتقرب من الصفر",
+   "بتزيد",
+   "بتفضل ثابتة",
+   "بتتحول سالب دايماً"
+  ],
+  "correctIndex": 0,
+  "why": "التخميد بيوقفها.",
+  "lessonKey": "game-dev/3/0/6",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/6#q2"
+ },
+ {
+  "id": "game-dev/3/0/6#q3",
+  "lessonKey": "game-dev/3/0/6",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "6\n2.5\n1.25",
+   "5\n2.5\n1.25",
+   "8\n6.4\n5.12",
+   "10\n5\n2.5"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه علاقة التسارع بالكتلة؟",
+  "options": [
+   "عكسية عند ثبات القوة",
+   "طردية",
+   "مفيش علاقة",
+   "مربعة"
+  ],
+  "correctIndex": 0,
+  "why": "a = F / m.",
+  "lessonKey": "game-dev/3/0/7",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو الكتلة زادت؟",
+  "options": [
+   "التسارع بيقل",
+   "التسارع بيزيد",
+   "القوة بتقل",
+   "الزمن بيطول"
+  ],
+  "correctIndex": 0,
+  "why": "الكتلة الأكبر بتقاوم.",
+  "lessonKey": "game-dev/3/0/7",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/7#q2"
+ },
+ {
+  "id": "game-dev/3/0/7#q3",
+  "lessonKey": "game-dev/3/0/7",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "6\n2.5\n10",
+   "10\n2.5\n10",
+   "5\n2.5\n10",
+   "5\n5\n10"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيأثر على الارتفاع؟",
+  "options": [
+   "السرعة الابتدائية و الجاذبية",
+   "اللون",
+   "اسم المتغير",
+   "عدد الأسطر"
+  ],
+  "correctIndex": 0,
+  "why": "الاتنين في المعادلة.",
+  "lessonKey": "game-dev/3/0/8",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى ارتفاع سالب؟",
+  "options": [
+   "الجسم تحت نقطة البداية",
+   "حساب غلط دايماً",
+   "الجاذبية اتلغت",
+   "الزمن وقف"
+  ],
+  "correctIndex": 0,
+  "why": "الإشارة معناها الموضع.",
+  "lessonKey": "game-dev/3/0/8",
+  "phaseKey": "game-dev/3",
+  "id": "game-dev/3/0/8#q2"
+ },
+ {
+  "id": "game-dev/3/0/8#q3",
+  "lessonKey": "game-dev/3/0/8",
+  "phaseKey": "game-dev/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1s h=0\n1s h=5.1\n2s h=0.4",
+   "0s h=0\n1s h=10\n2s h=20",
+   "0s h=0\n1s h=10\n2s h=10.4",
+   "0s h=0\n1s h=5.1\n2s h=0.4"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -31500,6 +32895,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز كائن عن التاني؟",
+  "options": [
+   "حالته الخاصة في حقوله",
+   "نفس الذاكرة",
+   "اسم الكلاس",
+   "عدد الأسطر"
+  ],
+  "correctIndex": 0,
+  "why": "كل كائن بيحمل قيمه.",
+  "lessonKey": "game-dev/4/0/0",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه وظيفة الكلاس؟",
+  "options": [
+   "إنه قالب بيتعمل منه كائنات",
+   "إنه بيشغل البرنامج",
+   "إنه بيطبع النتيجة",
+   "إنه بيحفظ الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الكلاس وصف و الكائن نسخة.",
+  "lessonKey": "game-dev/4/0/0",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/0#q2"
+ },
+ {
+  "id": "game-dev/4/0/0#q3",
+  "lessonKey": "game-dev/4/0/0",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "slime hp=8\norc hp=25\nFalse",
+   "slime hp=7\norc hp=25\nFalse",
+   "slime hp=7\norc hp=22\nFalse",
+   "slime hp=10\norc hp=25\nFalse"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/4/0/1",
   "kind": "concept",
   "prompt": "إيه فايدة الـ property بدل حقل عام؟",
@@ -31540,6 +32980,186 @@
    "100\n100",
    "100\n0",
    "150\n0"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه ميزة النوع العام؟",
+  "options": [
+   "إعادة استخدام نفس الكود لأنواع مختلفة",
+   "زيادة حجم الملف",
+   "إلغاء التحقق",
+   "تحويل كل شيء لنص"
+  ],
+  "correctIndex": 0,
+  "why": "كود واحد لعدة أنواع.",
+  "lessonKey": "game-dev/4/0/10",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بيتحدد النوع الفعلي؟",
+  "options": [
+   "وقت الاستخدام",
+   "وقت تثبيت اللغة",
+   "وقت إغلاق البرنامج",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "الاستخدام بيحدد T.",
+  "lessonKey": "game-dev/4/0/10",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/10#q2"
+ },
+ {
+  "id": "game-dev/4/0/10#q3",
+  "lessonKey": "game-dev/4/0/10",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\npotion",
+   "3\npotion",
+   "2\nsword",
+   "0\npotion"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيستقبل الحدث؟",
+  "options": [
+   "كل المشتركين بالترتيب",
+   "أول مشترك بس",
+   "آخر مشترك بس",
+   "مفيش حد"
+  ],
+  "correctIndex": 0,
+  "why": "الاشتراك بيجمع المستمعين.",
+  "lessonKey": "game-dev/4/0/11",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الحدث في الكلاس؟",
+  "options": [
+   "يفصل المُصدر عن المستمعين",
+   "يخفي الحقول",
+   "يسرع الحلقات",
+   "يطبع تلقائي"
+  ],
+  "correctIndex": 0,
+  "why": "المُصدر مش محتاج يعرفهم.",
+  "lessonKey": "game-dev/4/0/11",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/11#q2"
+ },
+ {
+  "id": "game-dev/4/0/11#q3",
+  "lessonKey": "game-dev/4/0/11",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "200->50\nok\n50->10\nlow",
+   "100->50\nok\n50->10\nok",
+   "100->50\nlow\n50->10\nlow",
+   "100->50\nok\n50->10\nlow"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه وظيفة الـ namespace؟",
+  "options": [
+   "يمنع تشابه الأسماء",
+   "يزود السرعة",
+   "يقلل الذاكرة",
+   "يطبع تلقائي"
+  ],
+  "correctIndex": 0,
+  "why": "الاسم الكامل بيفصل الأنواع.",
+  "lessonKey": "game-dev/4/0/12",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنوصل لنوع في namespace تاني؟",
+  "options": [
+   "بالاسم الكامل أو using",
+   "بالنسخ",
+   "بالطباعة",
+   "بالتعليق"
+  ],
+  "correctIndex": 0,
+  "why": "الاسم الكامل بيحدد المكان.",
+  "lessonKey": "game-dev/4/0/12",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/12#q2"
+ },
+ {
+  "id": "game-dev/4/0/12#q3",
+  "lessonKey": "game-dev/4/0/12",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "12\nTrue",
+   "22\nTrue",
+   "12\nFalse",
+   "0\nTrue"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بيتنفذ الـ constructor؟",
+  "options": [
+   "وقت إنشاء الكائن",
+   "وقت إغلاق البرنامج",
+   "وقت الطباعة",
+   "وقت الترجمة بس"
+  ],
+  "correctIndex": 0,
+  "why": "الإنشاء هو وقت التهيئة.",
+  "lessonKey": "game-dev/4/0/2",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لخاصية مش متعينة؟",
+  "options": [
+   "بتاخد قيمتها الافتراضية",
+   "بتبقى null دايماً",
+   "بتتشال من الكلاس",
+   "بتوقف البرنامج"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة الافتراضية مطبقة.",
+  "lessonKey": "game-dev/4/0/2",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/2#q2"
+ },
+ {
+  "id": "game-dev/4/0/2#q3",
+  "lessonKey": "game-dev/4/0/2",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "mage 90\nrogue 100\n180",
+   "mage 80\nrogue 100\n80",
+   "mage 80\nrogue 100\n180",
+   "mage 80\nrogue 0\n80"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -31635,6 +33255,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه رقم أول اسم في الـ enum؟",
+  "options": [
+   "صفر",
+   "واحد",
+   "حسب الترتيب من واحد",
+   "مفيش رقم"
+  ],
+  "correctIndex": 0,
+  "why": "الترقيم بيبدأ من الصفر.",
+  "lessonKey": "game-dev/4/0/5",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الحالة الافتراضية في الـ switch؟",
+  "options": [
+   "بتغطي أي قيمة مش مذكورة",
+   "بتسرع التنفيذ",
+   "بتلغي الحالات",
+   "بتطبع الناتج"
+  ],
+  "correctIndex": 0,
+  "why": "الشرطة السفلية بتغطي الباقي.",
+  "lessonKey": "game-dev/4/0/5",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/5#q2"
+ },
+ {
+  "id": "game-dev/4/0/5#q3",
+  "lessonKey": "game-dev/4/0/5",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "dash\n0\nother\nwait",
+   "dash\n2\nother\nwait",
+   "dash\n1\nother\nwait",
+   "dash\n0\nDead\nwait"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه الفرق الأساسي بين struct و class؟",
+  "options": [
+   "القيمة مقابل المرجع",
+   "الحجم",
+   "الملف",
+   "اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "واحد بيتنسخ و التاني بيتشير.",
+  "lessonKey": "game-dev/4/0/6",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "لو عيّنت struct لمتغير تاني و عدلت التاني؟",
+  "options": [
+   "الأول مش بيتأثر",
+   "الاتنين بيتغيروا",
+   "الأول بيتصفر",
+   "البرنامج بيقف"
+  ],
+  "correctIndex": 0,
+  "why": "كل واحد نسخة.",
+  "lessonKey": "game-dev/4/0/6",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/6#q2"
+ },
+ {
+  "id": "game-dev/4/0/6#q3",
+  "lessonKey": "game-dev/4/0/6",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\n9\n99\n99",
+   "9\n9\n99\n99",
+   "1\n9\n99\n99",
+   "1\n9\n10\n99"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "game-dev/4/0/7",
   "kind": "concept",
   "prompt": "إيه الفرق بين List و Dictionary؟",
@@ -31722,6 +33432,96 @@
    "80,50\n174"
   ],
   "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه وظيفة الـ guard clause؟",
+  "options": [
+   "ترفض المدخل الغلط بدري",
+   "تطبع النتيجة",
+   "تحفظ الملف",
+   "تسرع الحلقة"
+  ],
+  "correctIndex": 0,
+  "why": "الرفض المبكر بيحمي الحساب.",
+  "lessonKey": "game-dev/4/0/9",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيوقف التنفيذ؟",
+  "options": [
+   "رمي الاستثناء",
+   "الطباعة",
+   "التعيين",
+   "القراءة"
+  ],
+  "correctIndex": 0,
+  "why": "الاستثناء بيقطع المسار.",
+  "lessonKey": "game-dev/4/0/9",
+  "phaseKey": "game-dev/4",
+  "id": "game-dev/4/0/9#q2"
+ },
+ {
+  "id": "game-dev/4/0/9#q3",
+  "lessonKey": "game-dev/4/0/9",
+  "phaseKey": "game-dev/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "60\n100\namount",
+   "70\n100\namount",
+   "60\n100\n0",
+   "60\n100\nParamName"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بترجعه دالة المكوّن؟",
+  "options": [
+   "JSX",
+   "نص عادي",
+   "رقم",
+   "ملف"
+  ],
+  "correctIndex": 0,
+  "why": "المكوّن بيرجع عنصر.",
+  "lessonKey": "mobile/1/0/1",
+  "phaseKey": "mobile/1",
+  "id": "mobile/1/0/1#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "منين بتيجي الـ props؟",
+  "options": [
+   "من وسيط الدالة",
+   "من الملف",
+   "من الحالة",
+   "من الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الأب بيمررها.",
+  "lessonKey": "mobile/1/0/1",
+  "phaseKey": "mobile/1",
+  "id": "mobile/1/0/1#q2"
+ },
+ {
+  "id": "mobile/1/0/1#q3",
+  "lessonKey": "mobile/1/0/1",
+  "phaseKey": "mobile/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<div><p>hello mona</p></div>\n1",
+   "<div><p>hello mona</p><p>hello ali</p></div>\n1",
+   "<p>hello mona</p><p>hello ali</p>\n2",
+   "<div><p>hello mona</p><p>hello ali</p></div>\n2"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -32040,6 +33840,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه معنى دالة صافية في الاختبار؟",
+  "options": [
+   "مدخلات بترجع نتيجة من غير آثار جانبية",
+   "بتقرا الشاشة",
+   "بتفتح شبكة",
+   "بتكتب ملف"
+  ],
+  "correctIndex": 0,
+  "why": "الصفاء بتخلي الاختبار ثابت.",
+  "lessonKey": "mobile/10/0/1",
+  "phaseKey": "mobile/10",
+  "id": "mobile/10/0/1#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنعرف إن الاختبار فشل؟",
+  "options": [
+   "بيرمي استثناء",
+   "بيطبع تحذير",
+   "بيرجع null",
+   "بيبطأ"
+  ],
+  "correctIndex": 0,
+  "why": "الرمي بيوقف الحالة.",
+  "lessonKey": "mobile/10/0/1",
+  "phaseKey": "mobile/10",
+  "id": "mobile/10/0/1#q2"
+ },
+ {
+  "id": "mobile/10/0/1#q3",
+  "lessonKey": "mobile/10/0/1",
+  "phaseKey": "mobile/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "passed 3\nfailed 0",
+   "passed 2\nfailed 0",
+   "passed 2\nfailed 1",
+   "passed 1\nfailed 1"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/10/0/11",
   "kind": "concept",
   "prompt": "إمتى بيحصل memory leak في React Native؟",
@@ -32260,6 +34105,51 @@
    "2\n2",
    "1\n3",
    "2\n3"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه مش بنرسم كل العناصر؟",
+  "options": [
+   "عشان تكلفة الرسم",
+   "عشان الذاكرة بس",
+   "عشان الترتيب",
+   "عشان الأنواع"
+  ],
+  "correctIndex": 0,
+  "why": "الرسم هو التكلفة الأكبر.",
+  "lessonKey": "mobile/10/0/9",
+  "phaseKey": "mobile/10",
+  "id": "mobile/10/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بنحسب أول عنصر ظاهر؟",
+  "options": [
+   "قسمة الإزاحة على ارتفاع الصف",
+   "ضرب الإزاحة في العرض",
+   "طرح الارتفاع",
+   "جمع العدد"
+  ],
+  "correctIndex": 0,
+  "why": "الإزاحة بتحدد الموضع.",
+  "lessonKey": "mobile/10/0/9",
+  "phaseKey": "mobile/10",
+  "id": "mobile/10/0/9#q2"
+ },
+ {
+  "id": "mobile/10/0/9#q3",
+  "lessonKey": "mobile/10/0/9",
+  "phaseKey": "mobile/10",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1000\n0\n59",
+   "17\n0\n59",
+   "16\n100\n63",
+   "17\n100\n59"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -32625,6 +34515,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للتعبير جوه الأقواس؟",
+  "options": [
+   "بيتحسب و ناتجه بيظهر",
+   "بيتشال",
+   "بيتحول لنص خام",
+   "بيتكرر"
+  ],
+  "correctIndex": 0,
+  "why": "الأقواس بتقيّم.",
+  "lessonKey": "mobile/2/0/0",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/0#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه كل عنصر في قائمة محتاج key؟",
+  "options": [
+   "عشان React يعرف العنصر",
+   "عشان الحجم",
+   "عشان اللون",
+   "عشان الترتيب الأبجدي"
+  ],
+  "correctIndex": 0,
+  "why": "الهوية بتمنع إعادة بناء خاطئة.",
+  "lessonKey": "mobile/2/0/0",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/0#q2"
+ },
+ {
+  "id": "mobile/2/0/0#q3",
+  "lessonKey": "mobile/2/0/0",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<ul><li><span>a:2</span></li></ul>\n<span>x:0</span>",
+   "<ul><li><span>a:2</span></li><li><span>bb:4</span></li></ul>\n<span>x:0</span>",
+   "<ul><li><span>a:1</span></li><li><span>bb:2</span></li></ul>\n<span>x:0</span>",
+   "<ul><li><span>a:2</span></li><li><span>bb:4</span></li></ul>\n<span>x:1</span>"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/2/0/1",
   "kind": "concept",
   "prompt": "إيه اللي بيميز الـ props إنها للقراءة بس؟",
@@ -32850,6 +34785,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه معنى done? في النوع؟",
+  "options": [
+   "حقل اختياري",
+   "حقل مطلوب",
+   "حقل محسوب",
+   "حقل مخفي"
+  ],
+  "correctIndex": 0,
+  "why": "العلامة بتقول ممكن يغيب.",
+  "lessonKey": "mobile/2/0/16",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/16#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الأنواع في المكوّن؟",
+  "options": [
+   "تمنع تمرير شكل غلط",
+   "تسرع الرندر",
+   "تقلل الحجم",
+   "تغير اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص قبل التشغيل.",
+  "lessonKey": "mobile/2/0/16",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/16#q2"
+ },
+ {
+  "id": "mobile/2/0/16#q3",
+  "lessonKey": "mobile/2/0/16",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2/2 done\ntrue\nfunction",
+   "1/2 done\nfalse\nfunction",
+   "1/2 done\ntrue\nfunction",
+   "1/2 done\ntrue\nstring"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بترجعه useState؟",
+  "options": [
+   "القيمة و دالة التغيير",
+   "القيمة بس",
+   "الدالة بس",
+   "ملف"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين مع بعض.",
+  "lessonKey": "mobile/2/0/2",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بتتحسب القيمة الابتدائية؟",
+  "options": [
+   "مرة واحدة عند أول رندر",
+   "كل رندر",
+   "عند الإغلاق",
+   "عند التحديث"
+  ],
+  "correctIndex": 0,
+  "why": "مش بتتحسب كل مرة.",
+  "lessonKey": "mobile/2/0/2",
+  "phaseKey": "mobile/2",
+  "id": "mobile/2/0/2#q2"
+ },
+ {
+  "id": "mobile/2/0/2#q3",
+  "lessonKey": "mobile/2/0/2",
+  "phaseKey": "mobile/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<b>count=7</b>\n<b>count=7</b>\ntrue",
+   "<b>count=0</b>\n<b>count=0</b>\ntrue",
+   "<b>count=0</b>\n<b>count=7</b>\nfalse",
+   "<b>count=0</b>\n<b>count=7</b>\ntrue"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/2/0/3",
   "kind": "concept",
   "prompt": "إيه اللي بيحصل لو استخدمت index كـ key و القائمة اتقدم فيها عنصر؟",
@@ -33072,6 +35097,51 @@
    "72\n50 3600"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيكسب لو نفس المفتاح في نمطين؟",
+  "options": [
+   "اللي بييجي بعدين",
+   "اللي بييجي الأول",
+   "الاتنين بيتجمعوا",
+   "مفيش حد"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب بيحدد الفوز.",
+  "lessonKey": "mobile/3/0/13",
+  "phaseKey": "mobile/3",
+  "id": "mobile/3/0/13#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى تسطيح الأنماط؟",
+  "options": [
+   "دمجها في object واحد",
+   "حذفها",
+   "نسخها لملف",
+   "طباعتها"
+  ],
+  "correctIndex": 0,
+  "why": "الدمج بيرتب القيم.",
+  "lessonKey": "mobile/3/0/13",
+  "phaseKey": "mobile/3",
+  "id": "mobile/3/0/13#q2"
+ },
+ {
+  "id": "mobile/3/0/13#q3",
+  "lessonKey": "mobile/3/0/13",
+  "phaseKey": "mobile/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "{\"padding\":8,\"color\":\"black\",\"margin\":4}\n3\n12",
+   "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n2\n12",
+   "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n12",
+   "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n8"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -33345,6 +35415,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز القيمة المشتقة؟",
+  "options": [
+   "بتتحسب من الحالة مش بتتخزن",
+   "بتتخزن في ملف",
+   "بتتكتب يدوي",
+   "بتتجاهل الحالة"
+  ],
+  "correctIndex": 0,
+  "why": "الحساب من المصدر بيمنع التعارض.",
+  "lessonKey": "mobile/4/0/12",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر تغيير الحالة على الـ selector؟",
+  "options": [
+   "النتيجة بتتحدث معاها",
+   "النتيجة بتفضل قديمة",
+   "بيوقف التنفيذ",
+   "بيحذف العناصر"
+  ],
+  "correctIndex": 0,
+  "why": "الحساب بيتكرر من الحالة.",
+  "lessonKey": "mobile/4/0/12",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/12#q2"
+ },
+ {
+  "id": "mobile/4/0/12#q3",
+  "lessonKey": "mobile/4/0/12",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "20\n22\n0",
+   "20\n20\n0",
+   "20\n22\n20",
+   "22\n22\n0"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/4/0/13",
   "kind": "concept",
   "prompt": "ليه بنبعت pending قبل النداء للـ API؟",
@@ -33387,6 +35502,96 @@
    "pending > ok > pending"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله إعادة الضبط؟",
+  "options": [
+   "بيمسح السجل و يحط شاشة واحدة",
+   "بيضيف شاشة",
+   "بيرجع شاشة",
+   "بيوقف التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "السجل بيتبدأ من جديد.",
+  "lessonKey": "mobile/4/0/14",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/14#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر الضبط على زر الرجوع؟",
+  "options": [
+   "مفيش حاجة يرجعلها",
+   "يرجع للشاشة القديمة",
+   "يقفل التطبيق",
+   "يفتح الشاشة الأولى"
+  ],
+  "correctIndex": 0,
+  "why": "السجل فيه شاشة واحدة.",
+  "lessonKey": "mobile/4/0/14",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/14#q2"
+ },
+ {
+  "id": "mobile/4/0/14#q3",
+  "lessonKey": "mobile/4/0/14",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Splash>Login>Home\n1\nHome\nHome\n1",
+   "Splash>Login>Home\n3\nHome\nHome\n1",
+   "Splash>Login>Home\n1\nHome>Login>Splash\nHome\n1",
+   "Splash>Login>Home\n1\nHome\nLogin\n1"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحتفظ بيه كل تاب؟",
+  "options": [
+   "حالته المستقلة",
+   "نسخة من التطبيق",
+   "ملف خارجي",
+   "التوكن"
+  ],
+  "correctIndex": 0,
+  "why": "كل تاب ليه سجل خاص.",
+  "lessonKey": "mobile/4/0/2",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر التبديل بين التابات؟",
+  "options": [
+   "تغيير المؤشر بس",
+   "إعادة تشغيل التطبيق",
+   "حذف السجل",
+   "إغلاق الشاشة"
+  ],
+  "correctIndex": 0,
+  "why": "التبديل مش رجوع.",
+  "lessonKey": "mobile/4/0/2",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/2#q2"
+ },
+ {
+  "id": "mobile/4/0/2#q3",
+  "lessonKey": "mobile/4/0/2",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "0\n2\n2\nProfile",
+   "0\n2\n2\nHome",
+   "0\n2\n-1\nProfile",
+   "1\n2\n2\nProfile"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -33435,6 +35640,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه علاقة السجل الداخلي بالأب؟",
+  "options": [
+   "مستقل عنه",
+   "نفس السجل",
+   "بيحذفه",
+   "بيوقف الأب"
+  ],
+  "correctIndex": 0,
+  "why": "كل مستوى بيمسك سجله.",
+  "lessonKey": "mobile/4/0/4",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه أثر الرجوع في المتداخل؟",
+  "options": [
+   "يشيل خطوة من الداخلي",
+   "يشيل خطوة من الأب",
+   "يمسح الاثنين",
+   "يرجع للأول"
+  ],
+  "correctIndex": 0,
+  "why": "الرجوع محدود بالمستوى.",
+  "lessonKey": "mobile/4/0/4",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/4#q2"
+ },
+ {
+  "id": "mobile/4/0/4#q3",
+  "lessonKey": "mobile/4/0/4",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Post:1>Post:2\nDetail\n2",
+   "Feed>Post:1>Post:2\nDetail\n2",
+   "Feed>Post:1>Post:2\nMain\n2",
+   "Feed>Post:1>Post:2\nMain\n3"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/4/0/5",
   "kind": "concept",
   "prompt": "في myapp://product/42، إيه اللي بيتحول لاسم الشاشة؟",
@@ -33477,6 +35727,141 @@
    "product 42\nnull\nhome"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الشاشة الرئيسية بتفتح؟",
+  "options": [
+   "لما التوكن يبقى صالح",
+   "لما التوكن يبقى منتهي",
+   "لما التعريف ناقص",
+   "لما الشبكة تفصل"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية هي الشرط.",
+  "lessonKey": "mobile/4/0/6",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للتوكن المنتهي؟",
+  "options": [
+   "بيرجع للدخول",
+   "بيتجدد تلقائي بدون كود",
+   "بيتجاهل",
+   "بيتحذف الملف"
+  ],
+  "correctIndex": 0,
+  "why": "المنتهي مش بيعدي.",
+  "lessonKey": "mobile/4/0/6",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/6#q2"
+ },
+ {
+  "id": "mobile/4/0/6#q3",
+  "lessonKey": "mobile/4/0/6",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Onboarding\nApp\nApp\nLogin",
+   "Login\nLogin\nApp\nLogin",
+   "Onboarding\nLogin\nApp\nLogin",
+   "Onboarding\nLogin\nApp\nApp"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بيتحقق النوع فعلياً؟",
+  "options": [
+   "وقت التشغيل بكود فحص",
+   "وقت الترجمة بس",
+   "وقت الطباعة",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "الأنواع بتتشال بعد الترجمة.",
+  "lessonKey": "mobile/4/0/7",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه مسار مش معروف؟",
+  "options": [
+   "رسالة unknown route",
+   "ok",
+   "null",
+   "خطأ شبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص بيرفض المسار.",
+  "lessonKey": "mobile/4/0/7",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/7#q2"
+ },
+ {
+  "id": "mobile/4/0/7#q3",
+  "lessonKey": "mobile/4/0/7",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "ok\nok\nok\nunknown route",
+   "ok\nbad id\nok\nunknown route",
+   "ok\nbad id\nok\nok",
+   "bad id\nbad id\nok\nunknown route"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحوّل النص لرقم؟",
+  "options": [
+   "Number",
+   "String",
+   "JSON",
+   "Object"
+  ],
+  "correctIndex": 0,
+  "why": "Number بترجع رقم أو NaN.",
+  "lessonKey": "mobile/4/0/8",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة القيمة الافتراضية؟",
+  "options": [
+   "تغطي باراميتر مش مبعوت",
+   "تسرع التنقل",
+   "تقلل الذاكرة",
+   "تلغي الفحص"
+  ],
+  "correctIndex": 0,
+  "why": "الشاشة بتشتغل بدون قيمة.",
+  "lessonKey": "mobile/4/0/8",
+  "phaseKey": "mobile/4",
+  "id": "mobile/4/0/8#q2"
+ },
+ {
+  "id": "mobile/4/0/8#q3",
+  "lessonKey": "mobile/4/0/8",
+  "phaseKey": "mobile/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "{\"id\":\"42\",\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"error\":\"extra\"}",
+   "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"error\":\"extra\"}",
+   "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"extra\"}\n{\"error\":\"extra\"}",
+   "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"id\":1,\"x\":2}"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -33567,6 +35952,96 @@
    "ok retry retry-later retry"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إزاي بيتحط التوكن في الطلب؟",
+  "options": [
+   "في هيدر Authorization",
+   "في المسار",
+   "في اسم الملف",
+   "في التعليق"
+  ],
+  "correctIndex": 0,
+  "why": "الهيدر هو مكان التصريح.",
+  "lessonKey": "mobile/5/0/10",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحقق قبل الطلب؟",
+  "options": [
+   "وقت انتهاء التوكن",
+   "حجم الملف",
+   "لون الشاشة",
+   "عدد الأسطر"
+  ],
+  "correctIndex": 0,
+  "why": "المنتهي بيفشل الطلب.",
+  "lessonKey": "mobile/5/0/10",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/10#q2"
+ },
+ {
+  "id": "mobile/5/0/10#q3",
+  "lessonKey": "mobile/5/0/10",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Bearer a1\nBearer r1\n1",
+   "Bearer a1\nBearer a1\n1",
+   "a1\na1\n1",
+   "Bearer r1\nBearer r1\n1"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى النوع بيتحقق فعلياً؟",
+  "options": [
+   "لازم تحقق وقت التشغيل",
+   "وقت الترجمة بس",
+   "وقت الطباعة",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "الأنواع بتتشال بعد الترجمة.",
+  "lessonKey": "mobile/5/0/11",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله الشكل الغلط؟",
+  "options": [
+   "بيترفض برسالة",
+   "بيتحول لرقم",
+   "بيتجاهل",
+   "بيتحفظ"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق بيرفض بدل ما يكمل.",
+  "lessonKey": "mobile/5/0/11",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/11#q2"
+ },
+ {
+  "id": "mobile/5/0/11#q3",
+  "lessonKey": "mobile/5/0/11",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "7:Mona\ninvalid user",
+   "7:Mona",
+   "7:Mona\ninvalid",
+   "Mona:7\ninvalid user"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -33705,6 +36180,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو النص مش JSON صالح؟",
+  "options": [
+   "JSON.parse بيرمي استثناء",
+   "بيرجع كائن فاضي",
+   "بيرجع undefined دايماً",
+   "بيطبع تحذير"
+  ],
+  "correctIndex": 0,
+  "why": "التحليل بيفشل برمي.",
+  "lessonKey": "mobile/5/0/3",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/3#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة الـ try/catch هنا؟",
+  "options": [
+   "ترجع قيمة آمنة",
+   "تسرع الشبكة",
+   "تحفظ الملف",
+   "تقلل الذاكرة"
+  ],
+  "correctIndex": 0,
+  "why": "الفشل بيتحول لنتيجة معروفة.",
+  "lessonKey": "mobile/5/0/3",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/3#q2"
+ },
+ {
+  "id": "mobile/5/0/3#q3",
+  "lessonKey": "mobile/5/0/3",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "2\nfalse\n[1,2]",
+   "2\ntrue\n[1,2]",
+   "3\ntrue\n[1,2]",
+   "2\ntrue\n[2,1]"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/5/0/4",
   "kind": "concept",
   "prompt": "ليه التأخير بين المحاولات بيكبر؟",
@@ -33745,6 +36265,51 @@
    "300 300 300 300\n100 100 100",
    "300 600 1200 2400\n100 200 400",
    "300 600 900 1200\n100 200 300"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى 429؟",
+  "options": [
+   "عديت حد الطلبات",
+   "مسار غلط",
+   "مفيش تصريح",
+   "خطأ في السيرفر"
+  ],
+  "correctIndex": 0,
+  "why": "الحد بيتجاوز بالتكرار.",
+  "lessonKey": "mobile/5/0/5",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/5#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه فايدة السقف في الانتظار؟",
+  "options": [
+   "يمنع نمو لا نهائي",
+   "يسرع الرد",
+   "يقلل الطلبات للصفر",
+   "يلغي إعادة المحاولة"
+  ],
+  "correctIndex": 0,
+  "why": "السقف بيحد أقصى التأخير.",
+  "lessonKey": "mobile/5/0/5",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/5#q2"
+ },
+ {
+  "id": "mobile/5/0/5#q3",
+  "lessonKey": "mobile/5/0/5",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "100,200,400,800,1600\ntrue false true",
+   "100,200,400,800,800\ntrue true true",
+   "100,200,400,800,800\ntrue false true",
+   "100,100,100,100,100\ntrue false true"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -33795,6 +36360,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "إمتى الكاش بيرجع البيانات من غير شبكة؟",
+  "options": [
+   "لما النسخة لسه جوه المدة",
+   "لما المفتاح غايب",
+   "لما الشبكة تفصل دايماً",
+   "لما المدة تعدي"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية هي الشرط.",
+  "lessonKey": "mobile/5/0/7",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/7#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه معنى stale؟",
+  "options": [
+   "نسخة موجودة بس عدت مدتها",
+   "مفيش نسخة",
+   "نسخة جديدة",
+   "خطأ في الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "القديم محفوظ بس مش صالح.",
+  "lessonKey": "mobile/5/0/7",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/7#q2"
+ },
+ {
+  "id": "mobile/5/0/7#q3",
+  "lessonKey": "mobile/5/0/7",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "stale\nfresh\nmiss",
+   "fresh\nfresh\nmiss",
+   "fresh\nstale\nstale",
+   "fresh\nstale\nmiss"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الاتصال المفتوح؟",
+  "options": [
+   "رسائل متتابعة في نفس الاتصال",
+   "طلب و رد واحد",
+   "ملفات بس",
+   "لا يوجد ترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "القناة بتفضل مفتوحة.",
+  "lessonKey": "mobile/5/0/9",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنرتب الرسائل؟",
+  "options": [
+   "عشان ممكن توصل متأخرة",
+   "عشان الحجم",
+   "عشان الألوان",
+   "عشان الأنواع"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب مضمون بالمعرّف.",
+  "lessonKey": "mobile/5/0/9",
+  "phaseKey": "mobile/5",
+  "id": "mobile/5/0/9#q2"
+ },
+ {
+  "id": "mobile/5/0/9#q3",
+  "lessonKey": "mobile/5/0/9",
+  "phaseKey": "mobile/5",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1,2,3\n4\n1,2,3",
+   "1,3,2\n3\n1,2,3",
+   "1,2,3\n3\n3,1,2",
+   "1,2,3\n3\n1,2,3"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/6/0/10",
   "kind": "concept",
   "prompt": "إيه اللي بيحدد إن القيمة في الـ cache بقت قديمة؟",
@@ -33837,6 +36492,96 @@
    "expired\nexpired\nmissing"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه سطر لكل صف في التصدير؟",
+  "options": [
+   "استرجاع جزئي عند التلف",
+   "تصغير الحجم",
+   "تسريع الشبكة",
+   "إلغاء التحقق"
+  ],
+  "correctIndex": 0,
+  "why": "السطر المستقل بيحمي الباقي.",
+  "lessonKey": "mobile/6/0/11",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحوله لنص قابل للكتابة؟",
+  "options": [
+   "JSON.stringify",
+   "JSON.parse",
+   "Number",
+   "Object.keys"
+  ],
+  "correctIndex": 0,
+  "why": "التحويل لنص بيخلي الحفظ ممكن.",
+  "lessonKey": "mobile/6/0/11",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/11#q2"
+ },
+ {
+  "id": "mobile/6/0/11#q3",
+  "lessonKey": "mobile/6/0/11",
+  "phaseKey": "mobile/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\nb\ntrue",
+   "2\nb\ntrue",
+   "2\na\ntrue",
+   "2\nb\nfalse"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى بتتنفذ خطوة الترقية؟",
+  "options": [
+   "لما الإصدار يبقى أقل من الخطوة",
+   "كل تشغيل",
+   "عند كل قراءة",
+   "أبداً"
+  ],
+  "correctIndex": 0,
+  "why": "رقم الإصدار بيحدد البداية.",
+  "lessonKey": "mobile/6/0/12",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/12#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "ليه بنرقم الخطوات؟",
+  "options": [
+   "عشان ما تتكررش",
+   "عشان تبقى أسرع",
+   "عشان تقلل الحجم",
+   "عشان تطبع"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار بيكسر البيانات.",
+  "lessonKey": "mobile/6/0/12",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/12#q2"
+ },
+ {
+  "id": "mobile/6/0/12#q3",
+  "lessonKey": "mobile/6/0/12",
+  "phaseKey": "mobile/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\ntrue\n2",
+   "0\ntrue\n2",
+   "0\nfalse\n2",
+   "0\ntrue\n0"
+  ],
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -34065,6 +36810,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "kind": "concept",
+  "prompt": "مين بيكسب عند التعارض؟",
+  "options": [
+   "الأحدث وقت تعديل",
+   "الأقدم",
+   "المحلي دايماً",
+   "البعيد دايماً"
+  ],
+  "correctIndex": 0,
+  "why": "وقت التعديل هو الحكم.",
+  "lessonKey": "mobile/6/0/8",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/8#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للصف الموجود في مكان واحد؟",
+  "options": [
+   "بيتضاف للنتيجة",
+   "بيتشال",
+   "بيتجاهل",
+   "بيتكرر"
+  ],
+  "correctIndex": 0,
+  "why": "الدمج بيجمع الاثنين.",
+  "lessonKey": "mobile/6/0/8",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/8#q2"
+ },
+ {
+  "id": "mobile/6/0/8#q3",
+  "lessonKey": "mobile/6/0/8",
+  "phaseKey": "mobile/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "a,b,c\n3\nb2",
+   "a,b2,c\n2\nb2",
+   "a,b2,c\n3\nb",
+   "a,b2,c\n3\nb2"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل للعملية الفاشلة؟",
+  "options": [
+   "بتتحفظ في الطابور",
+   "بتتشال",
+   "بتتكرر فوراً",
+   "بتوقف التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "الطابور بيمنع فقدان البيانات.",
+  "lessonKey": "mobile/6/0/9",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/9#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى إعادة المحاولة بتحصل؟",
+  "options": [
+   "بعدين على عناصر الطابور",
+   "في نفس اللحظة",
+   "أبداً",
+   "مع كل إطار"
+  ],
+  "correctIndex": 0,
+  "why": "إعادة المحاولة مؤجلة.",
+  "lessonKey": "mobile/6/0/9",
+  "phaseKey": "mobile/6",
+  "id": "mobile/6/0/9#q2"
+ },
+ {
+  "id": "mobile/6/0/9#q3",
+  "lessonKey": "mobile/6/0/9",
+  "phaseKey": "mobile/6",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "ok:1,ok:3\n2\n1",
+   "ok:1,ok:3\n1,2,3\n3",
+   "ok:1,ok:2,ok:3\n\n0",
+   "ok:2\n1,3\n2"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
   "lessonKey": "mobile/7/0/1",
   "kind": "concept",
   "prompt": "إيه اللي بيحمي الـ JWT payload؟",
@@ -34105,6 +36940,51 @@
    "undefined\ntrue",
    "u1\n1",
    "u1\ntrue"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد العد الحالي؟",
+  "options": [
+   "المحاولات جوه النافذة",
+   "كل المحاولات",
+   "عدد المستخدمين",
+   "حجم الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الخارج من النافذة مش بيتحسب.",
+  "lessonKey": "mobile/7/0/10",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لما نوصل للحد؟",
+  "options": [
+   "الطلبات بتترفض مؤقتاً",
+   "الحساب بيتقفل نهائي",
+   "الشبكة بتفصل",
+   "التوكن بيتغير"
+  ],
+  "correctIndex": 0,
+  "why": "الرفض مؤقت لحد ما النافذة تتجدد.",
+  "lessonKey": "mobile/7/0/10",
+  "phaseKey": "mobile/7",
+  "id": "mobile/7/0/10#q2"
+ },
+ {
+  "id": "mobile/7/0/10#q3",
+  "lessonKey": "mobile/7/0/10",
+  "phaseKey": "mobile/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "ok ok ok ok\nok\n1",
+   "ok ok locked locked\nok\n1",
+   "ok ok ok locked\nlocked\n3",
+   "ok ok ok locked\nok\n1"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -34330,6 +37210,51 @@
    "{\"authorization\":\"t1\",\"content-type\":\"application/json\"}\n{\"authorization\":\"t2\"}",
    "{\"authorization\":\"Bearer t1\",\"content-type\":\"application/json\"}\n{\"authorization\":\"Bearer t2\",\"content-type\":\"application/json\"}",
    "{\"authorization\":\"Bearer t1\",\"content-type\":\"application/json\"}\n{\"authorization\":\"Bearer t2\"}"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الإطار يتحسب بطيء؟",
+  "options": [
+   "لما يعدي الميزانية الزمنية",
+   "لما يبقى أقل من 10",
+   "لما يتكرر",
+   "لما يتطبع"
+  ],
+  "correctIndex": 0,
+  "why": "الميزانية هي الحد.",
+  "lessonKey": "mobile/8/0/11",
+  "phaseKey": "mobile/8",
+  "id": "mobile/8/0/11#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيبين التقطيع؟",
+  "options": [
+   "مجموع الزمن الزيادة",
+   "عدد الأسطر",
+   "حجم الملف",
+   "عدد الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الزيادة هي التكلفة الفعلية.",
+  "lessonKey": "mobile/8/0/11",
+  "phaseKey": "mobile/8",
+  "id": "mobile/8/0/11#q2"
+ },
+ {
+  "id": "mobile/8/0/11#q3",
+  "lessonKey": "mobile/8/0/11",
+  "phaseKey": "mobile/8",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3\n118\n73",
+   "2\n118\n40",
+   "2\n118\n90",
+   "3\n118\n90"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -34602,6 +37527,51 @@
    "settings\nmail\nnull"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إمتى الحالة بتتغير؟",
+  "options": [
+   "لما الحدث يطابق انتقال معروف",
+   "مع كل حدث",
+   "كل ثانية",
+   "عند الطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "الانتقالات محددة.",
+  "lessonKey": "mobile/9/0/2",
+  "phaseKey": "mobile/9",
+  "id": "mobile/9/0/2#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه الطريق بعد الرفض؟",
+  "options": [
+   "فتح الإعدادات",
+   "طلب تاني فوراً",
+   "إعادة التشغيل",
+   "حذف التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "الرفض بيقفل الطلب.",
+  "lessonKey": "mobile/9/0/2",
+  "phaseKey": "mobile/9",
+  "id": "mobile/9/0/2#q2"
+ },
+ {
+  "id": "mobile/9/0/2#q3",
+  "lessonKey": "mobile/9/0/2",
+  "phaseKey": "mobile/9",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "requesting\nundetermined\ngranted",
+   "granted\ndenied\ngranted",
+   "denied\nundetermined\ngranted",
+   "granted\nundetermined\ngranted"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -38241,7 +41211,7 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "CERT_REQUIRED\nTrue\nTrue",
+   "CERT_REQUIRED\nTrue\nTLSv1_2",
    "CERT_NONE\nFalse\nTLSv1_2",
    "CERT_REQUIRED\nFalse\nTLSv1",
    "CERT_REQUIRED\nTrue"
@@ -39868,6 +42838,1086 @@
   ],
   "correctIndex": 0,
   "why": "المصدر المختلف مرفوض، و المصدر المطابق مقبول."
+ },
+ {
+  "id": "pentesting/8/0/0#q1",
+  "lessonKey": "pentesting/8/0/0",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه ميزة GraphQL في تقليل البيانات الزايدة؟",
+  "options": [
+   "العميل بيطلب الحقول اللي محتاجها بس",
+   "بيستخدم UDP",
+   "بيشتغل بدون شبكة",
+   "بيخزن البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الحقول المطلوبة بس هي اللي بترجع."
+ },
+ {
+  "id": "pentesting/8/0/0#q2",
+  "lessonKey": "pentesting/8/0/0",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه خطر إضافي في GraphQL؟",
+  "options": [
+   "الاستعلامات المتداخلة ممكن تستهلك موارد ضخمة",
+   "إنه أبطأ دائمًا",
+   "إنه مش بيدعم المصادقة",
+   "إنه مش بيدعم HTTPS"
+  ],
+  "correctIndex": 0,
+  "why": "الاستعلام العميق بيكلف السيرفر أكتر من طلب REST عادي."
+ },
+ {
+  "id": "pentesting/8/0/0#q3",
+  "lessonKey": "pentesting/8/0/0",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "returned 9 | needed 2 | overfetch 7",
+   "returned 9 | needed 2 | overfetch 9",
+   "returned 4 | needed 2 | overfetch 2",
+   "returned 9 | needed 3 | overfetch 6"
+  ],
+  "correctIndex": 0,
+  "why": "مجموع الحقول الراجعة 9 و المطلوب 2، فالزيادة 7."
+ },
+ {
+  "id": "pentesting/8/0/1#q1",
+  "lessonKey": "pentesting/8/0/1",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه BOLA أخطر مشكلة في APIs؟",
+  "options": [
+   "لأنها بتصيب أغلب الـ APIs و بتكشف بيانات كل المستخدمين",
+   "لأنها نادرة",
+   "لأنها في الواجهة بس",
+   "لأنها بتوقف الخدمة"
+  ],
+  "correctIndex": 0,
+  "why": "كل كائن له معرف، فأي غياب تحقق ملكية بيكشف الجميع."
+ },
+ {
+  "id": "pentesting/8/0/1#q2",
+  "lessonKey": "pentesting/8/0/1",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه التحقق الصحيح قبل إرجاع الكائن؟",
+  "options": [
+   "إن الكائن ملك صاحب التوكن أو أن الدور يسمح",
+   "إن المعرف رقم",
+   "إن الطلب من داخل الشبكة",
+   "إن الهيدر موجود"
+  ],
+  "correctIndex": 0,
+  "why": "الملكية أو صلاحية صريحة."
+ },
+ {
+  "id": "pentesting/8/0/1#q3",
+  "lessonKey": "pentesting/8/0/1",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "bola 200 | fixed 403 | missing 404",
+   "bola 403 | fixed 403 | missing 404",
+   "bola 200 | fixed 200 | missing 404",
+   "bola 200 | fixed 403 | missing 403"
+  ],
+  "correctIndex": 0,
+  "why": "النسخة الضعيفة بترجع الكائن، المحمية بترفض، و غير الموجود 404."
+ },
+ {
+  "id": "pentesting/8/0/10#q1",
+  "lessonKey": "pentesting/8/0/10",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه رسالة خطأ مفصلة خطر؟",
+  "options": [
+   "لأنها بتكشف مسارات و مكونات و أسماء داخلية",
+   "لأنها أطول",
+   "لأنها أبطأ",
+   "لأنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "التفاصيل بتوفر على المهاجم خطوات استطلاع."
+ },
+ {
+  "id": "pentesting/8/0/10#q2",
+  "lessonKey": "pentesting/8/0/10",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يترجع للمستخدم؟",
+  "options": [
+   "رسالة عامة مع معرّف للتتبع",
+   "كل تفاصيل الخطأ",
+   "اسم الملف و السطر",
+   "نسخة المكتبة"
+  ],
+  "correctIndex": 0,
+  "why": "المعرّف بيربط الشكوى بالسجل الداخلي."
+ },
+ {
+  "id": "pentesting/8/0/10#q3",
+  "lessonKey": "pentesting/8/0/10",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "public internal error | leaks_detail True | detail_len True",
+   "public internal error | leaks_detail False | detail_len True",
+   "public KeyError | leaks_detail True | detail_len True",
+   "public internal error | leaks_detail True | detail_len False"
+  ],
+  "correctIndex": 0,
+  "why": "الرد العام نضيف، و التفصيلي فيه KeyError."
+ },
+ {
+  "id": "pentesting/8/0/11#q1",
+  "lessonKey": "pentesting/8/0/11",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه لازم تراقب السيرفر أثناء التخمين؟",
+  "options": [
+   "لأن التخمين الكثيف ممكن يسبب تعطيل أو يظهر كأنه هجوم",
+   "لأنه أسرع",
+   "لأنه بيقلل الحجم",
+   "لأنه بيشفر الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "التخمين بلا حدود بيضر الخدمة و التصريح."
+ },
+ {
+  "id": "pentesting/8/0/11#q2",
+  "lessonKey": "pentesting/8/0/11",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز المدخل اللي عدّى التحقق و هو خطر؟",
+  "options": [
+   "إنه مقبول شكليًا لكنه بيكسر المنطق بعد كده",
+   "إنه مرفوض",
+   "إنه طويل",
+   "إنه مشفر"
+  ],
+  "correctIndex": 0,
+  "why": "القبول الشكلي هو الثغرة اللي بتعدي."
+ },
+ {
+  "id": "pentesting/8/0/11#q3",
+  "lessonKey": "pentesting/8/0/11",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "cases 5 | accepted 2 | rejected 3",
+   "cases 5 | accepted 3 | rejected 2",
+   "cases 5 | accepted 1 | rejected 4",
+   "cases 4 | accepted 2 | rejected 2"
+  ],
+  "correctIndex": 0,
+  "why": "رقم و كائن JSON بس اللي عدّوا، فاتنين من خمسة."
+ },
+ {
+  "id": "pentesting/8/0/2#q1",
+  "lessonKey": "pentesting/8/0/2",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه التحقق من الجمهور (aud) مهم؟",
+  "options": [
+   "لأنه بيمنع استخدام توكن خدمة على خدمة تانية",
+   "لأنه أسرع",
+   "لأنه بيقلل الحجم",
+   "لأنه بيشفر التوكن"
+  ],
+  "correctIndex": 0,
+  "why": "الجمهور بيحدد الجهة المقصودة بالتوكن."
+ },
+ {
+  "id": "pentesting/8/0/2#q2",
+  "lessonKey": "pentesting/8/0/2",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتعمل مع توكن منتهي؟",
+  "options": [
+   "يرفض و يطلب توكن جديد",
+   "يقبل مع تحذير",
+   "يمدد تلقائيًا",
+   "يتجاهل"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية حد أقصى لعمر التوكن."
+ },
+ {
+  "id": "pentesting/8/0/2#q3",
+  "lessonKey": "pentesting/8/0/2",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "expired wrong_aud ok",
+   "expired wrong_subject ok",
+   "ok wrong_aud ok",
+   "expired wrong_aud expired"
+  ],
+  "correctIndex": 0,
+  "why": "الأول منتهي، التاني جمهوره غلط، التالت سليم في وقته."
+ },
+ {
+  "id": "pentesting/8/0/3#q1",
+  "lessonKey": "pentesting/8/0/3",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه إرجاع الكائن كامل خطر؟",
+  "options": [
+   "لأنه بيكشف حقول حساسة مش محتاجة للواجهة",
+   "لأنه أبطأ",
+   "لأنه بيقلل الحجم",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الزيادة في الحقول زيادة في التعرض."
+ },
+ {
+  "id": "pentesting/8/0/3#q2",
+  "lessonKey": "pentesting/8/0/3",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع كشف البيانات الزايد؟",
+  "options": [
+   "قائمة حقول مسموحة لكل دور على السيرفر",
+   "إخفاء الحقول في الواجهة",
+   "تغيير المسار",
+   "تشفير الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "الفلترة لازم تكون عند مصدر البيانات."
+ },
+ {
+  "id": "pentesting/8/0/3#q3",
+  "lessonKey": "pentesting/8/0/3",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "fields 2 | leaked 0 | keys id,name",
+   "fields 5 | leaked 3 | keys id,name",
+   "fields 2 | leaked 2 | keys id,name",
+   "fields 3 | leaked 0 | keys id,name,email"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين حقول بس، و مفيش حقل حساس."
+ },
+ {
+  "id": "pentesting/8/0/4#q1",
+  "lessonKey": "pentesting/8/0/4",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه تحديد المعدل مهم في API؟",
+  "options": [
+   "لأنه بيحد من التخمين و الاستهلاك المفرط للموارد",
+   "لأنه بيسرّع الرد",
+   "لأنه بيقلل الحجم",
+   "لأنه بيشفر الطلبات"
+  ],
+  "correctIndex": 0,
+  "why": "كل طلب زيادة تكلفة على الخدمة."
+ },
+ {
+  "id": "pentesting/8/0/4#q2",
+  "lessonKey": "pentesting/8/0/4",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه عيب النافذة الثابتة؟",
+  "options": [
+   "ممكن تسمح بدفعة كبيرة عند حدود النافذة",
+   "إنها أبطأ",
+   "إنها مش بتشتغل",
+   "إنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الدفعات على الحدود بتضاعف المعدل الفعلي."
+ },
+ {
+  "id": "pentesting/8/0/4#q3",
+  "lessonKey": "pentesting/8/0/4",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "requests 5 | allowed 3 | blocked 2 | first_blocked 40",
+   "requests 5 | allowed 3 | blocked 2 | first_blocked 50",
+   "requests 5 | allowed 5 | blocked 0 | first_blocked None",
+   "requests 5 | allowed 2 | blocked 3 | first_blocked 30"
+  ],
+  "correctIndex": 0,
+  "why": "تلاتة عدّوا و اتنين اترفضوا، و أول مرفوض هو الرابع."
+ },
+ {
+  "id": "pentesting/8/0/5#q1",
+  "lessonKey": "pentesting/8/0/5",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه قائمة مسموحة أفضل من قائمة ممنوعة؟",
+  "options": [
+   "لأن أي حقل جديد بيبقى مرفوض افتراضيًا",
+   "لأنها أسرع",
+   "لأنها بتقلل الحجم",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الافتراضي الآمن هو الرفض."
+ },
+ {
+  "id": "pentesting/8/0/5#q2",
+  "lessonKey": "pentesting/8/0/5",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع التخصيص الجماعي؟",
+  "options": [
+   "تحديد الحقول القابلة للتحديث صراحة",
+   "إخفاء الحقول في الواجهة",
+   "تغيير اسم الحقل",
+   "تشفير الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "الحقول المسموحة بس هي اللي تتحدث."
+ },
+ {
+  "id": "pentesting/8/0/5#q3",
+  "lessonKey": "pentesting/8/0/5",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "bad_role admin | good_role user | keys 2",
+   "bad_role user | good_role user | keys 2",
+   "bad_role admin | good_role admin | keys 2",
+   "bad_role admin | good_role user | keys 1"
+  ],
+  "correctIndex": 0,
+  "why": "النسخة الضعيفة قبلت الدور، و المحمية حافظت على user."
+ },
+ {
+  "id": "pentesting/8/0/6#q1",
+  "lessonKey": "pentesting/8/0/6",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه محتوى التوكن مقروء لكل حد؟",
+  "options": [
+   "لأنه مشفر بس موقّع، فالتوقيع بيمنع التعديل مش القراءة",
+   "لأنه مضغوط",
+   "لأنه مشفر",
+   "لأنه مش مهم"
+  ],
+  "correctIndex": 0,
+  "why": "السرية مش من مهام التوقيع."
+ },
+ {
+  "id": "pentesting/8/0/6#q2",
+  "lessonKey": "pentesting/8/0/6",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق منه السيرفر؟",
+  "options": [
+   "التوقيع و الصلاحية و الجمهور قبل أي قرار",
+   "اسم المستخدم بس",
+   "طول التوكن",
+   "لون الواجهة"
+  ],
+  "correctIndex": 0,
+  "why": "كل شرط ناقص بيفتح باب للتلاعب."
+ },
+ {
+  "id": "pentesting/8/0/6#q3",
+  "lessonKey": "pentesting/8/0/6",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "valid True | wrong_key False | tampered False",
+   "valid True | wrong_key False | tampered True",
+   "valid True | wrong_key True | tampered False",
+   "valid False | wrong_key False | tampered False"
+  ],
+  "correctIndex": 0,
+  "why": "التوكن الأصلي سليم، و المفتاح الغلط مرفوض، و المعدل مرفوض."
+ },
+ {
+  "id": "pentesting/8/0/7#q1",
+  "lessonKey": "pentesting/8/0/7",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه نغير متغير واحد في كل إعادة إرسال؟",
+  "options": [
+   "لأنه يعزل أثر التغيير على النتيجة",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر الطلب"
+  ],
+  "correctIndex": 0,
+  "why": "العزل بيخلي السبب واضح."
+ },
+ {
+  "id": "pentesting/8/0/7#q2",
+  "lessonKey": "pentesting/8/0/7",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز اختبار API عن اختبار صفحة ويب؟",
+  "options": [
+   "الطلب و الاستجابة بيانات منظمة مش صفحات",
+   "إنه أبطأ",
+   "إنه بيستخدم UDP",
+   "إنه مش محتاج تصريح"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات المنظمة بتخلي الفحص أدق."
+ },
+ {
+  "id": "pentesting/8/0/7#q3",
+  "lessonKey": "pentesting/8/0/7",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "first 200 user | replay 200 admin",
+   "first 200 admin | replay 200 admin",
+   "first 200 user | replay 403 admin",
+   "first 200 user | replay 200 user"
+  ],
+  "correctIndex": 0,
+  "why": "السيرفر بيرجع الدور اللي في الترويسة زي ما هو."
+ },
+ {
+  "id": "pentesting/8/0/8#q1",
+  "lessonKey": "pentesting/8/0/8",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه المصفوفة بتتكتب قبل الاختبار؟",
+  "options": [
+   "لأنها تحدد التوقع فتعرف الفرق بين الصح و الخطأ",
+   "لأنها أسرع",
+   "لأنها بتقلل الترافيك",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "من غير توقع مفيش طريقة تعرف إن النتيجة فتحة."
+ },
+ {
+  "id": "pentesting/8/0/8#q2",
+  "lessonKey": "pentesting/8/0/8",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي خلية مشبوهة؟",
+  "options": [
+   "إنها بتسمح لدور بأقل صلاحية بعملية إدارية",
+   "إنها مرفوضة",
+   "إنها غير موجودة",
+   "إنها بطيئة"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية الزايدة للدور الأقل هي الفتحة."
+ },
+ {
+  "id": "pentesting/8/0/8#q3",
+  "lessonKey": "pentesting/8/0/8",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "endpoints 3 | allowed_cells 6 | holes 0",
+   "endpoints 3 | allowed_cells 9 | holes 0",
+   "endpoints 3 | allowed_cells 6 | holes 1",
+   "endpoints 4 | allowed_cells 6 | holes 0"
+  ],
+  "correctIndex": 0,
+  "why": "تلات نقاط، 6 خلايا مسموحة، و مفيش خلية مشبوهة."
+ },
+ {
+  "id": "pentesting/8/0/9#q1",
+  "lessonKey": "pentesting/8/0/9",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "ليه الاستبطان خطر في الإنتاج؟",
+  "options": [
+   "لأنه بيكشف كل الأنواع و العمليات من غير جهد",
+   "لأنه أبطأ",
+   "لأنه بيشفر البيانات",
+   "لأنه بيقفل الخدمة"
+  ],
+  "correctIndex": 0,
+  "why": "خريطة كاملة للـ API هي أفضل بداية للمهاجم."
+ },
+ {
+  "id": "pentesting/8/0/9#q2",
+  "lessonKey": "pentesting/8/0/9",
+  "phaseKey": "pentesting/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحمي العمليات الحساسة؟",
+  "options": [
+   "التحقق من الصلاحية على كل عملية و ليس إخفاء المخطط",
+   "إغلاق الاستبطان بس",
+   "تغيير المنفذ",
+   "تشفير الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "الإخفاء مش حماية، التحقق هو الحماية."
+ },
+ {
+  "id": "pentesting/8/0/9#q3",
+  "lessonKey": "pentesting/8/0/9",
+  "phaseKey": "pentesting/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "types 2 | fields 4 | sensitive 2 | first me",
+   "types 2 | fields 4 | sensitive 0 | first me",
+   "types 4 | fields 4 | sensitive 2 | first me",
+   "types 2 | fields 4 | sensitive 2 | first deleteUser"
+  ],
+  "correctIndex": 0,
+  "why": "نوعين، أربع حقول، اتنين حساسين، و أول حقل هو me."
+ },
+ {
+  "id": "pentesting/9/0/0#q1",
+  "lessonKey": "pentesting/9/0/0",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه النافذة الزمنية جزء من النطاق؟",
+  "options": [
+   "لأن التنفيذ خارجها غير مصرح حتى لو الهدف داخل النطاق",
+   "لأنها أسرع",
+   "لأنها بتقلل الترافيك",
+   "لأنها بتشفر الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "التصريح بيغطي وقت محدد كمان."
+ },
+ {
+  "id": "pentesting/9/0/0#q2",
+  "lessonKey": "pentesting/9/0/0",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يبقى في مستند النطاق؟",
+  "options": [
+   "الأهداف و الوقت و القيود و جهة الاتصال للطوارئ",
+   "قائمة أدوات بس",
+   "اسم الشركة بس",
+   "التقرير النهائي"
+  ],
+  "correctIndex": 0,
+  "why": "المستند هو المرجع عند أي خلاف."
+ },
+ {
+  "id": "pentesting/9/0/0#q3",
+  "lessonKey": "pentesting/9/0/0",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "in_scope 2 | out 1 | window_hours 6",
+   "in_scope 3 | out 0 | window_hours 6",
+   "in_scope 1 | out 2 | window_hours 6",
+   "in_scope 2 | out 1 | window_hours 4"
+  ],
+  "correctIndex": 0,
+  "why": "اتنين جوه النطاق و واحد خارجه."
+ },
+ {
+  "id": "pentesting/9/0/1#q1",
+  "lessonKey": "pentesting/9/0/1",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه الترتيب مش بعدد النتائج؟",
+  "options": [
+   "لأن الأثر و قابلية الاستغلال هما اللي يحددان الأولوية",
+   "لأن العدد أسهل",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك"
+  ],
+  "correctIndex": 0,
+  "why": "العدد الكبير من الملاحظات الصغيرة مش خطر زي ثغرة واحدة قابلة للاستغلال."
+ },
+ {
+  "id": "pentesting/9/0/1#q2",
+  "lessonKey": "pentesting/9/0/1",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يحصل قبل كتابة الثغرة في التقرير؟",
+  "options": [
+   "تأكيدها بدليل قابل للتكرار",
+   "تجاهلها",
+   "حذف السجلات",
+   "إعادة التشغيل"
+  ],
+  "correctIndex": 0,
+  "why": "التأكيد بيمنع التقارير الكاذبة."
+ },
+ {
+  "id": "pentesting/9/0/1#q3",
+  "lessonKey": "pentesting/9/0/1",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "total 4 | first svc-old | info_only 1",
+   "total 4 | first default-login | info_only 1",
+   "total 4 | first svc-old | info_only 2",
+   "total 3 | first svc-old | info_only 1"
+  ],
+  "correctIndex": 0,
+  "why": "أول نتيجة عالية قابلة للاستغلال، و نتيجة معلوماتية واحدة."
+ },
+ {
+  "id": "pentesting/9/0/10#q1",
+  "lessonKey": "pentesting/9/0/10",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه الفعل الصامت خطر في التقرير؟",
+  "options": [
+   "لأنه ممكن مايبانش في السجلات فمحدش يعرف إنه حصل",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الأثر الغائب بيخلي التوثيق ناقص."
+ },
+ {
+  "id": "pentesting/9/0/10#q2",
+  "lessonKey": "pentesting/9/0/10",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيزود ظهور الفعل في السجلات؟",
+  "options": [
+   "التنبيهات على السلوك و تجميع السجلات مركزياً",
+   "تغيير البورت",
+   "تشفير الملفات",
+   "إخفاء الأخطاء"
+  ],
+  "correctIndex": 0,
+  "why": "التجميع و التنبيه بيخلوا الأنماط واضحة."
+ },
+ {
+  "id": "pentesting/9/0/10#q3",
+  "lessonKey": "pentesting/9/0/10",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "events 4 | logged 3 | high 2 | quiet 1",
+   "events 4 | logged 4 | high 2 | quiet 0",
+   "events 4 | logged 3 | high 1 | quiet 1",
+   "events 3 | logged 2 | high 2 | quiet 1"
+  ],
+  "correctIndex": 0,
+  "why": "أربع أحداث، تلاتة مسجلة، اتنين عاليين، و واحد صامت."
+ },
+ {
+  "id": "pentesting/9/0/11#q1",
+  "lessonKey": "pentesting/9/0/11",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه بصمة الدليل مهمة؟",
+  "options": [
+   "لأنها تثبت إن الملف ما اتغيرش بعد جمعه",
+   "لأنها بتشفر الملف",
+   "لأنها بتضغط الملف",
+   "لأنها بتفتح الملف"
+  ],
+  "correctIndex": 0,
+  "why": "البصمة دليل على السلامة."
+ },
+ {
+  "id": "pentesting/9/0/11#q2",
+  "lessonKey": "pentesting/9/0/11",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتعمل بعد انتهاء العمل؟",
+  "options": [
+   "إرجاع التغييرات و توثيق ما تم و ما تبقى",
+   "حذف السجلات",
+   "إعادة التشغيل",
+   "تغيير كلمة السر بس"
+  ],
+  "correctIndex": 0,
+  "why": "التوثيق و الإرجاع جزء من الاتفاق."
+ },
+ {
+  "id": "pentesting/9/0/11#q3",
+  "lessonKey": "pentesting/9/0/11",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "same False | len 64 | note changed",
+   "same True | len 64 | note stable",
+   "same False | len 32 | note changed",
+   "same False | len 64 | note stable"
+  ],
+  "correctIndex": 0,
+  "why": "التعديل غيّر البصمة، و طول SHA-256 هو 64."
+ },
+ {
+  "id": "pentesting/9/0/2#q1",
+  "lessonKey": "pentesting/9/0/2",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه التحقق من الخيارات قبل التشغيل مهم؟",
+  "options": [
+   "لأن خيار غلط ممكن يصيب هدف غير مقصود",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "هدف غلط في الاستغلال مش خطأ بسيط."
+ },
+ {
+  "id": "pentesting/9/0/2#q2",
+  "lessonKey": "pentesting/9/0/2",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق قبل أي استغلال؟",
+  "options": [
+   "التصريح و الهدف و النسخة المستهدفة",
+   "سرعة الشبكة",
+   "لون الواجهة",
+   "اسم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "التأكيد بيقلل الأثر غير المقصود."
+ },
+ {
+  "id": "pentesting/9/0/2#q3",
+  "lessonKey": "pentesting/9/0/2",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "missing 1 | state refused | module exploit/unix/ftp/vsftpd",
+   "missing 0 | state started | module exploit/unix/ftp/vsftpd",
+   "missing 1 | state started | module exploit/unix/ftp/vsftpd",
+   "missing 2 | state refused | module exploit/unix/ftp/vsftpd"
+  ],
+  "correctIndex": 0,
+  "why": "خيار RPORT فاضي، فالتشغيل اترفض."
+ },
+ {
+  "id": "pentesting/9/0/3#q1",
+  "lessonKey": "pentesting/9/0/3",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه الجلسة بصلاحيات عالية أهم في التوثيق؟",
+  "options": [
+   "لأنها تحدد أقصى ضرر ممكن و أولوية الاحتواء",
+   "لأنها أسرع",
+   "لأنها أرخص",
+   "لأنها مش بتتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية بتحدد حجم الأثر."
+ },
+ {
+  "id": "pentesting/9/0/3#q2",
+  "lessonKey": "pentesting/9/0/3",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تعمله مع جلسة انتهت؟",
+  "options": [
+   "تسجلها و تشيلها من الحساب النشط",
+   "تجاهلها",
+   "تحذف السجل",
+   "تعيد تشغيلها"
+  ],
+  "correctIndex": 0,
+  "why": "السجل بيفضل دليل على اللي حصل."
+ },
+ {
+  "id": "pentesting/9/0/3#q3",
+  "lessonKey": "pentesting/9/0/3",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "sessions 2 | alive 1 | user www-data | type shell",
+   "sessions 2 | alive 2 | user www-data | type shell",
+   "sessions 2 | alive 1 | user root | type meterpreter",
+   "sessions 1 | alive 1 | user www-data | type shell"
+  ],
+  "correctIndex": 0,
+  "why": "جلسة واحدة شغالة بحساب www-data من نوع shell."
+ },
+ {
+  "id": "pentesting/9/0/4#q1",
+  "lessonKey": "pentesting/9/0/4",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه التحويل بيحتاج تصريح جديد؟",
+  "options": [
+   "لأنه بيوصل شبكة تانية مش في النطاق الأصلي",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "النطاق المتفق عليه اتوسع، و التوسع محتاج موافقة."
+ },
+ {
+  "id": "pentesting/9/0/4#q2",
+  "lessonKey": "pentesting/9/0/4",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي التحويل ممكن؟",
+  "options": [
+   "جهاز وسيط عنده وصول للشبكتين",
+   "سرعة الشبكة",
+   "اسم النطاق",
+   "تشفير الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "الجهاز الوسيط هو نقطة العبور."
+ },
+ {
+  "id": "pentesting/9/0/4#q3",
+  "lessonKey": "pentesting/9/0/4",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "172.16.5.7 via session 1 | 10.9.9.9 via none",
+   "172.16.5.7 via direct | 10.9.9.9 via none",
+   "172.16.5.7 via session 1 | 10.9.9.9 via session 2",
+   "172.16.5.7 via session 2 | 10.9.9.9 via none"
+  ],
+  "correctIndex": 0,
+  "why": "الشبكة الأولى عبر الجلسة الأولى، و العنوان التاني مفيش له مسار."
+ },
+ {
+  "id": "pentesting/9/0/5#q1",
+  "lessonKey": "pentesting/9/0/5",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه إعادة استخدام كلمة السر خطر كبير؟",
+  "options": [
+   "لأن تسريب موقع واحد بيكشف الحسابات التانية",
+   "لأنها أبطأ",
+   "لأنها بتقلل الترافيك",
+   "لأنها بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "كلمة سر واحدة مكشوفة بتفتح كل مكان استخدمت فيه."
+ },
+ {
+  "id": "pentesting/9/0/5#q2",
+  "lessonKey": "pentesting/9/0/5",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع هجوم التخمين؟",
+  "options": [
+   "حد المحاولات و كلمات السر الطويلة و المصادقة الثنائية",
+   "تغيير البورت",
+   "تشفير القاعدة",
+   "إخفاء الأخطاء"
+  ],
+  "correctIndex": 0,
+  "why": "كل عامل بيرفع تكلفة المحاولة."
+ },
+ {
+  "id": "pentesting/9/0/5#q3",
+  "lessonKey": "pentesting/9/0/5",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "hit Spring2026! | tries 0 | locked False",
+   "hit None | tries 3 | locked True",
+   "hit Spring2026! | tries 1 | locked False",
+   "hit Winter2026! | tries 0 | locked False"
+  ],
+  "correctIndex": 0,
+  "why": "أول محاولة طابقت فمفيش فشل مسجل و الحساب مش مقفول."
+ },
+ {
+  "id": "pentesting/9/0/6#q1",
+  "lessonKey": "pentesting/9/0/6",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه عنوان فيزيائي مكرر لعنوانين مشبوه؟",
+  "options": [
+   "لأنه ممكن يكون اعتراض بينما الجهاز بيدعي إنه البوابة",
+   "لأنه أسرع",
+   "لأنه أرخص",
+   "لأنه بيشفر الترافيك"
+  ],
+  "correctIndex": 0,
+  "why": "انتحال العنوان بيحول الترافيك للجهاز الغلط."
+ },
+ {
+  "id": "pentesting/9/0/6#q2",
+  "lessonKey": "pentesting/9/0/6",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع انتحال ARP؟",
+  "options": [
+   "ربط ثابت للعناوين و مراقبة التغييرات",
+   "تغيير كلمة السر",
+   "تشفير الملفات",
+   "زيادة المنافذ"
+  ],
+  "correctIndex": 0,
+  "why": "الربط الثابت بيمنع التحديث المزيف."
+ },
+ {
+  "id": "pentesting/9/0/6#q3",
+  "lessonKey": "pentesting/9/0/6",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "entries 3 | duplicate_macs 1 | ips 2",
+   "entries 3 | duplicate_macs 0 | ips 0",
+   "entries 3 | duplicate_macs 2 | ips 2",
+   "entries 2 | duplicate_macs 1 | ips 2"
+  ],
+  "correctIndex": 0,
+  "why": "عنوان فيزيائي واحد متكرر على عنوانين."
+ },
+ {
+  "id": "pentesting/9/0/7#q1",
+  "lessonKey": "pentesting/9/0/7",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه مطابقة النسخة مش تأكيد للثغرة؟",
+  "options": [
+   "لأن البانر ممكن يكون مضلل أو الثغرة متصلحة بالتهيئة",
+   "لأنه أسرع",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التأكيد محتاج دليل من السلوك."
+ },
+ {
+  "id": "pentesting/9/0/7#q2",
+  "lessonKey": "pentesting/9/0/7",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع استغلال الخدمة؟",
+  "options": [
+   "التحديث و التهيئة الآمنة و تقليل الخدمات الظاهرة",
+   "تغيير كلمة السر بس",
+   "إخفاء البانر",
+   "زيادة المنافذ"
+  ],
+  "correctIndex": 0,
+  "why": "تقليل السطح و التحديث هما الأساس."
+ },
+ {
+  "id": "pentesting/9/0/7#q3",
+  "lessonKey": "pentesting/9/0/7",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "service vsftpd | version 2.3.4 | candidate backdoor-2011",
+   "service vsftpd | version 2.3.4 | candidate user-enum",
+   "service openssh | version 7.4 | candidate user-enum",
+   "service vsftpd | version 2.3.4 | candidate none"
+  ],
+  "correctIndex": 0,
+  "why": "البانر طابق أول عنصر في القائمة."
+ },
+ {
+  "id": "pentesting/9/0/8#q1",
+  "lessonKey": "pentesting/9/0/8",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه الحمولة المرحلية مفيدة؟",
+  "options": [
+   "لأن الجزء الأول صغير فبيناسب مساحات محدودة",
+   "لأنها أسرع",
+   "لأنها أصغر كليًا",
+   "لأنها مش بتتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "الناقل الصغير بيعدي أنظمة أسهل."
+ },
+ {
+  "id": "pentesting/9/0/8#q2",
+  "lessonKey": "pentesting/9/0/8",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي الحمولة الكاملة أوضح في السلوك؟",
+  "options": [
+   "إنها بتشتغل من غير طلب تانٍ للشبكة",
+   "إنها أبطأ",
+   "إنها أرخص",
+   "إنها مشفرة"
+  ],
+  "correctIndex": 0,
+  "why": "خطوة تحميل إضافية أقل معناها أثر شبكي أوضح بس أقل."
+ },
+ {
+  "id": "pentesting/9/0/8#q3",
+  "lessonKey": "pentesting/9/0/8",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "staged_parts 2 | staged_bytes 52300 | single_bytes 52300 | same True",
+   "staged_parts 2 | staged_bytes 52000 | single_bytes 52300 | same False",
+   "staged_parts 1 | staged_bytes 52300 | single_bytes 52300 | same True",
+   "staged_parts 2 | staged_bytes 52300 | single_bytes 52300 | same False"
+  ],
+  "correctIndex": 0,
+  "why": "المجموعين متساويين، فالفرق في التقسيم مش الحجم."
+ },
+ {
+  "id": "pentesting/9/0/9#q1",
+  "lessonKey": "pentesting/9/0/9",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "ليه نبدأ بالحصر السريع قبل العميق؟",
+  "options": [
+   "لأنه بيديك حدود الوصول الحقيقية بسرعة",
+   "لأنه أدق",
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الصورة السريعة بتحدد أولويات الباقي."
+ },
+ {
+  "id": "pentesting/9/0/9#q2",
+  "lessonKey": "pentesting/9/0/9",
+  "phaseKey": "pentesting/9",
+  "kind": "concept",
+  "prompt": "إيه أهمية معرفة المستخدم الحالي؟",
+  "options": [
+   "لأنها بتحدد ما يمكن قراءته أو تنفيذه",
+   "لأنها بتسرّع الاتصال",
+   "لأنها بتقلل الحجم",
+   "لأنها بتشفر الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الصلاحية تحدد الخطوة التالية."
+ },
+ {
+  "id": "pentesting/9/0/9#q3",
+  "lessonKey": "pentesting/9/0/9",
+  "phaseKey": "pentesting/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "user www-data | nets 1 | listen 1",
+   "user www-data | nets 2 | listen 1",
+   "user 33 | nets 1 | listen 1",
+   "user www-data | nets 1 | listen 2"
+  ],
+  "correctIndex": 0,
+  "why": "المستخدم www-data، شبكة واحدة، و خدمة مستمعة واحدة."
  },
  {
   "kind": "concept",

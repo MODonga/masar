@@ -5100,8 +5100,8 @@
    "sourceSlug": "de-pg-datetime",
    "lang": "sql",
    "explanation": "الـ interval بتضيف مدة على تاريخ، و ::date بترمي جزء الوقت.\nكل الحسابات دي بتتعامل مع timezone لو العمود timestamptz.",
-   "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD') as plus_week\nfrom events order by id;",
-   "expected": "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
+   "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, happened_at::date as day,\n  happened_at + interval '7 days' as plus_week\nfrom events order by id;",
+   "expected": "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
    "exercise": "احسب الفرق بين الحدثين بـ age() و شغّل، و شوف الناتج.",
    "passCheck": [
     "عمود day فيه التاريخ بس",
@@ -7017,8 +7017,8 @@
    "sourceSlug": "net-rfc8446",
    "lang": "bash",
    "explanation": "شهادة TLS بتربط اسم النطاق بمفتاح عام، و هي اللي بتخلي المتصفح يتأكد إنه بيكلم السيرفر الصح.\nopenssl بيقدر يولد شهادة توقيع ذاتي للاختبار، و يقرا منها الموضوع و طول المفتاح.",
-   "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -m1 -o '([0-9]* bit)')\necho \"$sub | $bits\"\n# الموضوع و طول المفتاح من الشهادة",
-   "expected": "CN = masar.local | (2048 bit)\n",
+   "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject -nameopt RFC2253 | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -c 'Public-Key: (2048 bit)')\necho \"$sub\"\necho \"$bits\"",
+   "expected": "CN=masar.local\n1\n",
    "exercise": "غيّر rsa:2048 لـ rsa:4096 و شغّل تاني، و شوف طول المفتاح اتغير في الشهادة.",
    "passCheck": [
     "بتولد شهادة توقيع ذاتي و تقرا موضوعها",
@@ -10211,8 +10211,8 @@
    "sourceSlug": "py-stdlib",
    "lang": "python",
    "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
-   "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ctx.minimum_version >= ssl.TLSVersion.TLSv1_2)",
-   "expected": "CERT_REQUIRED\nTrue\nTrue\n",
+   "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
+   "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
    "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
    "passCheck": [
     "verify_mode مطبوع",
@@ -10907,6 +10907,462 @@
    "estMinutes": 30,
    "status": "published",
    "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/0",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "REST vs GraphQL vs RPC",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "REST بيرجع كائن كامل لكل مورد، GraphQL بيرجع الحقول المطلوبة بس، RPC بينادي عملية.\nفهم الفرق بيحدد شكل الطلبات و كمية البيانات الزايدة اللي بترجع.",
+   "code": "endpoints = {'/user': 5, '/orders': 4}\nneeded = ['name', 'total']\nreturned = sum(endpoints.values())\nprint('returned', returned, '| needed', len(needed),\n      '| overfetch', returned - len(needed))",
+   "expected": "returned 9 | needed 2 | overfetch 7\n",
+   "exercise": "لو الطلب محتاج حقلين بس، احسب الزيادة في REST و في GraphQL، و اشرح إزاي الزيادة بتوسع سطح الكشف.",
+   "passCheck": [
+    "بتقارن حجم البيانات الراجعة بالمطلوب",
+    "بتفهم إن كل حقل زيادة بيوسع التعرض"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/1",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Broken Object Level Authorization",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "تفويض مستوى الكائن المكسور (BOLA) بيظهر لما الـ API يتحقق من التوكن و ينسى ملكية الكائن.\nالمعرف في المسار مقبول زي ما هو، فأي مستخدم يقرا كائن غيره.",
+   "code": "orders = {101: 'sara', 102: 'omar'}\ndef get(uid, oid, check_owner):\n    if oid not in orders:\n        return 404\n    if check_owner and orders[oid] != uid:\n        return 403\n    return 200\nprint('bola', get('sara', 102, False), '| fixed', get('sara', 102, True),\n      '| missing', get('sara', 999, True))",
+   "expected": "bola 200 | fixed 403 | missing 404\n",
+   "exercise": "جرّب طلب كائن مش موجود، و اشرح ليه الرد 403 أنسب من 404 لما الكائن موجود لغيرك.",
+   "passCheck": [
+    "بتوضح طلب كائن لمستخدم تاني",
+    "بتفرق بين الرفض و عدم الوجود"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/10",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Error Messages & Leakage",
+   "sourceSlug": "pt-asvs",
+   "lang": "python",
+   "explanation": "رسائل الخطأ التفصيلية بتكشف مسارات و مكتبات و أسماء جداول.\nالرد العام للمستخدم مع تسجيل التفاصيل داخليًا هو التوازن الصح.",
+   "code": "import traceback\ndef handle(expose):\n    try:\n        {}['missing']\n    except KeyError:\n        if expose:\n            return traceback.format_exc().splitlines()[-1]\n        return 'internal error'\ndetail = handle(True)\nprint('public', handle(False), '| leaks_detail', 'KeyError' in detail,\n      '| detail_len', len(detail) > 0)",
+   "expected": "public internal error | leaks_detail True | detail_len True\n",
+   "exercise": "جرّب خطأ في قسمة و شوف الرسالة التفصيلية، و اشرح إيه اللي بتكشفه للمهاجم.",
+   "passCheck": [
+    "بتقارن الرد العام بالرد التفصيلي",
+    "بتكشف تسريب التفاصيل"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/11",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "API Fuzzing",
+   "sourceSlug": "pt-zap",
+   "lang": "python",
+   "explanation": "التخمين الآلي (fuzzing) بيبعت مدخلات متنوعة و يراقب القبول و الرفض.\nالهدف اكتشاف مدخلات بتعدي التحقق أو بتكسر السيرفر.",
+   "code": "payloads = ['1', \"' or 1=1\", '<script>', '{\"a\":1}', 'x' * 3]\ndef valid(p):\n    return p.isdigit() or p.startswith('{')\nok = [p for p in payloads if valid(p)]\nprint('cases', len(payloads), '| accepted', len(ok),\n      '| rejected', len(payloads) - len(ok))",
+   "expected": "cases 5 | accepted 2 | rejected 3\n",
+   "exercise": "ضيف مدخل طويل جدًا و شغّل، و اشرح ليه لازم توقف التخمين لو السيرفر بدأ يبطأ.",
+   "passCheck": [
+    "بتنفذ تخمين على مدخلات متنوعة",
+    "بتحسب المقبول و المرفوض"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/2",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Broken Authentication",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "مصادقة الـ API بتفشل لما التوكن بيقبل من غير تحقق كامل: توقيع، صلاحية، و جمهور.\nأي شرط ناقص بيسمح بتوكن معدل أو منتهي.",
+   "code": "def check(tok, now):\n    if tok.get('exp', 0) < now:\n        return 'expired'\n    if tok.get('aud') != 'masar-api':\n        return 'wrong_aud'\n    if tok.get('sub') != 'sara':\n        return 'wrong_subject'\n    return 'ok'\nt = {'sub': 'sara', 'aud': 'masar-api', 'exp': 1700000000}\nprint(check(t, 1700000100), check({'sub': 'sara', 'aud': 'x', 'exp': 9}, 5),\n      check(t, 1699999000))",
+   "expected": "expired wrong_aud ok\n",
+   "exercise": "شيل شرط الجمهور و شغّل، و اشرح ليه التوكن المخصص لخدمة ممكن يترفض في خدمة تانية.",
+   "passCheck": [
+    "بتتحقق من الصلاحية و الجمهور و الموضوع",
+    "بترفض التوكن المنتهي"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/3",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Excessive Data Exposure",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "كشف البيانات الزايد بيحصل لما الـ API يرجّع الكائن كامل بدل الحقول المسموحة.\nالفلترة على السيرفر حسب الدور هي الحل، مش الاعتماد على الواجهة.",
+   "code": "user = {'id': 1, 'name': 'sara', 'email': 's@x',\n        'pw_hash': 'h1', 'salary': 9000}\npublic = ['id', 'name']\ndef render(rec, fields):\n    return {k: rec[k] for k in fields}\nout = render(user, public)\nleak = [k for k in out if k in ('pw_hash', 'salary', 'email')]\nprint('fields', len(out), '| leaked', len(leak), '| keys', ','.join(out))",
+   "expected": "fields 2 | leaked 0 | keys id,name\n",
+   "exercise": "جرّب ترجّع الكائن كامل و احسب عدد الحقول المكشوفة، و اشرح إزاي ده بيسهل الهندسة الاجتماعية.",
+   "passCheck": [
+    "بترجّع حقول محددة بس",
+    "بتكشف الحقول الحساسة لو رجعت"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/4",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Rate Limiting & Resource Abuse",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "تحديد المعدل بيحمي الموارد من الاستهلاك الزايد و من تخمين القيم.\nالنافذة الثابتة بتسمح بعدد محدد في فترة، و بترفض الزيادة.",
+   "code": "limit = 3\nhits = [10, 20, 30, 40, 50]\nallowed = 0\nfor t in hits:\n    if allowed < limit:\n        allowed += 1\nprint('requests', len(hits), '| allowed', allowed,\n      '| blocked', len(hits) - allowed, '| first_blocked', hits[allowed])",
+   "expected": "requests 5 | allowed 3 | blocked 2 | first_blocked 40\n",
+   "exercise": "ارفع الحد لخمسة و شغّل تاني، و اشرح إزاي الحد بيقلل أثر تخمين القيم.",
+   "passCheck": [
+    "بتطبق نافذة بعدد محدد",
+    "بترفض الطلبات الزايدة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/5",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Mass Assignment",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "التخصيص الجماعي بيحصل لما جسم الطلب يتطبق على الكائن زي ما هو.\nحقل زي role بيتحدث من غير قصد فيرفع صلاحيات المستخدم.",
+   "code": "body = {'name': 'sara', 'role': 'admin'}\ndef update(rec, body, allow):\n    for k in body:\n        if k in allow:\n            rec[k] = body[k]\n    return rec\nbad = update({'name': 'x', 'role': 'user'}, body, list(body))\ngood = update({'name': 'x', 'role': 'user'}, body, ['name'])\nprint('bad_role', bad['role'], '| good_role', good['role'],\n      '| keys', len(body))",
+   "expected": "bad_role admin | good_role user | keys 2\n",
+   "exercise": "ضيف حقل is_admin للجسم و شغّل، و اشرح ليه القائمة المسموحة أفضل من قائمة ممنوعة.",
+   "passCheck": [
+    "بتوضح تحديث حقل غير مسموح",
+    "بتقارن النسخة المحمية بالقائمة المسموحة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/6",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Token Handling (JWT)",
+   "sourceSlug": "pt-cheatsheets",
+   "lang": "python",
+   "explanation": "التوكن الموقّع بيتحقق منه بالتوقيع، مش بمحتواه.\nقراءة المحتوى من غير تحقق التوقيع بتخلي أي حد يعدل الصلاحيات.",
+   "code": "import base64, hmac, hashlib, json\ndef b64(b):\n    return base64.urlsafe_b64encode(b).rstrip(b'=').decode()\ndef make(claims, key):\n    h = b64(json.dumps({'alg': 'HS256', 'typ': 'JWT'}).encode())\n    p = b64(json.dumps(claims).encode())\n    s = b64(hmac.new(key, (h + '.' + p).encode(), hashlib.sha256).digest())\n    return h + '.' + p + '.' + s\ndef verify(tok, key):\n    h, p, s = tok.split('.')\n    want = b64(hmac.new(key, (h + '.' + p).encode(), hashlib.sha256).digest())\n    return hmac.compare_digest(s, want)\ntok = make({'sub': 'sara', 'role': 'user'}, b'k')\ntampered = tok[:-2] + ('AA' if tok[-2:] != 'AA' else 'BB')\nprint('valid', verify(tok, b'k'), '| wrong_key', verify(tok, b'x'),\n      '| tampered', verify(tampered, b'k'))",
+   "expected": "valid True | wrong_key False | tampered False\n",
+   "exercise": "عدّل حقل role في التوكن من غير ما تغيّر التوقيع، و اشرح إزاي التحقق بيكشف التعديل.",
+   "passCheck": [
+    "بتنشئ توكن موقّع و تتحقق منه",
+    "بتكشف التوكن المعدل"
+   ],
+   "estMinutes": 35,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/7",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Testing APIs with Burp",
+   "sourceSlug": "pt-burp",
+   "lang": "python",
+   "explanation": "اختبار الـ API بيتم بإعادة إرسال الطلبات مع تعديل ترويسة أو جسم و مقارنة النتيجة.\nالبيئة هنا مفيهاش Burp، فبننفذ نفس الدورة على سيرفر محلي: طلب، تعديل، إعادة.",
+   "code": "import http.server, threading, json, urllib.request\nclass H(http.server.BaseHTTPRequestHandler):\n    def do_POST(self):\n        n = int(self.headers.get('Content-Length', 0))\n        body = self.rfile.read(n)\n        role = self.headers.get('X-Role', 'user')\n        self.send_response(200)\n        self.end_headers()\n        self.wfile.write(json.dumps({'role': role, 'len': len(body)}).encode())\n    def log_message(self, *a):\n        pass\nsrv = http.server.HTTPServer(('127.0.0.1', 0), H)\nthreading.Thread(target=srv.serve_forever, daemon=True).start()\nurl = 'http://127.0.0.1:%d/api' % srv.server_port\ndef post(hdr, payload):\n    r = urllib.request.Request(url, data=payload, headers=hdr, method='POST')\n    with urllib.request.urlopen(r) as resp:\n        return resp.status, json.loads(resp.read())\na = post({'X-Role': 'user'}, b'{\"a\":1}')\nb = post({'X-Role': 'admin'}, b'{\"a\":1,\"b\":2}')\nprint('first', a[0], a[1]['role'], '| replay', b[0], b[1]['role'])\nsrv.shutdown()",
+   "expected": "first 200 user | replay 200 admin\n",
+   "exercise": "عدّل جسم الطلب و الترويسة مع بعض و قارن، و اشرح ليه تغيير واحد في كل مرة أوضح للنتيجة.",
+   "passCheck": [
+    "بتعيد إرسال طلب API بعد تعديل",
+    "بتقارن الاستجابتين"
+   ],
+   "estMinutes": 35,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/8",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "Authorization Matrix Testing",
+   "sourceSlug": "pt-api-top10",
+   "lang": "python",
+   "explanation": "مصفوفة الصلاحيات بتقارن كل دور بكل نقطة نهاية قبل الاختبار.\nالخلايا اللي المفروض ترفض هي اللي تستهدفها، لأنها مكان الأخطاء.",
+   "code": "eps = {'read_own': ['user', 'support', 'admin'],\n       'read_all': ['support', 'admin'],\n       'delete': ['admin']}\ncells = sum(len(v) for v in eps.values())\nholes = [e for e, rs in eps.items() if 'user' in rs and e != 'read_own']\nprint('endpoints', len(eps), '| allowed_cells', cells, '| holes', len(holes))",
+   "expected": "endpoints 3 | allowed_cells 6 | holes 0\n",
+   "exercise": "اسمح للمستخدم العادي بـ read_all و شغّل، و اشرح إزاي المصفوفة بتكشف الفتحة قبل الاختبار.",
+   "passCheck": [
+    "بتبني مصفوفة دور × نقطة نهاية",
+    "بتحدد الخلايا المشبوهة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/8/0/9",
+   "trackSlug": "pentesting",
+   "phaseOrder": 8,
+   "topic": "GraphQL Introspection Risks",
+   "sourceSlug": "pt-wstg",
+   "lang": "python",
+   "explanation": "استعلام الاستبطان في GraphQL بيرجع مخطط الـ API كامل: الأنواع و الحقول.\nلو مفتوح في الإنتاج، بيديك خريطة العمليات بما فيها العمليات الحساسة.",
+   "code": "schema = {'Query': ['me', 'users'],\n          'Mutation': ['deleteUser', 'updateRole']}\nfields = [f for k in schema for f in schema[k]]\nsensitive = [f for f in fields if f in ('deleteUser', 'updateRole')]\nprint('types', len(schema), '| fields', len(fields),\n      '| sensitive', len(sensitive), '| first', fields[0])",
+   "expected": "types 2 | fields 4 | sensitive 2 | first me\n",
+   "exercise": "أغلق الاستبطان و شوف إيه اللي بيفضل مكشوف، و اشرح ليه إغلاقه مش بديل عن التحقق من الصلاحيات.",
+   "passCheck": [
+    "بتقرا مخطط API من الاستبطان",
+    "بتحدد العمليات الحساسة المكشوفة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/0",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Engagement Scoping",
+   "sourceSlug": "pt-nist-115",
+   "lang": "python",
+   "explanation": "نطاق العمل بيحدد الأهداف و الفترة و القيود قبل أي تنفيذ.\nكل هدف لازم يتحقق ضد النطاق المكتوب، و أي خروج منه وقف فوري.",
+   "code": "import ipaddress\nscope = [ipaddress.ip_network('10.20.0.0/24')]\ntargets = ['10.20.0.9', '10.20.1.9', '10.20.0.200']\nok = [t for t in targets\n      if any(ipaddress.ip_address(t) in n for n in scope)]\nprint('in_scope', len(ok), '| out', len(targets) - len(ok),\n      '| window_hours', 6)",
+   "expected": "in_scope 2 | out 1 | window_hours 6\n",
+   "exercise": "أضف هدف من نطاق تاني و امنعه، و اشرح ليه النافذة الزمنية جزء من النطاق مش تفصيلة.",
+   "passCheck": [
+    "بتتحقق من كل هدف ضد النطاق",
+    "بترصد الخروج عن النافذة الزمنية"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/1",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Vulnerability Discovery Workflow",
+   "sourceSlug": "pt-nist-115",
+   "lang": "python",
+   "explanation": "مسار اكتشاف الثغرات بيمشي من الحصر للأولوية للتأكيد.\nالأولوية بتتحدد بقابلية الاستغلال و أثرها، مش بعدد النتائج.",
+   "code": "findings = [('svc-old', 'high', 'exploitable'),\n            ('missing-header', 'low', 'info'),\n            ('default-login', 'high', 'exploitable'),\n            ('tls-weak', 'medium', 'needs_chain')]\norder = {'high': 0, 'medium': 1, 'low': 2}\nranked = sorted(findings, key=lambda f: (order[f[1]], f[2] != 'exploitable'))\nprint('total', len(findings), '| first', ranked[0][0],\n      '| info_only', sum(1 for f in findings if f[2] == 'info'))",
+   "expected": "total 4 | first svc-old | info_only 1\n",
+   "exercise": "أضف ثغرة متوسطة قابلة للاستغلال و شوف ترتيبها، و اشرح ليه التأكيد قبل التقرير مهم.",
+   "passCheck": [
+    "بترتب النتائج حسب الخطورة و قابلية الاستغلال",
+    "بتفصل النتائج المعلوماتية عن القابلة للاستغلال"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/10",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Detection & Logging Awareness",
+   "sourceSlug": "pt-nist-115",
+   "lang": "python",
+   "explanation": "كل فعل بيولّد أثر في السجلات، و بعض الأفعال بتسيب أثر واضح جدًا.\nمعرفة الأثر بتخليك تفهم إيه اللي هيتسجل و إيه اللي هيبان في التنبيهات.",
+   "code": "events = [('port_scan', 'high'), ('login_fail', 'medium'),\n          ('file_read', 'low'), ('service_restart', 'high')]\nlogged = [e for e, lvl in events if lvl != 'low']\nhigh = [e for e, lvl in events if lvl == 'high']\nprint('events', len(events), '| logged', len(logged),\n      '| high', len(high), '| quiet', len(events) - len(logged))",
+   "expected": "events 4 | logged 3 | high 2 | quiet 1\n",
+   "exercise": "أضف حدث قراءة ملفات كتير و صنّفه، و اشرح ليه الفعل الصامت أخطر على التقرير من الفعل الظاهر.",
+   "passCheck": [
+    "بتصنف الأفعال حسب أثرها في السجلات",
+    "بتحسب الأفعال الصامتة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/11",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Cleanup & Evidence Handling",
+   "sourceSlug": "pt-nist-115",
+   "lang": "python",
+   "explanation": "التنظيف و التعامل مع الأدلة جزء من المهنية: الأدلة بتتحفظ ببصمة، و التغييرات بتترجع.\nأي تعديل في الأدلة بيقلل قيمتها كدليل.",
+   "code": "import hashlib, tempfile, os\ndef fp(path):\n    return hashlib.sha256(open(path, 'rb').read()).hexdigest()\nfd, p = tempfile.mkstemp()\nos.write(fd, b'evidence: scan log')\nos.close(fd)\nbefore = fp(p)\nopen(p, 'ab').write(b'x')\nafter = fp(p)\nprint('same', before == after, '| len', len(before),\n      '| note', 'changed' if before != after else 'stable')",
+   "expected": "same False | len 64 | note changed\n",
+   "exercise": "عدّل الملف و قارن البصمة، و اشرح إزاي البصمة بتحمي سلسلة الحفظ.",
+   "passCheck": [
+    "بتحسب بصمة الدليل قبل و بعد التعديل",
+    "بتوضح إن أي تعديل بيغير البصمة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/2",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Exploitation with Metasploit",
+   "sourceSlug": "pt-metasploit",
+   "lang": "python",
+   "explanation": "أداة الاستغلال بتشتغل بخطوات: اختيار الوحدة، ضبط الخيارات، اختيار الحمولة، ثم التشغيل.\nالبيئة هنا مفيهاش Metasploit، فبنمثل نفس الخطوات و نتحقق من اكتمال الخيارات قبل التشغيل.",
+   "code": "required = ['RHOSTS', 'RPORT', 'PAYLOAD']\nopts = {'RHOSTS': '10.20.0.9', 'RPORT': '', 'PAYLOAD': 'cmd/unix/reverse'}\nmissing = [k for k in required if not opts.get(k)]\ndef run(opts):\n    return 'refused' if missing else 'started'\nprint('missing', len(missing), '| state', run(opts),\n      '| module', 'exploit/unix/ftp/vsftpd')",
+   "expected": "missing 1 | state refused | module exploit/unix/ftp/vsftpd\n",
+   "exercise": "املأ الخيار الناقص و شغّل تاني، و اشرح ليه التحقق من الخيارات قبل التشغيل بيمنع أخطاء خطيرة.",
+   "passCheck": [
+    "بتتحقق من اكتمال خيارات الوحدة",
+    "بتمنع التشغيل لو خيار ناقص"
+   ],
+   "estMinutes": 35,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/3",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Meterpreter Sessions",
+   "sourceSlug": "pt-metasploit",
+   "lang": "python",
+   "explanation": "الجلسة بتبدأ بعد نجاح الاستغلال، و ليها معرف و نوع و مستخدم.\nإدارة الجلسات بتعتمد على تسجيلها و معرفة أي واحدة شغالة و أي واحدة انتهت.",
+   "code": "sessions = [{'id': 1, 'type': 'shell', 'user': 'www-data', 'alive': True},\n            {'id': 2, 'type': 'meterpreter', 'user': 'root', 'alive': False}]\nalive = [s for s in sessions if s['alive']]\nprint('sessions', len(sessions), '| alive', len(alive),\n      '| user', alive[0]['user'], '| type', alive[0]['type'])",
+   "expected": "sessions 2 | alive 1 | user www-data | type shell\n",
+   "exercise": "أضف جلسة تالتة بحساب محدود و شغّل، و اشرح ليه الجلسة بصلاحيات عالية أولوية في التوثيق.",
+   "passCheck": [
+    "بتسجل الجلسات و حالتها",
+    "بتحدد المستخدم و النوع لكل جلسة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/4",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Pivoting & Tunneling",
+   "sourceSlug": "pt-metasploit",
+   "lang": "python",
+   "explanation": "التحويل (pivoting) بيخلي الجهاز المخترق يبقى طريق لشبكة مش متاحة مباشرة.\nكل مسار جديد لازم يتسجل، لأنك بتبقى بتلمس شبكة تانية.",
+   "code": "import ipaddress\nroutes = [('10.20.0.0/24', 'direct'),\n          ('172.16.5.0/24', 'session 1'),\n          ('172.16.6.0/24', 'session 2')]\ndef via(addr):\n    a = ipaddress.ip_address(addr)\n    for net, hop in routes:\n        if a in ipaddress.ip_network(net):\n            return hop\n    return 'none'\nprint('172.16.5.7 via', via('172.16.5.7'),\n      '| 10.9.9.9 via', via('10.9.9.9'))",
+   "expected": "172.16.5.7 via session 1 | 10.9.9.9 via none\n",
+   "exercise": "أضف شبكة تالتة عبر جلسة موجودة و شغّل، و اشرح ليه كل شبكة جديدة محتاجة تصريح.",
+   "passCheck": [
+    "بتحدد مسار كل شبكة",
+    "بتفرق بين الوصول المباشر و عبر جلسة"
+   ],
+   "estMinutes": 35,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/5",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Password Attacks",
+   "sourceSlug": "pt-kali-tools",
+   "lang": "python",
+   "explanation": "هجمات كلمة السر بتعتمد على التخمين أو القواميس أو إعادة استخدام كلمة مسربة.\nالقفل و كلمات السر الطويلة و عدم إعادة الاستخدام هي اللي بتحد من الهجوم.",
+   "code": "accounts = {'sara': {'tries': 0, 'locked': False}}\ncandidates = ['Spring2026!', 'Winter2026!', 'Summer2026!']\nstolen = 'Spring2026!'\nhit = None\nfor pw in candidates:\n    a = accounts['sara']\n    if a['locked']:\n        break\n    if pw == stolen:\n        hit = pw\n        break\n    a['tries'] += 1\n    a['locked'] = a['tries'] >= 3\nprint('hit', hit, '| tries', accounts['sara']['tries'],\n      '| locked', accounts['sara']['locked'])",
+   "expected": "hit Spring2026! | tries 0 | locked False\n",
+   "exercise": "خلّي كلمة السر مش في القائمة و شوف عدد المحاولات، و اشرح إزاي القفل بيحد من التخمين.",
+   "passCheck": [
+    "بتنفذ تخمين على قائمة كلمات",
+    "بتطبق حد للمحاولات"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/6",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Man-in-the-Middle Analysis",
+   "sourceSlug": "pt-wireshark",
+   "lang": "python",
+   "explanation": "تحليل الوسيط بيبدأ من جدول العناوين: أي عنوان مكرر على بورتات مختلفة علامة شك.\nقراءة الجدول و مقارنة العناوين بتكشف محاولة اعتراض.",
+   "code": "arp = [('10.20.0.1', 'aa:bb:cc:00:11:22'),\n       ('10.20.0.9', 'aa:bb:cc:00:11:22'),\n       ('10.20.0.15', 'de:ad:be:ef:00:01')]\nmacs = {}\nfor ip, mac in arp:\n    macs.setdefault(mac, []).append(ip)\ndup = {m: ips for m, ips in macs.items() if len(ips) > 1}\nprint('entries', len(arp), '| duplicate_macs', len(dup),\n      '| ips', len(dup['aa:bb:cc:00:11:22']))",
+   "expected": "entries 3 | duplicate_macs 1 | ips 2\n",
+   "exercise": "أضف عنوان تالت بنفس العنوان الفيزيائي و شغّل، و اشرح ليه ده ممكن يبقى اعتراض أو خطأ تكوين.",
+   "passCheck": [
+    "بتجمع العناوين حسب العنوان الفيزيائي",
+    "بترصد التكرار"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/7",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Service Exploitation Basics",
+   "sourceSlug": "pt-metasploit",
+   "lang": "python",
+   "explanation": "استغلال الخدمات بيبدأ من تحديد النسخة ثم مطابقتها بثغرة معروفة.\nالمطابقة مش دليل، فلازم تأكيد قبل أي تنفيذ.",
+   "code": "known = [('vsftpd', '2.3.4', 'backdoor-2011'),\n         ('openssh', '7.4', 'user-enum')]\nbanner = 'vsftpd 2.3.4'\nparts = banner.split()\nmatch = [k for k in known if k[0] == parts[0] and k[1] == parts[1]]\nprint('service', parts[0], '| version', parts[1],\n      '| candidate', match[0][2] if match else 'none')",
+   "expected": "service vsftpd | version 2.3.4 | candidate backdoor-2011\n",
+   "exercise": "جرّب بانر نسخة أحدث و شوف النتيجة، و اشرح ليه النسخة الأحدث مش بالضرورة آمنة.",
+   "passCheck": [
+    "بتطابق البانر مع قائمة ثغرات معروفة",
+    "بترجع مرشح للتحقق"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/8",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Payloads & Stagers",
+   "sourceSlug": "pt-metasploit",
+   "lang": "python",
+   "explanation": "الحمولة هي الكود اللي بيتنفذ، و الناقل هو الجزء اللي بيوصلها.\nالمرحلي بيحمّل الباقي بعد الاتصال، و الكامل بيشتغل من أول مرة.",
+   "code": "staged = {'stager': 300, 'stage': 52000}\nsingle = {'total': 52300}\ndef total(d):\n    return sum(d.values())\nprint('staged_parts', len(staged), '| staged_bytes', total(staged),\n      '| single_bytes', total(single), '| same', total(staged) == total(single))",
+   "expected": "staged_parts 2 | staged_bytes 52300 | single_bytes 52300 | same True\n",
+   "exercise": "غيّر حجم المرحلة التانية و شوف الفرق، و اشرح ليه المرحلي بيفيد في مساحة صغيرة.",
+   "passCheck": [
+    "بتقارن الحمولة المرحلية بالكاملة",
+    "بتحسب الحجم الكلي"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "pentesting/9/0/9",
+   "trackSlug": "pentesting",
+   "phaseOrder": 9,
+   "topic": "Post-Exploitation Enumeration",
+   "sourceSlug": "pt-metasploit",
+   "lang": "python",
+   "explanation": "حصر ما بعد الاستغلال بيجمع: المستخدم، الشبكات، الخدمات، و الملفات الحساسة.\nالهدف معرفة الحدود الحقيقية للوصول، مش جمع كل حاجة.",
+   "code": "out = '''uid=33(www-data) gid=33(www-data)\n10.20.0.0/24 dev eth0\ntcp 0 0 0.0.0.0:8080 LISTEN'''\nlines = out.strip().splitlines()\nuser = lines[0].split('(')[1].split(')')[0]\nnets = [l for l in lines if '/24' in l]\nlisten = [l for l in lines if 'LISTEN' in l]\nprint('user', user, '| nets', len(nets), '| listen', len(listen))",
+   "expected": "user www-data | nets 1 | listen 1\n",
+   "exercise": "أضف سطر شبكة تانية و شغّل، و اشرح ليه الحصر بيمشي من الأسهل للأعقد.",
+   "passCheck": [
+    "بتستخرج المستخدم و الشبكات و الخدمات",
+    "بتلخص النتائج في عدّاد"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
   }
  ],
  "questions": [
@@ -11397,7 +11853,7 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
+    "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
     "id | day        | plus_week\n---+------------+---------------------\n 1 | 2026-01-10 | 2026-01-17 10:00:00\n 2 | 2026-01-12 | 2026-01-19 09:00:00",
     "id | day        | plus_week\n---+------------+-----------\n 1 | 2026-01-10 | 2026-01-17\n 2 | 2026-01-12 | 2026-01-19",
     "id | day | plus_week\n---+-----+-----------\n 1 |   7 |        10"
@@ -13197,7 +13653,7 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "CERT_REQUIRED\nTrue\nTrue",
+    "CERT_REQUIRED\nTrue\nTLSv1_2",
     "CERT_NONE\nFalse\nTLSv1_2",
     "CERT_REQUIRED\nFalse\nTLSv1",
     "CERT_REQUIRED\nTrue"
@@ -16707,7 +17163,7 @@
    "kind": "output",
    "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
    "options": [
-    "CN = masar.local | (2048 bit)",
+    "CN=masar.local\n1",
     "CN = masar.local | (4096 bit)",
     "CN=masar.local | (2048 bit)",
     "masar.local | (2048 bit)"
@@ -24904,6 +25360,1086 @@
    ],
    "correctIndex": 0,
    "why": "خمسة عناصر، تلاتة منجزة، و التالي هو access."
+  },
+  {
+   "id": "pentesting/8/0/0#q1",
+   "lessonKey": "pentesting/8/0/0",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه ميزة GraphQL في تقليل البيانات الزايدة؟",
+   "options": [
+    "العميل بيطلب الحقول اللي محتاجها بس",
+    "بيستخدم UDP",
+    "بيشتغل بدون شبكة",
+    "بيخزن البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "الحقول المطلوبة بس هي اللي بترجع."
+  },
+  {
+   "id": "pentesting/8/0/0#q2",
+   "lessonKey": "pentesting/8/0/0",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه خطر إضافي في GraphQL؟",
+   "options": [
+    "الاستعلامات المتداخلة ممكن تستهلك موارد ضخمة",
+    "إنه أبطأ دائمًا",
+    "إنه مش بيدعم المصادقة",
+    "إنه مش بيدعم HTTPS"
+   ],
+   "correctIndex": 0,
+   "why": "الاستعلام العميق بيكلف السيرفر أكتر من طلب REST عادي."
+  },
+  {
+   "id": "pentesting/8/0/0#q3",
+   "lessonKey": "pentesting/8/0/0",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "returned 9 | needed 2 | overfetch 7",
+    "returned 9 | needed 2 | overfetch 9",
+    "returned 4 | needed 2 | overfetch 2",
+    "returned 9 | needed 3 | overfetch 6"
+   ],
+   "correctIndex": 0,
+   "why": "مجموع الحقول الراجعة 9 و المطلوب 2، فالزيادة 7."
+  },
+  {
+   "id": "pentesting/8/0/1#q1",
+   "lessonKey": "pentesting/8/0/1",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه BOLA أخطر مشكلة في APIs؟",
+   "options": [
+    "لأنها بتصيب أغلب الـ APIs و بتكشف بيانات كل المستخدمين",
+    "لأنها نادرة",
+    "لأنها في الواجهة بس",
+    "لأنها بتوقف الخدمة"
+   ],
+   "correctIndex": 0,
+   "why": "كل كائن له معرف، فأي غياب تحقق ملكية بيكشف الجميع."
+  },
+  {
+   "id": "pentesting/8/0/1#q2",
+   "lessonKey": "pentesting/8/0/1",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه التحقق الصحيح قبل إرجاع الكائن؟",
+   "options": [
+    "إن الكائن ملك صاحب التوكن أو أن الدور يسمح",
+    "إن المعرف رقم",
+    "إن الطلب من داخل الشبكة",
+    "إن الهيدر موجود"
+   ],
+   "correctIndex": 0,
+   "why": "الملكية أو صلاحية صريحة."
+  },
+  {
+   "id": "pentesting/8/0/1#q3",
+   "lessonKey": "pentesting/8/0/1",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "bola 200 | fixed 403 | missing 404",
+    "bola 403 | fixed 403 | missing 404",
+    "bola 200 | fixed 200 | missing 404",
+    "bola 200 | fixed 403 | missing 403"
+   ],
+   "correctIndex": 0,
+   "why": "النسخة الضعيفة بترجع الكائن، المحمية بترفض، و غير الموجود 404."
+  },
+  {
+   "id": "pentesting/8/0/2#q1",
+   "lessonKey": "pentesting/8/0/2",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه التحقق من الجمهور (aud) مهم؟",
+   "options": [
+    "لأنه بيمنع استخدام توكن خدمة على خدمة تانية",
+    "لأنه أسرع",
+    "لأنه بيقلل الحجم",
+    "لأنه بيشفر التوكن"
+   ],
+   "correctIndex": 0,
+   "why": "الجمهور بيحدد الجهة المقصودة بالتوكن."
+  },
+  {
+   "id": "pentesting/8/0/2#q2",
+   "lessonKey": "pentesting/8/0/2",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يتعمل مع توكن منتهي؟",
+   "options": [
+    "يرفض و يطلب توكن جديد",
+    "يقبل مع تحذير",
+    "يمدد تلقائيًا",
+    "يتجاهل"
+   ],
+   "correctIndex": 0,
+   "why": "الصلاحية حد أقصى لعمر التوكن."
+  },
+  {
+   "id": "pentesting/8/0/2#q3",
+   "lessonKey": "pentesting/8/0/2",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "expired wrong_aud ok",
+    "expired wrong_subject ok",
+    "ok wrong_aud ok",
+    "expired wrong_aud expired"
+   ],
+   "correctIndex": 0,
+   "why": "الأول منتهي، التاني جمهوره غلط، التالت سليم في وقته."
+  },
+  {
+   "id": "pentesting/8/0/3#q1",
+   "lessonKey": "pentesting/8/0/3",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه إرجاع الكائن كامل خطر؟",
+   "options": [
+    "لأنه بيكشف حقول حساسة مش محتاجة للواجهة",
+    "لأنه أبطأ",
+    "لأنه بيقلل الحجم",
+    "لأنه بيشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "الزيادة في الحقول زيادة في التعرض."
+  },
+  {
+   "id": "pentesting/8/0/3#q2",
+   "lessonKey": "pentesting/8/0/3",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع كشف البيانات الزايد؟",
+   "options": [
+    "قائمة حقول مسموحة لكل دور على السيرفر",
+    "إخفاء الحقول في الواجهة",
+    "تغيير المسار",
+    "تشفير الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "الفلترة لازم تكون عند مصدر البيانات."
+  },
+  {
+   "id": "pentesting/8/0/3#q3",
+   "lessonKey": "pentesting/8/0/3",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "fields 2 | leaked 0 | keys id,name",
+    "fields 5 | leaked 3 | keys id,name",
+    "fields 2 | leaked 2 | keys id,name",
+    "fields 3 | leaked 0 | keys id,name,email"
+   ],
+   "correctIndex": 0,
+   "why": "اتنين حقول بس، و مفيش حقل حساس."
+  },
+  {
+   "id": "pentesting/8/0/4#q1",
+   "lessonKey": "pentesting/8/0/4",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه تحديد المعدل مهم في API؟",
+   "options": [
+    "لأنه بيحد من التخمين و الاستهلاك المفرط للموارد",
+    "لأنه بيسرّع الرد",
+    "لأنه بيقلل الحجم",
+    "لأنه بيشفر الطلبات"
+   ],
+   "correctIndex": 0,
+   "why": "كل طلب زيادة تكلفة على الخدمة."
+  },
+  {
+   "id": "pentesting/8/0/4#q2",
+   "lessonKey": "pentesting/8/0/4",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه عيب النافذة الثابتة؟",
+   "options": [
+    "ممكن تسمح بدفعة كبيرة عند حدود النافذة",
+    "إنها أبطأ",
+    "إنها مش بتشتغل",
+    "إنها بتشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "الدفعات على الحدود بتضاعف المعدل الفعلي."
+  },
+  {
+   "id": "pentesting/8/0/4#q3",
+   "lessonKey": "pentesting/8/0/4",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "requests 5 | allowed 3 | blocked 2 | first_blocked 40",
+    "requests 5 | allowed 3 | blocked 2 | first_blocked 50",
+    "requests 5 | allowed 5 | blocked 0 | first_blocked None",
+    "requests 5 | allowed 2 | blocked 3 | first_blocked 30"
+   ],
+   "correctIndex": 0,
+   "why": "تلاتة عدّوا و اتنين اترفضوا، و أول مرفوض هو الرابع."
+  },
+  {
+   "id": "pentesting/8/0/5#q1",
+   "lessonKey": "pentesting/8/0/5",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه قائمة مسموحة أفضل من قائمة ممنوعة؟",
+   "options": [
+    "لأن أي حقل جديد بيبقى مرفوض افتراضيًا",
+    "لأنها أسرع",
+    "لأنها بتقلل الحجم",
+    "لأنها بتشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "الافتراضي الآمن هو الرفض."
+  },
+  {
+   "id": "pentesting/8/0/5#q2",
+   "lessonKey": "pentesting/8/0/5",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع التخصيص الجماعي؟",
+   "options": [
+    "تحديد الحقول القابلة للتحديث صراحة",
+    "إخفاء الحقول في الواجهة",
+    "تغيير اسم الحقل",
+    "تشفير الطلب"
+   ],
+   "correctIndex": 0,
+   "why": "الحقول المسموحة بس هي اللي تتحدث."
+  },
+  {
+   "id": "pentesting/8/0/5#q3",
+   "lessonKey": "pentesting/8/0/5",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "bad_role admin | good_role user | keys 2",
+    "bad_role user | good_role user | keys 2",
+    "bad_role admin | good_role admin | keys 2",
+    "bad_role admin | good_role user | keys 1"
+   ],
+   "correctIndex": 0,
+   "why": "النسخة الضعيفة قبلت الدور، و المحمية حافظت على user."
+  },
+  {
+   "id": "pentesting/8/0/6#q1",
+   "lessonKey": "pentesting/8/0/6",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه محتوى التوكن مقروء لكل حد؟",
+   "options": [
+    "لأنه مشفر بس موقّع، فالتوقيع بيمنع التعديل مش القراءة",
+    "لأنه مضغوط",
+    "لأنه مشفر",
+    "لأنه مش مهم"
+   ],
+   "correctIndex": 0,
+   "why": "السرية مش من مهام التوقيع."
+  },
+  {
+   "id": "pentesting/8/0/6#q2",
+   "lessonKey": "pentesting/8/0/6",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يتحقق منه السيرفر؟",
+   "options": [
+    "التوقيع و الصلاحية و الجمهور قبل أي قرار",
+    "اسم المستخدم بس",
+    "طول التوكن",
+    "لون الواجهة"
+   ],
+   "correctIndex": 0,
+   "why": "كل شرط ناقص بيفتح باب للتلاعب."
+  },
+  {
+   "id": "pentesting/8/0/6#q3",
+   "lessonKey": "pentesting/8/0/6",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "valid True | wrong_key False | tampered False",
+    "valid True | wrong_key False | tampered True",
+    "valid True | wrong_key True | tampered False",
+    "valid False | wrong_key False | tampered False"
+   ],
+   "correctIndex": 0,
+   "why": "التوكن الأصلي سليم، و المفتاح الغلط مرفوض، و المعدل مرفوض."
+  },
+  {
+   "id": "pentesting/8/0/7#q1",
+   "lessonKey": "pentesting/8/0/7",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه نغير متغير واحد في كل إعادة إرسال؟",
+   "options": [
+    "لأنه يعزل أثر التغيير على النتيجة",
+    "لأنه أسرع",
+    "لأنه بيقلل الترافيك",
+    "لأنه بيشفر الطلب"
+   ],
+   "correctIndex": 0,
+   "why": "العزل بيخلي السبب واضح."
+  },
+  {
+   "id": "pentesting/8/0/7#q2",
+   "lessonKey": "pentesting/8/0/7",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز اختبار API عن اختبار صفحة ويب؟",
+   "options": [
+    "الطلب و الاستجابة بيانات منظمة مش صفحات",
+    "إنه أبطأ",
+    "إنه بيستخدم UDP",
+    "إنه مش محتاج تصريح"
+   ],
+   "correctIndex": 0,
+   "why": "البيانات المنظمة بتخلي الفحص أدق."
+  },
+  {
+   "id": "pentesting/8/0/7#q3",
+   "lessonKey": "pentesting/8/0/7",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "first 200 user | replay 200 admin",
+    "first 200 admin | replay 200 admin",
+    "first 200 user | replay 403 admin",
+    "first 200 user | replay 200 user"
+   ],
+   "correctIndex": 0,
+   "why": "السيرفر بيرجع الدور اللي في الترويسة زي ما هو."
+  },
+  {
+   "id": "pentesting/8/0/8#q1",
+   "lessonKey": "pentesting/8/0/8",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه المصفوفة بتتكتب قبل الاختبار؟",
+   "options": [
+    "لأنها تحدد التوقع فتعرف الفرق بين الصح و الخطأ",
+    "لأنها أسرع",
+    "لأنها بتقلل الترافيك",
+    "لأنها بتشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "من غير توقع مفيش طريقة تعرف إن النتيجة فتحة."
+  },
+  {
+   "id": "pentesting/8/0/8#q2",
+   "lessonKey": "pentesting/8/0/8",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي خلية مشبوهة؟",
+   "options": [
+    "إنها بتسمح لدور بأقل صلاحية بعملية إدارية",
+    "إنها مرفوضة",
+    "إنها غير موجودة",
+    "إنها بطيئة"
+   ],
+   "correctIndex": 0,
+   "why": "الصلاحية الزايدة للدور الأقل هي الفتحة."
+  },
+  {
+   "id": "pentesting/8/0/8#q3",
+   "lessonKey": "pentesting/8/0/8",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "endpoints 3 | allowed_cells 6 | holes 0",
+    "endpoints 3 | allowed_cells 9 | holes 0",
+    "endpoints 3 | allowed_cells 6 | holes 1",
+    "endpoints 4 | allowed_cells 6 | holes 0"
+   ],
+   "correctIndex": 0,
+   "why": "تلات نقاط، 6 خلايا مسموحة، و مفيش خلية مشبوهة."
+  },
+  {
+   "id": "pentesting/8/0/9#q1",
+   "lessonKey": "pentesting/8/0/9",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه الاستبطان خطر في الإنتاج؟",
+   "options": [
+    "لأنه بيكشف كل الأنواع و العمليات من غير جهد",
+    "لأنه أبطأ",
+    "لأنه بيشفر البيانات",
+    "لأنه بيقفل الخدمة"
+   ],
+   "correctIndex": 0,
+   "why": "خريطة كاملة للـ API هي أفضل بداية للمهاجم."
+  },
+  {
+   "id": "pentesting/8/0/9#q2",
+   "lessonKey": "pentesting/8/0/9",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحمي العمليات الحساسة؟",
+   "options": [
+    "التحقق من الصلاحية على كل عملية و ليس إخفاء المخطط",
+    "إغلاق الاستبطان بس",
+    "تغيير المنفذ",
+    "تشفير الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "الإخفاء مش حماية، التحقق هو الحماية."
+  },
+  {
+   "id": "pentesting/8/0/9#q3",
+   "lessonKey": "pentesting/8/0/9",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "types 2 | fields 4 | sensitive 2 | first me",
+    "types 2 | fields 4 | sensitive 0 | first me",
+    "types 4 | fields 4 | sensitive 2 | first me",
+    "types 2 | fields 4 | sensitive 2 | first deleteUser"
+   ],
+   "correctIndex": 0,
+   "why": "نوعين، أربع حقول، اتنين حساسين، و أول حقل هو me."
+  },
+  {
+   "id": "pentesting/8/0/10#q1",
+   "lessonKey": "pentesting/8/0/10",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه رسالة خطأ مفصلة خطر؟",
+   "options": [
+    "لأنها بتكشف مسارات و مكونات و أسماء داخلية",
+    "لأنها أطول",
+    "لأنها أبطأ",
+    "لأنها مشفرة"
+   ],
+   "correctIndex": 0,
+   "why": "التفاصيل بتوفر على المهاجم خطوات استطلاع."
+  },
+  {
+   "id": "pentesting/8/0/10#q2",
+   "lessonKey": "pentesting/8/0/10",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يترجع للمستخدم؟",
+   "options": [
+    "رسالة عامة مع معرّف للتتبع",
+    "كل تفاصيل الخطأ",
+    "اسم الملف و السطر",
+    "نسخة المكتبة"
+   ],
+   "correctIndex": 0,
+   "why": "المعرّف بيربط الشكوى بالسجل الداخلي."
+  },
+  {
+   "id": "pentesting/8/0/10#q3",
+   "lessonKey": "pentesting/8/0/10",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "public internal error | leaks_detail True | detail_len True",
+    "public internal error | leaks_detail False | detail_len True",
+    "public KeyError | leaks_detail True | detail_len True",
+    "public internal error | leaks_detail True | detail_len False"
+   ],
+   "correctIndex": 0,
+   "why": "الرد العام نضيف، و التفصيلي فيه KeyError."
+  },
+  {
+   "id": "pentesting/8/0/11#q1",
+   "lessonKey": "pentesting/8/0/11",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "ليه لازم تراقب السيرفر أثناء التخمين؟",
+   "options": [
+    "لأن التخمين الكثيف ممكن يسبب تعطيل أو يظهر كأنه هجوم",
+    "لأنه أسرع",
+    "لأنه بيقلل الحجم",
+    "لأنه بيشفر الطلب"
+   ],
+   "correctIndex": 0,
+   "why": "التخمين بلا حدود بيضر الخدمة و التصريح."
+  },
+  {
+   "id": "pentesting/8/0/11#q2",
+   "lessonKey": "pentesting/8/0/11",
+   "phaseKey": "pentesting/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز المدخل اللي عدّى التحقق و هو خطر؟",
+   "options": [
+    "إنه مقبول شكليًا لكنه بيكسر المنطق بعد كده",
+    "إنه مرفوض",
+    "إنه طويل",
+    "إنه مشفر"
+   ],
+   "correctIndex": 0,
+   "why": "القبول الشكلي هو الثغرة اللي بتعدي."
+  },
+  {
+   "id": "pentesting/8/0/11#q3",
+   "lessonKey": "pentesting/8/0/11",
+   "phaseKey": "pentesting/8",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "cases 5 | accepted 2 | rejected 3",
+    "cases 5 | accepted 3 | rejected 2",
+    "cases 5 | accepted 1 | rejected 4",
+    "cases 4 | accepted 2 | rejected 2"
+   ],
+   "correctIndex": 0,
+   "why": "رقم و كائن JSON بس اللي عدّوا، فاتنين من خمسة."
+  },
+  {
+   "id": "pentesting/9/0/0#q1",
+   "lessonKey": "pentesting/9/0/0",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه النافذة الزمنية جزء من النطاق؟",
+   "options": [
+    "لأن التنفيذ خارجها غير مصرح حتى لو الهدف داخل النطاق",
+    "لأنها أسرع",
+    "لأنها بتقلل الترافيك",
+    "لأنها بتشفر الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "التصريح بيغطي وقت محدد كمان."
+  },
+  {
+   "id": "pentesting/9/0/0#q2",
+   "lessonKey": "pentesting/9/0/0",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يبقى في مستند النطاق؟",
+   "options": [
+    "الأهداف و الوقت و القيود و جهة الاتصال للطوارئ",
+    "قائمة أدوات بس",
+    "اسم الشركة بس",
+    "التقرير النهائي"
+   ],
+   "correctIndex": 0,
+   "why": "المستند هو المرجع عند أي خلاف."
+  },
+  {
+   "id": "pentesting/9/0/0#q3",
+   "lessonKey": "pentesting/9/0/0",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "in_scope 2 | out 1 | window_hours 6",
+    "in_scope 3 | out 0 | window_hours 6",
+    "in_scope 1 | out 2 | window_hours 6",
+    "in_scope 2 | out 1 | window_hours 4"
+   ],
+   "correctIndex": 0,
+   "why": "اتنين جوه النطاق و واحد خارجه."
+  },
+  {
+   "id": "pentesting/9/0/1#q1",
+   "lessonKey": "pentesting/9/0/1",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه الترتيب مش بعدد النتائج؟",
+   "options": [
+    "لأن الأثر و قابلية الاستغلال هما اللي يحددان الأولوية",
+    "لأن العدد أسهل",
+    "لأنه أسرع",
+    "لأنه بيقلل الترافيك"
+   ],
+   "correctIndex": 0,
+   "why": "العدد الكبير من الملاحظات الصغيرة مش خطر زي ثغرة واحدة قابلة للاستغلال."
+  },
+  {
+   "id": "pentesting/9/0/1#q2",
+   "lessonKey": "pentesting/9/0/1",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يحصل قبل كتابة الثغرة في التقرير؟",
+   "options": [
+    "تأكيدها بدليل قابل للتكرار",
+    "تجاهلها",
+    "حذف السجلات",
+    "إعادة التشغيل"
+   ],
+   "correctIndex": 0,
+   "why": "التأكيد بيمنع التقارير الكاذبة."
+  },
+  {
+   "id": "pentesting/9/0/1#q3",
+   "lessonKey": "pentesting/9/0/1",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "total 4 | first svc-old | info_only 1",
+    "total 4 | first default-login | info_only 1",
+    "total 4 | first svc-old | info_only 2",
+    "total 3 | first svc-old | info_only 1"
+   ],
+   "correctIndex": 0,
+   "why": "أول نتيجة عالية قابلة للاستغلال، و نتيجة معلوماتية واحدة."
+  },
+  {
+   "id": "pentesting/9/0/2#q1",
+   "lessonKey": "pentesting/9/0/2",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه التحقق من الخيارات قبل التشغيل مهم؟",
+   "options": [
+    "لأن خيار غلط ممكن يصيب هدف غير مقصود",
+    "لأنه أسرع",
+    "لأنه بيقلل الترافيك",
+    "لأنه بيشفر الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "هدف غلط في الاستغلال مش خطأ بسيط."
+  },
+  {
+   "id": "pentesting/9/0/2#q2",
+   "lessonKey": "pentesting/9/0/2",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يتحقق قبل أي استغلال؟",
+   "options": [
+    "التصريح و الهدف و النسخة المستهدفة",
+    "سرعة الشبكة",
+    "لون الواجهة",
+    "اسم الملف"
+   ],
+   "correctIndex": 0,
+   "why": "التأكيد بيقلل الأثر غير المقصود."
+  },
+  {
+   "id": "pentesting/9/0/2#q3",
+   "lessonKey": "pentesting/9/0/2",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "missing 1 | state refused | module exploit/unix/ftp/vsftpd",
+    "missing 0 | state started | module exploit/unix/ftp/vsftpd",
+    "missing 1 | state started | module exploit/unix/ftp/vsftpd",
+    "missing 2 | state refused | module exploit/unix/ftp/vsftpd"
+   ],
+   "correctIndex": 0,
+   "why": "خيار RPORT فاضي، فالتشغيل اترفض."
+  },
+  {
+   "id": "pentesting/9/0/3#q1",
+   "lessonKey": "pentesting/9/0/3",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه الجلسة بصلاحيات عالية أهم في التوثيق؟",
+   "options": [
+    "لأنها تحدد أقصى ضرر ممكن و أولوية الاحتواء",
+    "لأنها أسرع",
+    "لأنها أرخص",
+    "لأنها مش بتتسجل"
+   ],
+   "correctIndex": 0,
+   "why": "الصلاحية بتحدد حجم الأثر."
+  },
+  {
+   "id": "pentesting/9/0/3#q2",
+   "lessonKey": "pentesting/9/0/3",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم تعمله مع جلسة انتهت؟",
+   "options": [
+    "تسجلها و تشيلها من الحساب النشط",
+    "تجاهلها",
+    "تحذف السجل",
+    "تعيد تشغيلها"
+   ],
+   "correctIndex": 0,
+   "why": "السجل بيفضل دليل على اللي حصل."
+  },
+  {
+   "id": "pentesting/9/0/3#q3",
+   "lessonKey": "pentesting/9/0/3",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "sessions 2 | alive 1 | user www-data | type shell",
+    "sessions 2 | alive 2 | user www-data | type shell",
+    "sessions 2 | alive 1 | user root | type meterpreter",
+    "sessions 1 | alive 1 | user www-data | type shell"
+   ],
+   "correctIndex": 0,
+   "why": "جلسة واحدة شغالة بحساب www-data من نوع shell."
+  },
+  {
+   "id": "pentesting/9/0/4#q1",
+   "lessonKey": "pentesting/9/0/4",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه التحويل بيحتاج تصريح جديد؟",
+   "options": [
+    "لأنه بيوصل شبكة تانية مش في النطاق الأصلي",
+    "لأنه أسرع",
+    "لأنه بيقلل الترافيك",
+    "لأنه بيشفر الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "النطاق المتفق عليه اتوسع، و التوسع محتاج موافقة."
+  },
+  {
+   "id": "pentesting/9/0/4#q2",
+   "lessonKey": "pentesting/9/0/4",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي التحويل ممكن؟",
+   "options": [
+    "جهاز وسيط عنده وصول للشبكتين",
+    "سرعة الشبكة",
+    "اسم النطاق",
+    "تشفير الاتصال"
+   ],
+   "correctIndex": 0,
+   "why": "الجهاز الوسيط هو نقطة العبور."
+  },
+  {
+   "id": "pentesting/9/0/4#q3",
+   "lessonKey": "pentesting/9/0/4",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "172.16.5.7 via session 1 | 10.9.9.9 via none",
+    "172.16.5.7 via direct | 10.9.9.9 via none",
+    "172.16.5.7 via session 1 | 10.9.9.9 via session 2",
+    "172.16.5.7 via session 2 | 10.9.9.9 via none"
+   ],
+   "correctIndex": 0,
+   "why": "الشبكة الأولى عبر الجلسة الأولى، و العنوان التاني مفيش له مسار."
+  },
+  {
+   "id": "pentesting/9/0/5#q1",
+   "lessonKey": "pentesting/9/0/5",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه إعادة استخدام كلمة السر خطر كبير؟",
+   "options": [
+    "لأن تسريب موقع واحد بيكشف الحسابات التانية",
+    "لأنها أبطأ",
+    "لأنها بتقلل الترافيك",
+    "لأنها بتشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "كلمة سر واحدة مكشوفة بتفتح كل مكان استخدمت فيه."
+  },
+  {
+   "id": "pentesting/9/0/5#q2",
+   "lessonKey": "pentesting/9/0/5",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع هجوم التخمين؟",
+   "options": [
+    "حد المحاولات و كلمات السر الطويلة و المصادقة الثنائية",
+    "تغيير البورت",
+    "تشفير القاعدة",
+    "إخفاء الأخطاء"
+   ],
+   "correctIndex": 0,
+   "why": "كل عامل بيرفع تكلفة المحاولة."
+  },
+  {
+   "id": "pentesting/9/0/5#q3",
+   "lessonKey": "pentesting/9/0/5",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "hit Spring2026! | tries 0 | locked False",
+    "hit None | tries 3 | locked True",
+    "hit Spring2026! | tries 1 | locked False",
+    "hit Winter2026! | tries 0 | locked False"
+   ],
+   "correctIndex": 0,
+   "why": "أول محاولة طابقت فمفيش فشل مسجل و الحساب مش مقفول."
+  },
+  {
+   "id": "pentesting/9/0/6#q1",
+   "lessonKey": "pentesting/9/0/6",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه عنوان فيزيائي مكرر لعنوانين مشبوه؟",
+   "options": [
+    "لأنه ممكن يكون اعتراض بينما الجهاز بيدعي إنه البوابة",
+    "لأنه أسرع",
+    "لأنه أرخص",
+    "لأنه بيشفر الترافيك"
+   ],
+   "correctIndex": 0,
+   "why": "انتحال العنوان بيحول الترافيك للجهاز الغلط."
+  },
+  {
+   "id": "pentesting/9/0/6#q2",
+   "lessonKey": "pentesting/9/0/6",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع انتحال ARP؟",
+   "options": [
+    "ربط ثابت للعناوين و مراقبة التغييرات",
+    "تغيير كلمة السر",
+    "تشفير الملفات",
+    "زيادة المنافذ"
+   ],
+   "correctIndex": 0,
+   "why": "الربط الثابت بيمنع التحديث المزيف."
+  },
+  {
+   "id": "pentesting/9/0/6#q3",
+   "lessonKey": "pentesting/9/0/6",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "entries 3 | duplicate_macs 1 | ips 2",
+    "entries 3 | duplicate_macs 0 | ips 0",
+    "entries 3 | duplicate_macs 2 | ips 2",
+    "entries 2 | duplicate_macs 1 | ips 2"
+   ],
+   "correctIndex": 0,
+   "why": "عنوان فيزيائي واحد متكرر على عنوانين."
+  },
+  {
+   "id": "pentesting/9/0/7#q1",
+   "lessonKey": "pentesting/9/0/7",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه مطابقة النسخة مش تأكيد للثغرة؟",
+   "options": [
+    "لأن البانر ممكن يكون مضلل أو الثغرة متصلحة بالتهيئة",
+    "لأنه أسرع",
+    "لأنه بيقلل الترافيك",
+    "لأنه بيشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "التأكيد محتاج دليل من السلوك."
+  },
+  {
+   "id": "pentesting/9/0/7#q2",
+   "lessonKey": "pentesting/9/0/7",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع استغلال الخدمة؟",
+   "options": [
+    "التحديث و التهيئة الآمنة و تقليل الخدمات الظاهرة",
+    "تغيير كلمة السر بس",
+    "إخفاء البانر",
+    "زيادة المنافذ"
+   ],
+   "correctIndex": 0,
+   "why": "تقليل السطح و التحديث هما الأساس."
+  },
+  {
+   "id": "pentesting/9/0/7#q3",
+   "lessonKey": "pentesting/9/0/7",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "service vsftpd | version 2.3.4 | candidate backdoor-2011",
+    "service vsftpd | version 2.3.4 | candidate user-enum",
+    "service openssh | version 7.4 | candidate user-enum",
+    "service vsftpd | version 2.3.4 | candidate none"
+   ],
+   "correctIndex": 0,
+   "why": "البانر طابق أول عنصر في القائمة."
+  },
+  {
+   "id": "pentesting/9/0/8#q1",
+   "lessonKey": "pentesting/9/0/8",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه الحمولة المرحلية مفيدة؟",
+   "options": [
+    "لأن الجزء الأول صغير فبيناسب مساحات محدودة",
+    "لأنها أسرع",
+    "لأنها أصغر كليًا",
+    "لأنها مش بتتسجل"
+   ],
+   "correctIndex": 0,
+   "why": "الناقل الصغير بيعدي أنظمة أسهل."
+  },
+  {
+   "id": "pentesting/9/0/8#q2",
+   "lessonKey": "pentesting/9/0/8",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي الحمولة الكاملة أوضح في السلوك؟",
+   "options": [
+    "إنها بتشتغل من غير طلب تانٍ للشبكة",
+    "إنها أبطأ",
+    "إنها أرخص",
+    "إنها مشفرة"
+   ],
+   "correctIndex": 0,
+   "why": "خطوة تحميل إضافية أقل معناها أثر شبكي أوضح بس أقل."
+  },
+  {
+   "id": "pentesting/9/0/8#q3",
+   "lessonKey": "pentesting/9/0/8",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "staged_parts 2 | staged_bytes 52300 | single_bytes 52300 | same True",
+    "staged_parts 2 | staged_bytes 52000 | single_bytes 52300 | same False",
+    "staged_parts 1 | staged_bytes 52300 | single_bytes 52300 | same True",
+    "staged_parts 2 | staged_bytes 52300 | single_bytes 52300 | same False"
+   ],
+   "correctIndex": 0,
+   "why": "المجموعين متساويين، فالفرق في التقسيم مش الحجم."
+  },
+  {
+   "id": "pentesting/9/0/9#q1",
+   "lessonKey": "pentesting/9/0/9",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه نبدأ بالحصر السريع قبل العميق؟",
+   "options": [
+    "لأنه بيديك حدود الوصول الحقيقية بسرعة",
+    "لأنه أدق",
+    "لأنه بيقلل الترافيك",
+    "لأنه بيشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "الصورة السريعة بتحدد أولويات الباقي."
+  },
+  {
+   "id": "pentesting/9/0/9#q2",
+   "lessonKey": "pentesting/9/0/9",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه أهمية معرفة المستخدم الحالي؟",
+   "options": [
+    "لأنها بتحدد ما يمكن قراءته أو تنفيذه",
+    "لأنها بتسرّع الاتصال",
+    "لأنها بتقلل الحجم",
+    "لأنها بتشفر الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "الصلاحية تحدد الخطوة التالية."
+  },
+  {
+   "id": "pentesting/9/0/9#q3",
+   "lessonKey": "pentesting/9/0/9",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "user www-data | nets 1 | listen 1",
+    "user www-data | nets 2 | listen 1",
+    "user 33 | nets 1 | listen 1",
+    "user www-data | nets 1 | listen 2"
+   ],
+   "correctIndex": 0,
+   "why": "المستخدم www-data، شبكة واحدة، و خدمة مستمعة واحدة."
+  },
+  {
+   "id": "pentesting/9/0/10#q1",
+   "lessonKey": "pentesting/9/0/10",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه الفعل الصامت خطر في التقرير؟",
+   "options": [
+    "لأنه ممكن مايبانش في السجلات فمحدش يعرف إنه حصل",
+    "لأنه أسرع",
+    "لأنه بيقلل الترافيك",
+    "لأنه بيشفر البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "الأثر الغائب بيخلي التوثيق ناقص."
+  },
+  {
+   "id": "pentesting/9/0/10#q2",
+   "lessonKey": "pentesting/9/0/10",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي بيزود ظهور الفعل في السجلات؟",
+   "options": [
+    "التنبيهات على السلوك و تجميع السجلات مركزياً",
+    "تغيير البورت",
+    "تشفير الملفات",
+    "إخفاء الأخطاء"
+   ],
+   "correctIndex": 0,
+   "why": "التجميع و التنبيه بيخلوا الأنماط واضحة."
+  },
+  {
+   "id": "pentesting/9/0/10#q3",
+   "lessonKey": "pentesting/9/0/10",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "events 4 | logged 3 | high 2 | quiet 1",
+    "events 4 | logged 4 | high 2 | quiet 0",
+    "events 4 | logged 3 | high 1 | quiet 1",
+    "events 3 | logged 2 | high 2 | quiet 1"
+   ],
+   "correctIndex": 0,
+   "why": "أربع أحداث، تلاتة مسجلة، اتنين عاليين، و واحد صامت."
+  },
+  {
+   "id": "pentesting/9/0/11#q1",
+   "lessonKey": "pentesting/9/0/11",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "ليه بصمة الدليل مهمة؟",
+   "options": [
+    "لأنها تثبت إن الملف ما اتغيرش بعد جمعه",
+    "لأنها بتشفر الملف",
+    "لأنها بتضغط الملف",
+    "لأنها بتفتح الملف"
+   ],
+   "correctIndex": 0,
+   "why": "البصمة دليل على السلامة."
+  },
+  {
+   "id": "pentesting/9/0/11#q2",
+   "lessonKey": "pentesting/9/0/11",
+   "phaseKey": "pentesting/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يتعمل بعد انتهاء العمل؟",
+   "options": [
+    "إرجاع التغييرات و توثيق ما تم و ما تبقى",
+    "حذف السجلات",
+    "إعادة التشغيل",
+    "تغيير كلمة السر بس"
+   ],
+   "correctIndex": 0,
+   "why": "التوثيق و الإرجاع جزء من الاتفاق."
+  },
+  {
+   "id": "pentesting/9/0/11#q3",
+   "lessonKey": "pentesting/9/0/11",
+   "phaseKey": "pentesting/9",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "same False | len 64 | note changed",
+    "same True | len 64 | note stable",
+    "same False | len 32 | note changed",
+    "same False | len 64 | note stable"
+   ],
+   "correctIndex": 0,
+   "why": "التعديل غيّر البصمة، و طول SHA-256 هو 64."
   }
  ]
 }

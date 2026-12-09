@@ -8437,6 +8437,222 @@
    "expected": "85\n100\n"
   },
   {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "المصفوفة حجمها ثابت، و القائمة بتكبر و تصغر بالعناصر.\nالاتنين بيتقروا بنفس الطريقة، لكن الطول بيتقري بـ Length للمصفوفة و Count للقائمة.",
+   "code": "int[] scores = { 10, 20, 30 };\nvar names = new List<string> { \"a\", \"b\" };\nnames.Add(\"c\");\nscores[1] = 25;\nConsole.WriteLine(scores.Length);\nConsole.WriteLine(names.Count);\nConsole.WriteLine(scores.Sum());",
+   "exercise": "ضيف عنصر رابع للقائمة، و اطبع العدد الجديد.",
+   "passCheck": [
+    "الطول بيتقري من المصفوفة",
+    "العدد بيتقري من القائمة",
+    "المجموع بيتحسب بعد التعديل"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\n2\n60",
+    "3\n3\n55",
+    "3\n2\n55"
+   ],
+   "expected": "3\n3\n65\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/5",
+   "topic": "Arrays & Lists",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-types",
+   "explanation": "النص المتداخل بـ $ بيحط قيم المتغيرات جوه النص مباشرة.\nstring.Format بتستخدم أرقام مكانات، و Length بترجع عدد الحروف.",
+   "code": "string name = \"Mona\";\nint score = 42;\nstring a = $\"{name}: {score}\";\nstring b = string.Format(\"{0}%\", 87);\nConsole.WriteLine(a);\nConsole.WriteLine(b);\nConsole.WriteLine(a.Length);\nConsole.WriteLine(string.Join(\",\", new[] { \"x\", \"y\" }));",
+   "exercise": "غيّر الاسم لـ Ali، و اطبع طول النص الجديد.",
+   "passCheck": [
+    "النص المتداخل بيحط القيم",
+    "string.Format بتحط النسبة",
+    "Length بترجع عدد الحروف"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Mona: 42\n87%\n7\nx,y",
+    "Ali: 42\n87%\n7\nx,y",
+    "Mona: 42\n87\n8\nx,y"
+   ],
+   "expected": "Mona: 42\n87%\n8\nx,y\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/6",
+   "topic": "Strings & Formatting",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "المدخل بيوصل كنص، فبنقسمه و نحوّله لأرقام قبل الحساب.\nالتحويل الآمن بـ TryParse بيرجع نجاح أو فشل بدل ما يرمي استثناء.",
+   "code": "string line = \"12 30\";\nstring[] parts = line.Split(' ');\nint a = int.Parse(parts[0]);\nint b = int.Parse(parts[1]);\nConsole.WriteLine(a + b);\nConsole.WriteLine($\"{a}x{b}\");\nbool ok = int.TryParse(\"abc\", out int bad);\nConsole.WriteLine(ok);\nConsole.WriteLine(bad);",
+   "exercise": "غيّر السطر لـ 5 7، و اطبع الناتج.",
+   "passCheck": [
+    "الرقمين بيتجمعوا",
+    "النص المنسق بيظهر",
+    "التحويل الفاشل بيرجع False"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "42\n12x30\nFalse\n-1",
+    "42\n12x30\nTrue\n0",
+    "57\n12x30\nFalse\n0"
+   ],
+   "expected": "42\n12x30\nFalse\n0\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/7",
+   "topic": "Console Input & Output",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "الفهرس بره حدود المصفوفة بيرمي استثناء بنوع معروف.\nاسم النوع هو اللي بتدور عليه في اللوج، و الطول بيوريك الحد الصح.",
+   "code": "int[] values = { 1, 2, 3 };\ntry\n{\n    Console.WriteLine(values[5]);\n}\ncatch (IndexOutOfRangeException e)\n{\n    Console.WriteLine(e.GetType().Name);\n}\nConsole.WriteLine(values.Length);",
+   "exercise": "جرّب الفهرس 2، و اطبع الناتج.",
+   "passCheck": [
+    "الاستثناء بيتمسك باسمه",
+    "الطول بيتقرا بعد الاستثناء",
+    "الفهرس الصح بيرجع القيمة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "IndexOutOfRangeException\n5",
+    "System.IndexOutOfRangeException\n3",
+    "IndexOutOfRangeException\n2"
+   ],
+   "expected": "IndexOutOfRangeException\n3\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/8",
+   "topic": "Debugging & Reading Errors",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-structure",
+   "explanation": "التعليق بيشرح السبب مش السطر نفسه، و الثابت بيبقى بحروف واضحة.\nالأسماء بتبدأ بحرف كبير للأنواع و صغير للمتغيرات المحلية.",
+   "code": "// upper bound for players\nconst int MaxPlayers = 4;\nint playerCount = 2;\nConsole.WriteLine(MaxPlayers);\nConsole.WriteLine(playerCount);\nConsole.WriteLine(MaxPlayers - playerCount);",
+   "exercise": "غيّر عدد اللاعبين لـ 3، و اطبع الفرق.",
+   "passCheck": [
+    "الثابت بيتطبع",
+    "المتغير بيتطبع",
+    "الفرق بيتحسب"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "4\n3\n2",
+    "4\n2\n1",
+    "2\n4\n2"
+   ],
+   "expected": "4\n2\n2\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/9",
+   "topic": "Comments & Naming Conventions",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-structure",
+   "explanation": "الدالة الصغيرة بتجمع قاعدة واحدة، فالبرنامج بيتقري من فوق لتحت.\nالحالة الحدية بتترجع بقيمة بدل ما ترمي استثناء.",
+   "code": "static int Clamp(int value, int min, int max)\n{\n    if (value < min) return min;\n    if (value > max) return max;\n    return value;\n}\n\nConsole.WriteLine(Clamp(5, 0, 3));\nConsole.WriteLine(Clamp(-2, 0, 3));\nConsole.WriteLine(Clamp(2, 0, 3));",
+   "exercise": "جرّب Clamp(3, 0, 3)، و اطبع الناتج.",
+   "passCheck": [
+    "القيمة الكبيرة بتتقص للحد الأعلى",
+    "القيمة السالبة بتتقص للحد الأدنى",
+    "القيمة في النطاق بتفضل زي ما هي"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\n0\n3",
+    "5\n-2\n2",
+    "3\n-2\n3"
+   ],
+   "expected": "3\n0\n2\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/10",
+   "topic": "Structuring a Small Program",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-types",
+   "explanation": "الـ int ليه حد أقصى، و تجاوزه بيلف للحد الأدنى من غير خطأ.\nالأرقام العشرية بتتخزن تقريبياً، فالمقارنة المباشرة ممكن تفشل.",
+   "code": "int max = int.MaxValue;\nConsole.WriteLine(max);\nConsole.WriteLine(max + 1);\ndouble d = 0.1 + 0.2;\nConsole.WriteLine(d);\nConsole.WriteLine(d == 0.3);",
+   "exercise": "اجمع 0.1 + 0.1، و اطبع المقارنة بـ 0.2.",
+   "passCheck": [
+    "الحد الأقصى بيتطبع",
+    "التجاوز بيلف للحد الأدنى",
+    "المقارنة العشرية بترجع False"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "2147483647\n2147483647\n0.3\nTrue",
+    "2147483648\n-2147483648\n0.30000000000000004\nFalse",
+    "2147483647\n-2147483648\n0.3\nFalse"
+   ],
+   "expected": "2147483647\n-2147483648\n0.30000000000000004\nFalse\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/11",
+   "topic": "Integer & Float Limits",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "حلقة اللعبة بتحدث الحالة كل إطار بمقدار زمن ثابت.\nالموضع بيتحسب من السرعة في الزمن، فالنتيجة قابلة للتكرار.",
+   "code": "double dt = 0.5;\ndouble x = 0;\nfor (int frame = 0; frame < 3; frame++)\n{\n    x += 2 * dt;\n    Console.WriteLine($\"frame {frame}: x={x}\");\n}",
+   "exercise": "غيّر dt لـ 0.25، و اطبع الناتج.",
+   "passCheck": [
+    "كل إطار بيزود الموضع",
+    "الزمن بيحدد مقدار الزيادة",
+    "الترتيب من صفر لاتنين"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "frame 0: x=2\nframe 1: x=4\nframe 2: x=6",
+    "frame 1: x=0.5\nframe 2: x=1\nframe 3: x=1.5",
+    "frame 0: x=0.5\nframe 1: x=1\nframe 2: x=1.5"
+   ],
+   "expected": "frame 0: x=1\nframe 1: x=2\nframe 2: x=3\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/1/0/12",
+   "topic": "From Script to Game Loop",
+   "trackSlug": "game-dev",
+   "phaseOrder": 1,
+   "status": "draft"
+  },
+  {
    "key": "game-dev/2/0/0",
    "topic": "Vectors & Scalars",
    "sourceSlug": "cs-vector2",
@@ -8565,6 +8781,222 @@
    "executedWith": "dotnet 9.0.321 (net9.0 console app)",
    "executedAt": "2026-12-06",
    "expected": "True\nTrue\n"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-vector2",
+   "explanation": "جمع المتجهات بيجمع كل محور لوحده، و الضرب في رقم بيطول المتجه من غير ما يغير اتجاهه.\nده أساس حساب الموضع الناتج من سرعة و تسارع في نفس الوقت.",
+   "code": "double px = 1, py = 2;\ndouble vx = 0.5, vy = -1;\ndouble ax = 2, ay = 0;\npx += vx + ax;\npy += vy + ay;\nConsole.WriteLine($\"{px},{py}\");\nConsole.WriteLine($\"{vx * 2},{vy * 2}\");",
+   "exercise": "ضاعف التسارع، و اطبع الموضع الجديد.",
+   "passCheck": [
+    "كل محور بيتجمع لوحده",
+    "الضرب بيطول المتجه",
+    "الترتيب مش مؤثر في الجمع"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "4.5,1\n1,-2",
+    "3.5,1\n0.5,-1",
+    "2.5,2\n1,-2"
+   ],
+   "expected": "3.5,1\n1,-2\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/1",
+   "topic": "Vector Addition & Scaling",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-vector2",
+   "explanation": "الطول بيتحسب من الجذر التربيعي لمجموع المربعات، و التطبيع بيقسم على الطول.\nالمتجه المطبع طوله واحد، فبيستخدم للاتجاه بس.",
+   "code": "double dx = 3, dy = 4;\ndouble len = Math.Sqrt(dx * dx + dy * dy);\nConsole.WriteLine(len);\nConsole.WriteLine($\"{dx / len},{dy / len}\");\ndouble nx = 1, ny = 0;\nConsole.WriteLine(Math.Sqrt(nx * nx + ny * ny));",
+   "exercise": "غيّر dy لـ 0، و اطبع الطول الجديد.",
+   "passCheck": [
+    "الطول بيتحسب من المربعات",
+    "التطبيع بيقسم على الطول",
+    "متجه الوحدة طوله واحد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "6\n0.6,0.8\n1",
+    "5\n0.6,0.8\n5",
+    "3\n0.6,0.8\n1"
+   ],
+   "expected": "5\n0.6,0.8\n1\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/3",
+   "topic": "Normalization & Distance",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "الدوران بيستخدم جيب و جيب التمام للزاوية، فالمتجه بيلف حول نقطة الأصل.\nالدالة بتاخد الزاوية بالراديان، فتحويل الدرجات لازم قبل الحساب.",
+   "code": "double angle = Math.PI / 2;\ndouble x = 1, y = 0;\ndouble rx = x * Math.Cos(angle) - y * Math.Sin(angle);\ndouble ry = x * Math.Sin(angle) + y * Math.Cos(angle);\nConsole.WriteLine($\"{Math.Round(rx, 3)},{Math.Round(ry, 3)}\");\nConsole.WriteLine(Math.Round(Math.Cos(0), 3));",
+   "exercise": "جرّب زاوية باي، و اطبع الناتج.",
+   "passCheck": [
+    "الدوران بيحفظ الطول",
+    "الزاوية بالراديان",
+    "جيب التمام عند صفر يساوي واحد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1,1\n1",
+    "1,0\n1",
+    "0,1\n0"
+   ],
+   "expected": "0,1\n1\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/4",
+   "topic": "Rotation with Sin & Cos",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-vector2",
+   "explanation": "نقطة واحدة ليها إحداثيات مختلفة في كل فضاء، و التحويل بينهم بيتم بمعادلة بسيطة.\nشاشة الكمبيوتر بتبدأ من فوق، فمحور y بيتقلب عن العالم.",
+   "code": "double worldX = 10, worldY = 5;\ndouble screenHeight = 100;\ndouble screenX = worldX;\ndouble screenY = screenHeight - worldY;\nConsole.WriteLine($\"{screenX},{screenY}\");\nConsole.WriteLine(screenY + worldY);",
+   "exercise": "غيّر worldY لـ 20، و اطبع الإحداثي الجديد.",
+   "passCheck": [
+    "الإحداثي الأفقي بيفضل زي ما هو",
+    "محور y بيتقلب في الشاشة",
+    "مجموع الاتنين بيرجع ارتفاع الشاشة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "20,95\n100",
+    "10,80\n100",
+    "10,95\n95"
+   ],
+   "expected": "10,95\n100\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/5",
+   "topic": "Coordinate Spaces",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "الراديان هو الوحدة اللي دوال الرياضة بتستخدمها، و الدرجة وحدة البشر.\nالتحويل بينهم بضرب أو قسمة على باي، و التقريب بيمنع أرقام طويلة في العرض.",
+   "code": "double deg = 180;\ndouble rad = deg * Math.PI / 180;\nConsole.WriteLine(Math.Round(rad, 4));\nConsole.WriteLine(Math.Round(rad * 180 / Math.PI, 1));\nConsole.WriteLine(Math.Round(Math.PI, 2));",
+   "exercise": "حوّل 90 درجة، و اطبع الراديان.",
+   "passCheck": [
+    "180 درجة بتساوي باي",
+    "التحويل العكسي بيرجع الدرجة",
+    "التقريب بيقص الأرقام الطويلة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "4.1416\n180\n3.14",
+    "3.1416\n90\n3.14",
+    "1.5708\n180\n3.14"
+   ],
+   "expected": "3.1416\n180\n3.14\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/6",
+   "topic": "Angles, Radians & Degrees",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "Math.Round الافتراضي بيقرب للنصف الزوجي، فـ 2.5 بترجع 2 مش 3.\nلو محتاج التقريب للنصف الأعلى، بتحدد AwayFromZero صراحة.",
+   "code": "Console.WriteLine(Math.Round(2.5));\nConsole.WriteLine(Math.Round(3.5));\nConsole.WriteLine(Math.Round(2.5, MidpointRounding.AwayFromZero));\nConsole.WriteLine(Math.Round(1.005, 2));",
+   "exercise": "قرّب 0.5، و اطبع الناتج.",
+   "passCheck": [
+    "التقريب الافتراضي للنصف الزوجي",
+    "AwayFromZero بيرفع النصف",
+    "التقريب العشري ممكن يقلب الرقم"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\n4\n3\n1",
+    "2\n4\n2\n1",
+    "2\n4\n3\n1.01"
+   ],
+   "expected": "2\n4\n3\n1\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/9",
+   "topic": "Rounding & Precision",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-random",
+   "explanation": "التوزيع بيتحسب من مجموع الأوزان، و السحب بيختار حسب الرقم المولّد.\nالمولّد الثابت بيدي نفس النتيجة كل مرة، فالتجربة قابلة للتكرار.",
+   "code": "static int Next(int seed)\n{\n    return (seed * 1103515245 + 12345) & 0x7fffffff;\n}\nint seed = 7;\nint first = Next(seed) % 100;\nint second = Next(seed) % 10;\nConsole.WriteLine(first < 100);\nConsole.WriteLine(second < 10);\nConsole.WriteLine(Next(seed) == Next(seed));",
+   "exercise": "غيّر البذرة لـ 9، و اطبع أول رقم.",
+   "passCheck": [
+    "البذرة الثابتة بتدي نفس النتيجة",
+    "الباقي بيحدد النطاق",
+    "نفس البذرة بتدي نفس الرقم"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "True\nTrue\nFalse",
+    "True\nFalse\nTrue",
+    "False\nTrue\nTrue"
+   ],
+   "expected": "True\nTrue\nTrue\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/11",
+   "topic": "Probability Basics",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-vector2",
+   "explanation": "الموضع بيتحدث بمقدار السرعة في الزمن في كل إطار.\nزمن الإطار المتغير بيخلي الحركة مستقلة عن سرعة الجهاز.",
+   "code": "double dt = 0.25;\ndouble x = 0, y = 0;\ndouble vx = 4, vy = -2;\nfor (int frame = 0; frame < 3; frame++)\n{\n    x += vx * dt;\n    y += vy * dt;\n    Console.WriteLine($\"{frame}: {x},{y}\");\n}",
+   "exercise": "غيّر dt لـ 0.5، و اطبع الناتج.",
+   "passCheck": [
+    "الموضع بيزيد بمقدار السرعة في الزمن",
+    "المحور y بيتناقص لأن السرعة سالبة",
+    "عدد الإطارات بيحدد عدد الخطوات"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1: 1,-0.5\n1: 2,-1\n2: 3,-1.5",
+    "0: 2,-1\n1: 4,-2\n2: 6,-3",
+    "0: 4,-2\n1: 8,-4\n2: 12,-6"
+   ],
+   "expected": "0: 1,-0.5\n1: 2,-1\n2: 3,-1.5\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/2/0/12",
+   "topic": "Math for Movement",
+   "trackSlug": "game-dev",
+   "phaseOrder": 2,
+   "status": "draft"
   },
   {
    "key": "game-dev/3/0/1",
@@ -8697,6 +9129,222 @@
    "expected": "4\n"
   },
   {
+   "lang": "csharp",
+   "sourceSlug": "cs-vector2",
+   "explanation": "التسارع بيغير السرعة، و السرعة بتغير الموضع، فكل واحد بيبني على اللي قبله.\nالترتيب مهم: لو حدثت الموضع قبل السرعة هتستخدم قيمة قديمة.",
+   "code": "double dt = 0.5;\ndouble x = 0, v = 2, a = 4;\nfor (int i = 0; i < 3; i++)\n{\n    v += a * dt;\n    x += v * dt;\n    Console.WriteLine($\"{i}: v={v} x={x}\");\n}",
+   "exercise": "غيّر التسارع لـ 0، و اطبع الناتج.",
+   "passCheck": [
+    "السرعة بتتحدث قبل الموضع",
+    "التسارع بيزود السرعة كل إطار",
+    "الموضع بيتحسب من السرعة الجديدة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1: v=4 x=2\n1: v=6 x=5\n2: v=8 x=9",
+    "0: v=2 x=1\n1: v=2 x=2\n2: v=2 x=3",
+    "0: v=4 x=1\n1: v=6 x=3\n2: v=8 x=6"
+   ],
+   "expected": "0: v=4 x=2\n1: v=6 x=5\n2: v=8 x=9\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/0",
+   "topic": "Position, Velocity & Acceleration",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "التصادم بين دايرتين بيتحقق لما المسافة بين المركزين تبقى أصغر من أو تساوي مجموع نصفي القطر.\nالمسافة بتتحسب من فرق الإحداثيات، مش من فرق المساحة.",
+   "code": "static bool Hit(double dx, double dy, double r1, double r2)\n{\n    double d = Math.Sqrt(dx * dx + dy * dy);\n    return d <= r1 + r2;\n}\nConsole.WriteLine(Hit(3, 4, 1, 4));\nConsole.WriteLine(Hit(10, 0, 1, 4));\nConsole.WriteLine(Hit(0, 0, 1, 1));",
+   "exercise": "جرّب dx = 5 مع نفس الأنصاف، و اطبع الناتج.",
+   "passCheck": [
+    "المسافة 5 بتتطابق مع مجموع 5",
+    "المسافة الكبيرة بتمنع التصادم",
+    "المراكز المتطابقة بتتصادم"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "xTrue\nFalse\nTrue",
+    "False\nFalse\nTrue",
+    "True\nTrue\nTrue"
+   ],
+   "expected": "True\nFalse\nTrue\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/4",
+   "topic": "Circle Collision",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "الاحتكاك بينقص السرعة بنسبة ثابتة من قيمتها الحالية، فالتأثير بيقل مع الوقت.\nالطرح الثابت بيدي سلوك مختلف، لأنه بيوصل للصفر في وقت محدد.",
+   "code": "double v = 10;\ndouble damping = 0.5;\nfor (int i = 0; i < 3; i++)\n{\n    v *= (1 - damping);\n    Console.WriteLine(Math.Round(v, 2));\n}",
+   "exercise": "غيّر damping لـ 0.2، و اطبع أول قيمة.",
+   "passCheck": [
+    "كل خطوة بتنقص النسبة من القيمة الحالية",
+    "السرعة بتقرب من الصفر",
+    "التقريب بيقص الكسور"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "6\n2.5\n1.25",
+    "8\n6.4\n5.12",
+    "10\n5\n2.5"
+   ],
+   "expected": "5\n2.5\n1.25\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/6",
+   "topic": "Friction & Damping",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "التسارع بيساوي القوة مقسومة على الكتلة، فزيادة الكتلة بتقلل التسارع.\nنفس القوة على جسم أخف بتدي تسارع أكبر.",
+   "code": "double force = 10;\ndouble mass = 2;\ndouble accel = force / mass;\nConsole.WriteLine(accel);\nConsole.WriteLine(force / 4);\nConsole.WriteLine(Math.Round(accel * mass, 1));",
+   "exercise": "ضاعف الكتلة لـ 4، و اطبع التسارع الجديد.",
+   "passCheck": [
+    "القوة على الكتلة بتدي التسارع",
+    "كتلة أكبر بتدي تسارع أقل",
+    "ضرب التسارع في الكتلة بيرجع القوة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "6\n2.5\n10",
+    "10\n2.5\n10",
+    "5\n5\n10"
+   ],
+   "expected": "5\n2.5\n10\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/7",
+   "topic": "Mass & Force",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "الارتفاع بيزيد بالسرعة الابتدائية و يقل بفعل الجاذبية اللي بتزيد مع مربع الزمن.\nعند زمن معين بيبقى الارتفاع سالب، و ده معناه إن الجسم نزل تحت نقطة البداية.",
+   "code": "double v0 = 10, g = 9.8;\nfor (int t = 0; t < 3; t++)\n{\n    double h = v0 * t - 0.5 * g * t * t;\n    Console.WriteLine($\"{t}s h={Math.Round(h, 1)}\");\n}",
+   "exercise": "غيّر v0 لـ 20، و اطبع قيمة الثانية 2.",
+   "passCheck": [
+    "الارتفاع بيزيد في الأول",
+    "الجاذبية بتخصم مع مربع الزمن",
+    "الارتفاع ممكن يبقى سالب"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1s h=0\n1s h=5.1\n2s h=0.4",
+    "0s h=0\n1s h=10\n2s h=20",
+    "0s h=0\n1s h=10\n2s h=10.4"
+   ],
+   "expected": "0s h=0\n1s h=5.1\n2s h=0.4\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/8",
+   "topic": "Projectile Motion",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "الجسم بيتحول لوضع السكون لما سرعته تقل عن حد معين لعدد إطارات.\nده بيوفر حساب كتير في الأجسام اللي مش بتتحرك.",
+   "code": "double speed = 0.05;\ndouble threshold = 0.1;\nint frames = 0;\nwhile (frames < 3 && speed < threshold)\n{\n    frames++;\n    speed *= 0.5;\n}\nConsole.WriteLine(frames);\nConsole.WriteLine(speed < threshold);\nConsole.WriteLine(Math.Round(speed, 3));",
+   "exercise": "خلّي السرعة الابتدائية 0.5، و اطبع عدد الإطارات.",
+   "passCheck": [
+    "الشرط بيتحقق قبل كل دورة",
+    "السرعة بتقل كل إطار",
+    "الحد بيمنع الدخول في السكون"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "4\nTrue\n0.006",
+    "0\nFalse\n0.05",
+    "3\nFalse\n0.006"
+   ],
+   "expected": "3\nTrue\n0.006\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/10",
+   "topic": "Sleeping & Resting Bodies",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-math",
+   "explanation": "التحويل بين وحدتين بمعامل ثابت، فما تخلطش متر مع بكسل في نفس المعادلة.\nالرجوع بالتحويل العكسي بيثبت إن المعامل متسق.",
+   "code": "double metersPerPixel = 0.02;\ndouble pixels = 150;\ndouble meters = pixels * metersPerPixel;\nConsole.WriteLine(meters);\nConsole.WriteLine(Math.Round(meters / metersPerPixel));\nConsole.WriteLine(Math.Round(meters * 100, 0));",
+   "exercise": "غيّر البكسل لـ 200، و اطبع الأمتار.",
+   "passCheck": [
+    "الضرب بمعامل التحويل بيحول للوحدة التانية",
+    "القسمة بترجع للوحدة الأصلية",
+    "السنتيمتر بيتحسب بالضرب في مية"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\n150\n200",
+    "4\n150\n300",
+    "3\n200\n200"
+   ],
+   "expected": "3\n150\n300\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/11",
+   "topic": "Units & Scale Consistency",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "قيمة خطوة واحدة بتتحسب من السرعة في زمن الإطار، و المقارنة برقم متوقع بتكشف الغلط.\nلو الخطوة أكبر بكتير، الحركة هتبان زي القفز بين الإطارات.",
+   "code": "double dt = 1.0 / 60;\ndouble v = 60;\ndouble step = v * dt;\nConsole.WriteLine(Math.Round(step, 3));\nConsole.WriteLine(dt > 0);\nConsole.WriteLine(Math.Abs(step - 1) < 0.001);",
+   "exercise": "غيّر السرعة لـ 120، و اطبع الخطوة الجديدة.",
+   "passCheck": [
+    "الخطوة بتتحسب من الزمن",
+    "الزمن الموجب بيمنع القسمة على صفر",
+    "المقارنة بتحتاج هامش"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1\nTrue\nFalse",
+    "0.017\nTrue\nTrue",
+    "2\nTrue\nTrue"
+   ],
+   "expected": "1\nTrue\nTrue\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/3/0/12",
+   "topic": "Debugging Physics Values",
+   "trackSlug": "game-dev",
+   "phaseOrder": 3,
+   "status": "draft"
+  },
+  {
    "key": "game-dev/4/0/1",
    "topic": "Fields, Properties & Encapsulation",
    "sourceSlug": "cs-oop",
@@ -8825,6 +9473,411 @@
    "executedWith": "dotnet 9.0.321 (net9.0 console app)",
    "executedAt": "2026-12-06",
    "expected": "80,50,180\n174\n"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "الكلاس هو القالب، و الكائن هو نسخة منه بتاخد حالة خاصة بيها.\nكل كائن ليه حقوله المستقلة، فتغيير واحد مش بيأثر على التاني.",
+   "code": "var a = new Enemy(\"slime\", 10);\nvar b = new Enemy(\"orc\", 25);\na.TakeDamage(3);\nConsole.WriteLine(a.Describe());\nConsole.WriteLine(b.Describe());\nConsole.WriteLine(a.Hp == b.Hp);\n\nclass Enemy\n{\n    public string Name;\n    public int Hp;\n\n    public Enemy(string name, int hp)\n    {\n        Name = name;\n        Hp = hp;\n    }\n\n    public void TakeDamage(int dmg) => Hp -= dmg;\n\n    public string Describe() => Name + \" hp=\" + Hp;\n}",
+   "exercise": "زوّد ضرر 5 بدل 3، و اطبع حالة slime.",
+   "passCheck": [
+    "كل كائن ليه حقوله المستقلة",
+    "التغيير على كائن مش بيوصل للتاني",
+    "الحقل بيتخزن جوه الكائن"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "slime hp=8\norc hp=25\nFalse",
+    "slime hp=7\norc hp=22\nFalse",
+    "slime hp=10\norc hp=25\nFalse"
+   ],
+   "expected": "slime hp=7\norc hp=25\nFalse\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/0",
+   "topic": "Classes & Objects",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "الـ constructor بيحط القيم وقت الإنشاء، و الـ object initializer بيعين الخصائص بالاسم.\nالقيم الافتراضية بتفضل شغالة لأي خاصية مش اتحددت، فالكائن مش بيبقى فاضي.",
+   "code": "var p1 = new Player(\"mage\", 80);\nvar p2 = new Player { Name = \"rogue\" };\nConsole.WriteLine(p1.Name + \" \" + p1.Hp);\nConsole.WriteLine(p2.Name + \" \" + p2.Hp);\nConsole.WriteLine(p1.Hp + p2.Hp);\n\nclass Player\n{\n    public string Name { get; set; } = \"none\";\n    public int Hp { get; set; } = 100;\n\n    public Player()\n    {\n    }\n\n    public Player(string name, int hp)\n    {\n        Name = name;\n        Hp = hp;\n    }\n}",
+   "exercise": "شيل الـ constructor الفاضي، و شوف هل الـ initializer لسه شغال.",
+   "passCheck": [
+    "الـ initializer بيعين بالاسم",
+    "القيمة الافتراضية بتتطبق لو مفيش تعيين",
+    "الحسبة بتستخدم القيم النهائية"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "mage 90\nrogue 100\n180",
+    "mage 80\nrogue 100\n80",
+    "mage 80\nrogue 0\n80"
+   ],
+   "expected": "mage 80\nrogue 100\n180\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/2",
+   "topic": "Constructors & Object Initialization",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "الـ enum بيدي أسماء مقروءة لقيم ثابتة، و كل اسم ليه رقمه بالترتيب من الصفر.\nالـ switch expression بتختار النتيجة على حسب القيمة، و الحالة الافتراضية بتغطي أي قيمة تانية.",
+   "code": "State s = State.Dashing;\nConsole.WriteLine(Label(s));\nConsole.WriteLine((int)State.Idle);\nConsole.WriteLine(Label(State.Dead));\nConsole.WriteLine(Label(State.Idle));\n\nstatic string Label(State s) => s switch\n{\n    State.Idle => \"wait\",\n    State.Dashing => \"dash\",\n    _ => \"other\"\n};\n\nenum State { Idle, Dashing, Dead }",
+   "exercise": "غيّر s لـ State.Dead، و اطبع الناتج.",
+   "passCheck": [
+    "الاسم الأول في الـ enum رقمه صفر",
+    "الـ switch expression بترجع قيمة",
+    "الشرطة السفلية بتغطي باقي القيم"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "dash\n2\nother\nwait",
+    "dash\n1\nother\nwait",
+    "dash\n0\nDead\nwait"
+   ],
+   "expected": "dash\n0\nother\nwait\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/5",
+   "topic": "Enums & Pattern Matching",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-types",
+   "explanation": "الـ struct نوع قيمة، فالتعيين بياخد نسخة مستقلة و التعديل مش بيوصل للأصل.\nالـ class نوع مرجع، فالتعيين بيشير لنفس الكائن و التعديل بيتشاف من الاتنين.",
+   "code": "var a = new Point { X = 1, Y = 2 };\nvar b = a;\nb.X = 9;\nConsole.WriteLine(a.X);\nConsole.WriteLine(b.X);\n\nvar c = new Player { Hp = 10 };\nvar d = c;\nd.Hp = 99;\nConsole.WriteLine(c.Hp);\nConsole.WriteLine(d.Hp);\n\nstruct Point\n{\n    public int X;\n    public int Y;\n}\n\nclass Player\n{\n    public int Hp;\n}",
+   "exercise": "غيّر Point لـ class، و اطبع أول سطرين تاني.",
+   "passCheck": [
+    "الـ struct بيتنسخ بالتعيين",
+    "الـ class بيتشير لنفس الكائن",
+    "التعديل على النسخة مش بيأثر على الأصل في الـ struct"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "2\n9\n99\n99",
+    "9\n9\n99\n99",
+    "1\n9\n10\n99"
+   ],
+   "expected": "1\n9\n99\n99\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/6",
+   "topic": "Structs vs Classes",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "الـ guard clause بتفحص المدخل في أول الدالة و ترمي استثناء لو مش منطقي.\nالاستثناء بيوقف التنفيذ و بيحمل اسم الباراميتر الغلط، فالكود اللي بعديه مش بيشتغل.",
+   "code": "Console.WriteLine(Heal(50, 10));\nConsole.WriteLine(Heal(100, 10));\ntry\n{\n    Console.WriteLine(Heal(50, -5));\n}\ncatch (ArgumentOutOfRangeException e)\n{\n    Console.WriteLine(e.ParamName);\n}\n\nstatic int Heal(int hp, int amount)\n{\n    if (amount < 0)\n        throw new ArgumentOutOfRangeException(nameof(amount));\n    return Math.Min(100, hp + amount);\n}",
+   "exercise": "شيل الـ try/catch، و شوف الرسالة اللي بتظهر.",
+   "passCheck": [
+    "الاستثناء بيوقف باقي الدالة",
+    "اسم الباراميتر بيوصل في الاستثناء",
+    "Math.Min بيمنع تجاوز الحد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "70\n100\namount",
+    "60\n100\n0",
+    "60\n100\nParamName"
+   ],
+   "expected": "60\n100\namount\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/9",
+   "topic": "Exceptions & Guard Clauses",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "النوع العام بيكتب الكلاس مرة واحدة و يشتغل مع أي نوع تاني.\nالمترجم بيتحقق من النوع، فمفيش تحويل يدوي و لا أخطاء وقت التشغيل.",
+   "code": "var bag = new Bag<Item>();\nbag.Add(new Item(\"potion\"));\nbag.Add(new Item(\"sword\"));\nConsole.WriteLine(bag.Count);\nConsole.WriteLine(bag.First().Name);\n\nclass Bag<T>\n{\n    private readonly List<T> items = new();\n\n    public int Count => items.Count;\n\n    public void Add(T item) => items.Add(item);\n\n    public T First() => items[0];\n}\n\nclass Item\n{\n    public string Name { get; }\n\n    public Item(string name) => Name = name;\n}",
+   "exercise": "اعمل Bag<string> و ضيف عنصرين، و اطبع العدد.",
+   "passCheck": [
+    "النوع بيتحدد وقت الاستخدام",
+    "الكلاس الواحد بيخدم أنواع كتير",
+    "العد بيتحسب من عدد العناصر"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\npotion",
+    "2\nsword",
+    "0\npotion"
+   ],
+   "expected": "2\npotion\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/10",
+   "topic": "Generics",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-tour",
+   "explanation": "الحدث بيسمح لأكتر من مشترك يستقبل التغيير من غير ما الكلاس يعرفهم.\nالاستدعاء بيتم بالترتيب اللي اتشترك بيه، و كل مشترك بياخد نفس القيم.",
+   "code": "var hp = new Health();\nhp.Changed += (old, now) => Console.WriteLine($\"{old}->{now}\");\nhp.Changed += (old, now) => Console.WriteLine(now < 20 ? \"low\" : \"ok\");\nhp.Hp = 50;\nhp.Hp = 10;\n\nclass Health\n{\n    public event Action<int, int>? Changed;\n    private int hp = 100;\n\n    public int Hp\n    {\n        get => hp;\n        set\n        {\n            int old = hp;\n            hp = value;\n            Changed?.Invoke(old, hp);\n        }\n    }\n}",
+   "exercise": "اشترك بمشترك تالت بيطبع القيمة الجديدة بس، و اطبع الناتج.",
+   "passCheck": [
+    "أكتر من مشترك بيستقبل نفس الحدث",
+    "الترتيب هو ترتيب الاشتراك",
+    "الحدث بيتبعت بعد تغيير الحقل"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "200->50\nok\n50->10\nlow",
+    "100->50\nok\n50->10\nok",
+    "100->50\nlow\n50->10\nlow"
+   ],
+   "expected": "100->50\nok\n50->10\nlow\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/11",
+   "topic": "Events & Delegates",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-structure",
+   "explanation": "الـ namespace بيجمع الأنواع تحت اسم طويل يمنع تشابه الأسماء بين الملفات.\nالاسم الكامل هو namespace + اسم النوع، و الـ interface بيتحقق وقت التشغيل بغض النظر عن المسار.",
+   "code": "var w = new Game.Combat.Sword();\nConsole.WriteLine(w.Damage());\nConsole.WriteLine(w is Game.Combat.IWeapon);\n\nnamespace Game.Combat\n{\n    public interface IWeapon\n    {\n        int Damage();\n    }\n\n    public class Sword : IWeapon\n    {\n        public int Damage() => 12;\n    }\n}",
+   "exercise": "ضيف كلاس Axe في نفس الـ namespace و اطبعه من نفس المكان.",
+   "passCheck": [
+    "الاسم الكامل بيضم الـ namespace",
+    "الـ interface بيتحقق بالسلوك",
+    "الأنواع في namespace واحد بتشوف بعضها"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "22\nTrue",
+    "12\nFalse",
+    "0\nTrue"
+   ],
+   "expected": "12\nTrue\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/4/0/12",
+   "topic": "Namespaces & Project Layout",
+   "trackSlug": "game-dev",
+   "phaseOrder": 4,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "البيانات في كلاس بسيط، و السلوك في كلاس تاني بياخد البيانات كمدخل.\nالفصل ده بيخلي نفس السلوك يشتغل على أي بيانات من غير نسخ كود.",
+   "code": "var stats = new Stats { Hp = 30, Speed = 4 };\nvar mover = new Mover();\nmover.Step(stats, 2);\nConsole.WriteLine(stats.X);\nConsole.WriteLine(stats.Hp);\n\nclass Stats\n{\n    public int Hp;\n    public int Speed;\n    public int X;\n}\n\nclass Mover\n{\n    public void Step(Stats s, int ticks) => s.X += s.Speed * ticks;\n}",
+   "exercise": "شيل Speed من Stats و حطه في Mover، و اطبع نفس السطر الأول.",
+   "passCheck": [
+    "السلوك بياخد البيانات كمدخل",
+    "نفس السلوك بيخدم أي بيانات",
+    "الكلاس مش بيحتفظ بحالة الكيان"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "9\n30",
+    "6\n30",
+    "8\n15"
+   ],
+   "expected": "8\n30\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/0",
+   "topic": "Separation of Data & Behavior",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "الـ singleton بيضمن نسخة واحدة بس من الكلاس، و الباقي بيوصلها من نقطة واحدة.\nالفايدة إن الحالة مشتركة، و التكلفة إن الاعتماد على نسخة عامة بيصعّب الاختبار.",
+   "code": "Config a = Config.Instance;\nConfig b = Config.Instance;\nConsole.WriteLine(a == b);\na.Volume = 3;\nConsole.WriteLine(Config.Instance.Volume);\n\nclass Config\n{\n    private static readonly Config instance = new();\n    public static Config Instance => instance;\n    public int Volume { get; set; } = 1;\n    private Config() { }\n}",
+   "exercise": "جرّب تعمل new Config() و شوف رسالة المترجم.",
+   "passCheck": [
+    "النسخة واحدة للجميع",
+    "التعديل على نسخة بيتشاف من التانية",
+    "الـ constructor الخاص بيمنع الإنشاء المباشر"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "True\n4",
+    "True\n1",
+    "False\n3"
+   ],
+   "expected": "True\n3\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/3",
+   "topic": "Singleton & Service Locator Trade-offs",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "نظام الأحداث بيربط المُصدر بالمستمعين من غير ما يعرف مين هما.\nالحدث بيتنشر لكل المستمعين المسجلين، و الحدث اللي مفيش له مستمعين مش بيعمل حاجة.",
+   "code": "var bus = new Bus();\nbus.On(\"hit\", dmg => Console.WriteLine(\"hp-\" + dmg));\nbus.On(\"hit\", dmg => Console.WriteLine(\"fx-\" + dmg));\nbus.Emit(\"hit\", 5);\nbus.Emit(\"miss\", 5);\nConsole.WriteLine(bus.Count(\"hit\"));\n\nclass Bus\n{\n    private readonly Dictionary<string, List<Action<int>>> map = new();\n\n    public void On(string e, Action<int> h)\n    {\n        if (!map.ContainsKey(e)) map[e] = new List<Action<int>>();\n        map[e].Add(h);\n    }\n\n    public void Emit(string e, int v)\n    {\n        if (!map.TryGetValue(e, out var list)) return;\n        foreach (var h in list) h(v);\n    }\n\n    public int Count(string e) => map.TryGetValue(e, out var l) ? l.Count : 0;\n}",
+   "exercise": "أضف مستمع تالت على hit، و اطبع العدد.",
+   "passCheck": [
+    "كل المستمعين بياخدوا نفس القيمة",
+    "الحدث بدون مستمعين مش بيعمل حاجة",
+    "العدد هو عدد المسجلين على المفتاح"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "hp-6\nfx-5\n2",
+    "hp-5\nfx-5\n1",
+    "hp-5\n2"
+   ],
+   "expected": "hp-5\nfx-5\n2\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/5",
+   "topic": "Observer & Event Systems",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "كل أمر بيتغلف في كائن بيعرف ينفذ نفسه و يرجّع نفسه.\nالمكدس بيحفظ ترتيب التنفيذ، فالتراجع بيرجع آخر أمر بس.",
+   "code": "var player = new Player { X = 0 };\nvar undo = new Stack<ICommand>();\nRun(new Move(player, 3), undo);\nRun(new Move(player, 4), undo);\nConsole.WriteLine(player.X);\nundo.Pop().Undo();\nConsole.WriteLine(player.X);\n\nvoid Run(ICommand c, Stack<ICommand> s)\n{\n    c.Do();\n    s.Push(c);\n}\n\ninterface ICommand\n{\n    void Do();\n    void Undo();\n}\n\nclass Player\n{\n    public int X;\n}\n\nclass Move : ICommand\n{\n    private readonly Player p;\n    private readonly int dx;\n\n    public Move(Player p, int dx)\n    {\n        this.p = p;\n        this.dx = dx;\n    }\n\n    public void Do() => p.X += dx;\n\n    public void Undo() => p.X -= dx;\n}",
+   "exercise": "اعمل أمر تاني بيحرك 2 و تراجع عنه، و اطبع الموضع.",
+   "passCheck": [
+    "كل أمر بيعرف ينفذ و يرجّع",
+    "المكدس بيحفظ الترتيب",
+    "التراجع بيرجع آخر أمر"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "8\n3",
+    "7\n4",
+    "3\n7"
+   ],
+   "expected": "7\n3\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/6",
+   "topic": "Command Pattern for Input & Undo",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "كل حالة كلاس لوحده بيعرف الحالة اللي بعدها، فالمسار بيتوزع بدل ما يبقى شروط كتير.\nالحالة النهائية بترجع نفسها، فالنظام بيثبت بدل ما يلف في حلقة.",
+   "code": "var flow = new Flow(new Menu());\nflow.Confirm();\nConsole.WriteLine(flow.StateName);\nflow.Confirm();\nConsole.WriteLine(flow.StateName);\nflow.Confirm();\nConsole.WriteLine(flow.StateName);\n\nclass Flow\n{\n    private IState state;\n\n    public Flow(IState s) => state = s;\n\n    public string StateName => state.Name;\n\n    public void Confirm() => state = state.Next();\n}\n\ninterface IState\n{\n    string Name { get; }\n    IState Next();\n}\n\nclass Menu : IState\n{\n    public string Name => \"menu\";\n    public IState Next() => new Play();\n}\n\nclass Play : IState\n{\n    public string Name => \"play\";\n    public IState Next() => new Over();\n}\n\nclass Over : IState\n{\n    public string Name => \"over\";\n    public IState Next() => this;\n}",
+   "exercise": "خلّي Over ترجع Menu بدل نفسها، و اطبع الناتج.",
+   "passCheck": [
+    "كل حالة بتعرف اللي بعدها",
+    "الحالة النهائية بترجع نفسها",
+    "التبديل بيحصل بعد كل تأكيد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "xplay\nover\nover",
+    "play\nover\nmenu",
+    "menu\nplay\nover"
+   ],
+   "expected": "play\nover\nover\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/7",
+   "topic": "State Pattern for Game Flow",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "المصنع بيجمع منطق الإنشاء في مكان واحد، فالنداء مش محتاج يعرف التفاصيل.\nالقيمة الافتراضية بتغطي أي نوع مش معروف، فالنظام مش بيقف على اسم غلط.",
+   "code": "var f = new EnemyFactory();\nEnemy e1 = f.Create(\"slime\");\nEnemy e2 = f.Create(\"orc\");\nEnemy e3 = f.Create(\"dragon\");\nConsole.WriteLine(e1.Hp + \" \" + e2.Hp + \" \" + e3.Hp);\nConsole.WriteLine(f.Created);\n\nclass Enemy\n{\n    public int Hp;\n\n    public Enemy(int hp) => Hp = hp;\n}\n\nclass EnemyFactory\n{\n    public int Created { get; private set; }\n\n    public Enemy Create(string kind)\n    {\n        Created++;\n        return kind switch\n        {\n            \"slime\" => new Enemy(10),\n            \"orc\" => new Enemy(40),\n            _ => new Enemy(100)\n        };\n    }\n}",
+   "exercise": "غيّر النوع الافتراضي لـ 50، و اطبع الناتج.",
+   "passCheck": [
+    "الإنشاء بيتجمع في مكان واحد",
+    "الحالة الافتراضية بتغطي النوع المجهول",
+    "العداد بيرتفع مع كل نداء"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "20 40 100\n3",
+    "10 40 100\n1",
+    "10 40 50\n3"
+   ],
+   "expected": "10 40 100\n3\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/8",
+   "topic": "Factory & Spawning Systems",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
+  },
+  {
+   "lang": "csharp",
+   "sourceSlug": "cs-oop",
+   "explanation": "الوصول لعنصر في قائمة من struct بيرجع نسخة، فتعديل النسخة مش بيوصل للقائمة.\nلازم تكتب النسخة المعدلة مكان العنصر عشان التغيير يثبت.",
+   "code": "var enemies = new List<Enemy>();\nenemies.Add(new Enemy { Hp = 10 });\nvar first = enemies[0];\nfirst.Hp = 0;\nConsole.WriteLine(enemies[0].Hp);\nenemies[0] = first;\nConsole.WriteLine(enemies[0].Hp);\nConsole.WriteLine(first.Hp);\n\nstruct Enemy\n{\n    public int Hp;\n}",
+   "exercise": "غيّر Enemy لـ class، و اطبع السطر الأول تاني عشان تشوف الفرق.",
+   "passCheck": [
+    "الوصول بيرجع نسخة من القيمة",
+    "التعديل على النسخة مش بيوصل للقائمة",
+    "الكتابة بترجع التعديل للعنصر"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "0\n0\n0",
+    "10\n10\n10",
+    "10\n0\n10"
+   ],
+   "expected": "10\n0\n0\n",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-09",
+   "checkedAt": "2026-12-09",
+   "key": "game-dev/10/0/12",
+   "topic": "Code Review for Game Code",
+   "trackSlug": "game-dev",
+   "phaseOrder": 10,
+   "status": "draft"
   },
   {
    "key": "mobile/1/0/4",
@@ -8993,6 +10046,31 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "Pay button\nPay button, opens checkout\n"
+  },
+  {
+   "lang": "react",
+   "sourceSlug": "rn-react-fundamentals",
+   "explanation": "المكوّن دالة بترجع JSX، و الـ props بتيجي كوسيط للدالة.\nهنا بنرندر بـ react-dom/server عشان نشوف الناتج كنص؛ قواعد JSX و الـ props هي نفسها في React Native.",
+   "code": "import { renderToStaticMarkup } from 'react-dom/server'\n\nfunction Greeting({ name }) {\n  return <p>{'hello ' + name}</p>\n}\n\nfunction App() {\n  return (\n    <div>\n      <Greeting name=\"mona\" />\n      <Greeting name=\"ali\" />\n    </div>\n  )\n}\n\nconst html = renderToStaticMarkup(<App />)\nconsole.log(html)\nconsole.log(html.split('<p>').length - 1)",
+   "exercise": "ضيف مكوّن ترحيب تالت، و اطبع عدد الفقرات.",
+   "passCheck": [
+    "المكوّن بيرجع JSX",
+    "الـ props بتوصل للدالة",
+    "التكرار بيرندر نسخة لكل props"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "<div><p>hello mona</p></div>\n1",
+    "<div><p>hello mona</p><p>hello ali</p></div>\n1",
+    "<p>hello mona</p><p>hello ali</p>\n2"
+   ],
+   "key": "mobile/1/0/1",
+   "topic": "React Fundamentals: Components & JSX",
+   "trackSlug": "mobile",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "<div><p>hello mona</p><p>hello ali</p></div>\n2\n"
   },
   {
    "key": "mobile/2/0/1",
@@ -9187,6 +10265,81 @@
    "expected": "10\nempty\n"
   },
   {
+   "lang": "react",
+   "sourceSlug": "rn-react-fundamentals",
+   "explanation": "التعبير جوه الأقواس بيتحسب و ناتجه بيظهر في النص، و القوائم محتاجة key لكل عنصر.\nقواعد JSX دي واحدة في React و React Native، و الرندر هنا بـ react-dom/server للناتج النصي.",
+   "code": "import { renderToStaticMarkup } from 'react-dom/server'\n\nfunction Tag({ label, n }) {\n  return <span>{label + ':' + n * 2}</span>\n}\n\nfunction List({ items }) {\n  return (\n    <ul>\n      {items.map((i) => (\n        <li key={i}><Tag label={i} n={i.length} /></li>\n      ))}\n    </ul>\n  )\n}\n\nconsole.log(renderToStaticMarkup(<List items={['a', 'bb']} />))\nconsole.log(renderToStaticMarkup(<Tag label=\"x\" n={0} />))",
+   "exercise": "ضيف عنصر بطول 3 للحلقة، و اطبع الناتج.",
+   "passCheck": [
+    "التعبير بيتحسب جوه الأقواس",
+    "كل عنصر ليه key",
+    "المكوّن بيتكرر لكل عنصر"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "<ul><li><span>a:2</span></li></ul>\n<span>x:0</span>",
+    "<ul><li><span>a:1</span></li><li><span>bb:2</span></li></ul>\n<span>x:0</span>",
+    "<ul><li><span>a:2</span></li><li><span>bb:4</span></li></ul>\n<span>x:1</span>"
+   ],
+   "key": "mobile/2/0/0",
+   "topic": "JSX Rules and Expressions",
+   "trackSlug": "mobile",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "<ul><li><span>a:2</span></li><li><span>bb:4</span></li></ul>\n<span>x:0</span>\n"
+  },
+  {
+   "lang": "react",
+   "sourceSlug": "rn-tutorial",
+   "explanation": "useState بترجع القيمة الحالية و دالة التغيير، و القيمة الابتدائية بتتحسب مرة واحدة.\nفي الرندر النصي بنشوف الحالة الابتدائية بس، و ده كافي للتحقق من القيمة الأولى.",
+   "code": "import { useState } from 'react'\nimport { renderToStaticMarkup } from 'react-dom/server'\n\nfunction Counter({ start }) {\n  const [count] = useState(start)\n  return <b>{'count=' + count}</b>\n}\n\nconsole.log(renderToStaticMarkup(<Counter start={0} />))\nconsole.log(renderToStaticMarkup(<Counter start={7} />))\nconsole.log(renderToStaticMarkup(<Counter start={7} />).includes('count=7'))",
+   "exercise": "مرّر 3 كقيمة ابتدائية، و اطبع الناتج.",
+   "passCheck": [
+    "القيمة الابتدائية بتظهر",
+    "كل نسخة بتبدأ بقيمتها",
+    "البحث في النص بيتحقق"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "<b>count=7</b>\n<b>count=7</b>\ntrue",
+    "<b>count=0</b>\n<b>count=0</b>\ntrue",
+    "<b>count=0</b>\n<b>count=7</b>\nfalse"
+   ],
+   "key": "mobile/2/0/2",
+   "topic": "State & useState",
+   "trackSlug": "mobile",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "<b>count=0</b>\n<b>count=7</b>\ntrue\n"
+  },
+  {
+   "lang": "ts",
+   "sourceSlug": "rn-typescript",
+   "explanation": "الأنواع بتوصف شكل البيانات اللي المكوّن بيستقبلها، فالحقل الاختياري بيبان في النوع.\nده بيمنع تمرير شكل غلط من الشاشة للمكوّن قبل التشغيل.",
+   "code": "type Item = { id: number; title: string; done?: boolean }\nfunction summary(items: Item[]): string {\n  const done = items.filter((i) => i.done).length\n  return done + '/' + items.length + ' done'\n}\nconst items: Item[] = [\n  { id: 1, title: 'buy', done: true },\n  { id: 2, title: 'ship' }\n]\nconsole.log(summary(items))\nconsole.log(items[1].done === undefined)\nconsole.log(typeof summary)",
+   "exercise": "علّم العنصر التاني كمنجز، و اطبع الملخص.",
+   "passCheck": [
+    "الحقل الاختياري بيقبل الغياب",
+    "الملخص بيتحسب من العناصر",
+    "نوع الدالة بيتحقق"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "2/2 done\ntrue\nfunction",
+    "1/2 done\nfalse\nfunction",
+    "1/2 done\ntrue\nstring"
+   ],
+   "key": "mobile/2/0/16",
+   "topic": "TypeScript in React Native",
+   "trackSlug": "mobile",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "1/2 done\ntrue\nfunction\n"
+  },
+  {
    "key": "mobile/3/0/2",
    "topic": "Flexbox Layout",
    "sourceSlug": "rn-flexbox",
@@ -9329,6 +10482,31 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "{\"accessibilityRole\":\"button\",\"accessibilityLabel\":\"Save\",\"accessibilityState\":{\"disabled\":false,\"busy\":false}}\n{\"accessibilityRole\":\"button\",\"accessibilityLabel\":\"Save\",\"accessibilityState\":{\"disabled\":false,\"busy\":true}}\n"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-style",
+   "explanation": "الستايل بيتجمع كـ object، و الأخير بيكسب لو نفس المفتاح موجود في الاتنين.\nالأنماط المتعددة بتتسطح بالترتيب، فالقيمة الأخيرة هي اللي بتطبق.",
+   "code": "const base = { padding: 8, color: 'black' }\nconst override = { color: 'white', margin: 4 }\nconst merged = { ...base, ...override }\nconsole.log(JSON.stringify(merged))\nconsole.log(Object.keys(merged).length)\nconst nested = [{ padding: 8 }, { padding: 12 }]\nconst flat = Object.assign({}, ...nested)\nconsole.log(flat.padding)",
+   "exercise": "شيل margin من override و اطبع عدد المفاتيح.",
+   "passCheck": [
+    "اللون اتبدل بالأبيض",
+    "عدد المفاتيح 3",
+    "آخر padding هو اللي كسب"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "{\"padding\":8,\"color\":\"black\",\"margin\":4}\n3\n12",
+    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n2\n12",
+    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n8"
+   ],
+   "expected": "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n12\n",
+   "key": "mobile/3/0/13",
+   "topic": "Style Props & Inheritance",
+   "trackSlug": "mobile",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06"
   },
   {
    "key": "mobile/4/0/1",
@@ -9475,6 +10653,181 @@
    "expected": "pending > ok\n"
   },
   {
+   "lang": "js",
+   "sourceSlug": "redux-data-flow",
+   "explanation": "الـ selector بيحسب قيمة مشتقة من الحالة من غير ما يخزنها، فمفيش نسخة مكررة تتزامن.\nالحساب بيتكرر من نفس المصدر كل مرة، فالنتيجة مطابقة للحالة الحالية.",
+   "code": "const state = {\n  items: [{ qty: 2, price: 5 }, { qty: 1, price: 10 }],\n  tax: 0.1\n}\nconst subtotal = (s) =>\n  s.items.reduce((sum, it) => sum + it.qty * it.price, 0)\nconst total = (s) => subtotal(s) * (1 + s.tax)\nconsole.log(subtotal(state))\nconsole.log(total(state))\nconsole.log(subtotal({ ...state, items: [] }))",
+   "exercise": "غيّر tax لـ 0.2 و اطبع الإجمالي.",
+   "passCheck": [
+    "المجموع الفرعي بيطلع 20",
+    "الإجمالي بيطلع 22",
+    "قائمة فاضية بترجع 0"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "20\n20\n0",
+    "20\n22\n20",
+    "22\n22\n0"
+   ],
+   "expected": "20\n22\n0\n",
+   "key": "mobile/4/0/12",
+   "topic": "Selectors & Derived State",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "reactnav-typescript",
+   "explanation": "كل مسار ليه شكل باراميترات معروف، و التحقق بيقارن النوع الفعلي بالمتوقع.\nالأنواع في TypeScript بتتشال وقت التشغيل، فالفحص لازم يبقى في الكود نفسه.",
+   "code": "const schemas = {\n  Home: {},\n  Product: { id: 'number' },\n  Search: { q: 'string', page: 'number' }\n}\nconst check = (name, params) => {\n  const schema = schemas[name]\n  if (!schema) return 'unknown route'\n  for (const key of Object.keys(schema)) {\n    if (typeof params[key] !== schema[key]) return 'bad ' + key\n  }\n  return 'ok'\n}\nconsole.log(check('Product', { id: 7 }))\nconsole.log(check('Product', { id: '7' }))\nconsole.log(check('Home', {}))\nconsole.log(check('Missing', {}))",
+   "exercise": "زوّد مسار جديد بباراميتر واحد و اطبع نتيجته.",
+   "passCheck": [
+    "المسار الصح بيرجع ok",
+    "النوع الغلط بيترفض",
+    "المسار المجهول بيتكشف"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "ok\nok\nok\nunknown route",
+    "ok\nbad id\nok\nok",
+    "bad id\nbad id\nok\nunknown route"
+   ],
+   "expected": "ok\nbad id\nok\nunknown route\n",
+   "key": "mobile/4/0/7",
+   "topic": "Type Checking Routes with TypeScript",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "reactnav-params",
+   "explanation": "التحقق بيحول النص لرقم و بيرفض القيمة اللي مش عدد صحيح موجب.\nالمفاتيح الغريبة بتترفض، و القيمة الافتراضية بتتحط لما الباراميتر مش موجود.",
+   "code": "const validate = (params) => {\n  const id = Number(params.id)\n  if (!Number.isInteger(id) || id <= 0) return { error: 'id' }\n  const tab = params.tab ?? 'details'\n  const extra = Object.keys(params).filter(\n    (k) => !['id', 'tab'].includes(k)\n  )\n  if (extra.length > 0) return { error: 'extra' }\n  return { id, tab }\n}\nconsole.log(JSON.stringify(validate({ id: '42' })))\nconsole.log(JSON.stringify(validate({ id: 'abc' })))\nconsole.log(JSON.stringify(validate({ id: 1, x: 2 })))",
+   "exercise": "ابعت id = 0 و اطبع الناتج.",
+   "passCheck": [
+    "التحويل بيرجع رقم",
+    "القيمة الغلط بترجع خطأ id",
+    "المفتاح الزيادة بيترفض"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "{\"id\":\"42\",\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"error\":\"extra\"}",
+    "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"extra\"}\n{\"error\":\"extra\"}",
+    "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"id\":1,\"x\":2}"
+   ],
+   "expected": "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"error\":\"extra\"}\n",
+   "key": "mobile/4/0/8",
+   "topic": "Route Param Validation",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "reactnav-auth-flow",
+   "explanation": "إعادة الضبط بتمسح السجل كله و تحط شاشة واحدة، فمفيش رجوع لشاشات ما قبل الدخول.\nبعد الضبط، زر الرجوع مش بيلاقي حاجة يرجعلها فبيفضل في نفس الشاشة.",
+   "code": "let stack = ['Splash', 'Login', 'Home']\nconst reset = (to) => {\n  stack = [to]\n  return stack.length\n}\nconsole.log(stack.join('>'))\nconsole.log(reset('Home'))\nconsole.log(stack.join('>'))\nconst back = () => (stack.length > 1 ? stack.pop() : stack[0])\nconsole.log(back())\nconsole.log(stack.length)",
+   "exercise": "شيل reset و اطبع نتيجة الرجوع بدلاً منها.",
+   "passCheck": [
+    "السجل قبل الضبط فيه تلات شاشات",
+    "بعد الضبط فيه شاشة واحدة",
+    "الرجوع مش بينزل تحت واحد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Splash>Login>Home\n3\nHome\nHome\n1",
+    "Splash>Login>Home\n1\nHome>Login>Splash\nHome\n1",
+    "Splash>Login>Home\n1\nHome\nLogin\n1"
+   ],
+   "expected": "Splash>Login>Home\n1\nHome\nHome\n1\n",
+   "key": "mobile/4/0/14",
+   "topic": "Navigation State & Resetting the Stack",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "reactnav-tabs",
+   "explanation": "كل تاب بيحتفظ بحالته المستقلة، و التبديل بيغير المؤشر بس مش بيرجع شاشة.\nالتاب اللي مش موجود مش بيغير المؤشر، فالحالة الحالية بتفضل زي ما هي.",
+   "code": "const names = ['Home', 'Search', 'Profile']\nlet state = { index: 0, routes: names.map((name) => ({ name })) }\nconst jump = (name) => {\n  const i = state.routes.findIndex((r) => r.name === name)\n  if (i >= 0) state = { ...state, index: i }\n  return state.index\n}\nconsole.log(state.index)\nconsole.log(jump('Profile'))\nconsole.log(jump('Missing'))\nconsole.log(state.routes[state.index].name)",
+   "exercise": "زوّد تاب Settings و اطبع عدد التابات.",
+   "passCheck": [
+    "المؤشر بيبدأ من أول تاب",
+    "التبديل بيحرك المؤشر",
+    "تاب مش موجود مش بيغير الحالة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "0\n2\n2\nHome",
+    "0\n2\n-1\nProfile",
+    "1\n2\n2\nProfile"
+   ],
+   "expected": "0\n2\n2\nProfile\n",
+   "key": "mobile/4/0/2",
+   "topic": "Bottom Tabs Navigator",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "reactnav-nesting",
+   "explanation": "المستكشف المتداخل بيمسك سجله الخاص جوه المستكشف الأب، فالتنقل الداخلي مش بيأثر على الأب.\nالرجوع جوه المتداخل بيشيل خطوة واحدة منه بس، و الأب بيفضل زي ما هو.",
+   "code": "const root = { screen: 'Main', nested: { screen: 'Feed', stack: ['Feed'] } }\nconst open = (s, item) => ({\n  ...s,\n  nested: {\n    ...s.nested,\n    screen: 'Detail',\n    stack: [...s.nested.stack, item]\n  }\n})\nconst s1 = open(root, 'Post:1')\nconst s2 = open(s1, 'Post:2')\nconsole.log(s2.nested.stack.join('>'))\nconsole.log(s2.screen)\nconst pop = (s) => ({\n  ...s,\n  nested: { ...s.nested, stack: s.nested.stack.slice(0, -1) }\n})\nconsole.log(pop(s2).nested.stack.length)",
+   "exercise": "اعمل pop تاني على الناتج و اطبع طول السجل.",
+   "passCheck": [
+    "السجل الداخلي بيتراكم",
+    "المستكشف الأب ثابت",
+    "الرجوع بيشيل خطوة واحدة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Post:1>Post:2\nDetail\n2",
+    "Feed>Post:1>Post:2\nDetail\n2",
+    "Feed>Post:1>Post:2\nMain\n3"
+   ],
+   "expected": "Feed>Post:1>Post:2\nMain\n2\n",
+   "key": "mobile/4/0/4",
+   "topic": "Nesting Navigators",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "reactnav-auth-flow",
+   "explanation": "المسار بيتحدد من شرطين: هل المستخدم خلص التعريف، و هل التوكن لسه صالح.\nالتوكن المنتهي بيرجع للدخول حتى لو موجود، فالشاشة مش بتفتح على حالة مكسورة.",
+   "code": "const decide = (state, now) => {\n  if (!state.onboarded) return 'Onboarding'\n  if (state.token && state.expiresAt > now) return 'App'\n  return 'Login'\n}\nconsole.log(decide({ onboarded: false }, 1000))\nconsole.log(decide({ onboarded: true }, 1000))\nconsole.log(decide({ onboarded: true, token: 't', expiresAt: 2000 }, 1000))\nconsole.log(decide({ onboarded: true, token: 't', expiresAt: 500 }, 1000))",
+   "exercise": "غيّر expiresAt لـ 1000 بالظبط و اطبع السطر التالت.",
+   "passCheck": [
+    "غير المكتمل بيروح للتعريف",
+    "التوكن الصالح بيفتح التطبيق",
+    "المنتهي بيرجع للدخول"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Onboarding\nApp\nApp\nLogin",
+    "Login\nLogin\nApp\nLogin",
+    "Onboarding\nLogin\nApp\nApp"
+   ],
+   "expected": "Onboarding\nLogin\nApp\nLogin\n",
+   "key": "mobile/4/0/6",
+   "topic": "Authentication Flows",
+   "trackSlug": "mobile",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
    "key": "mobile/5/0/0",
    "topic": "HTTP Semantics: Methods & Status Codes",
    "sourceSlug": "rfc9110",
@@ -9617,6 +10970,156 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "spinner\nerror\nempty\nlist:2\n"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-network",
+   "explanation": "الرد بيوصل كنص، و JSON.parse بيحوله لكائن و بيرمي استثناء لو النص مش صالح.\nالـ try/catch بيرجع قيمة آمنة بدل ما يوقف التنفيذ.",
+   "code": "const raw = '{\"ok\":true,\"items\":[{\"id\":1},{\"id\":2}]}'\nconst parse = (text) => {\n  try {\n    return JSON.parse(text)\n  } catch {\n    return null\n  }\n}\nconst data = parse(raw)\nconsole.log(data.items.length)\nconsole.log(parse('not json') === null)\nconsole.log(JSON.stringify(data.items.map((i) => i.id)))",
+   "exercise": "غيّر النص لـ '{}' و اطبع length، و شوف إيه اللي بيحصل.",
+   "passCheck": [
+    "العدد بيطلع 2",
+    "النص الغلط بيرجع null",
+    "التحويل بيرجع [1,2]"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "2\nfalse\n[1,2]",
+    "3\ntrue\n[1,2]",
+    "2\ntrue\n[2,1]"
+   ],
+   "expected": "2\ntrue\n[1,2]\n",
+   "key": "mobile/5/0/3",
+   "topic": "Handling JSON Responses",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rfc9110",
+   "explanation": "الـ 429 معناه إنك عديت الحد، فالانتظار بيزيد أضعاف مع كل محاولة لحد سقف.\nالسقف بيمنع الانتظار من إنه يكبر بلا نهاية، و 404 مش بيتعاد أصلاً.",
+   "code": "const delayFor = (attempt, base = 100, cap = 800) =>\n  Math.min(cap, base * 2 ** (attempt - 1))\nconsole.log([1, 2, 3, 4, 5].map((n) => delayFor(n)).join(','))\nconst retryable = (status) => status === 429 || status >= 500\nconsole.log(retryable(429), retryable(404), retryable(503))",
+   "exercise": "غيّر base لـ 50 و اطبع نفس السطر الأول.",
+   "passCheck": [
+    "التأخير بيتضاعف كل محاولة",
+    "السقف بيوقف النمو",
+    "404 مش بيتعاد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "100,200,400,800,1600\ntrue false true",
+    "100,200,400,800,800\ntrue true true",
+    "100,100,100,100,100\ntrue false true"
+   ],
+   "expected": "100,200,400,800,800\ntrue false true\n",
+   "key": "mobile/5/0/5",
+   "topic": "Status Code 429 & Backoff",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-typescript",
+   "explanation": "النوع في TypeScript بيختفي وقت التشغيل، فالتحقق لازم يتعمل على القيم الحقيقية.\nالدالة بترفض الشكل الغلط بدل ما تكمّل بقيمة مش متوقعة.",
+   "code": "const parseUser = (json) => {\n  const u = JSON.parse(json)\n  if (typeof u.id !== 'number' || typeof u.name !== 'string') {\n    throw new Error('invalid user')\n  }\n  return u\n}\nconst u = parseUser('{\"id\":7,\"name\":\"Mona\"}')\nconsole.log(u.id + ':' + u.name)\ntry {\n  parseUser('{\"id\":\"7\"}')\n} catch (e) {\n  console.log(e.message)\n}",
+   "exercise": "خلّي id نص في الحالة الصح و شوف الرسالة.",
+   "passCheck": [
+    "القيمة الصح بتعدي",
+    "الشكل الغلط بيترفض",
+    "الرسالة بتوضح السبب"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "7:Mona",
+    "7:Mona\ninvalid",
+    "Mona:7\ninvalid user"
+   ],
+   "expected": "7:Mona\ninvalid user\n",
+   "key": "mobile/5/0/11",
+   "topic": "Typed API Responses",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-network",
+   "explanation": "الكاش بيرجع النسخة المحفوظة لو لسه جوه مدة الصلاحية، فالطلب مش بيخرج للشبكة.\nلو المدة عدت أو مفيش نسخة محفوظة، لازم نرجع للشبكة أو نعلّم النسخة القديمة.",
+   "code": "const cache = new Map()\nconst now = 1000\nconst get = (key, ttl) => {\n  const hit = cache.get(key)\n  if (!hit) return 'miss'\n  if (now - hit.at > ttl) return 'stale'\n  return 'fresh'\n}\ncache.set('feed', { at: now - 5000, data: [] })\nconsole.log(get('feed', 60000))\nconsole.log(get('feed', 1000))\nconsole.log(get('other', 60000))",
+   "exercise": "غيّر ttl في السطر التاني لـ 5000 و اطبع الناتج.",
+   "passCheck": [
+    "النسخة الحديثة بترجع fresh",
+    "النسخة القديمة بترجع stale",
+    "المفتاح الغائب بترجع miss"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "stale\nfresh\nmiss",
+    "fresh\nfresh\nmiss",
+    "fresh\nstale\nstale"
+   ],
+   "expected": "fresh\nstale\nmiss\n",
+   "key": "mobile/5/0/7",
+   "topic": "Caching & Offline Behaviour",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-security",
+   "explanation": "التوكن بيتبعت في الهيدر باسم Bearer، و الكود بيتحقق من وقت الانتهاء قبل الطلب.\nلو التوكن منتهي، الطلب بيروح للـ refresh بدل ما يتبعت توكن ميت.",
+   "code": "const store = { access: 'a1', refresh: 'r1', expiresAt: 1000 }\nconst build = (token) => ({ authorization: 'Bearer ' + token })\nconst withAuth = (s, now) => {\n  if (now < s.expiresAt) return build(s.access)\n  return build(s.refresh)\n}\nconsole.log(withAuth(store, 900).authorization)\nconsole.log(withAuth(store, 1500).authorization)\nconsole.log(Object.keys(build('x')).length)",
+   "exercise": "خلّي expiresAt = 800 و اطبع السطر الأول.",
+   "passCheck": [
+    "الهيدر بيبدأ بـ Bearer",
+    "المنتهي بيروح للـ refresh",
+    "الهيدر فيه مفتاح واحد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "Bearer a1\nBearer a1\n1",
+    "a1\na1\n1",
+    "Bearer r1\nBearer r1\n1"
+   ],
+   "expected": "Bearer a1\nBearer r1\n1\n",
+   "key": "mobile/5/0/10",
+   "topic": "Authenticated Requests",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-network",
+   "explanation": "الاتصال المفتوح بيبعت رسائل متتابعة، و كل رسالة ليها ترتيب بيتحفظ عند الاستقبال.\nرسائل التحكم زي ping مش بتتحسب كبيانات، و الترتيب لازم يتظبط لو وصلت متأخرة.",
+   "code": "const inbox = []\nconst handle = (msg) => {\n  if (msg.type === 'ping') return\n  inbox.push(msg.seq)\n}\nconst msgs = [\n  { type: 'data', seq: 1 },\n  { type: 'ping' },\n  { type: 'data', seq: 2 },\n  { type: 'data', seq: 3 }\n]\nfor (const m of msgs) handle(m)\nconsole.log(inbox.join(','))\nconsole.log(inbox.length)\nconst late = [3, 1, 2]\nconsole.log(late.slice().sort((a, b) => a - b).join(','))",
+   "exercise": "شيل شرط ping و اطبع عدد الرسائل.",
+   "passCheck": [
+    "البيانات بتتجمع بالترتيب",
+    "ping مش بتتحسب",
+    "الترتيب بيترتب قبل الاستخدام"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1,2,3\n4\n1,2,3",
+    "1,3,2\n3\n1,2,3",
+    "1,2,3\n3\n3,1,2"
+   ],
+   "expected": "1,2,3\n3\n1,2,3\n",
+   "key": "mobile/5/0/9",
+   "topic": "WebSockets",
+   "trackSlug": "mobile",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06"
   },
   {
    "key": "mobile/6/0/2",
@@ -9763,6 +11266,106 @@
    "expected": "a\nexpired\nmissing\n"
   },
   {
+   "lang": "js",
+   "sourceSlug": "expo-sqlite",
+   "explanation": "الطابور بيمسك العمليات اللي فشلت بدل ما يرميها، فمفيش بيانات بتضيع.\nإعادة المحاولة بتحصل بعدين على العناصر اللي لسه في الطابور بس.",
+   "code": "const queue = []\nconst send = (job, fail) => {\n  if (fail) throw new Error('offline')\n  return 'ok:' + job.id\n}\nconst runQueue = (jobs, failures) => {\n  const done = []\n  for (const job of jobs) {\n    const fail = failures.includes(job.id)\n    try {\n      done.push(send(job, fail))\n    } catch {\n      queue.push(job)\n    }\n  }\n  return done\n}\nconst done = runQueue([{ id: 1 }, { id: 2 }, { id: 3 }], [2])\nconsole.log(done.join(','))\nconsole.log(queue.map((j) => j.id).join(','))\nconsole.log(queue.length)",
+   "exercise": "خلّي failures تشمل 1 و 3، و اطبع محتوى الطابور.",
+   "passCheck": [
+    "النجح بيتنفذ",
+    "الفاشل بيتحفظ في الطابور",
+    "العدد بيعكس الفاشل بس"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "ok:1,ok:3\n1,2,3\n3",
+    "ok:1,ok:2,ok:3\n\n0",
+    "ok:2\n1,3\n2"
+   ],
+   "expected": "ok:1,ok:3\n2\n1\n",
+   "key": "mobile/6/0/9",
+   "topic": "Sync Queue & Retry",
+   "trackSlug": "mobile",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "expo-sqlite",
+   "explanation": "كل ترقية خطوة لوحدها بتشتغل مرة واحدة بالترتيب، فالبيانات القديمة بتتحول للشكل الجديد.\nرقم الإصدار بيمنع تشغيل نفس الخطوة مرتين، فاللي جاي بس هو اللي بيتنفذ.",
+   "code": "const migrations = [\n  (db) => ({ ...db, users: [] }),\n  (db) => ({\n    ...db,\n    users: db.users.map((u) => ({ ...u, active: true }))\n  })\n]\nconst migrate = (db, from) => {\n  let cur = db\n  for (let v = from; v < migrations.length; v++) cur = migrations[v](cur)\n  return cur\n}\nconsole.log(migrate({ version: 0 }, 0).users.length)\nconst half = { version: 1, users: [{ id: 1 }] }\nconsole.log(migrate(half, 1).users[0].active)\nconsole.log(migrate({ version: 2, users: [] }, 2).version)",
+   "exercise": "شيل الخطوة الأولى من القائمة و اطبع السطر الأول.",
+   "passCheck": [
+    "الخطوات بتتنفذ بالترتيب",
+    "الخطوة الجديدة بتضيف الحقل",
+    "الإصدار الحالي مش بيتعاد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1\ntrue\n2",
+    "0\nfalse\n2",
+    "0\ntrue\n0"
+   ],
+   "expected": "0\ntrue\n2\n",
+   "key": "mobile/6/0/12",
+   "topic": "Data Migration on App Update",
+   "trackSlug": "mobile",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "expo-sqlite",
+   "explanation": "كل صف ليه وقت تعديل، و الأحدث هو اللي بيكسب عند التعارض بين المحلي و البعيد.\nالصفوف اللي موجودة في مكان واحد بس بتتضاف، فالدمج مش بيرمي بيانات.",
+   "code": "const remote = [\n  { id: 1, title: 'a', updatedAt: 10 },\n  { id: 2, title: 'b', updatedAt: 20 }\n]\nconst local = [\n  { id: 2, title: 'b2', updatedAt: 30 },\n  { id: 3, title: 'c', updatedAt: 25 }\n]\nconst merge = (r, l) => {\n  const map = new Map(r.map((row) => [row.id, row]))\n  for (const row of l) {\n    const cur = map.get(row.id)\n    if (!cur || row.updatedAt > cur.updatedAt) map.set(row.id, row)\n  }\n  return [...map.values()].sort((x, y) => x.id - y.id)\n}\nconst out = merge(remote, local)\nconsole.log(out.map((r) => r.title).join(','))\nconsole.log(out.length)\nconsole.log(out[1].title)",
+   "exercise": "خلّي updatedAt للمحلي 15 و اطبع السطر الأول.",
+   "passCheck": [
+    "الأحدث بيكسب",
+    "الصف الجديد بيتضاف",
+    "الترتيب ثابت بالمعرّف"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "a,b,c\n3\nb2",
+    "a,b2,c\n2\nb2",
+    "a,b2,c\n3\nb"
+   ],
+   "expected": "a,b2,c\n3\nb2\n",
+   "key": "mobile/6/0/8",
+   "topic": "Offline-First Data Modeling",
+   "trackSlug": "mobile",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "expo-filesystem",
+   "explanation": "التصدير سطر لكل صف بيخلي الاسترجاع سهل و مقاوم لانقطاع الملف في النص.\nالقراءة بتحول كل سطر لوحده، فأي سطر تالف مش بيضيع باقي الملف.",
+   "code": "const rows = [{ id: 1, title: 'a' }, { id: 2, title: 'b' }]\nconst toJsonl = (list) => list.map((r) => JSON.stringify(r)).join('\\n')\nconst text = toJsonl(rows)\nconsole.log(text.split('\\n').length)\nconst back = text.split('\\n').map((line) => JSON.parse(line))\nconsole.log(back[1].title)\nconsole.log(back.length === rows.length)",
+   "exercise": "ضيف صف تالت و اطبع عدد الأسطر.",
+   "passCheck": [
+    "كل صف في سطر لوحده",
+    "الاسترجاع بيرجع نفس الترتيب",
+    "العدد بيطابق عدد الصفوف"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\nb\ntrue",
+    "2\na\ntrue",
+    "2\nb\nfalse"
+   ],
+   "expected": "2\nb\ntrue\n",
+   "key": "mobile/6/0/11",
+   "topic": "Export & Backup",
+   "trackSlug": "mobile",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
    "key": "mobile/7/0/1",
    "topic": "JWT Structure & Claims",
    "sourceSlug": "rfc7519",
@@ -9907,6 +11510,31 @@
    "expected": "{\"authorization\":\"Bearer t1\",\"content-type\":\"application/json\"}\n{\"authorization\":\"Bearer t2\"}\n"
   },
   {
+   "lang": "js",
+   "sourceSlug": "rfc9110",
+   "explanation": "العدّاد بيشيل المحاولات اللي خرجت من النافذة الزمنية، فالحد بيتجدد مع الوقت.\nلما العدد يوصل للحد، الطلبات بتترفض لحد ما محاولة قديمة تخرج من النافذة.",
+   "code": "const attempts = []\nconst WINDOW = 60000\nconst LIMIT = 3\nconst allow = (now) => {\n  const recent = attempts.filter((t) => now - t < WINDOW)\n  if (recent.length >= LIMIT) return 'locked'\n  recent.push(now)\n  attempts.length = 0\n  attempts.push(...recent)\n  return 'ok'\n}\nconsole.log(allow(0), allow(1000), allow(2000), allow(3000))\nconsole.log(allow(62000))\nconsole.log(attempts.length)",
+   "exercise": "غيّر LIMIT لـ 2 و اطبع السطر الأول.",
+   "passCheck": [
+    "التلات محاولات الأولى بتعدي",
+    "الرابعة بتترفض",
+    "بعد خروج النافذة بيسمح تاني"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "ok ok ok ok\nok\n1",
+    "ok ok locked locked\nok\n1",
+    "ok ok ok locked\nlocked\n3"
+   ],
+   "expected": "ok ok ok locked\nok\n1\n",
+   "key": "mobile/7/0/10",
+   "topic": "Rate Limiting & Lockout",
+   "trackSlug": "mobile",
+   "phaseOrder": 7,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
    "key": "mobile/8/0/2",
    "topic": "JS Thread vs UI Thread",
    "sourceSlug": "rn-performance",
@@ -10025,6 +11653,31 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "1,2\nbb\nb\n"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-performance",
+   "explanation": "كل إطار ليه ميزانية زمنية، و الإطار اللي بيتعداها بيتحسب إطار متأخر.\nمجموع الزمن الزيادة هو اللي بيبين قد إيه الحركة هتبان متقطعة.",
+   "code": "const frames = [16, 17, 40, 12, 33]\nconst budget = 16.7\nconst slow = frames.filter((ms) => ms > budget)\nconsole.log(slow.length)\nconsole.log(frames.reduce((a, b) => a + b, 0))\nconsole.log(slow.reduce((a, b) => a + b, 0))",
+   "exercise": "غيّر 40 لـ 15 و اطبع عدد الإطارات البطيئة.",
+   "passCheck": [
+    "الإطارات اللي عدت الميزانية بتتحسب",
+    "المجموع الكلي بيتحسب",
+    "الزمن الزيادة لوحده بيتحسب"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\n118\n73",
+    "2\n118\n40",
+    "2\n118\n90"
+   ],
+   "expected": "3\n118\n90\n",
+   "key": "mobile/8/0/11",
+   "topic": "Performance Profiling Basics",
+   "trackSlug": "mobile",
+   "phaseOrder": 8,
+   "status": "published",
+   "checkedAt": "2026-12-06"
   },
   {
    "key": "mobile/9/0/4",
@@ -10147,6 +11800,31 @@
    "expected": "app-settings:\nmailto:\nnull\n"
   },
   {
+   "lang": "js",
+   "sourceSlug": "expo-camera",
+   "explanation": "الحالة بتتغير على حسب الحدث، و الحدث اللي مش متوقع مش بيغيرها.\nبعد الرفض، الطريق الوحيد إن المستخدم يفتح الإعدادات و ترجع الحالة للأول.",
+   "code": "const next = (state, action) => {\n  if (action === 'ask' && state === 'undetermined') return 'requesting'\n  if (action === 'grant' && state === 'requesting') return 'granted'\n  if (action === 'deny' && state === 'requesting') return 'denied'\n  if (action === 'openSettings' && state === 'denied') return 'undetermined'\n  return state\n}\nlet s = 'undetermined'\nfor (const a of ['ask', 'grant', 'open']) s = next(s, a)\nconsole.log(s)\nconsole.log(next('denied', 'openSettings'))\nconsole.log(next('granted', 'ask'))",
+   "exercise": "ابدأ من denied و جرّب grant، و اطبع الناتج.",
+   "passCheck": [
+    "الطلب بيوصل الحالة requesting",
+    "الموافقة بتخليها granted",
+    "الحدث الغلط مش بيغير الحالة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "requesting\nundetermined\ngranted",
+    "granted\ndenied\ngranted",
+    "denied\nundetermined\ngranted"
+   ],
+   "expected": "granted\nundetermined\ngranted\n",
+   "key": "mobile/9/0/2",
+   "topic": "Camera Access & Permissions",
+   "trackSlug": "mobile",
+   "phaseOrder": 9,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
    "key": "mobile/10/0/5",
    "topic": "Assertions & Matchers",
    "sourceSlug": "node-assert",
@@ -10265,6 +11943,56 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "2\n1\n0\n"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "jest-getting-started",
+   "explanation": "اختبار الوحدة بيتأكد من قيمة متوقعة لدالة صافية من غير شاشة أو شبكة.\nالاختبار الفاشل بيرمي استثناء، فالنتيجة بتتحول لعداد عشان تتقرا.",
+   "code": "const check = (got, want) => {\n  if (got !== want) throw new Error('want ' + want + ' got ' + got)\n}\nconst clampHp = (hp) => Math.max(0, Math.min(100, hp))\nlet passed = 0\nlet failed = 0\nconst cases = [[clampHp(150), 100], [clampHp(-5), 0], [clampHp(50), 49]]\nfor (const [got, want] of cases) {\n  try {\n    check(got, want)\n    passed++\n  } catch {\n    failed++\n  }\n}\nconsole.log('passed', passed)\nconsole.log('failed', failed)",
+   "exercise": "صلّح الحالة الغلط و خلي الحالات كلها تعدي.",
+   "passCheck": [
+    "الحالات الصح بتعدي",
+    "الحالة الغلط بتفشل",
+    "العدادات من التشغيل الحقيقي"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "passed 3\nfailed 0",
+    "passed 2\nfailed 0",
+    "passed 1\nfailed 1"
+   ],
+   "expected": "passed 2\nfailed 1\n",
+   "key": "mobile/10/0/1",
+   "topic": "Unit Testing Pure Logic",
+   "trackSlug": "mobile",
+   "phaseOrder": 10,
+   "status": "published",
+   "checkedAt": "2026-12-06"
+  },
+  {
+   "lang": "js",
+   "sourceSlug": "rn-optimizing-flatlist",
+   "explanation": "القائمة الطويلة مش بترسم كل العناصر، بس اللي داخل نافذة العرض و حواليها.\nالعدد الصغير بيمنع بناء عناصر مش ظاهرة، فالإطار بيخلص أسرع.",
+   "code": "const items = Array.from({ length: 1000 }, (_, i) => ({ id: i }))\nconst rowHeight = 50\nconst viewport = 800\nconst offset = 5000\nconst first = Math.floor(offset / rowHeight)\nconst visible = Math.ceil(viewport / rowHeight) + 1\nconst win = items.slice(first, first + visible)\nconsole.log(win.length)\nconsole.log(win[0].id)\nconsole.log(Math.round(items.length / win.length))",
+   "exercise": "غيّر viewport لـ 400 و اطبع طول النافذة.",
+   "passCheck": [
+    "المرسوم أقل بكتير من الإجمالي",
+    "أول عنصر بيتحدد من الإزاحة",
+    "الحساب من ارتفاع الصف"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1000\n0\n59",
+    "17\n0\n59",
+    "16\n100\n63"
+   ],
+   "expected": "17\n100\n59\n",
+   "key": "mobile/10/0/9",
+   "topic": "FlatList Performance",
+   "trackSlug": "mobile",
+   "phaseOrder": 10,
+   "status": "published",
+   "checkedAt": "2026-12-06"
   },
   {
    "key": "mobile/11/0/7",
@@ -18828,6 +20556,246 @@
    "id": "game-dev/1/0/4#q2"
   },
   {
+   "lessonKey": "game-dev/1/0/5",
+   "kind": "concept",
+   "prompt": "إيه الفرق بين المصفوفة و القائمة؟",
+   "options": [
+    "المصفوفة حجمها ثابت و القائمة بتكبر",
+    "القائمة أسرع دايماً",
+    "المصفوفة بتحتاج using",
+    "القائمة للقراءة بس"
+   ],
+   "correctIndex": 0,
+   "why": "المصفوفة حجمها ثابت و القائمة بتكبر بالعناصر.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/5#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/5",
+   "kind": "concept",
+   "prompt": "إزاي بنعرف عدد عناصر القائمة؟",
+   "options": [
+    "Count",
+    "Length",
+    "Size",
+    "Total"
+   ],
+   "correctIndex": 0,
+   "why": "عدد عناصر القائمة بيتقري بخاصية Count.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/5#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/6",
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله $ قبل النص؟",
+   "options": [
+    "بيدخل المتغيرات جوه النص",
+    "بيحول النص لرقم",
+    "بيقص النص",
+    "بيغير حالة الحروف"
+   ],
+   "correctIndex": 0,
+   "why": "علامة $ بتدخل قيم المتغيرات جوه النص.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/6#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/6",
+   "kind": "concept",
+   "prompt": "إيه اللي بترجعه Length؟",
+   "options": [
+    "عدد الحروف",
+    "عدد الكلمات",
+    "عدد الأسطر",
+    "حجم الملف"
+   ],
+   "correctIndex": 0,
+   "why": "Length بترجع عدد الحروف في النص.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/6#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/7",
+   "kind": "concept",
+   "prompt": "إيه شكل المدخل من لوحة المفاتيح؟",
+   "options": [
+    "نص لازم يتحول",
+    "رقم جاهز",
+    "مصفوفة",
+    "ملف"
+   ],
+   "correctIndex": 0,
+   "why": "المدخل من الكونسول بيوصل كنص مهما كان شكله.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/7#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/7",
+   "kind": "concept",
+   "prompt": "إيه اللي بترجعه TryParse عند الفشل؟",
+   "options": [
+    "False و القيمة صفر",
+    "استثناء",
+    "True و القيمة صفر",
+    "null"
+   ],
+   "correctIndex": 0,
+   "why": "بدون استثناء.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/7#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للفهرس بره الحدود؟",
+   "options": [
+    "استثناء IndexOutOfRangeException",
+    "بيرجع صفر",
+    "بيتجاهل",
+    "بيقص للحد الأخير"
+   ],
+   "correctIndex": 0,
+   "why": "الفهرس بيتفحص قبل القراءة فبيرمي استثناء.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/8#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيساعدك تلاقي الخطأ؟",
+   "options": [
+    "اسم نوع الاستثناء",
+    "حجم الملف",
+    "اسم المطور",
+    "لغة الكود"
+   ],
+   "correctIndex": 0,
+   "why": "النوع بيوجه البحث.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/8#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يشرحه التعليق؟",
+   "options": [
+    "السبب مش السطر",
+    "كل سطر",
+    "الألوان",
+    "الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "السبب بيفضل مفيد.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/9#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/9",
+   "kind": "concept",
+   "prompt": "إزاي بنكتب أسماء الأنواع؟",
+   "options": [
+    "بحرف كبير في الأول",
+    "بحروف صغيرة",
+    "بأرقام",
+    "بشرطة"
+   ],
+   "correctIndex": 0,
+   "why": "أسماء الأنواع بتبدأ بحرف كبير في C#.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/9#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/10",
+   "kind": "concept",
+   "prompt": "إيه فايدة الدالة الصغيرة؟",
+   "options": [
+    "بتجمع قاعدة واحدة",
+    "بتقلل الملفات",
+    "بتسرع البناء",
+    "بتلغي الأخطاء"
+   ],
+   "correctIndex": 0,
+   "why": "قاعدة واحدة لكل دالة.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/10#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/10",
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع الاستثناء في الحالة الحدية؟",
+   "options": [
+    "إرجاع قيمة بدل الرمي",
+    "تعليق",
+    "زيادة الأسطر",
+    "اسم أطول"
+   ],
+   "correctIndex": 0,
+   "why": "الحالة بتترجع بقيمة.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/10#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/11",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لما int يتجاوز حده؟",
+   "options": [
+    "بيلف للحد الأدنى",
+    "بيمسك استثناء",
+    "بيتحول double",
+    "بيقف البرنامج"
+   ],
+   "correctIndex": 0,
+   "why": "اللف بدون خطأ.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/11#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/11",
+   "kind": "concept",
+   "prompt": "ليه المقارنة العشرية ممكن تفشل؟",
+   "options": [
+    "التخزين تقريبي",
+    "الحروف الكبيرة",
+    "نوع bool",
+    "الطباعة"
+   ],
+   "correctIndex": 0,
+   "why": "الأرقام العشرية بتتخزن تقريباً فالمقارنة بتفشل.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/11#q2"
+  },
+  {
+   "lessonKey": "game-dev/1/0/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيتحدث كل إطار؟",
+   "options": [
+    "الحالة بمقدار الزمن",
+    "الملف",
+    "الشاشة فقط",
+    "اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "التحديث تدريجي.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/12#q1"
+  },
+  {
+   "lessonKey": "game-dev/1/0/12",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد مقدار الحركة؟",
+   "options": [
+    "السرعة في الزمن",
+    "عدد الأسطر",
+    "اسم المتغير",
+    "عدد الإطارات"
+   ],
+   "correctIndex": 0,
+   "why": "المقدار بيتحسب من السرعة مضروبة في الزمن.",
+   "phaseKey": "game-dev/1",
+   "id": "game-dev/1/0/12#q2"
+  },
+  {
    "lessonKey": "game-dev/2/0/0",
    "kind": "concept",
    "prompt": "إيه الفرق بين vector و scalar؟",
@@ -18976,6 +20944,246 @@
    "why": "العشوائية الحقيقية مش قابلة للاختبار.",
    "phaseKey": "game-dev/2",
    "id": "game-dev/2/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنجمع متجهين؟",
+   "options": [
+    "محور بمحور",
+    "بضرب الأطوال",
+    "بطرح الزوايا",
+    "بجمع الطولين"
+   ],
+   "correctIndex": 0,
+   "why": "كل محور لوحده.",
+   "lessonKey": "game-dev/2/0/1",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/1#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر ضرب المتجه في رقم موجب؟",
+   "options": [
+    "بيطول من غير ما يغير الاتجاه",
+    "بيقلب الاتجاه",
+    "بيتحول لنقطة",
+    "بيصغر دايماً"
+   ],
+   "correctIndex": 0,
+   "why": "الاتجاه ثابت.",
+   "lessonKey": "game-dev/2/0/1",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/1#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنحسب طول المتجه؟",
+   "options": [
+    "جذر مجموع المربعات",
+    "مجموع المحورين",
+    "الفرق بينهم",
+    "ضرب المحورين"
+   ],
+   "correctIndex": 0,
+   "why": "نظرية فيثاغورس.",
+   "lessonKey": "game-dev/2/0/3",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه طول المتجه المطبع؟",
+   "options": [
+    "واحد",
+    "صفر",
+    "يساوي الطول الأصلي",
+    "حسب الاتجاه"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف التطبيع.",
+   "lessonKey": "game-dev/2/0/3",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه وحدة الزاوية في دوال الرياضة؟",
+   "options": [
+    "الراديان",
+    "الدرجة",
+    "النسبة المئوية",
+    "البكسل"
+   ],
+   "correctIndex": 0,
+   "why": "الدوال بتاخد راديان.",
+   "lessonKey": "game-dev/2/0/4",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/4#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيتحفظ عند الدوران حول الأصل؟",
+   "options": [
+    "طول المتجه",
+    "إشارة المحور",
+    "وحدة الزمن",
+    "اسم المتغير"
+   ],
+   "correctIndex": 0,
+   "why": "الدوران مش بيطول.",
+   "lessonKey": "game-dev/2/0/4",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/4#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه إحداثي y بيتقلب في الشاشة؟",
+   "options": [
+    "الشاشة بتبدأ من فوق",
+    "الشاشة أصغر",
+    "الماوس أسرع",
+    "اللون مختلف"
+   ],
+   "correctIndex": 0,
+   "why": "أصل الشاشة أعلى الشمال.",
+   "lessonKey": "game-dev/2/0/5",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيفضل زي ما هو عند التحويل؟",
+   "options": [
+    "الإحداثي الأفقي",
+    "الإحداثي الرأسي",
+    "الاتنين",
+    "لا شيء"
+   ],
+   "correctIndex": 0,
+   "why": "القلب على y بس.",
+   "lessonKey": "game-dev/2/0/5",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "كام درجة تساوي باي راديان؟",
+   "options": [
+    "180",
+    "90",
+    "360",
+    "100"
+   ],
+   "correctIndex": 0,
+   "why": "نص الدورة.",
+   "lessonKey": "game-dev/2/0/6",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنحول من درجة لراديان؟",
+   "options": [
+    "نضرب في باي و نقسم على 180",
+    "نقسم على باي",
+    "نضرب في 180",
+    "نجمع باي"
+   ],
+   "correctIndex": 0,
+   "why": "التحويل القياسي.",
+   "lessonKey": "game-dev/2/0/6",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه تقريب 2.5 افتراضياً؟",
+   "options": [
+    "2",
+    "3",
+    "2.5",
+    "1"
+   ],
+   "correctIndex": 0,
+   "why": "النصف الزوجي.",
+   "lessonKey": "game-dev/2/0/9",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بنستخدم AwayFromZero؟",
+   "options": [
+    "لما محتاجين النصف يطلع لفوق",
+    "لما محتاجين رقم صحيح",
+    "لما الرقم سالب",
+    "لما النص طويل"
+   ],
+   "correctIndex": 0,
+   "why": "اختيار صريح.",
+   "lessonKey": "game-dev/2/0/9",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/9#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنستخدم بذرة ثابتة؟",
+   "options": [
+    "عشان النتيجة تتكرر",
+    "عشان أسرع",
+    "عشان أأمن",
+    "عشان الحجم"
+   ],
+   "correctIndex": 0,
+   "why": "قابلية التكرار.",
+   "lessonKey": "game-dev/2/0/11",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد نطاق الرقم؟",
+   "options": [
+    "باقي القسمة",
+    "طول الكود",
+    "عدد الأسطر",
+    "اسم المتغير"
+   ],
+   "correctIndex": 0,
+   "why": "الباقي هو النطاق.",
+   "lessonKey": "game-dev/2/0/11",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بيتحدث الموضع كل إطار؟",
+   "options": [
+    "السرعة في الزمن",
+    "عدد الأسطر",
+    "اسم المتغير",
+    "لون الشاشة"
+   ],
+   "correctIndex": 0,
+   "why": "الزمن عامل.",
+   "lessonKey": "game-dev/2/0/12",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنستخدم زمن الإطار؟",
+   "options": [
+    "عشان الحركة مستقلة عن سرعة الجهاز",
+    "عشان الحجم",
+    "عشان اللغة",
+    "عشان التقرير"
+   ],
+   "correctIndex": 0,
+   "why": "الزمن بيعادل الفروق.",
+   "lessonKey": "game-dev/2/0/12",
+   "phaseKey": "game-dev/2",
+   "id": "game-dev/2/0/12#q2"
   },
   {
    "lessonKey": "game-dev/3/0/1",
@@ -19128,6 +21336,246 @@
    "id": "game-dev/3/0/9#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه ترتيب التحديث الصح؟",
+   "options": [
+    "السرعة بعدين الموضع",
+    "الموضع بعدين السرعة",
+    "الاتنين في نفس اللحظة",
+    "التسارع الأول بس"
+   ],
+   "correctIndex": 0,
+   "why": "كل خطوة بتستخدم اللي قبلها.",
+   "lessonKey": "game-dev/3/0/0",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر التسارع على السرعة؟",
+   "options": [
+    "بيغيرها بمقدار الزمن",
+    "بيغير الموضع بس",
+    "مالوش أثر",
+    "بيقللها دايماً"
+   ],
+   "correctIndex": 0,
+   "why": "التسارع تغير في السرعة.",
+   "lessonKey": "game-dev/3/0/0",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى الدايرتين بيتصادموا؟",
+   "options": [
+    "لما المسافة تساوي أو تقل عن مجموع الأنصاف",
+    "لما المراكز تتطابق بس",
+    "لما المسافة تساوي صفر",
+    "لما الأنصاف تتساوى"
+   ],
+   "correctIndex": 0,
+   "why": "مجموع الأنصاف هو الحد.",
+   "lessonKey": "game-dev/3/0/4",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/4#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيتحسب الأول؟",
+   "options": [
+    "المسافة بين المركزين",
+    "المساحة",
+    "المحيط",
+    "الزمن"
+   ],
+   "correctIndex": 0,
+   "why": "المسافة أساس المقارنة.",
+   "lessonKey": "game-dev/3/0/4",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/4#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه الفرق بين الطرح الثابت و النسبة؟",
+   "options": [
+    "النسبة بتقل مع الوقت",
+    "الطرح أسرع",
+    "مفيش فرق",
+    "النسبة بتزود السرعة"
+   ],
+   "correctIndex": 0,
+   "why": "التناسب مع القيمة الحالية.",
+   "lessonKey": "game-dev/3/0/6",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للسرعة مع الوقت؟",
+   "options": [
+    "بتقرب من الصفر",
+    "بتزيد",
+    "بتفضل ثابتة",
+    "بتتحول سالب دايماً"
+   ],
+   "correctIndex": 0,
+   "why": "التخميد بيوقفها.",
+   "lessonKey": "game-dev/3/0/6",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه علاقة التسارع بالكتلة؟",
+   "options": [
+    "عكسية عند ثبات القوة",
+    "طردية",
+    "مفيش علاقة",
+    "مربعة"
+   ],
+   "correctIndex": 0,
+   "why": "a = F / m.",
+   "lessonKey": "game-dev/3/0/7",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/7#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لو الكتلة زادت؟",
+   "options": [
+    "التسارع بيقل",
+    "التسارع بيزيد",
+    "القوة بتقل",
+    "الزمن بيطول"
+   ],
+   "correctIndex": 0,
+   "why": "الكتلة الأكبر بتقاوم.",
+   "lessonKey": "game-dev/3/0/7",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيأثر على الارتفاع؟",
+   "options": [
+    "السرعة الابتدائية و الجاذبية",
+    "اللون",
+    "اسم المتغير",
+    "عدد الأسطر"
+   ],
+   "correctIndex": 0,
+   "why": "الاتنين في المعادلة.",
+   "lessonKey": "game-dev/3/0/8",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/8#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى ارتفاع سالب؟",
+   "options": [
+    "الجسم تحت نقطة البداية",
+    "حساب غلط دايماً",
+    "الجاذبية اتلغت",
+    "الزمن وقف"
+   ],
+   "correctIndex": 0,
+   "why": "الإشارة معناها الموضع.",
+   "lessonKey": "game-dev/3/0/8",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى الجسم بينام؟",
+   "options": [
+    "لما سرعته تقل عن حد",
+    "لما يتصادم",
+    "لما يتحرك",
+    "لما يتغير لونه"
+   ],
+   "correctIndex": 0,
+   "why": "الحد بيمنع الحساب الزايد.",
+   "lessonKey": "game-dev/3/0/10",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة السكون؟",
+   "options": [
+    "توفير الحساب",
+    "زيادة السرعة",
+    "تقليل الحجم",
+    "تغيير اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "الأجسام الساكنة مش بتتحسب.",
+   "lessonKey": "game-dev/3/0/10",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي التحويل صح؟",
+   "options": [
+    "معامل ثابت واحد",
+    "الضرب في مية دايماً",
+    "الطرح",
+    "التقريب"
+   ],
+   "correctIndex": 0,
+   "why": "الخلط بيكسر المعادلات.",
+   "lessonKey": "game-dev/3/0/11",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنرجع للوحدة الأصلية؟",
+   "options": [
+    "بالقسمة على المعامل",
+    "بالضرب في المعامل",
+    "بالجمع",
+    "بالتقريب"
+   ],
+   "correctIndex": 0,
+   "why": "العملية العكسية.",
+   "lessonKey": "game-dev/3/0/11",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنتأكد إن الخطوة صح؟",
+   "options": [
+    "نقارنها برقم متوقع",
+    "نشوف لون الشاشة",
+    "نقيس حجم الملف",
+    "نغير اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "المقارنة بهامش.",
+   "lessonKey": "game-dev/3/0/12",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر خطوة كبيرة؟",
+   "options": [
+    "حركة بتقفز بين الإطارات",
+    "حركة أبطأ",
+    "مفيش أثر",
+    "التصادم بيتجاهل"
+   ],
+   "correctIndex": 0,
+   "why": "الخطوة الكبيرة بتكسر الاستمرارية.",
+   "lessonKey": "game-dev/3/0/12",
+   "phaseKey": "game-dev/3",
+   "id": "game-dev/3/0/12#q2"
+  },
+  {
    "lessonKey": "game-dev/4/0/1",
    "kind": "concept",
    "prompt": "إيه فايدة الـ property بدل حقل عام؟",
@@ -19276,6 +21724,456 @@
    "why": "التنفيذ المؤجل بيتكرر من غيرها.",
    "phaseKey": "game-dev/4",
    "id": "game-dev/4/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز كائن عن التاني؟",
+   "options": [
+    "حالته الخاصة في حقوله",
+    "نفس الذاكرة",
+    "اسم الكلاس",
+    "عدد الأسطر"
+   ],
+   "correctIndex": 0,
+   "why": "كل كائن بيحمل قيمه.",
+   "lessonKey": "game-dev/4/0/0",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه وظيفة الكلاس؟",
+   "options": [
+    "إنه قالب بيتعمل منه كائنات",
+    "إنه بيشغل البرنامج",
+    "إنه بيطبع النتيجة",
+    "إنه بيحفظ الملف"
+   ],
+   "correctIndex": 0,
+   "why": "الكلاس وصف و الكائن نسخة.",
+   "lessonKey": "game-dev/4/0/0",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بيتنفذ الـ constructor؟",
+   "options": [
+    "وقت إنشاء الكائن",
+    "وقت إغلاق البرنامج",
+    "وقت الطباعة",
+    "وقت الترجمة بس"
+   ],
+   "correctIndex": 0,
+   "why": "الإنشاء هو وقت التهيئة.",
+   "lessonKey": "game-dev/4/0/2",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/2#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لخاصية مش متعينة؟",
+   "options": [
+    "بتاخد قيمتها الافتراضية",
+    "بتبقى null دايماً",
+    "بتتشال من الكلاس",
+    "بتوقف البرنامج"
+   ],
+   "correctIndex": 0,
+   "why": "القيمة الافتراضية مطبقة.",
+   "lessonKey": "game-dev/4/0/2",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/2#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه رقم أول اسم في الـ enum؟",
+   "options": [
+    "صفر",
+    "واحد",
+    "حسب الترتيب من واحد",
+    "مفيش رقم"
+   ],
+   "correctIndex": 0,
+   "why": "الترقيم بيبدأ من الصفر.",
+   "lessonKey": "game-dev/4/0/5",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة الحالة الافتراضية في الـ switch؟",
+   "options": [
+    "بتغطي أي قيمة مش مذكورة",
+    "بتسرع التنفيذ",
+    "بتلغي الحالات",
+    "بتطبع الناتج"
+   ],
+   "correctIndex": 0,
+   "why": "الشرطة السفلية بتغطي الباقي.",
+   "lessonKey": "game-dev/4/0/5",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه الفرق الأساسي بين struct و class؟",
+   "options": [
+    "القيمة مقابل المرجع",
+    "الحجم",
+    "الملف",
+    "اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "واحد بيتنسخ و التاني بيتشير.",
+   "lessonKey": "game-dev/4/0/6",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "لو عيّنت struct لمتغير تاني و عدلت التاني؟",
+   "options": [
+    "الأول مش بيتأثر",
+    "الاتنين بيتغيروا",
+    "الأول بيتصفر",
+    "البرنامج بيقف"
+   ],
+   "correctIndex": 0,
+   "why": "كل واحد نسخة.",
+   "lessonKey": "game-dev/4/0/6",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه وظيفة الـ guard clause؟",
+   "options": [
+    "ترفض المدخل الغلط بدري",
+    "تطبع النتيجة",
+    "تحفظ الملف",
+    "تسرع الحلقة"
+   ],
+   "correctIndex": 0,
+   "why": "الرفض المبكر بيحمي الحساب.",
+   "lessonKey": "game-dev/4/0/9",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيوقف التنفيذ؟",
+   "options": [
+    "رمي الاستثناء",
+    "الطباعة",
+    "التعيين",
+    "القراءة"
+   ],
+   "correctIndex": 0,
+   "why": "الاستثناء بيقطع المسار.",
+   "lessonKey": "game-dev/4/0/9",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/9#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه ميزة النوع العام؟",
+   "options": [
+    "إعادة استخدام نفس الكود لأنواع مختلفة",
+    "زيادة حجم الملف",
+    "إلغاء التحقق",
+    "تحويل كل شيء لنص"
+   ],
+   "correctIndex": 0,
+   "why": "كود واحد لعدة أنواع.",
+   "lessonKey": "game-dev/4/0/10",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بيتحدد النوع الفعلي؟",
+   "options": [
+    "وقت الاستخدام",
+    "وقت تثبيت اللغة",
+    "وقت إغلاق البرنامج",
+    "أبداً"
+   ],
+   "correctIndex": 0,
+   "why": "الاستخدام بيحدد T.",
+   "lessonKey": "game-dev/4/0/10",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيستقبل الحدث؟",
+   "options": [
+    "كل المشتركين بالترتيب",
+    "أول مشترك بس",
+    "آخر مشترك بس",
+    "مفيش حد"
+   ],
+   "correctIndex": 0,
+   "why": "الاشتراك بيجمع المستمعين.",
+   "lessonKey": "game-dev/4/0/11",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة الحدث في الكلاس؟",
+   "options": [
+    "يفصل المُصدر عن المستمعين",
+    "يخفي الحقول",
+    "يسرع الحلقات",
+    "يطبع تلقائي"
+   ],
+   "correctIndex": 0,
+   "why": "المُصدر مش محتاج يعرفهم.",
+   "lessonKey": "game-dev/4/0/11",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه وظيفة الـ namespace؟",
+   "options": [
+    "يمنع تشابه الأسماء",
+    "يزود السرعة",
+    "يقلل الذاكرة",
+    "يطبع تلقائي"
+   ],
+   "correctIndex": 0,
+   "why": "الاسم الكامل بيفصل الأنواع.",
+   "lessonKey": "game-dev/4/0/12",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنوصل لنوع في namespace تاني؟",
+   "options": [
+    "بالاسم الكامل أو using",
+    "بالنسخ",
+    "بالطباعة",
+    "بالتعليق"
+   ],
+   "correctIndex": 0,
+   "why": "الاسم الكامل بيحدد المكان.",
+   "lessonKey": "game-dev/4/0/12",
+   "phaseKey": "game-dev/4",
+   "id": "game-dev/4/0/12#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة فصل البيانات عن السلوك؟",
+   "options": [
+    "نفس السلوك يخدم بيانات مختلفة",
+    "زيادة حجم الكود",
+    "إخفاء البيانات",
+    "إلغاء الأنواع"
+   ],
+   "correctIndex": 0,
+   "why": "الفصل بيرفع إعادة الاستخدام.",
+   "lessonKey": "game-dev/10/0/0",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي السلوك بياخد البيانات؟",
+   "options": [
+    "كمدخل للدالة",
+    "كملف خارجي",
+    "كتعليق",
+    "باسم الكلاس"
+   ],
+   "correctIndex": 0,
+   "why": "البيانات بتمر كباراميتر.",
+   "lessonKey": "game-dev/10/0/0",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيمنع نسخة تانية؟",
+   "options": [
+    "constructor خاص",
+    "اسم الكلاس",
+    "الحقل العام",
+    "التعليق"
+   ],
+   "correctIndex": 0,
+   "why": "الإنشاء محصور جوه الكلاس.",
+   "lessonKey": "game-dev/10/0/3",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه تكلفة النسخة العامة؟",
+   "options": [
+    "الاعتماد عليها بيصعّب الاختبار",
+    "بطء الطباعة",
+    "كسر الترجمة",
+    "زيادة الذاكرة"
+   ],
+   "correctIndex": 0,
+   "why": "الاعتماد المخفي بيمنع الاستبدال.",
+   "lessonKey": "game-dev/10/0/3",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه علاقة المُصدر بالمستمعين؟",
+   "options": [
+    "مش محتاج يعرفهم",
+    "لازم يعرف أسماءهم",
+    "لازم يناديهم بالاسم",
+    "مش بيبعت حدث"
+   ],
+   "correctIndex": 0,
+   "why": "التسجيل هو الوسيط.",
+   "lessonKey": "game-dev/10/0/5",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لحدث مفيش له مستمعين؟",
+   "options": [
+    "مفيش حاجة بتتنفذ",
+    "البرنامج بيقف",
+    "بيطبع خطأ",
+    "بيتحول لاستثناء"
+   ],
+   "correctIndex": 0,
+   "why": "الفحص بيرجع بدون تنفيذ.",
+   "lessonKey": "game-dev/10/0/5",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيتخزن في المكدس؟",
+   "options": [
+    "الأوامر المنفذة",
+    "النصوص",
+    "الألوان",
+    "الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "كل أمر بيتحفظ عشان التراجع.",
+   "lessonKey": "game-dev/10/0/6",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي التراجع بيشتغل؟",
+   "options": [
+    "بينفذ العملية العكسية",
+    "بيعيد التنفيذ",
+    "بيمسح المكدس",
+    "بيوقف البرنامج"
+   ],
+   "correctIndex": 0,
+   "why": "كل أمر بيعرف يرجّع نفسه.",
+   "lessonKey": "game-dev/10/0/6",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "مين بيعرف الحالة اللي بعدها؟",
+   "options": [
+    "الحالة الحالية",
+    "المستخدم",
+    "الملف",
+    "الطباعة"
+   ],
+   "correctIndex": 0,
+   "why": "كل حالة بتحدد الانتقال.",
+   "lessonKey": "game-dev/10/0/7",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/7#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر الحالة اللي بترجع نفسها؟",
+   "options": [
+    "النظام بيثبت",
+    "حلقة لا نهائية",
+    "خطأ ترجمة",
+    "يتحول لحالة أولى"
+   ],
+   "correctIndex": 0,
+   "why": "الرجوع الذاتي بيقفل المسار.",
+   "lessonKey": "game-dev/10/0/7",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه وظيفة المصنع؟",
+   "options": [
+    "يجمع منطق الإنشاء",
+    "يطبع النتيجة",
+    "يحفظ الملف",
+    "يقرأ المدخل"
+   ],
+   "correctIndex": 0,
+   "why": "النداء مش محتاج التفاصيل.",
+   "lessonKey": "game-dev/10/0/8",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/8#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة الحالة الافتراضية؟",
+   "options": [
+    "تغطي نوع مش معروف",
+    "تسرع الحلقة",
+    "تقلل الذاكرة",
+    "تلغي العداد"
+   ],
+   "correctIndex": 0,
+   "why": "النظام بيكمل بدل ما يقف.",
+   "lessonKey": "game-dev/10/0/8",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجعه الوصول لعنصر struct في قائمة؟",
+   "options": [
+    "نسخة من القيمة",
+    "مرجع للعنصر",
+    "قيمة فاضية",
+    "خطأ وقت التشغيل"
+   ],
+   "correctIndex": 0,
+   "why": "الـ struct بيتنسخ بالوصول.",
+   "lessonKey": "game-dev/10/0/12",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي نثبت التعديل في القائمة؟",
+   "options": [
+    "نكتب النسخة مكان العنصر",
+    "بالطباعة",
+    "بالتعليق",
+    "باسم الكلاس"
+   ],
+   "correctIndex": 0,
+   "why": "الكتابة بترجع القيمة للعنصر.",
+   "lessonKey": "game-dev/10/0/12",
+   "phaseKey": "game-dev/10",
+   "id": "game-dev/10/0/12#q2"
   },
   {
    "lessonKey": "mobile/1/0/4",
@@ -19486,6 +22384,36 @@
    "why": "الوظيفة هي المعلومة المفيدة لمستخدم مش شايف.",
    "phaseKey": "mobile/1",
    "id": "mobile/1/0/15#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بترجعه دالة المكوّن؟",
+   "options": [
+    "JSX",
+    "نص عادي",
+    "رقم",
+    "ملف"
+   ],
+   "correctIndex": 0,
+   "why": "المكوّن بيرجع عنصر.",
+   "lessonKey": "mobile/1/0/1",
+   "phaseKey": "mobile/1",
+   "id": "mobile/1/0/1#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "منين بتيجي الـ props؟",
+   "options": [
+    "من وسيط الدالة",
+    "من الملف",
+    "من الحالة",
+    "من الشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "الأب بيمررها.",
+   "lessonKey": "mobile/1/0/1",
+   "phaseKey": "mobile/1",
+   "id": "mobile/1/0/1#q2"
   },
   {
    "lessonKey": "mobile/2/0/1",
@@ -19728,6 +22656,96 @@
    "id": "mobile/2/0/15#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للتعبير جوه الأقواس؟",
+   "options": [
+    "بيتحسب و ناتجه بيظهر",
+    "بيتشال",
+    "بيتحول لنص خام",
+    "بيتكرر"
+   ],
+   "correctIndex": 0,
+   "why": "الأقواس بتقيّم.",
+   "lessonKey": "mobile/2/0/0",
+   "phaseKey": "mobile/2",
+   "id": "mobile/2/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه كل عنصر في قائمة محتاج key؟",
+   "options": [
+    "عشان React يعرف العنصر",
+    "عشان الحجم",
+    "عشان اللون",
+    "عشان الترتيب الأبجدي"
+   ],
+   "correctIndex": 0,
+   "why": "الهوية بتمنع إعادة بناء خاطئة.",
+   "lessonKey": "mobile/2/0/0",
+   "phaseKey": "mobile/2",
+   "id": "mobile/2/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بترجعه useState؟",
+   "options": [
+    "القيمة و دالة التغيير",
+    "القيمة بس",
+    "الدالة بس",
+    "ملف"
+   ],
+   "correctIndex": 0,
+   "why": "اتنين مع بعض.",
+   "lessonKey": "mobile/2/0/2",
+   "phaseKey": "mobile/2",
+   "id": "mobile/2/0/2#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بتتحسب القيمة الابتدائية؟",
+   "options": [
+    "مرة واحدة عند أول رندر",
+    "كل رندر",
+    "عند الإغلاق",
+    "عند التحديث"
+   ],
+   "correctIndex": 0,
+   "why": "مش بتتحسب كل مرة.",
+   "lessonKey": "mobile/2/0/2",
+   "phaseKey": "mobile/2",
+   "id": "mobile/2/0/2#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى done? في النوع؟",
+   "options": [
+    "حقل اختياري",
+    "حقل مطلوب",
+    "حقل محسوب",
+    "حقل مخفي"
+   ],
+   "correctIndex": 0,
+   "why": "العلامة بتقول ممكن يغيب.",
+   "lessonKey": "mobile/2/0/16",
+   "phaseKey": "mobile/2",
+   "id": "mobile/2/0/16#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة الأنواع في المكوّن؟",
+   "options": [
+    "تمنع تمرير شكل غلط",
+    "تسرع الرندر",
+    "تقلل الحجم",
+    "تغير اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "الفحص قبل التشغيل.",
+   "lessonKey": "mobile/2/0/16",
+   "phaseKey": "mobile/2",
+   "id": "mobile/2/0/16#q2"
+  },
+  {
    "lessonKey": "mobile/3/0/2",
    "kind": "concept",
    "prompt": "إيه اللي بيوزعه flex على الأطفال؟",
@@ -19906,6 +22924,36 @@
    "why": "الحالة هي المعلومة الوحيدة المتاحة بدل الشكل.",
    "phaseKey": "mobile/3",
    "id": "mobile/3/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيكسب لو نفس المفتاح في نمطين؟",
+   "options": [
+    "اللي بييجي بعدين",
+    "اللي بييجي الأول",
+    "الاتنين بيتجمعوا",
+    "مفيش حد"
+   ],
+   "correctIndex": 0,
+   "why": "الترتيب بيحدد الفوز.",
+   "lessonKey": "mobile/3/0/13",
+   "phaseKey": "mobile/3",
+   "id": "mobile/3/0/13#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى تسطيح الأنماط؟",
+   "options": [
+    "دمجها في object واحد",
+    "حذفها",
+    "نسخها لملف",
+    "طباعتها"
+   ],
+   "correctIndex": 0,
+   "why": "الدمج بيرتب القيم.",
+   "lessonKey": "mobile/3/0/13",
+   "phaseKey": "mobile/3",
+   "id": "mobile/3/0/13#q2"
   },
   {
    "lessonKey": "mobile/4/0/1",
@@ -20088,6 +23136,216 @@
    "id": "mobile/4/0/13#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز القيمة المشتقة؟",
+   "options": [
+    "بتتحسب من الحالة مش بتتخزن",
+    "بتتخزن في ملف",
+    "بتتكتب يدوي",
+    "بتتجاهل الحالة"
+   ],
+   "correctIndex": 0,
+   "why": "الحساب من المصدر بيمنع التعارض.",
+   "lessonKey": "mobile/4/0/12",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر تغيير الحالة على الـ selector؟",
+   "options": [
+    "النتيجة بتتحدث معاها",
+    "النتيجة بتفضل قديمة",
+    "بيوقف التنفيذ",
+    "بيحذف العناصر"
+   ],
+   "correctIndex": 0,
+   "why": "الحساب بيتكرر من الحالة.",
+   "lessonKey": "mobile/4/0/12",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/12#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بيتحقق النوع فعلياً؟",
+   "options": [
+    "وقت التشغيل بكود فحص",
+    "وقت الترجمة بس",
+    "وقت الطباعة",
+    "أبداً"
+   ],
+   "correctIndex": 0,
+   "why": "الأنواع بتتشال بعد الترجمة.",
+   "lessonKey": "mobile/4/0/7",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/7#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجعه مسار مش معروف؟",
+   "options": [
+    "رسالة unknown route",
+    "ok",
+    "null",
+    "خطأ شبكة"
+   ],
+   "correctIndex": 0,
+   "why": "الفحص بيرفض المسار.",
+   "lessonKey": "mobile/4/0/7",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحوّل النص لرقم؟",
+   "options": [
+    "Number",
+    "String",
+    "JSON",
+    "Object"
+   ],
+   "correctIndex": 0,
+   "why": "Number بترجع رقم أو NaN.",
+   "lessonKey": "mobile/4/0/8",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/8#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة القيمة الافتراضية؟",
+   "options": [
+    "تغطي باراميتر مش مبعوت",
+    "تسرع التنقل",
+    "تقلل الذاكرة",
+    "تلغي الفحص"
+   ],
+   "correctIndex": 0,
+   "why": "الشاشة بتشتغل بدون قيمة.",
+   "lessonKey": "mobile/4/0/8",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله إعادة الضبط؟",
+   "options": [
+    "بيمسح السجل و يحط شاشة واحدة",
+    "بيضيف شاشة",
+    "بيرجع شاشة",
+    "بيوقف التطبيق"
+   ],
+   "correctIndex": 0,
+   "why": "السجل بيتبدأ من جديد.",
+   "lessonKey": "mobile/4/0/14",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/14#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر الضبط على زر الرجوع؟",
+   "options": [
+    "مفيش حاجة يرجعلها",
+    "يرجع للشاشة القديمة",
+    "يقفل التطبيق",
+    "يفتح الشاشة الأولى"
+   ],
+   "correctIndex": 0,
+   "why": "السجل فيه شاشة واحدة.",
+   "lessonKey": "mobile/4/0/14",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/14#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحتفظ بيه كل تاب؟",
+   "options": [
+    "حالته المستقلة",
+    "نسخة من التطبيق",
+    "ملف خارجي",
+    "التوكن"
+   ],
+   "correctIndex": 0,
+   "why": "كل تاب ليه سجل خاص.",
+   "lessonKey": "mobile/4/0/2",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/2#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر التبديل بين التابات؟",
+   "options": [
+    "تغيير المؤشر بس",
+    "إعادة تشغيل التطبيق",
+    "حذف السجل",
+    "إغلاق الشاشة"
+   ],
+   "correctIndex": 0,
+   "why": "التبديل مش رجوع.",
+   "lessonKey": "mobile/4/0/2",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/2#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه علاقة السجل الداخلي بالأب؟",
+   "options": [
+    "مستقل عنه",
+    "نفس السجل",
+    "بيحذفه",
+    "بيوقف الأب"
+   ],
+   "correctIndex": 0,
+   "why": "كل مستوى بيمسك سجله.",
+   "lessonKey": "mobile/4/0/4",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/4#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أثر الرجوع في المتداخل؟",
+   "options": [
+    "يشيل خطوة من الداخلي",
+    "يشيل خطوة من الأب",
+    "يمسح الاثنين",
+    "يرجع للأول"
+   ],
+   "correctIndex": 0,
+   "why": "الرجوع محدود بالمستوى.",
+   "lessonKey": "mobile/4/0/4",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/4#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى الشاشة الرئيسية بتفتح؟",
+   "options": [
+    "لما التوكن يبقى صالح",
+    "لما التوكن يبقى منتهي",
+    "لما التعريف ناقص",
+    "لما الشبكة تفصل"
+   ],
+   "correctIndex": 0,
+   "why": "الصلاحية هي الشرط.",
+   "lessonKey": "mobile/4/0/6",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للتوكن المنتهي؟",
+   "options": [
+    "بيرجع للدخول",
+    "بيتجدد تلقائي بدون كود",
+    "بيتجاهل",
+    "بيتحذف الملف"
+   ],
+   "correctIndex": 0,
+   "why": "المنتهي مش بيعدي.",
+   "lessonKey": "mobile/4/0/6",
+   "phaseKey": "mobile/4",
+   "id": "mobile/4/0/6#q2"
+  },
+  {
    "lessonKey": "mobile/5/0/0",
    "kind": "concept",
    "prompt": "إيه معنى status 429؟",
@@ -20266,6 +23524,186 @@
    "why": "الحالتين ليها رسالة و سلوك مختلف للمستخدم.",
    "phaseKey": "mobile/5",
    "id": "mobile/5/0/13#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لو النص مش JSON صالح؟",
+   "options": [
+    "JSON.parse بيرمي استثناء",
+    "بيرجع كائن فاضي",
+    "بيرجع undefined دايماً",
+    "بيطبع تحذير"
+   ],
+   "correctIndex": 0,
+   "why": "التحليل بيفشل برمي.",
+   "lessonKey": "mobile/5/0/3",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة الـ try/catch هنا؟",
+   "options": [
+    "ترجع قيمة آمنة",
+    "تسرع الشبكة",
+    "تحفظ الملف",
+    "تقلل الذاكرة"
+   ],
+   "correctIndex": 0,
+   "why": "الفشل بيتحول لنتيجة معروفة.",
+   "lessonKey": "mobile/5/0/3",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى 429؟",
+   "options": [
+    "عديت حد الطلبات",
+    "مسار غلط",
+    "مفيش تصريح",
+    "خطأ في السيرفر"
+   ],
+   "correctIndex": 0,
+   "why": "الحد بيتجاوز بالتكرار.",
+   "lessonKey": "mobile/5/0/5",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة السقف في الانتظار؟",
+   "options": [
+    "يمنع نمو لا نهائي",
+    "يسرع الرد",
+    "يقلل الطلبات للصفر",
+    "يلغي إعادة المحاولة"
+   ],
+   "correctIndex": 0,
+   "why": "السقف بيحد أقصى التأخير.",
+   "lessonKey": "mobile/5/0/5",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى النوع بيتحقق فعلياً؟",
+   "options": [
+    "لازم تحقق وقت التشغيل",
+    "وقت الترجمة بس",
+    "وقت الطباعة",
+    "أبداً"
+   ],
+   "correctIndex": 0,
+   "why": "الأنواع بتتشال بعد الترجمة.",
+   "lessonKey": "mobile/5/0/11",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله الشكل الغلط؟",
+   "options": [
+    "بيترفض برسالة",
+    "بيتحول لرقم",
+    "بيتجاهل",
+    "بيتحفظ"
+   ],
+   "correctIndex": 0,
+   "why": "التحقق بيرفض بدل ما يكمل.",
+   "lessonKey": "mobile/5/0/11",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى الكاش بيرجع البيانات من غير شبكة؟",
+   "options": [
+    "لما النسخة لسه جوه المدة",
+    "لما المفتاح غايب",
+    "لما الشبكة تفصل دايماً",
+    "لما المدة تعدي"
+   ],
+   "correctIndex": 0,
+   "why": "الصلاحية هي الشرط.",
+   "lessonKey": "mobile/5/0/7",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/7#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى stale؟",
+   "options": [
+    "نسخة موجودة بس عدت مدتها",
+    "مفيش نسخة",
+    "نسخة جديدة",
+    "خطأ في الشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "القديم محفوظ بس مش صالح.",
+   "lessonKey": "mobile/5/0/7",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بيتحط التوكن في الطلب؟",
+   "options": [
+    "في هيدر Authorization",
+    "في المسار",
+    "في اسم الملف",
+    "في التعليق"
+   ],
+   "correctIndex": 0,
+   "why": "الهيدر هو مكان التصريح.",
+   "lessonKey": "mobile/5/0/10",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيتحقق قبل الطلب؟",
+   "options": [
+    "وقت انتهاء التوكن",
+    "حجم الملف",
+    "لون الشاشة",
+    "عدد الأسطر"
+   ],
+   "correctIndex": 0,
+   "why": "المنتهي بيفشل الطلب.",
+   "lessonKey": "mobile/5/0/10",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز الاتصال المفتوح؟",
+   "options": [
+    "رسائل متتابعة في نفس الاتصال",
+    "طلب و رد واحد",
+    "ملفات بس",
+    "لا يوجد ترتيب"
+   ],
+   "correctIndex": 0,
+   "why": "القناة بتفضل مفتوحة.",
+   "lessonKey": "mobile/5/0/9",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنرتب الرسائل؟",
+   "options": [
+    "عشان ممكن توصل متأخرة",
+    "عشان الحجم",
+    "عشان الألوان",
+    "عشان الأنواع"
+   ],
+   "correctIndex": 0,
+   "why": "الترتيب مضمون بالمعرّف.",
+   "lessonKey": "mobile/5/0/9",
+   "phaseKey": "mobile/5",
+   "id": "mobile/5/0/9#q2"
   },
   {
    "lessonKey": "mobile/6/0/2",
@@ -20448,6 +23886,126 @@
    "id": "mobile/6/0/10#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للعملية الفاشلة؟",
+   "options": [
+    "بتتحفظ في الطابور",
+    "بتتشال",
+    "بتتكرر فوراً",
+    "بتوقف التطبيق"
+   ],
+   "correctIndex": 0,
+   "why": "الطابور بيمنع فقدان البيانات.",
+   "lessonKey": "mobile/6/0/9",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى إعادة المحاولة بتحصل؟",
+   "options": [
+    "بعدين على عناصر الطابور",
+    "في نفس اللحظة",
+    "أبداً",
+    "مع كل إطار"
+   ],
+   "correctIndex": 0,
+   "why": "إعادة المحاولة مؤجلة.",
+   "lessonKey": "mobile/6/0/9",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/9#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بتتنفذ خطوة الترقية؟",
+   "options": [
+    "لما الإصدار يبقى أقل من الخطوة",
+    "كل تشغيل",
+    "عند كل قراءة",
+    "أبداً"
+   ],
+   "correctIndex": 0,
+   "why": "رقم الإصدار بيحدد البداية.",
+   "lessonKey": "mobile/6/0/12",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنرقم الخطوات؟",
+   "options": [
+    "عشان ما تتكررش",
+    "عشان تبقى أسرع",
+    "عشان تقلل الحجم",
+    "عشان تطبع"
+   ],
+   "correctIndex": 0,
+   "why": "التكرار بيكسر البيانات.",
+   "lessonKey": "mobile/6/0/12",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/12#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "مين بيكسب عند التعارض؟",
+   "options": [
+    "الأحدث وقت تعديل",
+    "الأقدم",
+    "المحلي دايماً",
+    "البعيد دايماً"
+   ],
+   "correctIndex": 0,
+   "why": "وقت التعديل هو الحكم.",
+   "lessonKey": "mobile/6/0/8",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/8#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل للصف الموجود في مكان واحد؟",
+   "options": [
+    "بيتضاف للنتيجة",
+    "بيتشال",
+    "بيتجاهل",
+    "بيتكرر"
+   ],
+   "correctIndex": 0,
+   "why": "الدمج بيجمع الاثنين.",
+   "lessonKey": "mobile/6/0/8",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه سطر لكل صف في التصدير؟",
+   "options": [
+    "استرجاع جزئي عند التلف",
+    "تصغير الحجم",
+    "تسريع الشبكة",
+    "إلغاء التحقق"
+   ],
+   "correctIndex": 0,
+   "why": "السطر المستقل بيحمي الباقي.",
+   "lessonKey": "mobile/6/0/11",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحوله لنص قابل للكتابة؟",
+   "options": [
+    "JSON.stringify",
+    "JSON.parse",
+    "Number",
+    "Object.keys"
+   ],
+   "correctIndex": 0,
+   "why": "التحويل لنص بيخلي الحفظ ممكن.",
+   "lessonKey": "mobile/6/0/11",
+   "phaseKey": "mobile/6",
+   "id": "mobile/6/0/11#q2"
+  },
+  {
    "lessonKey": "mobile/7/0/1",
    "kind": "concept",
    "prompt": "إيه اللي بيحمي الـ JWT payload؟",
@@ -20628,6 +24186,36 @@
    "id": "mobile/7/0/9#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد العد الحالي؟",
+   "options": [
+    "المحاولات جوه النافذة",
+    "كل المحاولات",
+    "عدد المستخدمين",
+    "حجم الطلب"
+   ],
+   "correctIndex": 0,
+   "why": "الخارج من النافذة مش بيتحسب.",
+   "lessonKey": "mobile/7/0/10",
+   "phaseKey": "mobile/7",
+   "id": "mobile/7/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لما نوصل للحد؟",
+   "options": [
+    "الطلبات بتترفض مؤقتاً",
+    "الحساب بيتقفل نهائي",
+    "الشبكة بتفصل",
+    "التوكن بيتغير"
+   ],
+   "correctIndex": 0,
+   "why": "الرفض مؤقت لحد ما النافذة تتجدد.",
+   "lessonKey": "mobile/7/0/10",
+   "phaseKey": "mobile/7",
+   "id": "mobile/7/0/10#q2"
+  },
+  {
    "lessonKey": "mobile/8/0/2",
    "kind": "concept",
    "prompt": "ليه شغل طويل على الـ JS thread بيأثر على الاستجابة؟",
@@ -20776,6 +24364,36 @@
    "why": "الثبات بيمكّن المقارنة و بيمنع التعديل الجانبي.",
    "phaseKey": "mobile/8",
    "id": "mobile/8/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى الإطار يتحسب بطيء؟",
+   "options": [
+    "لما يعدي الميزانية الزمنية",
+    "لما يبقى أقل من 10",
+    "لما يتكرر",
+    "لما يتطبع"
+   ],
+   "correctIndex": 0,
+   "why": "الميزانية هي الحد.",
+   "lessonKey": "mobile/8/0/11",
+   "phaseKey": "mobile/8",
+   "id": "mobile/8/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيبين التقطيع؟",
+   "options": [
+    "مجموع الزمن الزيادة",
+    "عدد الأسطر",
+    "حجم الملف",
+    "عدد الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "الزيادة هي التكلفة الفعلية.",
+   "lessonKey": "mobile/8/0/11",
+   "phaseKey": "mobile/8",
+   "id": "mobile/8/0/11#q2"
   },
   {
    "lessonKey": "mobile/9/0/4",
@@ -20928,6 +24546,36 @@
    "id": "mobile/9/0/0#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إمتى الحالة بتتغير؟",
+   "options": [
+    "لما الحدث يطابق انتقال معروف",
+    "مع كل حدث",
+    "كل ثانية",
+    "عند الطباعة"
+   ],
+   "correctIndex": 0,
+   "why": "الانتقالات محددة.",
+   "lessonKey": "mobile/9/0/2",
+   "phaseKey": "mobile/9",
+   "id": "mobile/9/0/2#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه الطريق بعد الرفض؟",
+   "options": [
+    "فتح الإعدادات",
+    "طلب تاني فوراً",
+    "إعادة التشغيل",
+    "حذف التطبيق"
+   ],
+   "correctIndex": 0,
+   "why": "الرفض بيقفل الطلب.",
+   "lessonKey": "mobile/9/0/2",
+   "phaseKey": "mobile/9",
+   "id": "mobile/9/0/2#q2"
+  },
+  {
    "lessonKey": "mobile/10/0/5",
    "kind": "concept",
    "prompt": "إيه فايدة الـ assertion في الاختبار؟",
@@ -21076,6 +24724,66 @@
    "why": "العدد بيوريك الاشتراك اتشال فعلًا ولا لأ.",
    "phaseKey": "mobile/10",
    "id": "mobile/10/0/11#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى دالة صافية في الاختبار؟",
+   "options": [
+    "مدخلات بترجع نتيجة من غير آثار جانبية",
+    "بتقرا الشاشة",
+    "بتفتح شبكة",
+    "بتكتب ملف"
+   ],
+   "correctIndex": 0,
+   "why": "الصفاء بتخلي الاختبار ثابت.",
+   "lessonKey": "mobile/10/0/1",
+   "phaseKey": "mobile/10",
+   "id": "mobile/10/0/1#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنعرف إن الاختبار فشل؟",
+   "options": [
+    "بيرمي استثناء",
+    "بيطبع تحذير",
+    "بيرجع null",
+    "بيبطأ"
+   ],
+   "correctIndex": 0,
+   "why": "الرمي بيوقف الحالة.",
+   "lessonKey": "mobile/10/0/1",
+   "phaseKey": "mobile/10",
+   "id": "mobile/10/0/1#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه مش بنرسم كل العناصر؟",
+   "options": [
+    "عشان تكلفة الرسم",
+    "عشان الذاكرة بس",
+    "عشان الترتيب",
+    "عشان الأنواع"
+   ],
+   "correctIndex": 0,
+   "why": "الرسم هو التكلفة الأكبر.",
+   "lessonKey": "mobile/10/0/9",
+   "phaseKey": "mobile/10",
+   "id": "mobile/10/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنحسب أول عنصر ظاهر؟",
+   "options": [
+    "قسمة الإزاحة على ارتفاع الصف",
+    "ضرب الإزاحة في العرض",
+    "طرح الارتفاع",
+    "جمع العدد"
+   ],
+   "correctIndex": 0,
+   "why": "الإزاحة بتحدد الموضع.",
+   "lessonKey": "mobile/10/0/9",
+   "phaseKey": "mobile/10",
+   "id": "mobile/10/0/9#q2"
   },
   {
    "lessonKey": "mobile/11/0/7",
@@ -28278,6 +31986,126 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "game-dev/1/0/5#q3",
+   "lessonKey": "game-dev/1/0/5",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\n2\n60",
+    "3\n3\n55",
+    "3\n2\n55",
+    "3\n3\n65"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/6#q3",
+   "lessonKey": "game-dev/1/0/6",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Mona: 42\n87%\n7\nx,y",
+    "Mona: 42\n87%\n8\nx,y",
+    "Ali: 42\n87%\n7\nx,y",
+    "Mona: 42\n87\n8\nx,y"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/7#q3",
+   "lessonKey": "game-dev/1/0/7",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "42\n12x30\nFalse\n0",
+    "42\n12x30\nFalse\n-1",
+    "42\n12x30\nTrue\n0",
+    "57\n12x30\nFalse\n0"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/8#q3",
+   "lessonKey": "game-dev/1/0/8",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "IndexOutOfRangeException\n5",
+    "System.IndexOutOfRangeException\n3",
+    "IndexOutOfRangeException\n3",
+    "IndexOutOfRangeException\n2"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/9#q3",
+   "lessonKey": "game-dev/1/0/9",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "4\n3\n2",
+    "4\n2\n1",
+    "4\n2\n2",
+    "2\n4\n2"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/10#q3",
+   "lessonKey": "game-dev/1/0/10",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\n0\n2",
+    "3\n0\n3",
+    "5\n-2\n2",
+    "3\n-2\n3"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/11#q3",
+   "lessonKey": "game-dev/1/0/11",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2147483647\n2147483647\n0.3\nTrue",
+    "2147483648\n-2147483648\n0.30000000000000004\nFalse",
+    "2147483647\n-2147483648\n0.30000000000000004\nFalse",
+    "2147483647\n-2147483648\n0.3\nFalse"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/1/0/12#q3",
+   "lessonKey": "game-dev/1/0/12",
+   "phaseKey": "game-dev/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "frame 0: x=1\nframe 1: x=2\nframe 2: x=3",
+    "frame 0: x=2\nframe 1: x=4\nframe 2: x=6",
+    "frame 1: x=0.5\nframe 2: x=1\nframe 3: x=1.5",
+    "frame 0: x=0.5\nframe 1: x=1\nframe 2: x=1.5"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "game-dev/2/0/0#q3",
    "lessonKey": "game-dev/2/0/0",
    "phaseKey": "game-dev/2",
@@ -28350,6 +32178,126 @@
     "False\nFalse"
    ],
    "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/1#q3",
+   "lessonKey": "game-dev/2/0/1",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "4.5,1\n1,-2",
+    "3.5,1\n0.5,-1",
+    "2.5,2\n1,-2",
+    "3.5,1\n1,-2"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/3#q3",
+   "lessonKey": "game-dev/2/0/3",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "6\n0.6,0.8\n1",
+    "5\n0.6,0.8\n5",
+    "5\n0.6,0.8\n1",
+    "3\n0.6,0.8\n1"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/4#q3",
+   "lessonKey": "game-dev/2/0/4",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1,1\n1",
+    "0,1\n1",
+    "1,0\n1",
+    "0,1\n0"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/5#q3",
+   "lessonKey": "game-dev/2/0/5",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "20,95\n100",
+    "10,80\n100",
+    "10,95\n95",
+    "10,95\n100"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/6#q3",
+   "lessonKey": "game-dev/2/0/6",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "4.1416\n180\n3.14",
+    "3.1416\n90\n3.14",
+    "1.5708\n180\n3.14",
+    "3.1416\n180\n3.14"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/9#q3",
+   "lessonKey": "game-dev/2/0/9",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\n4\n3\n1",
+    "2\n4\n2\n1",
+    "2\n4\n3\n1.01",
+    "2\n4\n3\n1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/11#q3",
+   "lessonKey": "game-dev/2/0/11",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "True\nTrue\nFalse",
+    "True\nTrue\nTrue",
+    "True\nFalse\nTrue",
+    "False\nTrue\nTrue"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/2/0/12#q3",
+   "lessonKey": "game-dev/2/0/12",
+   "phaseKey": "game-dev/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1: 1,-0.5\n1: 2,-1\n2: 3,-1.5",
+    "0: 2,-1\n1: 4,-2\n2: 6,-3",
+    "0: 1,-0.5\n1: 2,-1\n2: 3,-1.5",
+    "0: 4,-2\n1: 8,-4\n2: 12,-6"
+   ],
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
@@ -28428,6 +32376,126 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "game-dev/3/0/0#q3",
+   "lessonKey": "game-dev/3/0/0",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1: v=4 x=2\n1: v=6 x=5\n2: v=8 x=9",
+    "0: v=4 x=2\n1: v=6 x=5\n2: v=8 x=9",
+    "0: v=2 x=1\n1: v=2 x=2\n2: v=2 x=3",
+    "0: v=4 x=1\n1: v=6 x=3\n2: v=8 x=6"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/4#q3",
+   "lessonKey": "game-dev/3/0/4",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "True\nFalse\nTrue",
+    "xTrue\nFalse\nTrue",
+    "False\nFalse\nTrue",
+    "True\nTrue\nTrue"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/6#q3",
+   "lessonKey": "game-dev/3/0/6",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "6\n2.5\n1.25",
+    "5\n2.5\n1.25",
+    "8\n6.4\n5.12",
+    "10\n5\n2.5"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/7#q3",
+   "lessonKey": "game-dev/3/0/7",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "6\n2.5\n10",
+    "10\n2.5\n10",
+    "5\n2.5\n10",
+    "5\n5\n10"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/8#q3",
+   "lessonKey": "game-dev/3/0/8",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1s h=0\n1s h=5.1\n2s h=0.4",
+    "0s h=0\n1s h=10\n2s h=20",
+    "0s h=0\n1s h=10\n2s h=10.4",
+    "0s h=0\n1s h=5.1\n2s h=0.4"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/10#q3",
+   "lessonKey": "game-dev/3/0/10",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "4\nTrue\n0.006",
+    "0\nFalse\n0.05",
+    "3\nFalse\n0.006",
+    "3\nTrue\n0.006"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/11#q3",
+   "lessonKey": "game-dev/3/0/11",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\n150\n200",
+    "4\n150\n300",
+    "3\n200\n200",
+    "3\n150\n300"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/3/0/12#q3",
+   "lessonKey": "game-dev/3/0/12",
+   "phaseKey": "game-dev/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\nTrue\nTrue",
+    "1\nTrue\nFalse",
+    "0.017\nTrue\nTrue",
+    "2\nTrue\nTrue"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "game-dev/4/0/1#q3",
    "lessonKey": "game-dev/4/0/1",
    "phaseKey": "game-dev/4",
@@ -28498,6 +32566,231 @@
     "50,80,180\n174",
     "80,50,180\n348",
     "80,50\n174"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/0#q3",
+   "lessonKey": "game-dev/4/0/0",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "slime hp=8\norc hp=25\nFalse",
+    "slime hp=7\norc hp=25\nFalse",
+    "slime hp=7\norc hp=22\nFalse",
+    "slime hp=10\norc hp=25\nFalse"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/2#q3",
+   "lessonKey": "game-dev/4/0/2",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "mage 90\nrogue 100\n180",
+    "mage 80\nrogue 100\n80",
+    "mage 80\nrogue 100\n180",
+    "mage 80\nrogue 0\n80"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/5#q3",
+   "lessonKey": "game-dev/4/0/5",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "dash\n0\nother\nwait",
+    "dash\n2\nother\nwait",
+    "dash\n1\nother\nwait",
+    "dash\n0\nDead\nwait"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/6#q3",
+   "lessonKey": "game-dev/4/0/6",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\n9\n99\n99",
+    "9\n9\n99\n99",
+    "1\n9\n99\n99",
+    "1\n9\n10\n99"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/9#q3",
+   "lessonKey": "game-dev/4/0/9",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "60\n100\namount",
+    "70\n100\namount",
+    "60\n100\n0",
+    "60\n100\nParamName"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/10#q3",
+   "lessonKey": "game-dev/4/0/10",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\npotion",
+    "3\npotion",
+    "2\nsword",
+    "0\npotion"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/11#q3",
+   "lessonKey": "game-dev/4/0/11",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "200->50\nok\n50->10\nlow",
+    "100->50\nok\n50->10\nok",
+    "100->50\nlow\n50->10\nlow",
+    "100->50\nok\n50->10\nlow"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/4/0/12#q3",
+   "lessonKey": "game-dev/4/0/12",
+   "phaseKey": "game-dev/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "12\nTrue",
+    "22\nTrue",
+    "12\nFalse",
+    "0\nTrue"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/0#q3",
+   "lessonKey": "game-dev/10/0/0",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "9\n30",
+    "8\n30",
+    "6\n30",
+    "8\n15"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/3#q3",
+   "lessonKey": "game-dev/10/0/3",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "True\n4",
+    "True\n3",
+    "True\n1",
+    "False\n3"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/5#q3",
+   "lessonKey": "game-dev/10/0/5",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "hp-6\nfx-5\n2",
+    "hp-5\nfx-5\n1",
+    "hp-5\n2",
+    "hp-5\nfx-5\n2"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/6#q3",
+   "lessonKey": "game-dev/10/0/6",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "8\n3",
+    "7\n3",
+    "7\n4",
+    "3\n7"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/7#q3",
+   "lessonKey": "game-dev/10/0/7",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "xplay\nover\nover",
+    "play\nover\nmenu",
+    "play\nover\nover",
+    "menu\nplay\nover"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/8#q3",
+   "lessonKey": "game-dev/10/0/8",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "20 40 100\n3",
+    "10 40 100\n3",
+    "10 40 100\n1",
+    "10 40 50\n3"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "game-dev/10/0/12#q3",
+   "lessonKey": "game-dev/10/0/12",
+   "phaseKey": "game-dev/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "10\n0\n0",
+    "0\n0\n0",
+    "10\n10\n10",
+    "10\n0\n10"
    ],
    "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -28603,6 +32896,21 @@
     "Pay button\nPay button",
     "Pay button\nPay button, opens checkout, button",
     "Pay button\nPay button, opens checkout"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/1/0/1#q3",
+   "lessonKey": "mobile/1/0/1",
+   "phaseKey": "mobile/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<div><p>hello mona</p></div>\n1",
+    "<div><p>hello mona</p><p>hello ali</p></div>\n1",
+    "<p>hello mona</p><p>hello ali</p>\n2",
+    "<div><p>hello mona</p><p>hello ali</p></div>\n2"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -28728,6 +33036,51 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "mobile/2/0/0#q3",
+   "lessonKey": "mobile/2/0/0",
+   "phaseKey": "mobile/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<ul><li><span>a:2</span></li></ul>\n<span>x:0</span>",
+    "<ul><li><span>a:2</span></li><li><span>bb:4</span></li></ul>\n<span>x:0</span>",
+    "<ul><li><span>a:1</span></li><li><span>bb:2</span></li></ul>\n<span>x:0</span>",
+    "<ul><li><span>a:2</span></li><li><span>bb:4</span></li></ul>\n<span>x:1</span>"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/2/0/2#q3",
+   "lessonKey": "mobile/2/0/2",
+   "phaseKey": "mobile/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<b>count=7</b>\n<b>count=7</b>\ntrue",
+    "<b>count=0</b>\n<b>count=0</b>\ntrue",
+    "<b>count=0</b>\n<b>count=7</b>\nfalse",
+    "<b>count=0</b>\n<b>count=7</b>\ntrue"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/2/0/16#q3",
+   "lessonKey": "mobile/2/0/16",
+   "phaseKey": "mobile/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2/2 done\ntrue\nfunction",
+    "1/2 done\nfalse\nfunction",
+    "1/2 done\ntrue\nfunction",
+    "1/2 done\ntrue\nstring"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "mobile/3/0/2#q3",
    "lessonKey": "mobile/3/0/2",
    "phaseKey": "mobile/3",
@@ -28813,6 +33166,21 @@
     "{\"accessibilityRole\":\"button\",\"accessibilityLabel\":\"Save\",\"accessibilityState\":{}}\n{\"accessibilityRole\":\"button\",\"accessibilityLabel\":\"Save\",\"accessibilityState\":{\"busy\":true}}",
     "{\"accessibilityRole\":\"button\",\"accessibilityLabel\":\"Save\",\"accessibilityState\":{\"disabled\":false,\"busy\":false}}\n{\"accessibilityRole\":\"button\",\"accessibilityLabel\":\"Save\",\"accessibilityState\":{\"disabled\":false,\"busy\":true}}",
     "{\"role\":\"button\",\"label\":\"Save\",\"state\":{\"disabled\":false,\"busy\":false}}\n{\"role\":\"button\",\"label\":\"Save\",\"state\":{\"busy\":true}}"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/3/0/13#q3",
+   "lessonKey": "mobile/3/0/13",
+   "phaseKey": "mobile/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "{\"padding\":8,\"color\":\"black\",\"margin\":4}\n3\n12",
+    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n2\n12",
+    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n12",
+    "{\"padding\":8,\"color\":\"white\",\"margin\":4}\n3\n8"
    ],
    "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -28908,6 +33276,111 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "mobile/4/0/12#q3",
+   "lessonKey": "mobile/4/0/12",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "20\n22\n0",
+    "20\n20\n0",
+    "20\n22\n20",
+    "22\n22\n0"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/4/0/7#q3",
+   "lessonKey": "mobile/4/0/7",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "ok\nok\nok\nunknown route",
+    "ok\nbad id\nok\nunknown route",
+    "ok\nbad id\nok\nok",
+    "bad id\nbad id\nok\nunknown route"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/4/0/8#q3",
+   "lessonKey": "mobile/4/0/8",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "{\"id\":\"42\",\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"error\":\"extra\"}",
+    "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"error\":\"extra\"}",
+    "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"extra\"}\n{\"error\":\"extra\"}",
+    "{\"id\":42,\"tab\":\"details\"}\n{\"error\":\"id\"}\n{\"id\":1,\"x\":2}"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/4/0/14#q3",
+   "lessonKey": "mobile/4/0/14",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Splash>Login>Home\n1\nHome\nHome\n1",
+    "Splash>Login>Home\n3\nHome\nHome\n1",
+    "Splash>Login>Home\n1\nHome>Login>Splash\nHome\n1",
+    "Splash>Login>Home\n1\nHome\nLogin\n1"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/4/0/2#q3",
+   "lessonKey": "mobile/4/0/2",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "0\n2\n2\nProfile",
+    "0\n2\n2\nHome",
+    "0\n2\n-1\nProfile",
+    "1\n2\n2\nProfile"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/4/0/4#q3",
+   "lessonKey": "mobile/4/0/4",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Post:1>Post:2\nDetail\n2",
+    "Feed>Post:1>Post:2\nDetail\n2",
+    "Feed>Post:1>Post:2\nMain\n2",
+    "Feed>Post:1>Post:2\nMain\n3"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/4/0/6#q3",
+   "lessonKey": "mobile/4/0/6",
+   "phaseKey": "mobile/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Onboarding\nApp\nApp\nLogin",
+    "Login\nLogin\nApp\nLogin",
+    "Onboarding\nLogin\nApp\nLogin",
+    "Onboarding\nLogin\nApp\nApp"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "mobile/5/0/0#q3",
    "lessonKey": "mobile/5/0/0",
    "phaseKey": "mobile/5",
@@ -28995,6 +33468,96 @@
     "spinner\nempty\nerror\nlist:2"
    ],
    "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/5/0/3#q3",
+   "lessonKey": "mobile/5/0/3",
+   "phaseKey": "mobile/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\nfalse\n[1,2]",
+    "2\ntrue\n[1,2]",
+    "3\ntrue\n[1,2]",
+    "2\ntrue\n[2,1]"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/5/0/5#q3",
+   "lessonKey": "mobile/5/0/5",
+   "phaseKey": "mobile/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "100,200,400,800,1600\ntrue false true",
+    "100,200,400,800,800\ntrue true true",
+    "100,200,400,800,800\ntrue false true",
+    "100,100,100,100,100\ntrue false true"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/5/0/11#q3",
+   "lessonKey": "mobile/5/0/11",
+   "phaseKey": "mobile/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "7:Mona\ninvalid user",
+    "7:Mona",
+    "7:Mona\ninvalid",
+    "Mona:7\ninvalid user"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/5/0/7#q3",
+   "lessonKey": "mobile/5/0/7",
+   "phaseKey": "mobile/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "stale\nfresh\nmiss",
+    "fresh\nfresh\nmiss",
+    "fresh\nstale\nstale",
+    "fresh\nstale\nmiss"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/5/0/10#q3",
+   "lessonKey": "mobile/5/0/10",
+   "phaseKey": "mobile/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Bearer a1\nBearer r1\n1",
+    "Bearer a1\nBearer a1\n1",
+    "a1\na1\n1",
+    "Bearer r1\nBearer r1\n1"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/5/0/9#q3",
+   "lessonKey": "mobile/5/0/9",
+   "phaseKey": "mobile/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1,2,3\n4\n1,2,3",
+    "1,3,2\n3\n1,2,3",
+    "1,2,3\n3\n3,1,2",
+    "1,2,3\n3\n1,2,3"
+   ],
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
@@ -29088,6 +33651,66 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "mobile/6/0/9#q3",
+   "lessonKey": "mobile/6/0/9",
+   "phaseKey": "mobile/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "ok:1,ok:3\n2\n1",
+    "ok:1,ok:3\n1,2,3\n3",
+    "ok:1,ok:2,ok:3\n\n0",
+    "ok:2\n1,3\n2"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/6/0/12#q3",
+   "lessonKey": "mobile/6/0/12",
+   "phaseKey": "mobile/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\ntrue\n2",
+    "0\ntrue\n2",
+    "0\nfalse\n2",
+    "0\ntrue\n0"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/6/0/8#q3",
+   "lessonKey": "mobile/6/0/8",
+   "phaseKey": "mobile/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "a,b,c\n3\nb2",
+    "a,b2,c\n2\nb2",
+    "a,b2,c\n3\nb",
+    "a,b2,c\n3\nb2"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/6/0/11#q3",
+   "lessonKey": "mobile/6/0/11",
+   "phaseKey": "mobile/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\nb\ntrue",
+    "2\nb\ntrue",
+    "2\na\ntrue",
+    "2\nb\nfalse"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "mobile/7/0/1#q3",
    "lessonKey": "mobile/7/0/1",
    "phaseKey": "mobile/7",
@@ -29178,6 +33801,21 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "mobile/7/0/10#q3",
+   "lessonKey": "mobile/7/0/10",
+   "phaseKey": "mobile/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "ok ok ok ok\nok\n1",
+    "ok ok locked locked\nok\n1",
+    "ok ok ok locked\nlocked\n3",
+    "ok ok ok locked\nok\n1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "mobile/8/0/2#q3",
    "lessonKey": "mobile/8/0/2",
    "phaseKey": "mobile/8",
@@ -29248,6 +33886,21 @@
     "1,2\nbb\nbb",
     "0,1\nbb\nb",
     "1,2\nbb\nb"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/8/0/11#q3",
+   "lessonKey": "mobile/8/0/11",
+   "phaseKey": "mobile/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\n118\n73",
+    "2\n118\n40",
+    "2\n118\n90",
+    "3\n118\n90"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -29328,6 +33981,21 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "mobile/9/0/2#q3",
+   "lessonKey": "mobile/9/0/2",
+   "phaseKey": "mobile/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "requesting\nundetermined\ngranted",
+    "granted\ndenied\ngranted",
+    "denied\nundetermined\ngranted",
+    "granted\nundetermined\ngranted"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "mobile/10/0/5#q3",
    "lessonKey": "mobile/10/0/5",
    "phaseKey": "mobile/10",
@@ -29400,6 +34068,36 @@
     "1\n1\n0"
    ],
    "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/10/0/1#q3",
+   "lessonKey": "mobile/10/0/1",
+   "phaseKey": "mobile/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "passed 3\nfailed 0",
+    "passed 2\nfailed 0",
+    "passed 2\nfailed 1",
+    "passed 1\nfailed 1"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "mobile/10/0/9#q3",
+   "lessonKey": "mobile/10/0/9",
+   "phaseKey": "mobile/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1000\n0\n59",
+    "17\n0\n59",
+    "16\n100\n63",
+    "17\n100\n59"
+   ],
+   "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
