@@ -44460,6 +44460,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/6/0/1#q1",
+  "lessonKey": "mobile/6/0/1",
+  "phaseKey": "mobile/6",
+  "kind": "concept",
+  "prompt": "expo-sqlite بيدي التطبيق إيه؟",
+  "options": [
+   "قاعدة بيانات تتسأل بـ SQLite API",
+   "تخزين مفاتيح مشفّر",
+   "شبكة WebSocket",
+   "محرك رسومات"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة للمكتبة."
+ },
+ {
+  "id": "mobile/6/0/1#q2",
+  "lessonKey": "mobile/6/0/1",
+  "phaseKey": "mobile/6",
+  "kind": "concept",
+  "prompt": "الداتا بتفضل موجودة بعد إعادة تشغيل التطبيق؟",
+  "options": [
+   "أيوه، الصفحة بتقول persisted across restarts",
+   "لأ، بتتمسح",
+   "بس على Android",
+   "بس في التطوير"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الاستمرارية صريح."
+ },
+ {
+  "id": "mobile/6/0/1#q3",
+  "lessonKey": "mobile/6/0/1",
+  "phaseKey": "mobile/6",
+  "kind": "concept",
+  "prompt": "على الويب، بناء SQLite بييجي إزاي؟",
+  "options": [
+   "بناء WebAssembly جاهز من غير FTS",
+   "نسخة native من الجهاز",
+   "من السيرفر كل مرة",
+   "مفيش دعم للويب خالص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول prebuilt WebAssembly without FTS."
+ },
+ {
   "lessonKey": "mobile/6/0/10",
   "kind": "concept",
   "prompt": "إيه اللي بيحدد إن القيمة في الـ cache بقت قديمة؟",
@@ -44773,6 +44818,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/6/0/6#q1",
+  "lessonKey": "mobile/6/0/6",
+  "phaseKey": "mobile/6",
+  "kind": "concept",
+  "prompt": "SecureStore بيعمل إيه؟",
+  "options": [
+   "بيشفّر و يخزن key-value محليًا على الجهاز",
+   "بيخزن في السحابة",
+   "بيدير الصلاحيات",
+   "بيعمل نسخ احتياطي تلقائي"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/6/0/6#q2",
+  "lessonKey": "mobile/6/0/6",
+  "phaseKey": "mobile/6",
+  "kind": "concept",
+  "prompt": "مشروع Expo بيوصل لبيانات مشروع تاني؟",
+  "options": [
+   "لأ، كل مشروع ليه storage منفصل",
+   "أيوه دايمًا",
+   "بس في التطوير",
+   "بس على iOS"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول no access to other projects."
+ },
+ {
+  "id": "mobile/6/0/6#q3",
+  "lessonKey": "mobile/6/0/6",
+  "phaseKey": "mobile/6",
+  "kind": "concept",
+  "prompt": "لو هتخزن نص كبير، إيه اللي لازم تعمله؟",
+  "options": [
+   "تتعامل مع أخطاء الـ native لأن النظام ممكن يرفضه",
+   "مفيش حاجة، الحد مضمون",
+   "تقسّمه على ملفات",
+   "تحوّله لصورة"
+  ],
+  "correctIndex": 0,
+  "why": "Expo مش بيفرض حد، فالأخطاء واردة."
  },
  {
   "lessonKey": "mobile/6/0/7",

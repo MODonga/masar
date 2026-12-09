@@ -20849,6 +20849,40 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "mobile/6/0/1",
+  "trackSlug": "mobile",
+  "phaseOrder": 6,
+  "topic": "SQLite in Expo",
+  "sourceSlug": "expo-sqlite",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "قاعدة بيانات جوه التطبيق",
+    "body": "expo-sqlite بيدي التطبيق قاعدة بيانات تتسأل بـ SQL، و الصفحة بتقول إن الداتا بتفضل موجودة بعد ما التطبيق يتقفل و يفتح.",
+    "quotes": [
+     "expo-sqlite gives your app access to a database that can be queried through a SQLite API.",
+     "The database is persisted across restarts of your app."
+    ]
+   },
+   {
+    "heading": "على الويب الحكاية مختلفة",
+    "body": "لو شغّلت على الويب، الصفحة بتقول إن expo-sqlite بيستخدم بناء WebAssembly جاهز من SQLite من غير full-text search، و محتاج إعداد Metro و headers.",
+    "quotes": [
+     "On web, expo-sqlite uses a prebuilt WebAssembly build of SQLite without full-text search (FTS).",
+     "To use expo-sqlite on web, you need to configure Metro bundler to support wasm files and add HTTP headers to allow SharedArrayBuffer usage."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة expo-sqlite و اكتب إيه اللي بيحصل للداتا لما التطبيق يتقفل و يفتح، و اذكر فرق واحد بين الموبايل و الويب في الصفحة.",
+  "passCheck": [
+   "الاستمرارية بعد إعادة التشغيل مذكورة",
+   "فرق واحد على الأقل بين الويب و الموبايل مذكور"
+  ]
+ },
+ {
   "key": "mobile/6/0/10",
   "topic": "Cache Expiry",
   "sourceSlug": "expo-sqlite",
@@ -21017,6 +21051,46 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "idx_body\n0\n"
+ },
+ {
+  "key": "mobile/6/0/6",
+  "trackSlug": "mobile",
+  "phaseOrder": 6,
+  "topic": "Storing Secrets vs Normal Data",
+  "sourceSlug": "expo-securestore",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "تشفير مش مجرد تخزين",
+    "body": "expo-secure-store بيشفّر key-value pairs و يخزنها محليًا على الجهاز، و ده الفرق بينه و بين أي تخزين عادي.",
+    "quotes": [
+     "expo-secure-store provides a way to encrypt and securely store key-value pairs locally on the device."
+    ]
+   },
+   {
+    "heading": "كل مشروع معزول",
+    "body": "الصفحة بتقول إن كل Expo project ليه storage منفصل، و مش بيوصل لبيانات مشاريع تانية.",
+    "quotes": [
+     "Each Expo project has a separate storage system and has no access to the storage of other Expo projects."
+    ]
+   },
+   {
+    "heading": "الحدود و الأخطاء",
+    "body": "القيم الكبيرة ممكن تترفض من النظام، و Expo مش بيفرض حد، فلو هتخزن نصوص كبيرة لازم تتعامل مع الأخطاء الجاية من الـ native.",
+    "quotes": [
+     "Large payloads can be rejected by the underlying platform.",
+     "Expo does not enforce a limit, so make sure to handle native errors if you plan to store very large strings."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة SecureStore و اكتب الفرق بين تخزين عادي و SecureStore، و اذكر إيه اللي لازم تعمله لو هتخزن نص كبير.",
+  "passCheck": [
+   "التشفير مذكور كفرق أساسي",
+   "التعامل مع أخطاء الـ native للقيم الكبيرة مذكور"
+  ]
  },
  {
   "key": "mobile/6/0/7",
