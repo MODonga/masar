@@ -210,6 +210,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-running-on-device",
+   "name": "React Native: Running On Device",
+   "url": "https://reactnative.dev/docs/running-on-device",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Running On Device · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-debugging",
+   "name": "React Native: Debugging Basics",
+   "url": "https://reactnative.dev/docs/debugging",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Debugging Basics · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -1080,6 +1102,128 @@
    "passCheck": [
     "قفل الـ Dev Menu في Release مذكور",
     "TestFlight مذكور كخطوة قبل الـ Store"
+   ]
+  },
+  {
+   "key": "mobile/1/0/10",
+   "trackSlug": "mobile",
+   "phaseOrder": 1,
+   "topic": "Running on a Real Device",
+   "sourceSlug": "rn-running-on-device",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الجهاز الحقيقي قبل الإصدار",
+     "body": "الصفحة بتبدأ بنصيحة عملية: جرّب التطبيق على جهاز حقيقي قبل ما تنزله للمستخدمين.",
+     "quotes": [
+      "It's always a good idea to test your app on an actual device before releasing it to your users."
+     ]
+    },
+    {
+     "heading": "USB debugging على Android",
+     "body": "أغلب أجهزة Android بتثبّت من Google Play بس، فلو عايز تركّب تطبيقك و انت بتطوّر لازم تفتح USB Debugging.",
+     "quotes": [
+      "You will need to enable USB Debugging on your device in order to install your app during development.",
+      "You must have only one device connected at a time."
+     ]
+    },
+    {
+     "heading": "سيرفر التطوير: سلك أو واي فاي",
+     "body": "فيه أكتر من طريقة توصل بيها بسيرفر التطوير، حسب لو عندك سلك USB أو شبكة واي فاي. لو اخترت الواي فاي، الجهازين لازم يكونوا على نفس الشبكة.",
+     "quotes": [
+      "There are several ways of accomplishing this, depending on whether you have access to a USB cable or a Wi-Fi network.",
+      "Make sure your laptop and your phone are on the same Wi-Fi network."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Running On Device و اكتب خطوتين لازم تعملهم على جهاز Android قبل التركيب، و اذكر شرط الشبكة لو هتوصل بالواي فاي.",
+   "passCheck": [
+    "USB Debugging مذكور كخطوة",
+    "شرط نفس شبكة الواي فاي مذكور"
+   ]
+  },
+  {
+   "key": "mobile/1/0/11",
+   "trackSlug": "mobile",
+   "phaseOrder": 1,
+   "topic": "Debugging Basics",
+   "sourceSlug": "rn-debugging",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "أدوات التطوير مش في الإنتاج",
+     "body": "الصفحة بتبدأ بتحذير: أدوات زي Dev Menu و LogBox و React Native DevTools متقفولة في بناء الـ release، فمش هتلاقيها عند المستخدم.",
+     "quotes": [
+      "Debugging features, such as the Dev Menu, LogBox, and React Native DevTools are disabled in release (production) builds."
+     ]
+    },
+    {
+     "heading": "Dev Menu هو الباب",
+     "body": "React Native بيوفر منيو جوه التطبيق بتوصلك لأدوات التشخيص، و بتفتحها بهز الجهاز أو باختصار من الكيبورد.",
+     "quotes": [
+      "React Native provides an in-app developer menu providing access to debugging features.",
+      "You can access the Dev Menu by shaking your device or via keyboard shortcuts: iOS Simulator: Ctrl + Cmd ⌘ + Z (or Device > Shake) Android emulators: Cmd ⌘ + M (macOS) or Ctrl + M (Windows and Linux) Alternative (Android): adb shell input keyevent 82 ."
+     ]
+    },
+    {
+     "heading": "DevTools بيوريك الكود",
+     "body": "React Native DevTools هو الـ debugger المدمج، و بيخليك تفحص إزاي الـ JavaScript بيشتغل، شبه اللي بيحصل في المتصفح.",
+     "quotes": [
+      "React Native DevTools is our built-in debugger for React Native.",
+      "It allows you to inspect and understand how your JavaScript code is running, similar to a web browser."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Debugging Basics و اكتب اسم الأدوات اللي بتتقفل في بناء الـ release، و بعدين اكتب طريقتين تفتح بيهم الـ Dev Menu.",
+   "passCheck": [
+    "ثلاث أدوات على الأقل من اللي بتتقفل مذكورة",
+    "طريقتين لفتح الـ Dev Menu مكتوبين"
+   ]
+  },
+  {
+   "key": "mobile/10/0/7",
+   "trackSlug": "mobile",
+   "phaseOrder": 10,
+   "topic": "Debugging Basics",
+   "sourceSlug": "rn-debugging",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "LogBox بيظهر امتى",
+     "body": "LogBox أداة جوه التطبيق بتظهر لما يحصل warning أو error في اللوج، فبتشوف المشكلة و انت شغال.",
+     "quotes": [
+      "LogBox is an in-app tool that displays when warnings or errors are logged by your app."
+     ]
+    },
+    {
+     "heading": "الأخطاء القاتلة",
+     "body": "لو حصل خطأ مش قابل للاستمرار زي syntax error، الصفحة بتقول إن LogBox بيفتح و بيوريك مكان الخطأ، و بيفضل مفتوح لحد ما تتصلح.",
+     "quotes": [
+      "When an unrecoverable error occurs, such as a JavaScript syntax error, LogBox will open with the location of the error.",
+      "LogBox will automatically dismiss once the syntax error is fixed — either via Fast Refresh or after a manual reload."
+     ]
+    },
+    {
+     "heading": "إيه مصدر الحقيقة",
+     "body": "الصفحة بتنصح تستخدم الـ Console panel جوه React Native DevTools كمرجع، لأن LogBox فيه خيارات ممكن تخفي لوجز أو تعدّل مستواها.",
+     "quotes": [
+      "We recommend using the Console panel within React Native DevTools as a source of truth, due to various LogBox options which can hide or adjust the level of certain logs."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Debugging Basics و اكتب إمتى LogBox بيفتح لوحده، و اذكر ليه الصفحة بتنصح بالـ Console panel كمرجع.",
+   "passCheck": [
+    "حالة الخطأ القاتل مذكورة",
+    "سبب تفضيل الـ Console panel مذكور"
    ]
   }
  ],
@@ -2073,6 +2217,141 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتقول automate the deployment process."
+  },
+  {
+   "id": "mobile/1/0/10#q1",
+   "lessonKey": "mobile/1/0/10",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "إمتى تجرب التطبيق على جهاز حقيقي؟",
+   "options": [
+    "قبل ما تنزله للمستخدمين",
+    "بعد النشر",
+    "بعد أول شكوى",
+    "في الـ production بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول before releasing it to your users."
+  },
+  {
+   "id": "mobile/1/0/10#q2",
+   "lessonKey": "mobile/1/0/10",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم تفتحه على Android عشان تركّب التطبيق و انت بتطوّر؟",
+   "options": [
+    "USB Debugging",
+    "Bluetooth",
+    "Wi-Fi calling",
+    "Developer Mode للكاميرا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر USB Debugging صريح."
+  },
+  {
+   "id": "mobile/1/0/10#q3",
+   "lessonKey": "mobile/1/0/10",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "لو هتوصل بسيرفر التطوير بالواي فاي، الشرط إيه؟",
+   "options": [
+    "اللاب و الموبايل على نفس شبكة الواي فاي",
+    "الموبايل على بيانات خلوية",
+    "اللاب على شبكة تانية",
+    "USB متوصل"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتشدد على نفس الشبكة."
+  },
+  {
+   "id": "mobile/1/0/11#q1",
+   "lessonKey": "mobile/1/0/11",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "أدوات التشخيص بتشتغل في بناء الـ release؟",
+   "options": [
+    "لأ، بتتقفل في بناء الـ release",
+    "أيوه دايمًا",
+    "بس LogBox",
+    "بس DevTools"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتحذر إنها disabled in release builds."
+  },
+  {
+   "id": "mobile/1/0/11#q2",
+   "lessonKey": "mobile/1/0/11",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "Dev Menu بتفتحها إزاي؟",
+   "options": [
+    "بهز الجهاز أو باختصار من الكيبورد",
+    "بالضغط على اللوجو",
+    "بإعادة تشغيل التطبيق",
+    "بمسح الكاش"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر الهز و الاختصارات."
+  },
+  {
+   "id": "mobile/1/0/11#q3",
+   "lessonKey": "mobile/1/0/11",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "React Native DevTools بيعمل إيه؟",
+   "options": [
+    "بيفحص إزاي الـ JavaScript بيشتغل",
+    "بيعدّل الـ native code",
+    "بيبني الـ APK",
+    "بيرفع التطبيق للمتجر"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتشبهه بادوات المتصفح."
+  },
+  {
+   "id": "mobile/10/0/7#q1",
+   "lessonKey": "mobile/10/0/7",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "LogBox بيظهر إمتى؟",
+   "options": [
+    "لما يتسجل warning أو error",
+    "لما التطبيق يفتح",
+    "لما تعمل build",
+    "لما تنشر التطبيق"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول displays when warnings or errors are logged."
+  },
+  {
+   "id": "mobile/10/0/7#q2",
+   "lessonKey": "mobile/10/0/7",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "في حالة syntax error، LogBox بيفضل مفتوح لحد إمتى؟",
+   "options": [
+    "لحد ما الخطأ يتصلح",
+    "لحد ما تقفل التطبيق",
+    "خمس ثواني",
+    "لحد ما تعمل reload بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول dismiss once the error is fixed."
+  },
+  {
+   "id": "mobile/10/0/7#q3",
+   "lessonKey": "mobile/10/0/7",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "ليه الصفحة بتنصح بالـ Console panel كمرجع؟",
+   "options": [
+    "لأن LogBox ممكن يخفي لوجز أو يعدّل مستواها",
+    "لأنه أسرع",
+    "لأنه بيشتغل في الإنتاج",
+    "لأنه بيمنع الأخطاء"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر options in LogBox."
   }
  ]
 }

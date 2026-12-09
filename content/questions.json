@@ -40365,6 +40365,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/1/0/10#q1",
+  "lessonKey": "mobile/1/0/10",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "إمتى تجرب التطبيق على جهاز حقيقي؟",
+  "options": [
+   "قبل ما تنزله للمستخدمين",
+   "بعد النشر",
+   "بعد أول شكوى",
+   "في الـ production بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول before releasing it to your users."
+ },
+ {
+  "id": "mobile/1/0/10#q2",
+  "lessonKey": "mobile/1/0/10",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تفتحه على Android عشان تركّب التطبيق و انت بتطوّر؟",
+  "options": [
+   "USB Debugging",
+   "Bluetooth",
+   "Wi-Fi calling",
+   "Developer Mode للكاميرا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر USB Debugging صريح."
+ },
+ {
+  "id": "mobile/1/0/10#q3",
+  "lessonKey": "mobile/1/0/10",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "لو هتوصل بسيرفر التطوير بالواي فاي، الشرط إيه؟",
+  "options": [
+   "اللاب و الموبايل على نفس شبكة الواي فاي",
+   "الموبايل على بيانات خلوية",
+   "اللاب على شبكة تانية",
+   "USB متوصل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشدد على نفس الشبكة."
+ },
+ {
+  "id": "mobile/1/0/11#q1",
+  "lessonKey": "mobile/1/0/11",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "أدوات التشخيص بتشتغل في بناء الـ release؟",
+  "options": [
+   "لأ، بتتقفل في بناء الـ release",
+   "أيوه دايمًا",
+   "بس LogBox",
+   "بس DevTools"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحذر إنها disabled in release builds."
+ },
+ {
+  "id": "mobile/1/0/11#q2",
+  "lessonKey": "mobile/1/0/11",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "Dev Menu بتفتحها إزاي؟",
+  "options": [
+   "بهز الجهاز أو باختصار من الكيبورد",
+   "بالضغط على اللوجو",
+   "بإعادة تشغيل التطبيق",
+   "بمسح الكاش"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الهز و الاختصارات."
+ },
+ {
+  "id": "mobile/1/0/11#q3",
+  "lessonKey": "mobile/1/0/11",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "React Native DevTools بيعمل إيه؟",
+  "options": [
+   "بيفحص إزاي الـ JavaScript بيشتغل",
+   "بيعدّل الـ native code",
+   "بيبني الـ APK",
+   "بيرفع التطبيق للمتجر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشبهه بادوات المتصفح."
+ },
+ {
   "lessonKey": "mobile/1/0/12",
   "kind": "concept",
   "prompt": "إيه معنى إن الـ UI بيتحسب من الـ state؟",
@@ -41128,6 +41218,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/10/0/7#q1",
+  "lessonKey": "mobile/10/0/7",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "LogBox بيظهر إمتى؟",
+  "options": [
+   "لما يتسجل warning أو error",
+   "لما التطبيق يفتح",
+   "لما تعمل build",
+   "لما تنشر التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول displays when warnings or errors are logged."
+ },
+ {
+  "id": "mobile/10/0/7#q2",
+  "lessonKey": "mobile/10/0/7",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "في حالة syntax error، LogBox بيفضل مفتوح لحد إمتى؟",
+  "options": [
+   "لحد ما الخطأ يتصلح",
+   "لحد ما تقفل التطبيق",
+   "خمس ثواني",
+   "لحد ما تعمل reload بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول dismiss once the error is fixed."
+ },
+ {
+  "id": "mobile/10/0/7#q3",
+  "lessonKey": "mobile/10/0/7",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "ليه الصفحة بتنصح بالـ Console panel كمرجع؟",
+  "options": [
+   "لأن LogBox ممكن يخفي لوجز أو يعدّل مستواها",
+   "لأنه أسرع",
+   "لأنه بيشتغل في الإنتاج",
+   "لأنه بيمنع الأخطاء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر options in LogBox."
  },
  {
   "lessonKey": "mobile/10/0/8",
