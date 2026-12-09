@@ -43020,6 +43020,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/3/0/7#q1",
+  "lessonKey": "mobile/3/0/7",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "ScrollView مناسب لإيه؟",
+  "options": [
+   "عدد صغير من العناصر بحجم محدود",
+   "ليست طويلة جدًا",
+   "جداول بيانات كبيرة",
+   "محتوى ديناميكي لا نهائي"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول works best for a small number of things."
+ },
+ {
+  "id": "mobile/3/0/7#q2",
+  "lessonKey": "mobile/3/0/7",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيسمح بتقليب الصفحات بالسحب؟",
+  "options": [
+   "pagingEnabled",
+   "horizontal بس",
+   "zoomScale",
+   "contentContainerStyle"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر pagingEnabled."
+ },
+ {
+  "id": "mobile/3/0/7#q3",
+  "lessonKey": "mobile/3/0/7",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "كل عناصر ScrollView بتترسم إمتى؟",
+  "options": [
+   "كلها، حتى اللي مش ظاهر على الشاشة",
+   "لما تظهر بس",
+   "لما المستخدم يسكرول",
+   "أول 10 عناصر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول rendered even if not shown."
+ },
+ {
   "id": "mobile/3/0/8#q1",
   "lessonKey": "mobile/3/0/8",
   "phaseKey": "mobile/3",
@@ -43063,6 +43108,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتحذر من ده صريح."
+ },
+ {
+  "id": "mobile/3/0/9#q1",
+  "lessonKey": "mobile/3/0/9",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "KeyboardAvoidingView بيعدّل إيه؟",
+  "options": [
+   "الارتفاع أو الموضع أو الـ bottom padding",
+   "لون الخلفية",
+   "حجم الخط",
+   "عدد العناصر"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
+  "id": "mobile/3/0/9#q2",
+  "lessonKey": "mobile/3/0/9",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "iOS و Android بيتعاملوا مع behavior إزاي؟",
+  "options": [
+   "بشكل مختلف، و مطلوب تحدده في الحالتين",
+   "بنفس الطريقة دايمًا",
+   "Android بس محتاجه",
+   "مش مطلوب تحديده"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول interact differently و بتنصح بتحديده."
+ },
+ {
+  "id": "mobile/3/0/9#q3",
+  "lessonKey": "mobile/3/0/9",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "keyboardVerticalOffset معناه إيه؟",
+  "options": [
+   "المسافة بين أعلى الشاشة و الـ view",
+   "ارتفاع الكيبورد",
+   "حجم الـ padding",
+   "سرعة الاستجابة"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة للـ prop."
  },
  {
   "lessonKey": "mobile/4/0/1",

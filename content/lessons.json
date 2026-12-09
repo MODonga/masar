@@ -19988,6 +19988,49 @@
   "expected": "pressIn -> pressed\nlongPress -> long\npressOut -> long\n"
  },
  {
+  "key": "mobile/3/0/7",
+  "trackSlug": "mobile",
+  "phaseOrder": 3,
+  "topic": "ScrollView & Nested Scrolling",
+  "sourceSlug": "rn-using-a-scrollview",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "ScrollView حاوية عامة",
+    "body": "الصفحة بتعرّفه كحاوية سكرول عامة تقدر تشيل مكوّنات و views مختلفة، و العناصر اللي جواها مش لازم تكون من نوع واحد.",
+    "quotes": [
+     "The ScrollView is a generic scrolling container that can contain multiple components and views.",
+     "The scrollable items can be heterogeneous, and you can scroll both vertically and horizontally (by setting the horizontal property)."
+    ]
+   },
+   {
+    "heading": "التنقل بين الصفحات و الزووم",
+    "body": "لو عايز المستخدم يقلب بين views بالسحب، فيه pagingEnabled. و على iOS، ScrollView بعنصر واحد بيسمح بالزووم لو ظبطت maximumZoomScale و minimumZoomScale.",
+    "quotes": [
+     "ScrollViews can be configured to allow paging through views using swiping gestures by using the pagingEnabled props.",
+     "Set up the maximumZoomScale and minimumZoomScale props and your user will be able to use pinch and expand gestures to zoom in and out."
+    ]
+   },
+   {
+    "heading": "إمتى تبطّل تستخدمه",
+    "body": "الصفحة صريحة: ScrollView مناسب لعدد صغير من العناصر بحجم محدود، و كل العناصر بتترسم حتى اللي مش ظاهر. لو الليست طويلة، FlatList هو البديل.",
+    "quotes": [
+     "The ScrollView works best to present a small number of things of a limited size.",
+     "All the elements and views of a ScrollView are rendered, even if they are not currently shown on the screen.",
+     "If you have a long list of items which cannot fit on the screen, you should use a FlatList instead."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Using a ScrollView و اكتب إمتى ScrollView مناسب و إمتى تحوّل لـ FlatList، و اذكر الـ prop اللي بيخلي السحب يقلب صفحات.",
+  "passCheck": [
+   "الحد (عدد صغير و حجم محدود) مذكور",
+   "اسم الـ prop المسؤول عن تقليب الصفحات مذكور"
+  ]
+ },
+ {
   "key": "mobile/3/0/8",
   "trackSlug": "mobile",
   "phaseOrder": 3,
@@ -20025,6 +20068,47 @@
   "passCheck": [
    "onRequestClose مذكور كرد فعل لزرار الرجوع",
    "مذكور إن BackHandler مش بيطلع أحداث طول ما الـ modal مفتوح"
+  ]
+ },
+ {
+  "key": "mobile/3/0/9",
+  "trackSlug": "mobile",
+  "phaseOrder": 3,
+  "topic": "KeyboardAvoidingView",
+  "sourceSlug": "rn-keyboardavoidingview",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المشكلة اللي بيحلها",
+    "body": "لما الكيبورد بيظهر، المحتوى ممكن يتغطى. الصفحة بتقول إن المكوّن ده بيعدّل الارتفاع أو الموضع أو الـ bottom padding حسب ارتفاع الكيبورد عشان يفضل ظاهر.",
+    "quotes": [
+     "This component will automatically adjust its height, position, or bottom padding based on the keyboard height to remain visible while the virtual keyboard is displayed."
+    ]
+   },
+   {
+    "heading": "behavior إلزامي تقريبًا",
+    "body": "الـ behavior بيحدد طريقة التفاعل مع الكيبورد، و الصفحة بتقول إن iOS و Android بيتعاملوا معاه بشكل مختلف، و بتنصح بتحديده في الحالتين.",
+    "quotes": [
+     "Specify how to react to the presence of the keyboard.",
+     "Android and iOS both interact with this prop differently.",
+     "On both iOS and Android, setting behavior is recommended."
+    ]
+   },
+   {
+    "heading": "إزاحة رأسية",
+    "body": "لو فيه عناصر فوق زي header، الصفحة بتذكر keyboardVerticalOffset كمسافة بين أعلى الشاشة و الـ view، و ممكن تكون مش صفر.",
+    "quotes": [
+     "This is the distance between the top of the user screen and the react native view, may be non-zero in some use cases."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة KeyboardAvoidingView و اكتب القيم اللي بيقبلها behavior، و اشرح إمتى تحتاج keyboardVerticalOffset.",
+  "passCheck": [
+   "قيم behavior الثلاثة مكتوبة",
+   "سبب الحاجة لـ keyboardVerticalOffset مذكور بكلامك"
   ]
  },
  {

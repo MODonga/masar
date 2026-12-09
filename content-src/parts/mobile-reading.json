@@ -89,6 +89,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-using-a-scrollview",
+   "name": "React Native: Using a ScrollView",
+   "url": "https://reactnative.dev/docs/using-a-scrollview",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Using a ScrollView · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-keyboardavoidingview",
+   "name": "React Native: KeyboardAvoidingView",
+   "url": "https://reactnative.dev/docs/keyboardavoidingview",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "KeyboardAvoidingView · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -408,6 +430,90 @@
    "passCheck": [
     "الـ override مذكور و في أي رندر بيحصل",
     "عنصر واحد على الأقل من اللي بيعرضهم الـ status bar مذكور"
+   ]
+  },
+  {
+   "key": "mobile/3/0/7",
+   "trackSlug": "mobile",
+   "phaseOrder": 3,
+   "topic": "ScrollView & Nested Scrolling",
+   "sourceSlug": "rn-using-a-scrollview",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "ScrollView حاوية عامة",
+     "body": "الصفحة بتعرّفه كحاوية سكرول عامة تقدر تشيل مكوّنات و views مختلفة، و العناصر اللي جواها مش لازم تكون من نوع واحد.",
+     "quotes": [
+      "The ScrollView is a generic scrolling container that can contain multiple components and views.",
+      "The scrollable items can be heterogeneous, and you can scroll both vertically and horizontally (by setting the horizontal property)."
+     ]
+    },
+    {
+     "heading": "التنقل بين الصفحات و الزووم",
+     "body": "لو عايز المستخدم يقلب بين views بالسحب، فيه pagingEnabled. و على iOS، ScrollView بعنصر واحد بيسمح بالزووم لو ظبطت maximumZoomScale و minimumZoomScale.",
+     "quotes": [
+      "ScrollViews can be configured to allow paging through views using swiping gestures by using the pagingEnabled props.",
+      "Set up the maximumZoomScale and minimumZoomScale props and your user will be able to use pinch and expand gestures to zoom in and out."
+     ]
+    },
+    {
+     "heading": "إمتى تبطّل تستخدمه",
+     "body": "الصفحة صريحة: ScrollView مناسب لعدد صغير من العناصر بحجم محدود، و كل العناصر بتترسم حتى اللي مش ظاهر. لو الليست طويلة، FlatList هو البديل.",
+     "quotes": [
+      "The ScrollView works best to present a small number of things of a limited size.",
+      "All the elements and views of a ScrollView are rendered, even if they are not currently shown on the screen.",
+      "If you have a long list of items which cannot fit on the screen, you should use a FlatList instead."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Using a ScrollView و اكتب إمتى ScrollView مناسب و إمتى تحوّل لـ FlatList، و اذكر الـ prop اللي بيخلي السحب يقلب صفحات.",
+   "passCheck": [
+    "الحد (عدد صغير و حجم محدود) مذكور",
+    "اسم الـ prop المسؤول عن تقليب الصفحات مذكور"
+   ]
+  },
+  {
+   "key": "mobile/3/0/9",
+   "trackSlug": "mobile",
+   "phaseOrder": 3,
+   "topic": "KeyboardAvoidingView",
+   "sourceSlug": "rn-keyboardavoidingview",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "المشكلة اللي بيحلها",
+     "body": "لما الكيبورد بيظهر، المحتوى ممكن يتغطى. الصفحة بتقول إن المكوّن ده بيعدّل الارتفاع أو الموضع أو الـ bottom padding حسب ارتفاع الكيبورد عشان يفضل ظاهر.",
+     "quotes": [
+      "This component will automatically adjust its height, position, or bottom padding based on the keyboard height to remain visible while the virtual keyboard is displayed."
+     ]
+    },
+    {
+     "heading": "behavior إلزامي تقريبًا",
+     "body": "الـ behavior بيحدد طريقة التفاعل مع الكيبورد، و الصفحة بتقول إن iOS و Android بيتعاملوا معاه بشكل مختلف، و بتنصح بتحديده في الحالتين.",
+     "quotes": [
+      "Specify how to react to the presence of the keyboard.",
+      "Android and iOS both interact with this prop differently.",
+      "On both iOS and Android, setting behavior is recommended."
+     ]
+    },
+    {
+     "heading": "إزاحة رأسية",
+     "body": "لو فيه عناصر فوق زي header، الصفحة بتذكر keyboardVerticalOffset كمسافة بين أعلى الشاشة و الـ view، و ممكن تكون مش صفر.",
+     "quotes": [
+      "This is the distance between the top of the user screen and the react native view, may be non-zero in some use cases."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة KeyboardAvoidingView و اكتب القيم اللي بيقبلها behavior، و اشرح إمتى تحتاج keyboardVerticalOffset.",
+   "passCheck": [
+    "قيم behavior الثلاثة مكتوبة",
+    "سبب الحاجة لـ keyboardVerticalOffset مذكور بكلامك"
    ]
   }
  ],
@@ -771,6 +877,96 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتشرح الـ override."
+  },
+  {
+   "id": "mobile/3/0/7#q1",
+   "lessonKey": "mobile/3/0/7",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "ScrollView مناسب لإيه؟",
+   "options": [
+    "عدد صغير من العناصر بحجم محدود",
+    "ليست طويلة جدًا",
+    "جداول بيانات كبيرة",
+    "محتوى ديناميكي لا نهائي"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول works best for a small number of things."
+  },
+  {
+   "id": "mobile/3/0/7#q2",
+   "lessonKey": "mobile/3/0/7",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "إيه اللي بيسمح بتقليب الصفحات بالسحب؟",
+   "options": [
+    "pagingEnabled",
+    "horizontal بس",
+    "zoomScale",
+    "contentContainerStyle"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر pagingEnabled."
+  },
+  {
+   "id": "mobile/3/0/7#q3",
+   "lessonKey": "mobile/3/0/7",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "كل عناصر ScrollView بتترسم إمتى؟",
+   "options": [
+    "كلها، حتى اللي مش ظاهر على الشاشة",
+    "لما تظهر بس",
+    "لما المستخدم يسكرول",
+    "أول 10 عناصر"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول rendered even if not shown."
+  },
+  {
+   "id": "mobile/3/0/9#q1",
+   "lessonKey": "mobile/3/0/9",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "KeyboardAvoidingView بيعدّل إيه؟",
+   "options": [
+    "الارتفاع أو الموضع أو الـ bottom padding",
+    "لون الخلفية",
+    "حجم الخط",
+    "عدد العناصر"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة."
+  },
+  {
+   "id": "mobile/3/0/9#q2",
+   "lessonKey": "mobile/3/0/9",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "iOS و Android بيتعاملوا مع behavior إزاي؟",
+   "options": [
+    "بشكل مختلف، و مطلوب تحدده في الحالتين",
+    "بنفس الطريقة دايمًا",
+    "Android بس محتاجه",
+    "مش مطلوب تحديده"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول interact differently و بتنصح بتحديده."
+  },
+  {
+   "id": "mobile/3/0/9#q3",
+   "lessonKey": "mobile/3/0/9",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "keyboardVerticalOffset معناه إيه؟",
+   "options": [
+    "المسافة بين أعلى الشاشة و الـ view",
+    "ارتفاع الكيبورد",
+    "حجم الـ padding",
+    "سرعة الاستجابة"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة للـ prop."
   }
  ]
 }
