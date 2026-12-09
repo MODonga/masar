@@ -2201,15 +2201,15 @@
        },
        {
         "name": "Error Boundaries & Fallbacks",
-        "source": null
+        "source": "react-component-errors"
        },
        {
         "name": "Feature Flags & Config",
-        "source": null
+        "source": "launchdarkly-docs"
        },
        {
         "name": "Linting & Formatting Rules",
-        "source": null
+        "source": "eslint-docs"
        },
        {
         "name": "Performance Profiling Basics",
@@ -2275,7 +2275,7 @@
        },
        {
         "name": "Clipboard, Share & System Dialogs",
-        "source": null
+        "source": "expo-clipboard"
        }
       ]
      }
@@ -2383,7 +2383,7 @@
        },
        {
         "name": "Analytics Events",
-        "source": null
+        "source": "rnfirebase-analytics"
        },
        {
         "name": "Delivery Failures & Retries",
@@ -2433,7 +2433,7 @@
        },
        {
         "name": "Crash Reporting & Monitoring",
-        "source": null
+        "source": "sentry-react-native"
        },
        {
         "name": "Staged Rollout & Rollback",
@@ -2441,7 +2441,7 @@
        },
        {
         "name": "Post-release Checklist",
-        "source": null
+        "source": "rn-publishing-play"
        }
       ]
      }

@@ -249,3 +249,8 @@ if orphans:
 
 print('merged from %d part files: %d sources, %d lessons, %d questions, %d backend phases, %d field phases, %d fields'
       % (len(parts), len(sources), len(lessons), len(questions), len(acc['phases']) - field_phase_count, field_phase_count, len(acc['fields'])))
+
+# Topic sources that a part cannot carry: backend phases are edited in content/backend.json and field
+# topics in content/fields.json, so the mapping is re-applied here, then the registry is reconciled.
+_sp.run(['node', 'scripts/apply-topic-sources.mjs'], check=True)
+_sp.run(['node', 'scripts/attach-unsourced-topics.mjs'], check=True)

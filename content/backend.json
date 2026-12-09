@@ -1407,7 +1407,7 @@
     "items": [
      {
       "name": "VPS",
-      "source": null
+      "source": "do-droplets"
      },
      {
       "name": "Nginx",
@@ -1615,7 +1615,7 @@
      },
      {
       "name": "Low-Level Design",
-      "source": null
+      "source": "refactoring-guru-patterns"
      },
      {
       "name": "Database Architecture",
@@ -1647,7 +1647,7 @@
      },
      {
       "name": "Modular Monolith",
-      "source": null
+      "source": "microservices-io-self-contained"
      },
      {
       "name": "Microservices Trade-offs",
@@ -1700,19 +1700,19 @@
      },
      {
       "name": "Notification System",
-      "source": null
+      "source": "aws-sns"
      },
      {
       "name": "Chat Application",
-      "source": null
+      "source": "rfc-6455"
      },
      {
       "name": "Payment Processing System",
-      "source": null
+      "source": "stripe-payments"
      },
      {
       "name": "Inventory Management System",
-      "source": null
+      "source": "odoo-18-inventory"
      }
     ]
    }

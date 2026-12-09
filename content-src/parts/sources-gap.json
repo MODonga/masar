@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {"slug":"do-droplets","name":"DigitalOcean Droplets documentation","url":"https://docs.digitalocean.com/products/droplets/","version":"DigitalOcean docs (live)","kind":"official-docs","pageTitle":"Droplets","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"refactoring-guru-patterns","name":"Refactoring.Guru design patterns catalogue (industry practice)","url":"https://refactoring.guru/design-patterns","version":"live page","kind":"industry-practice","pageTitle":"Design Patterns","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"microservices-io-self-contained","name":"microservices.io pattern catalogue: self-contained service (industry practice)","url":"https://microservices.io/patterns/decomposition/self-contained-service.html","version":"live page","kind":"industry-practice","pageTitle":"Self-contained service","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"aws-sns","name":"Amazon SNS Developer Guide","url":"https://docs.aws.amazon.com/sns/latest/dg/welcome.html","version":"AWS docs (live)","kind":"official-docs","pageTitle":"What is Amazon SNS?","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"rfc-6455","name":"RFC 6455: The WebSocket Protocol","url":"https://www.rfc-editor.org/rfc/rfc6455","version":"RFC 6455","kind":"official-docs","pageTitle":"RFC 6455: The WebSocket Protocol","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"stripe-payments","name":"Stripe Payments documentation","url":"https://docs.stripe.com/payments","version":"Stripe docs (live)","kind":"official-docs","pageTitle":"Payments","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"odoo-18-inventory","name":"Odoo 18.0 Inventory documentation","url":"https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory.html","version":"Odoo 18.0","kind":"official-docs","pageTitle":"Inventory — Odoo 18.0 documentation","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"react-component-errors","name":"React reference: Component, catching rendering errors with an error boundary","url":"https://react.dev/reference/react/Component","version":"react.dev (live)","kind":"official-docs","pageTitle":"Component","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"launchdarkly-docs","name":"LaunchDarkly documentation (feature flags)","url":"https://docs.launchdarkly.com/","version":"LaunchDarkly docs (live)","kind":"official-docs","pageTitle":"Welcome to LaunchDarkly Docs","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"eslint-docs","name":"ESLint documentation","url":"https://eslint.org/docs/latest/","version":"ESLint latest","kind":"official-docs","pageTitle":"Documentation - ESLint","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"expo-clipboard","name":"Expo SDK: Clipboard","url":"https://docs.expo.dev/versions/latest/sdk/clipboard/","version":"Expo SDK latest","kind":"official-docs","pageTitle":"Expo Clipboard","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"rnfirebase-analytics","name":"React Native Firebase: Analytics usage","url":"https://rnfirebase.io/analytics/usage","version":"live page","kind":"official-docs","pageTitle":"Analytics usage","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"sentry-react-native","name":"Sentry for React Native","url":"https://docs.sentry.io/platforms/react-native/","version":"Sentry docs (live)","kind":"official-docs","pageTitle":"Sentry for React Native","httpStatus":200,"checkedAt":"2026-12-09"},
+    {"slug":"rn-publishing-play","name":"React Native: Publishing to Google Play Store","url":"https://reactnative.dev/docs/signed-apk-android","version":"reactnative.dev (live)","kind":"official-docs","pageTitle":"Publishing to Google Play Store","httpStatus":200,"checkedAt":"2026-12-09"}
+  ],
+  "lessons": [],
+  "questions": []
+}
