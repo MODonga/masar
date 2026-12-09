@@ -13,7 +13,8 @@ fs.mkdirSync(path.join(root, 'handoff'), { recursive: true })
 // Only files tracked at HEAD: a dirty working tree cannot leak into an archive handed to someone else.
 const tracked = execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { encoding: 'utf8' }).split('\n')
 for (const rel of tracked) {
-  if (!rel.startsWith('handoff/verify_part.mjs') && !rel.startsWith('handoff/next-fixture/') && !rel.startsWith('handoff/verify-README.md')) continue
+  const wanted = ['handoff/verify_part.mjs', 'handoff/next-fixture/', 'handoff/verify-README.md', 'docs/reading-lessons.md']
+  if (!wanted.some(w => rel.startsWith(w))) continue
   const dest = path.join(root, rel === 'handoff/verify-README.md' ? 'README.md' : rel)
   fs.mkdirSync(path.dirname(dest), { recursive: true })
   fs.writeFileSync(dest, execFileSync('git', ['show', 'HEAD:' + rel], { maxBuffer: 1 << 26 }))
@@ -43,7 +44,7 @@ const pkg = {
 fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
 
 // Refuse to build a broken archive: every file must exist and be non-empty.
-const required = ['package.json', 'README.md', 'handoff/verify_part.mjs', 'handoff/next-fixture/package.json', 'handoff/next-fixture/next.config.mjs', 'handoff/next-fixture/tsconfig.json', 'handoff/next-fixture/app/layout.tsx']
+const required = ['package.json', 'README.md', 'handoff/verify_part.mjs', 'handoff/next-fixture/package.json', 'handoff/next-fixture/next.config.mjs', 'handoff/next-fixture/tsconfig.json', 'handoff/next-fixture/app/layout.tsx', 'docs/reading-lessons.md']
 for (const rel of required) {
   const f = path.join(root, rel)
   if (!fs.existsSync(f) || fs.statSync(f).size === 0) throw new Error('archive is missing or has an empty ' + rel)

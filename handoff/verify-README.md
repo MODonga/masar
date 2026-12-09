@@ -25,6 +25,7 @@ which fails the build.
     node handoff/verify_part.mjs path/to/part.json --run-only --lang js
     node handoff/verify_part.mjs path/to/part.json --run-only --lang react
     node handoff/verify_part.mjs path/to/part.json --run-only --lang next
+    node handoff/verify_part.mjs path/to/part.json --lang reading   # reading lessons: quotes vs the live page
     node handoff/verify_part.mjs path/to/part.json --run-only            # every leg in the file
 
 Add `--write` once to record `expected` from the real run; then run again without it to confirm the

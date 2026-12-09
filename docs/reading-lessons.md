@@ -70,6 +70,16 @@ written from what the page actually says. Grading does not change: 20 questions 
 
 ## Verifying locally
 
+In a part file (what an author has), the part carries its own `sources`, so the reading leg reads the
+registry from the file and no extra flag is needed:
+
+```bash
+node handoff/verify_part.mjs parts/<your-name>.json --lang reading
+```
+
+Against the merged tree (what CI runs), the lessons file has no registry beside it, so it is passed
+explicitly:
+
 ```bash
 node handoff/verify_part.mjs content/lessons.json --run-only --lang reading --sources content/sources.json
 ```

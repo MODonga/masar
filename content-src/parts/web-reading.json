@@ -1,5 +1,16 @@
 {
- "sources": [],
+ "sources": [
+  {
+   "slug": "mdn-perf",
+   "name": "Web performance | MDN",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Web performance | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06"
+  }
+ ],
  "phases": [],
  "lessons": [
   {
