@@ -2030,6 +2030,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "j-gcl-desc",
+  "name": "Google engineering practices: Writing good CL descriptions (industry-practice source, not an official standard)",
+  "url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html",
+  "version": "Google eng-practices",
+  "kind": "industry-practice",
+  "pageTitle": "Writing good CL descriptions | eng-practices",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "j-gh-pages",
   "name": "GitHub Docs: What is GitHub Pages?",
   "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
@@ -5150,6 +5160,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "p-ddb-consistency",
+  "name": "Amazon DynamoDB docs: Read consistency (eventual consistency)",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+  "version": "DynamoDB docs",
+  "kind": "official-docs",
+  "pageTitle": "DynamoDB read consistency",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "p-eda",
   "name": "Azure Architecture Center: Event-Driven Architecture Style",
   "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
@@ -5158,6 +5178,16 @@
   "pageTitle": "Event-Driven Architecture Style - Azure Architecture Center | Microsoft Learn",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
+ },
+ {
+  "slug": "p-etcd-lock",
+  "name": "etcd docs: API reference: concurrency (distributed locks)",
+  "url": "https://etcd.io/docs/v3.5/dev-guide/api_concurrency_reference_v3/",
+  "version": "etcd v3.5",
+  "kind": "official-docs",
+  "pageTitle": "API reference: concurrency | etcd",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "p-evict",
@@ -7640,6 +7670,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "s-nasa-se",
+  "name": "NASA Systems Engineering Handbook (requirements engineering)",
+  "url": "https://www.nasa.gov/reference/systems-engineering-handbook/",
+  "version": "NASA SE Handbook",
+  "kind": "official-docs",
+  "pageTitle": "Systems Engineering Handbook - NASA",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "s-openapi",
   "name": "OpenAPI Specification v3.2.1",
   "url": "https://spec.openapis.org/oas/latest.html",
@@ -7688,6 +7728,16 @@
   "pageTitle": "Alerting overview | Prometheus",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
+ },
+ {
+  "slug": "s-solid",
+  "name": "Robert C. Martin: SOLID Relevance (original article, industry-practice source, not an official standard)",
+  "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html",
+  "version": "Clean Coder Blog",
+  "kind": "industry-practice",
+  "pageTitle": "Clean Coder Blog",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "sec-api4",

@@ -1615,6 +1615,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "backend/12/0/19",
+  "trackSlug": "backend",
+  "phaseOrder": 12,
+  "topic": "Eventual Consistency",
+  "sourceSlug": "p-ddb-consistency",
+  "lang": "js",
+  "explanation": "في النهاية كل النسخ بتوصل لنفس القيمة، لكن الترتيب بينهم مش مضمون في كل لحظة.\nالمثال بيطبق last-write-wins بوقت لكل كتابة، فالنسخ بتتفق على القيمة الأحدث و التباعد بيروح.",
+  "code": "const a = { v: \"x\", ts: 2 }\nconst b = { v: \"y\", ts: 5 }\nconst merge = (p, q) => (p.ts >= q.ts ? p : q)\nconst winner = merge(a, b)\nconsole.log(\"winner\", winner.v)\nconst both = [a, b]\nconsole.log(\"all agree\", both.every(x => merge(x, winner) === winner))\nconsole.log(\"loser dropped\", winner.v !== a.v)\nconst tie = merge({ v: \"p\", ts: 5 }, { v: \"q\", ts: 5 })\nconsole.log(\"tie keeps\", tie.v)",
+  "expected": "winner y\nall agree true\nloser dropped true\ntie keeps p\n",
+  "exercise": "غيّر وقت a لـ 7 و شوف الفايز.",
+  "passCheck": [
+   "الأحدث وقتا بيكسب",
+   "النسخ بتتفق على نفس القيمة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/12/0/2",
   "trackSlug": "backend",
   "phaseOrder": 12,
@@ -1780,6 +1799,63 @@
   "passCheck": [
    "unsafe مش بيطلع 20",
    "safe بيطلع الرصيد الصح"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/12/0/9",
+  "trackSlug": "backend",
+  "phaseOrder": 12,
+  "topic": "Distributed Locks",
+  "sourceSlug": "p-etcd-lock",
+  "lang": "js",
+  "explanation": "القفل الموزّع لازم يكون له مالك و مدة صلاحية، عشان لو المالك وقع القفل ما يفضلش مقفول للأبد.\nالمثال بيوضح إن محاولة تانية بتفشل و إن الإفراج مسموح للمالك بس، و ده أساس منع العمل المكرر.",
+  "code": "const lock = { owner: null, exp: 0 }\nconst now = 100\nconst acquire = (id, ttl) => {\n  if (lock.owner && lock.exp > now) return \"busy\"\n  lock.owner = id\n  lock.exp = now + ttl\n  return \"acquired\"\n}\nconst release = id => {\n  if (lock.owner !== id) return \"not owner\"\n  lock.owner = null\n  return \"released\"\n}\nconsole.log(acquire(\"w1\", 30))\nconsole.log(acquire(\"w2\", 30))\nconsole.log(release(\"w2\"))\nconsole.log(release(\"w1\"))",
+  "expected": "acquired\nbusy\nnot owner\nreleased\n",
+  "exercise": "خلي ttl = 0 و شوف هل w2 بيلاقي القفل فاضي.",
+  "passCheck": [
+   "العامل التاني بياخد busy",
+   "الإفراج من غير المالك مرفوض"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/13/0/0",
+  "trackSlug": "backend",
+  "phaseOrder": 13,
+  "topic": "Requirements Engineering",
+  "sourceSlug": "s-nasa-se",
+  "lang": "js",
+  "explanation": "المتطلب المفيد هو اللي ينفع يتفحص: له شرط واضح و نتيجة تتقاس.\nالمثال بيفرز المتطلبات الغامضة من اللي ليها معيار قبول، عشان الفجوة تبان قبل التصميم.",
+  "code": "const reqs = [\n  { id: \"R1\", text: \"user can reset password\", testable: true },\n  { id: \"R2\", text: \"system should be fast\", testable: false },\n  { id: \"R3\", text: \"order total equals sum of items\", testable: true },\n]\nconst vague = reqs.filter(r => !r.testable)\nconsole.log(\"total\", reqs.length, \"vague\", vague.length)\nconsole.log(\"vague ids\", vague.map(r => r.id).join(\",\"))\nconst ratio = reqs.filter(r => r.testable).length / reqs.length\nconsole.log(\"testable ratio\", ratio)",
+  "expected": "total 3 vague 1\nvague ids R2\ntestable ratio 0.6666666666666666\n",
+  "exercise": "أعد صياغة R2 لمعيار قابل للقياس و اطبع النسبة تاني.",
+  "passCheck": [
+   "المتطلب الغامض بيتفصل عن القابل للفحص",
+   "النسبة بتتحسب من العدد الكلي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/13/0/1",
+  "trackSlug": "backend",
+  "phaseOrder": 13,
+  "topic": "Functional & Non-functional Requirements",
+  "sourceSlug": "s-nasa-se",
+  "lang": "js",
+  "explanation": "المتطلب الوظيفي بيقول النظام بيعمل إيه، و غير الوظيفي بيقول بأي جودة: سرعة، توافر، أمان.\nالمثال بيفصل النوعين و بيحوّل هدف التوافر لميزانية توقف بالدقايق عشان يبقى قابل للقياس.",
+  "code": "const items = [\n  { id: \"F1\", type: \"functional\" },\n  { id: \"N1\", type: \"non-functional\" },\n  { id: \"F2\", type: \"functional\" },\n]\nconst count = t => items.filter(i => i.type === t).length\nconsole.log(\"functional\", count(\"functional\"))\nconsole.log(\"non-functional\", count(\"non-functional\"))\nconst budget = 0.999\nconst minutes = 30 * 24 * 60\nconsole.log(\"downtime min\", ((1 - budget) * minutes).toFixed(1))",
+  "expected": "functional 2\nnon-functional 1\ndowntime min 43.2\n",
+  "exercise": "احسب ميزانية التوقف لو الهدف 99.95%.",
+  "passCheck": [
+   "كل نوع بيتعد لوحده",
+   "ميزانية التوقف بتتحسب من النسبة"
   ],
   "estMinutes": 25,
   "status": "published",
@@ -2052,6 +2128,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "backend/13/0/8",
+  "trackSlug": "backend",
+  "phaseOrder": 13,
+  "topic": "SOLID",
+  "sourceSlug": "s-solid",
+  "lang": "js",
+  "explanation": "مبدأ استبدال لیسکوف بيقول إن أي نوع مشتق لازم يشتغل مكان الأب من غير مفاجآت.\nالمثال بيوضح صنف بيرمي خطأ في مكان متوقع منه يشتغل، و بديل بيفصل السلوك في واجهة تانية.",
+  "code": "class Bird { fly() { return \"flying\" } }\nclass Penguin extends Bird {\n  fly() { throw new Error(\"cannot fly\") }\n}\nconst tryFly = b => {\n  try { return b.fly() } catch (e) { return \"error: \" + e.message }\n}\nconsole.log(\"bird\", tryFly(new Bird()))\nconsole.log(\"penguin\", tryFly(new Penguin()))\nconst shapes = [{ area: () => 4 }, { area: () => 9 }]\nconsole.log(\"areas\", shapes.map(s => s.area()).join(\",\"))",
+  "expected": "bird flying\npenguin error: cannot fly\nareas 4,9\n",
+  "exercise": "اعمل واجهة Flyer منفصلة و خلي Penguin ما يورثهاش.",
+  "passCheck": [
+   "الابن اللي بيكسر العقد بيطلع خطأ",
+   "الواجهة العامة بتشتغل مع أي شكل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/13/0/9",
   "trackSlug": "backend",
   "phaseOrder": 13,
@@ -2242,6 +2337,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "backend/14/0/8",
+  "trackSlug": "backend",
+  "phaseOrder": 14,
+  "topic": "Professional Communication",
+  "sourceSlug": "j-gcl-desc",
+  "lang": "js",
+  "explanation": "وصف التغيير الجيد بيقول ايه اللي اتغير في سطر قصير، و ليه في التفاصيل.\nGoogle engineering practices بتطلب السؤالين دول قبل أي تفاصيل تقنية عشان المراجع يفهم التغيير بسرعة.",
+  "code": "const subject = \"add idempotency key to checkout\"\nconst body = \"checkout retries created duplicate charges\"\nconst words = subject.split(\" \").length\nconsole.log(\"subject words\", words)\nconsole.log(\"states what\", subject.includes(\"idempotency\"))\nconsole.log(\"states why\", body.length > 0)\nconsole.log(\"ok\", words <= 8 && body.length > 0)",
+  "expected": "subject words 5\nstates what true\nstates why true\nok true\n",
+  "exercise": "اكتب وصف لتغيير حقيقي عندك و شوف عدد كلمات العنوان.",
+  "passCheck": [
+   "العنوان القصير بيتعد كلماته",
+   "وجود السبب بيتفحص من الوصف"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/14/0/9",
   "trackSlug": "backend",
   "phaseOrder": 14,
@@ -2331,6 +2445,25 @@
   "passCheck": [
    "كل عملية لازم يكون لها ردود",
    "الأكواد المتكررة بتتجمع مرة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/14/1/5",
+  "trackSlug": "backend",
+  "phaseOrder": 14,
+  "topic": "Tests",
+  "sourceSlug": "t-node-test",
+  "lang": "bash",
+  "explanation": "وجود اختبارات في المشروع معناه إن السلوك محمي من التغيير المفاجئ.\nالمثال بيشغّل مجموعة اختبارات حقيقية و بيطبع عدّاد الناجح و الفاشل زي ما أي مراجع هيشوفه.",
+  "code": "cat > calc.mjs <<\"JS\"\nexport const add = (a, b) => a + b\nexport const div = (a, b) => {\n  if (b === 0) throw new Error(\"zero\")\n  return a / b\n}\nJS\ncat > calc.test.mjs <<\"JS\"\nimport test from \"node:test\"\nimport assert from \"node:assert\"\nimport { add, div } from \"./calc.mjs\"\ntest(\"add\", () => assert.equal(add(2, 3), 5))\ntest(\"div by zero throws\", () => {\n  assert.throws(() => div(1, 0))\n})\nJS\nnode --test 2>&1 | grep -E \"^# (pass|fail)\"",
+  "expected": "# pass 2\n# fail 0\n",
+  "exercise": "ضيف اختبار للقسمة العادية و شوف العدّاد.",
+  "passCheck": [
+   "الاختبارات بتغطي الحالة العادية و الخطأ",
+   "العدّاد بيطلع في الآخر"
   ],
   "estMinutes": 25,
   "status": "published",

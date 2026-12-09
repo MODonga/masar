@@ -2618,10 +2618,10 @@
   "options": [
    "لأنه بيأثر على سرعة الـ DNS",
    "لأنه بيحدد حجم الـ logs",
-   "لأنه بيمنع الـ SSL",
-   "لأن الطلب بيتوجه لـ location واحد بس و الترتيب بيحدد أنهي واحد"
+   "لأن الطلب بيتوجه لـ location واحد بس و الترتيب بيحدد أنهي واحد",
+   "لأنه بيمنع الـ SSL"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "قاعدة المطابقة بتحدد السلوك."
  },
  {
@@ -2631,12 +2631,12 @@
   "kind": "concept",
   "prompt": "إيه وظيفة proxy_pass؟",
   "options": [
-   "بيسجل الطلب",
    "بيمرر الطلب لخدمة تانية و يرجّع ردها",
+   "بيسجل الطلب",
    "بيشفّر الاتصال",
    "بيحفظ الملفات"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "Nginx كـ reverse proxy."
  },
  {
@@ -2646,12 +2646,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "/api/health -> /api/health\n/api/orders -> /api/\n/img/logo.png -> /",
    "/api/health -> /api/\n/api/orders -> /api/\n/img/logo.png -> /",
    "/api/health -> /api/health\n/api/orders -> /\n/img/logo.png -> /",
-   "/img/logo.png -> /\n/api/orders -> /api/\n/api/health -> /api/health"
+   "/img/logo.png -> /\n/api/orders -> /api/\n/api/health -> /api/health",
+   "/api/health -> /api/health\n/api/orders -> /api/\n/img/logo.png -> /"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2661,12 +2661,12 @@
   "kind": "concept",
   "prompt": "ليه بنجهز النسخة الجديدة قبل تحويل الترافيك؟",
   "options": [
-   "عشان ما يوصلش طلب لنسخة لسه بتقلع",
    "عشان توفير الذاكرة",
    "عشان الـ DNS يتحدث",
-   "عشان الـ SSL يتجدد"
+   "عشان الـ SSL يتجدد",
+   "عشان ما يوصلش طلب لنسخة لسه بتقلع"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "الجاهزية شرط قبل التحويل."
  },
  {
@@ -2677,11 +2677,11 @@
   "prompt": "إيه معنى drain للاتصالات الجارية؟",
   "options": [
    "بنقفل الاتصالات فورا",
-   "بنحذف الحاوية",
    "بنمنع طلبات جديدة و نسيب اللي شغال يخلص",
+   "بنحذف الحاوية",
    "بنغير الـ port"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "قطع مفاجئ = أخطاء للمستخدم."
  },
  {
@@ -2691,12 +2691,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "before {\"blue\":3,\"green\":0}\ndrained in-flight 0\nactive green\ngreen up 3",
    "before {\"blue\":3,\"green\":0}\ndrained in-flight 3\nactive green\ngreen up 3",
+   "before {\"blue\":3,\"green\":0}\ndrained in-flight 0\nactive green\ngreen up 3",
    "before {\"blue\":3,\"green\":0}\ndrained in-flight 3\nactive blue\ngreen up 3",
    "green up 3\nactive green\ndrained in-flight 3\nbefore {\"blue\":3,\"green\":0}"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2706,12 +2706,12 @@
   "kind": "concept",
   "prompt": "ليه بنسيب جزء من الذاكرة محجوز؟",
   "options": [
-   "لأن نظام التشغيل و الـ DB و الـ cache محتاجين ذاكرة برضه",
    "لأن PHP-FPM بياخد نص الذاكرة",
    "لأن الذاكرة الزيادة بتضيع",
-   "لأن الـ swap بيشتغل"
+   "لأن الـ swap بيشتغل",
+   "لأن نظام التشغيل و الـ DB و الـ cache محتاجين ذاكرة برضه"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "تجنب ضغط الذاكرة على المضيف."
  },
  {
@@ -2722,11 +2722,11 @@
   "prompt": "إيه اللي بيحصل لو max_children أكبر من اللازم؟",
   "options": [
    "الطلبات بتبقى أسرع دايما",
-   "الـ pool بيقفل",
    "العمليات بتاكل ذاكرة أكتر و ممكن المضيف يبدأ swap",
+   "الـ pool بيقفل",
    "الـ logs بتكبر"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "الذاكرة مش مجانية."
  },
  {
@@ -2736,12 +2736,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "pm.max_children 38\nneeded workers 5\nqueue risk true\nheadroom 33",
    "pm.max_children 38\nneeded workers 5\nqueue risk false\nheadroom 33",
+   "pm.max_children 38\nneeded workers 5\nqueue risk true\nheadroom 33",
    "pm.max_children 51\nneeded workers 5\nqueue risk false\nheadroom 46",
    "headroom 33\nqueue risk false\nneeded workers 5\npm.max_children 38"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2751,12 +2751,12 @@
   "kind": "concept",
   "prompt": "ليه work_mem بيتحسب لكل عملية مش لكل استعلام؟",
   "options": [
-   "لأنه بيتحسب مرة واحدة للسيرفر",
    "لأن الاستعلام الواحد ممكن يشغّل أكتر من عملية ترتيب",
+   "لأنه بيتحسب مرة واحدة للسيرفر",
    "لأنه بيخص الاتصال الواحد بس",
    "لأنه بيتحسب من الـ disk"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "الضرب في عدد العمليات المتزامنة."
  },
  {
@@ -2768,10 +2768,10 @@
   "options": [
    "الاستعلامات بتبقى أسرع دايما",
    "الـ WAL بيتوقف",
-   "الـ indexes بتتمسح",
-   "كل اتصال بياخد ذاكرة فالسيرفر ممكن يبدأ swap"
+   "كل اتصال بياخد ذاكرة فالسيرفر ممكن يبدأ swap",
+   "الـ indexes بتتمسح"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الذاكرة محدودة."
  },
  {
@@ -2782,11 +2782,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "shared_buffers MB 1024\neffective_cache_size MB 2048\nwork_mem worst case MB 400\nfits in ram false",
-   "shared_buffers MB 2048\neffective_cache_size MB 2048\nwork_mem worst case MB 400\nfits in ram true",
    "shared_buffers MB 1024\neffective_cache_size MB 2048\nwork_mem worst case MB 400\nfits in ram true",
+   "shared_buffers MB 2048\neffective_cache_size MB 2048\nwork_mem worst case MB 400\nfits in ram true",
    "fits in ram true\nwork_mem worst case MB 400\neffective_cache_size MB 2048\nshared_buffers MB 1024"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2797,11 +2797,11 @@
   "prompt": "إيه الفرق بين allkeys-lru و volatile-lru؟",
   "options": [
    "التانية أسرع",
-   "الأولى بتحفظ المفاتيح",
    "التانية بتشيل من المفاتيح اللي ليها TTL بس",
+   "الأولى بتحفظ المفاتيح",
    "مفيش فرق"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "نطاق المرشحين للإخلاء مختلف."
  },
  {
@@ -2811,12 +2811,12 @@
   "kind": "concept",
   "prompt": "إيه خطر إن Redis يبقى cache و queue في نفس الوقت؟",
   "options": [
-   "ضغط الذاكرة ممكن يشيل مفاتيح الشغل مش الكاش بس",
    "الـ Redis مش بيدعم الاتنين",
    "الـ TTL بيبوظ",
-   "الـ replication بتتوقف"
+   "الـ replication بتتوقف",
+   "ضغط الذاكرة ممكن يشيل مفاتيح الشغل مش الكاش بس"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "الإخلاء بيأثر على أي مفتاح في النطاق."
  },
  {
@@ -2828,10 +2828,10 @@
   "options": [
    "a,b,c\nb,c,d\nevicted b true",
    "a,b,c\nc,a,d\nevicted b false",
-   "evicted b true\nc,a,d\na,b,c",
-   "a,b,c\nc,a,d\nevicted b true"
+   "a,b,c\nc,a,d\nevicted b true",
+   "evicted b true\nc,a,d\na,b,c"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2843,10 +2843,10 @@
   "options": [
    "لأنه أسرع",
    "لأنه بيشفّر أقوى",
-   "لأنه بيشتغل مع IPv4 بس",
-   "لأن المتصفحات بتتحقق من SAN و بتتجاهل CN في الشهادات الحديثة"
+   "لأن المتصفحات بتتحقق من SAN و بتتجاهل CN في الشهادات الحديثة",
+   "لأنه بيشتغل مع IPv4 بس"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "معيار التحقق الحالي."
  },
  {
@@ -2856,12 +2856,12 @@
   "kind": "concept",
   "prompt": "ليه شهادات Let's Encrypt قصيرة المدة؟",
   "options": [
-   "لأنها أرخص",
    "لأن التجديد الآلي بيقلل خطر مفتاح مسرّب يفضل صالح",
+   "لأنها أرخص",
    "لأن الـ DNS بيغيّر كل شهر",
    "لأن المتصفحات بترفض الطويلة"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "مدة أقل = نافذة خطر أقل."
  },
  {
@@ -2871,12 +2871,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "subject=CN=api.example.com\n    DNS:api.example.com, DNS:www.api.example.com\n1",
    "subject=CN=api.example.com\nDNS:api.example.com, DNS:www.api.example.com\n1",
    "subject=CN=api.example.com\nDNS:www.api.example.com\n1",
-   "subject=CN=api.example.com\nDNS:api.example.com, DNS:www.api.example.com\n2"
+   "subject=CN=api.example.com\nDNS:api.example.com, DNS:www.api.example.com\n2",
+   "subject=CN=api.example.com\n    DNS:api.example.com, DNS:www.api.example.com\n1"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2886,12 +2886,12 @@
   "kind": "concept",
   "prompt": "إيه وظيفة TTL؟",
   "options": [
-   "بيحدد مدة الاحتفاظ بالرد في الكاش قبل ما يتسأل تاني",
    "بيحدد عمر النطاق",
    "بيحدد عدد الاستعلامات",
-   "بيحدد نوع السجل"
+   "بيحدد نوع السجل",
+   "بيحدد مدة الاحتفاظ بالرد في الكاش قبل ما يتسأل تاني"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "مدة صلاحية الكاش."
  },
  {
@@ -2902,11 +2902,11 @@
   "prompt": "ليه CNAME على الجذر مش مسموح؟",
   "options": [
    "لأنه أبطأ",
-   "لأن الـ TTL بيبقى صفر",
    "لأن الجذر لازم يحتوي سجلات SOA و NS معاه",
+   "لأن الـ TTL بيبقى صفر",
    "لأن المتصفحات بترفضه"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "قواعد المنطقة بتمنع الخلط."
  },
  {
@@ -2916,12 +2916,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "www 10.0.0.5\napi 10.0.0.9\nttl 3600",
    "www 10.0.0.5\napi 10.0.0.5\nttl 3600",
+   "www 10.0.0.5\napi 10.0.0.9\nttl 3600",
    "www NXDOMAIN\napi 10.0.0.5\nttl 3600",
    "ttl 3600\napi 10.0.0.5\nwww 10.0.0.5"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2931,12 +2931,12 @@
   "kind": "concept",
   "prompt": "ليه بنحط الإعدادات في env variables؟",
   "options": [
-   "عشان أسرع",
    "عشان نفس الكود يشتغل في dev و production من غير تعديل",
+   "عشان أسرع",
    "عشان نشفّر الكود",
    "عشان نمنع الـ logs"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "نفس الـ image بإعدادات مختلفة."
  },
  {
@@ -2948,10 +2948,10 @@
   "options": [
    "إن الـ compose بيبطأ",
    "إن الـ container مش بيقوم",
-   "إن الـ port بيتغير",
-   "إن السر بيتسرب مع الـ repository"
+   "إن السر بيتسرب مع الـ repository",
+   "إن الـ port بيتغير"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الأسرار برّه الـ repo."
  },
  {
@@ -2962,11 +2962,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "env=production port=8080\nenv=production port=8080",
-   "env=development port=3000\nenv=development port=3000",
    "env=development port=3000\nenv=production port=8080",
+   "env=development port=3000\nenv=development port=3000",
    "env=production port=8080\nenv=development port=3000"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -2977,11 +2977,11 @@
   "prompt": "ليه بنكتب الـ logs بصيغة JSON؟",
   "options": [
    "لأنها أصغر في الحجم",
-   "لأنها بتتشفر",
    "عشان الأدوات تقراها و تفلترها بدون تعبيرات هشة",
+   "لأنها بتتشفر",
    "لأن الـ Docker بيطلب كده"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "تحليل آلي موثوق."
  },
  {
@@ -2991,12 +2991,12 @@
   "kind": "concept",
   "prompt": "إيه اللي لازم ما يتكتبش في الـ logs؟",
   "options": [
-   "كلمات السر و التوكنات و بيانات شخصية حساسة",
    "أسماء الدوال",
    "أكواد الأخطاء",
-   "أوقات الطلبات"
+   "أوقات الطلبات",
+   "كلمات السر و التوكنات و بيانات شخصية حساسة"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "الـ logs بتتوزع و تتخزن."
  },
  {
@@ -3008,10 +3008,10 @@
   "options": [
    "== by level\n      2 \"level\":\"error\"\n      2 \"level\":\"info\"\n== top error\n      1 db timeout",
    "== by level\n      4 \"level\":\"error\"\n== top error\n      2 db timeout",
-   "      2 db timeout\n== top error\n      2 \"level\":\"info\"\n      2 \"level\":\"error\"\n== by level",
-   "== by level\n      2 \"level\":\"error\"\n      2 \"level\":\"info\"\n== top error\n      2 db timeout"
+   "== by level\n      2 \"level\":\"error\"\n      2 \"level\":\"info\"\n== top error\n      2 db timeout",
+   "      2 db timeout\n== top error\n      2 \"level\":\"info\"\n      2 \"level\":\"error\"\n== by level"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3023,10 +3023,10 @@
   "options": [
    "عشان يبقى أصغر",
    "عشان يتشفّر",
-   "عشان يتحمّل أسرع",
-   "عشان نعرف إن الملف سليم و ما اتغيّرش أثناء النقل أو التخزين"
+   "عشان نعرف إن الملف سليم و ما اتغيّرش أثناء النقل أو التخزين",
+   "عشان يتحمّل أسرع"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "كشف التلف."
  },
  {
@@ -3036,12 +3036,12 @@
   "kind": "concept",
   "prompt": "إيه اللي بيميز النسخة المفيدة؟",
   "options": [
-   "إنها على قرص تاني",
    "إنها اتجرّب استرجاعها و اتحقق من محتواها",
+   "إنها على قرص تاني",
    "إنها مضغوطة",
    "إنها يومية"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "النسخة اللي ما اتجربتش مش مضمونة."
  },
  {
@@ -3051,12 +3051,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "restore matches\nbackup.tgz: OK\nfiles backed up 2",
    "restore matches\nbackup.tgz: FAILED\nfiles backed up 2",
    "restore matches\nbackup.tgz: OK\nfiles backed up 1",
-   "files backed up 2\nbackup.tgz: OK\nrestore matches"
+   "files backed up 2\nbackup.tgz: OK\nrestore matches",
+   "restore matches\nbackup.tgz: OK\nfiles backed up 2"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3066,12 +3066,12 @@
   "kind": "concept",
   "prompt": "إيه اللي بيحدد إن job يشتغل بعد التاني؟",
   "options": [
-   "ترتيب الملف",
    "حقل needs",
+   "ترتيب الملف",
    "اسم الـ job",
    "الـ runner"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "needs هي الاعتمادية."
  },
  {
@@ -3083,10 +3083,10 @@
   "options": [
    "عشان يشتغل أسرع",
    "عشان الـ runner بيطلب كده",
-   "عشان يتجنب الـ cache",
-   "عشان النية تبقى واضحة لو الترتيب اتغير بعدين"
+   "عشان النية تبقى واضحة لو الترتيب اتغير بعدين",
+   "عشان يتجنب الـ cache"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الاعتماد الصريح أوضح."
  },
  {
@@ -3097,11 +3097,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "lint -> test -> deploy -> build\njobs 4\ndeploy needs build,test",
-   "lint -> test -> build -> deploy\njobs 3\ndeploy needs build,test",
    "lint -> test -> build -> deploy\njobs 4\ndeploy needs build,test",
+   "lint -> test -> build -> deploy\njobs 3\ndeploy needs build,test",
    "deploy needs build,test\njobs 4\nlint -> test -> build -> deploy"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3112,11 +3112,11 @@
   "prompt": "ليه الـ CI بيقرا كود الخروج مش نص التقرير؟",
   "options": [
    "لأن النص مش متاح",
-   "لأن الـ tests بتبعت تقرير للـ git",
    "لأن كود الخروج معيار واضح لكل الأدوات",
+   "لأن الـ tests بتبعت تقرير للـ git",
    "لأنه أسرع"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "النجاح و الفشل بيتحددوا بالكود."
  },
  {
@@ -3126,12 +3126,12 @@
   "kind": "concept",
   "prompt": "إيه اللي بيخلي الاختبارات في CI مفيدة؟",
   "options": [
-   "إنها بتشتغل على كل تغيير فتمسك الكسر بدري",
    "إنها بتشتغل مرة في الشهر",
    "إنها بتقرا الكود بس",
-   "إنها بتشتغل على الإنتاج"
+   "إنها بتشتغل على الإنتاج",
+   "إنها بتشتغل على كل تغيير فتمسك الكسر بدري"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "التحقق المستمر."
  },
  {
@@ -3143,10 +3143,10 @@
   "options": [
    "# pass 1\n# fail 1\nexit 1",
    "# pass 2\n# fail 0\nexit 1",
-   "exit 0\n# fail 0\n# pass 2",
-   "# pass 2\n# fail 0\nexit 0"
+   "# pass 2\n# fail 0\nexit 0",
+   "exit 0\n# fail 0\n# pass 2"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3158,10 +3158,10 @@
   "options": [
    "عشان الـ runner مش بيدعم التكملة",
    "عشان الـ logs بتكبر",
-   "عشان الـ tests بتتخطى",
-   "عشان ما نضيعش وقت في مراحل على كود بايظ"
+   "عشان ما نضيعش وقت في مراحل على كود بايظ",
+   "عشان الـ tests بتتخطى"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الفشل بدري أرخص."
  },
  {
@@ -3171,12 +3171,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة فحص الصياغة قبل الاختبارات؟",
   "options": [
-   "بيزود التغطية",
    "بيمسك أخطاء سريعة و رخيصة قبل تشغيل أي حاجة",
+   "بيزود التغطية",
    "بيشغّل الـ tests",
    "بيولّد المخرجات"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ترتيب المراحل من الأرخص للأغلى."
  },
  {
@@ -3186,12 +3186,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "pass a.js\nfail b.js\npipeline status 1",
    "pass a.js\npass b.js\npipeline status 0",
    "pass a.js\nfail b.js\npipeline status 0",
-   "pipeline status 1\nfail b.js\npass a.js"
+   "pipeline status 1\nfail b.js\npass a.js",
+   "pass a.js\nfail b.js\npipeline status 1"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3201,12 +3201,12 @@
   "kind": "concept",
   "prompt": "ليه بنعمل فحص سريع بعد النشر؟",
   "options": [
-   "لأن البوابات قبل النشر مش بتشوف النظام الحقيقي",
    "عشان نكرر الاختبارات",
    "عشان نطمّن المستخدم",
-   "عشان الـ logs تتحفظ"
+   "عشان الـ logs تتحفظ",
+   "لأن البوابات قبل النشر مش بتشوف النظام الحقيقي"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "التحقق في البيئة الحقيقية."
  },
  {
@@ -3217,11 +3217,11 @@
   "prompt": "إيه اللي لازم يكون جاهز قبل ما تفكر في الرجوع؟",
   "options": [
    "شهادة SSL جديدة",
-   "زيادة عدد النسخ",
    "خطة رجوع مجرّبة و نسخة من الحالة السابقة",
+   "زيادة عدد النسخ",
    "تحديث الـ DNS"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "الرجوع بلا خطة بيكسر أكتر."
  },
  {
@@ -3231,12 +3231,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "gate tests pass\ngate migrate pass\ngate smoke fail\nstopped at smoke\nneeds rollback false",
    "gate tests pass\ngate migrate pass\ngate smoke fail\nstopped at smoke\nneeds rollback true",
+   "gate tests pass\ngate migrate pass\ngate smoke fail\nstopped at smoke\nneeds rollback false",
    "gate tests pass\ngate migrate fail\nstopped at migrate\nneeds rollback true",
    "needs rollback true\nstopped at smoke\ngate smoke fail\ngate migrate pass\ngate tests pass"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3246,12 +3246,12 @@
   "kind": "concept",
   "prompt": "ليه الرجوع أسرع من إعادة النشر؟",
   "options": [
-   "لأن الملفات بتتحمل أسرع",
    "لأن الملفات موجودة و التغيير بس في المؤشر",
+   "لأن الملفات بتتحمل أسرع",
    "لأن الـ DB بترجع",
    "لأن الـ DNS بيتحدث"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "مفيش بناء جديد."
  },
  {
@@ -3263,10 +3263,10 @@
   "options": [
    "حجم الملفات",
    "عدد المستخدمين",
-   "نوع الـ OS",
-   "migration غيّرت شكل الداتا و الكود القديم مش فاهمها"
+   "migration غيّرت شكل الداتا و الكود القديم مش فاهمها",
+   "نوع الـ OS"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "توافق الكود مع الداتا."
  },
  {
@@ -3277,11 +3277,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "serving v1\nserving v2\nafter rollback v2\nv1 v2",
-   "serving v1\nserving v1\nafter rollback v1\nv1 v2",
    "serving v1\nserving v2\nafter rollback v1\nv1 v2",
+   "serving v1\nserving v1\nafter rollback v1\nv1 v2",
    "v1 v2\nafter rollback v1\nserving v2\nserving v1"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3292,11 +3292,11 @@
   "prompt": "ليه ممنوع نفس أسرار الإنتاج في التطوير؟",
   "options": [
    "لأنها بتشتغل أبطأ",
-   "لأن الـ staging بيستهلك أكتر",
    "لأن أي تسريب في بيئة أضعف بيوصل بيانات الإنتاج",
+   "لأن الـ staging بيستهلك أكتر",
    "لأن الـ git بيمنعها"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "فصل الصلاحيات و البيانات."
  },
  {
@@ -3306,12 +3306,12 @@
   "kind": "concept",
   "prompt": "إيه أفضل مكان لأسرار البيئة؟",
   "options": [
-   "في مدير أسرار أو متغيرات بيئة في منصة النشر مش في المستودع",
    "في ملف داخل الـ repo",
    "في الكود",
-   "في الـ README"
+   "في الـ README",
+   "في مدير أسرار أو متغيرات بيئة في منصة النشر مش في المستودع"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "الملفات في المستودع بتتنسخ و تتسرب."
  },
  {
@@ -3323,10 +3323,10 @@
   "options": [
    "ok APP_ENV\nok DB_HOST\nok DB_PASS\nenv files: 1",
    "missing value APP_ENV\nok DB_HOST\nmissing value DB_PASS\nenv files: 1",
-   "env files: 1\nmissing value DB_PASS\nok DB_HOST\nok APP_ENV",
-   "ok APP_ENV\nok DB_HOST\nmissing value DB_PASS\nenv files: 1"
+   "ok APP_ENV\nok DB_HOST\nmissing value DB_PASS\nenv files: 1",
+   "env files: 1\nmissing value DB_PASS\nok DB_HOST\nok APP_ENV"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3338,10 +3338,10 @@
   "options": [
    "لأن الوقت مش مهم",
    "لأن العد أسرع",
-   "لأن الـ CPU بيكدب",
-   "لأن العد بيدّي نتيجة ثابتة مش متأثرة بجهاز أو حمل"
+   "لأن العد بيدّي نتيجة ثابتة مش متأثرة بجهاز أو حمل",
+   "لأن الـ CPU بيكدب"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "قياس قابل للمقارنة."
  },
  {
@@ -3351,12 +3351,12 @@
   "kind": "concept",
   "prompt": "إيه أول حاجة تدور عليها في بروفايل؟",
   "options": [
-   "أطول اسم دالة",
    "الدالة اللي بتاخد أكبر نسبة من الوقت أو النداءات",
+   "أطول اسم دالة",
    "أكتر ملف تعديلا",
    "أقدم كود"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "التحسين بيروح للمسار الأغلى."
  },
  {
@@ -3366,12 +3366,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "linear steps 1000\nconstant steps 1\nratio 1000",
    "linear steps 1000\nconstant steps 1\nratio 1001",
    "linear steps 999\nconstant steps 1\nratio 999",
-   "ratio 1000\nconstant steps 1\nlinear steps 1000"
+   "ratio 1000\nconstant steps 1\nlinear steps 1000",
+   "linear steps 1000\nconstant steps 1\nratio 1000"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3381,12 +3381,12 @@
   "kind": "concept",
   "prompt": "إيه اللي بيخلي الـ planner يستخدم الفهرس؟",
   "options": [
-   "تقدير إن قراءة أقل صفوف من الفهرس أرخص من مسح الجدول",
    "وجود الفهرس كفاية",
    "اسم العمود",
-   "حجم الـ DB"
+   "حجم الـ DB",
+   "تقدير إن قراءة أقل صفوف من الفهرس أرخص من مسح الجدول"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "القرار مبني على التكلفة المقدّرة."
  },
  {
@@ -3397,11 +3397,11 @@
   "prompt": "ليه الفهرس مش بينفع على عمود فيه قيم قليلة متكررة؟",
   "options": [
    "لأن الفهرس بيفشل",
-   "لأن الـ planner بيختاره غلط",
    "لأنه هيرجّع نسبة كبيرة من الجدول فالمسح الكامل أرخص",
+   "لأن الـ planner بيختاره غلط",
    "لأن العمود مش مفهرس"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "الانتقائية بتحدد الفايدة."
  },
  {
@@ -3411,12 +3411,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "Seq Scan on users\n  Filter: (email = 'u500@x.io'::text)\nIndex Scan using users_email_idx on users\n  Index Cond: (email = 'u500@x.io'::text)",
    "QUERY PLAN\n-------------------------------------\nSeq Scan on users\n  Filter: (email = 'u500@x.io'::text)\n\nQUERY PLAN\n-----------------------------------------\nIndex Scan using users_email_idx on users\n  Index Cond: (email = 'u500@x.io'::text)",
+   "Seq Scan on users\n  Filter: (email = 'u500@x.io'::text)\nIndex Scan using users_email_idx on users\n  Index Cond: (email = 'u500@x.io'::text)",
    "Index Scan using users_email_idx on users\n  Index Cond: (email = 'u500@x.io'::text)\nSeq Scan on users\n  Filter: (email = 'u500@x.io'::text)",
    "Seq Scan on users\n  Filter: (email = 'u500@x.io'::text)\nSeq Scan on users\n  Filter: (email = 'u500@x.io'::text)"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3426,12 +3426,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة هامش الأمان؟",
   "options": [
-   "بيقلل التكلفة",
    "بيسيب قدرة للزيادة المفاجئة و لخروج نسخة من الخدمة",
+   "بيقلل التكلفة",
    "بيزود عدد النسخ دايما",
    "بيلغي الحاجة للـ LB"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "المرونة وقت الذروة."
  },
  {
@@ -3443,10 +3443,10 @@
   "options": [
    "إنه أرخص دايما",
    "إنه مش مدعوم في السحابة",
-   "إنه بيقلل الحمل",
-   "سقف السيرفر الواحد و إن أي عطل فيه بيوقف كل حاجة"
+   "سقف السيرفر الواحد و إن أي عطل فيه بيوقف كل حاجة",
+   "إنه بيقلل الحمل"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "سقف مادي و نقطة فشل واحدة."
  },
  {
@@ -3457,11 +3457,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "instances 7\nwith bigger box 4\nsaving 4\nheadroom per instance 140",
-   "instances 5\nwith bigger box 4\nsaving 1\nheadroom per instance 140",
    "instances 7\nwith bigger box 4\nsaving 3\nheadroom per instance 140",
+   "instances 5\nwith bigger box 4\nsaving 1\nheadroom per instance 140",
    "headroom per instance 140\nsaving 3\nwith bigger box 4\ninstances 7"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3472,11 +3472,11 @@
   "prompt": "إمتى التناوب أبسط و كفاية؟",
   "options": [
    "لما الطلبات طويلة و متفاوتة",
-   "لما فيه نسخ بطيئة",
    "لما الطلبات متساوية التكلفة و النسخ متساوية القدرة",
+   "لما فيه نسخ بطيئة",
    "لما الاتصالات بتفضل مفتوحة"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "بساطة مقابل دقة التوزيع."
  },
  {
@@ -3486,12 +3486,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة health check في الموزّع؟",
   "options": [
-   "بيشيل النسخ اللي مش قادرة تخدم من التوزيع",
    "بيزيد عدد النسخ",
    "بيحفظ الـ sessions",
-   "بيشفّر الاتصال"
+   "بيشفّر الاتصال",
+   "بيشيل النسخ اللي مش قادرة تخدم من التوزيع"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "توجيه بعيد عن النسخ العاطلة."
  },
  {
@@ -3503,10 +3503,10 @@
   "options": [
    "least conn b,c,a\nround robin a,b,c,a",
    "least conn b,c,b\nround robin a,b,c,a",
-   "least conn c,b,a\nround robin a,b,c,a",
-   "least conn b,b,c\nround robin a,b,c,a"
+   "least conn b,b,c\nround robin a,b,c,a",
+   "least conn c,b,a\nround robin a,b,c,a"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3518,10 +3518,10 @@
   "options": [
    "الكتابة بتتمسح",
    "التابعة بتقع",
-   "الـ index بيتلغي",
-   "المستخدم ممكن يشوف بيانات قديمة و يفتكر إن الكتابة فشلت"
+   "المستخدم ممكن يشوف بيانات قديمة و يفتكر إن الكتابة فشلت",
+   "الـ index بيتلغي"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "تأخير المزامنة."
  },
  {
@@ -3531,12 +3531,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة النسخة التابعة؟",
   "options": [
-   "بتسرّع الكتابة",
    "توزيع القراءة و توفير نسخة جاهزة لو الأساسية وقعت",
+   "بتسرّع الكتابة",
    "بتقلل حجم البيانات",
    "بتلغي الحاجة للـ backups"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "سعة قراءة و توافر."
  },
  {
@@ -3546,12 +3546,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "replica rows 0\nafter catch up 2\nsees own write true",
    "replica rows 2\nafter catch up 2\nsees own write true",
    "replica rows 0\nafter catch up 1\nsees own write false",
-   "sees own write true\nafter catch up 2\nreplica rows 0"
+   "sees own write true\nafter catch up 2\nreplica rows 0",
+   "replica rows 0\nafter catch up 2\nsees own write true"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3561,12 +3561,12 @@
   "kind": "concept",
   "prompt": "إمتى لازم القراءة تروح للأساسية؟",
   "options": [
-   "لما المستخدم محتاج يشوف كتابته فورا",
    "لما الجدول كبير",
    "لما الاستعلام فيه join",
-   "لما الوقت ليل"
+   "لما الوقت ليل",
+   "لما المستخدم محتاج يشوف كتابته فورا"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ضمان read-your-writes."
  },
  {
@@ -3577,11 +3577,11 @@
   "prompt": "إيه فايدة التقسيم؟",
   "options": [
    "تسريع الكتابة",
-   "تقليل حجم الداتا",
    "توزيع حمل القراءة على نسخ متعددة",
+   "تقليل حجم الداتا",
    "إلغاء النسخ الاحتياطي"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "القراءة عادة أكتر من الكتابة."
  },
  {
@@ -3591,12 +3591,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "primary\nreplica\nprimary rows 1\nreplica rows 1\nstale read false",
    "primary\nreplica\nprimary rows 1\nreplica rows 0\nstale read true",
+   "primary\nreplica\nprimary rows 1\nreplica rows 1\nstale read false",
    "replica\nreplica\nprimary rows 0\nreplica rows 0\nstale read false",
    "stale read true\nreplica rows 0\nprimary rows 1\nreplica\nprimary"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3606,12 +3606,12 @@
   "kind": "concept",
   "prompt": "ليه الرسائل بتتكرر في الواقع؟",
   "options": [
-   "لأن الـ broker بيكرر دايما",
    "لأن التأكيد ممكن يضيع فالناشر يعيد الإرسال",
+   "لأن الـ broker بيكرر دايما",
    "لأن المستهلك بطيء",
    "لأن الرسائل مش متسلسلة"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ضمانات التسليم."
  },
  {
@@ -3623,10 +3623,10 @@
   "options": [
    "عدد الرسائل",
    "وقت الاستلام",
-   "اسم الطابور",
-   "معرف فريد للرسالة بيتحفظ مع نتيجة المعالجة"
+   "معرف فريد للرسالة بيتحفظ مع نتيجة المعالجة",
+   "اسم الطابور"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "التعرف على نفس الرسالة."
  },
  {
@@ -3637,11 +3637,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "handled m1,m2\ndelivered 3 processed 2",
-   "skip dup m1\nhandled m1,m2,m1\ndelivered 3 processed 3",
    "skip dup m1\nhandled m1,m2\ndelivered 3 processed 2",
+   "skip dup m1\nhandled m1,m2,m1\ndelivered 3 processed 3",
    "delivered 3 processed 2\nhandled m1,m2\nskip dup m1"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3652,11 +3652,11 @@
   "prompt": "إيه فايدة إن الرسائل بتفضل في الـ log؟",
   "options": [
    "بتوفر مساحة",
-   "بتسرّع الإضافة",
    "مستهلك جديد أو تعطل يقدر يقرا من نقطة قديمة",
+   "بتسرّع الإضافة",
    "بتمنع التكرار"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "إعادة القراءة ممكنة."
  },
  {
@@ -3666,12 +3666,12 @@
   "kind": "concept",
   "prompt": "إيه الفرق العملي عن طابور تقليدي؟",
   "options": [
-   "الطابور بيشيل الرسالة بعد الاستهلاك، الـ log بيحتفظ بيها",
    "الطابور أسرع دايما",
    "الـ log مش بيدعم الترتيب",
-   "مفيش فرق"
+   "مفيش فرق",
+   "الطابور بيشيل الرسالة بعد الاستهلاك، الـ log بيحتفظ بيها"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "نموذج التخزين و الاستهلاك."
  },
  {
@@ -3683,10 +3683,10 @@
   "options": [
    "from 0 a,b\nlog size 3\nfrom 2 c\nqafter replay a",
    "from 0 a\nlog size 3\nfrom 2 c,d\nafter replay a",
-   "after replay a\nfrom 2 c,d\nlog size 3\nfrom 0 a,b",
-   "from 0 a,b\nlog size 3\nfrom 2 c,d\nafter replay a"
+   "from 0 a,b\nlog size 3\nfrom 2 c,d\nafter replay a",
+   "after replay a\nfrom 2 c,d\nlog size 3\nfrom 0 a,b"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3698,10 +3698,10 @@
   "options": [
    "عشان يقلل حجم الرد",
    "عشان يشفّر الاتصال",
-   "عشان يمنع التكرار",
-   "عشان خدمة بطيئة ما تستهلكش موارد اللي بيناديها"
+   "عشان خدمة بطيئة ما تستهلكش موارد اللي بيناديها",
+   "عشان يمنع التكرار"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الفشل السريع أفضل من التعليق."
  },
  {
@@ -3711,12 +3711,12 @@
   "kind": "concept",
   "prompt": "إيه تكلفة تقسيم النظام لخدمات؟",
   "options": [
-   "كود أكتر في كل خدمة",
    "تعقيد الشبكة و المراقبة و التعامل مع فشل جزئي",
+   "كود أكتر في كل خدمة",
    "مفيش تكلفة",
    "بطء الداتا دايما"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "التوزيع بيضيف حدود."
  },
  {
@@ -3726,12 +3726,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "{ id: 1 }\n{ degraded: true }\npage renders true",
    "{ id: 1 }\n{ degraded: true }\npage renders false",
    "{ id: 1 }\n{ id: 1 }\npage renders true",
-   "page renders true\n{ degraded: true }\n{ id: 1 }"
+   "page renders true\n{ degraded: true }\n{ id: 1 }",
+   "{ id: 1 }\n{ degraded: true }\npage renders true"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3741,12 +3741,12 @@
   "kind": "concept",
   "prompt": "الـ producer في event-driven architecture يعرف الـ consumers؟",
   "options": [
-   "لا، هو بينشر الحدث بس",
    "أيوه، لازم يناديهم واحد واحد",
    "أيوه، عن طريق الـ database",
-   "لا، بس لازم يستنى ردهم"
+   "لا، بس لازم يستنى ردهم",
+   "لا، هو بينشر الحدث بس"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ decoupling."
  },
  {
@@ -3757,11 +3757,11 @@
   "prompt": "إيه ميزة إضافة consumer جديد؟",
   "options": [
    "لازم نعدّل كل consumer",
-   "لازم نوقف النظام",
    "من غير تعديل كود الـ producer",
+   "لازم نوقف النظام",
    "لازم نغير اسم الحدث"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "الربط ضعيف بين الأجزاء."
  },
  {
@@ -3771,12 +3771,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "stock:7 email:7\n2",
    "email:7 stock:7\n2",
+   "stock:7 email:7\n2",
    "email:7 stock:7\n1",
    "2\nemail:7 stock:7"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3786,12 +3786,12 @@
   "kind": "concept",
   "prompt": "إيه معنى إنك مش تقدر تضمن التلاتة مع بعض؟",
   "options": [
-   "لأن الشبكة بطيئة",
    "وقت الانقطاع لازم تتنازل عن الاتساق أو التوافر",
+   "لأن الشبكة بطيئة",
    "لأن الأقراص بتفشل",
    "لأن الكود مش متزامن"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "الانقطاع بيمنع التنسيق."
  },
  {
@@ -3803,10 +3803,10 @@
   "options": [
    "لما التوقف أرخص",
    "لما البيانات مؤقتة",
-   "لما مفيش نسخ",
-   "لما البيانات الغلط أخطر من التوقف زي الرصيد و الدفع"
+   "لما البيانات الغلط أخطر من التوقف زي الرصيد و الدفع",
+   "لما مفيش نسخ"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الخطأ في الداتا أغلى."
  },
  {
@@ -3817,9 +3817,54 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "CP ok\nCP data v3\nAP ok\ndiverged true",
-   "CP rejected\nCP data v1\nAP ok\ndiverged false",
    "CP rejected\nCP data v1\nAP ok\ndiverged true",
+   "CP rejected\nCP data v1\nAP ok\ndiverged false",
    "diverged true\nAP ok\nCP data v1\nCP rejected"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/12/0/19#q1",
+  "lessonKey": "backend/12/0/19",
+  "phaseKey": "backend/12",
+  "kind": "concept",
+  "prompt": "إيه خطر last-write-wins؟",
+  "options": [
+   "بيخلي الداتا كبيرة",
+   "كتابة ممكن تضيع لو ساعة الجهاز غلط أو التوقيتين متقاربين",
+   "بيمنع القراءة",
+   "بيوقف الـ replication"
+  ],
+  "correctIndex": 1,
+  "why": "الاعتماد على الساعة."
+ },
+ {
+  "id": "backend/12/0/19#q2",
+  "lessonKey": "backend/12/0/19",
+  "phaseKey": "backend/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي التباعد يروح؟",
+  "options": [
+   "إن الشبكة بتبقى أسرع",
+   "إن الـ cache بيتمسح",
+   "إن المستخدم بيعيد المحاولة",
+   "إن كل نسخة بتستقبل نفس التحديثات في النهاية و بتطبق نفس قاعدة الدمج"
+  ],
+  "correctIndex": 3,
+  "why": "تقارب مع قاعدة دمج محددة."
+ },
+ {
+  "id": "backend/12/0/19#q3",
+  "lessonKey": "backend/12/0/19",
+  "phaseKey": "backend/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "winner x\nall agree true\nloser dropped true\ntie keeps p",
+   "winner y\nall agree false\nloser dropped true\ntie keeps p",
+   "winner y\nall agree true\nloser dropped true\ntie keeps p",
+   "tie keeps p\nloser dropped true\nall agree true\nwinner y"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
@@ -3831,12 +3876,12 @@
   "kind": "concept",
   "prompt": "إيه معنى fresh في الـ HTTP caching؟",
   "options": [
-   "النسخة اتشفّرت",
    "النسخة المخزنة لسه صالحة للاستخدام من غير سؤال السيرفر",
+   "النسخة اتشفّرت",
    "النسخة اتمسحت",
    "السيرفر وقع"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "RFC 9111 بيعرّف freshness lifetime."
  },
  {
@@ -3848,10 +3893,10 @@
   "options": [
    "الـ cache بيتمسح",
    "الـ CPU بيزيد",
-   "الـ port بيتغير",
-   "المستخدم ممكن يشوف داتا قديمة"
+   "المستخدم ممكن يشوف داتا قديمة",
+   "الـ port بيتغير"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الصلاحية اتفاق بين السرعة و الحداثة."
  },
  {
@@ -3862,11 +3907,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "miss v1\nmiss v2\nmiss v3",
-   "miss v1\nhit v1\nhit v1",
    "miss v1\nhit v1\nmiss v2",
+   "miss v1\nhit v1\nhit v1",
    "miss v2\nhit v1\nmiss v1"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3878,10 +3923,10 @@
   "options": [
    "عشان يمسح الـ cache",
    "عشان يسرّع الـ database",
-   "عشان يغير الـ DNS",
-   "عشان ميبعتش طلبات لخدمة واقعة و يحميها و يحمي التطبيق"
+   "عشان ميبعتش طلبات لخدمة واقعة و يحميها و يحمي التطبيق",
+   "عشان يغير الـ DNS"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الفشل السريع أحسن من الانتظار."
  },
  {
@@ -3891,12 +3936,12 @@
   "kind": "concept",
   "prompt": "إيه اللي بيرجّع الـ fails لصفر في المثال؟",
   "options": [
-   "مرور وقت",
    "نجاح استدعاء واحد",
+   "مرور وقت",
    "فتح الـ breaker",
    "استدعاء console.log"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "النجاح بيصفّر العدّاد."
  },
  {
@@ -3906,12 +3951,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "0 failed closed\n1 failed open\n2 rejected (open) open\n3 rejected (open) open",
    "0 failed closed\n1 failed closed\n2 failed open\n3 rejected (open) open",
    "0 failed open\n1 rejected (open) open\n2 rejected (open) open\n3 rejected (open) open",
-   "3 rejected (open) open\n2 rejected (open) open\n1 failed open\n0 failed closed"
+   "3 rejected (open) open\n2 rejected (open) open\n1 failed open\n0 failed closed",
+   "0 failed closed\n1 failed open\n2 rejected (open) open\n3 rejected (open) open"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3921,12 +3966,12 @@
   "kind": "concept",
   "prompt": "إمتى الـ retry مفيد؟",
   "options": [
-   "لما الفشل مؤقت زي انقطاع شبكة لحظي",
    "لما الكود فيه bug دايم",
    "لما الباسورد غلط",
-   "لما الـ input غلط"
+   "لما الـ input غلط",
+   "لما الفشل مؤقت زي انقطاع شبكة لحظي"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "الأخطاء الدايمة مش بتتحل بالإعادة."
  },
  {
@@ -3937,11 +3982,11 @@
   "prompt": "ليه الـ backoff بيزيد الوقت؟",
   "options": [
    "عشان نخلّي الكود أطول",
-   "عشان نمسح الأخطاء",
    "عشان نديّ الخدمة وقت تتعافى و منزودش عليها الحمل",
+   "عشان نمسح الأخطاء",
    "عشان نغير الـ port"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "تخفيف الضغط على الخدمة."
  },
  {
@@ -3951,12 +3996,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "retry 1 fail 1 wait 100\nok after 3",
    "retry 1 fail 1 wait 100\nretry 2 fail 2 wait 200\nok after 3",
+   "retry 1 fail 1 wait 100\nok after 3",
    "retry 1 fail 1 wait 200\nretry 2 fail 2 wait 400\nok after 3",
    "ok after 3\nretry 2 fail 2 wait 200\nretry 1 fail 1 wait 100"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -3967,11 +4012,11 @@
   "prompt": "إيه معنى lazy expiry؟",
   "options": [
    "بيتشال فورا في نفس اللحظة",
-   "بيفضل لحد ما الذاكرة تتملى",
    "المفتاح بيتشال عند أول وصول له بعد انتهاء وقته",
+   "بيفضل لحد ما الذاكرة تتملى",
    "بيتشال عند إعادة التشغيل"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "توفير شغل على حساب دقة اللحظة."
  },
  {
@@ -3981,12 +4026,12 @@
   "kind": "concept",
   "prompt": "ليه TTL مفيد للكاش؟",
   "options": [
-   "بيمنع البيانات القديمة من إنها تفضل للأبد",
    "بيقلل حجم الكود",
    "بيزود عدد المفاتيح",
-   "بيشتغل مع الأرقام بس"
+   "بيشتغل مع الأرقام بس",
+   "بيمنع البيانات القديمة من إنها تفضل للأبد"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "صلاحية محدودة للبيانات."
  },
  {
@@ -3998,10 +4043,10 @@
   "options": [
    "a 1\nb 2\nkeys left 2\nb later null\nkeys left 1",
    "a null\nb null\nkeys left 0\nb later null\nkeys left 0",
-   "keys left 0\nb later null\nkeys left 1\nb 2\na null",
-   "a null\nb 2\nkeys left 1\nb later null\nkeys left 0"
+   "a null\nb 2\nkeys left 1\nb later null\nkeys left 0",
+   "keys left 0\nb later null\nkeys left 1\nb 2\na null"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4013,10 +4058,10 @@
   "options": [
    "زيادة عدد الاستعلامات",
    "تخزين نتائج الاستعلامات",
-   "نسخ البيانات",
-   "تقليل تكلفة فتح اتصال جديد و تحديد الحمل على القاعدة"
+   "تقليل تكلفة فتح اتصال جديد و تحديد الحمل على القاعدة",
+   "نسخ البيانات"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "إعادة استخدام + حد أقصى."
  },
  {
@@ -4026,12 +4071,12 @@
   "kind": "concept",
   "prompt": "إيه خطر pool كبير جدا؟",
   "options": [
-   "الطلبات بتفشل فورا",
    "القاعدة بتستهلك ذاكرة و معالجات أكتر لكل اتصال و الأداء بينزل",
+   "الطلبات بتفشل فورا",
    "الـ pool بيقفل",
    "الـ queries بتتشفر"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "الحد الأقصى لازم يناسب السيرفر."
  },
  {
@@ -4041,12 +4086,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "conn,conn,wait\nafter release conn waiting 1\npool size 2",
    "conn,conn,conn\nafter release conn waiting 0\npool size 2",
    "conn,conn,wait\nafter release wait waiting 1\npool size 2",
-   "pool size 2\nafter release conn waiting 1\nconn,conn,wait"
+   "pool size 2\nafter release conn waiting 1\nconn,conn,wait",
+   "conn,conn,wait\nafter release conn waiting 1\npool size 2"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4056,12 +4101,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة prefetch محدود؟",
   "options": [
-   "بيمنع worker واحد إنه ياخد كل الشغل و يسيب الباقي يستنى",
    "بيقلل عدد الرسائل",
    "بيسرّع الـ ack",
-   "بيمنع تكرار الرسائل"
+   "بيمنع تكرار الرسائل",
+   "بيمنع worker واحد إنه ياخد كل الشغل و يسيب الباقي يستنى"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "توزيع عادل و تحكم في الذاكرة."
  },
  {
@@ -4072,11 +4117,11 @@
   "prompt": "إيه معنى at-least-once delivery؟",
   "options": [
    "الرسالة بتتوصل مرة واحدة بالظبط",
-   "الرسالة ممكن تضيع",
    "الرسالة بتتوصل مرة على الأقل و ممكن تتكرر فالمعالجة لازم تبقى idempotent",
+   "الرسالة ممكن تضيع",
    "الرسالة بتتوصل بالترتيب دايما"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "التأكيد ممكن يضيع فيتكرر التسليم."
  },
  {
@@ -4086,12 +4131,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "in flight a,b\nleft 1\nafter nack a,b,c\nacked 1",
    "in flight a,b\nleft 1\nafter nack b,c\nacked 1",
+   "in flight a,b\nleft 1\nafter nack a,b,c\nacked 1",
    "in flight a,b,c\nleft 0\nafter nack b\nacked 2",
    "acked 1\nafter nack b,c\nleft 1\nin flight a,b"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4101,12 +4146,12 @@
   "kind": "concept",
   "prompt": "ليه المعالجة على دفعات أفضل من تحميل كل الصفوف؟",
   "options": [
-   "لأنها أسرع دايما",
    "لأن الذاكرة بتفضل محدودة مهما كبر حجم البيانات",
+   "لأنها أسرع دايما",
    "لأن الـ DB بترفض الاستعلام الكبير",
    "لأن الـ logs بتقل"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "استهلاك ذاكرة ثابت."
  },
  {
@@ -4118,10 +4163,10 @@
   "options": [
    "إنها تبدأ من الأول دايما",
    "إنها تشتغل بالتوازي",
-   "إنها تحفظ كل حاجة في الذاكرة",
-   "إن العملية idempotent أو ليها مفتاح تقدم"
+   "إن العملية idempotent أو ليها مفتاح تقدم",
+   "إنها تحفظ كل حاجة في الذاكرة"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "التكرار بيحصل في الواقع."
  },
  {
@@ -4132,11 +4177,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "batches 3,3,2\ntotal 8",
-   "batches 3,4\ntotal 7",
    "batches 3,3,1\ntotal 7",
+   "batches 3,4\ntotal 7",
    "total 7\nbatches 3,3,1"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4147,11 +4192,11 @@
   "prompt": "ليه بنستخدم worker_threads للحسابات التقيلة؟",
   "options": [
    "عشان الحساب يبقى أدق",
-   "عشان نتجنب استخدام Promise",
    "عشان الحساب يتنفذ على thread تانية و الـ main thread يفضل شغال",
+   "عشان نتجنب استخدام Promise",
    "عشان نقلل استهلاك الـ memory"
   ],
-  "correctIndex": 2,
+  "correctIndex": 1,
   "why": "الـ worker بيشتغل جنب الـ main thread."
  },
  {
@@ -4161,12 +4206,12 @@
   "kind": "concept",
   "prompt": "إزاي الـ worker بيرجّع النتيجة للـ main؟",
   "options": [
-   "بـ parentPort.postMessage",
    "بـ return من الملف",
    "بـ console.log بس",
-   "بـ process.exit"
+   "بـ process.exit",
+   "بـ parentPort.postMessage"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "الاتصال بين الـ threads بالرسايل."
  },
  {
@@ -4178,10 +4223,10 @@
   "options": [
    "465,210,55",
    "55,210",
-   "56,210,465",
-   "55,210,465"
+   "55,210,465",
+   "56,210,465"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4193,10 +4238,10 @@
   "options": [
    "إن الداتا بتتمسح لوحدها",
    "إن الـ query بتتأخر",
-   "إن الـ connection بتقفل",
-   "عمليتين يقروا نفس القيمة و الأخيرة تكتب فوق الأولى"
+   "عمليتين يقروا نفس القيمة و الأخيرة تكتب فوق الأولى",
+   "إن الـ connection بتقفل"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "تحديث واحد بيضيع."
  },
  {
@@ -4206,12 +4251,12 @@
   "kind": "concept",
   "prompt": "ليه الطابور حل المشكلة هنا؟",
   "options": [
-   "لأنه بيسرّع الـ sleep",
    "لأنه بيخلي كل عملية تبدأ بعد ما اللي قبلها تخلص",
+   "لأنه بيسرّع الـ sleep",
    "لأنه بيغير قيمة الرصيد",
    "لأنه بيشغّل العمليتين مع بعض"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "التنفيذ بالترتيب."
  },
  {
@@ -4221,12 +4266,147 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "unsafe 50\nsafe 20",
    "unsafe 20\nsafe 20",
    "unsafe 50\nsafe 50",
-   "safe 20\nunsafe 50"
+   "safe 20\nunsafe 50",
+   "unsafe 50\nsafe 20"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/12/0/9#q1",
+  "lessonKey": "backend/12/0/9",
+  "phaseKey": "backend/12",
+  "kind": "concept",
+  "prompt": "ليه القفل محتاج مدة صلاحية؟",
+  "options": [
+   "عشان القفل يبقى أسرع",
+   "عشان الذاكرة تتمسح",
+   "عشان الـ clock",
+   "عشان العملية اللي وقعت ما تسيبش القفل مقفول للأبد"
+  ],
+  "correctIndex": 3,
+  "why": "التعافي من فشل المالك."
+ },
+ {
+  "id": "backend/12/0/9#q2",
+  "lessonKey": "backend/12/0/9",
+  "phaseKey": "backend/12",
+  "kind": "concept",
+  "prompt": "ليه الإفراج لازم يتحقق من المالك؟",
+  "options": [
+   "عشان الـ logs تبقى واضحة",
+   "عشان عملية بطيئة ما تفرجش عن قفل أخده غيرها بعد انتهاء مدته",
+   "عشان نمنع الـ deadlock",
+   "عشان نسرّع التنفيذ"
+  ],
+  "correctIndex": 1,
+  "why": "منع إفراج غلط بعد انتهاء الصلاحية."
+ },
+ {
+  "id": "backend/12/0/9#q3",
+  "lessonKey": "backend/12/0/9",
+  "phaseKey": "backend/12",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "acquired\nbusy\nnot owner\nreleased",
+   "acquired\nacquired\nnot owner\nreleased",
+   "acquired\nbusy\nreleased\nreleased",
+   "released\nnot owner\nbusy\nacquired"
   ],
   "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/13/0/0#q1",
+  "lessonKey": "backend/13/0/0",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي المتطلب قابل للفحص؟",
+  "options": [
+   "شرط واضح و نتيجة محددة تقدر تتأكد منها",
+   "إنه مكتوب بالتفصيل",
+   "إنه جاي من العميل",
+   "إنه قصير"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص محتاج معيار."
+ },
+ {
+  "id": "backend/13/0/0#q2",
+  "lessonKey": "backend/13/0/0",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "ليه بنفصل المتطلبات الغامضة بدري؟",
+  "options": [
+   "عشان نأجلها للعميل",
+   "عشان نكتبها في الوثائق",
+   "لأن الغامض بيتحوّل لتخمين في التصميم و تكلفة بعدين",
+   "عشان نحذفها"
+  ],
+  "correctIndex": 2,
+  "why": "الغموض بيتحوّل دين تقني."
+ },
+ {
+  "id": "backend/13/0/0#q3",
+  "lessonKey": "backend/13/0/0",
+  "phaseKey": "backend/13",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "total 3 vague 2\nvague ids R2,R3\ntestable ratio 0.3333333333333333",
+   "total 3 vague 1\nvague ids R2\ntestable ratio 0.6666666666666666",
+   "total 3 vague 1\nvague ids R1\ntestable ratio 0.6666666666666666",
+   "testable ratio 0.6666666666666666\nvague ids R2\ntotal 3 vague 1"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/13/0/1#q1",
+  "lessonKey": "backend/13/0/1",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "ليه المتطلب غير الوظيفي لازم يبقى رقم؟",
+  "options": [
+   "لأنه أسهل في الكتابة",
+   "لأن الرقم هو اللي بيتقاس و يتحاسب عليه",
+   "لأن العميل بيحبه",
+   "لأنه بيقلل التكلفة"
+  ],
+  "correctIndex": 1,
+  "why": "القياس محتاج قيمة."
+ },
+ {
+  "id": "backend/13/0/1#q2",
+  "lessonKey": "backend/13/0/1",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه أثر هدف توافر عالي جدا؟",
+  "options": [
+   "كود أقل",
+   "بيانات أقل",
+   "مفيش أثر",
+   "تكلفة و تعقيد أكبر في التصميم و التشغيل"
+  ],
+  "correctIndex": 3,
+  "why": "كل تسعة بتضيف تكلفة."
+ },
+ {
+  "id": "backend/13/0/1#q3",
+  "lessonKey": "backend/13/0/1",
+  "phaseKey": "backend/13",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "functional 2\nnon-functional 1\ndowntime min 4.3",
+   "functional 1\nnon-functional 2\ndowntime min 43.2",
+   "functional 2\nnon-functional 1\ndowntime min 43.2",
+   "downtime min 43.2\nnon-functional 1\nfunctional 2"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4237,11 +4417,11 @@
   "prompt": "إيه وظيفة جذر الـ aggregate؟",
   "options": [
    "إنه يخزن البيانات",
+   "إنه البوابة الوحيدة للتعديل عشان القواعد تتنفذ",
    "إنه يعمل الاستعلامات",
-   "إنه يفتح الاتصال",
-   "إنه البوابة الوحيدة للتعديل عشان القواعد تتنفذ"
+   "إنه يفتح الاتصال"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "حماية الثوابت."
  },
  {
@@ -4252,11 +4432,11 @@
   "prompt": "ليه القاعدة جوه الصنف مش في الـ controller؟",
   "options": [
    "عشان الكود يبقى أقصر",
-   "عشان تتنفذ مهما كان مصدر التعديل",
    "عشان الـ controller مش بيعرف",
-   "عشان الأداء"
+   "عشان الأداء",
+   "عشان تتنفذ مهما كان مصدر التعديل"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "قواعد العمل مكانها الموديل."
  },
  {
@@ -4266,12 +4446,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "rejected limit exceeded\nitems 2 total 90",
    "rejected limit exceeded\nitems 1 total 60",
    "items 3 total 140",
+   "rejected limit exceeded\nitems 2 total 90",
    "items 2 total 90\nrejected limit exceeded"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4282,11 +4462,11 @@
   "prompt": "إيه التكلفة الخفية للميكروسيرفس؟",
   "options": [
    "حجم الكود",
-   "تعقيد الشبكة و المراقبة و النشر و التعامل مع فشل جزئي",
    "عدد الملفات",
+   "تعقيد الشبكة و المراقبة و النشر و التعامل مع فشل جزئي",
    "طول الأسماء"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "كل خدمة نظام كامل."
  },
  {
@@ -4296,12 +4476,12 @@
   "kind": "concept",
   "prompt": "إمتى الميكروسيرفس تبقى مبررة؟",
   "options": [
+   "لما فرق كتير محتاجة نشر مستقل و حدود ملكية واضحة",
    "لما الكود يبقى كبير",
    "لما الفريق صغير",
-   "لما نستخدم Docker",
-   "لما فرق كتير محتاجة نشر مستقل و حدود ملكية واضحة"
+   "لما نستخدم Docker"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "السبب تنظيمي و تشغيلي."
  },
  {
@@ -4313,10 +4493,10 @@
   "options": [
    "monolith 0.33 | services 1.33\nbest per cost monolith\nteams served 1",
    "monolith 3.00 | services 1.33\nbest per cost monolith\nteams served 1",
-   "monolith 0.33 | services 1.33\nbest per cost services\nteams served 4",
-   "teams served 4\nbest per cost services\nmonolith 0.33 | services 1.33"
+   "teams served 4\nbest per cost services\nmonolith 0.33 | services 1.33",
+   "monolith 0.33 | services 1.33\nbest per cost services\nteams served 4"
   ],
-  "correctIndex": 2,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4328,10 +4508,10 @@
   "options": [
    "لأنها بطيئة",
    "لأنها بتقيس بالثانية",
-   "لأن الساعات بتنجرف و بتتظبط فبينها فرق",
-   "لأنها مش موجودة في السيرفرات"
+   "لأنها مش موجودة في السيرفرات",
+   "لأن الساعات بتنجرف و بتتظبط فبينها فرق"
   ],
-  "correctIndex": 2,
+  "correctIndex": 3,
   "why": "انحراف الساعة بيقلب الترتيب."
  },
  {
@@ -4341,12 +4521,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة العداد المنطقي؟",
   "options": [
-   "بيرتب الأحداث حسب التتابع مش حسب الوقت",
    "بيصحح الساعة",
+   "بيرتب الأحداث حسب التتابع مش حسب الوقت",
    "بيقلل عدد الرسائل",
    "بيشفّر البيانات"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "الترتيب السببي."
  },
  {
@@ -4356,12 +4536,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
+   "wall clock winner x\nlogical winner y\nsame answer false",
    "wall clock winner y\nlogical winner y\nsame answer true",
    "wall clock winner x\nlogical winner x\nsame answer true",
-   "same answer false\nlogical winner y\nwall clock winner x",
-   "wall clock winner x\nlogical winner y\nsame answer false"
+   "same answer false\nlogical winner y\nwall clock winner x"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4371,12 +4551,12 @@
   "kind": "concept",
   "prompt": "ليه السقف بيقف عند الجزء المتسلسل؟",
   "options": [
+   "لأن الجزء ده مش بيتوزع فبياخد نفس الوقت مهما زاد العمال",
    "لأن العمال بيقفوا",
    "لأن الشبكة بطيئة",
-   "لأن الذاكرة قليلة",
-   "لأن الجزء ده مش بيتوزع فبياخد نفس الوقت مهما زاد العمال"
+   "لأن الذاكرة قليلة"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "قانون أمدهل."
  },
  {
@@ -4387,11 +4567,11 @@
   "prompt": "إيه أول حاجة تحاول تعملها قبل زيادة النسخ؟",
   "options": [
    "زيادة الـ RAM",
-   "تقليل الجزء المتسلسل أو الغاءه",
    "تغيير الـ DB",
+   "تقليل الجزء المتسلسل أو الغاءه",
    "إضافة cache"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "إزالة عنق الزجاجة."
  },
  {
@@ -4401,12 +4581,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "workers 1 time 100.0 speedup 1.00\nworkers 2 time 60.0 speedup 1.67\nworkers 4 time 40.0 speedup 2.50\nworkers 8 time 30.0 speedup 3.33",
    "workers 1 time 100.0 speedup 1.00\nworkers 2 time 50.0 speedup 2.00\nworkers 4 time 25.0 speedup 4.00\nworkers 8 time 12.5 speedup 8.00",
+   "workers 1 time 100.0 speedup 1.00\nworkers 2 time 60.0 speedup 1.67\nworkers 4 time 40.0 speedup 2.50\nworkers 8 time 30.0 speedup 3.33",
    "workers 1 time 100.0 speedup 1.00\nworkers 2 time 60.0 speedup 1.67\nworkers 4 time 40.0 speedup 2.50\nworkers 8 time 20.0 speedup 5.00",
    "workers 8 time 30.0 speedup 3.33\nworkers 4 time 40.0 speedup 2.50\nworkers 2 time 60.0 speedup 1.67\nworkers 1 time 100.0 speedup 1.00"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4416,12 +4596,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة ميزانية الخطأ؟",
   "options": [
-   "بتخلي الفريق يوازن بين سرعة التغيير و الاستقرار",
    "بتقلل عدد الأخطاء",
+   "بتخلي الفريق يوازن بين سرعة التغيير و الاستقرار",
    "بتسرّع الاسترجاع",
    "بتلغي الحاجة للاختبار"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "قرار واضح عن المخاطرة."
  },
  {
@@ -4433,10 +4613,10 @@
   "options": [
    "تزوّد عدد النسخ",
    "تغير هدف التوافر",
-   "توقف التغييرات و تركز على الاستقرار لحد ما ترجع",
-   "تشيل التنبيهات"
+   "تشيل التنبيهات",
+   "توقف التغييرات و تركز على الاستقرار لحد ما ترجع"
   ],
-  "correctIndex": 2,
+  "correctIndex": 3,
   "why": "الاستقرار قبل الميزات."
  },
  {
@@ -4447,11 +4627,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "budget min 43.2\nused min 20\nremaining 23.2\nexhausted true",
-   "budget min 43.2\nused min 20\nremaining 23.2\nexhausted false",
    "budget min 4.3\nused min 20\nremaining -15.7\nexhausted true",
+   "budget min 43.2\nused min 20\nremaining 23.2\nexhausted false",
    "exhausted false\nremaining 23.2\nused min 20\nbudget min 43.2"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4462,11 +4642,11 @@
   "prompt": "ليه النسبة الكلية لخدمتين متسلسلتين أقل من كل واحدة؟",
   "options": [
    "لأن الخدمتين بيبطّأوا بعض",
-   "لأن النظام شغال بس لما الاتنين شغالين مع بعض",
    "لأن الجمع بيقلل الرقم",
+   "لأن النظام شغال بس لما الاتنين شغالين مع بعض",
    "لأن الـ DNS بيتدخل"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "الاحتمالات بتتضرب."
  },
  {
@@ -4476,12 +4656,12 @@
   "kind": "concept",
   "prompt": "99.9% availability يعني تقريبا كام توقف في الشهر؟",
   "options": [
+   "حوالي 43 دقيقة",
    "حوالي 4 دقايق",
    "حوالي 7 ساعات",
-   "مفيش توقف خالص",
-   "حوالي 43 دقيقة"
+   "مفيش توقف خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "0.1% من 43200 دقيقة."
  },
  {
@@ -4493,10 +4673,10 @@
   "options": [
    "99.9 -> 4.3 min/month\n99.99 -> 43.2 min/month\nchain -> 99.800%",
    "99.9 -> 43.2 min/month\n99.99 -> 4.3 min/month\nchain -> 99.900%",
-   "99.9 -> 43.2 min/month\n99.99 -> 4.3 min/month\nchain -> 99.800%",
-   "chain -> 99.800%\n99.99 -> 4.3 min/month\n99.9 -> 43.2 min/month"
+   "chain -> 99.800%\n99.99 -> 4.3 min/month\n99.9 -> 43.2 min/month",
+   "99.9 -> 43.2 min/month\n99.99 -> 4.3 min/month\nchain -> 99.800%"
   ],
-  "correctIndex": 2,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4508,10 +4688,10 @@
   "options": [
    "بيحفظ نص الرسائل",
    "بيقلل عدد الطلبات",
-   "بيربط الخطوات ببعضها و بيوزع الوقت بينها",
-   "بيشفّر الردود"
+   "بيشفّر الردود",
+   "بيربط الخطوات ببعضها و بيوزع الوقت بينها"
   ],
-  "correctIndex": 2,
+  "correctIndex": 3,
   "why": "الربط و التوقيت."
  },
  {
@@ -4521,12 +4701,12 @@
   "kind": "concept",
   "prompt": "إيه اللي بيميز observability عن المراقبة التقليدية؟",
   "options": [
-   "القدرة على سؤال النظام أسئلة جديدة من غير تعديل مسبق",
    "عدد اللوحات",
+   "القدرة على سؤال النظام أسئلة جديدة من غير تعديل مسبق",
    "سرعة الرد",
    "حجم البيانات"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "استكشاف سبب المشكلة مش بس كشفها."
  },
  {
@@ -4536,12 +4716,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
+   "spans 3\nslowest http 120\ndb share 75%",
    "spans 3\nslowest db 80\ndb share 75%",
    "spans 3\nslowest http 120\ndb share 90%",
-   "db share 75%\nslowest http 120\nspans 3",
-   "spans 3\nslowest http 120\ndb share 75%"
+   "db share 75%\nslowest http 120\nspans 3"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4551,12 +4731,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة trace id في الـ logs؟",
   "options": [
+   "ربط كل السجلات الخاصة بطلب واحد عبر الخدمات",
    "تشفير الـ logs",
    "تسريع الطلب",
-   "حذف الأخطاء",
-   "ربط كل السجلات الخاصة بطلب واحد عبر الخدمات"
+   "حذف الأخطاء"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "ده أساس الـ tracing."
  },
  {
@@ -4567,11 +4747,11 @@
   "prompt": "إيه الفرق بين log و metric؟",
   "options": [
    "مفيش فرق",
-   "الـ log حدث بتفاصيله و الـ metric رقم مجمّع مع الوقت",
    "الـ metric نص بس",
+   "الـ log حدث بتفاصيله و الـ metric رقم مجمّع مع الوقت",
    "الـ log رقم بس"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "سجل مفصّل مقابل قياس مجمّع."
  },
  {
@@ -4581,12 +4761,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "{\"traceId\":\"abc123\",\"level\":\"info\"}\n{\"traceId\":\"abc123\",\"level\":\"error\"}\n{\"traceId\":\"abc123\",\"level\":\"info\"}\n{ requests: 3, errors: 1 }",
    "{\"traceId\":\"abc123\",\"level\":\"info\"}\n{\"traceId\":\"abc123\",\"level\":\"info\"}\n{ requests: 3, errors: 1 }",
+   "{\"traceId\":\"abc123\",\"level\":\"info\"}\n{\"traceId\":\"abc123\",\"level\":\"error\"}\n{\"traceId\":\"abc123\",\"level\":\"info\"}\n{ requests: 3, errors: 1 }",
    "{\"traceId\":\"abc123\",\"level\":\"info\"}\n{\"traceId\":\"abc123\",\"level\":\"error\"}\n{\"traceId\":\"abc123\",\"level\":\"info\"}\n{ requests: 3, errors: 2 }",
    "{ requests: 3, errors: 1 }\n{\"traceId\":\"abc123\",\"level\":\"info\"}\n{\"traceId\":\"abc123\",\"level\":\"error\"}\n{\"traceId\":\"abc123\",\"level\":\"info\"}"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4596,12 +4776,12 @@
   "kind": "concept",
   "prompt": "ليه التنبيه محتاج for duration؟",
   "options": [
-   "عشان نتجنب تنبيهات كاذبة من قفزة قصيرة",
    "عشان يقلل عدد الـ metrics",
+   "عشان نتجنب تنبيهات كاذبة من قفزة قصيرة",
    "عشان يسرّع الاستجابة",
    "عشان يقلل التكلفة"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "تقليل الضوضاء."
  },
  {
@@ -4613,10 +4793,10 @@
   "options": [
    "بتزوّد حجم الـ DB",
    "بتقلل عدد الـ samples",
-   "الفريق بيبطل يبص عليها و التنبيه الحقيقي بيضيع",
-   "بتوقف الـ metrics"
+   "بتوقف الـ metrics",
+   "الفريق بيبطل يبص عليها و التنبيه الحقيقي بيضيع"
   ],
-  "correctIndex": 2,
+  "correctIndex": 3,
   "why": "فقدان الثقة في التنبيه."
  },
  {
@@ -4627,11 +4807,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "samples 8\nlongest streak 2\nalert fires false",
-   "samples 8\nlongest streak 3\nalert fires true",
    "samples 8\nlongest streak 4\nalert fires true",
+   "samples 8\nlongest streak 3\nalert fires true",
    "alert fires true\nlongest streak 3\nsamples 8"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4643,10 +4823,10 @@
   "options": [
    "عشان الأرقام تبقى أكبر",
    "عشان نقارن أنماط مختلفة",
-   "عشان نلغي الخبرة",
-   "لأن أهمية السرعة و التوسع بتختلف من نظام للتاني"
+   "لأن أهمية السرعة و التوسع بتختلف من نظام للتاني",
+   "عشان نلغي الخبرة"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "الوزن بيعكس الأولويات."
  },
  {
@@ -4656,12 +4836,12 @@
   "kind": "concept",
   "prompt": "إيه خطر اختيار النمط قبل فهم الحمل؟",
   "options": [
-   "الكود بيبقى أطول",
    "تصميم معقد لحمل صغير أو بسيط لحمل كبير",
+   "الكود بيبقى أطول",
    "الـ DB بتتمسح",
    "الـ tests بتفشل"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "القرار لازم يتبع المتطلبات."
  },
  {
@@ -4671,12 +4851,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "monolith:13 microservices:7\nwinner monolith",
    "monolith:11 microservices:7\nwinner monolith",
    "monolith:11 microservices:9\nwinner monolith",
-   "monolith:7 microservices:11\nwinner microservices"
+   "monolith:7 microservices:11\nwinner microservices",
+   "monolith:13 microservices:7\nwinner monolith"
   ],
-  "correctIndex": 0,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4687,11 +4867,11 @@
   "prompt": "ليه بنخزن customer_id في الطلب؟",
   "options": [
    "عشان يبقى أسرع",
-   "عشان العلاقة تبقى واضحة و نقدر نربط كل طلب بعميله",
    "عشان نمنع التكرار",
-   "عشان نلغي الفهرس"
+   "عشان نلغي الفهرس",
+   "عشان العلاقة تبقى واضحة و نقدر نربط كل طلب بعميله"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "المفتاح الخارجي بيحفظ العلاقة."
  },
  {
@@ -4702,11 +4882,11 @@
   "prompt": "إيه مشكلة تخزين مجموع العميل في جدول العميل؟",
   "options": [
    "بياخد مساحة أكبر بس",
+   "بيبقى عرضة للتناقض لو الطلبات اتغيرت و ما اتحدّثش",
    "بيمنع الـ join",
-   "بيقلل عدد الجداول",
-   "بيبقى عرضة للتناقض لو الطلبات اتغيرت و ما اتحدّثش"
+   "بيقلل عدد الجداول"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "بيانات مشتقة بتتكرر."
  },
  {
@@ -4716,12 +4896,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
+   "email  | orders | spent\n-------+--------+------\na@x.io | 2      | 75.50\nb@x.io | 1      | 10.00",
    "email | orders | spent",
    "-----------------------",
-   "email  | orders | spent\n-------+--------+------\na@x.io | 2      | 75.50\nb@x.io | 1      | 10.00",
    "a@x.io | 2 | 75.50"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4731,12 +4911,12 @@
   "kind": "concept",
   "prompt": "ليه تغيير نوع حقل في الرد بيكسر المستهلك؟",
   "options": [
+   "لأن المستهلك بيعتمد على النوع في التحليل و المقارنة",
    "لأن الـ JSON أبطأ",
    "لأن الحقل بيتمسح",
-   "لأن المستهلك بيعتمد على النوع في التحليل و المقارنة",
    "لأن الـ URL بيتغير"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "العقد بيتضمن الأنواع."
  },
  {
@@ -4746,12 +4926,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة تعريف الـ schema قبل التنفيذ؟",
   "options": [
-   "بيخلي الاتفاق واضح و الاختبار يقدر يتأكد منه",
    "بيسرّع الشبكة",
    "بيقلل حجم الرد",
+   "بيخلي الاتفاق واضح و الاختبار يقدر يتأكد منه",
    "بيلغي الحاجة للاختبار"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "العقد بيوجّه التنفيذ."
  },
  {
@@ -4762,11 +4942,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "ok errors 0\nbad errors 2\nid expected number; tags expected array",
+   "ok errors 1\nbad errors 2\nid expected number; tags expected array",
    "ok errors 0\nbad errors 1\nid expected number",
-   "id expected number; tags expected array\nbad errors 2\nok errors 1",
-   "ok errors 1\nbad errors 2\nid expected number; tags expected array"
+   "id expected number; tags expected array\nbad errors 2\nok errors 1"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4777,11 +4957,11 @@
   "prompt": "إيه معنى fan-out عالي؟",
   "options": [
    "المكوّن بياخد وقت في التشغيل",
+   "المكوّن بيعتمد على حاجات كتير فالتغيير فيه بيمس حاجات كتير",
    "المكوّن بيكبر في الحجم",
-   "المكوّن مش متسجل",
-   "المكوّن بيعتمد على حاجات كتير فالتغيير فيه بيمس حاجات كتير"
+   "المكوّن مش متسجل"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "كثرة الاتجاهات للخارج بتزوّد الهشاشة."
  },
  {
@@ -4792,11 +4972,11 @@
   "prompt": "إيه فايدة القياس قبل التعديل؟",
   "options": [
    "بيزود عدد الملفات",
-   "بيحدد المكان اللي يستاهل التقسيم بدل التخمين",
    "بيلغي الحاجة للاختبار",
-   "بيخلي الكود أبطأ"
+   "بيخلي الكود أبطأ",
+   "بيحدد المكان اللي يستاهل التقسيم بدل التخمين"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "قرار مبني على بيانات."
  },
  {
@@ -4806,12 +4986,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "api:2 users:1 orders:2 payments:0 db:0\ntotal deps 5\nhigh fan-out api,orders",
    "api:2 users:1 orders:2 payments:0 db:0\ntotal deps 5\nhigh fan-out orders",
    "api:2 users:1 orders:2 payments:0 db:0\ntotal deps 6\nhigh fan-out api,orders",
+   "api:2 users:1 orders:2 payments:0 db:0\ntotal deps 5\nhigh fan-out api,orders",
    "high fan-out api,orders\ntotal deps 5\napi:2 users:1 orders:2 payments:0 db:0"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4821,12 +5001,12 @@
   "kind": "concept",
   "prompt": "إيه مكسب strategy على سلسلة if طويلة؟",
   "options": [
-   "إضافة طريقة جديدة بتضيف مدخل واحد بدل تعديل شرط",
    "الكود بيبقى أقصر دايما",
    "التنفيذ بيبقى أسرع",
+   "إضافة طريقة جديدة بتضيف مدخل واحد بدل تعديل شرط",
    "بيقلل عدد الملفات"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "الفصل بين الاختيار و التنفيذ."
  },
  {
@@ -4836,12 +5016,12 @@
   "kind": "concept",
   "prompt": "إمتى النمط بيبقى تعقيد زيادة؟",
   "options": [
+   "لما يكون فيه حالة واحدة بس و مفيش توقع لتوسع",
    "لما الكود يبقى أطول من 20 سطر",
    "لما يستخدم classes",
-   "لما يكون فيه حالة واحدة بس و مفيش توقع لتوسع",
    "لما يبقى في ملف واحد"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "النمط حل لمشكلة موجودة."
  },
  {
@@ -4852,11 +5032,56 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "card 100\nwallet 100\nunknown 100\nmethods card,wallet",
-   "card 102\nwallet 100\nunknown 100\nmethods card,wallet",
    "card 102\nwallet 102\nunknown 100\nmethods card,wallet",
-   "methods card,wallet\nunknown 100\nwallet 100\ncard 102"
+   "methods card,wallet\nunknown 100\nwallet 100\ncard 102",
+   "card 102\nwallet 100\nunknown 100\nmethods card,wallet"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/13/0/8#q1",
+  "lessonKey": "backend/13/0/8",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه علامة كسر مبدأ لیسکوف؟",
+  "options": [
+   "الابن بيعيد تعريف دالة",
+   "الابن بيضيف دالة جديدة",
+   "الابن بيستخدم constructor",
+   "الابن بيرمي خطأ أو بيرجّع نتيجة مختلفة عن اللي الأب وعد بيها"
+  ],
+  "correctIndex": 3,
+  "why": "العقد السلوكي هو المعيار."
+ },
+ {
+  "id": "backend/13/0/8#q2",
+  "lessonKey": "backend/13/0/8",
+  "phaseKey": "backend/13",
+  "kind": "concept",
+  "prompt": "إيه حل شائع للمثال ده؟",
+  "options": [
+   "نحذف الصنف الأب",
+   "نفصل القدرة في واجهة تانية بدل ما نحطها في الأب",
+   "نخلي الدالة ترجّع null",
+   "نستخدم try/catch في كل مكان"
   ],
   "correctIndex": 1,
+  "why": "الفصل بيمنع الوعود الكاذبة."
+ },
+ {
+  "id": "backend/13/0/8#q3",
+  "lessonKey": "backend/13/0/8",
+  "phaseKey": "backend/13",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "bird flying\npenguin error: cannot fly\nareas 4,9",
+   "bird flying\npenguin flying\nareas 4,9",
+   "bird flying\npenguin error: cannot fly\nareas 4",
+   "areas 4,9\npenguin error: cannot fly\nbird flying"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4866,12 +5091,12 @@
   "kind": "concept",
   "prompt": "ليه الطبقة الداخلية ما تعرفش عن قاعدة البيانات؟",
   "options": [
+   "عشان قواعد العمل تتختبر و تتغير بدون تغيير التخزين",
    "عشان الكود يبقى أقصر",
    "عشان الـ SQL أبطأ",
-   "عشان قواعد العمل تتختبر و تتغير بدون تغيير التخزين",
    "عشان نقلل الملفات"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "قلب النظام مستقل عن التفاصيل."
  },
  {
@@ -4881,12 +5106,12 @@
   "kind": "concept",
   "prompt": "إزاي الطبقة الداخلية تستخدم التخزين من غير ما تعرفه؟",
   "options": [
-   "بإنها تعرّف واجهة و الطبقة الخارجية تنفذها",
    "بإنها تستورد المكتبة مباشرة",
    "بإنها تكتب SQL",
+   "بإنها تعرّف واجهة و الطبقة الخارجية تنفذها",
    "بإنها تخزن في الذاكرة"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "قلب الاعتماد على الواجهة."
  },
  {
@@ -4897,11 +5122,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "violations 1\nlayers domain>usecase>adapter>infra\ndomain imports 0",
+   "violations 0\nlayers domain>usecase>adapter>infra\ndomain imports 0",
    "violations 0\nlayers domain>usecase>adapter>infra\ndomain imports 1",
-   "domain imports 0\nlayers domain>usecase>adapter>infra\nviolations 0",
-   "violations 0\nlayers domain>usecase>adapter>infra\ndomain imports 0"
+   "domain imports 0\nlayers domain>usecase>adapter>infra\nviolations 0"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4911,12 +5136,12 @@
   "kind": "concept",
   "prompt": "إيه الفرق بين rebase و merge؟",
   "options": [
-   "الـ rebase بيعيد كتابة الكوميتات فالتاريخ يبقى خطي",
    "الـ merge أسرع دايما",
    "الـ rebase بيمسح الكوميتات",
+   "الـ rebase بيعيد كتابة الكوميتات فالتاريخ يبقى خطي",
    "مفيش فرق"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "إعادة التطبيق مقابل دمج بسجل."
  },
  {
@@ -4926,12 +5151,12 @@
   "kind": "concept",
   "prompt": "ليه ما تعملش rebase لفرع مشترك؟",
   "options": [
+   "لأنه بيغيّر هويات الكوميتات و بيكسر تاريخ زمايلك",
    "لأنه بطيء",
    "لأنه بيمسح الملفات",
-   "لأنه بيغيّر هويات الكوميتات و بيكسر تاريخ زمايلك",
    "لأنه بيوقف الـ push"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "إعادة الكتابة بتأثر على الكل."
  },
  {
@@ -4942,11 +5167,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "count 3\ntwo,three,one",
-   "count 3\ntwo,three,one,",
    "count 4\ntwo,three,one",
-   "count 3\none,two,three"
+   "count 3\none,two,three",
+   "count 3\ntwo,three,one,"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -4957,11 +5182,11 @@
   "prompt": "إيه فايدة الفرع قصير العمر؟",
   "options": [
    "تقليل عدد الكوميتات",
-   "تقليل التعارض و سهولة المراجعة و الدمج",
    "زيادة سرعة git",
-   "منع الـ merge"
+   "منع الـ merge",
+   "تقليل التعارض و سهولة المراجعة و الدمج"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "التغيير الصغير بيتدمج أسهل."
  },
  {
@@ -4972,11 +5197,11 @@
   "prompt": "إمتى تحتاج فرع طويل الأمد؟",
   "options": [
    "لما الفريق كبير",
+   "لما يكون فيه إصدارات بتتصان لفترة زي نسخة مستقرة",
    "لما المشروع جديد",
-   "لما تستخدم PR",
-   "لما يكون فيه إصدارات بتتصان لفترة زي نسخة مستقرة"
+   "لما تستخدم PR"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "الصيانة المتوازية."
  },
  {
@@ -4986,12 +5211,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
+   "merged into head:\nfeature/login\nmaster\nopen:\nfeature/search",
    "merged into head:\nfeature/login\nopen:\nfeature/search",
    "merged into head:\nmaster\nopen:\nfeature/login\nfeature/search",
-   "merged into head:\nfeature/login\nmaster\nopen:\nfeature/search",
    "feature/search\nopen:\nmaster\nfeature/login\nmerged into head:"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5001,12 +5226,12 @@
   "kind": "concept",
   "prompt": "إيه فايدة error.cause؟",
   "options": [
+   "بيحافظ على السبب الأصلي للـ error",
    "بيمسح الـ stack",
    "بيعيد تشغيل السيرفر",
-   "بيشفّر الرسالة",
-   "بيحافظ على السبب الأصلي للـ error"
+   "بيشفّر الرسالة"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "السبب الأصلي مش بيضيع."
  },
  {
@@ -5017,11 +5242,11 @@
   "prompt": "ليه نسجّل الـ cause مش الرسالة العامة بس؟",
   "options": [
    "لأن الرسالة العامة غلط",
-   "لأن السبب الأصلي هو اللي بيوصلك للمشكلة الحقيقية",
    "لأن الـ cause أقصر",
+   "لأن السبب الأصلي هو اللي بيوصلك للمشكلة الحقيقية",
    "لأن الـ log بيبقى أسرع"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "التشخيص من الجذر."
  },
  {
@@ -5031,12 +5256,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "query failed\nconnection refused\ntrue",
    "connection refused\nquery failed\ntrue",
+   "query failed\nconnection refused\ntrue",
    "query failed\nconnection refused\nfalse",
    "true\nconnection refused\nquery failed"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5046,12 +5271,12 @@
   "kind": "concept",
   "prompt": "ليه الـ PR صغير أفضل للمراجعة؟",
   "options": [
+   "لأن المراجع بيفهم التغيير أسرع و الأخطاء بتظهر أكتر",
    "لأنه أسرع في الـ merge",
    "لأنه بيقلل عدد الفروع",
-   "لأن المراجع بيفهم التغيير أسرع و الأخطاء بتظهر أكتر",
    "لأنه بيمنع التعارض"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "حجم التغيير بيأثر على جودة المراجعة."
  },
  {
@@ -5061,12 +5286,12 @@
   "kind": "concept",
   "prompt": "إيه اللي لازم يبقى في وصف الـ PR؟",
   "options": [
-   "السبب و التغيير و إزاي اتأكدت منه",
    "أسماء الملفات بس",
    "عدد السطور",
+   "السبب و التغيير و إزاي اتأكدت منه",
    "رابط الفرع"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "المراجع محتاج السياق."
  },
  {
@@ -5077,11 +5302,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "files:\na.txt\nb.txt\nadded lines:\n3",
+   "files:\na.txt\nb.txt\nadded lines:\n2",
    "files:\nb.txt\nadded lines:\n2",
-   "2\nadded lines:\nb.txt\na.txt\nfiles:",
-   "files:\na.txt\nb.txt\nadded lines:\n2"
+   "2\nadded lines:\nb.txt\na.txt\nfiles:"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5092,11 +5317,11 @@
   "prompt": "إيه اللي بيميز ملاحظة مراجعة مفيدة؟",
   "options": [
    "بتقول الكود غلط بس",
+   "بتقول المشكلة و أثرها و اقتراح واضح",
    "بتشير لملف بس",
-   "بتتكتب بصيغة سؤال",
-   "بتقول المشكلة و أثرها و اقتراح واضح"
+   "بتتكتب بصيغة سؤال"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "الملاحظة لازم توجه تصرف."
  },
  {
@@ -5107,11 +5332,11 @@
   "prompt": "ليه بنمنع الدمج مع ملاحظات مفتوحة؟",
   "options": [
    "عشان نبطّأ الفريق",
-   "عشان ما يتنساش تعديل متفق عليه",
    "عشان نقلل عدد الكوميتات",
-   "عشان نمنع الـ rebase"
+   "عشان نمنع الـ rebase",
+   "عشان ما يتنساش تعديل متفق عليه"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "تتبع القرارات."
  },
  {
@@ -5121,12 +5346,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "comments 3\nopen 1\nopen files b.js\nready to merge false",
    "comments 3\nopen 1\nopen files a.js\nready to merge false",
    "comments 3\nopen 0\nopen files \nready to merge true",
+   "comments 3\nopen 1\nopen files b.js\nready to merge false",
    "ready to merge false\nopen files b.js\nopen 1\ncomments 3"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5136,12 +5361,12 @@
   "kind": "concept",
   "prompt": "إيه أول حاجة تتوثق في مكتبة؟",
   "options": [
-   "الواجهة العامة و طريقة الاستخدام",
    "كل سطر داخلي",
    "تاريخ التعديلات",
+   "الواجهة العامة و طريقة الاستخدام",
    "أسماء المطورين"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "المستخدم بيحتاج العقد."
  },
  {
@@ -5151,12 +5376,12 @@
   "kind": "concept",
   "prompt": "ليه التوثيق اللي بيشرح الكود سطر سطر مش مفيد؟",
   "options": [
+   "لأنه بيكرر الكود و بيتقادم مع كل تعديل",
    "لأنه طويل",
    "لأنه بالإنجليزي",
-   "لأنه بيكرر الكود و بيتقادم مع كل تعديل",
    "لأنه مش منسق"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "التوثيق لازم يضيف نية مش تكرار."
  },
  {
@@ -5167,11 +5392,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "exported 3\ndocumented 2\nmissing avg\ncoverage 0.67",
-   "exported 3\ndocumented 2\nmissing clamp\ncoverage 0.67",
    "exported 3\ndocumented 2\nmissing clamp\ncoverage 0.50",
-   "coverage 0.67\nmissing clamp\ndocumented 2\nexported 3"
+   "coverage 0.67\nmissing clamp\ndocumented 2\nexported 3",
+   "exported 3\ndocumented 2\nmissing clamp\ncoverage 0.67"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5182,11 +5407,11 @@
   "prompt": "ليه توثيق الردود مهم زي توثيق الطلب؟",
   "options": [
    "لأنه أسهل",
-   "لأن المستهلك بيكتب تعامل مع الأخطاء بناء على الأكواد",
    "لأنه بيقلل حجم الرد",
-   "لأن الـ OpenAPI بيطلبه شكليا"
+   "لأن الـ OpenAPI بيطلبه شكليا",
+   "لأن المستهلك بيكتب تعامل مع الأخطاء بناء على الأكواد"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "العقد بيشمل الأخطاء."
  },
  {
@@ -5197,11 +5422,11 @@
   "prompt": "إيه فايدة توليد التوثيق من تعريف واحد؟",
   "options": [
    "بيسرّع الرد",
+   "يمنع اختلاف التوثيق عن التنفيذ",
    "بيقلل عدد المسارات",
-   "بيلغي الاختبار",
-   "يمنع اختلاف التوثيق عن التنفيذ"
+   "بيلغي الاختبار"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "مصدر واحد للحقيقة."
  },
  {
@@ -5211,12 +5436,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
+   "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422,500",
    "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422",
    "operations 3\nundocumented 0\ngaps \ncodes 200,201,422,500",
-   "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422,500",
    "codes 200,201,422,500\ngaps get /health\nundocumented 1\noperations 3"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5226,12 +5451,12 @@
   "kind": "concept",
   "prompt": "ليه قسم التشغيل المحلي أساسي؟",
   "options": [
+   "لأنه بيخلي أي حد يشغل المشروع بدون سؤال",
    "لأنه بيزود عدد السطور",
    "لأنه بيشتغل في CI",
-   "لأنه بيخلي أي حد يشغل المشروع بدون سؤال",
    "لأنه بيلغي التوثيق"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "تقليل حاجز التجربة."
  },
  {
@@ -5241,12 +5466,12 @@
   "kind": "concept",
   "prompt": "إيه اللي يخلي README ضعيف؟",
   "options": [
-   "وصف عام بدون خطوات تشغيل أو مثال استخدام",
    "إنه قصير",
    "إنه بالإنجليزي",
+   "وصف عام بدون خطوات تشغيل أو مثال استخدام",
    "إنه فيه صورة"
   ],
-  "correctIndex": 0,
+  "correctIndex": 2,
   "why": "المحتوى العملي هو المهم."
  },
  {
@@ -5257,11 +5482,11 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "sections 3\nmissing \ncomplete true",
+   "sections 3\nmissing Tests\ncomplete false",
    "sections 3\nmissing Requirements,Tests\ncomplete false",
-   "complete false\nmissing Tests\nsections 3",
-   "sections 3\nmissing Tests\ncomplete false"
+   "complete false\nmissing Tests\nsections 3"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5272,11 +5497,11 @@
   "prompt": "إيه اللي بيسمح بتبديل التنفيذ بدون تعديل قواعد العمل؟",
   "options": [
    "إن الكود قصير",
+   "إن الكود بيعتمد على واجهة مش على تفاصيل التخزين",
    "إن التخزين في الذاكرة",
-   "إن الـ tests موجودة",
-   "إن الكود بيعتمد على واجهة مش على تفاصيل التخزين"
+   "إن الـ tests موجودة"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "الاعتماد على التجريد."
  },
  {
@@ -5287,11 +5512,11 @@
   "prompt": "إيه أثر الفصل على الاختبار؟",
   "options": [
    "بيخلي الاختبار أبطأ",
-   "تقدر تختبر القواعد بتخزين وهمي سريع",
    "بيلغي الحاجة للـ DB",
-   "بيقلل التغطية"
+   "بيقلل التغطية",
+   "تقدر تختبر القواعد بتخزين وهمي سريع"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "عزل التفاصيل."
  },
  {
@@ -5301,12 +5526,57 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "memory SARA\nfake db SARA\nmissing missing",
    "memory SARA\nfake db sara\nmissing missing",
    "memory SARA\nfake db SARA\nmissing MISSING",
+   "memory SARA\nfake db SARA\nmissing missing",
    "missing missing\nfake db SARA\nmemory SARA"
   ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/14/0/8#q1",
+  "lessonKey": "backend/14/0/8",
+  "phaseKey": "backend/14",
+  "kind": "concept",
+  "prompt": "ليه وصف التغيير لازم يقول السبب؟",
+  "options": [
+   "لأنه شكل رسمي",
+   "لأنه بيقلل عدد الملفات",
+   "لأن المراجع محتاج يعرف المشكلة اللي التغيير بيحلها",
+   "لأن git بيطلبه"
+  ],
+  "correctIndex": 2,
+  "why": "السبب هو اللي يخلي المراجعة ممكنة."
+ },
+ {
+  "id": "backend/14/0/8#q2",
+  "lessonKey": "backend/14/0/8",
+  "phaseKey": "backend/14",
+  "kind": "concept",
+  "prompt": "إيه أثر عنوان طويل أو عام؟",
+  "options": [
+   "بيضيع في القائمة و ما بيقولش ايه اللي اتغير",
+   "بيبطّأ الدفع",
+   "بيمنع الدمج",
+   "بيقلل عدد الكوميتات"
+  ],
   "correctIndex": 0,
+  "why": "العنوان بيوصف التغيير."
+ },
+ {
+  "id": "backend/14/0/8#q3",
+  "lessonKey": "backend/14/0/8",
+  "phaseKey": "backend/14",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "subject words 5\nstates what true\nstates why false\nok false",
+   "subject words 9\nstates what true\nstates why true\nok false",
+   "ok true\nstates why true\nstates what true\nsubject words 5",
+   "subject words 5\nstates what true\nstates why true\nok true"
+  ],
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5317,11 +5587,11 @@
   "prompt": "ليه السرعة بتتحسب من المنجز مش المخطط؟",
   "options": [
    "لأن التقدير غلط دايما",
-   "لأن التقديرات بتزيد أو تقل و الفعلي هو اللي بيتكرر",
    "لأن الفريق بيكبر",
-   "لأن السبرنت قصير"
+   "لأن السبرنت قصير",
+   "لأن التقديرات بتزيد أو تقل و الفعلي هو اللي بيتكرر"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "القياس على الواقع."
  },
  {
@@ -5332,11 +5602,11 @@
   "prompt": "إيه أثر تغيير النطاق وسط السبرنت؟",
   "options": [
    "بيزود السرعة",
+   "بيقلل الإنجاز و بيخلي السرعة مش قابلة للمقارنة",
    "بيقلل عدد الاجتماعات",
-   "بيحسّن الجودة",
-   "بيقلل الإنجاز و بيخلي السرعة مش قابلة للمقارنة"
+   "بيحسّن الجودة"
   ],
-  "correctIndex": 3,
+  "correctIndex": 1,
   "why": "ثبات النطاق شرط للقياس."
  },
  {
@@ -5346,12 +5616,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
+   "sprints 3\nvelocity 20\nplanned 30\novercommitted true",
    "sprints 3\nvelocity 20\nplanned 30\novercommitted false",
    "sprints 3\nvelocity 60\nplanned 30\novercommitted true",
-   "sprints 3\nvelocity 20\nplanned 30\novercommitted true",
    "overcommitted true\nplanned 30\nvelocity 20\nsprints 3"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -5532,6 +5802,51 @@
    "codes 200,201,422,500\ngaps get /health\nundocumented 1\noperations 3"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/14/1/5#q1",
+  "lessonKey": "backend/14/1/5",
+  "phaseKey": "backend/14",
+  "kind": "concept",
+  "prompt": "ليه اختبار حالة الخطأ مهم؟",
+  "options": [
+   "لأنه بيزود العدد",
+   "لأنه بيثبت إن البرنامج بيرفض المدخل الغلط بدل ما يرجّع قيمة غريبة",
+   "لأنه أسهل في الكتابة",
+   "لأنه بيلغي الحاجة للـ types"
+  ],
+  "correctIndex": 1,
+  "why": "السلوك عند الخطأ جزء من العقد."
+ },
+ {
+  "id": "backend/14/1/5#q2",
+  "lessonKey": "backend/14/1/5",
+  "phaseKey": "backend/14",
+  "kind": "concept",
+  "prompt": "إيه اللي بتقوله الاختبارات للمراجع؟",
+  "options": [
+   "إن المشروع كبير",
+   "إنه بيستخدم مكتبة معينة",
+   "إنه سريع",
+   "إن صاحب المشروع بيفكر في السلوك و التغيير مش هيقلبه"
+  ],
+  "correctIndex": 3,
+  "why": "إشارة على الجدية."
+ },
+ {
+  "id": "backend/14/1/5#q3",
+  "lessonKey": "backend/14/1/5",
+  "phaseKey": "backend/14",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "# pass 1\n# fail 0",
+   "# pass 2\n# fail 1",
+   "# pass 2\n# fail 0",
+   "# fail 0\n# pass 2"
+  ],
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {

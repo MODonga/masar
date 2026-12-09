@@ -1534,7 +1534,7 @@
      },
      {
       "name": "Distributed Locks",
-      "source": null
+      "source": "p-etcd-lock"
      },
      {
       "name": "Horizontal & Vertical Scaling",
@@ -1574,7 +1574,7 @@
      },
      {
       "name": "Eventual Consistency",
-      "source": null
+      "source": "p-ddb-consistency"
      },
      {
       "name": "Fault Tolerance",
@@ -1603,11 +1603,11 @@
     "items": [
      {
       "name": "Requirements Engineering",
-      "source": null
+      "source": "s-nasa-se"
      },
      {
       "name": "Functional & Non-functional Requirements",
-      "source": null
+      "source": "s-nasa-se"
      },
      {
       "name": "High-Level Design",
@@ -1635,7 +1635,7 @@
      },
      {
       "name": "SOLID",
-      "source": null
+      "source": "s-solid"
      },
      {
       "name": "Clean Architecture",
@@ -1767,7 +1767,7 @@
      },
      {
       "name": "Professional Communication",
-      "source": null
+      "source": "j-gcl-desc"
      },
      {
       "name": "Agile & Scrum Fundamentals",
@@ -1824,7 +1824,7 @@
      },
      {
       "name": "Tests",
-      "source": null
+      "source": "t-node-test"
      },
      {
       "name": "CI/CD",
