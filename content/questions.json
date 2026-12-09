@@ -65745,6 +65745,231 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "ui-design/1/0/0#q1",
+  "lessonKey": "ui-design/1/0/0",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الـ HIG بيقدم إيه؟",
+  "options": [
+   "إرشادات و best practices لتصميم تجربة على منصات Apple",
+   "أكواد جاهزة للتحميل",
+   "قائمة أسعار الأدوات",
+   "شهادات معتمدة"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف المرجع نفسه."
+ },
+ {
+  "id": "ui-design/1/0/0#q2",
+  "lessonKey": "ui-design/1/0/0",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "المرجع متقسم إزاي؟",
+  "options": [
+   "أقسام زي Design fundamentals و Foundations of design",
+   "حسب سنة الإصدار",
+   "حسب نوع الجهاز بس",
+   "حسب لغة البرمجة"
+  ],
+  "correctIndex": 0,
+  "why": "ده ترتيب صفحة البداية."
+ },
+ {
+  "id": "ui-design/1/0/0#q3",
+  "lessonKey": "ui-design/1/0/0",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الـ accessibility في المرجع بتوصفها إزاي؟",
+  "options": [
+   "واجهات بتخلي كل الناس تعيش تجربة كويسة",
+   "ميزة اختيارية",
+   "قاعدة لتحسين الأداء",
+   "أداة تسويق"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص المرجع."
+ },
+ {
+  "id": "ui-design/1/0/2#q1",
+  "lessonKey": "ui-design/1/0/2",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "فين تحط أهم عنصر؟",
+  "options": [
+   "فوق و عند بداية السطر",
+   "في النص",
+   "تحت خالص",
+   "في القائمة الجانبية"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
+ },
+ {
+  "id": "ui-design/1/0/2#q2",
+  "lessonKey": "ui-design/1/0/2",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الناس بتفترض إيه عن العناصر المحاذية؟",
+  "options": [
+   "إن ليها علاقة ببعض",
+   "إنها مختلفة",
+   "إنها أقدم",
+   "إنها أهم"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بتقوله الصفحة."
+ },
+ {
+  "id": "ui-design/1/0/2#q3",
+  "lessonKey": "ui-design/1/0/2",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الإزاحة بتوصل إيه؟",
+  "options": [
+   "إن العنصر تابع للعنصر اللي قبله",
+   "إن العنصر أهم",
+   "إن العنصر تفاعلي",
+   "إن العنصر جديد"
+  ],
+  "correctIndex": 0,
+  "why": "ده معنى indentation في الصفحة."
+ },
+ {
+  "id": "ui-design/1/0/3#q1",
+  "lessonKey": "ui-design/1/0/3",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الكورس بيغطي إيه؟",
+  "options": [
+   "كل جوانب الـ responsive design",
+   "CSS Grid بس",
+   "الصور بس",
+   "الأداء بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الكورس."
+ },
+ {
+  "id": "ui-design/1/0/3#q2",
+  "lessonKey": "ui-design/1/0/3",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "إيه الموديول اللي بيبدأ بيه الكورس؟",
+  "options": [
+   "مقدمة عن أصل الـ responsive design",
+   "الـ media queries",
+   "التايبوجرافي",
+   "الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "ده ترتيب الصفحة."
+ },
+ {
+  "id": "ui-design/1/0/3#q3",
+  "lessonKey": "ui-design/1/0/3",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الـ theming في الكورس بيعمل إيه؟",
+  "options": [
+   "بيكيّف التصميم مع تفضيلات المستخدم زي الوضع الغامق",
+   "بيغيّر الخطوط بس",
+   "بيضغط الصور",
+   "بيختبر الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الموديول."
+ },
+ {
+  "id": "ui-design/1/0/4#q1",
+  "lessonKey": "ui-design/1/0/4",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الفيدباك بيساعد المستخدم في إيه؟",
+  "options": [
+   "يعرف إيه اللي بيحصل و نتيجة اللي عمله",
+   "يقرا أسرع",
+   "يوفّر بطارية",
+   "يشوف الإعلانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "ui-design/1/0/4#q2",
+  "lessonKey": "ui-design/1/0/4",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الفيدباك الفعّال؟",
+  "options": [
+   "إنه على قد أهمية المعلومة",
+   "إنه دايمًا مقاطعة",
+   "إنه دايمًا صوت",
+   "إنه دايمًا في نفس المكان"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/1/0/4#q3",
+  "lessonKey": "ui-design/1/0/4",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "تحذير فقدان البيانات لازم يبقى إزاي؟",
+  "options": [
+   "مقاطعة عشان المستخدم يلحق يتصرف",
+   "هادي في زاوية الشاشة",
+   "إشعار بيختفي بسرعة",
+   "إيميل بعد كده"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
+ },
+ {
+  "id": "ui-design/1/0/5#q1",
+  "lessonKey": "ui-design/1/0/5",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الكلام في التطبيق بيعتبر إيه؟",
+  "options": [
+   "جزء أساسي من تجربة المستخدم",
+   "حاجة تتكتب في الآخر",
+   "شغل التسويق بس",
+   "حاجة اختيارية"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/1/0/5#q2",
+  "lessonKey": "ui-design/1/0/5",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "إيه أول خطوة في الكتابة؟",
+  "options": [
+   "تحديد الـ voice بتاع التطبيق",
+   "اختيار الخط",
+   "كتابة رسائل الأخطاء",
+   "ترجمة النصوص"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول إرشاد."
+ },
+ {
+  "id": "ui-design/1/0/5#q3",
+  "lessonKey": "ui-design/1/0/5",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتغير حسب الموقف؟",
+  "options": [
+   "الـ tone",
+   "الـ voice",
+   "اللغة",
+   "الخط"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
+ },
+ {
   "id": "ui-design/1/0/6#q1",
   "lessonKey": "ui-design/1/0/6",
   "phaseKey": "ui-design/1",
@@ -65833,6 +66058,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/10/0/6#q1",
+  "lessonKey": "ui-design/10/0/6",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "دعم الـ RTL معناه إيه؟",
+  "options": [
+   "عكس الواجهة حسب اتجاه قراية الكتابة",
+   "ترجمة النص بس",
+   "تغيير الخط بس",
+   "تغيير الألوان"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "ui-design/10/0/6#q2",
+  "lessonKey": "ui-design/10/0/6",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "المكونات النظامية بتتصرف إزاي في الـ RTL؟",
+  "options": [
+   "بتتقلب لوحدها افتراضيًا",
+   "بتفضل زي ما هي",
+   "بتختفي",
+   "بتتحول لمكونات تانية"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/10/0/6#q3",
+  "lessonKey": "ui-design/10/0/6",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "إيه أول حاجة تظبطها لو التخطيط مخصص؟",
+  "options": [
+   "محاذاة النص مع اتجاه الواجهة",
+   "حجم الأيقونات",
+   "ترتيب الألوان",
+   "سرعة الأنيميشن"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
  },
  {
   "id": "ui-design/10/0/7#q1",
@@ -65968,6 +66238,321 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/11/0/0#q1",
+  "lessonKey": "ui-design/11/0/0",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "الـ design critique بيعمل إيه؟",
+  "options": [
+   "بيحلل التصميم و يدّي فيدباك إذا كان بيحقق أهدافه",
+   "بيحكم على التصميم و خلاص",
+   "بيختار الـ palette",
+   "بيكتب الـ spec"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/11/0/0#q2",
+  "lessonKey": "ui-design/11/0/0",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "إيه الفرق الأساسي بين النوعين؟",
+  "options": [
+   "الـ standalone غرضه تحسين شغل معين، الـ review تقييم على heuristics",
+   "الـ standalone للمبتدئين بس",
+   "الـ review مبيحصلش في الاجتماعات",
+   "مفيش فرق بينهم"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/11/0/0#q3",
+  "lessonKey": "ui-design/11/0/0",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "إمتى الـ critique يبقى مفيد؟",
+  "options": [
+   "لما يبقى فيه حدود واضحة لما ينفع يتنقد",
+   "لما يحضر أكبر عدد",
+   "لما يبقى التصميم خلص",
+   "لما المصمم يبقى ساكت"
+  ],
+  "correctIndex": 0,
+  "why": "ده شرط الفايدة في المقال."
+ },
+ {
+  "id": "ui-design/11/0/1#q1",
+  "lessonKey": "ui-design/11/0/1",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "الـ devil’s advocate بيعمل إيه؟",
+  "options": [
+   "بيقدّم رأي مخالف لاختبار صحته من غير ما يبقى مقتنع بيه",
+   "بيوافق على كل حاجة",
+   "بيكتب محضر الجلسة",
+   "بيوقف الجلسة"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/11/0/1#q2",
+  "lessonKey": "ui-design/11/0/1",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "إيه مثال الفيدباك غير القابل للتنفيذ؟",
+  "options": [
+   "رأي شخصي عن التصميم أو عن حاجة برّه سيطرة المصمم",
+   "سؤال عن الـ accessibility",
+   "اقتراح مبني على بيانات",
+   "طلب توضيح"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيسميه المقال unactionable."
+ },
+ {
+  "id": "ui-design/11/0/1#q3",
+  "lessonKey": "ui-design/11/0/1",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "الأسئلة برّه الموضوع بتبقى إيه؟",
+  "options": [
+   "أسئلة مش متعلقة بالتصميم أو بتيجي بدري أوي",
+   "أسئلة عن المستخدمين",
+   "أسئلة عن الـ metrics",
+   "أسئلة عن الـ deadline"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصفها في المقال."
+ },
+ {
+  "id": "ui-design/11/0/2#q1",
+  "lessonKey": "ui-design/11/0/2",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "إعادة التصميم اعتمدت على إيه؟",
+  "options": [
+   "prototyping سريع متكرر و usability testing",
+   "رأي الإدارة بس",
+   "تحليل المنافسين بس",
+   "A/B test واحد"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله الملخص."
+ },
+ {
+  "id": "ui-design/11/0/2#q2",
+  "lessonKey": "ui-design/11/0/2",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "الأهداف التلاتة كانت متعلقة بإيه؟",
+  "options": [
+   "بالنتايج مش بالميزات",
+   "بعدد الشاشات",
+   "بميزانية المشروع",
+   "بعدد الألوان"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص المقال."
+ },
+ {
+  "id": "ui-design/11/0/2#q3",
+  "lessonKey": "ui-design/11/0/2",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "المبادئ استُخدمت في إيه غير التوجيه؟",
+  "options": [
+   "كمسطرة لقياس النتايج",
+   "كتحذير قانوني",
+   "كتوثيق للكود",
+   "كتدريب للمبتدئين"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/12/0/0#q1",
+  "lessonKey": "ui-design/12/0/0",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "البورتفوليو بيعرض إيه حسب المقال؟",
+  "options": [
+   "عملية التصميم و الشغل السابق",
+   "الشاشات النهائية بس",
+   "عدد المشاريع بس",
+   "شهادات الكورسات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص المقال."
+ },
+ {
+  "id": "ui-design/12/0/0#q2",
+  "lessonKey": "ui-design/12/0/0",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "إيه الغلطة الشائعة؟",
+  "options": [
+   "إنه يبقى شاشات نهائية و سكرين شوتس بس",
+   "إنه يبقى طويل",
+   "إنه يبقى بالإنجليزي",
+   "إنه يبقى أونلاين"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيسميه المقال misconception."
+ },
+ {
+  "id": "ui-design/12/0/0#q3",
+  "lessonKey": "ui-design/12/0/0",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "اللي بيوظّفوا عايزين يشوفوا إيه؟",
+  "options": [
+   "العملية و البحث اللي ورا التصميم النهائي",
+   "الشكل النهائي بس",
+   "سرعة التنفيذ",
+   "عدد الأدوات المستخدمة"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي اتكرر في إجاباتهم."
+ },
+ {
+  "id": "ui-design/12/0/1#q1",
+  "lessonKey": "ui-design/12/0/1",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "إيه أحسن قاعدة في اختيار الشغل؟",
+  "options": [
+   "جودة مش كمية",
+   "كل مشروع عملته",
+   "أحدث مشروع بس",
+   "أكبر مشروع في الميزانية"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص المقال."
+ },
+ {
+  "id": "ui-design/12/0/1#q2",
+  "lessonKey": "ui-design/12/0/1",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "تختار المشاريع على أساس إيه؟",
+  "options": [
+   "إنها توافق الشغل اللي بتدوّر عليه",
+   "إنها الأسهل في الشرح",
+   "إنها الأقدم",
+   "إنها الأكبر عددًا"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/12/0/1#q3",
+  "lessonKey": "ui-design/12/0/1",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "ليه عدد المشاريع المفصّل قليل؟",
+  "options": [
+   "لأن اللي بيوظّف مش هيقرأ كل حاجة كلمة كلمة",
+   "لأن التصميم صعب",
+   "لأن الملف بيكبر",
+   "لأن الشركات بتطلب كده"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب المقال."
+ },
+ {
+  "id": "ui-design/12/0/2#q1",
+  "lessonKey": "ui-design/12/0/2",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "الـ UX story بتحكي إيه؟",
+  "options": [
+   "أحداث من وجهة نظر المستخدم بتبيّن تطور التجربة",
+   "خطة المشروع",
+   "قائمة الميزات",
+   "تاريخ الشركة"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/12/0/2#q2",
+  "lessonKey": "ui-design/12/0/2",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "الذاكرة بتفضل إيه أكتر؟",
+  "options": [
+   "حقائق متحكية في حكاية متماسكة",
+   "قائمة أرقام",
+   "جدول مقارنة",
+   "شاشة واحدة"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال عن أبحاث الذاكرة."
+ },
+ {
+  "id": "ui-design/12/0/2#q3",
+  "lessonKey": "ui-design/12/0/2",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "الحكايات بتفيد الفريق إزاي؟",
+  "options": [
+   "بتوحّد الهدف و بتقنع أصحاب القرار",
+   "بتقلل وقت التصميم",
+   "بتغني عن الاختبار",
+   "بتحدد الـ budget"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيعدده المقال."
+ },
+ {
+  "id": "ui-design/2/0/0#q1",
+  "lessonKey": "ui-design/2/0/0",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "اللون بيعمل إيه في الواجهة حسب الصفحة؟",
+  "options": [
+   "بيوصل معنى و بيبني هوية و بيوضح الحالة",
+   "بيزود سرعة التحميل",
+   "بيقلل حجم الملفات",
+   "بيغني عن النص"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
+  "id": "ui-design/2/0/0#q2",
+  "lessonKey": "ui-design/2/0/0",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "إيه أهم قاعدة في استخدام اللون؟",
+  "options": [
+   "اللون الواحد يبقى ليه معنى واحد",
+   "استخدام أكبر عدد ألوان",
+   "الاعتماد على ألوان البراند بس",
+   "استخدام اللون الأحمر دايماً للتحذير"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول نصيحة في الصفحة."
+ },
+ {
+  "id": "ui-design/2/0/0#q3",
+  "lessonKey": "ui-design/2/0/0",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "ليه تستخدم ألوان النظام؟",
+  "options": [
+   "لأنها بتتكيف مع الوضع و التباين و بتخلي التجربة مألوفة",
+   "لأنها الوحيدة المسموحة",
+   "لأنها أرخص",
+   "لأنها أسرع في التحميل"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بتقوله الصفحة."
  },
  {
   "id": "ui-design/2/0/1#q1",
@@ -66150,6 +66735,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "ui-design/2/0/3#q1",
+  "lessonKey": "ui-design/2/0/3",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "الـ Dark Mode بيعمل إيه؟",
+  "options": [
+   "بيستخدم palette غامقة عشان رؤية مريحة في الإضاءة المنخفضة",
+   "بيسرّع التطبيق",
+   "بيقلل حجم الصور",
+   "بيمنع الإشعارات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "ui-design/2/0/3#q2",
+  "lessonKey": "ui-design/2/0/3",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "ليه متضيفش إعداد appearance جوه التطبيق؟",
+  "options": [
+   "لأنه بيخلي المستخدم يظبط حاجتين و ممكن يفتكر التطبيق بايظ",
+   "لأنه بيزود حجم التطبيق",
+   "لأنه مش مدعوم في الأنظمة",
+   "لأنه بيقلل الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب النصيحة."
+ },
+ {
+  "id": "ui-design/2/0/3#q3",
+  "lessonKey": "ui-design/2/0/3",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "إيه وضع Auto؟",
+  "options": [
+   "بيبدّل بين الفاتح و الغامق حسب الظروف أثناء اليوم",
+   "بيسيب المستخدم يختار يدوي",
+   "بيمنع الوضع الغامق",
+   "بيشتغل في التطبيق بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
   "id": "ui-design/2/0/4#q1",
   "lessonKey": "ui-design/2/0/4",
   "phaseKey": "ui-design/2",
@@ -66193,6 +66823,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
+  "id": "ui-design/2/0/5#q1",
+  "lessonKey": "ui-design/2/0/5",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "التايبوجرافي بتأثر على إيه؟",
+  "options": [
+   "المقروئية و ترتيب المعلومات و شخصية المنتج",
+   "سرعة النت بس",
+   "حجم الملفات",
+   "عدد الشاشات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/2/0/5#q2",
+  "lessonKey": "ui-design/2/0/5",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "إيه أول شرط في حجم الخط؟",
+  "options": [
+   "إنه يبقى مقاس الناس تقدر تقراه بسهولة",
+   "إنه يبقى جديد و مختلف",
+   "إنه يبقى صغير عشان المساحة",
+   "إنه يبقى من خط واحد بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول إرشاد."
+ },
+ {
+  "id": "ui-design/2/0/5#q3",
+  "lessonKey": "ui-design/2/0/5",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "إيه رأي الصفحة في الأوزان الخفيفة؟",
+  "options": [
+   "الأفضل تتجنبها لأنها صعبة في القراية",
+   "مطلوبة للعناوين",
+   "أسرع في التحميل",
+   "مناسبة للنصوص الطويلة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
  },
  {
   "id": "ui-design/2/0/7#q1",
@@ -66328,6 +67003,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/3/0/0#q1",
+  "lessonKey": "ui-design/3/0/0",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "التخطيط الكويس بيعمل إيه؟",
+  "options": [
+   "بيتكيف مع المقاسات و الاتجاهات و بيوضح المحتوى",
+   "بيثبت على مقاس واحد",
+   "بيستخدم أكبر مساحة",
+   "بيخفي المحتوى الأقل أهمية"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
+  "id": "ui-design/3/0/0#q2",
+  "lessonKey": "ui-design/3/0/0",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "إيه اللي التخطيط بيتكيف معاه؟",
+  "options": [
+   "مقاسات الشاشة و الاتجاهات و التقسيم",
+   "لغة البرمجة",
+   "عدد المطورين",
+   "سرعة النت"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول سطر في الصفحة."
+ },
+ {
+  "id": "ui-design/3/0/0#q3",
+  "lessonKey": "ui-design/3/0/0",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "ليه العلاقة المألوفة بين العناصر مهمة؟",
+  "options": [
+   "عشان المستخدم يكتشف الميزات بسرعة",
+   "عشان الشكل يبقى أجمل",
+   "عشان التحميل يبقى أسرع",
+   "عشان الكود يبقى أقصر"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
  },
  {
   "id": "ui-design/3/0/1#q1",
@@ -66510,6 +67230,51 @@
   "why": "ده الـ output الحقيقي من المتصفح."
  },
  {
+  "id": "ui-design/3/0/5#q1",
+  "lessonKey": "ui-design/3/0/5",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "تخطيط الصفحة الكبير بيتعمل بإيه؟",
+  "options": [
+   "بتقنية من تقنيات CSS",
+   "بالصور",
+   "بالجافاسكريبت بس",
+   "بمكتبة خارجية"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف موديول Macro layouts."
+ },
+ {
+  "id": "ui-design/3/0/5#q2",
+  "lessonKey": "ui-design/3/0/5",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "المكونات الصغيرة لازم تبقى إزاي؟",
+  "options": [
+   "مرنة تتحط في أي مكان",
+   "ثابتة المقاس",
+   "بنفس العرض دايماً",
+   "من غير CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف موديول Micro layouts."
+ },
+ {
+  "id": "ui-design/3/0/5#q3",
+  "lessonKey": "ui-design/3/0/5",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "موديول الـ media features بيجمع إيه؟",
+  "options": [
+   "كل الطرق اللي بتخلي التصميم يستجيب للأجهزة و التفضيلات",
+   "كل أنواع الصور",
+   "كل خطوط الويب",
+   "كل أدوات الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الموديول."
+ },
+ {
   "id": "ui-design/5/0/10#q1",
   "lessonKey": "ui-design/5/0/10",
   "phaseKey": "ui-design/5",
@@ -66553,6 +67318,141 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/5/0/11#q1",
+  "lessonKey": "ui-design/5/0/11",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الأيقونة الفعّالة بتعبّر عن إيه؟",
+  "options": [
+   "مفهوم واحد بطريقة الناس تفهمها فورًا",
+   "أكبر عدد من التفاصيل",
+   "شخصية التطبيق",
+   "نص طويل"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "ui-design/5/0/11#q2",
+  "lessonKey": "ui-design/5/0/11",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي الأيقونة صعبة القراية؟",
+  "options": [
+   "التفاصيل الزيادة",
+   "اللون الأسود",
+   "الحجم الكبير",
+   "الشكل الدائري"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
+ },
+ {
+  "id": "ui-design/5/0/11#q3",
+  "lessonKey": "ui-design/5/0/11",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يبقى متسق بين الأيقونات؟",
+  "options": [
+   "الحجم و مستوى التفاصيل و سمك الخط و المنظور",
+   "لون البراند بس",
+   "اسم الملف",
+   "ترتيب التصدير"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الإرشاد."
+ },
+ {
+  "id": "ui-design/5/0/2#q1",
+  "lessonKey": "ui-design/5/0/2",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الزرار بيعمل إيه؟",
+  "options": [
+   "بيبدأ فعل فوري",
+   "بيفتح صفحة جديدة دايماً",
+   "بيحفظ البيانات",
+   "بيغيّر اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "ui-design/5/0/2#q2",
+  "lessonKey": "ui-design/5/0/2",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "إيه التلات حاجات اللي بتوصل وظيفة الزرار؟",
+  "options": [
+   "Style و Content و Role",
+   "اللون و الحجم و الظل",
+   "النص و الصورة و الفيديو",
+   "الضغط و السحب و النقر"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بتعدده الصفحة."
+ },
+ {
+  "id": "ui-design/5/0/2#q3",
+  "lessonKey": "ui-design/5/0/2",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "إمتى التطبيق بيحس إنه بديهي؟",
+  "options": [
+   "لما الأزرار تبقى سهلة التعرف و الفهم",
+   "لما تبقى ألوانه كتير",
+   "لما تبقى كلها نص بس",
+   "لما تبقى في مكان واحد"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/6/0/0#q1",
+  "lessonKey": "ui-design/6/0/0",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "الحركة بتعمل إيه في الواجهة؟",
+  "options": [
+   "بتوصل حالة و بتدي فيدباك و بتثري التجربة",
+   "بتسرّع التطبيق",
+   "بتقلل حجم الملفات",
+   "بتغني عن النص"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
+  "id": "ui-design/6/0/0#q2",
+  "lessonKey": "ui-design/6/0/0",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "إيه أول إرشاد في الحركة؟",
+  "options": [
+   "إنها تتضاف بقصد من غير ما تطغى على التجربة",
+   "إنها تبقى في كل شاشة",
+   "إنها تبقى سريعة",
+   "إنها تبقى تلقائية"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول Best practice."
+ },
+ {
+  "id": "ui-design/6/0/0#q3",
+  "lessonKey": "ui-design/6/0/0",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "ليه الحركة لازم تبقى اختيارية؟",
+  "options": [
+   "لأن مش كل الناس قادرة أو عايزة يشوفوها",
+   "لأنها بتقلل الأداء",
+   "لأنها بتزود الحجم",
+   "لأن الأنظمة بتمنعها"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب الإرشاد."
  },
  {
   "id": "ui-design/6/0/2#q1",
@@ -66778,6 +67678,456 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/7/0/0#q1",
+  "lessonKey": "ui-design/7/0/0",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "إيه الأصل في الـ onboarding؟",
+  "options": [
+   "إن التطبيق يبقى مفهوم من التجربة، و الـ onboarding سريع و اختياري",
+   "إنه يشرح كل ميزة",
+   "إنه يبقى إجباري",
+   "إنه يبقى فيديو طويل"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/7/0/0#q2",
+  "lessonKey": "ui-design/7/0/0",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "إيه أفضل طريقة للتعليم؟",
+  "options": [
+   "التفاعل، إن المستخدم يعمل المهمة بنفسه",
+   "شرح مكتوب طويل",
+   "فيديو",
+   "أسئلة متكررة"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول Best practice."
+ },
+ {
+  "id": "ui-design/7/0/0#q3",
+  "lessonKey": "ui-design/7/0/0",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "ليه الشرح الطويل مش مفيد؟",
+  "options": [
+   "لأن الناس بيفهموا و يفتكروا أكتر لما يعملوا المهمة",
+   "لأنه بياخد مساحة",
+   "لأنه بيبطأ التطبيق",
+   "لأنه مش مدعوم"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب الإرشاد."
+ },
+ {
+  "id": "ui-design/7/0/1#q1",
+  "lessonKey": "ui-design/7/0/1",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ tab bar بتعمل إيه؟",
+  "options": [
+   "بتنقل بين الأقسام الرئيسية للتطبيق",
+   "بتوضح مسار ملف",
+   "بتدور على كلمة",
+   "بتعرض قائمة جانبية"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف المكون في الصفحة."
+ },
+ {
+  "id": "ui-design/7/0/1#q2",
+  "lessonKey": "ui-design/7/0/1",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ sidebar بتظهر فين؟",
+  "options": [
+   "على ناحية البداية من الشاشة",
+   "في النص",
+   "تحت خالص",
+   "في شريط علوي"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف المكون."
+ },
+ {
+  "id": "ui-design/7/0/1#q3",
+  "lessonKey": "ui-design/7/0/1",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "المستخدم بيدوّر على كلمة معينة بإيه؟",
+  "options": [
+   "حقل بحث",
+   "مسار ملف",
+   "قائمة جانبية",
+   "شريط تبويبات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف search field."
+ },
+ {
+  "id": "ui-design/7/0/2#q1",
+  "lessonKey": "ui-design/7/0/2",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ user interview بتعمل إيه؟",
+  "options": [
+   "بتسأل و تسمع و تتابع بأسئلة أكتر عشان تفهم",
+   "بتختبر الواجهة",
+   "بتقيس سرعة الموقع",
+   "بتعمل personas أوتوماتيك"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/7/0/2#q2",
+  "lessonKey": "ui-design/7/0/2",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ user interviews بتتلخبط مع إيه؟",
+  "options": [
+   "usability tests",
+   "A/B tests",
+   "surveys",
+   "card sorting"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/7/0/2#q3",
+  "lessonKey": "ui-design/7/0/2",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "بتستخدم في أنهي مرحلة؟",
+  "options": [
+   "مرحلة الـ discovery",
+   "مرحلة الإطلاق",
+   "بعد الإطلاق بس",
+   "في التطوير بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/7/0/3#q1",
+  "lessonKey": "ui-design/7/0/3",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ persona إيه؟",
+  "options": [
+   "وصف خيالي لكن واقعي لمستخدم نموذجي أو مستهدف",
+   "إحصائية عن السوق",
+   "قائمة ميزات المنتج",
+   "تقرير مالي"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/7/0/3#q2",
+  "lessonKey": "ui-design/7/0/3",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ personas لازم تتبني على إيه؟",
+  "options": [
+   "بحث مع مستخدمين حقيقيين",
+   "رأي فريق التصميم",
+   "تحليل المنافسين بس",
+   "بيانات التحليلات بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده شرط المقال."
+ },
+ {
+  "id": "ui-design/7/0/3#q3",
+  "lessonKey": "ui-design/7/0/3",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "مين الأحسن يشارك في صنعها؟",
+  "options": [
+   "الفريق كله، عشان يصدقوها و يستخدموها",
+   "المصمم لوحده",
+   "الـ product manager لوحده",
+   "وكالة برّه"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/7/0/4#q1",
+  "lessonKey": "ui-design/7/0/4",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "المشارك في card sorting بيعمل إيه؟",
+  "options": [
+   "بيرتب كروت فيها عناصر لمجموعات حسب منطقه",
+   "بيقيّم جمال التصميم",
+   "بيختبر سرعة الموقع",
+   "بيجاوب على استبيان"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الطريقة."
+ },
+ {
+  "id": "ui-design/7/0/4#q2",
+  "lessonKey": "ui-design/7/0/4",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الطريقة بتكشف إيه؟",
+  "options": [
+   "الـ mental models بتاعة المستخدمين للـ information architecture",
+   "عدد الزوار",
+   "أسعار المنافسين",
+   "أخطاء الكود"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/7/0/4#q3",
+  "lessonKey": "ui-design/7/0/4",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين الحضوري و عن بعد؟",
+  "options": [
+   "الحضوري كروت ورقية و عن بعد كروت رقمية",
+   "الحضوري أدق علميًا",
+   "عن بعد للمبتدئين بس",
+   "مفيش فرق خالص"
+  ],
+  "correctIndex": 0,
+  "why": "ده الفرق اللي بيوصفه المقال."
+ },
+ {
+  "id": "ui-design/7/0/5#q1",
+  "lessonKey": "ui-design/7/0/5",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ user journey بتغطي إيه؟",
+  "options": [
+   "تجربة عالية المستوى عبر القنوات و على مدى وقت",
+   "تفاعلات شاشة واحدة",
+   "قائمة الميزات",
+   "خطة الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفها في المقال."
+ },
+ {
+  "id": "ui-design/7/0/5#q2",
+  "lessonKey": "ui-design/7/0/5",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ user flow بتعمل إيه؟",
+  "options": [
+   "بتزوّم على تفاعلات محددة في مسار شائع جوه المنتج",
+   "بتوصف السوق",
+   "بتحدد الأسعار",
+   "بتقيس الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفها في المقال."
+ },
+ {
+  "id": "ui-design/7/0/5#q3",
+  "lessonKey": "ui-design/7/0/5",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيفرّق الاتنين؟",
+  "options": [
+   "مستوى التفصيل و التركيز",
+   "الأدوات المستخدمة",
+   "حجم الفريق",
+   "عدد المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/7/0/6#q1",
+  "lessonKey": "ui-design/7/0/6",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "الـ usability testing بيعمل إيه؟",
+  "options": [
+   "بيراقب ناس و هما بيحاولوا مهمة واقعية على واجهة",
+   "بيسأل الناس عن رأيهم في الأسعار",
+   "بيحلل المنافسين",
+   "بيختبر سرعة السيرفر"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/7/0/6#q2",
+  "lessonKey": "ui-design/7/0/6",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "ليه المصمم لوحده مش كفاية؟",
+  "options": [
+   "لأن التصميم لازم يتكرر على أساس ملاحظة مستخدمين حقيقيين",
+   "لأنه بيغلط كتير",
+   "لأنه مش بيعرف الأدوات",
+   "لأن الاختبار أرخص"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/7/0/6#q3",
+  "lessonKey": "ui-design/7/0/6",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "إيه العناصر الأربعة الأساسية؟",
+  "options": [
+   "facilitator و tasks و design و participant",
+   "budget و timeline و team و tools",
+   "persona و journey و flow و map",
+   "survey و interview و poll و test"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيعدده المقال."
+ },
+ {
+  "id": "ui-design/7/0/7#q1",
+  "lessonKey": "ui-design/7/0/7",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "ليه اسمها heuristics؟",
+  "options": [
+   "لأنها قواعد عامة مش إرشادات استخدام محددة",
+   "لأنها قياسات رقمية",
+   "لأنها قوانين إلزامية",
+   "لأنها خاصة بالهواتف بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده تفسير المقال."
+ },
+ {
+  "id": "ui-design/7/0/7#q2",
+  "lessonKey": "ui-design/7/0/7",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "المبدأ الأول بيلزم التصميم بإيه؟",
+  "options": [
+   "إنه يخلي المستخدم عارف إيه اللي بيحصل بفيدباك في وقت معقول",
+   "إنه يستخدم ألوان قليلة",
+   "إنه يقلل عدد الشاشات",
+   "إنه يمنع الأخطاء كلها"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص المبدأ الأول."
+ },
+ {
+  "id": "ui-design/7/0/7#q3",
+  "lessonKey": "ui-design/7/0/7",
+  "phaseKey": "ui-design/7",
+  "kind": "concept",
+  "prompt": "المبدأ التاني بيمنع إيه؟",
+  "options": [
+   "المصطلحات الداخلية و الـ jargon",
+   "الصور الكبيرة",
+   "الأنيميشن",
+   "الـ dark mode"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص المبدأ التاني."
+ },
+ {
+  "id": "ui-design/8/0/4#q1",
+  "lessonKey": "ui-design/8/0/4",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "الـ prototype بيمثل إيه؟",
+  "options": [
+   "فرضية حل تصميم مقترح لمشكلة تصميم معينة",
+   "المنتج النهائي",
+   "خطة المشروع",
+   "تقرير الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/8/0/4#q2",
+  "lessonKey": "ui-design/8/0/4",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "إيه الأرخص في التغيير؟",
+  "options": [
+   "الـ prototype مش الكود",
+   "الكود مش الـ prototype",
+   "الاتنين زي بعض",
+   "مفيش فرق في التكلفة"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/8/0/4#q3",
+  "lessonKey": "ui-design/8/0/4",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد نوع الـ prototype؟",
+  "options": [
+   "هدف الاختبار و اكتمال التصميم و الأدوات و الموارد",
+   "عدد أعضاء الفريق بس",
+   "ميزانية التسويق",
+   "نوع الشركة"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيعدده المقال."
+ },
+ {
+  "id": "ui-design/8/0/5#q1",
+  "lessonKey": "ui-design/8/0/5",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "الـ prototype specification بيكتب إيه؟",
+  "options": [
+   "تفاصيل غامضة في التصميم زي حجم الخط و حالات العنصر",
+   "كود الإنتاج",
+   "خطة التسويق",
+   "تقرير الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف المقال."
+ },
+ {
+  "id": "ui-design/8/0/5#q2",
+  "lessonKey": "ui-design/8/0/5",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "إيه فايدتها الأساسية؟",
+  "options": [
+   "بتشيل الغموض و بتقلل تكلفة التواصل",
+   "بتخلي التصميم أجمل",
+   "بتسرّع التحميل",
+   "بتقلل عدد الشاشات"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/8/0/5#q3",
+  "lessonKey": "ui-design/8/0/5",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "ليه مهمة في الفرق اللي بتشتغل بعيد؟",
+  "options": [
+   "بتقلل الاجتماعات و بتغني عن حفظ القرارات",
+   "بتلغي الحاجة للتصميم",
+   "بتخلي الكل يشتغل لوحده",
+   "بتقلل عدد المطورين"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيقوله المقال."
  },
  {
   "id": "ui-design/9/0/0#q1",
@@ -67138,6 +68488,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/9/0/7#q1",
+  "lessonKey": "ui-design/9/0/7",
+  "phaseKey": "ui-design/9",
+  "kind": "concept",
+  "prompt": "التصميم للـ accessibility بيعمل إيه؟",
+  "options": [
+   "بيوصل لجمهور أكبر و بيعمل تجربة أشمل",
+   "بيبطأ التطبيق",
+   "بيزود التكلفة بس",
+   "بيغيّر البراند"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/9/0/7#q2",
+  "lessonKey": "ui-design/9/0/7",
+  "phaseKey": "ui-design/9",
+  "kind": "concept",
+  "prompt": "إيه معنى إن الواجهة قابلة للإدراك؟",
+  "options": [
+   "إنها مش معتمدة على وسيلة واحدة و تشتغل بالسمع أو اللمس أو النظر",
+   "إنها سريعة",
+   "إنها بسيطة الشكل",
+   "إنها بتشتغل بدون إنترنت"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف Perceivable."
+ },
+ {
+  "id": "ui-design/9/0/7#q3",
+  "lessonKey": "ui-design/9/0/7",
+  "phaseKey": "ui-design/9",
+  "kind": "concept",
+  "prompt": "إيه معنى إنها قابلة للتكيّف؟",
+  "options": [
+   "إنها بتتظبط مع إعدادات المستخدم و ميزات النظام",
+   "إنها بتتغير لونها",
+   "إنها بتكبر لوحدها",
+   "إنها بتشتغل على كل الأجهزة"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف Adaptable."
  },
  {
   "id": "ui-design/9/0/9#q1",

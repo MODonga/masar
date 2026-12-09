@@ -7626,7 +7626,8 @@
        },
        {
         "name": "Material Design Foundations",
-        "source": "m3-foundations"
+        "source": "m3-foundations",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 96 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Layout Principles in HIG",
@@ -7684,7 +7685,8 @@
        },
        {
         "name": "Typography in Material Design",
-        "source": "m3-typography"
+        "source": "m3-typography",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 64 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Text Styling in CSS",
@@ -7818,11 +7820,13 @@
       "items": [
        {
         "name": "Components Overview in Material",
-        "source": "m3-components"
+        "source": "m3-components",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 64 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Buttons in Material",
-        "source": "m3-buttons"
+        "source": "m3-buttons",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 61 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Buttons in HIG",
@@ -7830,15 +7834,18 @@
        },
        {
         "name": "Text Fields in Material",
-        "source": "m3-textfields"
+        "source": "m3-textfields",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 65 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Dialogs in Material",
-        "source": "m3-dialogs"
+        "source": "m3-dialogs",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 61 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Navigation Bar in Material",
-        "source": "m3-navbar"
+        "source": "m3-navbar",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 68 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Components in Figma",
@@ -7866,7 +7873,8 @@
        },
        {
         "name": "Icons in Material Design",
-        "source": "m3-icons"
+        "source": "m3-icons",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 59 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        }
       ]
      }
@@ -7884,7 +7892,8 @@
        },
        {
         "name": "Motion in Material Design",
-        "source": "m3-motion"
+        "source": "m3-motion",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 60 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "CSS Transitions for Designers",
@@ -8034,7 +8043,8 @@
        },
        {
         "name": "Designing for Accessibility in Material",
-        "source": "m3-a11y"
+        "source": "m3-a11y",
+        "sourceNote": "Material Design 3 page is a JavaScript-only shell: HTTP 200 but only 77 characters of text to a plain fetch (checked 2026-12-09), all of it \"This website requires JavaScript\". The verifier sees none of the page, so no quote can be checked against it. Held rather than citing a different page that does not say this."
        },
        {
         "name": "Images Tutorial",

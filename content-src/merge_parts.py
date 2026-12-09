@@ -42,9 +42,15 @@ def uniq(items, key, label):
     return out
 
 
-def uniq_sources(items):
+def uniq_sources(items, reading_url=None):
     # Two agents can register the same URL under the same slug with different display names.
     # That is not a conflict: the facts that matter are the URL, the live page title, the kind and the check date.
+    #
+    # When two parts register the same slug with a DIFFERENT url, the winner is the url a reading lesson
+    # is checked against: a reading lesson proves its quotes appear on that exact page, so a registry entry
+    # pointing anywhere else makes the lesson fail. Every other field comes from the first registration.
+    # This is the Apple HIG case: C's part points hig-* at the page's .md alternate, another part still
+    # carries the human-facing page. Without this rule the .md entry loses and all 15 HIG lessons fail.
     seen, out, renamed, warn = {}, [], 0, []
     for it in items:
         k = it['slug']
@@ -52,7 +58,13 @@ def uniq_sources(items):
             a, b = seen[k], it
             same = all(a.get(f) == b.get(f) for f in ('url', 'pageTitle', 'kind', 'httpStatus', 'checkedAt'))
             if not same:
-                warn.append('%s: %s has %s, %s has %s' % (k, a.get('_part'), a.get('url'), b.get('_part'), b.get('url')))
+                if reading_url and k in reading_url:
+                    b['url'] = reading_url[k]
+                    a['url'] = reading_url[k]
+                    warn.append('%s: url taken from the reading lesson (%s); %s had %s, %s had %s'
+                                % (k, reading_url[k], a.get('_part'), 'a different url', b.get('_part'), b.get('url')))
+                else:
+                    warn.append('%s: %s has %s, %s has %s' % (k, a.get('_part'), a.get('url'), b.get('_part'), b.get('url')))
                 continue
             renamed += 1
             continue
@@ -91,7 +103,17 @@ for q in acc['questions']:
         if head in ALIASES:
             q[f] = ALIASES[head] + '/' + tail
 
-sources = uniq_sources(acc['sources'])
+# url each slug is actually verified against, taken from the reading lessons that cite it
+_reading_url = {}
+for _l in acc['lessons']:
+    if _l.get('lang') == 'reading' and _l.get('sourceSlug'):
+        _url = None
+        for _s in acc['sources']:
+            if _s['slug'] == _l['sourceSlug'] and _s.get('_part') == _l.get('_part'):
+                _url = _s.get('url')
+        if _url:
+            _reading_url[_l['sourceSlug']] = _url
+sources = uniq_sources(acc['sources'], _reading_url)
 lessons = uniq(acc['lessons'], 'key', 'lessons')
 questions = uniq(acc['questions'], 'id', 'questions')
 lessons.sort(key=lambda x: x['key'])

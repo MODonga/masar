@@ -213,142 +213,142 @@
   {
    "slug": "hig",
    "name": "Human Interface Guidelines | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines",
+   "url": "https://developer.apple.com/design/human-interface-guidelines.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Human Interface Guidelines | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-a11y",
    "name": "Accessibility | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Accessibility | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-buttons",
    "name": "Buttons | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/buttons.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Buttons | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-color",
    "name": "Color | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/color.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Color | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-dark",
    "name": "Dark Mode | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Dark Mode | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-feedback",
    "name": "Feedback | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/feedback.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Feedback | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-icons",
    "name": "Icons | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/icons",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/icons.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Icons | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-layout",
    "name": "Layout | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/layout.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Layout | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-motion",
    "name": "Motion | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/motion.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Motion | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-navigation",
    "name": "Navigation and search | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Navigation and search | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-onboarding",
    "name": "Onboarding | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Onboarding | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-rtl",
    "name": "Right to left | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Right to left | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-typography",
    "name": "Typography | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Typography | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "hig-writing",
    "name": "Writing | Apple Developer Documentation",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/writing",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/writing.md",
    "version": "live page",
    "kind": "official-docs",
    "pageTitle": "Writing | Apple Developer Documentation",
    "httpStatus": 200,
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "m3-a11y",
@@ -9066,6 +9066,1196 @@
    "passCheck": [
     "الأربع أرقام مكتوبين بالأرقام زي ما في الصفحة",
     "الفرق بين RUM و synthetic مكتوب بكلامك من غير نسخ"
+   ]
+  },
+  {
+   "key": "ui-design/11/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 11,
+   "topic": "Design Critiques (industry practice source)",
+   "sourceSlug": "nn-critique",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ critique مش حكم على الشغل",
+     "body": "المقال بيفرّق بين إنك تنقد تصميم و إنك تحكم عليه. الـ critique جلسة هدفها تحسين الشغل، و بتتحلل التصميم على أساس إنه بيحقق أهدافه و لا لأ.",
+     "quotes": [
+      "Design critique: Refers to analyzing a design, and giving feedback on whether it meets its objectives.",
+      "A design critique usually manifests as a group conversation with the ultimate goal of improving a design. It does not mean simply judging a design."
+     ]
+    },
+    {
+     "heading": "standalone critique مقابل design review",
+     "body": "فيه نوعين مختلفين. الـ standalone critique غرضه الوحيد تحسين حاجة معينة، أما الـ design review فتقييم على أساس مجموعة heuristics و بيحصل غالبًا في آخر العملية عشان موافقة و انتقال للمرحلة اللي بعدها.",
+     "quotes": [
+      "Standalone critiques are gatherings with the sole purpose of improving a particular piece of work."
+     ]
+    },
+    {
+     "heading": "الأدوار و النطاق",
+     "body": "في الـ standalone critique فيه دورين: اللي بيعرض و اللي بينقد، و الاتنين ممكن يكونوا أكتر من شخص. و من غير نطاق واضح للجلسة بتبقى فوضى، فبتحدد إيه اللي ينفع يتنقد قبل ما تحدد مين هيحضر و لمدة قد إيه.",
+     "quotes": [
+      "In a standalone critique, there are two roles: the presenter and the critiquer.",
+      "Critiques will only prove beneficial if there are unambiguous boundaries for what can and should be critiqued."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب الفرق بين الـ standalone critique و الـ design review في سطرين، و بعدين حدد لمشروع عندك مين الـ presenter و مين الـ critiquer و إيه اللي خارج نطاق الجلسة.",
+   "passCheck": [
+    "الفرق بين النوعين مكتوب بسطرين من غير نسخ",
+    "الأدوار و حدود النطاق مكتوبين لمشروع حقيقي"
+   ]
+  },
+  {
+   "key": "ui-design/12/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 12,
+   "topic": "Case Study Structure (industry practice source)",
+   "sourceSlug": "nn-portfolio",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "البورتفوليو بيقول انت مين",
+     "body": "البورتفوليو مش أرشيف شغل، هو عرض لعملية التصميم و للشغل القديم، و من خلاله بيتعرف اللي قدامك على تخصصك و قوتك و طريقتك.",
+     "quotes": [
+      "A portfolio highlighting your design process and past work shows others who you are as a designer.",
+      "UX-design portfolios showcase who their owners are: the areas in which they specialize, their strengths, their processes, and their design styles."
+     ]
+    },
+    {
+     "heading": "أشهر غلطة",
+     "body": "كتير فاكرين إن البورتفوليو شاشات نهائية و سكرين شوتس بس، و ده misunderstanding شائع بيلغي أهم جزء: إزاي وصلت للشكل ده.",
+     "quotes": [
+      "A common misconception about design portfolios is that they are only made up of final UI designs and screenshots."
+     ]
+    },
+    {
+     "heading": "اللي بيوظّف بيدوّر على إيه",
+     "body": "المقال جمع رأي 204 من اللي بيوظّفوا في UX، و اللي بيتكرر إنهم عايزين يشوفوا المشكلة و دورك و القيود، و العملية اللي ورا التصميم النهائي.",
+     "quotes": [
+      "Show me how you started with an opportunity and produced real value for a user and the organization.",
+      "Don’t just show me the finished product. I want to see the messy process and all the work and research that was put in to land on that shiny polished design."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تلات حاجات اللي بيوظّفوا قالوا إنهم بيدوّروا عليها، و بعدين اختار مشروع واحد عندك و اكتب فيه المشكلة، دورك، القيود، و إيه اللي اتغيّر بعد البحث.",
+   "passCheck": [
+    "التلاتة مكتوبين من نص المقال",
+    "المشكلة و الدور و القيود مكتوبين لمشروع حقيقي عندك"
+   ]
+  },
+  {
+   "key": "ui-design/11/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 11,
+   "topic": "Giving Actionable Feedback (industry practice source)",
+   "sourceSlug": "nn-critique-derailed",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الفيدباك اللي مبيتحلش",
+     "body": "جلسات الـ critique بتتملي سيناريوهات افتراضية و اقتراحات مش قابلة للتنفيذ، و ده بيخلي الجلسة تدور في مكانها بدل ما تقدم حاجة.",
+     "quotes": [
+      "Feedback during design critiques can be filled with hypothetical scenarios and unactionable suggestions."
+     ]
+    },
+    {
+     "heading": "تلات حاجات بتخرج الجلسة عن المسار",
+     "body": "المقال بيسمّي تلات مصادر للانحراف: سيناريوهات مش مدعومة ببيانات، و فيدباك شخصي عن حاجة برّه سيطرة المصمم، و أسئلة برّه الموضوع أو بدري أوي على المرحلة.",
+     "quotes": [
+      "Hypothetical scenarios: Situations which are not supported by data or arguments presented for the sake of arguing",
+      "Unhelpful and unactionable feedback: Personal opinions about the design or about elements outside the designer’s control",
+      "Off-topic or premature questions: Questions that aren’t related to the design or are asked too early in the design process"
+     ]
+    },
+    {
+     "heading": "اللي بيلعب devil’s advocate",
+     "body": "ده شخص بيقدّم رأي مخالف عشان يختبر صحته، من غير ما يكون مقتنع بالرأي ده فعلًا. المقال بيشرح إزاي تتعامل معاه من غير ما تخسر الفيدباك.",
+     "quotes": [
+      "A devil’s advocate is a person who presents a counter, opposing, or unpopular argument to test its validity, without actually being committed to it."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب التلات أسباب للانحراف، و في أول critique تحضرها بعد كده سجّل كل تعليق و صنّفه: افتراضي، مش قابل للتنفيذ، أو برّه الموضوع.",
+   "passCheck": [
+    "التلات أسباب مكتوبين بكلامك",
+    "كل تعليق في الجلسة متصنّف في واحد من التلاتة"
+   ]
+  },
+  {
+   "key": "ui-design/11/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 11,
+   "topic": "Iterating on Feedback (industry practice source)",
+   "sourceSlug": "nn-iterative-case",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "إعادة تصميم اتبنت على اختبار متكرر",
+     "body": "المقال حالة حقيقية: إعادة تصميم صفحة NN/g نفسها، و اللي اتوازن فيه أهداف تصميم متعددة عن طريق prototyping سريع متكرر و usability testing، مش عن طريق الرأي.",
+     "quotes": [
+      "The NN/g homepage redesign relied on rapid iterative prototyping, and usability testing, to balance multiple design objectives."
+     ]
+    },
+    {
+     "heading": "أهداف عن النتيجة مش عن الميزة",
+     "body": "التلات أهداف اللي خرجوا من البحث و من الأهداف الداخلية كانوا متعلقين بالنتايج اللي عايزينها، مش بقائمة features. الفرق ده هو اللي بيخلي الهدف قابل للقياس.",
+     "quotes": [
+      "each of them related to outcomes, not just features"
+     ]
+    },
+    {
+     "heading": "المبادئ بقت مسطرة قياس",
+     "body": "الأهداف مبقتش كلام على ورق، بقت مرجع للقرارات و مسطرة للنتايج. لما اختلفوا على عدد الألوان، رجعوا للهدف و حتّوه.",
+     "quotes": [
+      "These design principles became both a guide in making design tradeoffs and a yardstick for measuring outcomes.",
+      "debates about how many different colors to use were ultimately resolved by revisiting the goal of creating a minimalist aesthetic"
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب التلات أهداف بتاعة إعادة التصميم زي ما هم في المقال، و بعدين حوّل هدف واحد في مشروعك من ميزة لهدف متعلق بالنتيجة و قول هتقيسه بإيه.",
+   "passCheck": [
+    "التلات أهداف مكتوبين زي ما في المقال",
+    "هدفك الجديد بيتقاس بنتيجة مش بميزة"
+   ]
+  },
+  {
+   "key": "ui-design/12/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 12,
+   "topic": "Presenting Design Decisions (industry practice source)",
+   "sourceSlug": "nn-stories",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "تعريف الـ UX story",
+     "body": "الحكاية في UX مش قصة نجاح للمشروع، هي سرد أحداث من وجهة نظر المستخدم بتبيّن إزاي التجربة بتتطور.",
+     "quotes": [
+      "A UX story is an account of events from the user’s perspective; the events in the story show the evolution of an experience."
+     ]
+    },
+    {
+     "heading": "ليه الحكاية بتفضل في الدماغ",
+     "body": "أبحاث الذاكرة بتقول إن الحقائق اللي متحكية في حكاية متماسكة بتفضل أكتر من الحقائق المتفرقة. و المستمع بيفتكر الخلاصة و بيعدّل التفاصيل على معرفته السابقة.",
+     "quotes": [
+      "people’s memory is better when facts are laced together in a coherent story than when they are presented independently, in isolation from each other"
+     ]
+    },
+    {
+     "heading": "الحكاية بتعمل إيه للفريق",
+     "body": "لما تستخدمها صح، الحكاية بتعمل مفردات مشتركة و بتضيف لذاكرة المؤسسة و بتوحّد الفريق على هدف واحد و بتقنع أصحاب القرار.",
+     "quotes": [
+      "When used to their full potential, UX stories create a shared vocabulary, add to the organizational memory, focus the team on a common goal, ignite the audience’s imagination, and persuade stakeholders"
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الـ UX story، و بعدين حوّل قرار تصميم واحد في مشروعك لحكاية من وجهة نظر المستخدم في خمس سطور، تبدأ من المستخدم مش من الشاشة.",
+   "passCheck": [
+    "التعريف مكتوب من المقال",
+    "الحكاية بتبدأ من المستخدم و بتبيّن تغيّر التجربة"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "User Interviews (industry practice source)",
+   "sourceSlug": "nn-interviews",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "إيه هي الـ user interview",
+     "body": "طريقة بحث بيسأل فيها الـ interviewer المشاركين عن موضوع، و يسمع ردودهم، و يتابع بأسئلة أكتر عشان يفهم أعمق.",
+     "quotes": [
+      "A user interview is a research method where the interviewer asks participants questions about a topic, listens to their responses, and follows up with further questions to learn more."
+     ]
+    },
+    {
+     "heading": "بتفيد في إيه",
+     "body": "لما تتعمل صح، بتدّيك نظرة عميقة في مين المستخدمين و حياتهم و تحدياتهم، و عشان كده هي أداة مناسبة جدًا في مرحلة الـ discovery.",
+     "quotes": [
+      "user interviews provide in-depth insight into who your users are, their lives, experiences, and challenges",
+      "user interviews are an excellent tool to use in discovery"
+     ]
+    },
+    {
+     "heading": "مش usability test",
+     "body": "الاتنين بيتلخبطوا لأنهم غالبًا فرد مع فرد، لكن الهدف مختلف: المقابلة بتفهم المستخدم و تجربته، مش بتقيس استخدام واجهة.",
+     "quotes": [
+      "User Interviews are often confused with usability tests"
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الـ user interview، و بعدين اكتب خمس أسئلة discovery لمستخدم في مشروعك، بشرط إن ولا سؤال فيهم يسأله \"إنت عايز إيه\".",
+   "passCheck": [
+    "التعريف مكتوب من المقال",
+    "الخمس أسئلة عن التجربة مش عن الحل"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/3",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "Personas (industry practice source)",
+   "sourceSlug": "nn-personas",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ persona إيه بالظبط",
+     "body": "الـ persona وصف خيالي لكن واقعي لمستخدم نموذجي أو مستهدف. قوتها إنها بتحوّل أرقام و شرائح لمستخدم واحد ملموس، لأن الدماغ بتتمسك بالمثال المحدد أكتر من التعميم.",
+     "quotes": [
+      "A persona is a fictional, yet realistic, description of a typical or target user of the product.",
+      "Personas are powerful UX deliverables that take advantage of the human tendency to be more captivated by concrete instances than generalizations."
+     ]
+    },
+    {
+     "heading": "لازم تتبني على بحث",
+     "body": "الـ persona ممكن تكون شخص متخيّل، بس لازم تكون مبنية على معلومات عن ناس حقيقيين. من غير بحث بتتحول لرأي المصمم في المستخدم.",
+     "quotes": [
+      "Personas must be based on user research to accurately represent a product’s users."
+     ]
+    },
+    {
+     "heading": "تتعمل كفريق",
+     "body": "أحسن طريقة إن الفريق كله يشارك في صنعها، لأن اللي شارك في صنعها هيبقى أكثر ميل لإنه يصدقها و يستخدمها و يعرّفها لغيره.",
+     "quotes": [
+      "Persona creation is best done as a team: those people involved in the process will be more likely to believe in them, use them, and promote them to others."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الـ persona، و بعدين خد خمس ملاحظات حقيقية من مستخدمين (مقابلة أو ملاحظة سلوك) و اعمل منهم persona واحدة فيها الاسم و السلوك و الهدف و المصدر اللي جابت كل معلومة.",
+   "passCheck": [
+    "التعريف مكتوب من المقال",
+    "كل معلومة في الـ persona ليها مصدر من ملاحظة حقيقية"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "Card Sorting (industry practice source)",
+   "sourceSlug": "nn-cardsort",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الطريقة نفسها",
+     "body": "الـ card sorting طريقة بحث المشارك فيها بيرتب كروت مكتوب على كل واحد عنصر، في مجموعات حسب المعيار اللي بيفهمه هو، مش حسب تصنيف الفريق.",
+     "quotes": [
+      "Card sorting is a research method in which study participants place individually labeled cards into groups according to criteria that make the most sense to them."
+     ]
+    },
+    {
+     "heading": "بتكشف إيه",
+     "body": "الهدف منها إنها تطلّع الـ mental models اللي المستخدمين بيفكروا بيها في الـ information architecture، و بالتالي تساعد المستخدم يلاقي المعلومة أسهل.",
+     "quotes": [
+      "A card-sorting study is a specialty UX research method used to uncover users’ mental models of the information architecture (IA) of your digital product."
+     ]
+    },
+    {
+     "heading": "حضوري و لا عن بعد",
+     "body": "الطريقة واحدة في الحالتين، اللي بيتغير هو الأداة: كروت ورقية في الحضوري، و كروت رقمية في اللي عن بعد، و الأخيرة بقت أشهر لأن الأداة بتحلل المجموعات و الأسماء المشتركة بدل الشغل اليدوي.",
+     "quotes": [
+      "In-person participants use physical index cards, while remote participants use digital cards via web-based tools like Optimal Sort."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الطريقة، و بعدين خد عشرة عناصر من محتوى موقعك و حطهم على كروت، اسأل شخصين يرتبوهم و يسمّوا كل مجموعة، و اكتب النتيجتين جنب بعض.",
+   "passCheck": [
+    "العشرة عناصر مكتوبين",
+    "في نتيجتين من شخصين مختلفين و أسماء المجموعات اللي اختاروها"
+   ]
+  },
+  {
+   "key": "ui-design/8/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 8,
+   "topic": "Low vs High Fidelity Prototypes (industry practice source)",
+   "sourceSlug": "nn-lowfi",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ prototype فرضية",
+     "body": "الـ prototype مش النسخة الأولى من المنتج، هو فرضية حل تصميم لمشكلة معينة، و أسهل طريقة تختبرها إنك تتفرج على مستخدم و هو بيشتغل بيها.",
+     "quotes": [
+      "A user interface prototype is a hypothesis — a candidate design solution that you consider for a specific design problem.",
+      "The most straightforward way to test this hypothesis is to watch users work with it."
+     ]
+    },
+    {
+     "heading": "ليه تختبر بدري",
+     "body": "الحجة ضد الاختبار البدري إنه بيأجل الشغل، لكن المقال بيرد بحقيقة التكلفة: تفكيك كود مكلف جدًا، و تفكيك prototype مش مكلف، خصوصًا لو ورقة.",
+     "quotes": [
+      "Ripping up code is very expensive. Ripping up a prototype is not, especially if it’s just a piece of paper."
+     ]
+    },
+    {
+     "heading": "الأطراف اللي بتختار بينها",
+     "body": "الـ prototypes بتتحرك بين أطراف: صفحة واحدة أو متعددة، واقعي و مفصّل أو مرسوم باليد، و تفاعلي أو ستاتيك. اللي يحدد الاختيار هو هدف الاختبار و درجة اكتمال التصميم و الأدوات و الموارد.",
+     "quotes": [
+      "Interactive (clickable) vs. static (requiring a person to manipulate different pages and act as a “computer”)"
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الـ testable prototype، و بعدين خد شاشة واحدة من مشروعك و اعمل منها نسخة ورقية منخفضة الـ fidelity، اختبرها مع شخص واحد، و اكتب إيه اللي اتغيّر في تصميمك.",
+   "passCheck": [
+    "التعريف مكتوب من المقال",
+    "في نتيجة اختبار حقيقية مع شخص و تغيير واحد على الأقل في التصميم"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "User Flows (industry practice source)",
+   "sourceSlug": "nn-userflows",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الاتنين بيخدموا نفس الهدف",
+     "body": "الـ user journey و الـ user flow أدوات بتصوّر إزاي الناس بتحقق أهدافها بمنتج أو خدمة، و الاتنين مبنيين على هدف المستخدم و بيتشافوا من وجهة نظره مش من وجهة نظر الشركة.",
+     "quotes": [
+      "User journeys and user flows are both UX tools that capture how people accomplish goals with certain products or services."
+     ]
+    },
+    {
+     "heading": "الـ journey عالية المستوى",
+     "body": "الـ journey سيناريو بعدد خطوات بيحصل عبر قنوات مختلفة و على مدى وقت طويل، عشان كده بتشوف فيها مشاعر المستخدم و أفكاره في كل نقطة تواصل.",
+     "quotes": [
+      "User journeys describe a user’s holistic, high-level experience across channels and over time."
+     ]
+    },
+    {
+     "heading": "الـ flow زووم على التفاعلات",
+     "body": "الـ flow بيقرّب الكادر على مجموعة تفاعلات محددة بتمثل مسار شائع جوه المنتج، فبيبقى أدق و أضيق في نفس الوقت.",
+     "quotes": [
+      "User flows zoom in to describe a set of specific, discrete interactions that make up a common user pathway through a product."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب الفرق بين الاتنين في سطرين، و بعدين ارسم لمشروعك journey عالية المستوى بتلات مراحل، و اختار مرحلة واحدة منها و ارسم تحتها flow بتفاعلاتها.",
+   "passCheck": [
+    "الفرق بين الاتنين مكتوب بكلامك",
+    "الـ journey فيها قنوات مختلفة و الـ flow تحتها بتفاعلات محددة"
+   ]
+  },
+  {
+   "key": "ui-design/8/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 8,
+   "topic": "Wireframe Annotations (industry practice source)",
+   "sourceSlug": "nn-specs",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "هي إيه",
+     "body": "الـ prototype specifications (بتتسمى كمان redlines أو annotations) شوية نص مكتوب جنب الـ prototype بيوصف التفاصيل اللي ممكن تبقى غامضة، زي حجم الخط و المسافات و حالات العنصر.",
+     "quotes": [
+      "Prototype specifications , also called prototype redlines or prototype annotations , are a few lines of text written next to a prototype and describing details that may be ambiguous in the design."
+     ]
+    },
+    {
+     "heading": "بتقلل إيه بالظبط",
+     "body": "الفايدة مش جمالية: بتشيل الغموض في طريقة عمل التصميم و بتقلل تكلفة التواصل، و بتخلي الفريق مش مضطر يفتكر قرارات التصميم الأصلية بعد شهور.",
+     "quotes": [
+      "It removes uncertainty about how the design works and improves communication efficiency.",
+      "Team members don’t have to remember the original design ideas."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الـ prototype specifications، و بعدين خد شاشة واحدة من مشروعك و اكتب جنبها annotations لكل عنصر تفاعلي: إيه بيحصل عند الـ hover، و إمتى يبقى active أو inactive، و أقصى عرض للحقول.",
+   "passCheck": [
+    "التعريف مكتوب من المقال",
+    "كل عنصر تفاعلي في الشاشة ليه annotation مكتوب"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/6",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "Usability Testing (industry practice source)",
+   "sourceSlug": "nn-usabtest",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "تعريفها",
+     "body": "الـ usability testing طريقة بحث بيراقب فيها الباحثين ناس و هما بيحاولوا يعملوا مهمة واقعية على واجهة أو أكتر، عشان يطلعوا مشاكل الاستخدام و فرص التحسين.",
+     "quotes": [
+      "Usability testing is a research method in which researchers observe people attempting a realistic task with one or more user interfaces, to identify usability problems and opportunities for improvement."
+     ]
+    },
+    {
+     "heading": "ليه المصمم مش كفاية",
+     "body": "حتى أحسن مصمم مش قادر يتوقع إزاي الناس هتتفاعل، لأن نفس الـ pattern اللي بيشتغل في واجهة بيبلبل في تانية، و لأن المستخدم بيجي بـ mental models من منتجات تانية.",
+     "quotes": [
+      "Even the best UX designers (or the best AI-based design tool) can’t design a perfect user experience without iterative design driven by observations of real users interacting with the design."
+     ]
+    },
+    {
+     "heading": "العناصر الأساسية",
+     "body": "مهما اختلف نوع الاختبار، فيه أربع عناصر بتتكرر في أغلب الاختبارات: الـ facilitator و المهام و التصميم و المشارك.",
+     "quotes": [
+      "Most usability tests involve four core elements: a facilitator, tasks, a design, and a participant."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب تعريف الـ usability testing، و بعدين خطّط اختبار صغير: 3 مهام واقعية، شخص واحد، و facilitator، و اكتب لكل مهمة علامة نجاح واضحة.",
+   "passCheck": [
+    "التعريف مكتوب من المقال",
+    "التلات مهام واقعية و لكل واحدة علامة نجاح"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/7",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "Usability Heuristics (industry practice source)",
+   "sourceSlug": "nn-heuristics",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "ليه اسمها heuristics",
+     "body": "المقال بيشرح إنها مش إرشادات دقيقة لكل حالة، هي قواعد عامة واسعة بتتستخدم كمسطرة للتفكير و النقد، مش checklist نهائي.",
+     "quotes": [
+      "They are called \"heuristics\" because they are broad rules of thumb and not specific usability guidelines."
+     ]
+    },
+    {
+     "heading": "المبدأ الأول: حالة النظام باينة",
+     "body": "التصميم لازم يفضل مخلي المستخدم عارف إيه اللي بيحصل، بفيدباك مناسب في وقت معقول، لأن كده بيفهم نتيجة اللي عمله و يقرر الخطوة الجاية.",
+     "quotes": [
+      "The design should always keep users informed about what is going on, through appropriate feedback within a reasonable amount of time."
+     ]
+    },
+    {
+     "heading": "المبدأ التاني: لغة المستخدم",
+     "body": "التصميم يتكلم لغة المستخدم: كلمات و مفاهيم مألوفة له، مش مصطلحات داخلية للشركة، و يتبع أعراف العالم الحقيقي.",
+     "quotes": [
+      "The design should speak the users' language. Use words, phrases, and concepts familiar to the user, rather than internal jargon."
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اكتب أسماء العشرة مبادئ بالترتيب، و بعدين خد شاشة واحدة من مشروعك و حدد أكتر مبدأين مخالفين فيها و اكتب التغيير المقترح لكل واحد.",
+   "passCheck": [
+    "العشرة أسماء مكتوبين بالترتيب الصح",
+    "لكل مبدأ مخالف مكتوب تغيير محدد في الشاشة"
+   ]
+  },
+  {
+   "key": "ui-design/12/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 12,
+   "topic": "Selecting Interface Work (industry practice source)",
+   "sourceSlug": "nn-portfolio",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "جودة مش كمية",
+     "body": "القاعدة اللي بيمشي عليها المقال في اختيار الشغل إن الجودة أهم من الكمية، لأن اللي بيقرأ البورتفوليو مش هيقعد يقرأ كل حاجة كلمة كلمة.",
+     "quotes": [
+      "Quality over quantity is the best rule to follow when putting together your portfolio.",
+      "Very rarely will hiring managers take the time to read your entire portfolio word for word"
+     ]
+    },
+    {
+     "heading": "اختار اللي يشبه الشغل اللي بتدوّر عليه",
+     "body": "قبل ما تختار، اعمل جرد لكل مشاريعك، و بعدين رتّبهم حسب الشغل اللي عايزه، و ابعد عن الشغل اللي مش بتحبه لأنك مش عايز تتعيّن فيه.",
+     "quotes": [
+      "Prioritize projects that align to the work you’re looking for.",
+      "You don’t want to promote work that you don’t like doing, so be sure to avoid adding in projects that don’t align with your future career goals."
+     ]
+    },
+    {
+     "heading": "أسئلة الجرد",
+     "body": "المقال بيبدأ الجرد بأسئلة عنك انت: إيه اللي انت شاطر فيه فعلًا، و إيه اللي بيميزك عن المصممين التانيين، و إيه المشاريع اللي جاب فيها أكبر قيمة.",
+     "quotes": [
+      "What am I really good at?",
+      "What differentiates me from other designers?"
+     ]
+    }
+   ],
+   "exercise": "افتح المقال و اعمل جرد لكل مشاريعك في جدول، جاوب على أسئلة الجرد الخمسة، و بعدين اختار تلات مشاريع بس تتكتب كـ case studies و اكتب سبب اختيار كل واحد.",
+   "passCheck": [
+    "الجدول فيه كل المشاريع مش المختارة بس",
+    "كل اختيار ليه سبب متعلق بالشغل اللي بتدوّر عليه"
+   ]
+  },
+  {
+   "key": "ui-design/1/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Human Interface Guidelines Overview",
+   "sourceSlug": "hig",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ HIG إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines — الـ HIG مرجع إرشادات و best practices عشان تصمم تجربة كويسة على أي منصة من منصات Apple، مش قائمة قواعد جامدة.",
+     "quotes": [
+      "The HIG contains guidance and best practices that can help you design a great experience for any Apple platform."
+     ]
+    },
+    {
+     "heading": "إزاي المرجع متقسم",
+     "body": "صفحة البداية بتقسّمه لأساسيات التصميم زي المبادئ و التصميم لكل منصة، و بعدها أسس التصميم زي الـ accessibility و الأيقونات و اللون و التخطيط.",
+     "quotes": [
+      "Explore the principles that guide design across Apple platforms.",
+      "Explore fundamental principles that guide design across Apple platforms."
+     ]
+    },
+    {
+     "heading": "ليه المرجع مهم لمصمم مش على منصات Apple بس",
+     "body": "المرجع بيشرح قرارات تصميم بتفصيل نادر: ليه عنصر بيتصرف كده، و إيه اللي بيحصل للمستخدم لما القاعدة تتنتهك. ده بيفيدك في أي واجهة بتصممها.",
+     "quotes": [
+      "Accessible user interfaces empower everyone to have a great experience with your app or game."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة الـ HIG من اللينك اللي في الدرس، و اكتب أسماء خمسة أقسام من صفحة البداية بالترتيب، و بعدين افتح قسم Foundations و اختار صفحة واحدة و اقرا أول فقرة فيها.",
+   "passCheck": [
+    "خمسة أقسام مكتوبين بنفس ترتيب الصفحة",
+    "الصفحة اللي اخترتها من الـ Foundations مذكورة باسمها"
+   ]
+  },
+  {
+   "key": "ui-design/2/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "Color in HIG",
+   "sourceSlug": "hig-color",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "اللون بيعمل إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/color — اللون مش ديكور: بيوصل معنى، و بيبني هوية، و بيوضح الحالة و الفيدباك.",
+     "quotes": [
+      "Judicious use of color can enhance communication, evoke your brand, provide visual continuity, communicate status and feedback, and help people understand information."
+     ]
+    },
+    {
+     "heading": "قاعدة الاستخدام الثابت",
+     "body": "أهم قاعدة إن اللون الواحد يبقى ليه معنى واحد في كل الواجهة، و إلا المستخدم مش هيعرف يفرّق بين حاجة تفاعلية و نص عادي.",
+     "quotes": [
+      "Avoid using the same color to mean different things.",
+      "Use color consistently throughout your interface, especially when you use it to help communicate information like status or interactivity."
+     ]
+    },
+    {
+     "heading": "الوضعين و التباين",
+     "body": "لازم كل لون يشتغل في light و dark و في حالة زيادة التباين. ألوان النظام بتتكيف لوحدها، و لو بتعمل لون مخصص لازم تجهّز نسخة لكل حالة.",
+     "quotes": [
+      "Make sure all your app’s colors work well in light, dark, and increased contrast contexts.",
+      "Using system colors is a convenient way to make your experience feel at home on the device."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Color من اللينك في الدرس و اقرا قسم Best practices، و بعدين خد شاشة من مشروعك و اكتب كل لون مستخدم و معناه، و حدد أي لون بيستخدم لمعنيين مختلفين.",
+   "passCheck": [
+    "كل لون في الشاشة مكتوب جنبه معناه",
+    "اللون اللي بيستخدم لمعنيين متحدد بالاسم"
+   ]
+  },
+  {
+   "key": "ui-design/2/0/3",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "Dark Mode in HIG",
+   "sourceSlug": "hig-dark",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ Dark Mode إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/dark-mode — الـ Dark Mode إعداد على مستوى النظام كله بستخدم palette غامقة عشان الرؤية تبقى مريحة في الإضاءة المنخفضة.",
+     "quotes": [
+      "Dark Mode is a systemwide appearance setting that uses a dark color palette to provide a comfortable viewing experience tailored for low-light environments."
+     ]
+    },
+    {
+     "heading": "متضيفش إعداد خاص بتطبيقك",
+     "body": "لو التطبيق عنده إعداد appearance لوحده، المستخدم هيحتاج يظبط حاجتين، و ممكن يفتكر التطبيق بايظ لأنه مش مستجيب لاختيار النظام.",
+     "quotes": [
+      "Avoid offering an app-specific appearance setting."
+     ]
+    },
+    {
+     "heading": "اختبر الشكلين",
+     "body": "الناس ممكن تختار Auto، فالوضع بيتغير و هما شغالين. لازم تتأكد إن المحتوى مقروء في الاتنين، خصوصًا مع Increase Contrast و Reduce Transparency.",
+     "quotes": [
+      "Ensure that your app looks good in both appearance modes.",
+      "In Dark Mode, the system uses a dark color palette for all screens, views, menus, and controls, and may also use greater perceptual contrast to make foreground content stand out against the darker backgrounds."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Dark Mode من اللينك، و بعدين افتح تطبيق على تليفونك و بدّل بين light و dark و زيادة التباين، و اكتب تلات أماكن النص فيها بقى أقل وضوح.",
+   "passCheck": [
+    "التلات أماكن مكتوبين بالشاشة اللي فيهم",
+    "كل واحدة ليها سبب واضح من اللي الصفحة بتشرحه"
+   ]
+  },
+  {
+   "key": "ui-design/2/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "Typography in HIG",
+   "sourceSlug": "hig-typography",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "التايبوجرافي بتعمل إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/typography — اختياراتك في التايبوجرافي بتحدد إن النص مقروء، و بتوصل ترتيب المعلومات، و بتعبّر عن شخصية المنتج.",
+     "quotes": [
+      "Your typographic choices can help you display legible text, convey an information hierarchy, communicate important content, and express your brand or style."
+     ]
+    },
+    {
+     "heading": "المقروئية قبل الشكل",
+     "body": "أول حاجة: حجم خط الناس تقدر تقراه في الظروف و المسافات المختلفة، و في مقاسات افتراضية و حد أدنى لكل منصة. و في العموم الوزن الخفيف بيتعب في القراية.",
+     "quotes": [
+      "Use font sizes that most people can read easily.",
+      "In general, avoid light font weights."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Typography من اللينك و اكتب المقاس الافتراضي و الأدنى لـ iOS من الجدول، و بعدين قيس حجم النص في شاشة من مشروعك و قول هل هو فوق الحد الأدنى.",
+   "passCheck": [
+    "المقاسين مكتوبين بالأرقام من الجدول",
+    "حكمك على شاشتك مبني على المقاس الأدنى مش على الإحساس"
+   ]
+  },
+  {
+   "key": "ui-design/3/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 3,
+   "topic": "Layout in HIG",
+   "sourceSlug": "hig-layout",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "التخطيط بيمشي مع كل المقاسات",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/layout — التخطيط الثابت مش هيكفي: لازم يتكيف مع مقاسات الشاشة و الاتجاهات و التقسيم، عشان الناس تفهم المحتوى من أول لحظة.",
+     "quotes": [
+      "A consistent layout that adapts across display sizes, orientations, and multitasking configurations helps people understand and enjoy your app or game on all their devices."
+     ]
+    },
+    {
+     "heading": "علاقة واضحة بين العناصر",
+     "body": "لما العلاقة بين التحكم و المحتوى تبقى مألوفة، المستخدم بيكتشف الميزات على طول و التصميم بيحس إنه من نفس المنصة.",
+     "quotes": [
+      "Familiar relationships between controls and content let people use and discover features right away, and make your design feel at home on every platform."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Layout من اللينك و اقرا قسم Visual hierarchy، و بعدين صمّم نفس الشاشة في عرضين: موبايل ضيق و شاشة عريضة، و اكتب إيه اللي اتغيّر في الترتيب و ليه.",
+   "passCheck": [
+    "الشاشتين موجودين في العرضين",
+    "التغيير في الترتيب مبرّر بعلاقة العناصر ببعض"
+   ]
+  },
+  {
+   "key": "ui-design/1/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Layout Principles in HIG",
+   "sourceSlug": "hig-layout",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "ترتيب المحتوى بالأهمية",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/layout — الناس بتقرا من فوق لتحت و من بداية السطر لآخره، فالأهم يتحط فوق و عند بداية السطر، و في اللغات الـ RTL بتستخدم مكونات النظام اللي بتتقلب لوحدها.",
+     "quotes": [
+      "Order content by relative importance.",
+      "People often start by viewing content in reading order — that is, from top to bottom and from the leading to trailing side — so place the most important items near the top and leading side of the window or display."
+     ]
+    },
+    {
+     "heading": "المحاذاة و الإزاحة",
+     "body": "المحاذاة بتخلي الشكل منظم و بتساعد العين تتبع المحتوى، و الناس بتفترض إن العناصر المحاذية ليها علاقة ببعض. الإزاحة بتفهم إن العنصر تابع للعنصر اللي قبله.",
+     "quotes": [
+      "Align elements to make them easier to scan, and use indentation to convey hierarchy.",
+      "People assume that aligned items are related to each other, and conversely, they perceive indented items as subordinate to the item they follow."
+     ]
+    },
+    {
+     "heading": "التجميع",
+     "body": "العناصر اللي ليها علاقة بتتجمع بمساحة فاضية أو حاوية أو خط فاصل، عشان العلاقة تبقى واضحة من غير شرح.",
+     "quotes": [
+      "Group related items to clearly express related information or functions."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Layout و اقرا قسم Visual hierarchy، و بعدين خد شاشة من مشروعك و رتّب عناصرها بالأهمية، و استخدم المحاذاة و المسافة عشان توضح مجموعتين على الأقل.",
+   "passCheck": [
+    "ترتيب الأهمية مكتوب قبل التصميم",
+    "في مجموعتين واضحين بمسافة أو حاوية"
+   ]
+  },
+  {
+   "key": "ui-design/1/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Feedback in HIG",
+   "sourceSlug": "hig-feedback",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الفيدباك بيعمل إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/feedback — الفيدباك بيخلي المستخدم يعرف إيه اللي بيحصل، و إيه اللي يقدر يعمله بعد كده، و نتيجة اللي عمله، و إزاي يتجنب الغلط.",
+     "quotes": [
+      "Feedback helps people know what’s happening, discover what they can do next, understand the results of actions, and avoid mistakes."
+     ]
+    },
+    {
+     "heading": "شدة الفيدباك على قد أهمية المعلومة",
+     "body": "معلومة الحالة تنفع تبقى هادية و المستخدم يشوفها لما يحتاجها، لكن تحذير من فقدان بيانات لازم يقاطع المستخدم عشان يلحق يتصرف.",
+     "quotes": [
+      "The most effective feedback tends to match the significance of the information to the way it’s delivered.",
+      "it often works well to display status information in a passive way so that people can view it when they need it",
+      "a warning about possible data loss needs to interrupt people so they have a chance to avoid the problem"
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Feedback من اللينك، و بعدين خد شاشة فيها حفظ أو حذف و اكتب لكل حالة: إيه الفيدباك المناسب و ليه، و هل يبقى هادي و لا مقاطعة.",
+   "passCheck": [
+    "كل حالة ليها فيدباك محدد",
+    "القرار هادي أو مقاطعة مبرّر بأهمية المعلومة"
+   ]
+  },
+  {
+   "key": "ui-design/1/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Writing for Interfaces",
+   "sourceSlug": "hig-writing",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الكلام جزء من التصميم",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/writing — الكلمات اللي بتختارها جوه التطبيق جزء أساسي من التجربة، مش حاجة بتتكتب بعد التصميم.",
+     "quotes": [
+      "The words you choose within your app are an essential part of its user experience."
+     ]
+    },
+    {
+     "heading": "حدد الـ voice الأول",
+     "body": "قبل ما تكتب، حدد بتكلم مين و إزاي عايزه يحس. تطبيق بنك غير لعبة في المفردات، و لازم قائمة مصطلحات ثابتة تفضل مرجع للفريق.",
+     "quotes": [
+      "Determine your app’s voice.",
+      "Consistent language, along with a voice that reflects your app’s values, helps everything feel more cohesive."
+     ]
+    },
+    {
+     "heading": "الـ tone بيتغير مع الموقف",
+     "body": "نفس الصوت، لكن النبرة بتتغير حسب اللي المستخدم بيعمله: وصل لهدف في تمرين، أو بيحاول يدفع و ظهر خطأ. الموقف بيحدد إيه اللي تقوله و إزاي تعرضه.",
+     "quotes": [
+      "Match your tone to the context."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Writing من اللينك، و بعدين اكتب رسالتين لنفس الميزة: واحدة لما العملية تنجح و واحدة لما تفشل، و حافظ على نفس الـ voice و غيّر الـ tone.",
+   "passCheck": [
+    "الرسالتين ليهم نفس الـ voice",
+    "الـ tone في رسالة الفشل مختلف و مبرّر"
+   ]
+  },
+  {
+   "key": "ui-design/6/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "Motion in HIG",
+   "sourceSlug": "hig-motion",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الحركة بتضيف إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/motion — الحركة الجميلة بتحيي الواجهة: بتوصل حالة، و بتدي فيدباك و إرشاد، و بتثري التجربة البصرية، مش مجرد زينة.",
+     "quotes": [
+      "Beautiful, fluid motions bring the interface to life, conveying status, providing feedback and instruction, and enriching the visual experience of your app or game."
+     ]
+    },
+    {
+     "heading": "الحركة ليها سبب",
+     "body": "أول إرشاد إن الحركة تتضاف بقصد و تخدم التجربة من غير ما تطغى عليها. الحركة اللي بتتحط لمجرد الحركة بتشتت المستخدم و ممكن تحسسه بعدم ارتياح.",
+     "quotes": [
+      "Add motion purposefully, supporting the experience without overshadowing it.",
+      "Don’t add motion for the sake of adding motion. Gratuitous or excessive animation can distract people and may make them feel disconnected or physically uncomfortable."
+     ]
+    },
+    {
+     "heading": "الحركة اختيارية",
+     "body": "مش كل الناس قادرة أو عايزة تشوف الحركة، فمينفعش تبقى الحركة الطريقة الوحيدة لتوصيل معلومة مهمة. لازم تدعمها بـ haptics أو صوت.",
+     "quotes": [
+      "Make motion optional."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Motion من اللينك، و بعدين خد أنيميشن واحد في مشروعك و اكتب: بيوصل إيه، و إيه البديل لو المستخدم قافل الحركة، و شيله لو ملقيتش إجابة.",
+   "passCheck": [
+    "كل أنيميشن ليه سبب مكتوب",
+    "في بديل غير بصري للمعلومة المهمة"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "Onboarding in HIG",
+   "sourceSlug": "hig-onboarding",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ onboarding بيعمل إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/onboarding — الـ onboarding بيساعد المستخدم يبدأ بسرعة، بس الأصل إنه يفهم التطبيق من التجربة نفسها، فلو الـ onboarding ضروري يبقى سريع و ممتع و اختياري.",
+     "quotes": [
+      "Onboarding can help people get a quick start using your app or game.",
+      "Ideally, people can understand your app or game simply by experiencing it, but if onboarding is necessary, design a flow that’s fast, fun, and optional."
+     ]
+    },
+    {
+     "heading": "علّم بالتفاعل",
+     "body": "الناس بتفهم و بتفتكر أكتر لما تعمل المهمة بنفسها بدل ما تتفرج على شرح. فالأفضل إنك تسيب المستخدم يجرب فعل بأمان و هو بيتعلم.",
+     "quotes": [
+      "Teach through interactivity.",
+      "People tend to grasp and retain information better when they can actually perform the task they’re learning about instead of just viewing instructional material."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Onboarding من اللينك، و بعدين خد أول استخدام لتطبيق في مشروعك و اكتب ثلاث خطوات بس، كل خطوة فيها فعل بيعمله المستخدم مش شاشة شرح.",
+   "passCheck": [
+    "التلات خطوات كلها أفعال من المستخدم",
+    "مفيش خطوة بتطلب منه يحفظ معلومة"
+   ]
+  },
+  {
+   "key": "ui-design/7/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 7,
+   "topic": "Navigation and Search in HIG",
+   "sourceSlug": "hig-navigation",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "التنقل مجموعة مكونات",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/navigation-and-search — التنقل و البحث في الـ HIG مش مكون واحد، هم مجموعة مكونات لكل واحدة وظيفة محددة، و اختيار المكون الصح هو نصف التصميم.",
+     "quotes": [
+      "A tab bar lets people navigate between top-level sections of your app.",
+      "A sidebar appears on the leading side of a view and lets people navigate between areas of your app or top-level collections of content, like folders and playlists."
+     ]
+    },
+    {
+     "heading": "الوصول للمسار و البحث",
+     "body": "لما المستخدم محتاج يعرف هو فين جوه هيكل ملفات، بيستخدم مكون بيوضح المسار. و لما يدوّر على حاجة بالاسم، بيستخدم حقل بحث مخصص لكده.",
+     "quotes": [
+      "A path control shows the file system path of a selected file or folder.",
+      "A search field lets people search a collection of content for specific terms they enter."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Navigation and search من اللينك، و بعدين خد تطبيق بتستخدمه و اكتب إزاي بتنقل بين أقسامه الرئيسية، و أنهي مكون من الصفحة بيقابل كل طريقة.",
+   "passCheck": [
+    "طريقة التنقل الفعلية مكتوبة",
+    "كل طريقة مربوطة بمكون من الصفحة باسمه"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/2",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Buttons in HIG",
+   "sourceSlug": "hig-buttons",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الزرار بيعمل إيه",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/buttons — الزرار بيبدأ فعل فوري، و هو من أكتر المكونات مرونة و تخصيص، و لسه بيفضل أبسط طريقة مألوفة للمستخدم عشان يعمل مهمة.",
+     "quotes": [
+      "A button initiates an instantaneous action.",
+      "Versatile and highly customizable, buttons give people simple, familiar ways to do tasks in your app."
+     ]
+    },
+    {
+     "heading": "تلات حاجات بتوصل وظيفة الزرار",
+     "body": "الزرار بيوصل وظيفته بثلاث حاجات: الشكل (حجم و لون و شكل الحواف)، و المحتوى (رمز أو نص أو الاتنين)، و الدور اللي النظام بيحدده و بيأثر على الشكل.",
+     "quotes": [
+      "A visual style based on size, color, and shape."
+     ]
+    },
+    {
+     "heading": "لما الزرار يبقى واضح",
+     "body": "لما الزرار يبقى سهل التعرف و الفهم، التطبيق كله بيحس إنه بديهي و متصمم كويس، و ده اللي الصفحة بتبني عليه نصايح الـ best practices.",
+     "quotes": [
+      "When buttons are instantly recognizable and easy to understand, an app tends to feel intuitive and well designed."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Buttons من اللينك، و بعدين خد شاشة فيها تلات أزرار و اكتب لكل زرار: الشكل، المحتوى، الدور، و هل فيه زرارين بيدّوا نفس الدور بشكل مختلف.",
+   "passCheck": [
+    "التلات حاجات مكتوبين لكل زرار",
+    "أي تعارض في الأدوار أو الأشكال متحدد"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/11",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Icons in HIG",
+   "sourceSlug": "hig-icons",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الأيقونة الفعّالة",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/icons — الأيقونة الفعّالة بتعبّر عن مفهوم واحد بطريقة الناس تفهمها على طول، و ده اللي بيفرقها عن أيقونة التطبيق اللي بتستخدم تفاصيل كتير.",
+     "quotes": [
+      "An effective icon is a graphic asset that expresses a single concept in ways people instantly understand."
+     ]
+    },
+    {
+     "heading": "بسّط",
+     "body": "التفاصيل الزيادة بتخلي الأيقونة صعبة القراية، فالمطلوب تصميم بسيط و عام يعتمد على استعارات بصرية مألوفة و ليها علاقة مباشرة بالفعل أو المحتوى.",
+     "quotes": [
+      "Create a recognizable, highly simplified design.",
+      "Too many details can make an interface icon confusing or unreadable."
+     ]
+    },
+    {
+     "heading": "الاتساق بين الأيقونات",
+     "body": "كل أيقونات الواجهة لازم تشترك في نفس الحجم و مستوى التفاصيل و سمك الخط و المنظور، و ممكن تحتاج تعدّل أبعاد أيقونة عشان تحس إنها متساوية بصريًا مع غيرها.",
+     "quotes": [
+      "Maintain visual consistency across all interface icons in your app."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Icons من اللينك، و بعدين خد أربع أيقونات من مشروعك و قارن بينهم في الحجم و سمك الخط و مستوى التفاصيل، و اكتب أي واحدة شكلها غريبة عن المجموعة.",
+   "passCheck": [
+    "المقارنة مكتوبة في الأربع خصائص",
+    "الأيقونة الشاذة متحددة بسبب واضح"
+   ]
+  },
+  {
+   "key": "ui-design/9/0/7",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "HIG Accessibility",
+   "sourceSlug": "hig-a11y",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ accessibility بتوسّع الجمهور",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/accessibility — لما تصمم للـ accessibility بتوصل لجمهور أكبر و بتعمل تجربة أشمل، و الواجهة بتخلي الناس تعيش التطبيق مهما كانت قدراتهم أو طريقة استخدامهم للجهاز.",
+     "quotes": [
+      "When you design for accessibility, you reach a larger audience and create a more inclusive experience.",
+      "Accessibility makes information and interactions available to everyone."
+     ]
+    },
+    {
+     "heading": "تلات صفات للواجهة المتاحة",
+     "body": "الصفحة بتوصف الواجهة المتاحة بتلات صفات: بديهية بتفاعلات مألوفة، و قابلة للإدراك من غير الاعتماد على وسيلة واحدة، و قابلة للتكيّف مع إعدادات المستخدم.",
+     "quotes": [
+      "Your interface uses familiar and consistent interactions that make tasks straightforward to perform.",
+      "Your interface doesn’t rely on any single method to convey information. People can access and interact with your content, whether they use sight, hearing, speech, or touch.",
+      "Your interface adapts to how people want to use their device, whether by supporting system accessibility features or letting people personalize settings."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Accessibility من اللينك، و بعدين خد شاشة من مشروعك و اكتب لكل صفة من التلاتة: فين بتتحقق، و فين بتفشل، و إيه التغيير المطلوب.",
+   "passCheck": [
+    "التلات صفات ليهم تقييم فعلي للشاشة",
+    "كل فشل ليه تغيير محدد"
+   ]
+  },
+  {
+   "key": "ui-design/10/0/6",
+   "trackSlug": "ui-design",
+   "phaseOrder": 10,
+   "topic": "Right to Left in HIG",
+   "sourceSlug": "hig-rtl",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ RTL مش ترجمة بس",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/right-to-left — دعم اللغات اللي بتتكتب من اليمين زي العربي و العبري معناه تعكس الواجهة حسب اتجاه قراية الكتابة، مش بس تترجم النص.",
+     "quotes": [
+      "Support right-to-left languages like Arabic and Hebrew by reversing your interface as needed to match the reading direction of the related scripts."
+     ]
+    },
+    {
+     "heading": "النظام بيعمل كتير لوحده",
+     "body": "أطر الواجهة في النظام بتدعم الـ RTL افتراضيًا، فالمكونات بتتقلب لوحدها في السياق العربي. لو بتستخدم مكونات و تخطيطات النظام ممكن ماتحتاجش تغيير كبير.",
+     "quotes": [
+      "System-provided UI frameworks support right-to-left (RTL) by default, allowing system-provided UI components to flip automatically in the RTL context."
+     ]
+    },
+    {
+     "heading": "لما تحتاج تظبط بنفسك",
+     "body": "لو بتعمل تخطيط مخصص أو محتاج تعديل للعملات و الأرقام و الرموز الرياضية، أول حاجة محاذاة النص تتبع اتجاه الواجهة لو النظام مبيعملهاش.",
+     "quotes": [
+      "Adjust text alignment to match the interface direction, if the system doesn’t do so automatically."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Right to left من اللينك، و بعدين خد شاشة عندك و اعملها نسخة عربية: اكتب كل عنصر اتقلب و كل عنصر فضل زي ما هو و كان لازم يتقلب.",
+   "passCheck": [
+    "العناصر اللي اتقلبت و اللي منقلبتش مكتوبين",
+    "كل عنصر ناقص ليه سبب واضح"
+   ]
+  },
+  {
+   "key": "ui-design/1/0/3",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Responsive Design Course",
+   "sourceSlug": "web-learn-design",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الكورس مش عن المقاسات بس",
+     "body": "الكورس بيتعامل مع الـ responsive design كمجال كامل، فيه موديولات عن التفاعل مع أجهزة مختلفة، و عن واجهات بتتكيف مع المقاسات، و عن محتوى بيمشي على أكتر من شاشة.",
+     "quotes": [
+      "Prepare your pages for different input mechanisms; mouse, keyboard, and touch.",
+      "Consider some common UI elements that adapt to different screen sizes.",
+      "Prepare your content for devices with multiple screens."
+     ]
+    },
+    {
+     "heading": "تفضيلات المستخدم جزء من التصميم",
+     "body": "فيه موديول كامل للـ theming، يعني التصميم يتكيف مع تفضيلات المستخدم زي الوضع الغامق، مش مع مقاس الشاشة بس.",
+     "quotes": [
+      "Adapt your designs to match user preferences such as a dark mode."
+     ]
+    },
+    {
+     "heading": "منين جت الفكرة",
+     "body": "الكورس بيبدأ بموديول عن أصل الـ responsive design قبل ما يدخل في التقنيات، عشان تفهم المشكلة اللي الحل جاي يرد عليها.",
+     "quotes": [
+      "Find out where responsive design came from."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة الكورس و اكتب خريطة الموديولات: اسم كل موديول و الترتيب، و بعدين اختار تلاتة ليهم علاقة بأجهزة المستخدم و قول كل واحد فيهم بيحل مشكلة إيه.",
+   "passCheck": [
+    "الموديولات مكتوبين بالترتيب الصح",
+    "التلاتة المختارين ليهم مشكلة واضحة كل واحد بيحلها"
+   ]
+  },
+  {
+   "key": "ui-design/3/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 3,
+   "topic": "Responsive Layout Course",
+   "sourceSlug": "web-learn-design",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "ماكرو و مايكرو",
+     "body": "الكورس بيفصل بين نوعين من التخطيط: تخطيط الصفحة الكبير اللي بيتعمل بتقنية من تقنيات CSS، و تخطيط المكونات الصغيرة اللي لازم تبقى مرنة تتحط في أي مكان.",
+     "quotes": [
+      "Design page layouts using a choice of CSS techniques.",
+      "Build flexible components that can be placed anywhere."
+     ]
+    },
+    {
+     "heading": "الـ media features",
+     "body": "فيه موديول بيجمع كل الطرق اللي بتخلي التصميم يستجيب للجهاز و التفضيلات، و ده اللي بيبني عليه كل تخطيط متجاوب بعد كده.",
+     "quotes": [
+      "A round-up of all the ways that media features let you respond to devices and preferences."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة الكورس و افتح موديول Macro layouts و موديول Micro layouts، و بعدين خد صفحة عندك و حدد فيها الجزء اللي بيتحسب ماكرو و الجزء اللي بيتحسب مايكرو و ليه.",
+   "passCheck": [
+    "التقسيم ماكرو/مايكرو مكتوب لصفحة حقيقية",
+    "كل جزء ليه سبب مبني على وصف الموديولين"
    ]
   }
  ],
@@ -18879,6 +20069,1401 @@
    ],
    "correctIndex": 0,
    "why": "ده تعريفه في الصفحة."
+  },
+  {
+   "id": "ui-design/11/0/0#q1",
+   "lessonKey": "ui-design/11/0/0",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "الـ design critique بيعمل إيه؟",
+   "options": [
+    "بيحلل التصميم و يدّي فيدباك إذا كان بيحقق أهدافه",
+    "بيحكم على التصميم و خلاص",
+    "بيختار الـ palette",
+    "بيكتب الـ spec"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/11/0/0#q2",
+   "lessonKey": "ui-design/11/0/0",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "إيه الفرق الأساسي بين النوعين؟",
+   "options": [
+    "الـ standalone غرضه تحسين شغل معين، الـ review تقييم على heuristics",
+    "الـ standalone للمبتدئين بس",
+    "الـ review مبيحصلش في الاجتماعات",
+    "مفيش فرق بينهم"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/11/0/0#q3",
+   "lessonKey": "ui-design/11/0/0",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "إمتى الـ critique يبقى مفيد؟",
+   "options": [
+    "لما يبقى فيه حدود واضحة لما ينفع يتنقد",
+    "لما يحضر أكبر عدد",
+    "لما يبقى التصميم خلص",
+    "لما المصمم يبقى ساكت"
+   ],
+   "correctIndex": 0,
+   "why": "ده شرط الفايدة في المقال."
+  },
+  {
+   "id": "ui-design/12/0/0#q1",
+   "lessonKey": "ui-design/12/0/0",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "البورتفوليو بيعرض إيه حسب المقال؟",
+   "options": [
+    "عملية التصميم و الشغل السابق",
+    "الشاشات النهائية بس",
+    "عدد المشاريع بس",
+    "شهادات الكورسات"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص المقال."
+  },
+  {
+   "id": "ui-design/12/0/0#q2",
+   "lessonKey": "ui-design/12/0/0",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "إيه الغلطة الشائعة؟",
+   "options": [
+    "إنه يبقى شاشات نهائية و سكرين شوتس بس",
+    "إنه يبقى طويل",
+    "إنه يبقى بالإنجليزي",
+    "إنه يبقى أونلاين"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيسميه المقال misconception."
+  },
+  {
+   "id": "ui-design/12/0/0#q3",
+   "lessonKey": "ui-design/12/0/0",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "اللي بيوظّفوا عايزين يشوفوا إيه؟",
+   "options": [
+    "العملية و البحث اللي ورا التصميم النهائي",
+    "الشكل النهائي بس",
+    "سرعة التنفيذ",
+    "عدد الأدوات المستخدمة"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي اتكرر في إجاباتهم."
+  },
+  {
+   "id": "ui-design/11/0/1#q1",
+   "lessonKey": "ui-design/11/0/1",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "الـ devil’s advocate بيعمل إيه؟",
+   "options": [
+    "بيقدّم رأي مخالف لاختبار صحته من غير ما يبقى مقتنع بيه",
+    "بيوافق على كل حاجة",
+    "بيكتب محضر الجلسة",
+    "بيوقف الجلسة"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/11/0/1#q2",
+   "lessonKey": "ui-design/11/0/1",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "إيه مثال الفيدباك غير القابل للتنفيذ؟",
+   "options": [
+    "رأي شخصي عن التصميم أو عن حاجة برّه سيطرة المصمم",
+    "سؤال عن الـ accessibility",
+    "اقتراح مبني على بيانات",
+    "طلب توضيح"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيسميه المقال unactionable."
+  },
+  {
+   "id": "ui-design/11/0/1#q3",
+   "lessonKey": "ui-design/11/0/1",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "الأسئلة برّه الموضوع بتبقى إيه؟",
+   "options": [
+    "أسئلة مش متعلقة بالتصميم أو بتيجي بدري أوي",
+    "أسئلة عن المستخدمين",
+    "أسئلة عن الـ metrics",
+    "أسئلة عن الـ deadline"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصفها في المقال."
+  },
+  {
+   "id": "ui-design/11/0/2#q1",
+   "lessonKey": "ui-design/11/0/2",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "إعادة التصميم اعتمدت على إيه؟",
+   "options": [
+    "prototyping سريع متكرر و usability testing",
+    "رأي الإدارة بس",
+    "تحليل المنافسين بس",
+    "A/B test واحد"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله الملخص."
+  },
+  {
+   "id": "ui-design/11/0/2#q2",
+   "lessonKey": "ui-design/11/0/2",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "الأهداف التلاتة كانت متعلقة بإيه؟",
+   "options": [
+    "بالنتايج مش بالميزات",
+    "بعدد الشاشات",
+    "بميزانية المشروع",
+    "بعدد الألوان"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص المقال."
+  },
+  {
+   "id": "ui-design/11/0/2#q3",
+   "lessonKey": "ui-design/11/0/2",
+   "phaseKey": "ui-design/11",
+   "kind": "concept",
+   "prompt": "المبادئ استُخدمت في إيه غير التوجيه؟",
+   "options": [
+    "كمسطرة لقياس النتايج",
+    "كتحذير قانوني",
+    "كتوثيق للكود",
+    "كتدريب للمبتدئين"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/12/0/2#q1",
+   "lessonKey": "ui-design/12/0/2",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "الـ UX story بتحكي إيه؟",
+   "options": [
+    "أحداث من وجهة نظر المستخدم بتبيّن تطور التجربة",
+    "خطة المشروع",
+    "قائمة الميزات",
+    "تاريخ الشركة"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/12/0/2#q2",
+   "lessonKey": "ui-design/12/0/2",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "الذاكرة بتفضل إيه أكتر؟",
+   "options": [
+    "حقائق متحكية في حكاية متماسكة",
+    "قائمة أرقام",
+    "جدول مقارنة",
+    "شاشة واحدة"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال عن أبحاث الذاكرة."
+  },
+  {
+   "id": "ui-design/12/0/2#q3",
+   "lessonKey": "ui-design/12/0/2",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "الحكايات بتفيد الفريق إزاي؟",
+   "options": [
+    "بتوحّد الهدف و بتقنع أصحاب القرار",
+    "بتقلل وقت التصميم",
+    "بتغني عن الاختبار",
+    "بتحدد الـ budget"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيعدده المقال."
+  },
+  {
+   "id": "ui-design/7/0/2#q1",
+   "lessonKey": "ui-design/7/0/2",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ user interview بتعمل إيه؟",
+   "options": [
+    "بتسأل و تسمع و تتابع بأسئلة أكتر عشان تفهم",
+    "بتختبر الواجهة",
+    "بتقيس سرعة الموقع",
+    "بتعمل personas أوتوماتيك"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/7/0/2#q2",
+   "lessonKey": "ui-design/7/0/2",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ user interviews بتتلخبط مع إيه؟",
+   "options": [
+    "usability tests",
+    "A/B tests",
+    "surveys",
+    "card sorting"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/7/0/2#q3",
+   "lessonKey": "ui-design/7/0/2",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "بتستخدم في أنهي مرحلة؟",
+   "options": [
+    "مرحلة الـ discovery",
+    "مرحلة الإطلاق",
+    "بعد الإطلاق بس",
+    "في التطوير بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/7/0/3#q1",
+   "lessonKey": "ui-design/7/0/3",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ persona إيه؟",
+   "options": [
+    "وصف خيالي لكن واقعي لمستخدم نموذجي أو مستهدف",
+    "إحصائية عن السوق",
+    "قائمة ميزات المنتج",
+    "تقرير مالي"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/7/0/3#q2",
+   "lessonKey": "ui-design/7/0/3",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ personas لازم تتبني على إيه؟",
+   "options": [
+    "بحث مع مستخدمين حقيقيين",
+    "رأي فريق التصميم",
+    "تحليل المنافسين بس",
+    "بيانات التحليلات بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده شرط المقال."
+  },
+  {
+   "id": "ui-design/7/0/3#q3",
+   "lessonKey": "ui-design/7/0/3",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "مين الأحسن يشارك في صنعها؟",
+   "options": [
+    "الفريق كله، عشان يصدقوها و يستخدموها",
+    "المصمم لوحده",
+    "الـ product manager لوحده",
+    "وكالة برّه"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/7/0/4#q1",
+   "lessonKey": "ui-design/7/0/4",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "المشارك في card sorting بيعمل إيه؟",
+   "options": [
+    "بيرتب كروت فيها عناصر لمجموعات حسب منطقه",
+    "بيقيّم جمال التصميم",
+    "بيختبر سرعة الموقع",
+    "بيجاوب على استبيان"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الطريقة."
+  },
+  {
+   "id": "ui-design/7/0/4#q2",
+   "lessonKey": "ui-design/7/0/4",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الطريقة بتكشف إيه؟",
+   "options": [
+    "الـ mental models بتاعة المستخدمين للـ information architecture",
+    "عدد الزوار",
+    "أسعار المنافسين",
+    "أخطاء الكود"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/7/0/4#q3",
+   "lessonKey": "ui-design/7/0/4",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "إيه الفرق بين الحضوري و عن بعد؟",
+   "options": [
+    "الحضوري كروت ورقية و عن بعد كروت رقمية",
+    "الحضوري أدق علميًا",
+    "عن بعد للمبتدئين بس",
+    "مفيش فرق خالص"
+   ],
+   "correctIndex": 0,
+   "why": "ده الفرق اللي بيوصفه المقال."
+  },
+  {
+   "id": "ui-design/8/0/4#q1",
+   "lessonKey": "ui-design/8/0/4",
+   "phaseKey": "ui-design/8",
+   "kind": "concept",
+   "prompt": "الـ prototype بيمثل إيه؟",
+   "options": [
+    "فرضية حل تصميم مقترح لمشكلة تصميم معينة",
+    "المنتج النهائي",
+    "خطة المشروع",
+    "تقرير الاختبار"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/8/0/4#q2",
+   "lessonKey": "ui-design/8/0/4",
+   "phaseKey": "ui-design/8",
+   "kind": "concept",
+   "prompt": "إيه الأرخص في التغيير؟",
+   "options": [
+    "الـ prototype مش الكود",
+    "الكود مش الـ prototype",
+    "الاتنين زي بعض",
+    "مفيش فرق في التكلفة"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/8/0/4#q3",
+   "lessonKey": "ui-design/8/0/4",
+   "phaseKey": "ui-design/8",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد نوع الـ prototype؟",
+   "options": [
+    "هدف الاختبار و اكتمال التصميم و الأدوات و الموارد",
+    "عدد أعضاء الفريق بس",
+    "ميزانية التسويق",
+    "نوع الشركة"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيعدده المقال."
+  },
+  {
+   "id": "ui-design/7/0/5#q1",
+   "lessonKey": "ui-design/7/0/5",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ user journey بتغطي إيه؟",
+   "options": [
+    "تجربة عالية المستوى عبر القنوات و على مدى وقت",
+    "تفاعلات شاشة واحدة",
+    "قائمة الميزات",
+    "خطة الاختبار"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفها في المقال."
+  },
+  {
+   "id": "ui-design/7/0/5#q2",
+   "lessonKey": "ui-design/7/0/5",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ user flow بتعمل إيه؟",
+   "options": [
+    "بتزوّم على تفاعلات محددة في مسار شائع جوه المنتج",
+    "بتوصف السوق",
+    "بتحدد الأسعار",
+    "بتقيس الأداء"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفها في المقال."
+  },
+  {
+   "id": "ui-design/7/0/5#q3",
+   "lessonKey": "ui-design/7/0/5",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "إيه اللي بيفرّق الاتنين؟",
+   "options": [
+    "مستوى التفصيل و التركيز",
+    "الأدوات المستخدمة",
+    "حجم الفريق",
+    "عدد المستخدمين"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/8/0/5#q1",
+   "lessonKey": "ui-design/8/0/5",
+   "phaseKey": "ui-design/8",
+   "kind": "concept",
+   "prompt": "الـ prototype specification بيكتب إيه؟",
+   "options": [
+    "تفاصيل غامضة في التصميم زي حجم الخط و حالات العنصر",
+    "كود الإنتاج",
+    "خطة التسويق",
+    "تقرير الاختبار"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/8/0/5#q2",
+   "lessonKey": "ui-design/8/0/5",
+   "phaseKey": "ui-design/8",
+   "kind": "concept",
+   "prompt": "إيه فايدتها الأساسية؟",
+   "options": [
+    "بتشيل الغموض و بتقلل تكلفة التواصل",
+    "بتخلي التصميم أجمل",
+    "بتسرّع التحميل",
+    "بتقلل عدد الشاشات"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/8/0/5#q3",
+   "lessonKey": "ui-design/8/0/5",
+   "phaseKey": "ui-design/8",
+   "kind": "concept",
+   "prompt": "ليه مهمة في الفرق اللي بتشتغل بعيد؟",
+   "options": [
+    "بتقلل الاجتماعات و بتغني عن حفظ القرارات",
+    "بتلغي الحاجة للتصميم",
+    "بتخلي الكل يشتغل لوحده",
+    "بتقلل عدد المطورين"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/7/0/6#q1",
+   "lessonKey": "ui-design/7/0/6",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ usability testing بيعمل إيه؟",
+   "options": [
+    "بيراقب ناس و هما بيحاولوا مهمة واقعية على واجهة",
+    "بيسأل الناس عن رأيهم في الأسعار",
+    "بيحلل المنافسين",
+    "بيختبر سرعة السيرفر"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف المقال."
+  },
+  {
+   "id": "ui-design/7/0/6#q2",
+   "lessonKey": "ui-design/7/0/6",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "ليه المصمم لوحده مش كفاية؟",
+   "options": [
+    "لأن التصميم لازم يتكرر على أساس ملاحظة مستخدمين حقيقيين",
+    "لأنه بيغلط كتير",
+    "لأنه مش بيعرف الأدوات",
+    "لأن الاختبار أرخص"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/7/0/6#q3",
+   "lessonKey": "ui-design/7/0/6",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "إيه العناصر الأربعة الأساسية؟",
+   "options": [
+    "facilitator و tasks و design و participant",
+    "budget و timeline و team و tools",
+    "persona و journey و flow و map",
+    "survey و interview و poll و test"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيعدده المقال."
+  },
+  {
+   "id": "ui-design/7/0/7#q1",
+   "lessonKey": "ui-design/7/0/7",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "ليه اسمها heuristics؟",
+   "options": [
+    "لأنها قواعد عامة مش إرشادات استخدام محددة",
+    "لأنها قياسات رقمية",
+    "لأنها قوانين إلزامية",
+    "لأنها خاصة بالهواتف بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده تفسير المقال."
+  },
+  {
+   "id": "ui-design/7/0/7#q2",
+   "lessonKey": "ui-design/7/0/7",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "المبدأ الأول بيلزم التصميم بإيه؟",
+   "options": [
+    "إنه يخلي المستخدم عارف إيه اللي بيحصل بفيدباك في وقت معقول",
+    "إنه يستخدم ألوان قليلة",
+    "إنه يقلل عدد الشاشات",
+    "إنه يمنع الأخطاء كلها"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص المبدأ الأول."
+  },
+  {
+   "id": "ui-design/7/0/7#q3",
+   "lessonKey": "ui-design/7/0/7",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "المبدأ التاني بيمنع إيه؟",
+   "options": [
+    "المصطلحات الداخلية و الـ jargon",
+    "الصور الكبيرة",
+    "الأنيميشن",
+    "الـ dark mode"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص المبدأ التاني."
+  },
+  {
+   "id": "ui-design/12/0/1#q1",
+   "lessonKey": "ui-design/12/0/1",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "إيه أحسن قاعدة في اختيار الشغل؟",
+   "options": [
+    "جودة مش كمية",
+    "كل مشروع عملته",
+    "أحدث مشروع بس",
+    "أكبر مشروع في الميزانية"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص المقال."
+  },
+  {
+   "id": "ui-design/12/0/1#q2",
+   "lessonKey": "ui-design/12/0/1",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "تختار المشاريع على أساس إيه؟",
+   "options": [
+    "إنها توافق الشغل اللي بتدوّر عليه",
+    "إنها الأسهل في الشرح",
+    "إنها الأقدم",
+    "إنها الأكبر عددًا"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيقوله المقال."
+  },
+  {
+   "id": "ui-design/12/0/1#q3",
+   "lessonKey": "ui-design/12/0/1",
+   "phaseKey": "ui-design/12",
+   "kind": "concept",
+   "prompt": "ليه عدد المشاريع المفصّل قليل؟",
+   "options": [
+    "لأن اللي بيوظّف مش هيقرأ كل حاجة كلمة كلمة",
+    "لأن التصميم صعب",
+    "لأن الملف بيكبر",
+    "لأن الشركات بتطلب كده"
+   ],
+   "correctIndex": 0,
+   "why": "ده سبب المقال."
+  },
+  {
+   "id": "ui-design/1/0/0#q1",
+   "lessonKey": "ui-design/1/0/0",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الـ HIG بيقدم إيه؟",
+   "options": [
+    "إرشادات و best practices لتصميم تجربة على منصات Apple",
+    "أكواد جاهزة للتحميل",
+    "قائمة أسعار الأدوات",
+    "شهادات معتمدة"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف المرجع نفسه."
+  },
+  {
+   "id": "ui-design/1/0/0#q2",
+   "lessonKey": "ui-design/1/0/0",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "المرجع متقسم إزاي؟",
+   "options": [
+    "أقسام زي Design fundamentals و Foundations of design",
+    "حسب سنة الإصدار",
+    "حسب نوع الجهاز بس",
+    "حسب لغة البرمجة"
+   ],
+   "correctIndex": 0,
+   "why": "ده ترتيب صفحة البداية."
+  },
+  {
+   "id": "ui-design/1/0/0#q3",
+   "lessonKey": "ui-design/1/0/0",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الـ accessibility في المرجع بتوصفها إزاي؟",
+   "options": [
+    "واجهات بتخلي كل الناس تعيش تجربة كويسة",
+    "ميزة اختيارية",
+    "قاعدة لتحسين الأداء",
+    "أداة تسويق"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص المرجع."
+  },
+  {
+   "id": "ui-design/2/0/0#q1",
+   "lessonKey": "ui-design/2/0/0",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "اللون بيعمل إيه في الواجهة حسب الصفحة؟",
+   "options": [
+    "بيوصل معنى و بيبني هوية و بيوضح الحالة",
+    "بيزود سرعة التحميل",
+    "بيقلل حجم الملفات",
+    "بيغني عن النص"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة."
+  },
+  {
+   "id": "ui-design/2/0/0#q2",
+   "lessonKey": "ui-design/2/0/0",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "إيه أهم قاعدة في استخدام اللون؟",
+   "options": [
+    "اللون الواحد يبقى ليه معنى واحد",
+    "استخدام أكبر عدد ألوان",
+    "الاعتماد على ألوان البراند بس",
+    "استخدام اللون الأحمر دايماً للتحذير"
+   ],
+   "correctIndex": 0,
+   "why": "ده أول نصيحة في الصفحة."
+  },
+  {
+   "id": "ui-design/2/0/0#q3",
+   "lessonKey": "ui-design/2/0/0",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "ليه تستخدم ألوان النظام؟",
+   "options": [
+    "لأنها بتتكيف مع الوضع و التباين و بتخلي التجربة مألوفة",
+    "لأنها الوحيدة المسموحة",
+    "لأنها أرخص",
+    "لأنها أسرع في التحميل"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بتقوله الصفحة."
+  },
+  {
+   "id": "ui-design/2/0/3#q1",
+   "lessonKey": "ui-design/2/0/3",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "الـ Dark Mode بيعمل إيه؟",
+   "options": [
+    "بيستخدم palette غامقة عشان رؤية مريحة في الإضاءة المنخفضة",
+    "بيسرّع التطبيق",
+    "بيقلل حجم الصور",
+    "بيمنع الإشعارات"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "ui-design/2/0/3#q2",
+   "lessonKey": "ui-design/2/0/3",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "ليه متضيفش إعداد appearance جوه التطبيق؟",
+   "options": [
+    "لأنه بيخلي المستخدم يظبط حاجتين و ممكن يفتكر التطبيق بايظ",
+    "لأنه بيزود حجم التطبيق",
+    "لأنه مش مدعوم في الأنظمة",
+    "لأنه بيقلل الأداء"
+   ],
+   "correctIndex": 0,
+   "why": "ده سبب النصيحة."
+  },
+  {
+   "id": "ui-design/2/0/3#q3",
+   "lessonKey": "ui-design/2/0/3",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "إيه وضع Auto؟",
+   "options": [
+    "بيبدّل بين الفاتح و الغامق حسب الظروف أثناء اليوم",
+    "بيسيب المستخدم يختار يدوي",
+    "بيمنع الوضع الغامق",
+    "بيشتغل في التطبيق بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة."
+  },
+  {
+   "id": "ui-design/2/0/5#q1",
+   "lessonKey": "ui-design/2/0/5",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "التايبوجرافي بتأثر على إيه؟",
+   "options": [
+    "المقروئية و ترتيب المعلومات و شخصية المنتج",
+    "سرعة النت بس",
+    "حجم الملفات",
+    "عدد الشاشات"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/2/0/5#q2",
+   "lessonKey": "ui-design/2/0/5",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "إيه أول شرط في حجم الخط؟",
+   "options": [
+    "إنه يبقى مقاس الناس تقدر تقراه بسهولة",
+    "إنه يبقى جديد و مختلف",
+    "إنه يبقى صغير عشان المساحة",
+    "إنه يبقى من خط واحد بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده أول إرشاد."
+  },
+  {
+   "id": "ui-design/2/0/5#q3",
+   "lessonKey": "ui-design/2/0/5",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "إيه رأي الصفحة في الأوزان الخفيفة؟",
+   "options": [
+    "الأفضل تتجنبها لأنها صعبة في القراية",
+    "مطلوبة للعناوين",
+    "أسرع في التحميل",
+    "مناسبة للنصوص الطويلة"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/3/0/0#q1",
+   "lessonKey": "ui-design/3/0/0",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "التخطيط الكويس بيعمل إيه؟",
+   "options": [
+    "بيتكيف مع المقاسات و الاتجاهات و بيوضح المحتوى",
+    "بيثبت على مقاس واحد",
+    "بيستخدم أكبر مساحة",
+    "بيخفي المحتوى الأقل أهمية"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة."
+  },
+  {
+   "id": "ui-design/3/0/0#q2",
+   "lessonKey": "ui-design/3/0/0",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "إيه اللي التخطيط بيتكيف معاه؟",
+   "options": [
+    "مقاسات الشاشة و الاتجاهات و التقسيم",
+    "لغة البرمجة",
+    "عدد المطورين",
+    "سرعة النت"
+   ],
+   "correctIndex": 0,
+   "why": "ده أول سطر في الصفحة."
+  },
+  {
+   "id": "ui-design/3/0/0#q3",
+   "lessonKey": "ui-design/3/0/0",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "ليه العلاقة المألوفة بين العناصر مهمة؟",
+   "options": [
+    "عشان المستخدم يكتشف الميزات بسرعة",
+    "عشان الشكل يبقى أجمل",
+    "عشان التحميل يبقى أسرع",
+    "عشان الكود يبقى أقصر"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/2#q1",
+   "lessonKey": "ui-design/1/0/2",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "فين تحط أهم عنصر؟",
+   "options": [
+    "فوق و عند بداية السطر",
+    "في النص",
+    "تحت خالص",
+    "في القائمة الجانبية"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/1/0/2#q2",
+   "lessonKey": "ui-design/1/0/2",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الناس بتفترض إيه عن العناصر المحاذية؟",
+   "options": [
+    "إن ليها علاقة ببعض",
+    "إنها مختلفة",
+    "إنها أقدم",
+    "إنها أهم"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بتقوله الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/2#q3",
+   "lessonKey": "ui-design/1/0/2",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الإزاحة بتوصل إيه؟",
+   "options": [
+    "إن العنصر تابع للعنصر اللي قبله",
+    "إن العنصر أهم",
+    "إن العنصر تفاعلي",
+    "إن العنصر جديد"
+   ],
+   "correctIndex": 0,
+   "why": "ده معنى indentation في الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/4#q1",
+   "lessonKey": "ui-design/1/0/4",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الفيدباك بيساعد المستخدم في إيه؟",
+   "options": [
+    "يعرف إيه اللي بيحصل و نتيجة اللي عمله",
+    "يقرا أسرع",
+    "يوفّر بطارية",
+    "يشوف الإعلانات"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/4#q2",
+   "lessonKey": "ui-design/1/0/4",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز الفيدباك الفعّال؟",
+   "options": [
+    "إنه على قد أهمية المعلومة",
+    "إنه دايمًا مقاطعة",
+    "إنه دايمًا صوت",
+    "إنه دايمًا في نفس المكان"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/4#q3",
+   "lessonKey": "ui-design/1/0/4",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "تحذير فقدان البيانات لازم يبقى إزاي؟",
+   "options": [
+    "مقاطعة عشان المستخدم يلحق يتصرف",
+    "هادي في زاوية الشاشة",
+    "إشعار بيختفي بسرعة",
+    "إيميل بعد كده"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/1/0/5#q1",
+   "lessonKey": "ui-design/1/0/5",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الكلام في التطبيق بيعتبر إيه؟",
+   "options": [
+    "جزء أساسي من تجربة المستخدم",
+    "حاجة تتكتب في الآخر",
+    "شغل التسويق بس",
+    "حاجة اختيارية"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/5#q2",
+   "lessonKey": "ui-design/1/0/5",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "إيه أول خطوة في الكتابة؟",
+   "options": [
+    "تحديد الـ voice بتاع التطبيق",
+    "اختيار الخط",
+    "كتابة رسائل الأخطاء",
+    "ترجمة النصوص"
+   ],
+   "correctIndex": 0,
+   "why": "ده أول إرشاد."
+  },
+  {
+   "id": "ui-design/1/0/5#q3",
+   "lessonKey": "ui-design/1/0/5",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "إيه اللي بيتغير حسب الموقف؟",
+   "options": [
+    "الـ tone",
+    "الـ voice",
+    "اللغة",
+    "الخط"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/6/0/0#q1",
+   "lessonKey": "ui-design/6/0/0",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "الحركة بتعمل إيه في الواجهة؟",
+   "options": [
+    "بتوصل حالة و بتدي فيدباك و بتثري التجربة",
+    "بتسرّع التطبيق",
+    "بتقلل حجم الملفات",
+    "بتغني عن النص"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة."
+  },
+  {
+   "id": "ui-design/6/0/0#q2",
+   "lessonKey": "ui-design/6/0/0",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "إيه أول إرشاد في الحركة؟",
+   "options": [
+    "إنها تتضاف بقصد من غير ما تطغى على التجربة",
+    "إنها تبقى في كل شاشة",
+    "إنها تبقى سريعة",
+    "إنها تبقى تلقائية"
+   ],
+   "correctIndex": 0,
+   "why": "ده أول Best practice."
+  },
+  {
+   "id": "ui-design/6/0/0#q3",
+   "lessonKey": "ui-design/6/0/0",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "ليه الحركة لازم تبقى اختيارية؟",
+   "options": [
+    "لأن مش كل الناس قادرة أو عايزة يشوفوها",
+    "لأنها بتقلل الأداء",
+    "لأنها بتزود الحجم",
+    "لأن الأنظمة بتمنعها"
+   ],
+   "correctIndex": 0,
+   "why": "ده سبب الإرشاد."
+  },
+  {
+   "id": "ui-design/7/0/0#q1",
+   "lessonKey": "ui-design/7/0/0",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "إيه الأصل في الـ onboarding؟",
+   "options": [
+    "إن التطبيق يبقى مفهوم من التجربة، و الـ onboarding سريع و اختياري",
+    "إنه يشرح كل ميزة",
+    "إنه يبقى إجباري",
+    "إنه يبقى فيديو طويل"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/7/0/0#q2",
+   "lessonKey": "ui-design/7/0/0",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "إيه أفضل طريقة للتعليم؟",
+   "options": [
+    "التفاعل، إن المستخدم يعمل المهمة بنفسه",
+    "شرح مكتوب طويل",
+    "فيديو",
+    "أسئلة متكررة"
+   ],
+   "correctIndex": 0,
+   "why": "ده أول Best practice."
+  },
+  {
+   "id": "ui-design/7/0/0#q3",
+   "lessonKey": "ui-design/7/0/0",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "ليه الشرح الطويل مش مفيد؟",
+   "options": [
+    "لأن الناس بيفهموا و يفتكروا أكتر لما يعملوا المهمة",
+    "لأنه بياخد مساحة",
+    "لأنه بيبطأ التطبيق",
+    "لأنه مش مدعوم"
+   ],
+   "correctIndex": 0,
+   "why": "ده سبب الإرشاد."
+  },
+  {
+   "id": "ui-design/7/0/1#q1",
+   "lessonKey": "ui-design/7/0/1",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ tab bar بتعمل إيه؟",
+   "options": [
+    "بتنقل بين الأقسام الرئيسية للتطبيق",
+    "بتوضح مسار ملف",
+    "بتدور على كلمة",
+    "بتعرض قائمة جانبية"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف المكون في الصفحة."
+  },
+  {
+   "id": "ui-design/7/0/1#q2",
+   "lessonKey": "ui-design/7/0/1",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "الـ sidebar بتظهر فين؟",
+   "options": [
+    "على ناحية البداية من الشاشة",
+    "في النص",
+    "تحت خالص",
+    "في شريط علوي"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف المكون."
+  },
+  {
+   "id": "ui-design/7/0/1#q3",
+   "lessonKey": "ui-design/7/0/1",
+   "phaseKey": "ui-design/7",
+   "kind": "concept",
+   "prompt": "المستخدم بيدوّر على كلمة معينة بإيه؟",
+   "options": [
+    "حقل بحث",
+    "مسار ملف",
+    "قائمة جانبية",
+    "شريط تبويبات"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف search field."
+  },
+  {
+   "id": "ui-design/5/0/2#q1",
+   "lessonKey": "ui-design/5/0/2",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الزرار بيعمل إيه؟",
+   "options": [
+    "بيبدأ فعل فوري",
+    "بيفتح صفحة جديدة دايماً",
+    "بيحفظ البيانات",
+    "بيغيّر اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "ui-design/5/0/2#q2",
+   "lessonKey": "ui-design/5/0/2",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "إيه التلات حاجات اللي بتوصل وظيفة الزرار؟",
+   "options": [
+    "Style و Content و Role",
+    "اللون و الحجم و الظل",
+    "النص و الصورة و الفيديو",
+    "الضغط و السحب و النقر"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بتعدده الصفحة."
+  },
+  {
+   "id": "ui-design/5/0/2#q3",
+   "lessonKey": "ui-design/5/0/2",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "إمتى التطبيق بيحس إنه بديهي؟",
+   "options": [
+    "لما الأزرار تبقى سهلة التعرف و الفهم",
+    "لما تبقى ألوانه كتير",
+    "لما تبقى كلها نص بس",
+    "لما تبقى في مكان واحد"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/5/0/11#q1",
+   "lessonKey": "ui-design/5/0/11",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الأيقونة الفعّالة بتعبّر عن إيه؟",
+   "options": [
+    "مفهوم واحد بطريقة الناس تفهمها فورًا",
+    "أكبر عدد من التفاصيل",
+    "شخصية التطبيق",
+    "نص طويل"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "ui-design/5/0/11#q2",
+   "lessonKey": "ui-design/5/0/11",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي الأيقونة صعبة القراية؟",
+   "options": [
+    "التفاصيل الزيادة",
+    "اللون الأسود",
+    "الحجم الكبير",
+    "الشكل الدائري"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/5/0/11#q3",
+   "lessonKey": "ui-design/5/0/11",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يبقى متسق بين الأيقونات؟",
+   "options": [
+    "الحجم و مستوى التفاصيل و سمك الخط و المنظور",
+    "لون البراند بس",
+    "اسم الملف",
+    "ترتيب التصدير"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/9/0/7#q1",
+   "lessonKey": "ui-design/9/0/7",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "التصميم للـ accessibility بيعمل إيه؟",
+   "options": [
+    "بيوصل لجمهور أكبر و بيعمل تجربة أشمل",
+    "بيبطأ التطبيق",
+    "بيزود التكلفة بس",
+    "بيغيّر البراند"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/9/0/7#q2",
+   "lessonKey": "ui-design/9/0/7",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "إيه معنى إن الواجهة قابلة للإدراك؟",
+   "options": [
+    "إنها مش معتمدة على وسيلة واحدة و تشتغل بالسمع أو اللمس أو النظر",
+    "إنها سريعة",
+    "إنها بسيطة الشكل",
+    "إنها بتشتغل بدون إنترنت"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف Perceivable."
+  },
+  {
+   "id": "ui-design/9/0/7#q3",
+   "lessonKey": "ui-design/9/0/7",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "إيه معنى إنها قابلة للتكيّف؟",
+   "options": [
+    "إنها بتتظبط مع إعدادات المستخدم و ميزات النظام",
+    "إنها بتتغير لونها",
+    "إنها بتكبر لوحدها",
+    "إنها بتشتغل على كل الأجهزة"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف Adaptable."
+  },
+  {
+   "id": "ui-design/10/0/6#q1",
+   "lessonKey": "ui-design/10/0/6",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "دعم الـ RTL معناه إيه؟",
+   "options": [
+    "عكس الواجهة حسب اتجاه قراية الكتابة",
+    "ترجمة النص بس",
+    "تغيير الخط بس",
+    "تغيير الألوان"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "ui-design/10/0/6#q2",
+   "lessonKey": "ui-design/10/0/6",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "المكونات النظامية بتتصرف إزاي في الـ RTL؟",
+   "options": [
+    "بتتقلب لوحدها افتراضيًا",
+    "بتفضل زي ما هي",
+    "بتختفي",
+    "بتتحول لمكونات تانية"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الصفحة."
+  },
+  {
+   "id": "ui-design/10/0/6#q3",
+   "lessonKey": "ui-design/10/0/6",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "إيه أول حاجة تظبطها لو التخطيط مخصص؟",
+   "options": [
+    "محاذاة النص مع اتجاه الواجهة",
+    "حجم الأيقونات",
+    "ترتيب الألوان",
+    "سرعة الأنيميشن"
+   ],
+   "correctIndex": 0,
+   "why": "ده نص الإرشاد."
+  },
+  {
+   "id": "ui-design/1/0/3#q1",
+   "lessonKey": "ui-design/1/0/3",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الكورس بيغطي إيه؟",
+   "options": [
+    "كل جوانب الـ responsive design",
+    "CSS Grid بس",
+    "الصور بس",
+    "الأداء بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الكورس."
+  },
+  {
+   "id": "ui-design/1/0/3#q2",
+   "lessonKey": "ui-design/1/0/3",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "إيه الموديول اللي بيبدأ بيه الكورس؟",
+   "options": [
+    "مقدمة عن أصل الـ responsive design",
+    "الـ media queries",
+    "التايبوجرافي",
+    "الاختبار"
+   ],
+   "correctIndex": 0,
+   "why": "ده ترتيب الصفحة."
+  },
+  {
+   "id": "ui-design/1/0/3#q3",
+   "lessonKey": "ui-design/1/0/3",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الـ theming في الكورس بيعمل إيه؟",
+   "options": [
+    "بيكيّف التصميم مع تفضيلات المستخدم زي الوضع الغامق",
+    "بيغيّر الخطوط بس",
+    "بيضغط الصور",
+    "بيختبر الأداء"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الموديول."
+  },
+  {
+   "id": "ui-design/3/0/5#q1",
+   "lessonKey": "ui-design/3/0/5",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "تخطيط الصفحة الكبير بيتعمل بإيه؟",
+   "options": [
+    "بتقنية من تقنيات CSS",
+    "بالصور",
+    "بالجافاسكريبت بس",
+    "بمكتبة خارجية"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف موديول Macro layouts."
+  },
+  {
+   "id": "ui-design/3/0/5#q2",
+   "lessonKey": "ui-design/3/0/5",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "المكونات الصغيرة لازم تبقى إزاي؟",
+   "options": [
+    "مرنة تتحط في أي مكان",
+    "ثابتة المقاس",
+    "بنفس العرض دايماً",
+    "من غير CSS"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف موديول Micro layouts."
+  },
+  {
+   "id": "ui-design/3/0/5#q3",
+   "lessonKey": "ui-design/3/0/5",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "موديول الـ media features بيجمع إيه؟",
+   "options": [
+    "كل الطرق اللي بتخلي التصميم يستجيب للأجهزة و التفضيلات",
+    "كل أنواع الصور",
+    "كل خطوط الويب",
+    "كل أدوات الاختبار"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الموديول."
   }
  ],
  "held": [

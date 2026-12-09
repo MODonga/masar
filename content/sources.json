@@ -1902,7 +1902,7 @@
  {
   "slug": "hig",
   "name": "Human Interface Guidelines | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines",
+  "url": "https://developer.apple.com/design/human-interface-guidelines.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Human Interface Guidelines | Apple Developer Documentation",
@@ -1912,7 +1912,7 @@
  {
   "slug": "hig-a11y",
   "name": "Accessibility | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Accessibility | Apple Developer Documentation",
@@ -1922,7 +1922,7 @@
  {
   "slug": "hig-buttons",
   "name": "Buttons | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/buttons.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Buttons | Apple Developer Documentation",
@@ -1932,7 +1932,7 @@
  {
   "slug": "hig-color",
   "name": "Color | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/color.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Color | Apple Developer Documentation",
@@ -1942,7 +1942,7 @@
  {
   "slug": "hig-dark",
   "name": "Dark Mode | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Dark Mode | Apple Developer Documentation",
@@ -1952,7 +1952,7 @@
  {
   "slug": "hig-feedback",
   "name": "Feedback | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/feedback.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Feedback | Apple Developer Documentation",
@@ -1962,7 +1962,7 @@
  {
   "slug": "hig-icons",
   "name": "Icons | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/icons",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/icons.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Icons | Apple Developer Documentation",
@@ -1972,7 +1972,7 @@
  {
   "slug": "hig-layout",
   "name": "Layout | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/layout.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Layout | Apple Developer Documentation",
@@ -1982,7 +1982,7 @@
  {
   "slug": "hig-motion",
   "name": "Motion | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/motion.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Motion | Apple Developer Documentation",
@@ -1992,7 +1992,7 @@
  {
   "slug": "hig-navigation",
   "name": "Navigation and search | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Navigation and search | Apple Developer Documentation",
@@ -2002,7 +2002,7 @@
  {
   "slug": "hig-onboarding",
   "name": "Onboarding | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Onboarding | Apple Developer Documentation",
@@ -2012,7 +2012,7 @@
  {
   "slug": "hig-rtl",
   "name": "Right to left | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Right to left | Apple Developer Documentation",
@@ -2022,7 +2022,7 @@
  {
   "slug": "hig-typography",
   "name": "Typography | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/typography.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Typography | Apple Developer Documentation",
@@ -2032,7 +2032,7 @@
  {
   "slug": "hig-writing",
   "name": "Writing | Apple Developer Documentation",
-  "url": "https://developer.apple.com/design/human-interface-guidelines/writing",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/writing.md",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Writing | Apple Developer Documentation",
