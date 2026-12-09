@@ -6825,6 +6825,481 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "data-engineering/10/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Topics & Partitions",
+  "sourceSlug": "de-kafka-intro",
+  "lang": "python",
+  "explanation": "التوبيك بينقسم لأقسام، و المفتاح بيحدد القسم عبر دالة تجزئة.\nالكود بيحسب نفس المنطق: تجزئة المفتاح و التوزيع على الأقسام.",
+  "code": "def hash_key(k):\n    return sum(ord(c) for c in k)\ndef partition(key, n):\n    return hash_key(key) % n\nkeys = ['a', 'b', 'c', 'd']\nn = 3\nassigned = [partition(k, n) for k in keys]\nprint('records', len(keys), '| partitions', n,\n      '| counts', [assigned.count(i) for i in range(n)])",
+  "expected": "records 4 | partitions 3 | counts [1, 2, 1]\n",
+  "exercise": "أضف مفتاح خامس و شوف التوزيع، و اشرح ليه عدد الأقسام بيحدد أقصى توازي.",
+  "passCheck": [
+   "بتجزئ المفتاح على الأقسام",
+   "بتعد السجلات في كل قسم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/1",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Producers & Keys",
+  "sourceSlug": "de-kafka-intro",
+  "lang": "python",
+  "explanation": "المفتاح بيثبت القسم: نفس المفتاح بيروح لنفس القسم دايمًا.\nده اللي بيضمن ترتيب أحداث نفس الكيان.",
+  "code": "def part(key):\n    return sum(ord(c) for c in key) % 4\nkeys = ['user-1', 'user-1', 'user-2', 'user-1']\nparts = [part(k) for k in keys]\nprint('records', len(keys), '| distinct_parts', len(set(parts)),\n      '| same_key_same_part', parts[0] == parts[1] == parts[3])",
+  "expected": "records 4 | distinct_parts 2 | same_key_same_part True\n",
+  "exercise": "غيّر مفتاح واحد لـ user-3 و شوف عدد الأقسام، و اشرح ليه المفتاح الفارغ بيعمل توزيع دائري.",
+  "passCheck": [
+   "بتحسب القسم من المفتاح",
+   "بتتحقق من ثبات القسم لنفس المفتاح"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Broker & Cluster Sizing",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "حجم العنقود بيتحدد من عدد الأقسام و النسخ و توزيعها على الوسطاء.\nكل قسم له نسخ بعدد معامل النسخ.",
+  "code": "partitions = 24\nbrokers = 3\nreplicas = 2\ncopies = partitions * replicas\nprint('partitions', partitions, '| brokers', brokers, '| copies', copies,\n      '| per_broker', copies // brokers)",
+  "expected": "partitions 24 | brokers 3 | copies 48 | per_broker 16\n",
+  "exercise": "خلّي النسخ 3 و شوف نصيب الوسيط، و اشرح ليه النسخ بتحتاج مساحة و شبكة أكتر.",
+  "passCheck": [
+   "بتحسب عدد النسخ الكلي",
+   "بتوزعها على الوسطاء"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Monitoring Consumer Lag",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "مراقبة الـ lag بتتم لكل قسم، و التجميع بيبين التأخر الكلي.\nالقسم الأسوأ هو أول مكان تبحث فيه.",
+  "code": "lag = {'p0': 5, 'p1': 0, 'p2': 120}\ngrowing = [p for p, v in lag.items() if v > 50]\nprint('partitions', len(lag), '| total', sum(lag.values()),\n      '| worst', max(lag, key=lag.get), '| alerts', len(growing))",
+  "expected": "partitions 3 | total 125 | worst p2 | alerts 1\n",
+  "exercise": "خلّي p1 يساوي 80 و شوف عدد التنبيهات، و اشرح ليه lag متزايد على قسم واحد مؤشر مشكلة.",
+  "passCheck": [
+   "بتجمع الـ lag لكل الأقسام",
+   "بتحدد أسوأ قسم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Consumer Groups",
+  "sourceSlug": "de-kafka-intro",
+  "lang": "python",
+  "explanation": "مجموعة المستهلكين بتقسم الأقسام بين أعضائها، فكل قسم لمستهلك واحد في المجموعة.\nالكود بيحسب نصيب كل مستهلك و أقصى عدد مفيد.",
+  "code": "partitions = 6\nconsumers = 2\nper = partitions // consumers\nprint('partitions', partitions, '| consumers', consumers,\n      '| per_consumer', per, '| max_useful', partitions)",
+  "expected": "partitions 6 | consumers 2 | per_consumer 3 | max_useful 6\n",
+  "exercise": "خلّي المستهلكين 4 و شوف النصيب، و اشرح إيه اللي يحصل لو المستهلكين أكتر من الأقسام.",
+  "passCheck": [
+   "بتقسم الأقسام على المستهلكين",
+   "بتحدد أقصى عدد مستهلكين مفيد"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Offsets & Commits",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "الـ offset هو موضع القراءة، و الفارق بين آخر رسالة و آخر commit هو الـ lag.\nقياس الـ lag بيبين تأخر المعالجة.",
+  "code": "committed = {'p0': 120, 'p1': 80}\nend = {'p0': 150, 'p1': 80}\nlag = {p: end[p] - committed[p] for p in committed}\nprint('partitions', len(lag), '| total_lag', sum(lag.values()),\n      '| max_lag', max(lag.values()))",
+  "expected": "partitions 2 | total_lag 30 | max_lag 30\n",
+  "exercise": "أضف قسم تالت بفارق 40 و شوف الإجمالي، و اشرح ليه commit متأخر بيكرر الرسائل.",
+  "passCheck": [
+   "بتحسب الفارق لكل قسم",
+   "بتجمع الـ lag"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Retention & Compaction",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "الضغط (compaction) بيحتفظ بآخر قيمة لكل مفتاح و يشيل النسخ القديمة.\nالكود بيطبق نفس القاعدة على سجل رسائل.",
+  "code": "log = [('k1', 'v1'), ('k2', 'v2'), ('k1', 'v3'), ('k3', 'v4'), ('k2', 'v5')]\nlatest = {}\nfor k, v in log:\n    latest[k] = v\nprint('records', len(log), '| keys', len(latest), '| k1', latest['k1'],\n      '| compacted', len(latest))",
+  "expected": "records 5 | keys 3 | k1 v3 | compacted 3\n",
+  "exercise": "أضف نسخة جديدة لـ k3 و شوف الناتج، و اشرح الفرق بين الاحتفاظ الزمني و الضغط.",
+  "passCheck": [
+   "بتطبق قاعدة آخر قيمة لكل مفتاح",
+   "بتعد السجلات بعد الضغط"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Delivery Semantics",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "دلالات التسليم بتحدد هل الرسائل ممكن تتكرر أو تضيع.\nالكود بيحاكي رسالة ضاعت تأكيدها فاتعاد إرسالها.",
+  "code": "records = ['a', 'b', 'c']\nacks = {'a': 'lost', 'b': 'ok', 'c': 'ok'}\nat_most = [r for r in records if acks[r] == 'ok']\nretried = list(records)\nprint('records', len(records), '| at_most_delivered', len(at_most),\n      '| at_least_delivered', len(retried),\n      '| dups', len(retried) - len(at_most))",
+  "expected": "records 3 | at_most_delivered 2 | at_least_delivered 3 | dups 1\n",
+  "exercise": "خلّي رسالتين ضاع تأكيدهم و شوف عدد التكرار، و اشرح إمتى تحتاج exactly-once.",
+  "passCheck": [
+   "بتقارن at-most بـ at-least",
+   "بتعد التكرار الناتج"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Replication & ISR",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "النسخ (replication) بتحفظ كل قسم على أكثر من وسيط، و ISR هم النسخ المتزامنة.\nالكتابة بتنجح لو عدد المتزامن >= الحد الأدنى.",
+  "code": "replicas = 3\nmin_isr = 2\nin_sync = 2\nwritable = in_sync >= min_isr\nprint('replicas', replicas, '| min_isr', min_isr, '| in_sync', in_sync,\n      '| writable', writable)",
+  "expected": "replicas 3 | min_isr 2 | in_sync 2 | writable True\n",
+  "exercise": "خلّي in_sync 1 و شوف القرار، و اشرح ليه min.insync.replicas بيحمي من فقدان البيانات.",
+  "passCheck": [
+   "بتحسب حالة النسخ المتزامنة",
+   "بتحدد قبول الكتابة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Streams vs Tables",
+  "sourceSlug": "de-kafka-intro",
+  "lang": "python",
+  "explanation": "الحدث (stream) هو ما حصل، و الجدول (table) هو الحالة الناتجة بعد التطبيق.\nالكود بيطبق الأحداث على حالة مجمعة لكل مفتاح.",
+  "code": "events = [('k1', 10), ('k1', 5), ('k2', 7), ('k1', 1)]\ntable = {}\nfor k, v in events:\n    table[k] = table.get(k, 0) + v\nprint('events', len(events), '| keys', len(table), '| k1_total', table['k1'],\n      '| rows', len(table))",
+  "expected": "events 4 | keys 2 | k1_total 16 | rows 2\n",
+  "exercise": "أضف حدثًا لـ k2 و شوف الناتج، و اشرح ليه الجدول بيحتاج مفتاح و حالة.",
+  "passCheck": [
+   "بتطبق الأحداث على حالة",
+   "بتعد الصفوف الناتجة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Serialization & Schemas",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "السكيما بتوصف شكل الرسالة، و التوافق بيحدد هل نسخة جديدة تكسر المستهلكين.\nإضافة حقل بتحافظ على التوافق الرجعي، و حذفه بيكسره.",
+  "code": "v1 = {'id', 'name'}\nv2 = {'id', 'name', 'email'}\nprint('v1_fields', len(v1), '| v2_fields', len(v2),\n      '| backward', v2 >= v1, '| forward', v1 >= v2)",
+  "expected": "v1_fields 2 | v2_fields 3 | backward True | forward False\n",
+  "exercise": "اجعل v2 بدون حقل name و شوف التوافق، و اشرح إمتى تحتاج سجل سكيما.",
+  "passCheck": [
+   "بتقارن نسختين من السكيما",
+   "بتحدد التوافق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/10/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 10,
+  "topic": "Exactly-Once Basics",
+  "sourceSlug": "de-kafka-docs",
+  "lang": "python",
+  "explanation": "المنتج المتسلسل بيدّي رقم تسلسل لكل رسالة، فالوسيط بيرفض المكرر.\nالكود بيطبق نفس المنطق على دفعة فيها إعادة إرسال.",
+  "code": "produced = [(0, 'a'), (1, 'b'), (1, 'b'), (2, 'c')]\nseen, kept = set(), []\nfor seq, payload in produced:\n    if seq in seen:\n        continue\n    seen.add(seq)\n    kept.append(payload)\nprint('sent', len(produced), '| deduped', len(kept),\n      '| removed', len(produced) - len(kept))",
+  "expected": "sent 4 | deduped 3 | removed 1\n",
+  "exercise": "أضف إعادة إرسال لرقم 2 و شوف العدد، و اشرح ليه الأرقام لازم تكون لكل قسم.",
+  "passCheck": [
+   "بتستخدم رقم تسلسل للتخلص من التكرار",
+   "بتعد الرسائل المزالة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Object Storage Layout",
+  "sourceSlug": "aws-s3",
+  "lang": "python",
+  "explanation": "تخطيط التخزين الكائني بيعتمد على البادئات (prefixes) اللي بتحدد التنظيم.\nالبادئة المقسمة بتاريخ و ساعة بتخلي القراءة الانتقائية أرخص.",
+  "code": "prefix = 'dt={d}/hour={h}'\nkeys = [prefix.format(d=d, h=h)\n        for d in ['2026-12-08', '2026-12-09'] for h in [0, 1, 2]]\nprint('prefixes', len(keys), '| sample', keys[0],\n      '| depth', keys[0].count('/') + 1)",
+  "expected": "prefixes 6 | sample dt=2026-12-08/hour=0 | depth 2\n",
+  "exercise": "أضف يومًا ثالثًا و شوف عدد البادئات، و اشرح ليه تقسيم البادئات بيسرع قراءة جزء من البيانات.",
+  "passCheck": [
+   "بتبني مفاتيح كائنات مقسمة",
+   "بتعد مستويات التقسيم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/1",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Partitioned Datasets in BigQuery",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "الجدول المقسم في BigQuery بيقرا الأقسام المطابقة للفلتر بس.\nالكود بيحسب الصفوف المقروءة مع و بدون تقسيم.",
+  "code": "table_rows = 1000000\npartitions = 100\ndays_scanned = 3\nscanned = table_rows // partitions * days_scanned\nprint('partitions', partitions, '| days_scanned', days_scanned,\n      '| rows_scanned', scanned, '| saved', table_rows - scanned)",
+  "expected": "partitions 100 | days_scanned 3 | rows_scanned 30000 | saved 970000\n",
+  "exercise": "خلّي الأيام الممسوحة 10 و شوف التوفير، و اشرح إمتى التقسيم مش بيساعد.",
+  "passCheck": [
+   "بتحسب الصفوف المقروءة مع التقسيم",
+   "بتقارنها بالجدول الكامل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Regions & Data Residency",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "إقامة البيانات بتحدد المناطق المسموح بتخزين البيانات فيها.\nالتحقق من منطقة كل مجموعة بيانات بيكشف المخالفات.",
+  "code": "allowed = {'eu-west-1', 'eu-central-1'}\ndatasets = {'sales': 'eu-west-1', 'logs': 'us-east-1', 'hr': 'eu-central-1'}\nbad = [d for d, r in datasets.items() if r not in allowed]\nprint('datasets', len(datasets), '| allowed', len(allowed),\n      '| violations', len(bad), '| ok', not bad)",
+  "expected": "datasets 3 | allowed 2 | violations 1 | ok False\n",
+  "exercise": "انقل logs لمنطقة مسموحة و شوف النتيجة، و اشرح ليه نقل البيانات بين المناطق بيكلف.",
+  "passCheck": [
+   "بتتحقق من منطقة كل مجموعة",
+   "بتعد المخالفات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Orchestrating Cloud Jobs",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "تنسيق المهام السحابية بيعتمد على متابعة حالة المهمة بفواصل زمنية لحد الانتهاء.\nالكود بيحسب عدد الفحوص و الوقت المستهلك و المتبقي.",
+  "code": "max_checks = 12\ncheck_seconds = 60\njob_ready_after = 4\nchecks = 0\ndone = False\nwhile checks < max_checks and not done:\n    checks += 1\n    done = checks >= job_ready_after\nprint('checks', checks, '| done', done, '| waited_s', checks * check_seconds,\n      '| left', max_checks - checks)",
+  "expected": "checks 4 | done True | waited_s 240 | left 8\n",
+  "exercise": "خلّي job_ready_after 15 و شوف النتيجة، و اشرح إيه اللي يحصل لما المهلة تخلص قبل الانتهاء.",
+  "passCheck": [
+   "بتتابع حالة المهمة بفواصل",
+   "بتحسب الوقت المستهلك"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "BigQuery Slots & Pricing",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "التسعير بيتحدد بحجم البيانات أو بعدد الوحدات المحجوزة، و كل طريقة ليها حالة استخدام.\nالكود بيقارن وحدات التكلفة بين الطريقتين بدون أسعار ثابتة، لأن الأسعار بتتغير.",
+  "code": "tb_scanned = 4\nunits_per_tb = 3\non_demand = tb_scanned * units_per_tb\nreserved = 10 * 1\nprint('on_demand_units', on_demand, '| reserved_units', reserved,\n      '| cheaper', 'reserved' if reserved < on_demand else 'on_demand')",
+  "expected": "on_demand_units 12 | reserved_units 10 | cheaper reserved\n",
+  "exercise": "خلّي البيانات الممسوحة 1 تيرا و شوف الأرخص، و اشرح إمتى الحجز بيوفر.",
+  "passCheck": [
+   "بتقارن وحدات التكلفة للطريقتين",
+   "بتختار الأرخص للحالة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Redshift Cluster Architecture",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "عنقود Redshift فيه عقدة قائدة بتخطط و عقد حساب بتنفذ، و كل عقدة مقسمة لشرائح.\nعدد الشرائح بيحدد التوازي في القراءة.",
+  "code": "nodes = 4\nslices_per_node = 2\nslices = nodes * slices_per_node\nprint('nodes', nodes, '| slices', slices, '| per_node', slices_per_node,\n      '| leader', 1)",
+  "expected": "nodes 4 | slices 8 | per_node 2 | leader 1\n",
+  "exercise": "خلّي العقد 6 و شوف عدد الشرائح، و اشرح ليه زيادة الشرائح بتحسن التوازي.",
+  "passCheck": [
+   "بتحسب عدد الشرائح",
+   "بتفصل دور العقدة القائدة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "COPY from Object Storage",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "COPY بيحمّل من التخزين الكائني بالتوازي، و عدد الملفات لازم يتوزع على الشرائح.\nملفات أقل من الشرائح بتخلي بعض الشرائح عاطلة.",
+  "code": "files = 12\nslices = 8\nper_slice = files // slices\nprint('files', files, '| slices', slices, '| per_slice', per_slice,\n      '| balanced', files % slices == 0)",
+  "expected": "files 12 | slices 8 | per_slice 1 | balanced False\n",
+  "exercise": "خلّي الملفات 16 و شوف التوازن، و اشرح ليه الملفات الصغيرة الكتيرة تبطئ التحميل.",
+  "passCheck": [
+   "بتوزع الملفات على الشرائح",
+   "بتتحقق من التوازن"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "External Tables",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "الجدول الخارجي بيقرا من الملفات مباشرة بدون نسخ البيانات.\nالكود بيقارن عدد الصفوف المنسوخة في الحالتين.",
+  "code": "external = {'copied_rows': 0, 'files': 40}\nmanaged = {'copied_rows': 1000000, 'files': 0}\nprint('ext_copied', external['copied_rows'], '| ext_files', external['files'],\n      '| mg_copied', managed['copied_rows'])",
+  "expected": "ext_copied 0 | ext_files 40 | mg_copied 1000000\n",
+  "exercise": "اجعل الجدول الخارجي بيقرا 60 ملفًا و شوف الناتج، و اشرح المقايضة بين السرعة و عدم النسخ.",
+  "passCheck": [
+   "بتقارن الجدول الخارجي بالمُدار",
+   "بتحدد حجم النسخ"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Parquet & Columnar Formats",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "الصيغة العمودية بتضغط أفضل و بتقرا الأعمدة المطلوبة بس.\nالكود بيقيس نسبة الضغط و التوفير في الحجم.",
+  "code": "raw_mb = 800\nparquet_mb = 120\nprint('raw_mb', raw_mb, '| parquet_mb', parquet_mb,\n      '| ratio', round(raw_mb / parquet_mb, 1),\n      '| saves_mb', raw_mb - parquet_mb)",
+  "expected": "raw_mb 800 | parquet_mb 120 | ratio 6.7 | saves_mb 680\n",
+  "exercise": "خلّي الحجم المضغوط 200 ميجا و شوف النسبة، و اشرح ليه الصيغة العمودية بتضغط أكتر.",
+  "passCheck": [
+   "بتقيس نسبة الضغط",
+   "بتحدد التوفير في الحجم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Serverless vs Provisioned",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "الخادم المُدار بيتحاسب على الاستخدام، و المحجوز على سعة ثابتة.\nالاستخدام الفعلي مقابل السعة المحجوزة بيبين إذا كان الحجز مبالغ فيه.",
+  "code": "queries = 40\navg_slot_seconds = 30\ntotal_slot_seconds = queries * avg_slot_seconds\nreserved = 100\nutil = round(total_slot_seconds / (reserved * 60), 2)\nprint('queries', queries, '| slot_seconds', total_slot_seconds,\n      '| util', util, '| underused', util < 0.5)",
+  "expected": "queries 40 | slot_seconds 1200 | util 0.2 | underused True\n",
+  "exercise": "خلّي عدد الاستعلامات 200 و شوف الاستخدام، و اشرح إمتى الخادم المُدار أوفر.",
+  "passCheck": [
+   "بتحسب ثواني الشرائح المستهلكة",
+   "بتقارنها بالسعة المحجوزة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "IAM for Data Access",
+  "sourceSlug": "aws-iam",
+  "lang": "python",
+  "explanation": "الصلاحيات بتتحدد بسياسات السماح و المنع، و المنع الصريح بيغلب السماح.\nالكود بيحسب الصلاحية الفعلية لكل إجراء.",
+  "code": "allow = {'read': True, 'write': False}\ndeny = {'read': False, 'write': True}\neffective = {k: allow[k] and not deny[k] for k in allow}\nprint('actions', len(effective), '| read', effective['read'],\n      '| write', effective['write'],\n      '| denied', sum(1 for v in effective.values() if not v))",
+  "expected": "actions 2 | read True | write False | denied 1\n",
+  "exercise": "اسمح بالكتابة و امنع القراءة و شوف الناتج، و اشرح ليه مبدأ أقل صلاحية مهم في البيانات.",
+  "passCheck": [
+   "بتحسب الصلاحية الفعلية",
+   "بتطبق أولوية المنع"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/11/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 11,
+  "topic": "Cost Controls & Quotas",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "ضوابط التكلفة بتحدد سقفًا للاستخدام و بتنبّه قبل تجاوزه.\nالكود بيقارن الاستهلاك المتوقع بالسقف و بيحسب الأيام المتبقية.",
+  "code": "daily_units = 40\ncap = 100\nmonthly = daily_units * 30\nprint('daily', daily_units, '| monthly', monthly, '| cap', cap,\n      '| over', monthly > cap, '| days_left', cap // daily_units)",
+  "expected": "daily 40 | monthly 1200 | cap 100 | over True | days_left 2\n",
+  "exercise": "خلّي السقف 2000 و شوف النتيجة، و اشرح ليه التنبيهات أهم من الحظر المفاجئ.",
+  "passCheck": [
+   "بتقارن الاستهلاك بالسقف",
+   "بتحسب الأيام المتبقية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "Data Contracts & Schemas",
+  "sourceSlug": "de-dbt-tests",
+  "lang": "python",
+  "explanation": "عقد البيانات بيوصف الحقول و أنواعها اللي المنتج بيتعهد بيها.\nالتحقق بيقارن السجل بالعقد و يكشف الحقول الناقصة أو الأنواع الغلط.",
+  "code": "contract = {'id': 'int', 'email': 'str', 'amt': 'float'}\nrecord = {'id': 1, 'email': 'a@x.com', 'amt': '12.5'}\nmissing = [k for k in contract if k not in record]\ntypes_ok = all(record[k].__class__.__name__ == t\n               for k, t in contract.items() if k in record)\nprint('fields', len(contract), '| missing', len(missing),\n      '| types_ok', types_ok)",
+  "expected": "fields 3 | missing 0 | types_ok False\n",
+  "exercise": "غيّر amt إلى 12.5 رقم و شوف النتيجة، و اشرح ليه العقد بيمنع الأعطال المبكرة.",
+  "passCheck": [
+   "بتقارن السجل بعقد البيانات",
+   "بتكشف مخالفة النوع"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/12/0/1",
   "trackSlug": "data-engineering",
   "phaseOrder": 12,
@@ -6842,6 +7317,44 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/12/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "Incident Response for Data",
+  "sourceSlug": "de-airflow-home",
+  "lang": "python",
+  "explanation": "الاستجابة للحوادث بتبدأ بالكشف و الإقرار و تنتهي بالإصلاح.\nالكود بيقيس زمن الإقرار و زمن الإصلاح و مقارنته بالهدف.",
+  "code": "detected, acknowledged, fixed = 10, 25, 90\nmtta = acknowledged - detected\nmttr = fixed - detected\nprint('mtta', mtta, '| mttr', mttr, '| within_sla', mttr <= 60)",
+  "expected": "mtta 15 | mttr 80 | within_sla False\n",
+  "exercise": "خلّي الإصلاح عند 60 و شوف النتيجة، و اشرح الفرق بين زمن الإقرار و زمن الإصلاح.",
+  "passCheck": [
+   "بيحسب زمن الإقرار و الإصلاح",
+   "بيقارن بالهدف"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "SLA Monitoring",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "مراقبة الـ SLA بتحسب نسبة التوفر من التشغيلات الناجحة و مقارنتها بالهدف.\nالكود بيحسب النسبة و هل الهدف متحقق.",
+  "code": "total_runs = 200\nfailed_runs = 3\navailability = round((total_runs - failed_runs) / total_runs * 100, 2)\nprint('runs', total_runs, '| failed', failed_runs,\n      '| availability', availability, '| meets', availability >= 99.5)",
+  "expected": "runs 200 | failed 3 | availability 98.5 | meets False\n",
+  "exercise": "خلّي الفاشل 1 و شوف النسبة، و اشرح ليه النسبة لازم تتحسب على فترة محددة.",
+  "passCheck": [
+   "بيحسب نسبة التوفر",
+   "بيقارنها بالهدف"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/12/0/2",
@@ -6882,6 +7395,139 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/12/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "Great Expectations Suites",
+  "sourceSlug": "de-gx",
+  "lang": "python",
+  "explanation": "مجموعة التوقعات بتفحص شروط الجودة و ترجع نتيجة لكل توقع.\nالكود بيطبق نفس الفكرة: توقعات متعددة و تحديد الفاشل منها.",
+  "code": "rows = [10, 20, 30, 0]\nexpectations = {'not_null': all(v is not None for v in rows),\n                'gt_zero': all(v > 0 for v in rows),\n                'between': all(0 <= v <= 100 for v in rows)}\nfailed = [k for k, v in expectations.items() if not v]\nprint('checks', len(expectations), '| failed', len(failed),\n      '| suite_ok', not failed)",
+  "expected": "checks 3 | failed 1 | suite_ok False\n",
+  "exercise": "احذف القيمة 0 و شوف النتيجة، و اشرح ليه التوقعات لازم تكون واضحة و قابلة للقياس.",
+  "passCheck": [
+   "بتنفذ عدة توقعات",
+   "بتحدد التوقعات الفاشلة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "dbt Tests",
+  "sourceSlug": "de-dbt-tests",
+  "lang": "python",
+  "explanation": "اختبارات dbt بتتحقق من شروط زي عدم الفراغ و التفرد.\nالكود بيحسب عدد الصفوف المخالفة لكل اختبار.",
+  "code": "rows = [{'id': 1, 'v': 'a'}, {'id': 2, 'v': None}, {'id': 1, 'v': 'c'}]\nids = [r['id'] for r in rows]\nnulls = sum(1 for r in rows if r['v'] is None)\ndups = len(ids) - len(set(ids))\nprint('rows', len(rows), '| not_null_fail', nulls, '| unique_fail', dups,\n      '| tests_ok', nulls == 0 and dups == 0)",
+  "expected": "rows 3 | not_null_fail 1 | unique_fail 1 | tests_ok False\n",
+  "exercise": "أصلح الصفوف و شوف النتيجة، و اشرح ليه الاختبارات بتتشغل مع كل بناء.",
+  "passCheck": [
+   "بتفحص عدم الفراغ و التفرد",
+   "بتحدد نجاح الاختبارات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "Anomaly Baselines",
+  "sourceSlug": "de-gx",
+  "lang": "python",
+  "explanation": "خط الأساس بيوصف السلوك الطبيعي، و الانحراف الكبير عن المدى بيعمل تنبيه.\nالكود بيقيس الانحراف بالنسبة لمدى القيم في الأساس.",
+  "code": "baseline = [100, 102, 98, 101, 99]\ntoday = 130\navg = sum(baseline) / len(baseline)\nspread = max(baseline) - min(baseline)\ndeviation = (today - avg) / spread\nprint('avg', int(avg), '| spread', spread, '| dev', round(deviation, 2),\n      '| alert', deviation > 3)",
+  "expected": "avg 100 | spread 4 | dev 7.5 | alert True\n",
+  "exercise": "خلّي القيمة 110 و شوف التنبيه، و اشرح ليه التنبيه على الانحراف أفضل من حد ثابت.",
+  "passCheck": [
+   "بيحسب متوسط خط الأساس",
+   "بيقيس الانحراف و يقرر التنبيه"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "Lineage & Documentation",
+  "sourceSlug": "de-dbt-home",
+  "lang": "python",
+  "explanation": "التتبع (lineage) بيوضح مين بيغذي مين، و التوثيق بيحفظ الوصف مع الموديل.\nالكود بيحسب أبناء عقدة معينة و جذور الرسم.",
+  "code": "lineage = {'raw': [], 'stg': ['raw'], 'fct': ['stg'], 'rep': ['fct']}\ndef children(g, node):\n    return [k for k, ups in g.items() if node in ups]\nprint('nodes', len(lineage), '| children_of_stg', len(children(lineage, 'stg')),\n      '| roots', sum(1 for v in lineage.values() if not v))",
+  "expected": "nodes 4 | children_of_stg 1 | roots 1\n",
+  "exercise": "اجعل rep يعتمد على stg كذلك و شوف النتيجة، و اشرح ليه التتبع بيسرع تحليل الأثر.",
+  "passCheck": [
+   "بتحسب الأبناء المباشرين",
+   "بتحدد جذور الرسم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "PII & Access Control",
+  "sourceSlug": "aws-iam",
+  "lang": "python",
+  "explanation": "تصنيف الأعمدة بيفصل البيانات الشخصية عن العامة، و التصنيف بيحدد التمويه و الصلاحيات.\nالكود بيعد الأعمدة في كل فئة.",
+  "code": "cols = {'id': 'public', 'email': 'pii', 'phone': 'pii', 'city': 'public'}\npii = [c for c, k in cols.items() if k == 'pii']\nprint('cols', len(cols), '| pii', len(pii), '| public', len(cols) - len(pii),\n      '| masked', len(pii))",
+  "expected": "cols 4 | pii 2 | public 2 | masked 2\n",
+  "exercise": "أضف عمود رقم قومي و شوف العد، و اشرح ليه التمويه بيقلل مساحة الوصول للبيانات الشخصية.",
+  "passCheck": [
+   "بتصنف الأعمدة",
+   "بتعد الحقول الشخصية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/12/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 12,
+  "topic": "Retention & Deletion Policies",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "سياسة الاحتفاظ بتحدد مدة بقاء البيانات، و الأقدم من المدة بيتحذف.\nالكود بيقارن عمر كل قسم بالمدة المسموحة.",
+  "code": "retention_days = 30\nages = {'2026-11-01': 38, '2026-11-20': 19, '2026-12-05': 4}\nexpired = [d for d, a in ages.items() if a > retention_days]\nprint('partitions', len(ages), '| expired', len(expired),\n      '| kept', len(ages) - len(expired), '| oldest', sorted(ages)[0])",
+  "expected": "partitions 3 | expired 1 | kept 2 | oldest 2026-11-01\n",
+  "exercise": "خلّي المدة 20 يوم و شوف الأقسام المنتهية، و اشرح ليه الحذف لازم يكون مخططًا مش يدويًا.",
+  "passCheck": [
+   "بتقارن عمر القسم بالمدة",
+   "بتحدد الأقسام المنتهية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/2/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Variables & Types in Python",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "كل قيمة في بايثون لها نوع، و النوع بيحدد العمليات و الدقة.\nالأرقام العشرية العادية (float) بتقرب، فالحسابات المالية بتستخدم Decimal.",
+  "code": "from decimal import Decimal\na = 0.1 + 0.2\nb = Decimal('0.1') + Decimal('0.2')\nprint('float', a == 0.3, '| decimal', b == Decimal('0.3'),\n      '| types', type(1).__name__, type('x').__name__)",
+  "expected": "float False | decimal True | types int str\n",
+  "exercise": "اطبع نوع نتيجة القسمة 7/2 و قارنها بـ 7//2، و اشرح ليه الدقة مهمة في التجميع.",
+  "passCheck": [
+   "بتقارن دقة float بـ Decimal",
+   "بتفرق بين الأنواع الأساسية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/2/0/1",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
@@ -6901,6 +7547,25 @@
   "checkedAt": "2026-12-06",
   "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-data-engineering-2-0-1",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/2/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Standard Library: datetime",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "datetime بيتعامل مع التواريخ و الفروق الزمنية.\nالتنسيق لازم يكون صريح، و التوقيت لازم يبقى محدد عشان النتيجة تبقى ثابتة.",
+  "code": "from datetime import datetime, timedelta, timezone\nstart = datetime(2026, 1, 1, tzinfo=timezone.utc)\nend = start + timedelta(days=2, hours=3)\ndelta = end - start\nprint('end', end.strftime('%Y-%m-%d %H:%M'),\n      '| hours', int(delta.total_seconds() // 3600),\n      '| tz', end.tzinfo == timezone.utc)",
+  "expected": "end 2026-01-03 03:00 | hours 51 | tz True\n",
+  "exercise": "احسب الفرق بين تاريخين من نصين بـ fromisoformat، و اشرح ليه التوقيت لازم يتحدد.",
+  "passCheck": [
+   "بتضيف فرق زمني",
+   "بتنسق التاريخ صريح"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/2/0/11",
@@ -6924,6 +7589,44 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/2/0/12",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Type Hints",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "تلميحات الأنواع بتوضح الشكل المتوقع للبيانات و بتساعد الأدوات على الفحص.\nبايثون مش بيفرضها وقت التشغيل، لكنها عقد مقروء.",
+  "code": "from typing import Dict, List\ndef totals(rows: List[Dict[str, int]]) -> int:\n    return sum(sum(r.values()) for r in rows)\nann = totals.__annotations__\nprint('keys', len(ann), '| ret', ann['return'].__name__,\n      '| result', totals([{'a': 1}, {'b': 2, 'c': 3}]))",
+  "expected": "keys 2 | ret int | result 6\n",
+  "exercise": "أضف وسيط تاني بتلميح نصي و اطبع عدد التلميحات، و اشرح ليه التلميحات بتقلل أخطاء التكامل.",
+  "passCheck": [
+   "بتستخدم تلميحات على الوسائط و الناتج",
+   "بتقرا التلميحات من الدالة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/2/0/13",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Virtual Environments & pip",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "البيئة الافتراضية بتعزل حزم المشروع عن حزم النظام.\nتثبيت الإصدارات في ملف المتطلبات بيخلي البيئة قابلة لإعادة البناء.",
+  "code": "import re\nreq = ['pandas==2.2.2', 'pyarrow>=15.0', 'requests', 'duckdb==1.0.0']\npinned = [r for r in req if '==' in r]\nunpinned = [r for r in req if '==' not in r and '>=' not in r]\nnames = [re.split('[=<>]', r)[0] for r in req]\nprint('total', len(req), '| pinned', len(pinned),\n      '| unpinned', len(unpinned), '| first', names[0])",
+  "expected": "total 4 | pinned 2 | unpinned 1 | first pandas\n",
+  "exercise": "ثبّت كل الحزم و شغّل تاني، و اشرح ليه التثبيت مهم لتكرار النتائج.",
+  "passCheck": [
+   "بتقرا متطلبات المشروع",
+   "بتفرق بين المثبت و غير المثبت"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/2/0/2",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
@@ -6943,6 +7646,44 @@
   "checkedAt": "2026-12-06",
   "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-data-engineering-2-0-2",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/2/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Control Flow & Loops",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الحلقة بتكرر على عناصر، و break بيوقفها، و else بتتنفذ لو مفيش break.\nالفهم ده بيمنع أخطاء في تحميل البيانات و التحقق منها.",
+  "code": "rows = [3, 8, 15, 2]\ndef first_over(items, limit):\n    for i, v in enumerate(items):\n        if v > limit:\n            return i, v\n    return -1, None\nidx, val = first_over(rows, 10)\ntotal = sum(v for v in rows if v % 2 == 0)\nprint('idx', idx, 'val', val, '| even_sum', total)",
+  "expected": "idx 2 val 15 | even_sum 10\n",
+  "exercise": "غيّر الحد لـ 20 و شوف النتيجة، و اشرح ليه enumerate أوضح من عدّاد يدوي.",
+  "passCheck": [
+   "بترجع أول عنصر يحقق شرط",
+   "بتجمع بقيمة شرطية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/2/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Functions & Arguments",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الدالة بتاخد وسائط محددة و أخرى اختيارية، و *args و **kwargs بيستقبلوا الباقي.\nالافتراضيات بتتقيم مرة واحدة عند التعريف، و ده مصدر أخطاء مشهور.",
+  "code": "def summarize(rows, unit='row', *extra, **opts):\n    return (len(rows), unit, len(extra), len(opts))\nr = summarize([1, 2, 3], 'line', 'a', 'b', flag=True)\ndef add(item, bucket=None):\n    bucket = bucket if bucket is not None else []\n    bucket.append(item)\n    return len(bucket)\nprint('summary', r, '| add', add(1), add(2))",
+  "expected": "summary (3, 'line', 2, 1) | add 1 1\n",
+  "exercise": "خلّي الافتراضي قائمة فاضية جوه التعريف و شوف الخطأ، و اشرح ليه ده بيحصل.",
+  "passCheck": [
+   "بتستخدم وسائط متغيرة",
+   "بتتجنب الافتراضي القابل للتغيير"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/2/0/5",
@@ -7008,6 +7749,44 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/2/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Modules & Packages",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الموديول ملف بايثون، و الحزمة مجلد فيه __init__.\nالاستيراد بيدور في sys.path، فترتيب المسارات بيحدد إيه اللي بيتحمّل.",
+  "code": "import sys, tempfile, os, importlib\nd = tempfile.mkdtemp()\nos.mkdir(os.path.join(d, 'pkg'))\nopen(os.path.join(d, 'pkg', '__init__.py'), 'w').write('')\nopen(os.path.join(d, 'pkg', 'mod.py'), 'w').write('VALUE = 7\\n')\nsys.path.insert(0, d)\nm = importlib.import_module('pkg.mod')\nprint('value', m.VALUE, '| file', m.__name__,\n      '| pkg_path', 'pkg' in sys.modules)",
+  "expected": "value 7 | file pkg.mod | pkg_path True\n",
+  "exercise": "احذف __init__.py و جرّب الاستيراد تاني، و اشرح ليه ترتيب sys.path مهم.",
+  "passCheck": [
+   "بتنشئ حزمة و تستورد منها",
+   "بتقرا قيمة من الموديول"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/2/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
+  "topic": "Standard Library: pathlib & os",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "pathlib بيتعامل مع المسارات ككائنات، و بيشتغل على أي نظام.\nالمرور على مجلد و تصفية الملفات بيتم بأنماط واضحة.",
+  "code": "import pathlib, tempfile\nd = pathlib.Path(tempfile.mkdtemp())\n(d / 'a.csv').write_text('x')\n(d / 'b.json').write_text('yy')\n(d / 'sub').mkdir()\nfiles = sorted(p.name for p in d.glob('*.csv'))\nallf = [p.name for p in d.iterdir() if p.is_file()]\nsfx = d.joinpath('a.csv').suffix\nprint('csv', files, '| files', len(allf), '| suffix', sfx)",
+  "expected": "csv ['a.csv'] | files 2 | suffix .csv\n",
+  "exercise": "جرّب النمط '*.*' و قارن، و اشرح ليه pathlib أنسب من دمج النصوص.",
+  "passCheck": [
+   "بتستخدم كائنات المسار",
+   "بتفلتر الملفات بنمط"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/3/0/0",
   "trackSlug": "data-engineering",
   "phaseOrder": 3,
@@ -7053,8 +7832,8 @@
   "sourceSlug": "de-pg-datetime",
   "lang": "sql",
   "explanation": "الـ interval بتضيف مدة على تاريخ، و ::date بترمي جزء الوقت.\nكل الحسابات دي بتتعامل مع timezone لو العمود timestamptz.",
-  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD') as plus_week\nfrom events order by id;",
-  "expected": "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
+  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, happened_at::date as day,\n  happened_at + interval '7 days' as plus_week\nfrom events order by id;",
+  "expected": "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
   "exercise": "احسب الفرق بين الحدثين بـ age() و شغّل، و شوف الناتج.",
   "passCheck": [
    "عمود day فيه التاريخ بس",
@@ -7120,6 +7899,44 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/3/0/14",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 3,
+  "topic": "EXPLAIN & Query Plans",
+  "sourceSlug": "de-pg-explain",
+  "lang": "python",
+  "explanation": "خطة التنفيذ بتوضح إزاي المحرك بيقرا البيانات: مسح كامل، فهرس، أو تجميع.\nقراءة الخطة بتتم من مخرجات EXPLAIN نفسها، و هنا بنفك خطة محفوظة كنص لأن الهدف تعلم القراءة.\nالخطة الفعلية على قاعدتك بتتولد بـ EXPLAIN أمام نفس الاستعلام.",
+  "code": "plan = '''Seq Scan on orders  (cost=0.00..18.50 rows=850 width=16)\n  Filter: (status = 'paid'::text)\n  ->  Hash Join  (cost=1.00..9.00 rows=50 width=16)\n        Hash Cond: (o.cid = c.id)'''\nlines = [l.strip() for l in plan.splitlines()]\nnodes = [l.split('(')[0].strip().split('  ')[0] for l in lines]\ncosts = [float(l.split('cost=')[1].split(' ')[0].split('..')[1])\n         for l in lines if 'cost=' in l]\nprint('nodes', len(nodes), '| top', nodes[0].split(' on ')[0],\n      '| max_cost', max(costs))",
+  "expected": "nodes 4 | top Seq Scan | max_cost 18.5\n",
+  "exercise": "غيّر أول سطر لخطة فهرس و شغّل، و اشرح إزاي تقرأ الفرق بين مسح كامل و فهرس.",
+  "passCheck": [
+   "بتفك خطة تنفيذ مكتوبة",
+   "بتستخرج التكلفة و نوع العقدة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/3/0/15",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 3,
+  "topic": "Index-Only Scans",
+  "sourceSlug": "de-pg-indexes",
+  "lang": "sql",
+  "explanation": "فهرس التغطية بيحتوي كل الأعمدة اللي الاستعلام محتاجها، فبيتجنب الرجوع للجدول.\nالتحقق العملي بيتم بمقارنة النتيجة و التأكد من وجود الفهرس.",
+  "code": "create table t (id int, a int, b int);\ninsert into t select g, g % 10, g * 3 from generate_series(1, 200) g;\ncreate index t_ab_idx on t (a) include (b);\nselect count(*) as rows, min(b) as minb, max(b) as maxb\nfrom t where a = 5;\nselect count(*) as idx from pg_indexes where indexname = 't_ab_idx';",
+  "expected": "rows | minb | maxb\n-----+------+-----\n20   | 15   | 585\n\nidx\n---\n1",
+  "exercise": "احذف الفهرس و شغّل تاني، و اشرح ليه الفهرس الغطائي بيقلل قراءة الصفحات لكنه بيكلف مساحة.",
+  "passCheck": [
+   "بتنشئ فهرس يغطي الاستعلام",
+   "بتتحقق من النتيجة و من وجود الفهرس"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/3/0/2",
@@ -7274,6 +8091,253 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/4/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Relational Model & Normalization",
+  "sourceSlug": "de-pg-ddl",
+  "lang": "python",
+  "explanation": "التطبيع بيقسم البيانات لتقليل التكرار و منع التعارض عند التحديث.\nالقياس العملي: كم صف متكرر قبل التقسيم و كم بعده.",
+  "code": "orders = [('sara', 'Cairo', 'pen'), ('sara', 'Cairo', 'book'),\n          ('omar', 'Giza', 'pen')]\ncustomers = {}\nfor name, city, item in orders:\n    customers[name] = city\nprint('rows', len(orders), '| customers', len(customers),\n      '| dup_city_rows', len(orders) - len(customers))",
+  "expected": "rows 3 | customers 2 | dup_city_rows 1\n",
+  "exercise": "أضف عميل تالت بنفس المدينة و احسب التكرار، و اشرح إيه المشكلة لو المدينة اتغيرت في صف واحد بس.",
+  "passCheck": [
+   "بتقيس التكرار قبل التطبيع",
+   "بتستخرج كيان منفصل"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/1",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Constraints & Integrity",
+  "sourceSlug": "de-pg-constraints",
+  "lang": "sql",
+  "explanation": "القيود بتمنع البيانات غير الصحيحة من الدخول أصلًا.\nالتحقق من وجودها في الكتالوج بيثبت إن الحماية على مستوى الجدول مش التطبيق.",
+  "code": "create table t (id int primary key, code text unique,\n                 qty int check (qty > 0));\ninsert into t values (1, 'a', 5);\nselect count(*) as checks from pg_constraint\nwhere contype in ('c', 'u', 'p') and conrelid = 't'::regclass;",
+  "expected": "checks\n------\n3",
+  "exercise": "جرّب إدخال qty = 0 و شوف الخطأ، و اشرح ليه القيد على مستوى الجدول أقوى من التحقق في الكود.",
+  "passCheck": [
+   "بتنشئ قيود تحقق و تفرد",
+   "بتتحقق من وجودها في الكتالوج"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Choosing SQL vs NoSQL",
+  "sourceSlug": "de-mongodb",
+  "lang": "python",
+  "explanation": "الاختيار بين SQL و NoSQL بيتبع شكل البيانات و نمط الوصول.\nالعلاقات الصارمة و التقارير بترجح SQL، و المستندات المرنة بترجح NoSQL.",
+  "code": "req = {'joins': True, 'fixed_schema': True, 'flexible_docs': False,\n       'strong_consistency': True}\nscore_sql = sum([req['joins'], req['fixed_schema'],\n                 req['strong_consistency']])\nscore_doc = sum([req['flexible_docs'], not req['fixed_schema']])\nchoice = 'sql' if score_sql >= score_doc else 'document'\nprint('sql_score', score_sql, '| doc_score', score_doc, '| choice', choice)",
+  "expected": "sql_score 3 | doc_score 0 | choice sql\n",
+  "exercise": "اجعل المخطط مرنًا و شوف الاختيار، و اشرح ليه القرار بيتبع نمط الوصول مش الموضة.",
+  "passCheck": [
+   "بتقارن متطلبات المشروع",
+   "بتختار النوع حسب النتيجة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Schema Evolution",
+  "sourceSlug": "de-pg-ddl",
+  "lang": "sql",
+  "explanation": "تطور المخطط بيتم بإضافة أعمدة أو تغيير قيود، مع الحفاظ على البيانات الموجودة.\nالتحقق من عدد الأعمدة بعد التغيير يثبت إن التغيير طبق فعلًا.",
+  "code": "create table t (id int, name text);\ninsert into t values (1, 'sara');\nalter table t add column status text default 'new';\nselect count(*) as cols from information_schema.columns\nwhere table_name = 't';",
+  "expected": "cols\n----\n3",
+  "exercise": "أضف عمودًا رابعًا و شغّل تاني، و اشرح ليه القيمة الافتراضية بتساعد على الإضافة الآمنة.",
+  "passCheck": [
+   "بتضيف عمود لجدول فيه بيانات",
+   "بتتحقق من عدد الأعمدة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Transactions & ACID",
+  "sourceSlug": "de-pg-transactions",
+  "lang": "sql",
+  "explanation": "المعاملة بتجمع عدة خطوات في وحدة واحدة: إما تنجح كلها أو ترجع كلها.\nالتراجع بيمنع ترك بيانات نصف مكتوبة.",
+  "code": "create table t (id int);\nbegin;\ninsert into t values (1), (2);\nrollback;\nselect count(*) as after_rollback from t;",
+  "expected": "after_rollback\n--------------\n0",
+  "exercise": "استبدل rollback بـ commit و شوف العدد، و اشرح ليه التراجع جزء من تصميم التحميل.",
+  "passCheck": [
+   "بتنفذ معاملة و ترجعها",
+   "بتتحقق من أثر التراجع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Isolation Levels",
+  "sourceSlug": "de-pg-isolation",
+  "lang": "python",
+  "explanation": "مستوى العزل بيحدد إيه اللي بتشوفه معاملة أثناء تشغيل معاملات تانية.\nالقراءة المتكررة بتمنع تغير القيمة في نص المعاملة، و السعر أحيانًا قفل أكثر.",
+  "code": "scenarios = {'read_committed': {'dirty': False, 'phantom': True},\n             'repeatable_read': {'dirty': False, 'phantom': True},\n             'serializable': {'dirty': False, 'phantom': False}}\nrows = [(k, v['dirty'], v['phantom']) for k, v in scenarios.items()]\nsafe = [k for k, v in scenarios.items() if not v['phantom']]\nprint('levels', len(rows), '| no_phantom', len(safe), '| first', safe[0])",
+  "expected": "levels 3 | no_phantom 1 | first serializable\n",
+  "exercise": "أضف مستوى snapshot و شوف النتيجة، و اشرح ليه مستوى أعلى بيكلف أكثر.",
+  "passCheck": [
+   "بتقارن مستويات العزل بخصائصها",
+   "بتحدد المستوى اللي بيمنع القراءة الوهمية"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Document Stores",
+  "sourceSlug": "de-mongodb",
+  "lang": "python",
+  "explanation": "قواعد المستندات بتخزن كائنات كاملة بدل صفوف موزعة على جداول.\nالاستعلام بيرجع مستند كامل، و الشكل المرن بيسمح باختلاف الحقول.",
+  "code": "docs = [{'id': 1, 'name': 'sara', 'tags': ['vip']},\n        {'id': 2, 'name': 'omar', 'note': 'late payer'}]\ndef find(d, key, val):\n    return [x for x in d if x.get(key) == val]\nhit = find(docs, 'name', 'omar')[0]\nprint('docs', len(docs), '| found', hit['id'],\n      '| has_note', 'note' in hit, '| keys', len(docs[1]))",
+  "expected": "docs 2 | found 2 | has_note True | keys 3\n",
+  "exercise": "أضف مستند تالت بحقول مختلفة و شوف المرونة، و اشرح ليه المرونة بتحول التحقق للتطبيق.",
+  "passCheck": [
+   "بتخزن مستندات كاملة",
+   "بتستعلم بحقل واحد"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Collections & Documents",
+  "sourceSlug": "de-mongodb",
+  "lang": "python",
+  "explanation": "المجموعة بتجمع مستندات من نفس النوع، و المستند هو الوحدة الأساسية.\nالعد و التصنيف بيتم على مستوى المجموعة.",
+  "code": "coll = {'orders': [{'id': 1, 'total': 50}, {'id': 2, 'total': 70}],\n        'users': [{'id': 1, 'name': 'sara'}]}\ncounts = {k: len(v) for k, v in coll.items()}\nall_ids = [d['id'] for docs in coll.values() for d in docs]\nprint('collections', len(coll), '| docs', sum(counts.values()),\n      '| ids', len(set(all_ids)))",
+  "expected": "collections 2 | docs 3 | ids 2\n",
+  "exercise": "أضف مستند تالت بنفس المعرف في مجموعة تانية و شوف الأثر، و اشرح ليه التفرد بين المجموعات مش مضمون.",
+  "passCheck": [
+   "بتعد المستندات لكل مجموعة",
+   "بتجمع المعرفات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Embedded vs Referenced Data",
+  "sourceSlug": "de-mongodb",
+  "lang": "python",
+  "explanation": "التضمين بيحط البيانات جوه المستند، و المرجع بيحط معرف و يخلي البيانات في مكان واحد.\nالاختيار بيعتمد على تكرار القراءة مقابل تكرار التحديث.",
+  "code": "embedded = [{'id': 1, 'cust': {'name': 'sara', 'city': 'Cairo'}},\n            {'id': 2, 'cust': {'name': 'sara', 'city': 'Cairo'}}]\nref = [{'id': 1, 'cid': 10}, {'id': 2, 'cid': 10}]\ncust = {10: {'name': 'sara', 'city': 'Cairo'}}\ndup = len(embedded) - len({str(d['cust']) for d in embedded})\nprint('dup_copies', dup, '| ref_rows', len(ref),\n      '| custs', len(cust))",
+  "expected": "dup_copies 1 | ref_rows 2 | custs 1\n",
+  "exercise": "غيّر مدينة العميل في النسخة المرجعية و شوف عدد الأماكن اللي لازم تتحدث، و اشرح المقايضة.",
+  "passCheck": [
+   "بتقارن التضمين بالمرجع",
+   "بتحسب التكرار"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "SQLite as an Embedded Database",
+  "sourceSlug": "de-sqlite",
+  "lang": "python",
+  "explanation": "SQLite قاعدة كاملة في ملف واحد، من غير سيرفر و لا شبكة.\nمناسبة للتطبيقات المحلية و التحليل السريع و الاختبارات.",
+  "code": "import sqlite3, tempfile, os\np = os.path.join(tempfile.mkdtemp(), 'x.db')\ndb = sqlite3.connect(p)\ndb.execute('create table t (id int primary key, v int)')\ndb.executemany('insert into t values (?, ?)', [(1, 10), (2, 20)])\ndb.commit()\nn = db.execute('select count(*) from t').fetchone()[0]\ndb.close()\nprint('rows', n, '| file_ok', os.path.getsize(p) > 0,\n      '| single_file', os.path.isfile(p))",
+  "expected": "rows 2 | file_ok True | single_file True\n",
+  "exercise": "اقرا نفس القاعدة باتصال تاني و شوف البيانات، و اشرح ليه الملف الواحد بيسهل النسخ.",
+  "passCheck": [
+   "بتنشئ قاعدة في ملف",
+   "بتتحقق من وجود البيانات بعد الإغلاق"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "SQLite vs Client/Server Engines",
+  "sourceSlug": "de-sqlite",
+  "lang": "python",
+  "explanation": "قاعدة الملف بتشتغل جوه التطبيق، و قاعدة السيرفر بتشتغل كخدمة على الشبكة.\nالفرق بيحدد التزامن و المشاركة و التشغيل.",
+  "code": "features = {'sqlite': {'network': False, 'concurrent_writers': 1},\n            'server': {'network': True, 'concurrent_writers': 32}}\ndiff = [k for k in features['sqlite']\n        if features['sqlite'][k] != features['server'][k]]\nprint('differing', len(diff), '| network', features['sqlite']['network'],\n      '| writers', features['sqlite']['concurrent_writers'])",
+  "expected": "differing 2 | network False | writers 1\n",
+  "exercise": "قارن عدد الكتاب المتزامنين، و اشرح إمتى تحتاج سيرفر فعليًا.",
+  "passCheck": [
+   "بتقارن خصائص النوعين",
+   "بتحدد الفروق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/4/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 4,
+  "topic": "Indexes in SQLite",
+  "sourceSlug": "de-sqlite",
+  "lang": "python",
+  "explanation": "الفهرس في SQLite بيتسجل في جدول النظام، و بيخدم الاستعلامات اللي بتفلتر عليه.\nالتحقق من وجوده بيتم من مخطط القاعدة.",
+  "code": "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('create table t (id int, a int)')\ndb.execute('create index t_a_idx on t (a)')\nnames = [r[0] for r in db.execute(\n    \"select name from sqlite_master where type = 'index'\")]\nplan = db.execute('explain query plan select * from t where a = 5')\nuses = any('t_a_idx' in str(r) for r in plan)\nprint('indexes', len(names), '| name', names[0], '| uses', uses)",
+  "expected": "indexes 1 | name t_a_idx | uses True\n",
+  "exercise": "احذف الفهرس و شغّل تاني و قارن الخطة، و اشرح إزاي الفهرس بيغير مسار القراءة.",
+  "passCheck": [
+   "بتنشئ فهرس في SQLite",
+   "بتقرا الخطة من الأداة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "OLTP vs OLAP Modeling",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "نمذجة OLTP بتبني حول الصفوف و المعاملات الصغيرة، و OLAP حول الأعمدة و التجميع.\nالفرق بيبان في كمية البيانات اللي الاستعلام بيلمسها.",
+  "code": "row_store = [{'id': 1, 'qty': 2, 'price': 10}, {'id': 2, 'qty': 5, 'price': 4}]\ncol_store = {'qty': [2, 5], 'price': [10, 4]}\ndef oltp(rows, key):\n    return sum(1 for r in rows if key in r)\ndef olap(cols, key):\n    return len(cols[key])\nprint('oltp_rows', oltp(row_store, 'qty'),\n      '| olap_cols', olap(col_store, 'qty'),\n      '| total', sum(col_store['qty']))",
+  "expected": "oltp_rows 2 | olap_cols 2 | total 7\n",
+  "exercise": "أضف عمودًا جديدًا للجدولين و قارن عدد الخلايا اللي بيلمسها استعلام تجميع واحد، و اشرح ليه OLAP بيربح.",
+  "passCheck": [
+   "بتقارن نمطي التخزين",
+   "بتجمع عمود واحد من التخزين العمودي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/5/0/1",
   "trackSlug": "data-engineering",
   "phaseOrder": 5,
@@ -7291,6 +8355,120 @@
   "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/5/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Data Lake vs Warehouse",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "بحيرة البيانات بتخزن الملفات الخام و المخطط بيتطبق وقت القراءة، و المستودع بيتطبق وقت الكتابة.\nالاختيار بيعتمد على من بيستهلك البيانات و إمتى.",
+  "code": "lake = {'schema_on_write': False, 'raw_files': True, 'sql_engine': False}\nwh = {'schema_on_write': True, 'raw_files': False, 'sql_engine': True}\nsame = [k for k in lake if lake[k] == wh[k]]\nprint('traits', len(lake), '| same', len(same),\n      '| lake_sql', lake['sql_engine'], '| wh_schema', wh['schema_on_write'])",
+  "expected": "traits 3 | same 0 | lake_sql False | wh_schema True\n",
+  "exercise": "أضف خاصية حوكمة للاثنين و شوف عدد المتشابهات، و اشرح ليه البحيرة بتحتاج حوكمة إضافية.",
+  "passCheck": [
+   "بتقارن خصائص البحيرة و المستودع",
+   "بتحدد الفروق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "dbt Models & ref()",
+  "sourceSlug": "de-dbt-models",
+  "lang": "python",
+  "explanation": "دالة ref() بتبني رسم بياني بين الموديلات، و dbt بيشغلها بترتيب يحترم الاعتماديات.\nالترتيب الطوبولوجي هو اللي بيمنع تشغيل موديل قبل مصدره.",
+  "code": "models = {'stg_orders': [], 'stg_customers': [], 'fct_orders': ['stg_orders'],\n          'dim_customers': ['stg_customers'],\n          'orders_report': ['fct_orders', 'dim_customers']}\ndef order(g):\n    done, seq = set(), []\n    while len(seq) < len(g):\n        ready = [m for m in g if m not in done and all(d in done for d in g[m])]\n        if not ready:\n            break\n        for m in ready:\n            done.add(m)\n            seq.append(m)\n    return seq\nseq = order(models)\nprint('models', len(models), '| first', seq[0], '| last', seq[-1],\n      '| resolved', len(seq) == len(models))",
+  "expected": "models 5 | first stg_orders | last orders_report | resolved True\n",
+  "exercise": "أضف موديل بيعتمد على orders_report و شوف ترتيبه، و اشرح ليه الترتيب مش أبجدي.",
+  "passCheck": [
+   "بتبني رسم الاعتماديات",
+   "بتحسب ترتيب التشغيل"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/12",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Layered Model: staging to marts",
+  "sourceSlug": "de-dbt-structure",
+  "lang": "python",
+  "explanation": "الموديل المقسّم على طبقات: staging قريب من المصدر، intermediate بيحسب، marts بيتعرض للمستهلك.\nمخالفة الطبقات بتبان لما mart بياخد من staging مباشرة.",
+  "code": "layers = {'staging': ['stg_a', 'stg_b', 'stg_c'], 'intermediate': ['int_x'],\n          'marts': ['fct_y', 'dim_z']}\nrefs = {'stg_a': [], 'stg_b': [], 'stg_c': [], 'int_x': ['stg_a', 'stg_b'],\n        'fct_y': ['int_x'], 'dim_z': ['stg_c']}\nstg = set(layers['staging'])\ncross = [m for m, d in refs.items()\n         if m in layers['marts'] and any(x in stg for x in d)]\nprint('layers', len(layers), '| models', sum(len(v) for v in layers.values()),\n      '| mart_from_staging', len(cross),\n      '| refs', sum(len(v) for v in refs.values()))",
+  "expected": "layers 3 | models 6 | mart_from_staging 1 | refs 4\n",
+  "exercise": "خلّي fct_y ياخد من stg_a مباشرة و شوف العدد، و اشرح ليه الطبقات بتسهل الصيانة.",
+  "passCheck": [
+   "بتعد موديلات كل طبقة",
+   "بتكشف تخطي الطبقات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/13",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Materialization Strategies",
+  "sourceSlug": "de-dbt-models",
+  "lang": "python",
+  "explanation": "اختيار المادة بيتوقف على عدد التشغيلات و حجم البيانات الجديدة.\nview بيعيد الحساب كل مرة، table بيبني مرة، و incremental بيضيف الجديد بس.",
+  "code": "runs = 3\nview_cost = 10 * runs\ntable_cost = 10 + 2 * runs\nincr_cost = 10 + 1 * runs\ncosts = [('view', view_cost), ('table', table_cost),\n         ('incremental', incr_cost)]\nbest = min(costs, key=lambda x: x[1])\nprint('view', view_cost, '| table', table_cost, '| incr', incr_cost,\n      '| best', best[0])",
+  "expected": "view 30 | table 16 | incr 13 | best incremental\n",
+  "exercise": "خلّي عدد التشغيلات 10 و شوف مين الأرخص، و اشرح إمتى view تبقى منطقية.",
+  "passCheck": [
+   "بتحسب تكلفة كل مادة على عدد تشغيلات",
+   "بتختار الأرخص"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Fact & Dimension Tables",
+  "sourceSlug": "de-dbt-structure",
+  "lang": "python",
+  "explanation": "جدول الحقائق بيحمل الأحداث و المقاييس و مفاتيح الأبعاد، و الأبعاد بتحمل الوصف.\nالتجميع بيتم على الحقائق بعد ربط المفاتيح بالأبعاد.",
+  "code": "dims = {'product': {1: 'pen', 2: 'book'}, 'store': {10: 'cairo', 20: 'giza'}}\nfacts = [(1, 10, 3, 15.0), (2, 20, 1, 40.0), (1, 20, 2, 10.0)]\nby_store = {}\nfor pid, sid, qty, amt in facts:\n    name = dims['store'][sid]\n    by_store[name] = by_store.get(name, 0) + amt\nprint('facts', len(facts), '| dim_keys', 4, '| top', sorted(by_store)[0],\n      '| revenue', int(sum(by_store.values())))",
+  "expected": "facts 3 | dim_keys 4 | top cairo | revenue 65\n",
+  "exercise": "أضف بُعد منتج جديد و حقيقة عليه، و اشرح ليه المقاييس بتتخزن في الحقائق مش في الأبعاد.",
+  "passCheck": [
+   "بتفصل الحقائق عن الأبعاد",
+   "بتجمع مقياس حسب بُعد"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Normalization Forms",
+  "sourceSlug": "de-pg-ddl",
+  "lang": "python",
+  "explanation": "الصيغة التانية بتمنع الاعتماد الجزئي: كل عمود غير مفتاحي لازم يعتمد على المفتاح كله.\nلو عمود بيعتمد على جزء من المفتاح، الجدول محتاج تقسيم.",
+  "code": "rows = [(1, 7, 'pen', 2), (1, 8, 'book', 1), (2, 7, 'pen', 5)]\npk = ('order_id', 'product_id')\nby_product = {}\nfor oid, pid, pname, qty in rows:\n    by_product.setdefault(pid, set()).add(pname)\nviolations = [p for p, names in by_product.items() if len(names) > 1]\nprint('rows', len(rows), '| pk_cols', len(pk),\n      '| partial_cols', 1, '| violations', len(violations))",
+  "expected": "rows 3 | pk_cols 2 | partial_cols 1 | violations 0\n",
+  "exercise": "غيّر اسم منتج في صف واحد بس و شوف عدد المخالفات، و اشرح ليه ده اعتماد جزئي.",
+  "passCheck": [
+   "بتحدد الاعتماد الجزئي",
+   "بتتحقق من اتساق القيم"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/5/0/4",
@@ -7369,6 +8547,63 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/5/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Columnar Storage in BigQuery",
+  "sourceSlug": "de-bq",
+  "lang": "python",
+  "explanation": "التخزين العمودي بيقرا الأعمدة المطلوبة بس، فحجم القراءة بيقل جدًا في الاستعلامات التحليلية.\nالنسبة بين قراءة الصف الكامل و قراءة عمود واحد بتوضح الفرق.",
+  "code": "table = {'id': list(range(100)), 'qty': [1] * 100, 'note': ['x' * 50] * 100}\nrow_scan = sum(len(str(v)) for col in table.values() for v in col)\ncol_scan = sum(len(str(v)) for v in table['qty'])\nprint('rows', len(table['id']), '| row_scan', row_scan,\n      '| col_scan', col_scan, '| ratio', round(row_scan / col_scan, 1))",
+  "expected": "rows 100 | row_scan 5290 | col_scan 100 | ratio 52.9\n",
+  "exercise": "احسب النسبة لو الاستعلام محتاج عمودين، و اشرح إمتى الفرق بيقل.",
+  "passCheck": [
+   "بتقارن حجم القراءة بالصف و بالعمود",
+   "بتقيس النسبة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/5/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 5,
+  "topic": "Redshift Distribution & Sort Keys",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "توزيع Redshift بيحدد أي عقدة تخزن أي صف، و مفتاح التوزيع السيئ بيعمل انحراف.\nقياس أكبر دلو مقابل المتوسط بيبين الانحراف قبل ما يظهر كبطء.",
+  "code": "rows = [('a', 1), ('b', 1), ('c', 2), ('d', 3)]\nbuckets = {}\nfor key, cust in rows:\n    buckets.setdefault(cust, []).append(key)\nsizes = sorted((len(v) for v in buckets.values()), reverse=True)\navg = len(rows) / len(buckets)\nprint('rows', len(rows), '| buckets', len(buckets), '| largest', sizes[0],\n      '| skewed', sizes[0] > avg)",
+  "expected": "rows 4 | buckets 3 | largest 2 | skewed True\n",
+  "exercise": "أضف صفين لنفس العميل و شوف الانحراف، و اشرح إزاي مفتاح التوزيع بيحدد الدلاء.",
+  "passCheck": [
+   "بتحاكي توزيع الصفوف على الدلاء",
+   "بتكتشف الانحراف"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "ETL vs ELT",
+  "sourceSlug": "de-dbt-home",
+  "lang": "python",
+  "explanation": "ETL بيحوّل البيانات قبل التحميل، و ELT بيحمّل الخام الأول و يحوّل جوه المستودع.\nالفرق بيبان في عدد الصفوف المرفوضة و مكان التحويل.",
+  "code": "raw = [{'id': 1, 'amt': '10'}, {'id': 2, 'amt': 'x'}, {'id': 3, 'amt': '30'}]\ndef transform(rows):\n    out = []\n    for r in rows:\n        try:\n            out.append({'id': r['id'], 'amt': int(r['amt'])})\n        except ValueError:\n            pass\n    return out\netl = transform(raw)\nprint('raw', len(raw), '| etl_loaded', len(etl),\n      '| elt_loaded', len(raw), '| rejected', len(raw) - len(etl))",
+  "expected": "raw 3 | etl_loaded 2 | elt_loaded 3 | rejected 1\n",
+  "exercise": "أضف صفًا بقيمة نصية صحيحة و شوف الأرقام، و اشرح ليه ELT بيحتفظ بالخام.",
+  "passCheck": [
+   "بتقارن مسار ETL بمسار ELT",
+   "بتعد الصفوف المرفوضة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/6/0/1",
   "trackSlug": "data-engineering",
   "phaseOrder": 6,
@@ -7388,6 +8623,82 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/6/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Batch Windows",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "تقسيم البيانات لدفعات بيقلل الحمل على المصدر و بيسمح بإعادة تشغيل جزء صغير.\nكل دفعة ليها بداية و نهاية واضحة.",
+  "code": "total = 25\nsize = 10\nwindows = [(s, min(s + size - 1, total)) for s in range(1, total + 1, size)]\nprint('windows', len(windows), '| first', windows[0], '| last', windows[-1])",
+  "expected": "windows 3 | first (1, 10) | last (21, 25)\n",
+  "exercise": "خلّي حجم الدفعة 7 و شوف عدد الدفعات، و اشرح ليه الدفعة الأخيرة غالبًا أصغر.",
+  "passCheck": [
+   "بتقسم المدى لدفعات",
+   "بتحدد أول و آخر دفعة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Loading CSV with pandas",
+  "sourceSlug": "de-pandas-10min",
+  "lang": "python",
+  "explanation": "pandas بيقرا CSV مباشرة و بيحول القيم الفاضية لقيمة مفقودة.\nالفحص بعد القراءة بيبين عدد الصفوف و القيم الناقصة قبل التحويل.",
+  "code": "import io\nimport pandas as pd\ncsv = 'id,amt\\n1,10\\n2,20\\n3,\\n'\ndf = pd.read_csv(io.StringIO(csv))\nprint('rows', len(df), '| cols', len(df.columns),\n      '| amt_sum', int(df['amt'].fillna(0).sum()),\n      '| nulls', int(df['amt'].isna().sum()))",
+  "expected": "rows 3 | cols 2 | amt_sum 30 | nulls 1\n",
+  "exercise": "أضف صفًا رابعًا بقيمة 5 و شوف المجموع، و اشرح ليه لازم تفحص القيم المفقودة بعد القراءة.",
+  "passCheck": [
+   "بتقرا CSV عبر pandas",
+   "بتفحص القيم المفقودة و المجموع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/12",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Writing Query Results",
+  "sourceSlug": "de-pg-ctas",
+  "lang": "sql",
+  "explanation": "نتيجة الاستعلام بتتكتب في جدول بـ CREATE TABLE AS، فبتبقى جاهزة للاستخدام بعد كده.\nالتحقق من الجدول الجديد بيتم بقراءة صفوفه.",
+  "code": "create table sales (id int, amt int);\ninsert into sales values (1, 10), (2, 20), (3, 30);\ncreate table sales_summary as\nselect count(*) as orders, sum(amt) as revenue from sales;\nselect * from sales_summary;",
+  "expected": "orders | revenue\n-------+--------\n3      | 60",
+  "exercise": "أضف صفًا رابعًا للجدول الأصلي و أعد إنشاء الملخص، و اشرح ليه الملخص مش بيتحدث تلقائيًا.",
+  "passCheck": [
+   "بتكتب نتيجة الاستعلام في جدول",
+   "بتقرا الجدول الناتج"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/13",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Pipeline Observability",
+  "sourceSlug": "de-airflow-home",
+  "lang": "python",
+  "explanation": "المراقبة بتقيس حالة التشغيلات: نجاح، فشل، و مدة.\nنسبة النجاح مؤشر سريع على صحة الخط.",
+  "code": "runs = ['success', 'success', 'failed', 'success']\ncounts = {s: runs.count(s) for s in set(runs)}\nrate = counts.get('success', 0) / len(runs)\nprint('runs', len(runs), '| failed', counts.get('failed', 0),\n      '| rate', round(rate, 2), '| healthy', rate >= 0.9)",
+  "expected": "runs 4 | failed 1 | rate 0.75 | healthy False\n",
+  "exercise": "أضف تشغيلًا فاشلًا تاني و شوف النسبة، و اشرح ليه عدد التشغيلات لوحده مش كفاية.",
+  "passCheck": [
+   "بتحسب نسب النجاح و الفشل",
+   "بتقارنها بحد صحة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/6/0/2",
   "trackSlug": "data-engineering",
   "phaseOrder": 6,
@@ -7405,6 +8716,139 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/6/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Incremental Loads by Watermark",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "التحميل التزايدي بيعتمد على علامة مائية: آخر قيمة تم تحميلها.\nكل تشغيل بياخد اللي بعد العلامة بس و يحدّثها.",
+  "code": "watermark = '2026-12-01'\nrows = [('2026-11-30', 5), ('2026-12-01', 7), ('2026-12-02', 9)]\nnew = [r for r in rows if r[0] > watermark]\nprint('rows', len(rows), '| new', len(new), '| sum', sum(v for _, v in new),\n      '| next_wm', max(d for d, _ in rows))",
+  "expected": "rows 3 | new 1 | sum 9 | next_wm 2026-12-02\n",
+  "exercise": "أضف صفًا بتاريخ 2026-12-03 و شوف مجموع الصفوف الجديدة، و اشرح ليه العلامة بتتحدث بعد النجاح بس.",
+  "passCheck": [
+   "بتفلتر بالعلامة المائية",
+   "بتحدد العلامة الجديدة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Staging Tables",
+  "sourceSlug": "de-pg-ctas",
+  "lang": "sql",
+  "explanation": "جدول المرحلة بيستقبل البيانات الخام قبل التحويل، فبيحافظ على الأصل.\nالتحويل بعد كده بيقرا منه و يكتب في جدول نظيف.",
+  "code": "create table raw_sales (id int, amt text);\ninsert into raw_sales values (1, '10'), (2, '20'), (3, '');\ncreate table stg_sales as\nselect id, nullif(amt, '')::int as amt from raw_sales;\nselect count(*) as rows_kept, count(amt) as amt_not_null from stg_sales;",
+  "expected": "rows_kept | amt_not_null\n----------+-------------\n3         | 2",
+  "exercise": "أضف صفًا بقيمة ' ' (مسافة) و شوف هل اتحول لـ NULL، و اشرح ليه المرحلة بتحمي المصدر.",
+  "passCheck": [
+   "بتنشئ جدول مرحلة بـ CTAS",
+   "بتتحقق من الصفوف و القيم الفارغة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Transform in SQL",
+  "sourceSlug": "de-pg-select",
+  "lang": "sql",
+  "explanation": "التحويل في SQL بيتم بـ SELECT و GROUP BY و CASE، فالمنطق واضح و قابل للمراجعة.\nالتجميع بيفصل الإجمالي الكلي عن الجزء اللي بيحقق شرط.",
+  "code": "create table t (cat text, amt int);\ninsert into t values ('a', 10), ('a', 20), ('b', 5);\nselect cat, sum(amt) as total,\n       sum(case when amt > 9 then amt else 0 end) as big\nfrom t group by cat order by cat;",
+  "expected": "cat | total | big\n----+-------+----\na   | 30    | 30\nb   | 5     | 0",
+  "exercise": "غيّر الشرط لـ amt >= 10 و شوف الفرق، و اشرح ليه التحويل في SQL أسهل في المراجعة.",
+  "passCheck": [
+   "بتكتب تحويل تجميعي بـ CASE",
+   "بتقارن الإجمالي بالجزء الشرطي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Validation Steps",
+  "sourceSlug": "de-dbt-tests",
+  "lang": "python",
+  "explanation": "خطوات التحقق بتتأكد من شروط الجودة قبل ما البيانات تكمل.\nعدم وجود قيم ناقصة و تفرد المفاتيح من أهم الشروط.",
+  "code": "rows = [{'id': 1, 'email': 'a@x.com'}, {'id': 2, 'email': None},\n        {'id': 1, 'email': 'b@x.com'}]\nids = [r['id'] for r in rows]\nnulls = sum(1 for r in rows if r['email'] is None)\ndups = len(ids) - len(set(ids))\nprint('rows', len(rows), '| null_email', nulls, '| dup_ids', dups,\n      '| failed', nulls + dups)",
+  "expected": "rows 3 | null_email 1 | dup_ids 1 | failed 2\n",
+  "exercise": "أضف صفًا سليمًا و شوف الأرقام، و اشرح ليه التحقق قبل التحميل أرخص من بعده.",
+  "passCheck": [
+   "بتفحص القيم الناقصة",
+   "بتفحص تكرار المفاتيح"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Retries & Failure Handling",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "إعادة المحاولة بتحل الأعطال المؤقتة: التشغيل بيفشل كذا مرة ثم ينجح.\nعدد المحاولات و الحد الأقصى لازم يكونوا معروفين.",
+  "code": "attempts = 0\nfail_until = 2\nok = False\nwhile attempts < 5 and not ok:\n    attempts += 1\n    ok = attempts > fail_until\nprint('attempts', attempts, '| ok', ok, '| left', 5 - attempts)",
+  "expected": "attempts 3 | ok True | left 2\n",
+  "exercise": "خلّي fail_until = 4 و شوف عدد المحاولات، و اشرح إمتى الإعادة مضرة.",
+  "passCheck": [
+   "بتنفذ حلقة إعادة محاولة",
+   "بتحدد عدد المحاولات المستهلكة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Scheduling & Backfills",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "الجدولة بتحدد مواعيد التشغيل، و التعبئة الرجعية بتعيد تشغيل فترات قديمة.\nالفترة بتتولد من تاريخ لتاريخ بخطوة يوم، بدون أي اعتماد على التوقيت المحلي.",
+  "code": "from datetime import date, timedelta\nstart, end = date(2026, 12, 1), date(2026, 12, 5)\ndays = []\nd = start\nwhile d <= end:\n    days.append(d.isoformat())\n    d += timedelta(days=1)\nprint('runs', len(days), '| first', days[0], '| last', days[-1])",
+  "expected": "runs 5 | first 2026-12-01 | last 2026-12-05\n",
+  "exercise": "خلّي النهاية 2026-12-10 و شوف عدد التشغيلات، و اشرح ليه التعبئة الرجعية لازم تكون بنفس منطق التشغيل العادي.",
+  "passCheck": [
+   "بتولد فترات تشغيل",
+   "بتحدد أول و آخر فترة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/6/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 6,
+  "topic": "Idempotency Keys",
+  "sourceSlug": "de-pg-constraints",
+  "lang": "sql",
+  "explanation": "مفتاح التكرار بيخلي إعادة تشغيل نفس الدفعة آمنة.\nON CONFLICT DO NOTHING بيحمي من الصفوف المكررة عند التحميل التاني.",
+  "code": "create table loads (id int primary key, payload text);\ninsert into loads values (1, 'a') on conflict (id) do nothing;\ninsert into loads values (1, 'a') on conflict (id) do nothing;\ninsert into loads values (2, 'b') on conflict (id) do nothing;\nselect count(*) as rows_total from loads;",
+  "expected": "rows_total\n----------\n2",
+  "exercise": "شغّل نفس الدفعة تاني كاملة و شوف العدد، و اشرح ليه الـ idempotency بتخلي الإعادة آمنة.",
+  "passCheck": [
+   "بتعيد تحميل نفس الصفوف",
+   "بتتحقق إن العدد ما اتضاعفش"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/7/0/0",
@@ -7447,6 +8891,25 @@
   "checkedAt": "2026-12-06",
   "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-data-engineering-7-0-1",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/7/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 7,
+  "topic": "Apply & Vectorization",
+  "sourceSlug": "de-pandas-guide",
+  "lang": "python",
+  "explanation": "apply بيشغل دالة على كل عنصر، و التوجيه (vectorization) بيشتغل على العمود كله.\nالنتيجة واحدة، لكن التوجيه أبسط و أسرع.",
+  "code": "import pandas as pd\ndf = pd.DataFrame({'amt': [10, 20, 30]})\nmapped = df['amt'].apply(lambda x: x * 2).tolist()\nvec = (df['amt'] * 2).tolist()\nprint('apply', mapped, '| vector', vec, '| equal', mapped == vec)",
+  "expected": "apply [20, 40, 60] | vector [20, 40, 60] | equal True\n",
+  "exercise": "غيّر العملية لجمع 5 و قارن، و اشرح إمتى تحتاج apply فعلًا.",
+  "passCheck": [
+   "بتنفذ تحويل بـ apply",
+   "بتقارن الناتج بالتوجيه"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/7/0/11",
@@ -7512,6 +8975,25 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/7/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 7,
+  "topic": "Selecting with loc & iloc",
+  "sourceSlug": "de-pandas-10min",
+  "lang": "python",
+  "explanation": "loc بيختار بالاسم أو التسمية، و iloc بالموقع الرقمي.\nالفهم ده بيمنع أخطاء الاختيار لما الفهرس يكون نصي.",
+  "code": "import pandas as pd\ndf = pd.DataFrame({'name': ['sara', 'omar', 'mona'], 'amt': [10, 20, 30]},\n                  index=['r1', 'r2', 'r3'])\nprint('loc', df.loc['r2', 'amt'], '| iloc', df.iloc[1, 1],\n      '| rows', len(df.iloc[0:2]))",
+  "expected": "loc 20 | iloc 20 | rows 2\n",
+  "exercise": "اطبع صف r3 بـ loc و بـ iloc و قارن، و اشرح ليه iloc بيستخدم نصف مفتوح في الشرائح.",
+  "passCheck": [
+   "بتختار بـ loc بالاسم",
+   "بتختار بـ iloc بالموقع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/7/0/3",
   "trackSlug": "data-engineering",
   "phaseOrder": 7,
@@ -7531,6 +9013,25 @@
   "checkedAt": "2026-12-06",
   "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-data-engineering-7-0-3",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/7/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 7,
+  "topic": "Missing Data (NaN)",
+  "sourceSlug": "de-pandas-guide",
+  "lang": "python",
+  "explanation": "القيم المفقودة في pandas بتظهر كـ NaN، و ليها معاملة خاصة في الحساب.\nالتجميع بيتخطاها، و التعبئة بتغير الناتج.",
+  "code": "import pandas as pd\ndf = pd.DataFrame({'amt': [10, None, 30]})\nprint('nulls', int(df['amt'].isna().sum()), '| sum', int(df['amt'].sum()),\n      '| filled', int(df['amt'].fillna(0).sum()),\n      '| dropped', len(df.dropna()))",
+  "expected": "nulls 1 | sum 40 | filled 40 | dropped 2\n",
+  "exercise": "استبدل None بـ 0 و شوف هل عدد المفقود بيتغير، و اشرح الفرق بين التعبئة و الحذف.",
+  "passCheck": [
+   "بتعد القيم المفقودة",
+   "بتقارن أثر التعبئة و الحذف"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "data-engineering/7/0/5",
@@ -7596,6 +9097,25 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/7/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 7,
+  "topic": "Datetime Handling",
+  "sourceSlug": "de-pandas-guide",
+  "lang": "python",
+  "explanation": "التواريخ في pandas بتتحول لنوع datetime، و منها بنطلع اليوم و الفرق.\nالتنسيق الصريح بيخلي الطباعة ثابتة مهما كان إعداد الجهاز.",
+  "code": "import pandas as pd\ns = pd.to_datetime(pd.Series(['2026-12-01', '2026-12-02', '2026-12-05']))\ngap = s.diff().dt.days\nprint('n', len(s), '| first', s.dt.strftime('%Y-%m-%d').iloc[0],\n      '| last_gap', int(gap.iloc[-1]), '| month', int(s.dt.month.iloc[0]))",
+  "expected": "n 3 | first 2026-12-01 | last_gap 3 | month 12\n",
+  "exercise": "أضف تاريخ 2026-12-06 و شوف آخر فرق، و اشرح ليه التنسيق الصريح مهم في المخرجات.",
+  "passCheck": [
+   "بتحول النص لتاريخ",
+   "بتستخرج اليوم و الفرق"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/7/0/9",
   "trackSlug": "data-engineering",
   "phaseOrder": 7,
@@ -7659,6 +9179,63 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "data-engineering/8/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "UDFs & pandas_udf",
+  "sourceSlug": "de-spark-pyspark",
+  "lang": "python",
+  "explanation": "UDF العادي بينفذ دالة بايثون لكل صف، و pandas_udf بينفذ على دفعات متجهة.\nعدد النداءات بيفرق جدًا مع نفس عدد الصفوف.",
+  "code": "rows = 1000\nbatch = 100\nper_row_calls = rows\nvector_calls = rows // batch\nprint('rows', rows, '| per_row_calls', per_row_calls,\n      '| vector_calls', vector_calls, '| ratio', per_row_calls // vector_calls)",
+  "expected": "rows 1000 | per_row_calls 1000 | vector_calls 10 | ratio 100\n",
+  "exercise": "خلّي حجم الدفعة 50 و شوف النسبة، و اشرح ليه UDF البايثون بيكسر تحسينات المحرك.",
+  "passCheck": [
+   "بتقارن نداء لكل صف بنداء لكل دفعة",
+   "بتحسب نسبة التوفير"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/8/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Tuning: Skew & Spills",
+  "sourceSlug": "de-spark-start",
+  "lang": "python",
+  "explanation": "انحراف التوزيع بيخلي قسم واحد أكبر من الباقي فيبطئ المرحلة، و الـ spill بيحصل لما الذاكرة تضيق.\nالكود بيحسب نسبة الانحراف و حجم البيانات المنسكبة.",
+  "code": "sizes = [100, 100, 900]\navg = sum(sizes) / len(sizes)\nskew = max(sizes) / avg\nspilled = sum(s for s in sizes if s > 300)\nprint('parts', len(sizes), '| max', max(sizes), '| avg', int(avg),\n      '| skew', round(skew, 2), '| spilled', spilled)",
+  "expected": "parts 3 | max 900 | avg 366 | skew 2.45 | spilled 900\n",
+  "exercise": "خلّي القيم 300 لكل قسم و شوف الانحراف، و اشرح إزاي salting بيحل الانحراف.",
+  "passCheck": [
+   "بتقيس انحراف الأقسام",
+   "بتحدد حجم البيانات المنسكبة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/8/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Lazy Evaluation & DAG",
+  "sourceSlug": "de-spark-sql",
+  "lang": "python",
+  "explanation": "Spark بيبني خطة التحويلات (DAG) و ما بينفذهاش غير لما ييجي action.\nالكود ده بيحسب نفس المنطق: عدد الخطوات الضيقة و الواسعة و عدد المراحل الناتجة.",
+  "code": "plan = [('read', 'narrow'), ('filter', 'narrow'), ('select', 'narrow'),\n        ('groupBy', 'wide'), ('agg', 'narrow')]\nnarrow = [p for p in plan if p[1] == 'narrow']\nwide = [p for p in plan if p[1] == 'wide']\nprint('steps', len(plan), '| narrow', len(narrow), '| wide', len(wide),\n      '| stages', len(wide) + 1)",
+  "expected": "steps 5 | narrow 4 | wide 1 | stages 2\n",
+  "exercise": "أضف تحويل groupBy تاني و شوف عدد المراحل، و اشرح ليه التحويل الواسع بيعمل shuffle.",
+  "passCheck": [
+   "بتصنف التحويلات ضيقة و واسعة",
+   "بتستنتج عدد المراحل"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/8/0/3",
   "trackSlug": "data-engineering",
   "phaseOrder": 8,
@@ -7699,6 +9276,329 @@
   "checkedAt": "2026-12-06",
   "executedWith": "pyspark 4.2.1 | JDK 17 | python 3.10.12",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/8/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Joins & Broadcast",
+  "sourceSlug": "de-spark-sql",
+  "lang": "python",
+  "explanation": "الـ broadcast بيبعت الجدول الصغير لكل عقدة فيمنع الـ shuffle للجدول الكبير.\nالكود بيطبق نفس قاعدة القرار على أحجام الجداول.",
+  "code": "big_mb, small_mb = 2000, 8\nthreshold = 10\nbroadcast = small_mb <= threshold\nshuffled = 0 if broadcast else big_mb\nprint('big', big_mb, '| small', small_mb, '| broadcast', broadcast,\n      '| shuffled_mb', shuffled)",
+  "expected": "big 2000 | small 8 | broadcast True | shuffled_mb 0\n",
+  "exercise": "خلّي الجدول الصغير 50 ميجا و شوف القرار، و اشرح إمتى الـ broadcast بيضر.",
+  "passCheck": [
+   "بتطبق قاعدة حجم الـ broadcast",
+   "بتحدد كمية البيانات المشفرة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/8/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Partitioning & Shuffle",
+  "sourceSlug": "de-spark-sql",
+  "lang": "python",
+  "explanation": "التقسيم بيحدد إزاي الصفوف بتتوزع على المهام، و الـ shuffle بيعيد التوزيع.\nعدد الملفات الناتج بيساوي عدد الأقسام في كل كتابة.",
+  "code": "rows = 1000\nparts = 8\nper = rows // parts\nprint('rows', rows, '| partitions', parts, '| per_partition', per,\n      '| files', parts * 2)",
+  "expected": "rows 1000 | partitions 8 | per_partition 125 | files 16\n",
+  "exercise": "خلّي الأقسام 4 و شوف عدد الملفات، و اشرح ليه أقسام كتير صغيرة بتضر القراءة.",
+  "passCheck": [
+   "بتوزع الصفوف على الأقسام",
+   "بتحسب عدد الملفات الناتجة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/8/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Caching & Persistence",
+  "sourceSlug": "de-spark-sql",
+  "lang": "python",
+  "explanation": "التخزين المؤقت بيحفظ نتيجة التحويل في الذاكرة عشان تتستخدم تاني بدون إعادة حساب.\nالكود بيقارن التكلفة بدون و مع التخزين المؤقت.",
+  "code": "uses = 3\ncompute_seconds = 20\nno_cache = compute_seconds * uses\nwith_cache = compute_seconds + 2 * (uses - 1)\nprint('uses', uses, '| no_cache', no_cache, '| cached', with_cache,\n      '| saved', no_cache - with_cache)",
+  "expected": "uses 3 | no_cache 60 | cached 24 | saved 36\n",
+  "exercise": "خلّي عدد الاستخدامات 1 و شوف هل التخزين المؤقت بيفيد، و اشرح إمتى cache بيهدر الذاكرة.",
+  "passCheck": [
+   "بتقارن التكلفة بدون و مع cache",
+   "بتحدد التوفير"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/8/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Reading Parquet & CSV",
+  "sourceSlug": "de-spark-sql",
+  "lang": "python",
+  "explanation": "Parquet بيخزن بالعمود فيقرا الأعمدة المطلوبة بس، و CSV بيقرا كل الأعمدة.\nالكود بيحسب حجم القراءة في الحالتين.",
+  "code": "cols = {'id': 8, 'name': 40, 'amt': 8, 'note': 120}\nneeded = ['id', 'amt']\ncsv_bytes = sum(cols.values())\npq_bytes = sum(cols[c] for c in needed)\nprint('csv_bytes', csv_bytes, '| parquet_bytes', pq_bytes,\n      '| ratio', round(csv_bytes / pq_bytes, 1))",
+  "expected": "csv_bytes 176 | parquet_bytes 16 | ratio 11.0\n",
+  "exercise": "أضف عمودًا كبيرًا و شوف النسبة، و اشرح ليه الصيغة العمودية بتوفر في التكلفة.",
+  "passCheck": [
+   "بتقارن قراءة CSV بقراءة Parquet",
+   "بتقيس نسبة التوفير"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/8/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 8,
+  "topic": "Window Functions in Spark SQL",
+  "sourceSlug": "de-spark-sql",
+  "lang": "python",
+  "explanation": "دوال النافذة بتحسب على مجموعة من الصفوف المرتبطة بالصف الحالي بدون تجميعها.\nالكود بيحسب نفس المنطق: ترتيب داخل كل مجموعة و رصد التعادل.",
+  "code": "from collections import defaultdict\nrows = [('a', 10), ('a', 30), ('b', 20), ('b', 20)]\nby = defaultdict(list)\nfor k, v in rows:\n    by[k].append(v)\nranked = {k: sorted(v, reverse=True) for k, v in by.items()}\nprint('groups', len(by), '| a_top', ranked['a'][0],\n      '| ties', len(ranked['b']) - len(set(ranked['b'])))",
+  "expected": "groups 2 | a_top 30 | ties 1\n",
+  "exercise": "خلّي قيم b مختلفة و شوف التعادل، و اشرح الفرق بين row_number و rank.",
+  "passCheck": [
+   "بتجمع الصفوف في نوافذ",
+   "بتحسب الترتيب و التعادل"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "DAGs & Tasks",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "الـ DAG هو ملف بايثون بيوصف المهام و ترتيبها، و المهمة وحدة تنفيذ.\nالكود بيحسب نفس المنطق: عدد المهام و وجود مهمة معينة.",
+  "code": "dag = {'id': 'sales_etl', 'tasks': ['extract', 'transform', 'load', 'report']}\nprint('dag', dag['id'], '| tasks', len(dag['tasks']),\n      '| has_report', 'report' in dag['tasks'])",
+  "expected": "dag sales_etl | tasks 4 | has_report True\n",
+  "exercise": "أضف مهمة تحقق قبل load و شوف العدد، و اشرح ليه الـ DAG ملف تعريفي مش تنفيذ.",
+  "passCheck": [
+   "بتعد مهام الـ DAG",
+   "بتتحقق من وجود مهمة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/1",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Operators",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "المشغل (Operator) بيحدد نوع المهمة: بايثون، أوامر، أو قاعدة بيانات.\nالعد حسب النوع بيبين تنوع المشغلات في الـ DAG.",
+  "code": "tasks = [('extract', 'PythonOperator'), ('load', 'PostgresOperator'),\n         ('notify', 'BashOperator')]\nby_type = {}\nfor name, op in tasks:\n    by_type[op] = by_type.get(op, 0) + 1\nprint('tasks', len(tasks), '| operator_types', len(by_type),\n      '| most', max(by_type.values()))",
+  "expected": "tasks 3 | operator_types 3 | most 1\n",
+  "exercise": "خلّي مهمتين بنفس المشغل و شوف عدد الأنواع، و اشرح إمتى تستخدم BashOperator.",
+  "passCheck": [
+   "بتصنف المهام حسب المشغل",
+   "بتعد أنواع المشغلات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Sensors",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "الحساس بينتظر شرطًا و بيسأل عليه كل فترة لحد ما يتحقق أو ينتهي الوقت.\nالكود بيحسب عدد الاستعلامات و الوقت المستهلك.",
+  "code": "poke_seconds, timeout, interval = 30, 180, 60\npokes = timeout // interval + 1\nprint('pokes', pokes, '| waited', pokes * interval,\n      '| exceeded', pokes * interval > timeout)",
+  "expected": "pokes 4 | waited 240 | exceeded True\n",
+  "exercise": "خلّي الفاصل 30 ثانية و شوف عدد الاستعلامات، و اشرح ليه الحساس بيستهلك موارد لو الفاصل صغير.",
+  "passCheck": [
+   "بتقارن الفاصل بالمهلة",
+   "بتحسب عدد الاستعلامات"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Backfills & Reruns",
+  "sourceSlug": "de-airflow-tutorial",
+  "lang": "python",
+  "explanation": "إعادة التشغيل بتغطي الفترات الفاشلة بس، و التعبئة الرجعية بتغطي مدى كامل.\nالكود بيقارن الفترات الناجحة بالفاشلة.",
+  "code": "failed = {'2026-12-02', '2026-12-05'}\nall_runs = ['2026-12-01', '2026-12-02', '2026-12-03',\n            '2026-12-04', '2026-12-05']\nrerun = [d for d in all_runs if d in failed]\nprint('total', len(all_runs), '| failed', len(failed),\n      '| rerun', len(rerun), '| clean', len(all_runs) - len(rerun))",
+  "expected": "total 5 | failed 2 | rerun 2 | clean 3\n",
+  "exercise": "أضف فترة فاشلة تالتة و شوف الأرقام، و اشرح إمتى تحتاج تعبئة رجعية كاملة بدل إعادة جزئية.",
+  "passCheck": [
+   "بتحدد الفترات الفاشلة",
+   "بتحسب عدد التشغيلات النظيفة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Task Dependencies",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "الاعتماديات بتحدد مين بينفذ بعد مين، و الجذور هي المهام اللي ملهاش سابق.\nالكود بيحسب كل المهام اللي قبل مهمة معينة بشكل مباشر و غير مباشر.",
+  "code": "deps = {'extract': [], 'transform': ['extract'], 'load': ['transform'],\n        'report': ['load']}\ndef upstream(g, node):\n    out, stack = set(), list(g[node])\n    while stack:\n        n = stack.pop()\n        if n not in out:\n            out.add(n)\n            stack.extend(g[n])\n    return out\nprint('nodes', len(deps), '| upstream_of_report', len(upstream(deps, 'report')),\n      '| roots', sum(1 for v in deps.values() if not v))",
+  "expected": "nodes 4 | upstream_of_report 3 | roots 1\n",
+  "exercise": "اجعل report يعتمد على extract كذلك و شوف العدد، و اشرح ليه الجذور مهمة في الترتيب.",
+  "passCheck": [
+   "بتحسب الاعتماديات غير المباشرة",
+   "بتحدد جذور الرسم"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Scheduling & Catchup",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "الجدولة بتحدد مواعيد التشغيل، و catchup بيحدد هل الفترات الفايتة تتنفذ.\nالكود بيولد مواعيد ثابتة من تاريخ لتاريخ بخطوة أيام.",
+  "code": "from datetime import date, timedelta\nstart, end, every = date(2026, 12, 1), date(2026, 12, 7), 2\nruns, d = [], start\nwhile d <= end:\n    runs.append(d.isoformat())\n    d += timedelta(days=every)\nprint('runs', len(runs), '| first', runs[0], '| last', runs[-1])",
+  "expected": "runs 4 | first 2026-12-01 | last 2026-12-07\n",
+  "exercise": "خلّي الخطوة 3 و شوف عدد التشغيلات، و اشرح إيه اللي يحصل لو catchup مفعل بعد توقف.",
+  "passCheck": [
+   "بتولد مواعيد الجدولة",
+   "بتحدد أول و آخر تشغيل"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "XComs",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "XCom بيتبادل بيانات صغيرة بين المهام، و مش مناسب للأحجام الكبيرة.\nالكود بيقيس حجم الحمولة قبل تمريرها.",
+  "code": "xcom = {'rows': 1200, 'path': 's3://bucket/out'}\nserialized = sum(len(str(v)) for v in xcom.values())\nprint('keys', len(xcom), '| bytes', serialized, '| small', serialized < 48000)",
+  "expected": "keys 2 | bytes 19 | small True\n",
+  "exercise": "أضف مفتاح فيه نص طويل و شوف الحجم، و اشرح إمتى تحفظ في تخزين خارجي بدل XCom.",
+  "passCheck": [
+   "بتقيس حجم الحمولة",
+   "بتقارنها بحد آمن"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Connections & Hooks",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "الاتصال بيتعرف بمعرف، و بياناته السرية بتتخزن في Airflow مش في الكود.\nالكود بيبني اسم متغير البيئة من المعرف بدون طباعة أي سر.",
+  "code": "conn_id = 'warehouse_default'\nenv_var = 'AIRFLOW_CONN_' + conn_id.upper()\nprint('conn_id', conn_id, '| env_prefix', env_var.startswith('AIRFLOW_CONN_'),\n      '| no_secret', 'password' not in conn_id)",
+  "expected": "conn_id warehouse_default | env_prefix True | no_secret True\n",
+  "exercise": "أضف اتصالًا تانيًا و شوف اسم المتغير، و اشرح ليه الأسرار مش بتتحط في الكود.",
+  "passCheck": [
+   "بتبني معرف اتصال و نوعه",
+   "بتتحقق إن مفيش سر في الكود"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Variables & Templating",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "القوالب بتتحول لقيم وقت التشغيل: تاريخ التشغيل و المعاملات.\nالكود بيطبق نفس الاستبدال على قالب نصي.",
+  "code": "template = 'load {{ ds }} to {{ params.table }}'\nctx = {'ds': '2026-12-09', 'params': {'table': 'sales'}}\nout = template\nfor k, v in ctx.items():\n    if isinstance(v, dict):\n        for k2, v2 in v.items():\n            out = out.replace('{{ %s.%s }}' % (k, k2), str(v2))\n    else:\n        out = out.replace('{{ %s }}' % k, str(v))\nprint(out, '| len', len(out))",
+  "expected": "load 2026-12-09 to sales | len 24\n",
+  "exercise": "أضف متغيرًا جديدًا في القالب و شوف الطول، و اشرح ليه القوالب بتخلي الـ DAG قابل لإعادة الاستخدام.",
+  "passCheck": [
+   "بتستبدل متغيرات القالب",
+   "بتتحقق من الناتج"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Retries & SLAs",
+  "sourceSlug": "de-airflow-concepts",
+  "lang": "python",
+  "explanation": "إعادة المحاولة بتستخدم انتظار متزايد، و SLA بيحدد أقصى وقت مقبول.\nالكود بيحسب الانتظارات و هل الإجمالي في حدود الـ SLA.",
+  "code": "retries = 3\ndelay, factor = 30, 2\nwaits, total = [], 0\nfor i in range(retries):\n    waits.append(delay * factor ** i)\n    total += waits[-1]\nprint('retries', retries, '| waits', waits, '| total', total,\n      '| within_sla', total <= 300)",
+  "expected": "retries 3 | waits [30, 60, 120] | total 210 | within_sla True\n",
+  "exercise": "خلّي المعامل 3 و شوف الإجمالي، و اشرح ليه الانتظار المتزايد أفضل من الثابت.",
+  "passCheck": [
+   "بتحسب انتظار متزايد",
+   "بتقارن الإجمالي بالـ SLA"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Task Groups",
+  "sourceSlug": "de-airflow-tutorial",
+  "lang": "python",
+  "explanation": "مجموعة المهام بتجمع مهام مترابطة تحت اسم واحد لتنظيم الـ DAG.\nالكود بيعد المجموعات و المهام جوه الشجرة.",
+  "code": "tree = {'etl': {'extract': {}, 'load': {}}, 'report': {}}\ndef count(node):\n    return len(node) + sum(count(v) for v in node.values())\nprint('groups', len(tree), '| tasks', count(tree),\n      '| etl_tasks', len(tree['etl']))",
+  "expected": "groups 2 | tasks 4 | etl_tasks 2\n",
+  "exercise": "أضف مهمة تالتة جوه etl و شوف العدد، و اشرح ليه التجميع بيسهل القراءة.",
+  "passCheck": [
+   "بتعد مهام الشجرة",
+   "بتحدد حجم كل مجموعة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/9/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 9,
+  "topic": "Dynamic Task Mapping",
+  "sourceSlug": "de-airflow-tutorial",
+  "lang": "python",
+  "explanation": "التوسيع الديناميكي بينشئ نسخة مهمة لكل عنصر في القائمة وقت التشغيل.\nالكود بيقسم الملفات لدفعات و بعدد النسخ الناتجة.",
+  "code": "files = ['a.csv', 'b.csv', 'c.csv', 'd.csv']\nchunk = 2\nmapped = [files[i:i + chunk] for i in range(0, len(files), chunk)]\nprint('files', len(files), '| tasks', len(mapped), '| last', mapped[-1])",
+  "expected": "files 4 | tasks 2 | last ['c.csv', 'd.csv']\n",
+  "exercise": "خلّي حجم الدفعة 3 و شوف عدد النسخ، و اشرح ليه التوسيع الديناميكي أفضل من نسخ ثابتة.",
+  "passCheck": [
+   "بتقسم المدخلات لدفعات",
+   "بتحدد عدد النسخ الناتجة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "sourceSlug": "el-process-model",
@@ -12586,8 +14486,8 @@
   "sourceSlug": "net-rfc8446",
   "lang": "bash",
   "explanation": "شهادة TLS بتربط اسم النطاق بمفتاح عام، و هي اللي بتخلي المتصفح يتأكد إنه بيكلم السيرفر الصح.\nopenssl بيقدر يولد شهادة توقيع ذاتي للاختبار، و يقرا منها الموضوع و طول المفتاح.",
-  "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject -nameopt RFC2253 | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -c 'Public-Key: (2048 bit)')\necho \"$sub\"\necho \"$bits\"",
-  "expected": "CN=masar.local\n1\n",
+  "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -m1 -o '([0-9]* bit)')\necho \"$sub | $bits\"\n# الموضوع و طول المفتاح من الشهادة",
+  "expected": "CN = masar.local | (2048 bit)\n",
   "exercise": "غيّر rsa:2048 لـ rsa:4096 و شغّل تاني، و شوف طول المفتاح اتغير في الشهادة.",
   "passCheck": [
    "بتولد شهادة توقيع ذاتي و تقرا موضوعها",
@@ -18162,6 +20062,234 @@
   "expected": "native-camera\nfile-picker\nmanual-entry\n"
  },
  {
+  "key": "odoo/1/0/0",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "What ERP Systems Do",
+  "sourceSlug": "od-docs",
+  "lang": "python",
+  "explanation": "نظام ERP بيجمع بيانات الشركة في مكان واحد بدل نسخ متفرقة في كل قسم.\nالكود بيقارن عدد سجلات العميل قبل و بعد التوحيد.",
+  "code": "customers = {'sales': 120, 'inventory': 118, 'accounting': 120}\nmaster = len(['c%d' % i for i in range(120)])\ntotal = sum(customers.values())\nprint('total', total, '| master', master, '| duplicates', total - master)",
+  "expected": "total 358 | master 120 | duplicates 238\n",
+  "exercise": "أضف نظام رابع بعدد 100 سجل و شوف التكرار، و اشرح ليه التكرار بيعطل التقارير.",
+  "passCheck": [
+   "بتقارن السجلات المكررة بالمصدر الواحد",
+   "بتحدد حجم التكرار"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Odoo App Suite Overview",
+  "sourceSlug": "od-docs",
+  "lang": "python",
+  "explanation": "Odoo مجموعة تطبيقات مترابطة بتشتغل على نفس قاعدة البيانات.\nالكود بيعد التطبيقات المتاحة و المثبتة.",
+  "code": "apps = {'sales': True, 'purchase': True, 'inventory': True,\n        'accounting': True, 'manufacturing': False}\ninstalled = [a for a, on in apps.items() if on]\nprint('catalog', len(apps), '| installed', len(installed),\n      '| missing', len(apps) - len(installed))",
+  "expected": "catalog 5 | installed 4 | missing 1\n",
+  "exercise": "فعّل تطبيق التصنيع و شوف العد، و اشرح ليه التطبيقات بتشارك نفس البيانات.",
+  "passCheck": [
+   "بتعد التطبيقات المثبتة",
+   "بتحدد غير المثبت"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Document States & Workflows",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "المستند بيمشي بين حالات محددة، و كل انتقال له شرط.\nالكود بيتحقق هل حالة معينة يمكن الوصول لها من الحالة الحالية.",
+  "code": "transitions = {'draft': ['sent'], 'sent': ['sale', 'cancel'],\n               'sale': ['done'], 'done': [], 'cancel': []}\ndef reachable(g, start, target):\n    seen, stack = set(), [start]\n    while stack:\n        n = stack.pop()\n        if n == target:\n            return True\n        if n in seen:\n            continue\n        seen.add(n)\n        stack.extend(g[n])\n    return False\nprint('states', len(transitions),\n      '| draft_to_done', reachable(transitions, 'draft', 'done'),\n      '| done_to_draft', reachable(transitions, 'done', 'draft'))",
+  "expected": "states 5 | draft_to_done True | done_to_draft False\n",
+  "exercise": "اسمح بالانتقال من done إلى draft و شوف النتيجة، و اشرح ليه بعض الحالات نهائية.",
+  "passCheck": [
+   "بتحدد الانتقالات المسموحة",
+   "بتتحقق من إمكانية الوصول"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "ERP Implementation Phases",
+  "sourceSlug": "od-docs",
+  "lang": "python",
+  "explanation": "تنفيذ ERP بيمشي بمراحل مرتبة: تحليل، تهيئة، ترحيل بيانات، اختبار، انطلاق.\nالكود بيحسب ترتيب المراحل من اعتمادياتها.",
+  "code": "phases = {'discovery': [], 'configuration': ['discovery'],\n          'migration': ['configuration'], 'testing': ['migration'],\n          'go_live': ['testing']}\ndef order(g):\n    done, seq = set(), []\n    while len(seq) < len(g):\n        ready = [p for p in g\n                 if p not in done and all(d in done for d in g[p])]\n        if not ready:\n            break\n        for p in ready:\n            done.add(p)\n            seq.append(p)\n    return seq\nseq = order(phases)\nprint('phases', len(phases), '| first', seq[0], '| last', seq[-1],\n      '| ordered', len(seq) == len(phases))",
+  "expected": "phases 5 | first discovery | last go_live | ordered True\n",
+  "exercise": "اجعل الاختبار يعتمد على التهيئة مباشرة و شوف الترتيب، و اشرح ليه الترحيل قبل الاختبار.",
+  "passCheck": [
+   "بترتب المراحل حسب الاعتماديات",
+   "بتتحقق من اكتمال الترتيب"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Sales to Invoice Flow",
+  "sourceSlug": "od-sales",
+  "lang": "python",
+  "explanation": "مسار البيع بيمشي من عرض السعر لأمر البيع للتسليم لفاتورة العميل.\nالمبالغ بتتحسب بدون الضريبة ثم تضاف الضريبة.",
+  "code": "qty, price, tax_rate = 3, 100, 0.14\nuntaxed = qty * price\ntax = round(untaxed * tax_rate, 2)\ntotal = round(untaxed + tax, 2)\nprint('untaxed', untaxed, '| tax', tax, '| total', total,\n      '| invoiced', total == round(untaxed + tax, 2))",
+  "expected": "untaxed 300 | tax 42.0 | total 342.0 | invoiced True\n",
+  "exercise": "غيّر الكمية لـ 5 و شوف الإجمالي، و اشرح إمتى بتتنشأ الفاتورة من أمر البيع.",
+  "passCheck": [
+   "بيحسب الصافي و الضريبة",
+   "بيتحقق من الإجمالي"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Purchase to Receipt Flow",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "مسار الشراء بيمشي من طلب الشراء للاستلام للفاتورة.\nحالة السطر بتعتمد على الكمية المستلمة مقابل المطلوبة.",
+  "code": "ordered = {'pen': 100, 'book': 50}\nreceived = {'pen': 100, 'book': 20}\nstate = {k: ('done' if received.get(k, 0) >= q else 'partial')\n         for k, q in ordered.items()}\nprint('lines', len(ordered),\n      '| done', sum(1 for v in state.values() if v == 'done'),\n      '| partial', sum(1 for v in state.values() if v == 'partial'))",
+  "expected": "lines 2 | done 1 | partial 1\n",
+  "exercise": "استلم كل الكتب و شوف الحالات، و اشرح ليه الفاتورة بتتربط بالاستلام في المخزون.",
+  "passCheck": [
+   "بيقارن المستلم بالمطلوب",
+   "بيحدد حالة كل سطر"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/4",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Inventory Operations",
+  "sourceSlug": "od-inventory",
+  "lang": "python",
+  "explanation": "حركات المخزون هي الأساس: الوارد يزيد و الصادر ينقص، و الرصيد ناتج الجمع.\nالكود بيطبق نفس الحساب على قائمة حركات.",
+  "code": "moves = [('in', 100), ('out', 30), ('out', 20), ('in', 10)]\non_hand = 0\nfor kind, qty in moves:\n    on_hand += qty if kind == 'in' else -qty\nprint('moves', len(moves), '| on_hand', on_hand, '| negative', on_hand < 0)",
+  "expected": "moves 4 | on_hand 60 | negative False\n",
+  "exercise": "أضف حركة صادر 70 و شوف الرصيد، و اشرح ليه الرصيد مش بيتعدل يدويًا.",
+  "passCheck": [
+   "بيجمع حركات المخزون",
+   "بيتحقق من عدم السلبية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Double-Entry Accounting Basics",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "القيد المزدوج معناه إن كل عملية بتسجل مدين و دائن متساويين.\nالكود بيتحقق من توازن القيد قبل الترحيل.",
+  "code": "lines = [('cash', 500, 0), ('revenue', 0, 500),\n         ('expense', 120, 0), ('cash', 0, 120)]\ndebits = sum(d for _, d, _ in lines)\ncredits = sum(c for _, _, c in lines)\nprint('lines', len(lines), '| debits', debits, '| credits', credits,\n      '| balanced', debits == credits)",
+  "expected": "lines 4 | debits 620 | credits 620 | balanced True\n",
+  "exercise": "غيّر مبلغ الدائن لـ 450 و شوف النتيجة، و اشرح ليه القيد غير المتوازن مرفوض.",
+  "passCheck": [
+   "بيجمع المدين و الدائن",
+   "بيتحقق من التوازن"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Chart of Accounts",
+  "sourceSlug": "od-finance",
+  "lang": "python",
+  "explanation": "دليل الحسابات بيرتب الحسابات بأنواعها: أصول، خصوم، إيرادات، مصروفات.\nالكود بيعد الحسابات في كل نوع.",
+  "code": "accounts = {'100000': 'asset', '200000': 'liability', '400000': 'income',\n            '500000': 'expense', '110000': 'asset'}\nby_type = {}\nfor t in accounts.values():\n    by_type[t] = by_type.get(t, 0) + 1\nprint('accounts', len(accounts), '| types', len(by_type),\n      '| assets', by_type['asset'])",
+  "expected": "accounts 5 | types 4 | assets 2\n",
+  "exercise": "أضف حساب خصم جديد و شوف العد، و اشرح ليه الترميز الهرمي بيسهل التقارير.",
+  "passCheck": [
+   "بتصنف الحسابات حسب النوع",
+   "بتعد كل نوع"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Employee Records & Contracts",
+  "sourceSlug": "od-hr",
+  "lang": "python",
+  "explanation": "سجل الموظف بيفضل واحد، و العقود بتتغير بمرور الوقت.\nالعقد المفتوح هو اللي مفيهوش تاريخ نهاية.",
+  "code": "contracts = [('e1', '2026-01-01', '2026-12-31'), ('e2', '2026-03-01', None),\n             ('e1', '2027-01-01', None)]\nopen_contracts = [c for c in contracts if c[2] is None]\nemployees = {c[0] for c in contracts}\nprint('contracts', len(contracts), '| open', len(open_contracts),\n      '| employees', len(employees))",
+  "expected": "contracts 3 | open 2 | employees 2\n",
+  "exercise": "أضف عقدًا مغلقًا لموظف جديد و شوف العد، و اشرح ليه الراتب بيتغير بعقد جديد مش بتعديل القديم.",
+  "passCheck": [
+   "بتعد العقود المفتوحة",
+   "بتحدد عدد الموظفين"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Master Data vs Transactions",
+  "sourceSlug": "od-docs",
+  "lang": "python",
+  "explanation": "البيانات الرئيسية بتوصف الكيانات (عميل، منتج)، و الحركات بتسجل الأحداث.\nالفصل بينهم بيمنع التكرار و يحافظ على التاريخ.",
+  "code": "records = [('customer', 'master'), ('product', 'master'),\n           ('sale_order', 'transaction'), ('invoice', 'transaction'),\n           ('stock_move', 'transaction')]\nmaster = [r for r in records if r[1] == 'master']\nprint('records', len(records), '| master', len(master),\n      '| transactions', len(records) - len(master))",
+  "expected": "records 5 | master 2 | transactions 3\n",
+  "exercise": "أضف منتجًا جديدًا و حركة جديدة و شوف العد، و اشرح إيه اللي يتغير في البيان الرئيسي.",
+  "passCheck": [
+   "بتصنف السجلات",
+   "بتعد كل فئة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/1/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 1,
+  "topic": "Multi-Company Structure",
+  "sourceSlug": "od-docs",
+  "lang": "python",
+  "explanation": "هيكل الشركات المتعددة بيسمح بفصل بيانات كل شركة مع إمكانية مشاركة بعض البيانات.\nالكود بيجمع الحركات لكل شركة على حدة.",
+  "code": "companies = {'main': 1, 'branch': 2}\norders = [('main', 100), ('branch', 200), ('branch', 50), ('main', 25)]\nby_company = {}\nfor c, amt in orders:\n    by_company[c] = by_company.get(c, 0) + amt\nprint('companies', len(companies), '| orders', len(orders),\n      '| main_total', by_company['main'],\n      '| branch_total', by_company['branch'])",
+  "expected": "companies 2 | orders 4 | main_total 125 | branch_total 250\n",
+  "exercise": "أضف شركة تالتة و طلب عليها، و اشرح إمتى تحتاج شركة منفصلة بدل قسم.",
+  "passCheck": [
+   "بتجمع الحركات لكل شركة",
+   "بتقارن إجمالي كل شركة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "odoo/11/0/2",
   "trackSlug": "odoo",
   "phaseOrder": 11,
@@ -18225,6 +20353,82 @@
   "executedAt": "2026-12-06"
  },
  {
+  "key": "odoo/2/0/1",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Lists & Dictionaries",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "القوائم بتحفظ ترتيب العناصر، و القواميس بتربط مفتاح بقيمة.\nفي Odoo بنستخدمهم كتير لتمثيل السجلات و البحث بالمفتاح.",
+  "code": "orders = [{'id': 1, 'total': 100}, {'id': 2, 'total': 250}]\nby_id = {o['id']: o['total'] for o in orders}\nprint('orders', len(orders), '| sum', sum(o['total'] for o in orders),\n      '| max_id', max(by_id), '| lookup', by_id[2])",
+  "expected": "orders 2 | sum 350 | max_id 2 | lookup 250\n",
+  "exercise": "أضف طلبًا ثالثًا و شوف المجموع، و اشرح إمتى تختار قاموس بدل قائمة.",
+  "passCheck": [
+   "بتستخدم قائمة سجلات",
+   "بتبني قاموس بحث بالمفتاح"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/10",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Type Hints",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "تلميحات الأنواع بتوضح نوع المعامل و الناتج و بتساعد الأدوات على الفحص.\nبايثون مش بتفرضها وقت التشغيل، لكنها بتمنع أخطاء كتير.",
+  "code": "from typing import Optional\ndef find_order(orders: list, oid: int) -> Optional[dict]:\n    for o in orders:\n        if o['id'] == oid:\n            return o\n    return None\norders = [{'id': 1, 'total': 100}]\nprint('found', find_order(orders, 1)['total'],\n      '| missing', find_order(orders, 9) is None)",
+  "expected": "found 100 | missing True\n",
+  "exercise": "أضف طلبًا تانيًا و ابحث عنه، و اشرح ليه Optional مهمة لما الدالة ممكن ترجع None.",
+  "passCheck": [
+   "بتستخدم تلميحات الأنواع",
+   "بتتعامل مع احتمال عدم الوجود"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/11",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Virtual Environments",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "البيئة الافتراضية بتعزل حزم المشروع عن باقي النظام.\nفي Odoo بنثبت الاعتماديات جوه بيئة مخصصة لكل إصدار.",
+  "code": "root = '/opt/odoo'\nvenv = root + '/venv'\nsite = venv + '/lib/python3/site-packages'\nprint('root', root, '| is_venv', venv.endswith('/venv'),\n      '| depth', site.count('/'), '| inside', site.startswith(venv))",
+  "expected": "root /opt/odoo | is_venv True | depth 6 | inside True\n",
+  "exercise": "غيّر اسم مجلد البيئة و شوف المسارات، و اشرح ليه عزل الحزم بيمنع تعارض الإصدارات.",
+  "passCheck": [
+   "بتبني مسارات بيئة معزولة",
+   "بتتحقق إن الحزم جوه البيئة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/2",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Functions & Arguments",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الدالة بتاخد معاملات، و القيم الافتراضية بتخلي بعضها اختياريًا.\nالتمرير بالاسم بيوضح المقصود و يمنع الترتيب الغلط.",
+  "code": "def line_total(qty, price, discount=0.0):\n    return round(qty * price * (1 - discount), 2)\nprint('plain', line_total(2, 50), '| disc', line_total(2, 50, 0.1),\n      '| kw', line_total(qty=3, price=10, discount=0.2))",
+  "expected": "plain 100.0 | disc 90.0 | kw 24.0\n",
+  "exercise": "أضف معاملًا للضريبة بقيمة افتراضية صفر و شوف الناتج، و اشرح خطر القيم الافتراضية المتغيرة.",
+  "passCheck": [
+   "بتعرّف دالة بمعامل افتراضي",
+   "بتمرر بالاسم و بالموضع"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "odoo/2/0/3",
   "trackSlug": "odoo",
   "phaseOrder": 2,
@@ -18265,6 +20469,101 @@
   "checkedAt": "2026-12-06",
   "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-odoo-2-0-4",
   "executedAt": "2026-12-06"
+ },
+ {
+  "key": "odoo/2/0/5",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Modules & Imports",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الموديول ملف بايثون فيه تعريفات، و الاستيراد بيجيب منها اللي محتاجه.\nفي Odoo كل ملف موديل بيستورد من odoo بالطريقة دي.",
+  "code": "import math\nfrom datetime import date\nfrom collections import Counter\nprint('sqrt', int(math.sqrt(144)), '| date', date(2026, 12, 9).isoformat(),\n      '| common', Counter(['a', 'b', 'a']).most_common(1)[0])",
+  "expected": "sqrt 12 | date 2026-12-09 | common ('a', 2)\n",
+  "exercise": "استورد دالة تانية من نفس الموديول و استخدمها، و اشرح الفرق بين import و from import.",
+  "passCheck": [
+   "بتستورد موديولات مختلفة",
+   "بتستخدم دوال منهم"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/6",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Exceptions",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الاستثناءات بتفصل مسار الخطأ عن المسار الطبيعي.\nفي Odoo بنرفع استثناء لما المستخدم يدخل قيمة غير صالحة.",
+  "code": "def parse_qty(raw):\n    try:\n        return int(raw)\n    except ValueError:\n        return None\nvalues = ['5', 'x', '12']\nparsed = [parse_qty(v) for v in values]\nok = [v for v in parsed if v is not None]\nprint('values', len(values), '| ok', len(ok),\n      '| failed', len(values) - len(ok))",
+  "expected": "values 3 | ok 2 | failed 1\n",
+  "exercise": "اجعل الدالة ترفع استثناء بدل ما ترجع None و شوف الفرق، و اشرح إمتى ترفع استثناء.",
+  "passCheck": [
+   "بتلتقط استثناء تحويل",
+   "بتعد القيم الصالحة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/7",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Decorators",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الديكوريتور بيلف دالة بدالة تانية تضيف سلوك قبل أو بعد التنفيذ.\nفي Odoo الديكوريتورات زي api.depends بتتحكم في حساب الحقول.",
+  "code": "def logged(fn):\n    calls = []\n    def wrapper(*args, **kwargs):\n        calls.append(fn.__name__)\n        return fn(*args, **kwargs), len(calls)\n    return wrapper\n@logged\ndef total(qty, price):\n    return qty * price\nvalue, count = total(3, 10)\nprint('value', value, '| calls', count)",
+  "expected": "value 30 | calls 1\n",
+  "exercise": "نادي الدالة مرتين و شوف عدد النداءات، و اشرح إزاي الديكوريتور بيحافظ على السلوك الأصلي.",
+  "passCheck": [
+   "بتعرّف ديكوريتور بيلف دالة",
+   "بتتحقق من عدد النداءات"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/8",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Comprehensions",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الاستيعابات بتبني قائمة أو قاموس في تعبير واحد مع شرط.\nبتقلل الكود و بتوضح النية، و Odoo بيستخدمها في تجميع الحقول.",
+  "code": "lines = [{'qty': 2, 'price': 10}, {'qty': 0, 'price': 5},\n         {'qty': 4, 'price': 7}]\npositive = [l['qty'] * l['price'] for l in lines if l['qty'] > 0]\nprint('lines', len(lines), '| kept', len(positive),\n      '| total', sum(positive))",
+  "expected": "lines 3 | kept 2 | total 48\n",
+  "exercise": "غيّر الشرط ليختار السعر أكبر من 6 و شوف الناتج، و اشرح إمتى الاستيعاب يبقى أقل وضوحًا.",
+  "passCheck": [
+   "بتبني قائمة بشرط",
+   "بتجمع الناتج"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/9",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
+  "topic": "Context Managers",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "مدير السياق بيضمن تنفيذ خطوة تنظيف في كل الحالات.\nفي Odoo ده أساس حدود المعاملة: commit عند النجاح و rollback عند الخطأ.",
+  "code": "class Tx:\n    def __init__(self):\n        self.log = []\n    def __enter__(self):\n        self.log.append('begin')\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.log.append('rollback' if exc_type else 'commit')\n        return False\ntx = Tx()\nwith tx:\n    tx.log.append('work')\nprint('steps', tx.log, '| closed', tx.log[-1] == 'commit')",
+  "expected": "steps ['begin', 'work', 'commit'] | closed True\n",
+  "exercise": "ارفع استثناء جوه الـ with و شوف آخر خطوة، و اشرح ليه التنظيف لازم يكون مضمون.",
+  "passCheck": [
+   "بتنفذ مدير سياق",
+   "بتتحقق من خطوة الإغلاق"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "odoo/3/0/1",
@@ -20345,7 +22644,7 @@
   "sourceSlug": "py-stdlib",
   "lang": "python",
   "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
-  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
+  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ctx.minimum_version.name)",
   "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
   "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
   "passCheck": [

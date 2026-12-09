@@ -16155,6 +16155,1131 @@
   "why": "فهرس واحد اتنشأ على العمود a."
  },
  {
+  "id": "data-engineering/10/0/0#q1",
+  "lessonKey": "data-engineering/10/0/0",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده القسم؟",
+  "options": [
+   "ترتيب السجلات داخل التوبيك",
+   "نوع البيانات",
+   "حجم الرسالة",
+   "اسم المجموعة"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب مضمون داخل القسم بس."
+ },
+ {
+  "id": "data-engineering/10/0/0#q2",
+  "lessonKey": "data-engineering/10/0/0",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه أقصى توازي للاستهلاك؟",
+  "options": [
+   "عدد الأقسام",
+   "عدد الوسطاء",
+   "حجم الرسالة",
+   "عدد المنتجين"
+  ],
+  "correctIndex": 0,
+  "why": "كل قسم بيتقرا من مستهلك واحد في المجموعة."
+ },
+ {
+  "id": "data-engineering/10/0/0#q3",
+  "lessonKey": "data-engineering/10/0/0",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "records 4 | partitions 3 | counts [1, 2, 1]",
+   "records 4 | partitions 3 | counts [2, 1, 1]",
+   "records 4 | partitions 3 | counts [1, 1, 2]",
+   "records 4 | partitions 3 | counts [1, 2, 2]"
+  ],
+  "correctIndex": 0,
+  "why": "التوزيع على 3 أقسام: 1 و 2 و 1."
+ },
+ {
+  "id": "data-engineering/10/0/1#q1",
+  "lessonKey": "data-engineering/10/0/1",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه فايدة المفتاح في المنتج؟",
+  "options": [
+   "تثبيت القسم و الحفاظ على الترتيب",
+   "تشفير الرسالة",
+   "ضغط الرسالة",
+   "حذف الرسالة"
+  ],
+  "correctIndex": 0,
+  "why": "نفس المفتاح لنفس القسم."
+ },
+ {
+  "id": "data-engineering/10/0/1#q2",
+  "lessonKey": "data-engineering/10/0/1",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل بدون مفتاح؟",
+  "options": [
+   "توزيع دائري بين الأقسام",
+   "توقف الإنتاج",
+   "تكرار الرسائل",
+   "حذف الرسائل"
+  ],
+  "correctIndex": 0,
+  "why": "بلا مفتاح التوزيع بيتم بالتناوب."
+ },
+ {
+  "id": "data-engineering/10/0/1#q3",
+  "lessonKey": "data-engineering/10/0/1",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "records 4 | distinct_parts 2 | same_key_same_part True",
+   "records 4 | distinct_parts 4 | same_key_same_part False",
+   "records 4 | distinct_parts 2 | same_key_same_part False",
+   "records 4 | distinct_parts 3 | same_key_same_part True"
+  ],
+  "correctIndex": 0,
+  "why": "مفتاحين مختلفين بس، و نفس المفتاح في نفس القسم."
+ },
+ {
+  "id": "data-engineering/10/0/10#q1",
+  "lessonKey": "data-engineering/10/0/10",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد سعة العنقود؟",
+  "options": [
+   "عدد الأقسام و النسخ و توزيعها",
+   "اسم التوبيك",
+   "نوع الرسالة",
+   "عدد المنتجين"
+  ],
+  "correctIndex": 0,
+  "why": "النسخ بتضاعف المساحة و الشبكة."
+ },
+ {
+  "id": "data-engineering/10/0/10#q2",
+  "lessonKey": "data-engineering/10/0/10",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه أثر زيادة معامل النسخ؟",
+  "options": [
+   "تحمل أعلى و أمان أعلى",
+   "سرعة أعلى",
+   "مساحة أقل",
+   "أقسام أقل"
+  ],
+  "correctIndex": 0,
+  "why": "مقايضة أمان مقابل تكلفة."
+ },
+ {
+  "id": "data-engineering/10/0/10#q3",
+  "lessonKey": "data-engineering/10/0/10",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "partitions 24 | brokers 3 | copies 48 | per_broker 16",
+   "partitions 24 | brokers 3 | copies 24 | per_broker 8",
+   "partitions 24 | brokers 3 | copies 48 | per_broker 24",
+   "partitions 24 | brokers 3 | copies 48 | per_broker 17"
+  ],
+  "correctIndex": 0,
+  "why": "48 نسخة على 3 وسطاء يعني 16 لكل واحد."
+ },
+ {
+  "id": "data-engineering/10/0/11#q1",
+  "lessonKey": "data-engineering/10/0/11",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيبينه lag متزايد على قسم واحد؟",
+  "options": [
+   "مشكلة في معالجة ذلك القسم أو مفتاح ساخن",
+   "زيادة الأقسام",
+   "تغيير المفتاح",
+   "نقص النسخ"
+  ],
+  "correctIndex": 0,
+  "why": "قسم واحد متأخر يعني اختلال توزيع."
+ },
+ {
+  "id": "data-engineering/10/0/11#q2",
+  "lessonKey": "data-engineering/10/0/11",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه أفضل مقياس للمراقبة؟",
+  "options": [
+   "الـ lag لكل قسم مع اتجاهه",
+   "عدد الرسائل الكلي",
+   "حجم القرص",
+   "عدد المنتجين"
+  ],
+  "correctIndex": 0,
+  "why": "الاتجاه لكل قسم أهم من رقم عام."
+ },
+ {
+  "id": "data-engineering/10/0/11#q3",
+  "lessonKey": "data-engineering/10/0/11",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "partitions 3 | total 125 | worst p2 | alerts 1",
+   "partitions 3 | total 125 | worst p0 | alerts 1",
+   "partitions 3 | total 125 | worst p2 | alerts 2",
+   "partitions 5 | total 125 | worst p2 | alerts 1"
+  ],
+  "correctIndex": 0,
+  "why": "الإجمالي 125، الأسوأ p2، و تنبيه واحد."
+ },
+ {
+  "id": "data-engineering/10/0/2#q1",
+  "lessonKey": "data-engineering/10/0/2",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيضمنه توزيع المجموعة؟",
+  "options": [
+   "كل قسم بيتقرا مرة واحدة داخل المجموعة",
+   "كل مستهلك بيقرا كل الأقسام",
+   "مفيش تكرار",
+   "الترتيب العام"
+  ],
+  "correctIndex": 0,
+  "why": "التقسيم بيمنع التكرار داخل المجموعة."
+ },
+ {
+  "id": "data-engineering/10/0/2#q2",
+  "lessonKey": "data-engineering/10/0/2",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي يحصل لو المستهلكين أكبر من الأقسام؟",
+  "options": [
+   "بعض المستهلكين يبقى بلا عمل",
+   "زيادة السرعة",
+   "تكرار القراءة",
+   "توقف المجموعة"
+  ],
+  "correctIndex": 0,
+  "why": "الأقسام هي حد التوازي."
+ },
+ {
+  "id": "data-engineering/10/0/2#q3",
+  "lessonKey": "data-engineering/10/0/2",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "partitions 6 | consumers 2 | per_consumer 3 | max_useful 6",
+   "partitions 6 | consumers 2 | per_consumer 2 | max_useful 6",
+   "partitions 6 | consumers 2 | per_consumer 3 | max_useful 2",
+   "partitions 6 | consumers 2 | per_consumer 3 | max_useful 7"
+  ],
+  "correctIndex": 0,
+  "why": "6 أقسام على مستهلكين يعني 3 لكل واحد."
+ },
+ {
+  "id": "data-engineering/10/0/3#q1",
+  "lessonKey": "data-engineering/10/0/3",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه الـ lag؟",
+  "options": [
+   "الفارق بين آخر رسالة و آخر commit",
+   "عدد الأقسام",
+   "حجم الرسالة",
+   "عدد المستهلكين"
+  ],
+  "correctIndex": 0,
+  "why": "مقياس التأخر."
+ },
+ {
+  "id": "data-engineering/10/0/3#q2",
+  "lessonKey": "data-engineering/10/0/3",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه أثر commit متأخر؟",
+  "options": [
+   "تكرار معالجة بعض الرسائل بعد التعافي",
+   "فقدان الرسائل",
+   "حذف الأقسام",
+   "تغيير المفتاح"
+  ],
+  "correctIndex": 0,
+  "why": "إعادة القراءة من نقطة أقدم."
+ },
+ {
+  "id": "data-engineering/10/0/3#q3",
+  "lessonKey": "data-engineering/10/0/3",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "partitions 2 | total_lag 30 | max_lag 30",
+   "partitions 2 | total_lag 50 | max_lag 30",
+   "partitions 2 | total_lag 30 | max_lag 50",
+   "partitions 2 | total_lag 30 | max_lag 31"
+  ],
+  "correctIndex": 0,
+  "why": "قسم واحد متأخر بـ 30 و التاني صفر."
+ },
+ {
+  "id": "data-engineering/10/0/4#q1",
+  "lessonKey": "data-engineering/10/0/4",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحتفظ بيه الضغط؟",
+  "options": [
+   "آخر قيمة لكل مفتاح",
+   "كل الرسائل",
+   "أول قيمة",
+   "الرسائل الفارغة"
+  ],
+  "correctIndex": 0,
+  "why": "النسخ القديمة بتتشال."
+ },
+ {
+  "id": "data-engineering/10/0/4#q2",
+  "lessonKey": "data-engineering/10/0/4",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إمتى الضغط مناسب؟",
+  "options": [
+   "لما التوبيك بيمثل حالة حالية بالمفتاح",
+   "لما محتاج كل الأحداث",
+   "لما الرسائل صغيرة",
+   "لما الأقسام كتيرة"
+  ],
+  "correctIndex": 0,
+  "why": "الضغط للحالة مش للسجل الكامل."
+ },
+ {
+  "id": "data-engineering/10/0/4#q3",
+  "lessonKey": "data-engineering/10/0/4",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "records 5 | keys 3 | k1 v3 | compacted 3",
+   "records 5 | keys 3 | k1 v1 | compacted 3",
+   "records 5 | keys 5 | k1 v3 | compacted 5",
+   "records 5 | keys 3 | k1 v3 | compacted 4"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مفاتيح، و آخر قيمة لـ k1 هي v3."
+ },
+ {
+  "id": "data-engineering/10/0/5#q1",
+  "lessonKey": "data-engineering/10/0/5",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه معنى at-least-once؟",
+  "options": [
+   "الرسالة توصل مرة على الأقل و ممكن تتكرر",
+   "توصل مرة واحدة بالظبط",
+   "ممكن تضيع",
+   "مفيش تأكيد"
+  ],
+  "correctIndex": 0,
+  "why": "الإعادة بتضمن الوصول."
+ },
+ {
+  "id": "data-engineering/10/0/5#q2",
+  "lessonKey": "data-engineering/10/0/5",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه شرط exactly-once؟",
+  "options": [
+   "معاملة ذرية بين القراءة و الكتابة",
+   "مفتاح فارغ",
+   "قسم واحد",
+   "مفيش commit"
+  ],
+  "correctIndex": 0,
+  "why": "المعاملة بتمنع التكرار و الفقد."
+ },
+ {
+  "id": "data-engineering/10/0/5#q3",
+  "lessonKey": "data-engineering/10/0/5",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "records 3 | at_most_delivered 2 | at_least_delivered 3 | dups 1",
+   "records 3 | at_most_delivered 3 | at_least_delivered 3 | dups 0",
+   "records 3 | at_most_delivered 2 | at_least_delivered 2 | dups 0",
+   "records 3 | at_most_delivered 2 | at_least_delivered 3 | dups 2"
+  ],
+  "correctIndex": 0,
+  "why": "رسالة واحدة ضاعت تأكيدها فاتعادت."
+ },
+ {
+  "id": "data-engineering/10/0/6#q1",
+  "lessonKey": "data-engineering/10/0/6",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه الـ ISR؟",
+  "options": [
+   "النسخ المتزامنة مع القائد",
+   "كل النسخ",
+   "الوسيط القائد فقط",
+   "المنتجين"
+  ],
+  "correctIndex": 0,
+  "why": "المتزامن بس بيدخل في الحساب."
+ },
+ {
+  "id": "data-engineering/10/0/6#q2",
+  "lessonKey": "data-engineering/10/0/6",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "ليه نرفع min.insync.replicas؟",
+  "options": [
+   "لتقليل خطر فقدان البيانات",
+   "لتسريع الكتابة",
+   "لتقليل المساحة",
+   "لزيادة الأقسام"
+  ],
+  "correctIndex": 0,
+  "why": "الكتابة بتنتظر نسخًا أكثر."
+ },
+ {
+  "id": "data-engineering/10/0/6#q3",
+  "lessonKey": "data-engineering/10/0/6",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "replicas 3 | min_isr 2 | in_sync 2 | writable True",
+   "replicas 3 | min_isr 2 | in_sync 2 | writable False",
+   "replicas 3 | min_isr 3 | in_sync 2 | writable True",
+   "replicas 3 | min_isr 2 | in_sync 3 | writable True"
+  ],
+  "correctIndex": 0,
+  "why": "المتزامن 2 يساوي الحد الأدنى فالكتابة مسموحة."
+ },
+ {
+  "id": "data-engineering/10/0/7#q1",
+  "lessonKey": "data-engineering/10/0/7",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين stream و table؟",
+  "options": [
+   "الحدث سجل لما حصل و الجدول حالة حالية",
+   "الاتنين نفس الشيء",
+   "الجدول أحداث",
+   "الحدث حالة"
+  ],
+  "correctIndex": 0,
+  "why": "الأحداث بتتحول لحالة."
+ },
+ {
+  "id": "data-engineering/10/0/7#q2",
+  "lessonKey": "data-engineering/10/0/7",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي محتاجه الجدول؟",
+  "options": [
+   "مفتاح و منطق تجميع",
+   "قسم واحد",
+   "مفيش مفاتيح",
+   "رسائل ضخمة"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة بتتجمع بالمفتاح."
+ },
+ {
+  "id": "data-engineering/10/0/7#q3",
+  "lessonKey": "data-engineering/10/0/7",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "events 4 | keys 2 | k1_total 16 | rows 2",
+   "events 4 | keys 2 | k1_total 15 | rows 2",
+   "events 4 | keys 4 | k1_total 16 | rows 4",
+   "events 4 | keys 2 | k1_total 16 | rows 3"
+  ],
+  "correctIndex": 0,
+  "why": "أربع أحداث على مفتاحين، و مجموع k1 هو 16."
+ },
+ {
+  "id": "data-engineering/10/0/8#q1",
+  "lessonKey": "data-engineering/10/0/8",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه معنى توافق رجعي؟",
+  "options": [
+   "المستهلك القديم يقرا البيانات الجديدة",
+   "المستهلك الجديد يقرا القديم",
+   "مفيش تغيير",
+   "حذف الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "القديم بيفضل شغال."
+ },
+ {
+  "id": "data-engineering/10/0/8#q2",
+  "lessonKey": "data-engineering/10/0/8",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيكسر التوافق؟",
+  "options": [
+   "حذف حقل مطلوب",
+   "إضافة حقل اختياري",
+   "زيادة الإصدار",
+   "إضافة تعليق"
+  ],
+  "correctIndex": 0,
+  "why": "الحذف بيكسر المستهلكين."
+ },
+ {
+  "id": "data-engineering/10/0/8#q3",
+  "lessonKey": "data-engineering/10/0/8",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "v1_fields 2 | v2_fields 3 | backward True | forward False",
+   "v1_fields 2 | v2_fields 3 | backward False | forward True",
+   "v1_fields 2 | v2_fields 3 | backward True | forward True",
+   "v1_fields 2 | v2_fields 4 | backward True | forward False"
+  ],
+  "correctIndex": 0,
+  "why": "النسخة التانية بتشمل الأولى فالتوافق رجعي بس."
+ },
+ {
+  "id": "data-engineering/10/0/9#q1",
+  "lessonKey": "data-engineering/10/0/9",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه فايدة رقم التسلسل؟",
+  "options": [
+   "الوسيط يرفض الرسالة المكررة",
+   "تشفير الرسالة",
+   "ضغط الرسالة",
+   "ترتيب الأقسام"
+  ],
+  "correctIndex": 0,
+  "why": "الرقم بيكشف التكرار."
+ },
+ {
+  "id": "data-engineering/10/0/9#q2",
+  "lessonKey": "data-engineering/10/0/9",
+  "phaseKey": "data-engineering/10",
+  "kind": "concept",
+  "prompt": "إيه حد الضمان في المنتج المتسلسل؟",
+  "options": [
+   "ضمان مرة واحدة داخل القسم و الجلسة",
+   "ضمان عبر الأقسام",
+   "مفيش ضمان",
+   "ضمان الترتيب العام"
+  ],
+  "correctIndex": 0,
+  "why": "الضمان محلي للقسم."
+ },
+ {
+  "id": "data-engineering/10/0/9#q3",
+  "lessonKey": "data-engineering/10/0/9",
+  "phaseKey": "data-engineering/10",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "sent 4 | deduped 3 | removed 1",
+   "sent 4 | deduped 4 | removed 0",
+   "sent 4 | deduped 2 | removed 2",
+   "sent 4 | deduped 3 | removed 2"
+  ],
+  "correctIndex": 0,
+  "why": "رقم 1 اتكرر فاتشال مرة واحدة."
+ },
+ {
+  "id": "data-engineering/11/0/0#q1",
+  "lessonKey": "data-engineering/11/0/0",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة تقسيم البادئات؟",
+  "options": [
+   "قراءة جزء محدد بدون مسح الكل",
+   "تشفير الكائنات",
+   "ضغط تلقائي",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "التقسيم بيقلل البيانات المقروءة."
+ },
+ {
+  "id": "data-engineering/11/0/0#q2",
+  "lessonKey": "data-engineering/11/0/0",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يكون في اسم الكائن؟",
+  "options": [
+   "بُعد التقسيم زي التاريخ",
+   "اسم المستخدم",
+   "نوع الملف بس",
+   "حجم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "بُعد التقسيم هو اللي بيتفلتر عليه."
+ },
+ {
+  "id": "data-engineering/11/0/0#q3",
+  "lessonKey": "data-engineering/11/0/0",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "prefixes 6 | sample dt=2026-12-08/hour=0 | depth 2",
+   "prefixes 6 | sample dt=2026-12-08/hour=0 | depth 3",
+   "prefixes 3 | sample dt=2026-12-08/hour=0 | depth 2",
+   "prefixes 8 | sample dt=2026-12-08/hour=0 | depth 2"
+  ],
+  "correctIndex": 0,
+  "why": "يومين في ثلاث ساعات يعني 6 بادئات بمستويين."
+ },
+ {
+  "id": "data-engineering/11/0/1#q1",
+  "lessonKey": "data-engineering/11/0/1",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيقلل التكلفة في BigQuery؟",
+  "options": [
+   "قراءة أقسام أقل",
+   "عدد المستخدمين",
+   "حجم الجدول الكلي",
+   "عدد الأعمدة"
+  ],
+  "correctIndex": 0,
+  "why": "التكلفة بتبع البيانات المقروءة."
+ },
+ {
+  "id": "data-engineering/11/0/1#q2",
+  "lessonKey": "data-engineering/11/0/1",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إمتى التقسيم مش بيساعد؟",
+  "options": [
+   "لما الفلتر مش على عمود التقسيم",
+   "لما الجدول صغير",
+   "لما الأعمدة قليلة",
+   "لما الصفوف كتيرة"
+  ],
+  "correctIndex": 0,
+  "why": "الفلتر لازم يكون على بُعد التقسيم."
+ },
+ {
+  "id": "data-engineering/11/0/1#q3",
+  "lessonKey": "data-engineering/11/0/1",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "partitions 100 | days_scanned 3 | rows_scanned 30000 | saved 970000",
+   "partitions 100 | days_scanned 3 | rows_scanned 300000 | saved 700000",
+   "partitions 100 | days_scanned 3 | rows_scanned 30000 | saved 700000",
+   "partitions 100 | days_scanned 3 | rows_scanned 30000 | saved 970001"
+  ],
+  "correctIndex": 0,
+  "why": "3 أقسام من 100 يعني 30000 صف مقروء."
+ },
+ {
+  "id": "data-engineering/11/0/10#q1",
+  "lessonKey": "data-engineering/11/0/10",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه معنى إقامة البيانات؟",
+  "options": [
+   "البيانات تتخزن في منطقة محددة",
+   "البيانات تتنسخ",
+   "البيانات تتشفر",
+   "البيانات تتضغط"
+  ],
+  "correctIndex": 0,
+  "why": "الموقع الجغرافي للتخزين."
+ },
+ {
+  "id": "data-engineering/11/0/10#q2",
+  "lessonKey": "data-engineering/11/0/10",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه تكلفة نقل البيانات بين المناطق؟",
+  "options": [
+   "وقت و تكلفة إضافية",
+   "مفيش تكلفة",
+   "أسرع دائمًا",
+   "مساحة أقل"
+  ],
+  "correctIndex": 0,
+  "why": "الخروج بين المناطق بيتكلف."
+ },
+ {
+  "id": "data-engineering/11/0/10#q3",
+  "lessonKey": "data-engineering/11/0/10",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "datasets 3 | allowed 2 | violations 1 | ok False",
+   "datasets 3 | allowed 2 | violations 0 | ok True",
+   "datasets 3 | allowed 2 | violations 2 | ok False",
+   "datasets 5 | allowed 2 | violations 1 | ok False"
+  ],
+  "correctIndex": 0,
+  "why": "مجموعة واحدة في منطقة غير مسموحة."
+ },
+ {
+  "id": "data-engineering/11/0/11#q1",
+  "lessonKey": "data-engineering/11/0/11",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "ليه بنفحص بفواصل مش باستمرار؟",
+  "options": [
+   "تقليل الضغط على واجهة البرمجة",
+   "زيادة السرعة",
+   "تقليل التكلفة فقط",
+   "لأنه أدق"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص المتكرر جدًا بيضر."
+ },
+ {
+  "id": "data-engineering/11/0/11#q2",
+  "lessonKey": "data-engineering/11/0/11",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحدد مع المتابعة؟",
+  "options": [
+   "مهلة قصوى",
+   "اسم المستخدم",
+   "نوع الملف",
+   "عدد الأعمدة"
+  ],
+  "correctIndex": 0,
+  "why": "بلا مهلة ممكن تنتظر للأبد."
+ },
+ {
+  "id": "data-engineering/11/0/11#q3",
+  "lessonKey": "data-engineering/11/0/11",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "checks 4 | done True | waited_s 240 | left 8",
+   "checks 4 | done True | waited_s 240 | left 4",
+   "checks 12 | done False | waited_s 720 | left 0",
+   "checks 4 | done True | waited_s 240 | left 9"
+  ],
+  "correctIndex": 0,
+  "why": "المهمة جاهزة بعد 4 فحوص، فاتفضل 8."
+ },
+ {
+  "id": "data-engineering/11/0/2#q1",
+  "lessonKey": "data-engineering/11/0/2",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إمتى الحجز (reserved slots) بيفيد؟",
+  "options": [
+   "لما الاستخدام عالي و مستمر",
+   "لما الاستعلام نادر",
+   "لما البيانات صغيرة",
+   "لما المستخدمين قليلين"
+  ],
+  "correctIndex": 0,
+  "why": "الاستخدام المستمر بيبرر الحجز."
+ },
+ {
+  "id": "data-engineering/11/0/2#q2",
+  "lessonKey": "data-engineering/11/0/2",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه أساس تسعير on-demand؟",
+  "options": [
+   "حجم البيانات المقروءة",
+   "عدد المستخدمين",
+   "حجم التخزين",
+   "عدد الجداول"
+  ],
+  "correctIndex": 0,
+  "why": "التكلفة بالبيانات المقروءة."
+ },
+ {
+  "id": "data-engineering/11/0/2#q3",
+  "lessonKey": "data-engineering/11/0/2",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "on_demand_units 12 | reserved_units 10 | cheaper reserved",
+   "on_demand_units 12 | reserved_units 10 | cheaper on_demand",
+   "on_demand_units 7 | reserved_units 10 | cheaper on_demand",
+   "on_demand_units 12 | reserved_units 11 | cheaper reserved"
+  ],
+  "correctIndex": 0,
+  "why": "12 مقابل 10، فالحجز أرخص في الوحدات."
+ },
+ {
+  "id": "data-engineering/11/0/3#q1",
+  "lessonKey": "data-engineering/11/0/3",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه دور العقدة القائدة؟",
+  "options": [
+   "تخطيط الاستعلامات و تنسيق العمل",
+   "تخزين البيانات",
+   "تشغيل الاستعلامات الثقيلة",
+   "النسخ الاحتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "التخطيط و التنسيق دورها."
+ },
+ {
+  "id": "data-engineering/11/0/3#q2",
+  "lessonKey": "data-engineering/11/0/3",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه الشريحة (slice)؟",
+  "options": [
+   "وحدة تخزين و تنفيذ داخل عقدة",
+   "نوع جدول",
+   "اتصال شبكة",
+   "مفتاح توزيع"
+  ],
+  "correctIndex": 0,
+  "why": "الشرائح بتقسم العمل على العقد."
+ },
+ {
+  "id": "data-engineering/11/0/3#q3",
+  "lessonKey": "data-engineering/11/0/3",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "nodes 4 | slices 8 | per_node 2 | leader 1",
+   "nodes 4 | slices 8 | per_node 2 | leader 0",
+   "nodes 4 | slices 4 | per_node 2 | leader 1",
+   "nodes 4 | slices 8 | per_node 2 | leader 2"
+  ],
+  "correctIndex": 0,
+  "why": "أربع عقد بشريحتين لكل واحدة يعني 8 شرائح."
+ },
+ {
+  "id": "data-engineering/11/0/4#q1",
+  "lessonKey": "data-engineering/11/0/4",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "ليه COPY محتاج ملفات متعددة؟",
+  "options": [
+   "عشان كل شريحة تقرا ملف بالتوازي",
+   "عشان الضغط",
+   "عشان التشفير",
+   "عشان النسخ"
+  ],
+  "correctIndex": 0,
+  "why": "التوازي بيحتاج ملفات."
+ },
+ {
+  "id": "data-engineering/11/0/4#q2",
+  "lessonKey": "data-engineering/11/0/4",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه مشكلة الملفات الصغيرة جدًا؟",
+  "options": [
+   "حمل إضافي و تحميل أبطأ",
+   "زيادة الدقة",
+   "نقص المساحة",
+   "تحسين التوازي"
+  ],
+  "correctIndex": 0,
+  "why": "الملفات الصغيرة بتضيع الوقت في الفتح."
+ },
+ {
+  "id": "data-engineering/11/0/4#q3",
+  "lessonKey": "data-engineering/11/0/4",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "files 12 | slices 8 | per_slice 1 | balanced False",
+   "files 12 | slices 8 | per_slice 2 | balanced True",
+   "files 12 | slices 8 | per_slice 1 | balanced True",
+   "files 12 | slices 8 | per_slice 2 | balanced False"
+  ],
+  "correctIndex": 0,
+  "why": "12 على 8 مش متوازن، فلكل شريحة ملف واحد."
+ },
+ {
+  "id": "data-engineering/11/0/5#q1",
+  "lessonKey": "data-engineering/11/0/5",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه ميزة الجدول الخارجي؟",
+  "options": [
+   "مفيش نسخ للبيانات",
+   "أسرع دايمًا",
+   "ضغط أقوى",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "القراءة مباشرة من الملفات."
+ },
+ {
+  "id": "data-engineering/11/0/5#q2",
+  "lessonKey": "data-engineering/11/0/5",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه عيبه؟",
+  "options": [
+   "أداء أقل من الجدول المُدار",
+   "حجم أكبر",
+   "مفيش SQL",
+   "مفيش تقسيم"
+  ],
+  "correctIndex": 0,
+  "why": "القراءة من الملفات أبطأ عادة."
+ },
+ {
+  "id": "data-engineering/11/0/5#q3",
+  "lessonKey": "data-engineering/11/0/5",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "ext_copied 0 | ext_files 40 | mg_copied 1000000",
+   "ext_copied 40 | ext_files 40 | mg_copied 1000000",
+   "ext_copied 0 | ext_files 40 | mg_copied 0",
+   "ext_copied 0 | ext_files 40 | mg_copied 1000001"
+  ],
+  "correctIndex": 0,
+  "why": "الخارجي بيقرا 40 ملف بدون نسخ صفوف."
+ },
+ {
+  "id": "data-engineering/11/0/6#q1",
+  "lessonKey": "data-engineering/11/0/6",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "ليه Parquet بيضغط أفضل؟",
+  "options": [
+   "تخزين متجانس لكل عمود",
+   "بيشفر البيانات",
+   "بيحذف الصفوف",
+   "بيرتب الجداول"
+  ],
+  "correctIndex": 0,
+  "why": "تجانس القيم بيحسن الضغط."
+ },
+ {
+  "id": "data-engineering/11/0/6#q2",
+  "lessonKey": "data-engineering/11/0/6",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة الصيغة العمودية في التحميل؟",
+  "options": [
+   "قراءة أعمدة أقل و نقل بيانات أقل",
+   "زيادة عدد الملفات",
+   "تشفير أقوى",
+   "نسخ أسرع"
+  ],
+  "correctIndex": 0,
+  "why": "أقل بيانات تتحرك."
+ },
+ {
+  "id": "data-engineering/11/0/6#q3",
+  "lessonKey": "data-engineering/11/0/6",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "raw_mb 800 | parquet_mb 120 | ratio 6.7 | saves_mb 680",
+   "raw_mb 800 | parquet_mb 120 | ratio 6.7 | saves_mb 920",
+   "raw_mb 800 | parquet_mb 120 | ratio 1.5 | saves_mb 680",
+   "raw_mb 800 | parquet_mb 120 | ratio 6.7 | saves_mb 681"
+  ],
+  "correctIndex": 0,
+  "why": "800 على 120 يعني 6.7 و توفير 680 ميجا."
+ },
+ {
+  "id": "data-engineering/11/0/7#q1",
+  "lessonKey": "data-engineering/11/0/7",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه ميزة الخادم المُدار؟",
+  "options": [
+   "بتدفع على الاستخدام الفعلي",
+   "سعة ثابتة",
+   "أرخص دائمًا",
+   "مفيش حدود"
+  ],
+  "correctIndex": 0,
+  "why": "الدفع على الاستخدام."
+ },
+ {
+  "id": "data-engineering/11/0/7#q2",
+  "lessonKey": "data-engineering/11/0/7",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه مؤشر أن الحجز مبالغ فيه؟",
+  "options": [
+   "استخدام منخفض مقارنة بالسعة",
+   "زيادة عدد الاستعلامات",
+   "زيادة الأعمدة",
+   "زيادة الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "السعة العاطلة بتكلف بدون فايدة."
+ },
+ {
+  "id": "data-engineering/11/0/7#q3",
+  "lessonKey": "data-engineering/11/0/7",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "queries 40 | slot_seconds 1200 | util 0.2 | underused True",
+   "queries 40 | slot_seconds 1200 | util 0.2 | underused False",
+   "queries 40 | slot_seconds 1200 | util 1.2 | underused False",
+   "queries 40 | slot_seconds 1200 | util 0.3 | underused True"
+  ],
+  "correctIndex": 0,
+  "why": "1200 ثانية من 6000 يعني استخدام 0.2."
+ },
+ {
+  "id": "data-engineering/11/0/8#q1",
+  "lessonKey": "data-engineering/11/0/8",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه اللي بيغلب عند التعارض؟",
+  "options": [
+   "المنع الصريح",
+   "السماح الصريح",
+   "الأحدث",
+   "الأقدم"
+  ],
+  "correctIndex": 0,
+  "why": "المنع له الأولوية."
+ },
+ {
+  "id": "data-engineering/11/0/8#q2",
+  "lessonKey": "data-engineering/11/0/8",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه مبدأ أقل صلاحية؟",
+  "options": [
+   "منح أقل صلاحية لازمة للعمل",
+   "منح كل الصلاحيات",
+   "إلغاء الصلاحيات",
+   "مشاركة الحسابات"
+  ],
+  "correctIndex": 0,
+  "why": "تقليل المخاطرة."
+ },
+ {
+  "id": "data-engineering/11/0/8#q3",
+  "lessonKey": "data-engineering/11/0/8",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "actions 2 | read True | write False | denied 1",
+   "actions 2 | read False | write True | denied 1",
+   "actions 2 | read True | write False | denied 0",
+   "actions 2 | read True | write False | denied 2"
+  ],
+  "correctIndex": 0,
+  "why": "القراءة مسموحة و الكتابة ممنوعة، فإجراء واحد مرفوض."
+ },
+ {
+  "id": "data-engineering/11/0/9#q1",
+  "lessonKey": "data-engineering/11/0/9",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "إيه فايدة سقف التكلفة؟",
+  "options": [
+   "منع صرف غير متوقع",
+   "زيادة السرعة",
+   "تقليل الصفوف",
+   "تحسين الضغط"
+  ],
+  "correctIndex": 0,
+  "why": "حد أعلى للصرف."
+ },
+ {
+  "id": "data-engineering/11/0/9#q2",
+  "lessonKey": "data-engineering/11/0/9",
+  "phaseKey": "data-engineering/11",
+  "kind": "concept",
+  "prompt": "ليه التنبيه قبل الحظر؟",
+  "options": [
+   "عشان تتصرف قبل توقف العمل",
+   "لأنه أرخص",
+   "لأنه أسرع",
+   "لأنه أدق"
+  ],
+  "correctIndex": 0,
+  "why": "التنبيه بيمنع توقف مفاجئ."
+ },
+ {
+  "id": "data-engineering/11/0/9#q3",
+  "lessonKey": "data-engineering/11/0/9",
+  "phaseKey": "data-engineering/11",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "daily 40 | monthly 1200 | cap 100 | over True | days_left 2",
+   "daily 40 | monthly 1200 | cap 100 | over False | days_left 2",
+   "daily 40 | monthly 1200 | cap 100 | over True | days_left 30",
+   "daily 40 | monthly 1200 | cap 100 | over True | days_left 3"
+  ],
+  "correctIndex": 0,
+  "why": "1200 أكبر من 100، و السقف يكفي يومين بمعدل 40."
+ },
+ {
+  "id": "data-engineering/12/0/0#q1",
+  "lessonKey": "data-engineering/12/0/0",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة عقد البيانات؟",
+  "options": [
+   "تحديد التزام واضح بين المنتج و المستهلك",
+   "تقليل حجم البيانات",
+   "تسريع الشبكة",
+   "تشفير الحقول"
+  ],
+  "correctIndex": 0,
+  "why": "العقد بيحدد التوقعات."
+ },
+ {
+  "id": "data-engineering/12/0/0#q2",
+  "lessonKey": "data-engineering/12/0/0",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه أول حاجة تتكسر لو النوع غلط؟",
+  "options": [
+   "المستهلك اللي بيعتمد على النوع",
+   "اسم الجدول",
+   "عدد الأقسام",
+   "النسخ الاحتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "المستهلك بيفشل عند التحويل."
+ },
+ {
+  "id": "data-engineering/12/0/0#q3",
+  "lessonKey": "data-engineering/12/0/0",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "fields 3 | missing 0 | types_ok False",
+   "fields 3 | missing 0 | types_ok True",
+   "fields 3 | missing 1 | types_ok False",
+   "fields 5 | missing 0 | types_ok False"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش حقول ناقصة لكن amt نص مش رقم عشري."
+ },
+ {
   "id": "data-engineering/12/0/1#q1",
   "lessonKey": "data-engineering/12/0/1",
   "phaseKey": "data-engineering/12",
@@ -16198,6 +17323,96 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من التشغيل."
+ },
+ {
+  "id": "data-engineering/12/0/10#q1",
+  "lessonKey": "data-engineering/12/0/10",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه MTTR؟",
+  "options": [
+   "متوسط زمن الإصلاح",
+   "عدد الحوادث",
+   "زمن الكشف",
+   "حجم البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "مقياس سرعة الإصلاح."
+ },
+ {
+  "id": "data-engineering/12/0/10#q2",
+  "lessonKey": "data-engineering/12/0/10",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "ليه زمن الإقرار مهم؟",
+  "options": [
+   "بيبين سرعة الاستجابة الأولية",
+   "لأنه يقيس الحجم",
+   "لأنه يقيس التكلفة",
+   "لأنه يقيس الجودة"
+  ],
+  "correctIndex": 0,
+  "why": "أول رد بيحدد مسار الحادثة."
+ },
+ {
+  "id": "data-engineering/12/0/10#q3",
+  "lessonKey": "data-engineering/12/0/10",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "mtta 15 | mttr 80 | within_sla False",
+   "mtta 15 | mttr 80 | within_sla True",
+   "mtta 25 | mttr 80 | within_sla False",
+   "mtta 15 | mttr 81 | within_sla False"
+  ],
+  "correctIndex": 0,
+  "why": "الإقرار بعد 15 و الإصلاح بعد 80، أطول من 60."
+ },
+ {
+  "id": "data-engineering/12/0/11#q1",
+  "lessonKey": "data-engineering/12/0/11",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه الـ SLA؟",
+  "options": [
+   "التزام متفق عليه بمستوى الخدمة",
+   "خطأ في البيانات",
+   "نوع من الجداول",
+   "مفتاح توزيع"
+  ],
+  "correctIndex": 0,
+  "why": "التزام قابل للقياس."
+ },
+ {
+  "id": "data-engineering/12/0/11#q2",
+  "lessonKey": "data-engineering/12/0/11",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "ليه نحدد فترة القياس؟",
+  "options": [
+   "عشان النسبة تبقى قابلة للمقارنة",
+   "عشان أسرع",
+   "عشان أرخص",
+   "عشان أدق حسابيًا"
+  ],
+  "correctIndex": 0,
+  "why": "بلا فترة النسبة بلا معنى."
+ },
+ {
+  "id": "data-engineering/12/0/11#q3",
+  "lessonKey": "data-engineering/12/0/11",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "runs 200 | failed 3 | availability 98.5 | meets False",
+   "runs 200 | failed 3 | availability 98.5 | meets True",
+   "runs 200 | failed 3 | availability 99.5 | meets True",
+   "runs 200 | failed 3 | availability 98.6 | meets False"
+  ],
+  "correctIndex": 0,
+  "why": "197 من 200 يعني 98.5%، أقل من 99.5%."
  },
  {
   "id": "data-engineering/12/0/2#q1",
@@ -16290,6 +17505,321 @@
   "why": "الناتج الحقيقي من التشغيل."
  },
  {
+  "id": "data-engineering/12/0/4#q1",
+  "lessonKey": "data-engineering/12/0/4",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة مجموعة التوقعات؟",
+  "options": [
+   "فحص جودة متكرر و موثق",
+   "تسريع الاستعلام",
+   "تقليل التخزين",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص المتكرر بيكشف الانحراف."
+ },
+ {
+  "id": "data-engineering/12/0/4#q2",
+  "lessonKey": "data-engineering/12/0/4",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه أفضل توقع؟",
+  "options": [
+   "شرط واضح قابل للقياس",
+   "شرط عام",
+   "شرط بصري",
+   "شرط يدوي"
+  ],
+  "correctIndex": 0,
+  "why": "الوضوح بيخلي النتيجة حاسمة."
+ },
+ {
+  "id": "data-engineering/12/0/4#q3",
+  "lessonKey": "data-engineering/12/0/4",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "checks 3 | failed 1 | suite_ok False",
+   "checks 3 | failed 0 | suite_ok True",
+   "checks 3 | failed 2 | suite_ok False",
+   "checks 5 | failed 1 | suite_ok False"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة صفر بتفشل شرط أكبر من صفر."
+ },
+ {
+  "id": "data-engineering/12/0/5#q1",
+  "lessonKey": "data-engineering/12/0/5",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة اختبار unique؟",
+  "options": [
+   "كشف تكرار المفاتيح",
+   "كشف القيم الفارغة",
+   "قياس الحجم",
+   "تسريع الاستعلام"
+  ],
+  "correctIndex": 0,
+  "why": "التفرد شرط للمفاتيح."
+ },
+ {
+  "id": "data-engineering/12/0/5#q2",
+  "lessonKey": "data-engineering/12/0/5",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إمتى بتتشغل اختبارات dbt؟",
+  "options": [
+   "مع كل بناء للموديل",
+   "مرة واحدة فقط",
+   "كل شهر",
+   "يدويًا فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبار جزء من البناء."
+ },
+ {
+  "id": "data-engineering/12/0/5#q3",
+  "lessonKey": "data-engineering/12/0/5",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "rows 3 | not_null_fail 1 | unique_fail 1 | tests_ok False",
+   "rows 3 | not_null_fail 1 | unique_fail 0 | tests_ok False",
+   "rows 3 | not_null_fail 0 | unique_fail 1 | tests_ok False",
+   "rows 3 | not_null_fail 1 | unique_fail 2 | tests_ok False"
+  ],
+  "correctIndex": 0,
+  "why": "صف فارغ و معرف مكرر، فالاختبارات فاشلة."
+ },
+ {
+  "id": "data-engineering/12/0/6#q1",
+  "lessonKey": "data-engineering/12/0/6",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة خط الأساس؟",
+  "options": [
+   "تمييز الطبيعي من الشاذ",
+   "تسريع الاستعلام",
+   "تقليل الحجم",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المقارنة بتحتاج مرجع."
+ },
+ {
+  "id": "data-engineering/12/0/6#q2",
+  "lessonKey": "data-engineering/12/0/6",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "ليه التنبيه على الانحراف أفضل من رقم ثابت؟",
+  "options": [
+   "بيتكيف مع تغير الطبيعي",
+   "أسرع",
+   "أرخص",
+   "أدق حسابيًا"
+  ],
+  "correctIndex": 0,
+  "why": "الانحراف بيمشي مع السلوك."
+ },
+ {
+  "id": "data-engineering/12/0/6#q3",
+  "lessonKey": "data-engineering/12/0/6",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "avg 100 | spread 4 | dev 7.5 | alert True",
+   "avg 100 | spread 4 | dev 7.5 | alert False",
+   "avg 100 | spread 30 | dev 1.0 | alert False",
+   "avg 100 | spread 4 | dev 7.6 | alert True"
+  ],
+  "correctIndex": 0,
+  "why": "المدى 4 و الانحراف 7.5 أضعاف، فالتنبيه مطلوب."
+ },
+ {
+  "id": "data-engineering/12/0/7#q1",
+  "lessonKey": "data-engineering/12/0/7",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة التتبع؟",
+  "options": [
+   "معرفة أثر التغيير على الموديلات التالية",
+   "تقليل التكلفة",
+   "تسريع الشبكة",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "تحليل الأثر بيحتاج التتبع."
+ },
+ {
+  "id": "data-engineering/12/0/7#q2",
+  "lessonKey": "data-engineering/12/0/7",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتوثق مع الموديل؟",
+  "options": [
+   "الوصف و المصدر و المالك",
+   "حجم الملف",
+   "نوع القرص",
+   "اسم المستخدم"
+  ],
+  "correctIndex": 0,
+  "why": "التوثيق بيمنع الالتباس."
+ },
+ {
+  "id": "data-engineering/12/0/7#q3",
+  "lessonKey": "data-engineering/12/0/7",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "nodes 4 | children_of_stg 1 | roots 1",
+   "nodes 4 | children_of_stg 2 | roots 1",
+   "nodes 4 | children_of_stg 1 | roots 2",
+   "nodes 6 | children_of_stg 1 | roots 1"
+  ],
+  "correctIndex": 0,
+  "why": "stg بيغذي fct بس، و raw هو الجذر الوحيد."
+ },
+ {
+  "id": "data-engineering/12/0/8#q1",
+  "lessonKey": "data-engineering/12/0/8",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز البيانات الشخصية؟",
+  "options": [
+   "إمكانية ربطها بشخص محدد",
+   "حجمها الكبير",
+   "نوعها الرقمي",
+   "موقعها في السحابة"
+  ],
+  "correctIndex": 0,
+  "why": "الربط بالشخص هو المعيار."
+ },
+ {
+  "id": "data-engineering/12/0/8#q2",
+  "lessonKey": "data-engineering/12/0/8",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه فايدة التمويه؟",
+  "options": [
+   "تقليل تعرض البيانات الحساسة",
+   "تسريع الاستعلام",
+   "تقليل التخزين",
+   "تحسين الضغط"
+  ],
+  "correctIndex": 0,
+  "why": "التمويه بيحمي الخصوصية."
+ },
+ {
+  "id": "data-engineering/12/0/8#q3",
+  "lessonKey": "data-engineering/12/0/8",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "cols 4 | pii 2 | public 2 | masked 2",
+   "cols 4 | pii 3 | public 1 | masked 3",
+   "cols 4 | pii 2 | public 2 | masked 4",
+   "cols 4 | pii 2 | public 2 | masked 3"
+  ],
+  "correctIndex": 0,
+  "why": "عمودين شخصيين و عمودين عامين."
+ },
+ {
+  "id": "data-engineering/12/0/9#q1",
+  "lessonKey": "data-engineering/12/0/9",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه هدف سياسة الاحتفاظ؟",
+  "options": [
+   "تقليل المخاطر و التكلفة بحذف ما انتهى",
+   "زيادة المساحة",
+   "تحسين الضغط",
+   "تسريع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الاحتفاظ المحدد بيقلل المخاطر."
+ },
+ {
+  "id": "data-engineering/12/0/9#q2",
+  "lessonKey": "data-engineering/12/0/9",
+  "phaseKey": "data-engineering/12",
+  "kind": "concept",
+  "prompt": "إيه خطر الحذف اليدوي؟",
+  "options": [
+   "أخطاء و عدم انتظام",
+   "بطء الشبكة",
+   "زيادة التكلفة فقط",
+   "نقص الدقة"
+  ],
+  "correctIndex": 0,
+  "why": "الأتمتة بتقلل الخطأ."
+ },
+ {
+  "id": "data-engineering/12/0/9#q3",
+  "lessonKey": "data-engineering/12/0/9",
+  "phaseKey": "data-engineering/12",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "partitions 3 | expired 1 | kept 2 | oldest 2026-11-01",
+   "partitions 3 | expired 2 | kept 1 | oldest 2026-11-01",
+   "partitions 3 | expired 1 | kept 2 | oldest 2026-12-05",
+   "partitions 3 | expired 1 | kept 2 | oldest 2026-11-2"
+  ],
+  "correctIndex": 0,
+  "why": "قسم واحد أقدم من 30 يوم، و الأقدم هو 2026-11-01."
+ },
+ {
+  "id": "data-engineering/2/0/0#q1",
+  "lessonKey": "data-engineering/2/0/0",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "ليه float مش مناسب للمبالغ؟",
+  "options": [
+   "لأنه بيمثل الكسور العشرية بتقريب",
+   "لأنه أبطأ",
+   "لأنه أكبر",
+   "لأنه مش بيدعم الجمع"
+  ],
+  "correctIndex": 0,
+  "why": "0.1+0.2 لا يساوي 0.3 في float."
+ },
+ {
+  "id": "data-engineering/2/0/0#q2",
+  "lessonKey": "data-engineering/2/0/0",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه نتيجة 7//2؟",
+  "options": [
+   "3 لأن القسمة الصحيحة بتحذف الكسر",
+   "3.5",
+   "4",
+   "2"
+  ],
+  "correctIndex": 0,
+  "why": "// بترجع الجزء الصحيح."
+ },
+ {
+  "id": "data-engineering/2/0/0#q3",
+  "lessonKey": "data-engineering/2/0/0",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "float False | decimal True | types int str",
+   "float True | decimal True | types int str",
+   "float False | decimal False | types int str",
+   "float False | decimal True | types float str"
+  ],
+  "correctIndex": 0,
+  "why": "float أخطأ في المقارنة و Decimal صح."
+ },
+ {
   "id": "data-engineering/2/0/1#q1",
   "lessonKey": "data-engineering/2/0/1",
   "phaseKey": "data-engineering/2",
@@ -16333,6 +17863,51 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "data-engineering/2/0/10#q1",
+  "lessonKey": "data-engineering/2/0/10",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "ليه التوقيت لازم يتحدد؟",
+  "options": [
+   "لأن التاريخ بلا توقيت مش لحظة محددة",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه أدق"
+  ],
+  "correctIndex": 0,
+  "why": "بدون توقيت النتيجة تعتمد على بيئة التشغيل."
+ },
+ {
+  "id": "data-engineering/2/0/10#q2",
+  "lessonKey": "data-engineering/2/0/10",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة strftime؟",
+  "options": [
+   "بتنسق التاريخ بصيغة محددة",
+   "بتحسب الفرق",
+   "بتقرا التاريخ",
+   "بتغير التوقيت"
+  ],
+  "correctIndex": 0,
+  "why": "التنسيق الصريح بيمنع اختلاف العرض."
+ },
+ {
+  "id": "data-engineering/2/0/10#q3",
+  "lessonKey": "data-engineering/2/0/10",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "end 2026-01-03 03:00 | hours 51 | tz True",
+   "end 2026-01-03 03:00 | hours 51 | tz False",
+   "end 2026-01-02 03:00 | hours 27 | tz True",
+   "end 2026-01-03 03:00 | hours 48 | tz True"
+  ],
+  "correctIndex": 0,
+  "why": "يومين و تلات ساعات = 51 ساعة، و التوقيت UTC."
  },
  {
   "id": "data-engineering/2/0/11#q1",
@@ -16380,6 +17955,96 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
+  "id": "data-engineering/2/0/12#q1",
+  "lessonKey": "data-engineering/2/0/12",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيفرضه بايثون من التلميحات؟",
+  "options": [
+   "مفيش فرض وقت التشغيل",
+   "فرض كامل",
+   "تحويل تلقائي",
+   "فحص شبكي"
+  ],
+  "correctIndex": 0,
+  "why": "التلميح توثيق و أدوات تحليل بس."
+ },
+ {
+  "id": "data-engineering/2/0/12#q2",
+  "lessonKey": "data-engineering/2/0/12",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة التلميحات في خطوط البيانات؟",
+  "options": [
+   "بتوضح عقد الدالة بين المنتج و المستهلك",
+   "بتسرّع التنفيذ",
+   "بتقلل الحجم",
+   "بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "العقد الواضح بيمنع أخطاء الشكل."
+ },
+ {
+  "id": "data-engineering/2/0/12#q3",
+  "lessonKey": "data-engineering/2/0/12",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "keys 2 | ret int | result 6",
+   "keys 1 | ret int | result 6",
+   "keys 2 | ret int | result 3",
+   "keys 2 | ret List | result 6"
+  ],
+  "correctIndex": 0,
+  "why": "تلميحان (وسيط و ناتج)، و الناتج 6."
+ },
+ {
+  "id": "data-engineering/2/0/13#q1",
+  "lessonKey": "data-engineering/2/0/13",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "ليه تثبيت الإصدارات مهم؟",
+  "options": [
+   "لأنه بيمنع تغير السلوك بين البيئات",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه بيشفر"
+  ],
+  "correctIndex": 0,
+  "why": "الإصدار الحر بيتغير مع الوقت."
+ },
+ {
+  "id": "data-engineering/2/0/13#q2",
+  "lessonKey": "data-engineering/2/0/13",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة البيئة الافتراضية؟",
+  "options": [
+   "بتعزل حزم المشروع عن باقي النظام",
+   "بتسرّع التنفيذ",
+   "بتقلل الحجم",
+   "بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "العزل بيمنع تعارض الإصدارات."
+ },
+ {
+  "id": "data-engineering/2/0/13#q3",
+  "lessonKey": "data-engineering/2/0/13",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "total 4 | pinned 2 | unpinned 1 | first pandas",
+   "total 4 | pinned 2 | unpinned 2 | first pandas",
+   "total 4 | pinned 3 | unpinned 1 | first pandas",
+   "total 4 | pinned 2 | unpinned 1 | first pyarrow"
+  ],
+  "correctIndex": 0,
+  "why": "حزمتين مثبتة، و واحدة بدون أي قيد."
+ },
+ {
   "id": "data-engineering/2/0/2#q1",
   "lessonKey": "data-engineering/2/0/2",
   "phaseKey": "data-engineering/2",
@@ -16423,6 +18088,96 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "data-engineering/2/0/3#q1",
+  "lessonKey": "data-engineering/2/0/3",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة else في الحلقات؟",
+  "options": [
+   "بتنفذ لما الحلقة تخلص من غير break",
+   "بتنفذ دايمًا",
+   "بتوقف الحلقة",
+   "بتكرر الحلقة"
+  ],
+  "correctIndex": 0,
+  "why": "else مرتبطة بغياب break."
+ },
+ {
+  "id": "data-engineering/2/0/3#q2",
+  "lessonKey": "data-engineering/2/0/3",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة enumerate؟",
+  "options": [
+   "بيدي الترتيب و القيمة معًا",
+   "بيسرّع الحلقة",
+   "بيرتب القائمة",
+   "بيحذف عناصر"
+  ],
+  "correctIndex": 0,
+  "why": "بيوفر عدّاد يدوي."
+ },
+ {
+  "id": "data-engineering/2/0/3#q3",
+  "lessonKey": "data-engineering/2/0/3",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "idx 2 val 15 | even_sum 10",
+   "idx 1 val 8 | even_sum 10",
+   "idx 2 val 15 | even_sum 18",
+   "idx 3 val 2 | even_sum 10"
+  ],
+  "correctIndex": 0,
+  "why": "أول قيمة أكبر من 10 هي 15 عند الترتيب 2، و مجموع الزوجي 8+2."
+ },
+ {
+  "id": "data-engineering/2/0/4#q1",
+  "lessonKey": "data-engineering/2/0/4",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "ليه الافتراضي القابل للتغيير خطر؟",
+  "options": [
+   "لأنه بيتشارك بين كل الاستدعاءات",
+   "لأنه أبطأ",
+   "لأنه أكبر",
+   "لأنه مش مدعوم"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة الافتراضية بتتقيم مرة واحدة."
+ },
+ {
+  "id": "data-engineering/2/0/4#q2",
+  "lessonKey": "data-engineering/2/0/4",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيستقبله **opts؟",
+  "options": [
+   "وسائط مسماة كقاموس",
+   "قائمة قيم",
+   "نص واحد",
+   "عدد صحيح"
+  ],
+  "correctIndex": 0,
+  "why": "** بتجمع الوسائط المسماه."
+ },
+ {
+  "id": "data-engineering/2/0/4#q3",
+  "lessonKey": "data-engineering/2/0/4",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "summary (3, 'line', 2, 1) | add 1 1",
+   "summary (3, 'line', 2, 1) | add 1 2",
+   "summary (3, 'row', 2, 1) | add 1 1",
+   "summary (3, 'line', 0, 1) | add 1 1"
+  ],
+  "correctIndex": 0,
+  "why": "تلات صفوف، وحدتين إضافيتين، و خيار واحد؛ و القائمة بتتبني من جديد كل استدعاء."
  },
  {
   "id": "data-engineering/2/0/5#q1",
@@ -16560,6 +18315,96 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
+  "id": "data-engineering/2/0/8#q1",
+  "lessonKey": "data-engineering/2/0/8",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه وظيفة __init__.py؟",
+  "options": [
+   "بتعرّف المجلد كحزمة بايثون",
+   "بتنفذ الكود الرئيسي",
+   "بتحدد الإصدار",
+   "بتستورد كل شيء تلقائيًا"
+  ],
+  "correctIndex": 0,
+  "why": "من غيره المجلد مش حزمة تقليدية."
+ },
+ {
+  "id": "data-engineering/2/0/8#q2",
+  "lessonKey": "data-engineering/2/0/8",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "ليه ترتيب sys.path مهم؟",
+  "options": [
+   "لأن أول تطابق للاسم هو اللي بيتحمّل",
+   "لأنه أسرع",
+   "لأنه بيقلل الحجم",
+   "لأنه بيشفر"
+  ],
+  "correctIndex": 0,
+  "why": "التعارض بين الأسماء بيتحل بالترتيب."
+ },
+ {
+  "id": "data-engineering/2/0/8#q3",
+  "lessonKey": "data-engineering/2/0/8",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "value 7 | file pkg.mod | pkg_path True",
+   "value 7 | file mod | pkg_path True",
+   "value 7 | file pkg.mod | pkg_path False",
+   "value 0 | file pkg.mod | pkg_path True"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة من الموديول، و اسمه الكامل pkg.mod، و الحزمة اتحملت."
+ },
+ {
+  "id": "data-engineering/2/0/9#q1",
+  "lessonKey": "data-engineering/2/0/9",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "ليه دمج المسارات كنصوص خطر؟",
+  "options": [
+   "لأن الفواصل تختلف بين الأنظمة",
+   "لأنه أبطأ",
+   "لأنه بيشفر",
+   "لأنه بيضغط"
+  ],
+  "correctIndex": 0,
+  "why": "pathlib بيتعامل مع الفواصل تلقائيًا."
+ },
+ {
+  "id": "data-engineering/2/0/9#q2",
+  "lessonKey": "data-engineering/2/0/9",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه glob('*.csv')؟",
+  "options": [
+   "كائنات مسار للملفات المطابقة",
+   "أسماء نصية فقط",
+   "عدد الملفات",
+   "محتوى الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "المرشح بيتطبق على الاسم."
+ },
+ {
+  "id": "data-engineering/2/0/9#q3",
+  "lessonKey": "data-engineering/2/0/9",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "csv ['a.csv'] | files 2 | suffix .csv",
+   "csv ['a.csv', 'b.json'] | files 2 | suffix .csv",
+   "csv ['a.csv'] | files 3 | suffix .csv",
+   "csv ['a.csv'] | files 2 | suffix csv"
+  ],
+  "correctIndex": 0,
+  "why": "ملف CSV واحد، و ملفين عاديين، و الامتداد بنقطة."
+ },
+ {
   "id": "data-engineering/3/0/0#q1",
   "lessonKey": "data-engineering/3/0/0",
   "phaseKey": "data-engineering/3",
@@ -16686,7 +18531,7 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
+   "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
    "id | day        | plus_week\n---+------------+---------------------\n 1 | 2026-01-10 | 2026-01-17 10:00:00\n 2 | 2026-01-12 | 2026-01-19 09:00:00",
    "id | day        | plus_week\n---+------------+-----------\n 1 | 2026-01-10 | 2026-01-17\n 2 | 2026-01-12 | 2026-01-19",
    "id | day | plus_week\n---+-----+-----------\n 1 |   7 |        10"
@@ -16828,6 +18673,96 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من التشغيل."
+ },
+ {
+  "id": "data-engineering/3/0/14#q1",
+  "lessonKey": "data-engineering/3/0/14",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بتقوله التكلفة في الخطة؟",
+  "options": [
+   "تقدير المحرك لتكلفة تنفيذ العقدة قبل التنفيذ",
+   "الوقت الفعلي",
+   "عدد المستخدمين",
+   "حجم القرص"
+  ],
+  "correctIndex": 0,
+  "why": "التكلفة تقديرية و مش زمن حقيقي."
+ },
+ {
+  "id": "data-engineering/3/0/14#q2",
+  "lessonKey": "data-engineering/3/0/14",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه دلالة Seq Scan على جدول كبير؟",
+  "options": [
+   "قراءة كل الصفوف و ده مكلف لو محتاج جزء صغير",
+   "إنه أسرع من الفهرس",
+   "إن الجدول فاضي",
+   "إن الفهرس تالف"
+  ],
+  "correctIndex": 0,
+  "why": "المسح الكامل بيقرا كل الصفحات."
+ },
+ {
+  "id": "data-engineering/3/0/14#q3",
+  "lessonKey": "data-engineering/3/0/14",
+  "phaseKey": "data-engineering/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "nodes 4 | top Seq Scan | max_cost 18.5",
+   "nodes 3 | top Seq Scan | max_cost 18.5",
+   "nodes 4 | top Seq Scan on orders | max_cost 18.5",
+   "nodes 4 | top Seq Scan | max_cost 9.0"
+  ],
+  "correctIndex": 0,
+  "why": "أربع أسطر في الخطة، و أعلى تكلفة 18.5."
+ },
+ {
+  "id": "data-engineering/3/0/15#q1",
+  "lessonKey": "data-engineering/3/0/15",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه شرط الاستفادة من الفهرس الغطائي؟",
+  "options": [
+   "إن كل الأعمدة المطلوبة موجودة في الفهرس",
+   "إن الجدول صغير",
+   "إن العمود نصي",
+   "إن الاستعلام بلا شرط"
+  ],
+  "correctIndex": 0,
+  "why": "لو محتاج عمود مش في الفهرس بيرجع للجدول."
+ },
+ {
+  "id": "data-engineering/3/0/15#q2",
+  "lessonKey": "data-engineering/3/0/15",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه تكلفة include في الفهرس؟",
+  "options": [
+   "مساحة أكبر و كتابة أبطأ عند التعديل",
+   "قراءة أبطأ دائمًا",
+   "عدد صفوف أقل",
+   "تشفير أقل"
+  ],
+  "correctIndex": 0,
+  "why": "الأعمدة الإضافية بتكبر حجم الفهرس."
+ },
+ {
+  "id": "data-engineering/3/0/15#q3",
+  "lessonKey": "data-engineering/3/0/15",
+  "phaseKey": "data-engineering/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows | minb | maxb\n-----+------+-----\n20   | 15   | 585\n\nidx\n---\n1",
+   "rows | minb | maxb\n-----+------+-----\n20   | 3    | 597\n\nidx\n---\n1",
+   "rows | minb | maxb\n-----+------+-----\n10   | 15   | 585\n\nidx\n---\n1",
+   "rows | minb | maxb\n-----+------+-----\n20   | 15   | 585"
+  ],
+  "correctIndex": 0,
+  "why": "20 صفًا، و b من 15 لـ 585، و الفهرس موجود."
  },
  {
   "id": "data-engineering/3/0/2#q1",
@@ -17190,6 +19125,591 @@
   "why": "الناتج الحقيقي من التشغيل."
  },
  {
+  "id": "data-engineering/4/0/0#q1",
+  "lessonKey": "data-engineering/4/0/0",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه هدف التطبيع؟",
+  "options": [
+   "تقليل التكرار و منع تعارض التحديث",
+   "زيادة عدد الجداول فقط",
+   "تسريع كل الاستعلامات",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "المصدر الواحد للحقيقة يمنع التعارض."
+ },
+ {
+  "id": "data-engineering/4/0/0#q2",
+  "lessonKey": "data-engineering/4/0/0",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه خطر البيانات غير المطبعة؟",
+  "options": [
+   "نفس القيمة تتكرر و تتحدث في مكان دون آخر",
+   "زيادة الأمان",
+   "نقص المساحة",
+   "تحسن الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "التكرار بيفتح باب التعارض."
+ },
+ {
+  "id": "data-engineering/4/0/0#q3",
+  "lessonKey": "data-engineering/4/0/0",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 3 | customers 2 | dup_city_rows 1",
+   "rows 3 | customers 3 | dup_city_rows 0",
+   "rows 3 | customers 2 | dup_city_rows 2",
+   "rows 2 | customers 2 | dup_city_rows 0"
+  ],
+  "correctIndex": 0,
+  "why": "تلات صفوف و عميلين، فالتكرار صف واحد."
+ },
+ {
+  "id": "data-engineering/4/0/1#q1",
+  "lessonKey": "data-engineering/4/0/1",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "ليه القيد في قاعدة البيانات أقوى؟",
+  "options": [
+   "لأنه بيمنع أي مسار إدخال حتى لو الكود أخطأ",
+   "لأنه أسرع",
+   "لأنه أصغر",
+   "لأنه بيشفر"
+  ],
+  "correctIndex": 0,
+  "why": "الحماية على مستوى البيانات نفسه."
+ },
+ {
+  "id": "data-engineering/4/0/1#q2",
+  "lessonKey": "data-engineering/4/0/1",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنعه check (qty > 0)؟",
+  "options": [
+   "إدخال كمية صفر أو سالبة",
+   "تكرار الكود",
+   "حذف الصف",
+   "تعديل النوع"
+  ],
+  "correctIndex": 0,
+  "why": "القيد بيرفض القيم غير الصحيحة."
+ },
+ {
+  "id": "data-engineering/4/0/1#q3",
+  "lessonKey": "data-engineering/4/0/1",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "checks\n------\n3",
+   "checks\n--------\n 2",
+   "checks\n--------\n 1",
+   "checks\n--------\n 0"
+  ],
+  "correctIndex": 0,
+  "why": "تلات قيود: أساسي، فريد، و تحقق."
+ },
+ {
+  "id": "data-engineering/4/0/10#q1",
+  "lessonKey": "data-engineering/4/0/10",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه أقوى سبب لاختيار SQL؟",
+  "options": [
+   "حاجة المشروع لعلاقات و تقارير و اتساق قوي",
+   "سرعة الكتابة",
+   "مرونة المخطط",
+   "حجم البيانات فقط"
+  ],
+  "correctIndex": 0,
+  "why": "العلاقات و الاتساق بيحتاجوا محرك علائقي."
+ },
+ {
+  "id": "data-engineering/4/0/10#q2",
+  "lessonKey": "data-engineering/4/0/10",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي NoSQL مناسب؟",
+  "options": [
+   "مستندات مرنة و وصول بمفتاح واحد",
+   "تقارير معقدة",
+   "علاقات كثيرة",
+   "معاملات متعددة الجداول"
+  ],
+  "correctIndex": 0,
+  "why": "المرونة و الوصول البسيط هما الحالة."
+ },
+ {
+  "id": "data-engineering/4/0/10#q3",
+  "lessonKey": "data-engineering/4/0/10",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "sql_score 3 | doc_score 0 | choice sql",
+   "sql_score 2 | doc_score 1 | choice sql",
+   "sql_score 3 | doc_score 1 | choice sql",
+   "sql_score 3 | doc_score 0 | choice document"
+  ],
+  "correctIndex": 0,
+  "why": "المتطلبات كلها في صالح SQL."
+ },
+ {
+  "id": "data-engineering/4/0/11#q1",
+  "lessonKey": "data-engineering/4/0/11",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "ليه القيمة الافتراضية مهمة عند إضافة عمود؟",
+  "options": [
+   "لأنها بتمنع NULL في الصفوف الموجودة",
+   "لأنها أسرع",
+   "لأنها أصغر",
+   "لأنها بتشفر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفوف القديمة بتاخد القيمة الجديدة."
+ },
+ {
+  "id": "data-engineering/4/0/11#q2",
+  "lessonKey": "data-engineering/4/0/11",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتراعى في التغيير؟",
+  "options": [
+   "التوافق مع الكود القديم و القيود الحالية",
+   "سرعة الشبكة",
+   "عدد المستخدمين",
+   "اسم القاعدة"
+  ],
+  "correctIndex": 0,
+  "why": "التغيير لازم ما يكسرش المستهلكين."
+ },
+ {
+  "id": "data-engineering/4/0/11#q3",
+  "lessonKey": "data-engineering/4/0/11",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "cols\n----\n3",
+   "cols\n------\n    2",
+   "cols\n------\n    4",
+   "cols\n------\n    1"
+  ],
+  "correctIndex": 0,
+  "why": "الجدول بقى فيه 3 أعمدة بعد الإضافة."
+ },
+ {
+  "id": "data-engineering/4/0/2#q1",
+  "lessonKey": "data-engineering/4/0/2",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه معنى الذرية في ACID؟",
+  "options": [
+   "المعاملة تنجح كاملة أو تُلغى كاملة",
+   "البيانات متاحة دايمًا",
+   "القراءة سريعة",
+   "التخزين مضغوط"
+  ],
+  "correctIndex": 0,
+  "why": "لا يوجد تنفيذ جزئي."
+ },
+ {
+  "id": "data-engineering/4/0/2#q2",
+  "lessonKey": "data-engineering/4/0/2",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه فايدة التراجع في التحميل؟",
+  "options": [
+   "بيمنع بقاء صفوف نصف محمّلة عند الخطأ",
+   "بيسرّع الإدخال",
+   "بيقلل الحجم",
+   "بيشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الحالة بترجع لنقطة متسقة."
+ },
+ {
+  "id": "data-engineering/4/0/2#q3",
+  "lessonKey": "data-engineering/4/0/2",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "after_rollback\n--------------\n0",
+   "after_rollback\n--------------\n             2",
+   "after_rollback\n--------------\n             1",
+   "(0 rows)"
+  ],
+  "correctIndex": 0,
+  "why": "التراجع شال الصفوف، فالعدد صفر."
+ },
+ {
+  "id": "data-engineering/4/0/3#q1",
+  "lessonKey": "data-engineering/4/0/3",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه القراءة الوهمية؟",
+  "options": [
+   "ظهور صفوف جديدة في نفس الاستعلام داخل معاملة",
+   "قراءة قيمة غير مسجلة",
+   "قفل الجدول",
+   "خطأ في النوع"
+  ],
+  "correctIndex": 0,
+  "why": "الصفوف بتتغير بين قراءتين."
+ },
+ {
+  "id": "data-engineering/4/0/3#q2",
+  "lessonKey": "data-engineering/4/0/3",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه تكلفة العزل الأعلى؟",
+  "options": [
+   "تنازع أكبر و أداء أقل",
+   "مساحة أقل",
+   "تشفير أقل",
+   "نسخ أقل"
+  ],
+  "correctIndex": 0,
+  "why": "القفل الأكثر بيقلل التزامن."
+ },
+ {
+  "id": "data-engineering/4/0/3#q3",
+  "lessonKey": "data-engineering/4/0/3",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "levels 3 | no_phantom 1 | first serializable",
+   "levels 3 | no_phantom 2 | first read_committed",
+   "levels 3 | no_phantom 0 | first none",
+   "levels 2 | no_phantom 1 | first serializable"
+  ],
+  "correctIndex": 0,
+  "why": "مستوى واحد بس بيمنع القراءة الوهمية."
+ },
+ {
+  "id": "data-engineering/4/0/4#q1",
+  "lessonKey": "data-engineering/4/0/4",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه ميزة المرونة في المستندات؟",
+  "options": [
+   "مستندات بنفس المجموعة بحقول مختلفة",
+   "سرعة أعلى دائمًا",
+   "تشفير أقوى",
+   "نسخ احتياطي أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "المخطط مش مفروض على كل مستند."
+ },
+ {
+  "id": "data-engineering/4/0/4#q2",
+  "lessonKey": "data-engineering/4/0/4",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بتحتاجه القواعد المستندية بدل قيود الجدول؟",
+  "options": [
+   "تحقق على مستوى التطبيق",
+   "فهارس أقل",
+   "صفوف أكثر",
+   "تشفير أقوى"
+  ],
+  "correctIndex": 0,
+  "why": "المسؤولية بتنتقل للتطبيق."
+ },
+ {
+  "id": "data-engineering/4/0/4#q3",
+  "lessonKey": "data-engineering/4/0/4",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "docs 2 | found 2 | has_note True | keys 3",
+   "docs 2 | found 1 | has_note True | keys 3",
+   "docs 2 | found 2 | has_note False | keys 3",
+   "docs 2 | found 2 | has_note True | keys 2"
+  ],
+  "correctIndex": 0,
+  "why": "المستند التاني فيه 3 حقول و فيه note."
+ },
+ {
+  "id": "data-engineering/4/0/5#q1",
+  "lessonKey": "data-engineering/4/0/5",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه وحدة التخزين في القاعدة المستندية؟",
+  "options": [
+   "المستند",
+   "العمود",
+   "الصفحة",
+   "الفهرس"
+  ],
+  "correctIndex": 0,
+  "why": "المستند هو الوحدة الأساسية."
+ },
+ {
+  "id": "data-engineering/4/0/5#q2",
+  "lessonKey": "data-engineering/4/0/5",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق عبر المجموعات؟",
+  "options": [
+   "تفرد المفاتيح لو محتاج معرف موحد",
+   "عدد الحقول",
+   "حجم المستند",
+   "اسم الحقل"
+  ],
+  "correctIndex": 0,
+  "why": "المرونة بتلغي التفرد التلقائي بين المجموعات."
+ },
+ {
+  "id": "data-engineering/4/0/5#q3",
+  "lessonKey": "data-engineering/4/0/5",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "collections 2 | docs 3 | ids 2",
+   "collections 2 | docs 2 | ids 3",
+   "collections 1 | docs 3 | ids 3",
+   "collections 3 | docs 3 | ids 3"
+  ],
+  "correctIndex": 0,
+  "why": "مجموعتين، تلات مستندات، و تلات معرفات."
+ },
+ {
+  "id": "data-engineering/4/0/6#q1",
+  "lessonKey": "data-engineering/4/0/6",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إمتى يكون التضمين أفضل؟",
+  "options": [
+   "لما البيانات بتتقرا مع بعض و بتتحدث نادرًا",
+   "لما البيانات كبيرة و متغيرة",
+   "لما محتاج علاقات كثيرة",
+   "لما محتاج تطبيع كامل"
+  ],
+  "correctIndex": 0,
+  "why": "القراءة مع بعض بتوفر استعلامات."
+ },
+ {
+  "id": "data-engineering/4/0/6#q2",
+  "lessonKey": "data-engineering/4/0/6",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه ميزة المرجع؟",
+  "options": [
+   "مصدر واحد للحقيقة عند التحديث",
+   "قراءة أسرع",
+   "حجم أكبر",
+   "تشفير أقوى"
+  ],
+  "correctIndex": 0,
+  "why": "تحديث واحد يكفي."
+ },
+ {
+  "id": "data-engineering/4/0/6#q3",
+  "lessonKey": "data-engineering/4/0/6",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "dup_copies 1 | ref_rows 2 | custs 1",
+   "dup_copies 0 | ref_rows 2 | custs 1",
+   "dup_copies 2 | ref_rows 2 | custs 1",
+   "dup_copies 1 | ref_rows 1 | custs 1"
+  ],
+  "correctIndex": 0,
+  "why": "نسخة مكررة واحدة في التضمين، و عميل واحد في المرجع."
+ },
+ {
+  "id": "data-engineering/4/0/7#q1",
+  "lessonKey": "data-engineering/4/0/7",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه ميزة SQLite؟",
+  "options": [
+   "قاعدة كاملة في ملف بدون سيرفر",
+   "تزامن كتابة عالي",
+   "تخزين موزع",
+   "نسخ متماثل مدمج"
+  ],
+  "correctIndex": 0,
+  "why": "البساطة هي الميزة الأساسية."
+ },
+ {
+  "id": "data-engineering/4/0/7#q2",
+  "lessonKey": "data-engineering/4/0/7",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه حد SQLite؟",
+  "options": [
+   "كاتب واحد في المرة",
+   "مفيش SQL",
+   "مفيش فهارس",
+   "مفيش معاملات"
+  ],
+  "correctIndex": 0,
+  "why": "الكتابة المتزامنة محدودة."
+ },
+ {
+  "id": "data-engineering/4/0/7#q3",
+  "lessonKey": "data-engineering/4/0/7",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 2 | file_ok True | single_file True",
+   "rows 2 | file_ok False | single_file True",
+   "rows 3 | file_ok True | single_file True",
+   "rows 2 | file_ok True | single_file False"
+  ],
+  "correctIndex": 0,
+  "why": "صفين و ملف واحد غير فاضي."
+ },
+ {
+  "id": "data-engineering/4/0/8#q1",
+  "lessonKey": "data-engineering/4/0/8",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز قاعدة السيرفر؟",
+  "options": [
+   "خدمة على الشبكة بعدة اتصالات متزامنة",
+   "ملف واحد",
+   "بدون SQL",
+   "بدون فهارس"
+  ],
+  "correctIndex": 0,
+  "why": "التزامن و المشاركة هما الفرق الأساسي."
+ },
+ {
+  "id": "data-engineering/4/0/8#q2",
+  "lessonKey": "data-engineering/4/0/8",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إمتى تكفي قاعدة ملف؟",
+  "options": [
+   "تطبيق محلي أو تحليل بكاتب واحد",
+   "خدمة ويب كبيرة",
+   "تخزين موزع",
+   "نسخ متعدد الكتاب"
+  ],
+  "correctIndex": 0,
+  "why": "البساطة تكفي لحدود معينة."
+ },
+ {
+  "id": "data-engineering/4/0/8#q3",
+  "lessonKey": "data-engineering/4/0/8",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "differing 2 | network False | writers 1",
+   "differing 1 | network False | writers 1",
+   "differing 2 | network True | writers 1",
+   "differing 2 | network False | writers 32"
+  ],
+  "correctIndex": 0,
+  "why": "الخصيصتين مختلفتين، و قاعدة الملف بلا شبكة بكاتب واحد."
+ },
+ {
+  "id": "data-engineering/4/0/9#q1",
+  "lessonKey": "data-engineering/4/0/9",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "فين بيتسجل الفهرس؟",
+  "options": [
+   "في sqlite_master كنوع index",
+   "في ملف خارجي",
+   "في جدول المستخدم",
+   "في الذاكرة فقط"
+  ],
+  "correctIndex": 0,
+  "why": "المخطط بيحفظ تعريف الفهرس."
+ },
+ {
+  "id": "data-engineering/4/0/9#q2",
+  "lessonKey": "data-engineering/4/0/9",
+  "phaseKey": "data-engineering/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتغير بعد إضافة الفهرس؟",
+  "options": [
+   "مسار تنفيذ الاستعلام المفلتر",
+   "عدد الصفوف",
+   "نوع العمود",
+   "اسم الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "الخطة بتستخدم الفهرس بدل المسح."
+ },
+ {
+  "id": "data-engineering/4/0/9#q3",
+  "lessonKey": "data-engineering/4/0/9",
+  "phaseKey": "data-engineering/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "indexes 1 | name t_a_idx | uses True",
+   "indexes 2 | name t_a_idx | plan_rows 1",
+   "indexes 1 | name t_a_idx | plan_rows 0",
+   "indexes 1 | name t_a | plan_rows 1"
+  ],
+  "correctIndex": 0,
+  "why": "فهرس واحد باسم t_a_idx و سطر خطة واحد."
+ },
+ {
+  "id": "data-engineering/5/0/0#q1",
+  "lessonKey": "data-engineering/5/0/0",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه شكل الاستعلام في OLAP؟",
+  "options": [
+   "تجميع على أعمدة قليلة من صفوف كثيرة",
+   "تحديث صف واحد بسرعة",
+   "إدخال معاملة صغيرة",
+   "حذف صف بالمفتاح"
+  ],
+  "correctIndex": 0,
+  "why": "التحليلات بتقرا أعمدة و تجمعها."
+ },
+ {
+  "id": "data-engineering/5/0/0#q2",
+  "lessonKey": "data-engineering/5/0/0",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "ليه التخزين العمودي أسرع في التحليل؟",
+  "options": [
+   "بيقرا الأعمدة المطلوبة بس",
+   "بيكتب أسرع",
+   "بيشفر البيانات",
+   "بيقلل عدد الصفوف"
+  ],
+  "correctIndex": 0,
+  "why": "أقل بيانات مقروءة يعني وقت أقل."
+ },
+ {
+  "id": "data-engineering/5/0/0#q3",
+  "lessonKey": "data-engineering/5/0/0",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "oltp_rows 2 | olap_cols 2 | total 7",
+   "oltp_rows 2 | olap_cols 2 | total 5",
+   "oltp_rows 2 | olap_cols 1 | total 7",
+   "oltp_rows 4 | olap_cols 2 | total 7"
+  ],
+  "correctIndex": 0,
+  "why": "صفين في OLTP، عمودين في OLAP، و مجموع 7."
+ },
+ {
   "id": "data-engineering/5/0/1#q1",
   "lessonKey": "data-engineering/5/0/1",
   "phaseKey": "data-engineering/5",
@@ -17233,6 +19753,276 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من التشغيل."
+ },
+ {
+  "id": "data-engineering/5/0/10#q1",
+  "lessonKey": "data-engineering/5/0/10",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه الفرق الأساسي؟",
+  "options": [
+   "البحيرة مخطط وقت القراءة و المستودع وقت الكتابة",
+   "البحيرة أسرع دايمًا",
+   "المستودع بيخزن ملفات فقط",
+   "لا فرق"
+  ],
+  "correctIndex": 0,
+  "why": "توقيت تطبيق المخطط هو الفرق."
+ },
+ {
+  "id": "data-engineering/5/0/10#q2",
+  "lessonKey": "data-engineering/5/0/10",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه خطر البحيرة بدون حوكمة؟",
+  "options": [
+   "مستنقع بيانات بلا جودة",
+   "زيادة التكلفة فقط",
+   "بطء الشبكة",
+   "نقص المساحة"
+  ],
+  "correctIndex": 0,
+  "why": "بدون حوكمة تتحول لمستنقع."
+ },
+ {
+  "id": "data-engineering/5/0/10#q3",
+  "lessonKey": "data-engineering/5/0/10",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "traits 3 | same 0 | lake_sql False | wh_schema True",
+   "traits 3 | same 1 | lake_sql False | wh_schema True",
+   "traits 3 | same 0 | lake_sql True | wh_schema True",
+   "traits 5 | same 0 | lake_sql False | wh_schema True"
+  ],
+  "correctIndex": 0,
+  "why": "مفيش خاصية متشابهة بين الاثنين."
+ },
+ {
+  "id": "data-engineering/5/0/11#q1",
+  "lessonKey": "data-engineering/5/0/11",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله ref()؟",
+  "options": [
+   "بيربط موديل بموديل و يحدد الترتيب",
+   "بيحذف الجداول",
+   "بينشئ اتصال قاعدة",
+   "بيضغط الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الربط بيحدد الاعتمادية و الترتيب."
+ },
+ {
+  "id": "data-engineering/5/0/11#q2",
+  "lessonKey": "data-engineering/5/0/11",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "ليه الترتيب الطوبولوجي مهم؟",
+  "options": [
+   "عشان مفيش موديل يتشغل قبل مصدره",
+   "عشان الأسماء مرتبة",
+   "عشان الملفات أصغر",
+   "عشان التكلفة أقل"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماديات بتحدد الترتيب الصحيح."
+ },
+ {
+  "id": "data-engineering/5/0/11#q3",
+  "lessonKey": "data-engineering/5/0/11",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "models 5 | first stg_orders | last orders_report | resolved True",
+   "models 5 | first fct_orders | last orders_report | resolved True",
+   "models 5 | first stg_orders | last orders_report | resolved False",
+   "models 6 | first stg_orders | last orders_report | resolved True"
+  ],
+  "correctIndex": 0,
+  "why": "البداية من موديلات staging و النهاية تقرير، و الخمسة كلهم اترتبوا."
+ },
+ {
+  "id": "data-engineering/5/0/12#q1",
+  "lessonKey": "data-engineering/5/0/12",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه وظيفة طبقة staging؟",
+  "options": [
+   "تنظيف و توحيد المصدر قبل الحساب",
+   "تجميع نهائي للمستهلك",
+   "تخزين المؤشرات",
+   "إدارة الصلاحيات"
+  ],
+  "correctIndex": 0,
+  "why": "staging قريبة من المصدر و بسيطة."
+ },
+ {
+  "id": "data-engineering/5/0/12#q2",
+  "lessonKey": "data-engineering/5/0/12",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "ليه تخطي الطبقات مشكلة؟",
+  "options": [
+   "بيخلق منطق مكرر و اعتماديات مخفية",
+   "بيبطأ الشبكة",
+   "بيزود المساحة فقط",
+   "مش مشكلة"
+  ],
+  "correctIndex": 0,
+  "why": "المنطق بيتكرر و يتعارض."
+ },
+ {
+  "id": "data-engineering/5/0/12#q3",
+  "lessonKey": "data-engineering/5/0/12",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "layers 3 | models 6 | mart_from_staging 1 | refs 4",
+   "layers 3 | models 6 | mart_from_staging 0 | refs 4",
+   "layers 3 | models 5 | mart_from_staging 1 | refs 4",
+   "layers 3 | models 6 | mart_from_staging 1 | refs 5"
+  ],
+  "correctIndex": 0,
+  "why": "تلات طبقات، ست موديلات، و mart واحد بياخد من staging."
+ },
+ {
+  "id": "data-engineering/5/0/13#q1",
+  "lessonKey": "data-engineering/5/0/13",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إمتى الـ view تبقى كافية؟",
+  "options": [
+   "لما البيانات صغيرة و الاستعلام نادر",
+   "لما التشغيلات كتيرة",
+   "لما البيانات ضخمة",
+   "لما محتاج تاريخ كامل"
+  ],
+  "correctIndex": 0,
+  "why": "إعادة الحساب أرخص من التخزين في الحالة دي."
+ },
+ {
+  "id": "data-engineering/5/0/13#q2",
+  "lessonKey": "data-engineering/5/0/13",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه شرط الموديل incremental؟",
+  "options": [
+   "وجود عمود وقت أو مفتاح يحدد الجديد",
+   "مفيش شروط",
+   "حجم صغير",
+   "جدول واحد"
+  ],
+  "correctIndex": 0,
+  "why": "لازم معيار يحدد الصفوف الجديدة."
+ },
+ {
+  "id": "data-engineering/5/0/13#q3",
+  "lessonKey": "data-engineering/5/0/13",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "view 30 | table 16 | incr 13 | best incremental",
+   "view 30 | table 16 | incr 13 | best table",
+   "view 30 | table 26 | incr 13 | best incremental",
+   "view 30 | table 16 | incr 14 | best incremental"
+  ],
+  "correctIndex": 0,
+  "why": "13 أرخص من 16 و 30، فالأفضل incremental."
+ },
+ {
+  "id": "data-engineering/5/0/2#q1",
+  "lessonKey": "data-engineering/5/0/2",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتخزن في جدول الحقائق؟",
+  "options": [
+   "الأحداث و المقاييس و مفاتيح الأبعاد",
+   "الأسماء و العناوين",
+   "إعدادات النظام",
+   "صلاحيات المستخدمين"
+  ],
+  "correctIndex": 0,
+  "why": "الحقائق هي الأحداث القابلة للقياس."
+ },
+ {
+  "id": "data-engineering/5/0/2#q2",
+  "lessonKey": "data-engineering/5/0/2",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "ليه الأبعاد منفصلة؟",
+  "options": [
+   "لتقليل التكرار و توحيد الوصف",
+   "لأنها أكبر",
+   "لأنها أسرع كتابة",
+   "لأنها مش محتاجة مفاتيح"
+  ],
+  "correctIndex": 0,
+  "why": "الوصف بيتخزن مرة واحدة."
+ },
+ {
+  "id": "data-engineering/5/0/2#q3",
+  "lessonKey": "data-engineering/5/0/2",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "facts 3 | dim_keys 4 | top cairo | revenue 65",
+   "facts 3 | dim_keys 4 | top cairo | revenue 15",
+   "facts 3 | dim_keys 2 | top cairo | revenue 65",
+   "facts 3 | dim_keys 4 | top cairo | revenue 66"
+  ],
+  "correctIndex": 0,
+  "why": "تلات حقائق، أربع قيم أبعاد، و إجمالي 65."
+ },
+ {
+  "id": "data-engineering/5/0/3#q1",
+  "lessonKey": "data-engineering/5/0/3",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه الاعتماد الجزئي؟",
+  "options": [
+   "عمود بيعتمد على جزء من المفتاح المركب",
+   "عمود بيعتمد على المفتاح كله",
+   "عمود بدون قيد",
+   "مفتاح أجنبي"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماد على جزء فقط هو المخالفة."
+ },
+ {
+  "id": "data-engineering/5/0/3#q2",
+  "lessonKey": "data-engineering/5/0/3",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه حل مخالفة 2NF؟",
+  "options": [
+   "تقسيم الجدول لكيان منفصل للمنتج",
+   "إضافة عمود",
+   "حذف المفتاح",
+   "تغيير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "الكيان اللي بيعتمد على جزء بيتفصل."
+ },
+ {
+  "id": "data-engineering/5/0/3#q3",
+  "lessonKey": "data-engineering/5/0/3",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 3 | pk_cols 2 | partial_cols 1 | violations 0",
+   "rows 3 | pk_cols 2 | partial_cols 1 | violations 1",
+   "rows 3 | pk_cols 1 | partial_cols 1 | violations 0",
+   "rows 5 | pk_cols 2 | partial_cols 1 | violations 0"
+  ],
+  "correctIndex": 0,
+  "why": "كل منتج له اسم واحد، فمفيش مخالفة في البيانات دي."
  },
  {
   "id": "data-engineering/5/0/4#q1",
@@ -17415,6 +20205,141 @@
   "why": "الناتج الحقيقي من التشغيل."
  },
  {
+  "id": "data-engineering/5/0/8#q1",
+  "lessonKey": "data-engineering/5/0/8",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "ليه BigQuery بيحسب التكلفة بحجم الأعمدة؟",
+  "options": [
+   "لأنه بيقرا الأعمدة المطلوبة بس",
+   "لأنه بيخزن صفوف",
+   "لأنه بيشفر البيانات",
+   "لأنه بيعيد الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "التكلفة تتبع البيانات المقروءة."
+ },
+ {
+  "id": "data-engineering/5/0/8#q2",
+  "lessonKey": "data-engineering/5/0/8",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إمتى التخزين العمودي يبقى أقل فايدة؟",
+  "options": [
+   "لما الاستعلام محتاج كل الأعمدة",
+   "لما الاستعلام بيجمع عمود واحد",
+   "لما الصفوف كتيرة",
+   "لما الأعمدة كتيرة"
+  ],
+  "correctIndex": 0,
+  "why": "قراءة كل الأعمدة بتلغي الميزة."
+ },
+ {
+  "id": "data-engineering/5/0/8#q3",
+  "lessonKey": "data-engineering/5/0/8",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 100 | row_scan 5290 | col_scan 100 | ratio 52.9",
+   "rows 100 | row_scan 5200 | col_scan 100 | ratio 52.0",
+   "rows 100 | row_scan 5290 | col_scan 300 | ratio 17.6",
+   "rows 100 | row_scan 5290 | col_scan 100 | ratio 52.10"
+  ],
+  "correctIndex": 0,
+  "why": "قراءة الصف الكامل 5290 حرف مقابل 100 للعمود، نسبة 52.9."
+ },
+ {
+  "id": "data-engineering/5/0/9#q1",
+  "lessonKey": "data-engineering/5/0/9",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه نتيجة مفتاح توزيع سيئ؟",
+  "options": [
+   "عقدة تشتغل أكثر من غيرها",
+   "زيادة المساحة فقط",
+   "بطء الكتابة فقط",
+   "لا شيء"
+  ],
+  "correctIndex": 0,
+  "why": "الانحراف بيخلي عقدة عنق زجاجة."
+ },
+ {
+  "id": "data-engineering/5/0/9#q2",
+  "lessonKey": "data-engineering/5/0/9",
+  "phaseKey": "data-engineering/5",
+  "kind": "concept",
+  "prompt": "إيه وظيفة مفتاح الفرز؟",
+  "options": [
+   "تقليل البيانات المقروءة بالمدى",
+   "توزيع الصفوف",
+   "ضغط الجدول",
+   "تعريف المفتاح الأساسي"
+  ],
+  "correctIndex": 0,
+  "why": "الفرز بيساعد على تخطي البلوكات."
+ },
+ {
+  "id": "data-engineering/5/0/9#q3",
+  "lessonKey": "data-engineering/5/0/9",
+  "phaseKey": "data-engineering/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 4 | buckets 3 | largest 2 | skewed True",
+   "rows 4 | buckets 3 | largest 2 | skewed False",
+   "rows 4 | buckets 4 | largest 1 | skewed False",
+   "rows 4 | buckets 3 | largest 3 | skewed True"
+  ],
+  "correctIndex": 0,
+  "why": "تلات دلاء، أكبرها صفين مقابل متوسط 1.33."
+ },
+ {
+  "id": "data-engineering/6/0/0#q1",
+  "lessonKey": "data-engineering/6/0/0",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه الفرق الأساسي بين ETL و ELT؟",
+  "options": [
+   "مكان التحويل: قبل التحميل أو بعده",
+   "عدد الأدوات",
+   "حجم البيانات",
+   "لغة الاستعلام"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب هو الفرق."
+ },
+ {
+  "id": "data-engineering/6/0/0#q2",
+  "lessonKey": "data-engineering/6/0/0",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه ميزة ELT؟",
+  "options": [
+   "الاحتفاظ بالبيانات الخام لإعادة التحويل",
+   "تقليل التخزين",
+   "إلغاء الحاجة للاختبار",
+   "الاستغناء عن الجداول"
+  ],
+  "correctIndex": 0,
+  "why": "الخام متاح لإعادة المعالجة."
+ },
+ {
+  "id": "data-engineering/6/0/0#q3",
+  "lessonKey": "data-engineering/6/0/0",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "raw 3 | etl_loaded 2 | elt_loaded 3 | rejected 1",
+   "raw 3 | etl_loaded 3 | elt_loaded 3 | rejected 0",
+   "raw 3 | etl_loaded 2 | elt_loaded 2 | rejected 1",
+   "raw 3 | etl_loaded 2 | elt_loaded 3 | rejected 2"
+  ],
+  "correctIndex": 0,
+  "why": "صف واحد قيمته مش رقم فاترفض في ETL."
+ },
+ {
   "id": "data-engineering/6/0/1#q1",
   "lessonKey": "data-engineering/6/0/1",
   "phaseKey": "data-engineering/6",
@@ -17460,6 +20385,186 @@
   "why": "الناتج الحقيقي من التشغيل."
  },
  {
+  "id": "data-engineering/6/0/10#q1",
+  "lessonKey": "data-engineering/6/0/10",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة الدفعات؟",
+  "options": [
+   "حمل أقل و إعادة تشغيل أسهل لجزء صغير",
+   "تشفير أقوى",
+   "مساحة أقل",
+   "حذف الفهارس"
+  ],
+  "correctIndex": 0,
+  "why": "التقسيم بيقلل المخاطرة."
+ },
+ {
+  "id": "data-engineering/6/0/10#q2",
+  "lessonKey": "data-engineering/6/0/10",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحقق لكل دفعة؟",
+  "options": [
+   "إن المدى متغطي بدون تداخل أو فراغ",
+   "إن الحجم ثابت",
+   "إن العدد زوجي",
+   "إن الاسم قصير"
+  ],
+  "correctIndex": 0,
+  "why": "التغطية الكاملة هي الشرط."
+ },
+ {
+  "id": "data-engineering/6/0/10#q3",
+  "lessonKey": "data-engineering/6/0/10",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "windows 3 | first (1, 10) | last (21, 25)",
+   "windows 2 | first (1, 10) | last (11, 25)",
+   "windows 3 | first (1, 10) | last (21, 30)",
+   "windows 3 | first (1, 10) | last (21, 26)"
+  ],
+  "correctIndex": 0,
+  "why": "تلات دفعات، الأخيرة 21 لـ 25."
+ },
+ {
+  "id": "data-engineering/6/0/11#q1",
+  "lessonKey": "data-engineering/6/0/11",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله read_csv بالقيمة الفاضية؟",
+  "options": [
+   "بيعتبرها قيمة مفقودة",
+   "بيرفض الملف",
+   "بيحذف العمود",
+   "بيحولها لصفر"
+  ],
+  "correctIndex": 0,
+  "why": "الافتراضي إنها NaN."
+ },
+ {
+  "id": "data-engineering/6/0/11#q2",
+  "lessonKey": "data-engineering/6/0/11",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "ليه fillna قبل التجميع؟",
+  "options": [
+   "عشان القيمة المفقودة ماتلغيش المجموع",
+   "عشان تسرع القراءة",
+   "عشان تحذف العمود",
+   "عشان ترتب الصفوف"
+  ],
+  "correctIndex": 0,
+  "why": "الجمع مع NaN بيرجع NaN."
+ },
+ {
+  "id": "data-engineering/6/0/11#q3",
+  "lessonKey": "data-engineering/6/0/11",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 3 | cols 2 | amt_sum 30 | nulls 1",
+   "rows 3 | cols 2 | amt_sum 20 | nulls 1",
+   "rows 4 | cols 2 | amt_sum 30 | nulls 1",
+   "rows 3 | cols 2 | amt_sum 30 | nulls 2"
+  ],
+  "correctIndex": 0,
+  "why": "تلات صفوف، مجموع 30، و قيمة واحدة ناقصة."
+ },
+ {
+  "id": "data-engineering/6/0/12#q1",
+  "lessonKey": "data-engineering/6/0/12",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه نتيجة CTAS؟",
+  "options": [
+   "جدول جديد فيه نتيجة الاستعلام",
+   "view مؤقت",
+   "ملف CSV",
+   "فهرس"
+  ],
+  "correctIndex": 0,
+  "why": "CTAS بينشئ جدول مادي."
+ },
+ {
+  "id": "data-engineering/6/0/12#q2",
+  "lessonKey": "data-engineering/6/0/12",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "ليه الملخص مش بيتحدث تلقائيًا؟",
+  "options": [
+   "لأنه جدول مادي وقت الإنشاء",
+   "لأنه view",
+   "لأنه فهرس",
+   "لأنه مؤقت"
+  ],
+  "correctIndex": 0,
+  "why": "الجدول المادي نسخة وقت البناء."
+ },
+ {
+  "id": "data-engineering/6/0/12#q3",
+  "lessonKey": "data-engineering/6/0/12",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "orders | revenue\n-------+--------\n3      | 60",
+   "orders | revenue\n-------+--------\n     3 |      60",
+   "orders | revenue\n-------+--------\n     3 |      30",
+   "orders | revenue\n-------+--------\n     2 |      60"
+  ],
+  "correctIndex": 0,
+  "why": "تلات صفوف و مجموع 60."
+ },
+ {
+  "id": "data-engineering/6/0/13#q1",
+  "lessonKey": "data-engineering/6/0/13",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه أهم مؤشرات الخط؟",
+  "options": [
+   "نسبة النجاح و المدة و حجم الصفوف",
+   "عدد الملفات",
+   "اسم الجدول",
+   "عدد الأعمدة"
+  ],
+  "correctIndex": 0,
+  "why": "المؤشرات بتقيس الجودة و السرعة."
+ },
+ {
+  "id": "data-engineering/6/0/13#q2",
+  "lessonKey": "data-engineering/6/0/13",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "ليه العدد لوحده مش كفاية؟",
+  "options": [
+   "لأنه ما بيقولش نسبة الفشل",
+   "لأنه بطيء",
+   "لأنه غالي",
+   "لأنه غير دقيق"
+  ],
+  "correctIndex": 0,
+  "why": "لازم نسبة مش عدد مطلق."
+ },
+ {
+  "id": "data-engineering/6/0/13#q3",
+  "lessonKey": "data-engineering/6/0/13",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "runs 4 | failed 1 | rate 0.75 | healthy False",
+   "runs 4 | failed 1 | rate 0.75 | healthy True",
+   "runs 4 | failed 0 | rate 1.0 | healthy True",
+   "runs 4 | failed 1 | rate 0.76 | healthy False"
+  ],
+  "correctIndex": 0,
+  "why": "تلات نجاح من أربعة يعني 0.75، أقل من 0.9."
+ },
+ {
   "id": "data-engineering/6/0/2#q1",
   "lessonKey": "data-engineering/6/0/2",
   "phaseKey": "data-engineering/6",
@@ -17503,6 +20608,321 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من التشغيل."
+ },
+ {
+  "id": "data-engineering/6/0/3#q1",
+  "lessonKey": "data-engineering/6/0/3",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيضمنه التحميل التزايدي؟",
+  "options": [
+   "معالجة الصفوف الجديدة بس",
+   "إعادة تحميل كل شيء",
+   "حذف القديم",
+   "ضغط الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "العلامة بتمنع التكرار."
+ },
+ {
+  "id": "data-engineering/6/0/3#q2",
+  "lessonKey": "data-engineering/6/0/3",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إمتى تتحدث العلامة المائية؟",
+  "options": [
+   "بعد نجاح التحميل",
+   "قبل بدء التحميل",
+   "كل ساعة",
+   "مع كل استعلام"
+  ],
+  "correctIndex": 0,
+  "why": "التحديث المبكر بيضيع صفوف."
+ },
+ {
+  "id": "data-engineering/6/0/3#q3",
+  "lessonKey": "data-engineering/6/0/3",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 3 | new 1 | sum 9 | next_wm 2026-12-02",
+   "rows 3 | new 2 | sum 16 | next_wm 2026-12-02",
+   "rows 3 | new 1 | sum 7 | next_wm 2026-12-02",
+   "rows 3 | new 1 | sum 9 | next_wm 2026-12-3"
+  ],
+  "correctIndex": 0,
+  "why": "صف واحد بس بعد 2026-12-01 و قيمته 9."
+ },
+ {
+  "id": "data-engineering/6/0/4#q1",
+  "lessonKey": "data-engineering/6/0/4",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه وظيفة جدول المرحلة؟",
+  "options": [
+   "حفظ البيانات الخام قبل التحويل",
+   "تجميع التقارير",
+   "تخزين الفهارس",
+   "إدارة الصلاحيات"
+  ],
+  "correctIndex": 0,
+  "why": "الخام محفوظ للتحقق و إعادة المعالجة."
+ },
+ {
+  "id": "data-engineering/6/0/4#q2",
+  "lessonKey": "data-engineering/6/0/4",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة nullif هنا؟",
+  "options": [
+   "تحويل النص الفاضي لقيمة مفقودة",
+   "حذف الصف",
+   "تغيير النوع",
+   "إضافة قيد"
+  ],
+  "correctIndex": 0,
+  "why": "بيخلي القيمة الفارغة NULL صريحة."
+ },
+ {
+  "id": "data-engineering/6/0/4#q3",
+  "lessonKey": "data-engineering/6/0/4",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "rows_kept | amt_not_null\n----------+-------------\n3         | 2",
+   "rows_kept 3 | amt_not_null 2",
+   "rows_kept 2 | amt_not_null 2",
+   "rows_kept 3 | amt_not_null 3"
+  ],
+  "correctIndex": 0,
+  "why": "تلات صفوف اتحفظوا و قيمتين بس غير فارغة."
+ },
+ {
+  "id": "data-engineering/6/0/5#q1",
+  "lessonKey": "data-engineering/6/0/5",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه ميزة التحويل في SQL؟",
+  "options": [
+   "منطق واضح و قابل للمراجعة و إعادة التشغيل",
+   "أسرع من كل شيء",
+   "مفيش حاجة",
+   "بيشتغل بدون بيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاستعلام بيوصف المنطق صراحة."
+ },
+ {
+  "id": "data-engineering/6/0/5#q2",
+  "lessonKey": "data-engineering/6/0/5",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله CASE جوه sum؟",
+  "options": [
+   "بيجمع القيم اللي بتحقق الشرط بس",
+   "بيحذف الصفوف",
+   "بيغير النوع",
+   "بيضيف عمود"
+  ],
+  "correctIndex": 0,
+  "why": "CASE بيرجع 0 لغير المحقق."
+ },
+ {
+  "id": "data-engineering/6/0/5#q3",
+  "lessonKey": "data-engineering/6/0/5",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "cat | total | big\n----+-------+----\na   | 30    | 30\nb   | 5     | 0",
+   "cat | total | big\n----+-------+-----\na   |    30 |  30\nb   |     5 |   0",
+   "cat | total | big\n----+-------+-----\na   |    30 |  20\nb   |     5 |   0",
+   "cat | total | big\n----+-------+-----\na   |    30 |  30\nb   |     5 |   5"
+  ],
+  "correctIndex": 0,
+  "why": "كل صفوف a أكبر من 9 فالمجموع 30، و b صفر."
+ },
+ {
+  "id": "data-engineering/6/0/6#q1",
+  "lessonKey": "data-engineering/6/0/6",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "ليه التحقق قبل التحميل؟",
+  "options": [
+   "أرخص و بيمنع تلويث الجداول",
+   "أسرع شبكة",
+   "أقل مساحة",
+   "أسهل كتابة"
+  ],
+  "correctIndex": 0,
+  "why": "الإصلاح المبكر أرخص."
+ },
+ {
+  "id": "data-engineering/6/0/6#q2",
+  "lessonKey": "data-engineering/6/0/6",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه نوع اختبار التفرد؟",
+  "options": [
+   "التأكد إن كل مفتاح بيظهر مرة واحدة",
+   "التأكد إن العمود مش فارغ",
+   "التأكد من النوع",
+   "التأكد من الطول"
+  ],
+  "correctIndex": 0,
+  "why": "التفرد بيتحقق من التكرار."
+ },
+ {
+  "id": "data-engineering/6/0/6#q3",
+  "lessonKey": "data-engineering/6/0/6",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 3 | null_email 1 | dup_ids 1 | failed 2",
+   "rows 3 | null_email 1 | dup_ids 0 | failed 1",
+   "rows 3 | null_email 2 | dup_ids 1 | failed 3",
+   "rows 3 | null_email 1 | dup_ids 1 | failed 3"
+  ],
+  "correctIndex": 0,
+  "why": "قيمة ناقصة واحدة و معرف مكرر واحد، فالمجموع 2."
+ },
+ {
+  "id": "data-engineering/6/0/7#q1",
+  "lessonKey": "data-engineering/6/0/7",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يكون في كل محاولة؟",
+  "options": [
+   "حد أقصى و انتظار متزايد",
+   "تكرار لا نهائي",
+   "حذف البيانات",
+   "تغيير المفتاح"
+  ],
+  "correctIndex": 0,
+  "why": "بلا حد أقصى تتحول لحلقة مفتوحة."
+ },
+ {
+  "id": "data-engineering/6/0/7#q2",
+  "lessonKey": "data-engineering/6/0/7",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إمتى الإعادة مش مناسبة؟",
+  "options": [
+   "لما الخطأ دائم زي بيانات غير صالحة",
+   "لما الشبكة بطيئة",
+   "لما الجدول كبير",
+   "لما الوقت ليل"
+  ],
+  "correctIndex": 0,
+  "why": "الإعادة بتكرر نفس الفشل."
+ },
+ {
+  "id": "data-engineering/6/0/7#q3",
+  "lessonKey": "data-engineering/6/0/7",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "attempts 3 | ok True | left 2",
+   "attempts 2 | ok True | left 3",
+   "attempts 5 | ok False | left 0",
+   "attempts 3 | ok True | left 3"
+  ],
+  "correctIndex": 0,
+  "why": "نجح في المحاولة التالتة بعد فشلين."
+ },
+ {
+  "id": "data-engineering/6/0/8#q1",
+  "lessonKey": "data-engineering/6/0/8",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه التعبئة الرجعية؟",
+  "options": [
+   "إعادة تشغيل فترات ماضية بنفس المنطق",
+   "حذف التاريخ",
+   "تخطي الفشل",
+   "تغيير الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "نفس الكود بيتشغل على فترات قديمة."
+ },
+ {
+  "id": "data-engineering/6/0/8#q2",
+  "lessonKey": "data-engineering/6/0/8",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "ليه نستخدم تاريخ بدون وقت محلي؟",
+  "options": [
+   "عشان النتيجة متعتمدش على توقيت الجهاز",
+   "لأنه أسرع",
+   "لأنه أدق",
+   "لأنه أصغر"
+  ],
+  "correctIndex": 0,
+  "why": "التوقيت المحلي بيغير الناتج من جهاز لجهاز."
+ },
+ {
+  "id": "data-engineering/6/0/8#q3",
+  "lessonKey": "data-engineering/6/0/8",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "runs 5 | first 2026-12-01 | last 2026-12-05",
+   "runs 4 | first 2026-12-01 | last 2026-12-04",
+   "runs 5 | first 2026-12-02 | last 2026-12-05",
+   "runs 5 | first 2026-12-01 | last 2026-12-6"
+  ],
+  "correctIndex": 0,
+  "why": "خمسة أيام من 1 لـ 5 ديسمبر."
+ },
+ {
+  "id": "data-engineering/6/0/9#q1",
+  "lessonKey": "data-engineering/6/0/9",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه معنى idempotent؟",
+  "options": [
+   "إعادة التنفيذ بتسيب نفس الحالة",
+   "كل تنفيذ بيضاعف البيانات",
+   "التنفيذ بيفشل دائمًا",
+   "التنفيذ بيمسح البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "نفس النتيجة مهما تكرر التنفيذ."
+ },
+ {
+  "id": "data-engineering/6/0/9#q2",
+  "lessonKey": "data-engineering/6/0/9",
+  "phaseKey": "data-engineering/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيمنع التكرار هنا؟",
+  "options": [
+   "المفتاح الأساسي مع ON CONFLICT",
+   "الفهرس العادي",
+   "الترتيب",
+   "الوقت"
+  ],
+  "correctIndex": 0,
+  "why": "القيد بيمنع الصف المكرر."
+ },
+ {
+  "id": "data-engineering/6/0/9#q3",
+  "lessonKey": "data-engineering/6/0/9",
+  "phaseKey": "data-engineering/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط؟",
+  "options": [
+   "rows_total\n----------\n2",
+   "rows_total\n-----------\n          2",
+   "rows_total\n-----------\n          3",
+   "rows_total\n-----------\n          1"
+  ],
+  "correctIndex": 0,
+  "why": "صفين بس لأن التاني كان مكرر."
  },
  {
   "id": "data-engineering/7/0/0#q1",
@@ -17593,6 +21013,51 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "data-engineering/7/0/10#q1",
+  "lessonKey": "data-engineering/7/0/10",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "إمتى تحتاج apply؟",
+  "options": [
+   "لما المنطق معقد و مش متاح كعملية على العمود",
+   "لما العملية جمع بسيط",
+   "لما البيانات نصية فقط",
+   "لما تحتاج ترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "apply للعمليات المخصصة."
+ },
+ {
+  "id": "data-engineering/7/0/10#q2",
+  "lessonKey": "data-engineering/7/0/10",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "ليه التوجيه أفضل عادة؟",
+  "options": [
+   "أسرع و أقصر و أوضح",
+   "أبطأ بس أدق",
+   "بيحذف القيم المفقودة",
+   "بيغير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "العمليات المتجهة مبنية للسرعة."
+ },
+ {
+  "id": "data-engineering/7/0/10#q3",
+  "lessonKey": "data-engineering/7/0/10",
+  "phaseKey": "data-engineering/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "apply [20, 40, 60] | vector [20, 40, 60] | equal True",
+   "apply [20, 40, 60] | vector [10, 20, 30] | equal False",
+   "apply [10, 20, 30] | vector [20, 40, 60] | equal False",
+   "apply [20, 40, 60] | vector [20, 40, 61] | equal True"
+  ],
+  "correctIndex": 0,
+  "why": "الطريقتين بيدوا نفس المضاعفات."
  },
  {
   "id": "data-engineering/7/0/11#q1",
@@ -17730,6 +21195,51 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
+  "id": "data-engineering/7/0/2#q1",
+  "lessonKey": "data-engineering/7/0/2",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين loc و iloc؟",
+  "options": [
+   "loc بالاسم و iloc بالموضع الرقمي",
+   "الاتنين بالاسم",
+   "الاتنين بالموضع",
+   "loc للصفوف فقط"
+  ],
+  "correctIndex": 0,
+  "why": "طريقة الاختيار هي الفرق."
+ },
+ {
+  "id": "data-engineering/7/0/2#q2",
+  "lessonKey": "data-engineering/7/0/2",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "ليه iloc بيستبعد نهاية الشريحة؟",
+  "options": [
+   "لأنه بيتبع سلوك بايثون في الشرائح",
+   "لأنه بيخطئ",
+   "لأنه بيشمل النهاية",
+   "لأنه بيحذف الصف"
+  ],
+  "correctIndex": 0,
+  "why": "الشرائح في بايثون نصف مفتوحة."
+ },
+ {
+  "id": "data-engineering/7/0/2#q3",
+  "lessonKey": "data-engineering/7/0/2",
+  "phaseKey": "data-engineering/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "loc 20 | iloc 20 | rows 2",
+   "loc 20 | iloc 10 | rows 2",
+   "loc 20 | iloc 20 | rows 3",
+   "loc 22 | iloc 20 | rows 2"
+  ],
+  "correctIndex": 0,
+  "why": "الصف r2 و الموضع 1 نفس القيمة، و الشريحة صفين."
+ },
+ {
   "id": "data-engineering/7/0/3#q1",
   "lessonKey": "data-engineering/7/0/3",
   "phaseKey": "data-engineering/7",
@@ -17773,6 +21283,51 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "data-engineering/7/0/4#q1",
+  "lessonKey": "data-engineering/7/0/4",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله sum مع NaN؟",
+  "options": [
+   "بيتخطى القيم المفقودة",
+   "بيرجع NaN",
+   "بيرجع صفر",
+   "بيفشل"
+  ],
+  "correctIndex": 0,
+  "why": "الافتراضي التخطي."
+ },
+ {
+  "id": "data-engineering/7/0/4#q2",
+  "lessonKey": "data-engineering/7/0/4",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "إيه فرق fillna عن dropna؟",
+  "options": [
+   "التعبئة بتحفظ الصفوف و الحذف بيشيلها",
+   "الاتنين بيحذفوا",
+   "التعبئة بتحذف",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "كل واحدة بتغير عدد الصفوف بشكل مختلف."
+ },
+ {
+  "id": "data-engineering/7/0/4#q3",
+  "lessonKey": "data-engineering/7/0/4",
+  "phaseKey": "data-engineering/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "nulls 1 | sum 40 | filled 40 | dropped 2",
+   "nulls 1 | sum 40 | filled 30 | dropped 2",
+   "nulls 1 | sum 40 | filled 40 | dropped 3",
+   "nulls 3 | sum 40 | filled 40 | dropped 2"
+  ],
+  "correctIndex": 0,
+  "why": "قيمة واحدة مفقودة، المجموع 40، و صفين بعد الحذف."
  },
  {
   "id": "data-engineering/7/0/5#q1",
@@ -17910,6 +21465,51 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
+  "id": "data-engineering/7/0/8#q1",
+  "lessonKey": "data-engineering/7/0/8",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "ليه نستخدم strftime بدل الطباعة المباشرة؟",
+  "options": [
+   "عشان الصيغة ثابتة على أي جهاز",
+   "لأنه أسرع",
+   "لأنه أدق",
+   "لأنه أصغر"
+  ],
+  "correctIndex": 0,
+  "why": "الطباعة المباشرة بتتبع إعدادات الجهاز."
+ },
+ {
+  "id": "data-engineering/7/0/8#q2",
+  "lessonKey": "data-engineering/7/0/8",
+  "phaseKey": "data-engineering/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله diff على تواريخ مرتبة؟",
+  "options": [
+   "بيحسب الفرق بين كل صف و اللي قبله",
+   "بيحذف الصفوف",
+   "بيرتب",
+   "بيجمع"
+  ],
+  "correctIndex": 0,
+  "why": "diff بيرجع فرق الأيام."
+ },
+ {
+  "id": "data-engineering/7/0/8#q3",
+  "lessonKey": "data-engineering/7/0/8",
+  "phaseKey": "data-engineering/7",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "n 3 | first 2026-12-01 | last_gap 3 | month 12",
+   "n 3 | first 2026-12-01 | last_gap 3 | month 1",
+   "n 3 | first 2026-12-05 | last_gap 3 | month 12",
+   "n 3 | first 2026-12-01 | last_gap 3 | month 13"
+  ],
+  "correctIndex": 0,
+  "why": "تلات تواريخ، آخر فرق 3 أيام، و الشهر 12."
+ },
+ {
   "id": "data-engineering/7/0/9#q1",
   "lessonKey": "data-engineering/7/0/9",
   "phaseKey": "data-engineering/7",
@@ -18045,6 +21645,141 @@
   "why": "الناتج الحقيقي من تشغيل pyspark محلي."
  },
  {
+  "id": "data-engineering/8/0/10#q1",
+  "lessonKey": "data-engineering/8/0/10",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه عيب UDF بايثون العادي؟",
+  "options": [
+   "بيمنع تحسينات المحرك و بطيء",
+   "أسرع من المتجه",
+   "بيحذف الأعمدة",
+   "بيغير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "المحرك بيفقد قدرة التخطيط."
+ },
+ {
+  "id": "data-engineering/8/0/10#q2",
+  "lessonKey": "data-engineering/8/0/10",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه شرط pandas_udf؟",
+  "options": [
+   "تعريف نوع المخرجات",
+   "مفيش شروط",
+   "جدول واحد",
+   "لغة SQL"
+  ],
+  "correctIndex": 0,
+  "why": "المحرك محتاج نوع المخرج."
+ },
+ {
+  "id": "data-engineering/8/0/10#q3",
+  "lessonKey": "data-engineering/8/0/10",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 1000 | per_row_calls 1000 | vector_calls 10 | ratio 100",
+   "rows 1000 | per_row_calls 1000 | vector_calls 100 | ratio 10",
+   "rows 1000 | per_row_calls 100 | vector_calls 10 | ratio 10",
+   "rows 1000 | per_row_calls 1000 | vector_calls 10 | ratio 101"
+  ],
+  "correctIndex": 0,
+  "why": "1000 نداء مقابل 10، النسبة 100."
+ },
+ {
+  "id": "data-engineering/8/0/11#q1",
+  "lessonKey": "data-engineering/8/0/11",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه سبب انحراف البيانات؟",
+  "options": [
+   "مفتاح توزيع غير متوازن",
+   "قلة الأعمدة",
+   "ضغط الملفات",
+   "نوع البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "توزيع المفاتيح غير المتساوي."
+ },
+ {
+  "id": "data-engineering/8/0/11#q2",
+  "lessonKey": "data-engineering/8/0/11",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه حل شائع للانحراف؟",
+  "options": [
+   "إضافة ملح للمفتاح لتوزيع أفضل",
+   "حذف الصفوف",
+   "زيادة الأعمدة",
+   "تقليل الأقسام"
+  ],
+  "correctIndex": 0,
+  "why": "salting بيوزع القيم الكبيرة."
+ },
+ {
+  "id": "data-engineering/8/0/11#q3",
+  "lessonKey": "data-engineering/8/0/11",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "parts 3 | max 900 | avg 366 | skew 2.45 | spilled 900",
+   "parts 3 | max 900 | avg 366 | skew 2.45 | spilled 1000",
+   "parts 3 | max 900 | avg 367 | skew 2.45 | spilled 900",
+   "parts 3 | max 900 | avg 366 | skew 2.45 | spilled 901"
+  ],
+  "correctIndex": 0,
+  "why": "ثلاث أقسام بمتوسط 366 و انحراف 2.45، و 900 فوق الحد."
+ },
+ {
+  "id": "data-engineering/8/0/2#q1",
+  "lessonKey": "data-engineering/8/0/2",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إمتى Spark بينفذ التحويلات؟",
+  "options": [
+   "عند وجود action زي count أو write",
+   "عند كل تحويل",
+   "عند بدء الجلسة",
+   "بعد الإغلاق"
+  ],
+  "correctIndex": 0,
+  "why": "التنفيذ كسول لحد الـ action."
+ },
+ {
+  "id": "data-engineering/8/0/2#q2",
+  "lessonKey": "data-engineering/8/0/2",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله التحويل الواسع؟",
+  "options": [
+   "بيحتاج shuffle بين الأقسام",
+   "بيشتغل على نفس القسم",
+   "بيحذف البيانات",
+   "بيغير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات بتتحرك بين العقد."
+ },
+ {
+  "id": "data-engineering/8/0/2#q3",
+  "lessonKey": "data-engineering/8/0/2",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "steps 5 | narrow 4 | wide 1 | stages 2",
+   "steps 5 | narrow 3 | wide 2 | stages 2",
+   "steps 5 | narrow 4 | wide 1 | stages 1",
+   "steps 5 | narrow 4 | wide 1 | stages 3"
+  ],
+  "correctIndex": 0,
+  "why": "أربع خطوات ضيقة و واحدة واسعة، فمرحلتين."
+ },
+ {
   "id": "data-engineering/8/0/3#q1",
   "lessonKey": "data-engineering/8/0/3",
   "phaseKey": "data-engineering/8",
@@ -18133,6 +21868,771 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من تشغيل pyspark محلي."
+ },
+ {
+  "id": "data-engineering/8/0/5#q1",
+  "lessonKey": "data-engineering/8/0/5",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه فايدة broadcast join؟",
+  "options": [
+   "منع shuffle للجدول الكبير",
+   "تقليل عدد الأعمدة",
+   "ضغط الملفات",
+   "تسريع الكتابة"
+  ],
+  "correctIndex": 0,
+  "why": "الجدول الصغير بيتوزع بدل تحريك الكبير."
+ },
+ {
+  "id": "data-engineering/8/0/5#q2",
+  "lessonKey": "data-engineering/8/0/5",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إمتى الـ broadcast يبقى مضر؟",
+  "options": [
+   "لما الجدول يكبر عن حد الذاكرة",
+   "لما الجدول صغير جدًا",
+   "لما الاستعلام بسيط",
+   "لما البيانات نصية"
+  ],
+  "correctIndex": 0,
+  "why": "التوزيع بيستهلك ذاكرة كل عقدة."
+ },
+ {
+  "id": "data-engineering/8/0/5#q3",
+  "lessonKey": "data-engineering/8/0/5",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "big 2000 | small 8 | broadcast True | shuffled_mb 0",
+   "big 2000 | small 8 | broadcast False | shuffled_mb 2000",
+   "big 2000 | small 8 | broadcast True | shuffled_mb 2000",
+   "big 2000 | small 8 | broadcast True | shuffled_mb 1"
+  ],
+  "correctIndex": 0,
+  "why": "8 أقل من 10 فالـ broadcast مفعل و مفيش shuffle."
+ },
+ {
+  "id": "data-engineering/8/0/6#q1",
+  "lessonKey": "data-engineering/8/0/6",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه سبب الـ shuffle؟",
+  "options": [
+   "إعادة توزيع الصفوف حسب المفتاح",
+   "ضغط الملفات",
+   "ترتيب الأعمدة",
+   "تغيير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "البيانات بتتحرك بين الأقسام."
+ },
+ {
+  "id": "data-engineering/8/0/6#q2",
+  "lessonKey": "data-engineering/8/0/6",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه مشكلة الأقسام الصغيرة الكتيرة؟",
+  "options": [
+   "ملفات صغيرة تبطئ القراءة",
+   "زيادة الدقة",
+   "نقص المساحة",
+   "تحسين الضغط"
+  ],
+  "correctIndex": 0,
+  "why": "الملفات الصغيرة بتزود الحمل."
+ },
+ {
+  "id": "data-engineering/8/0/6#q3",
+  "lessonKey": "data-engineering/8/0/6",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "rows 1000 | partitions 8 | per_partition 125 | files 16",
+   "rows 1000 | partitions 8 | per_partition 120 | files 16",
+   "rows 1000 | partitions 8 | per_partition 125 | files 8",
+   "rows 1000 | partitions 8 | per_partition 125 | files 17"
+  ],
+  "correctIndex": 0,
+  "why": "125 صف لكل قسم، و ملفين لكل قسم."
+ },
+ {
+  "id": "data-engineering/8/0/7#q1",
+  "lessonKey": "data-engineering/8/0/7",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إمتى يفيد cache؟",
+  "options": [
+   "لما نفس النتيجة بتتستخدم أكثر من مرة",
+   "لما الاستخدام مرة واحدة",
+   "لما البيانات كبيرة و متغيرة",
+   "لما الاستعلام بسيط"
+  ],
+  "correctIndex": 0,
+  "why": "إعادة الاستخدام هي الشرط."
+ },
+ {
+  "id": "data-engineering/8/0/7#q2",
+  "lessonKey": "data-engineering/8/0/7",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه خطر cache؟",
+  "options": [
+   "استهلاك ذاكرة و بقاء بيانات قديمة",
+   "حذف البيانات",
+   "بطء الشبكة",
+   "نقص الدقة"
+  ],
+  "correctIndex": 0,
+  "why": "الذاكرة محدودة و البيانات ممكن تتغير."
+ },
+ {
+  "id": "data-engineering/8/0/7#q3",
+  "lessonKey": "data-engineering/8/0/7",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "uses 3 | no_cache 60 | cached 24 | saved 36",
+   "uses 3 | no_cache 60 | cached 40 | saved 20",
+   "uses 3 | no_cache 20 | cached 24 | saved -4",
+   "uses 3 | no_cache 60 | cached 24 | saved 37"
+  ],
+  "correctIndex": 0,
+  "why": "60 بدون تخزين مقابل 24 معه، توفير 36."
+ },
+ {
+  "id": "data-engineering/8/0/8#q1",
+  "lessonKey": "data-engineering/8/0/8",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه ميزة Parquet؟",
+  "options": [
+   "قراءة الأعمدة المطلوبة و ضغط أفضل",
+   "قراءة كل الأعمدة",
+   "تخزين نصي",
+   "ترتيب تلقائي"
+  ],
+  "correctIndex": 0,
+  "why": "التخزين العمودي بيوفر قراءة."
+ },
+ {
+  "id": "data-engineering/8/0/8#q2",
+  "lessonKey": "data-engineering/8/0/8",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إمتى CSV يبقى مقبول؟",
+  "options": [
+   "ملفات صغيرة للفحص السريع",
+   "تحليلات كبيرة",
+   "بيانات متداخلة",
+   "ضغط عالي"
+  ],
+  "correctIndex": 0,
+  "why": "البساطة كافية للملفات الصغيرة."
+ },
+ {
+  "id": "data-engineering/8/0/8#q3",
+  "lessonKey": "data-engineering/8/0/8",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "csv_bytes 176 | parquet_bytes 16 | ratio 11.0",
+   "csv_bytes 176 | parquet_bytes 40 | ratio 4.4",
+   "csv_bytes 176 | parquet_bytes 16 | ratio 4.4",
+   "csv_bytes 176 | parquet_bytes 16 | ratio 11.1"
+  ],
+  "correctIndex": 0,
+  "why": "176 مقابل 16، نسبة 11."
+ },
+ {
+  "id": "data-engineering/8/0/9#q1",
+  "lessonKey": "data-engineering/8/0/9",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز دالة النافذة عن التجميع؟",
+  "options": [
+   "بترجع صف لكل صف مع حساب على النافذة",
+   "بتحذف الصفوف",
+   "بترجع صف واحد",
+   "بتغير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "النافذة بتحافظ على الصفوف."
+ },
+ {
+  "id": "data-engineering/8/0/9#q2",
+  "lessonKey": "data-engineering/8/0/9",
+  "phaseKey": "data-engineering/8",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين row_number و rank؟",
+  "options": [
+   "rank بيدي نفس الرقم للتعادل",
+   "row_number بيتخطى التعادل",
+   "الاتنين متساويين",
+   "rank بيحذف التعادل"
+  ],
+  "correctIndex": 0,
+  "why": "rank بيتعامل مع التعادل بأرقام متساوية."
+ },
+ {
+  "id": "data-engineering/8/0/9#q3",
+  "lessonKey": "data-engineering/8/0/9",
+  "phaseKey": "data-engineering/8",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "groups 2 | a_top 30 | ties 1",
+   "groups 2 | a_top 30 | ties 0",
+   "groups 4 | a_top 30 | ties 1",
+   "groups 2 | a_top 30 | ties 2"
+  ],
+  "correctIndex": 0,
+  "why": "مجموعتين، أعلى قيمة في a هي 30، و تعادل واحد في b."
+ },
+ {
+  "id": "data-engineering/9/0/0#q1",
+  "lessonKey": "data-engineering/9/0/0",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه الـ DAG؟",
+  "options": [
+   "وصف للمهام و ترتيبها",
+   "ملف بيانات",
+   "اتصال قاعدة",
+   "سجل تشغيل"
+  ],
+  "correctIndex": 0,
+  "why": "الوصف بيحدد المهام و الاعتماديات."
+ },
+ {
+  "id": "data-engineering/9/0/0#q2",
+  "lessonKey": "data-engineering/9/0/0",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه وحدة التنفيذ في Airflow؟",
+  "options": [
+   "المهمة",
+   "الـ DAG",
+   "المشغل",
+   "الاتصال"
+  ],
+  "correctIndex": 0,
+  "why": "المهمة هي وحدة العمل."
+ },
+ {
+  "id": "data-engineering/9/0/0#q3",
+  "lessonKey": "data-engineering/9/0/0",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "dag sales_etl | tasks 4 | has_report True",
+   "dag sales_etl | tasks 3 | has_report True",
+   "dag sales_etl | tasks 4 | has_report False",
+   "dag sales_etl | tasks 5 | has_report True"
+  ],
+  "correctIndex": 0,
+  "why": "أربع مهام و فيهم report."
+ },
+ {
+  "id": "data-engineering/9/0/1#q1",
+  "lessonKey": "data-engineering/9/0/1",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه وظيفة الـ Operator؟",
+  "options": [
+   "تنفيذ نوع محدد من العمل",
+   "تخزين البيانات",
+   "جدولة الـ DAG",
+   "إدارة الصلاحيات"
+  ],
+  "correctIndex": 0,
+  "why": "المشغل بيغلف منطق التنفيذ."
+ },
+ {
+  "id": "data-engineering/9/0/1#q2",
+  "lessonKey": "data-engineering/9/0/1",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إمتى BashOperator مناسب؟",
+  "options": [
+   "تشغيل أمر سطر أوامر",
+   "قراءة ملف Parquet",
+   "تنسيق تاريخ",
+   "تعريف اتصال"
+  ],
+  "correctIndex": 0,
+  "why": "لأوامر النظام."
+ },
+ {
+  "id": "data-engineering/9/0/1#q3",
+  "lessonKey": "data-engineering/9/0/1",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "tasks 3 | operator_types 3 | most 1",
+   "tasks 3 | operator_types 2 | most 2",
+   "tasks 3 | operator_types 3 | most 3",
+   "tasks 3 | operator_types 3 | most 2"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مهام بتلات أنواع مختلفة."
+ },
+ {
+  "id": "data-engineering/9/0/10#q1",
+  "lessonKey": "data-engineering/9/0/10",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله الحساس؟",
+  "options": [
+   "بينتظر تحقق شرط قبل متابعة التنفيذ",
+   "بيحذف الملفات",
+   "بيشغل استعلام SQL",
+   "بيغير الجدولة"
+  ],
+  "correctIndex": 0,
+  "why": "الانتظار على شرط خارجي."
+ },
+ {
+  "id": "data-engineering/9/0/10#q2",
+  "lessonKey": "data-engineering/9/0/10",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه أثر فاصل صغير جدًا؟",
+  "options": [
+   "ضغط على المصدر و استهلاك موارد",
+   "زيادة الدقة",
+   "نقص الوقت",
+   "تحسين الضغط"
+  ],
+  "correctIndex": 0,
+  "why": "الاستعلامات المتكررة بتكلف."
+ },
+ {
+  "id": "data-engineering/9/0/10#q3",
+  "lessonKey": "data-engineering/9/0/10",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "pokes 4 | waited 240 | exceeded True",
+   "pokes 3 | waited 180 | exceeded False",
+   "pokes 4 | waited 240 | exceeded False",
+   "pokes 4 | waited 241 | exceeded True"
+  ],
+  "correctIndex": 0,
+  "why": "أربع استعلامات كل 60 ثانية يعني 240 ثانية، أكتر من 180."
+ },
+ {
+  "id": "data-engineering/9/0/11#q1",
+  "lessonKey": "data-engineering/9/0/11",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين الإعادة و التعبئة الرجعية؟",
+  "options": [
+   "الإعادة للفاشل بس و التعبئة لمدى كامل",
+   "الاتنين لنفس الشيء",
+   "الإعادة تحذف البيانات",
+   "التعبئة بتوقف الجدولة"
+  ],
+  "correctIndex": 0,
+  "why": "النطاق هو الفرق."
+ },
+ {
+  "id": "data-engineering/9/0/11#q2",
+  "lessonKey": "data-engineering/9/0/11",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "ليه الإعادة الجزئية أفضل عادة؟",
+  "options": [
+   "وقت و تكلفة أقل",
+   "لأنها أدق",
+   "لأنها أسرع شبكة",
+   "لأنها تحذف الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "بتشتغل على المحتاج بس."
+ },
+ {
+  "id": "data-engineering/9/0/11#q3",
+  "lessonKey": "data-engineering/9/0/11",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "total 5 | failed 2 | rerun 2 | clean 3",
+   "total 5 | failed 2 | rerun 3 | clean 2",
+   "total 5 | failed 3 | rerun 2 | clean 3",
+   "total 5 | failed 2 | rerun 2 | clean 4"
+  ],
+  "correctIndex": 0,
+  "why": "خمس تشغيلات، اتنين فاشلين، و تلاتة نظاف."
+ },
+ {
+  "id": "data-engineering/9/0/2#q1",
+  "lessonKey": "data-engineering/9/0/2",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه الجذر في الـ DAG؟",
+  "options": [
+   "مهمة بدون اعتماديات سابقة",
+   "آخر مهمة",
+   "أي مهمة",
+   "مهمة فاشلة"
+  ],
+  "correctIndex": 0,
+  "why": "الجذر بيبدأ منه التنفيذ."
+ },
+ {
+  "id": "data-engineering/9/0/2#q2",
+  "lessonKey": "data-engineering/9/0/2",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "ليه الاعتماديات مهمة؟",
+  "options": [
+   "بتحدد ترتيب التنفيذ الصحيح",
+   "بتقلل الملفات",
+   "بتزود السرعة",
+   "بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب بيعتمد عليها."
+ },
+ {
+  "id": "data-engineering/9/0/2#q3",
+  "lessonKey": "data-engineering/9/0/2",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "nodes 4 | upstream_of_report 3 | roots 1",
+   "nodes 4 | upstream_of_report 1 | roots 1",
+   "nodes 4 | upstream_of_report 3 | roots 2",
+   "nodes 6 | upstream_of_report 3 | roots 1"
+  ],
+  "correctIndex": 0,
+  "why": "تلات مهام قبل report و جذر واحد."
+ },
+ {
+  "id": "data-engineering/9/0/3#q1",
+  "lessonKey": "data-engineering/9/0/3",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله catchup؟",
+  "options": [
+   "بينفذ الفترات الفايتة بعد التوقف",
+   "بيحذف المهام",
+   "بيوقف الـ DAG",
+   "بيغير الجدولة"
+  ],
+  "correctIndex": 0,
+  "why": "بيغطي الفترات الماضية."
+ },
+ {
+  "id": "data-engineering/9/0/3#q2",
+  "lessonKey": "data-engineering/9/0/3",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "ليه catchup ممكن يكون خطر؟",
+  "options": [
+   "تشغيل عدد كبير من الفترات مرة واحدة",
+   "لأنه بيحذف البيانات",
+   "لأنه بيوقف السيرفر",
+   "لأنه بيغير المنطقة الزمنية"
+  ],
+  "correctIndex": 0,
+  "why": "الحمل بيتضاعف."
+ },
+ {
+  "id": "data-engineering/9/0/3#q3",
+  "lessonKey": "data-engineering/9/0/3",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "runs 4 | first 2026-12-01 | last 2026-12-07",
+   "runs 3 | first 2026-12-01 | last 2026-12-05",
+   "runs 4 | first 2026-12-01 | last 2026-12-06",
+   "runs 4 | first 2026-12-01 | last 2026-12-8"
+  ],
+  "correctIndex": 0,
+  "why": "أيام 1 و 3 و 5 و 7، أربع تشغيلات."
+ },
+ {
+  "id": "data-engineering/9/0/4#q1",
+  "lessonKey": "data-engineering/9/0/4",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه استخدام XCom المناسب؟",
+  "options": [
+   "قيم صغيرة زي مسار أو عدد صفوف",
+   "ملفات كبيرة",
+   "بيانات ثنائية",
+   "جداول كاملة"
+  ],
+  "correctIndex": 0,
+  "why": "الحمولة الصغيرة بس."
+ },
+ {
+  "id": "data-engineering/9/0/4#q2",
+  "lessonKey": "data-engineering/9/0/4",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه البديل للبيانات الكبيرة؟",
+  "options": [
+   "تخزين خارجي و تمرير المسار",
+   "تمرير الجدول كامل",
+   "تكرار المهمة",
+   "حذف الخطوة"
+  ],
+  "correctIndex": 0,
+  "why": "المسار بيتبادل و البيانات في المخزن."
+ },
+ {
+  "id": "data-engineering/9/0/4#q3",
+  "lessonKey": "data-engineering/9/0/4",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "keys 2 | bytes 19 | small True",
+   "keys 2 | bytes 15 | small True",
+   "keys 2 | bytes 19 | small False",
+   "keys 2 | bytes 20 | small True"
+  ],
+  "correctIndex": 0,
+  "why": "مفتاحين بحجم 19 بايت."
+ },
+ {
+  "id": "data-engineering/9/0/5#q1",
+  "lessonKey": "data-engineering/9/0/5",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "فين بتتخزن بيانات الاتصال؟",
+  "options": [
+   "في Airflow و بتُقرأ بالمعرف",
+   "في الكود المصدري",
+   "في ملف CSV",
+   "في الـ XCom"
+  ],
+  "correctIndex": 0,
+  "why": "الأسرار خارج الكود."
+ },
+ {
+  "id": "data-engineering/9/0/5#q2",
+  "lessonKey": "data-engineering/9/0/5",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه فايدة Hook؟",
+  "options": [
+   "تغليف الاتصال و تمريره للمهمة",
+   "تنفيذ SQL فقط",
+   "جدولة المهام",
+   "ضغط الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الـ Hook بيبني الاتصال جاهز."
+ },
+ {
+  "id": "data-engineering/9/0/5#q3",
+  "lessonKey": "data-engineering/9/0/5",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "conn_id warehouse_default | env_prefix True | no_secret True",
+   "conn_id warehouse_default | env_prefix False | no_secret True",
+   "conn_id warehouse_default | env_prefix True | no_secret False",
+   "conn_id warehouse_default | env_prefix False | no_secret False"
+  ],
+  "correctIndex": 0,
+  "why": "المعرف بيبدأ بـ AIRFLOW_CONN_ و مفيش كلمة سر."
+ },
+ {
+  "id": "data-engineering/9/0/6#q1",
+  "lessonKey": "data-engineering/9/0/6",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إمتى بتتحول القوالب؟",
+  "options": [
+   "وقت التشغيل",
+   "وقت كتابة الملف",
+   "وقت التثبيت",
+   "وقت النشر"
+  ],
+  "correctIndex": 0,
+  "why": "القيم بتتحدد لكل تشغيل."
+ },
+ {
+  "id": "data-engineering/9/0/6#q2",
+  "lessonKey": "data-engineering/9/0/6",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه فايدة القوالب؟",
+  "options": [
+   "نفس الـ DAG يخدم فترات مختلفة",
+   "تقليل عدد المهام",
+   "حذف المعاملات",
+   "تسريع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "القالب بيتعبأ بسياق التشغيل."
+ },
+ {
+  "id": "data-engineering/9/0/6#q3",
+  "lessonKey": "data-engineering/9/0/6",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "load 2026-12-09 to sales | len 24",
+   "load {{ ds }} to sales | len 26",
+   "load 2026-12-09 to sales | len 25",
+   "load 2028-12-09 to sales | len 24"
+  ],
+  "correctIndex": 0,
+  "why": "القالب اتحول و طول النص 24 حرف."
+ },
+ {
+  "id": "data-engineering/9/0/7#q1",
+  "lessonKey": "data-engineering/9/0/7",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "ليه الانتظار المتزايد؟",
+  "options": [
+   "بيقلل الضغط على الخدمة المتعطلة",
+   "بيزود عدد المحاولات",
+   "بيحذف الأخطاء",
+   "بيغير النوع"
+  ],
+  "correctIndex": 0,
+  "why": "الخدمة بتاخد وقت تتعافى."
+ },
+ {
+  "id": "data-engineering/9/0/7#q2",
+  "lessonKey": "data-engineering/9/0/7",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه معنى تجاوز SLA؟",
+  "options": [
+   "التشغيل خلص بعد الوقت المتفق عليه",
+   "التشغيل نجح",
+   "التشغيل بدأ متأخر",
+   "التشغيل اتلغى"
+  ],
+  "correctIndex": 0,
+  "why": "الـ SLA حد زمني للتسليم."
+ },
+ {
+  "id": "data-engineering/9/0/7#q3",
+  "lessonKey": "data-engineering/9/0/7",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "retries 3 | waits [30, 60, 120] | total 210 | within_sla True",
+   "retries 3 | waits [30, 60, 90] | total 180 | within_sla True",
+   "retries 3 | waits [30, 60, 120] | total 210 | within_sla False",
+   "retries 3 | waits [30, 60, 120] | total 211 | within_sla True"
+  ],
+  "correctIndex": 0,
+  "why": "المجموع 210 أقل من 300."
+ },
+ {
+  "id": "data-engineering/9/0/8#q1",
+  "lessonKey": "data-engineering/9/0/8",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه فايدة Task Group؟",
+  "options": [
+   "تنظيم المهام المترابطة بصريًا و منطقيًا",
+   "تقليل عدد المهام",
+   "تسريع التنفيذ",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التنظيم بيسهل الفهم."
+ },
+ {
+  "id": "data-engineering/9/0/8#q2",
+  "lessonKey": "data-engineering/9/0/8",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده الترتيب جوه المجموعة؟",
+  "options": [
+   "الاعتماديات بين المهام",
+   "اسم الـ DAG",
+   "نوع الاتصال",
+   "حجم البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماديات هي اللي بتحدد التتابع."
+ },
+ {
+  "id": "data-engineering/9/0/8#q3",
+  "lessonKey": "data-engineering/9/0/8",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "groups 2 | tasks 4 | etl_tasks 2",
+   "groups 2 | tasks 3 | etl_tasks 2",
+   "groups 2 | tasks 4 | etl_tasks 1",
+   "groups 2 | tasks 4 | etl_tasks 3"
+  ],
+  "correctIndex": 0,
+  "why": "مجموعتين، أربع مهام، و اتنين جوه etl."
+ },
+ {
+  "id": "data-engineering/9/0/9#q1",
+  "lessonKey": "data-engineering/9/0/9",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيتحدد وقت التشغيل في التوسيع الديناميكي؟",
+  "options": [
+   "عدد نسخ المهمة",
+   "نوع الاتصال",
+   "اسم الـ DAG",
+   "المنطقة الزمنية"
+  ],
+  "correctIndex": 0,
+  "why": "العدد بيتبع حجم المدخلات."
+ },
+ {
+  "id": "data-engineering/9/0/9#q2",
+  "lessonKey": "data-engineering/9/0/9",
+  "phaseKey": "data-engineering/9",
+  "kind": "concept",
+  "prompt": "إيه ميزته؟",
+  "options": [
+   "التعامل مع عدد متغير من المدخلات",
+   "تقليل الكود فقط",
+   "إلغاء الاعتماديات",
+   "حذف المهام"
+  ],
+  "correctIndex": 0,
+  "why": "المدخلات المتغيرة بتتوسع تلقائيًا."
+ },
+ {
+  "id": "data-engineering/9/0/9#q3",
+  "lessonKey": "data-engineering/9/0/9",
+  "phaseKey": "data-engineering/9",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "files 4 | tasks 2 | last ['c.csv', 'd.csv']",
+   "files 4 | tasks 4 | last ['d.csv']",
+   "files 4 | tasks 2 | last ['a.csv', 'b.csv']",
+   "files 4 | tasks 3 | last ['c.csv', 'd.csv']"
+  ],
+  "correctIndex": 0,
+  "why": "أربع ملفات في دفعتين، الأخيرة فيها c و d."
  },
  {
   "kind": "concept",
@@ -27756,7 +32256,7 @@
   "kind": "output",
   "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
   "options": [
-   "CN=masar.local\n1",
+   "CN = masar.local | (2048 bit)",
    "CN = masar.local | (4096 bit)",
    "CN=masar.local | (2048 bit)",
    "masar.local | (2048 bit)"
@@ -38610,6 +43110,546 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "odoo/1/0/0#q1",
+  "lessonKey": "odoo/1/0/0",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه أهم فايدة لنظام ERP؟",
+  "options": [
+   "مصدر واحد للحقيقة",
+   "زيادة عدد الأنظمة",
+   "تشفير البيانات",
+   "حذف التقارير"
+  ],
+  "correctIndex": 0,
+  "why": "التوحيد بيمنع التعارض."
+ },
+ {
+  "id": "odoo/1/0/0#q2",
+  "lessonKey": "odoo/1/0/0",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه مشكلة النسخ المتفرقة؟",
+  "options": [
+   "نفس العميل ببيانات مختلفة في كل نظام",
+   "سرعة الشبكة",
+   "حجم الملفات",
+   "نوع قاعدة البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "التعارض بيضلل القرار."
+ },
+ {
+  "id": "odoo/1/0/0#q3",
+  "lessonKey": "odoo/1/0/0",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "total 358 | master 120 | duplicates 238",
+   "total 358 | master 358 | duplicates 0",
+   "total 240 | master 120 | duplicates 120",
+   "total 358 | master 120 | duplicates 239"
+  ],
+  "correctIndex": 0,
+  "why": "مجموع 358 سجل مقابل 120 عميل حقيقي."
+ },
+ {
+  "id": "odoo/1/0/1#q1",
+  "lessonKey": "odoo/1/0/1",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيجمع تطبيقات Odoo؟",
+  "options": [
+   "قاعدة بيانات واحدة مشتركة",
+   "ملف إعدادات",
+   "خادم منفصل لكل تطبيق",
+   "بريد إلكتروني"
+  ],
+  "correctIndex": 0,
+  "why": "المشاركة في البيانات هي الأساس."
+ },
+ {
+  "id": "odoo/1/0/1#q2",
+  "lessonKey": "odoo/1/0/1",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه نتيجة تثبيت تطبيق جديد؟",
+  "options": [
+   "إضافة نماذج و قوائم جديدة على نفس البيانات",
+   "نسخ البيانات",
+   "حذف البيانات",
+   "فصل القاعدة"
+  ],
+  "correctIndex": 0,
+  "why": "التطبيق بيضيف طبقة عمل."
+ },
+ {
+  "id": "odoo/1/0/1#q3",
+  "lessonKey": "odoo/1/0/1",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "catalog 5 | installed 4 | missing 1",
+   "catalog 5 | installed 5 | missing 0",
+   "catalog 4 | installed 4 | missing 0",
+   "catalog 5 | installed 4 | missing 2"
+  ],
+  "correctIndex": 0,
+  "why": "خمسة تطبيقات في الكتالوج و أربعة مثبتة."
+ },
+ {
+  "id": "odoo/1/0/10#q1",
+  "lessonKey": "odoo/1/0/10",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه فايدة الحالات في المستند؟",
+  "options": [
+   "منع خطوات غير صحيحة و تتبع التقدم",
+   "تقليل عدد المستخدمين",
+   "تسريع الشبكة",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الحالات بتحمي منطق العمل."
+ },
+ {
+  "id": "odoo/1/0/10#q2",
+  "lessonKey": "odoo/1/0/10",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه معنى حالة نهائية؟",
+  "options": [
+   "مفيش انتقال منها",
+   "يمكن التعديل بحرية",
+   "تحتاج موافقة",
+   "بتتحذف تلقائيًا"
+  ],
+  "correctIndex": 0,
+  "why": "النهاية بتمنع التغيير."
+ },
+ {
+  "id": "odoo/1/0/10#q3",
+  "lessonKey": "odoo/1/0/10",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "states 5 | draft_to_done True | done_to_draft False",
+   "states 5 | draft_to_done True | done_to_draft True",
+   "states 5 | draft_to_done False | done_to_draft False",
+   "states 6 | draft_to_done True | done_to_draft False"
+  ],
+  "correctIndex": 0,
+  "why": "من المسودة للإنهاء ممكن، و العكس ممنوع."
+ },
+ {
+  "id": "odoo/1/0/11#q1",
+  "lessonKey": "odoo/1/0/11",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه أول مرحلة عادة؟",
+  "options": [
+   "تحليل المتطلبات",
+   "الانطلاق",
+   "ترحيل البيانات",
+   "الاختبار"
+  ],
+  "correctIndex": 0,
+  "why": "التحليل بيحدد النطاق."
+ },
+ {
+  "id": "odoo/1/0/11#q2",
+  "lessonKey": "odoo/1/0/11",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "ليه الترحيل قبل الانطلاق؟",
+  "options": [
+   "للتأكد من صحة البيانات في النظام الجديد",
+   "لتقليل التكلفة",
+   "لتسريع الشبكة",
+   "لأنه أسهل"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبار على بيانات حقيقية ضروري."
+ },
+ {
+  "id": "odoo/1/0/11#q3",
+  "lessonKey": "odoo/1/0/11",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "phases 5 | first discovery | last go_live | ordered True",
+   "phases 5 | first configuration | last go_live | ordered True",
+   "phases 5 | first discovery | last go_live | ordered False",
+   "phases 6 | first discovery | last go_live | ordered True"
+  ],
+  "correctIndex": 0,
+  "why": "البداية تحليل و النهاية انطلاق، و الخمس مراحل اترتبوا."
+ },
+ {
+  "id": "odoo/1/0/2#q1",
+  "lessonKey": "odoo/1/0/2",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه ترتيب المسار في Odoo؟",
+  "options": [
+   "عرض سعر ثم أمر بيع ثم تسليم ثم فاتورة",
+   "فاتورة ثم عرض سعر",
+   "تسليم ثم عرض سعر",
+   "فاتورة فقط"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب بيتبع دورة البيع."
+ },
+ {
+  "id": "odoo/1/0/2#q2",
+  "lessonKey": "odoo/1/0/2",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيترحل للمحاسبة؟",
+  "options": [
+   "الفاتورة المرحّلة",
+   "عرض السعر",
+   "أمر البيع غير المؤكد",
+   "سلة التسوق"
+  ],
+  "correctIndex": 0,
+  "why": "الفاتورة هي المستند المحاسبي."
+ },
+ {
+  "id": "odoo/1/0/2#q3",
+  "lessonKey": "odoo/1/0/2",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "untaxed 300 | tax 42.0 | total 342.0 | invoiced True",
+   "untaxed 300 | tax 42.0 | total 300 | invoiced False",
+   "untaxed 300 | tax 14.0 | total 314.0 | invoiced True",
+   "untaxed 300 | tax 42.0 | total 342.1 | invoiced True"
+  ],
+  "correctIndex": 0,
+  "why": "300 صافي و 42 ضريبة بإجمالي 342."
+ },
+ {
+  "id": "odoo/1/0/3#q1",
+  "lessonKey": "odoo/1/0/3",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد اكتمال سطر الشراء؟",
+  "options": [
+   "استلام الكمية المطلوبة كاملة",
+   "إنشاء الفاتورة",
+   "تأكيد المورد",
+   "دفع المبلغ"
+  ],
+  "correctIndex": 0,
+  "why": "الاستلام هو المعيار."
+ },
+ {
+  "id": "odoo/1/0/3#q2",
+  "lessonKey": "odoo/1/0/3",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه فايدة الربط بين الشراء و المخزون؟",
+  "options": [
+   "تحديث الكميات تلقائيًا",
+   "زيادة عدد الطلبات",
+   "تقليل الفواتير",
+   "حذف المستودعات"
+  ],
+  "correctIndex": 0,
+  "why": "الاستلام بيحدّث المخزون."
+ },
+ {
+  "id": "odoo/1/0/3#q3",
+  "lessonKey": "odoo/1/0/3",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "lines 2 | done 1 | partial 1",
+   "lines 2 | done 2 | partial 0",
+   "lines 2 | done 0 | partial 2",
+   "lines 2 | done 1 | partial 2"
+  ],
+  "correctIndex": 0,
+  "why": "سطر مكتمل و سطر جزئي."
+ },
+ {
+  "id": "odoo/1/0/4#q1",
+  "lessonKey": "odoo/1/0/4",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه مصدر رصيد المخزون؟",
+  "options": [
+   "مجموع الحركات المسجلة",
+   "إدخال يدوي",
+   "ملف Excel",
+   "تقدير المدير"
+  ],
+  "correctIndex": 0,
+  "why": "الحركات هي السجل."
+ },
+ {
+  "id": "odoo/1/0/4#q2",
+  "lessonKey": "odoo/1/0/4",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه خطر التعديل اليدوي للرصيد؟",
+  "options": [
+   "فقدان التتبع و اختلاف السجل عن الواقع",
+   "زيادة السرعة",
+   "تحسين التقارير",
+   "تقليل التكلفة"
+  ],
+  "correctIndex": 0,
+  "why": "السجل لازم يفضل متسق."
+ },
+ {
+  "id": "odoo/1/0/4#q3",
+  "lessonKey": "odoo/1/0/4",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "moves 4 | on_hand 60 | negative False",
+   "moves 4 | on_hand 100 | negative False",
+   "moves 4 | on_hand -60 | negative True",
+   "moves 4 | on_hand 61 | negative False"
+  ],
+  "correctIndex": 0,
+  "why": "100 ناقص 30 و 20 زائد 10 يساوي 60."
+ },
+ {
+  "id": "odoo/1/0/5#q1",
+  "lessonKey": "odoo/1/0/5",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه شرط ترحيل القيد؟",
+  "options": [
+   "تساوي المدين و الدائن",
+   "وجود عميل",
+   "وجود فاتورة ورقية",
+   "موافقة المورد"
+  ],
+  "correctIndex": 0,
+  "why": "التوازن شرط أساسي."
+ },
+ {
+  "id": "odoo/1/0/5#q2",
+  "lessonKey": "odoo/1/0/5",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه معنى حساب الأصول في القيد؟",
+  "options": [
+   "مدين بزيادة الأصل",
+   "دائن بزيادة الأصل",
+   "لا يظهر",
+   "دائن دائمًا"
+  ],
+  "correctIndex": 0,
+  "why": "زيادة الأصل بتتسجل مدين."
+ },
+ {
+  "id": "odoo/1/0/5#q3",
+  "lessonKey": "odoo/1/0/5",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "lines 4 | debits 620 | credits 620 | balanced True",
+   "lines 4 | debits 620 | credits 500 | balanced False",
+   "lines 4 | debits 500 | credits 620 | balanced False",
+   "lines 4 | debits 620 | credits 621 | balanced True"
+  ],
+  "correctIndex": 0,
+  "why": "المدين 620 و الدائن 620 فالقيد متوازن."
+ },
+ {
+  "id": "odoo/1/0/6#q1",
+  "lessonKey": "odoo/1/0/6",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه فايدة دليل الحسابات؟",
+  "options": [
+   "تنظيم الحسابات لتقارير مالية صحيحة",
+   "تشفير البيانات",
+   "حذف القيود",
+   "تسريع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "التنظيم أساس التقارير."
+ },
+ {
+  "id": "odoo/1/0/6#q2",
+  "lessonKey": "odoo/1/0/6",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه نوع حساب الإيراد؟",
+  "options": [
+   "إيراد",
+   "أصل",
+   "خصم",
+   "مصروف"
+  ],
+  "correctIndex": 0,
+  "why": "الإيراد نوع مستقل."
+ },
+ {
+  "id": "odoo/1/0/6#q3",
+  "lessonKey": "odoo/1/0/6",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "accounts 5 | types 4 | assets 2",
+   "accounts 5 | types 5 | assets 2",
+   "accounts 5 | types 4 | assets 1",
+   "accounts 5 | types 4 | assets 3"
+  ],
+  "correctIndex": 0,
+  "why": "خمسة حسابات من أربعة أنواع، و حسابين أصول."
+ },
+ {
+  "id": "odoo/1/0/7#q1",
+  "lessonKey": "odoo/1/0/7",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه فايدة فصل العقد عن الموظف؟",
+  "options": [
+   "الحفاظ على تاريخ التغييرات",
+   "تقليل عدد الموظفين",
+   "حذف الرواتب",
+   "تسريع التقارير"
+  ],
+  "correctIndex": 0,
+  "why": "التاريخ محفوظ في العقود."
+ },
+ {
+  "id": "odoo/1/0/7#q2",
+  "lessonKey": "odoo/1/0/7",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد العقد الساري؟",
+  "options": [
+   "التاريخ و وجود نهاية أو لا",
+   "اسم الموظف",
+   "رقم القسم",
+   "نوع العقد فقط"
+  ],
+  "correctIndex": 0,
+  "why": "التواريخ هي المعيار."
+ },
+ {
+  "id": "odoo/1/0/7#q3",
+  "lessonKey": "odoo/1/0/7",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "contracts 3 | open 2 | employees 2",
+   "contracts 3 | open 1 | employees 2",
+   "contracts 3 | open 2 | employees 3",
+   "contracts 5 | open 2 | employees 2"
+  ],
+  "correctIndex": 0,
+  "why": "تلات عقود، اتنين مفتوحين، و موظفين اتنين."
+ },
+ {
+  "id": "odoo/1/0/8#q1",
+  "lessonKey": "odoo/1/0/8",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه مثال على بيانات رئيسية؟",
+  "options": [
+   "العميل و المنتج",
+   "فاتورة بيع",
+   "حركة مخزون",
+   "قيد يومية"
+  ],
+  "correctIndex": 0,
+  "why": "الوصف الثابت هو البيانات الرئيسية."
+ },
+ {
+  "id": "odoo/1/0/8#q2",
+  "lessonKey": "odoo/1/0/8",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه اللي يتغير في البيانات الرئيسية؟",
+  "options": [
+   "الوصف زي العنوان و السعر",
+   "عدد الحركات",
+   "تاريخ الفواتير",
+   "أرصدة الحسابات"
+  ],
+  "correctIndex": 0,
+  "why": "الوصف بيتحدث، الحركات بتتسجل."
+ },
+ {
+  "id": "odoo/1/0/8#q3",
+  "lessonKey": "odoo/1/0/8",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "records 5 | master 2 | transactions 3",
+   "records 5 | master 3 | transactions 2",
+   "records 5 | master 2 | transactions 2",
+   "records 5 | master 2 | transactions 4"
+  ],
+  "correctIndex": 0,
+  "why": "سجلين رئيسيين و تلات حركات."
+ },
+ {
+  "id": "odoo/1/0/9#q1",
+  "lessonKey": "odoo/1/0/9",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه فايدة تعدد الشركات؟",
+  "options": [
+   "فصل البيانات و التقارير لكل كيان قانوني",
+   "زيادة عدد المستخدمين",
+   "تقليل التكلفة",
+   "تسريع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيحمي البيانات و التقارير."
+ },
+ {
+  "id": "odoo/1/0/9#q2",
+  "lessonKey": "odoo/1/0/9",
+  "phaseKey": "odoo/1",
+  "kind": "concept",
+  "prompt": "إيه اللي ممكن يتشارك بين الشركات؟",
+  "options": [
+   "دليل حسابات أو منتجات حسب الإعداد",
+   "كل الحركات",
+   "الفواتير",
+   "الأرصدة"
+  ],
+  "correctIndex": 0,
+  "why": "المشاركة اختيارية و محدودة."
+ },
+ {
+  "id": "odoo/1/0/9#q3",
+  "lessonKey": "odoo/1/0/9",
+  "phaseKey": "odoo/1",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "companies 2 | orders 4 | main_total 125 | branch_total 250",
+   "companies 2 | orders 4 | main_total 125 | branch_total 200",
+   "companies 2 | orders 3 | main_total 125 | branch_total 250",
+   "companies 2 | orders 4 | main_total 125 | branch_total 251"
+  ],
+  "correctIndex": 0,
+  "why": "الفرع 250 و الرئيسية 125 من أربع طلبات."
+ },
+ {
   "id": "odoo/11/0/2#q1",
   "lessonKey": "odoo/11/0/2",
   "phaseKey": "odoo/11",
@@ -38745,6 +43785,186 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
+  "id": "odoo/2/0/1#q1",
+  "lessonKey": "odoo/2/0/1",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إمتى يكون القاموس أفضل؟",
+  "options": [
+   "لما تحتاج بحث سريع بالمفتاح",
+   "لما تحتاج ترتيب",
+   "لما العناصر مكررة",
+   "لما تحتاج فهرسة رقمية"
+  ],
+  "correctIndex": 0,
+  "why": "البحث بالمفتاح أسرع في القاموس."
+ },
+ {
+  "id": "odoo/2/0/1#q2",
+  "lessonKey": "odoo/2/0/1",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز القائمة؟",
+  "options": [
+   "بتحافظ على الترتيب و التكرار",
+   "مفيش مفاتيح",
+   "أسرع بحث",
+   "بتشفر البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الترتيب و التكرار من خصائصها."
+ },
+ {
+  "id": "odoo/2/0/1#q3",
+  "lessonKey": "odoo/2/0/1",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "orders 2 | sum 350 | max_id 2 | lookup 250",
+   "orders 2 | sum 250 | max_id 2 | lookup 250",
+   "orders 2 | sum 350 | max_id 1 | lookup 250",
+   "orders 2 | sum 350 | max_id 2 | lookup 251"
+  ],
+  "correctIndex": 0,
+  "why": "طلبين بمجموع 350 و أكبر معرف 2."
+ },
+ {
+  "id": "odoo/2/0/10#q1",
+  "lessonKey": "odoo/2/0/10",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة تلميحات الأنواع؟",
+  "options": [
+   "توضيح العقد و كشف الأخطاء مبكرًا",
+   "تسريع التنفيذ",
+   "تقليل الحجم",
+   "تشفير الكود"
+  ],
+  "correctIndex": 0,
+  "why": "التوضيح بيمنع الالتباس."
+ },
+ {
+  "id": "odoo/2/0/10#q2",
+  "lessonKey": "odoo/2/0/10",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه معنى Optional[dict]؟",
+  "options": [
+   "ممكن ترجع قاموس أو None",
+   "ترجع قاموس دائمًا",
+   "ترجع قائمة",
+   "ترجع رقم"
+  ],
+  "correctIndex": 0,
+  "why": "الاحتمالين موضحين."
+ },
+ {
+  "id": "odoo/2/0/10#q3",
+  "lessonKey": "odoo/2/0/10",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "found 100 | missing True",
+   "found 100 | missing False",
+   "found None | missing True",
+   "found 101 | missing True"
+  ],
+  "correctIndex": 0,
+  "why": "الطلب موجود فالناتج 100، و غير الموجود None."
+ },
+ {
+  "id": "odoo/2/0/11#q1",
+  "lessonKey": "odoo/2/0/11",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة البيئة الافتراضية؟",
+  "options": [
+   "عزل الحزم لكل مشروع",
+   "تسريع الشبكة",
+   "تشفير الملفات",
+   "نسخ احتياطي"
+  ],
+  "correctIndex": 0,
+  "why": "العزل بيمنع التعارض."
+ },
+ {
+  "id": "odoo/2/0/11#q2",
+  "lessonKey": "odoo/2/0/11",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل بدون عزل؟",
+  "options": [
+   "تعارض إصدارات الحزم بين المشاريع",
+   "زيادة السرعة",
+   "نقص المساحة",
+   "تحسن الأمان"
+  ],
+  "correctIndex": 0,
+  "why": "الإصدارات بتتصادم."
+ },
+ {
+  "id": "odoo/2/0/11#q3",
+  "lessonKey": "odoo/2/0/11",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "root /opt/odoo | is_venv True | depth 6 | inside True",
+   "root /opt/odoo | is_venv False | depth 6 | inside True",
+   "root /opt/odoo | is_venv True | depth 6 | inside False",
+   "root /opt/odoo | is_venv True | depth 7 | inside True"
+  ],
+  "correctIndex": 0,
+  "why": "المسار جوه البيئة بعمق 6 مستويات."
+ },
+ {
+  "id": "odoo/2/0/2#q1",
+  "lessonKey": "odoo/2/0/2",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة القيمة الافتراضية؟",
+  "options": [
+   "تخلي المعامل اختياريًا",
+   "تسرع التنفيذ",
+   "تقلل الذاكرة",
+   "بتشفر القيمة"
+  ],
+  "correctIndex": 0,
+  "why": "الاختيارية بتبسط النداء."
+ },
+ {
+  "id": "odoo/2/0/2#q2",
+  "lessonKey": "odoo/2/0/2",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه خطر استخدام قائمة كقيمة افتراضية؟",
+  "options": [
+   "بتتشارك بين النداءات و بتتغير",
+   "بتفشل دائمًا",
+   "بتسرع التنفيذ",
+   "بتنسخ نفسها"
+  ],
+  "correctIndex": 0,
+  "why": "الكائن الافتراضي بيتعمل مرة واحدة."
+ },
+ {
+  "id": "odoo/2/0/2#q3",
+  "lessonKey": "odoo/2/0/2",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "plain 100.0 | disc 90.0 | kw 24.0",
+   "plain 100.0 | disc 90.0 | kw 30.0",
+   "plain 100.0 | disc 100.0 | kw 24.0",
+   "plain 100.0 | disc 90.0 | kw 24.1"
+  ],
+  "correctIndex": 0,
+  "why": "خصم 10% بيدي 90، و 3×10 بخصم 20% بيدي 24."
+ },
+ {
   "id": "odoo/2/0/3#q1",
   "lessonKey": "odoo/2/0/3",
   "phaseKey": "odoo/2",
@@ -38833,6 +44053,231 @@
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "odoo/2/0/5#q1",
+  "lessonKey": "odoo/2/0/5",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة التقسيم لموديولات؟",
+  "options": [
+   "تنظيم الكود و إعادة الاستخدام",
+   "تقليل الملفات",
+   "تسريع الشبكة",
+   "تشفير الكود"
+  ],
+  "correctIndex": 0,
+  "why": "التنظيم بيسهل الصيانة."
+ },
+ {
+  "id": "odoo/2/0/5#q2",
+  "lessonKey": "odoo/2/0/5",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين import و from import؟",
+  "options": [
+   "التاني بيجيب أسماء محددة للاستخدام المباشر",
+   "مفيش فرق",
+   "التاني أبطأ",
+   "التاني بيمنع الاستخدام"
+  ],
+  "correctIndex": 0,
+  "why": "الأسماء بتتوفر محليًا."
+ },
+ {
+  "id": "odoo/2/0/5#q3",
+  "lessonKey": "odoo/2/0/5",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "sqrt 12 | date 2026-12-09 | common ('a', 2)",
+   "sqrt 12 | date 2026-12-09 | common ('b', 1)",
+   "sqrt 144 | date 2026-12-09 | common ('a', 2)",
+   "sqrt 12 | date 2026-12-09 | common ('a', 3)"
+  ],
+  "correctIndex": 0,
+  "why": "الجذر 12 و الأكثر تكرارًا a مرتين."
+ },
+ {
+  "id": "odoo/2/0/6#q1",
+  "lessonKey": "odoo/2/0/6",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إمتى ترفع استثناء؟",
+  "options": [
+   "لما الحالة غير قابلة للمتابعة",
+   "لما القيمة صحيحة",
+   "دائمًا",
+   "أبدًا"
+  ],
+  "correctIndex": 0,
+  "why": "الرفع للخطأ الحقيقي."
+ },
+ {
+  "id": "odoo/2/0/6#q2",
+  "lessonKey": "odoo/2/0/6",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "ليه ما نلتقطش كل الاستثناءات؟",
+  "options": [
+   "عشان ما نخفيش أخطاء حقيقية",
+   "لأنه أبطأ",
+   "لأنه أصعب",
+   "لأنه غير مسموح"
+  ],
+  "correctIndex": 0,
+  "why": "الالتقاط العام بيخفي المشاكل."
+ },
+ {
+  "id": "odoo/2/0/6#q3",
+  "lessonKey": "odoo/2/0/6",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "values 3 | ok 2 | failed 1",
+   "values 3 | ok 3 | failed 0",
+   "values 3 | ok 1 | failed 2",
+   "values 3 | ok 2 | failed 2"
+  ],
+  "correctIndex": 0,
+  "why": "قيمة واحدة فشلت في التحويل."
+ },
+ {
+  "id": "odoo/2/0/7#q1",
+  "lessonKey": "odoo/2/0/7",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله الديكوريتور؟",
+  "options": [
+   "يضيف سلوك للدالة بدون تعديلها",
+   "يحذف الدالة",
+   "يغير الاسم فقط",
+   "يسرع التنفيذ"
+  ],
+  "correctIndex": 0,
+  "why": "التغليف بيضيف سلوك."
+ },
+ {
+  "id": "odoo/2/0/7#q2",
+  "lessonKey": "odoo/2/0/7",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة functools.wraps؟",
+  "options": [
+   "الحفاظ على اسم و وصف الدالة الأصلية",
+   "تسريع النداء",
+   "تشفير الناتج",
+   "حذف المعاملات"
+  ],
+  "correctIndex": 0,
+  "why": "بيحفظ البيانات الوصفية."
+ },
+ {
+  "id": "odoo/2/0/7#q3",
+  "lessonKey": "odoo/2/0/7",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "value 30 | calls 1",
+   "value 30 | calls 2",
+   "value 10 | calls 1",
+   "value 32 | calls 1"
+  ],
+  "correctIndex": 0,
+  "why": "نداء واحد و الناتج 30."
+ },
+ {
+  "id": "odoo/2/0/8#q1",
+  "lessonKey": "odoo/2/0/8",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة الاستيعاب؟",
+  "options": [
+   "كود أقصر و نية أوضح",
+   "تنفيذ أبطأ",
+   "ذاكرة أقل",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الاختصار بيسهل القراءة."
+ },
+ {
+  "id": "odoo/2/0/8#q2",
+  "lessonKey": "odoo/2/0/8",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إمتى يبقى الاستيعاب غير واضح؟",
+  "options": [
+   "لما الشرط و التحويل معقدين جدًا",
+   "لما القائمة صغيرة",
+   "لما النوع رقمي",
+   "لما الناتج مجموع"
+  ],
+  "correctIndex": 0,
+  "why": "التعقيد بيقلل الوضوح."
+ },
+ {
+  "id": "odoo/2/0/8#q3",
+  "lessonKey": "odoo/2/0/8",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "lines 3 | kept 2 | total 48",
+   "lines 3 | kept 3 | total 48",
+   "lines 3 | kept 2 | total 20",
+   "lines 3 | kept 2 | total 49"
+  ],
+  "correctIndex": 0,
+  "why": "سطرين بكمية موجبة بمجموع 48."
+ },
+ {
+  "id": "odoo/2/0/9#q1",
+  "lessonKey": "odoo/2/0/9",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيضمنه مدير السياق؟",
+  "options": [
+   "تنفيذ التنظيف حتى مع الخطأ",
+   "تسريع الكود",
+   "تقليل الذاكرة",
+   "تشفير البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "الضمان هو الميزة."
+ },
+ {
+  "id": "odoo/2/0/9#q2",
+  "lessonKey": "odoo/2/0/9",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد commit أو rollback؟",
+  "options": [
+   "وجود استثناء من عدمه",
+   "اسم الملف",
+   "عدد الأسطر",
+   "نوع القاعدة"
+  ],
+  "correctIndex": 0,
+  "why": "الاستثناء بيقلب النتيجة."
+ },
+ {
+  "id": "odoo/2/0/9#q3",
+  "lessonKey": "odoo/2/0/9",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط？",
+  "options": [
+   "steps ['begin', 'work', 'commit'] | closed True",
+   "steps ['begin', 'work', 'rollback'] | closed False",
+   "steps ['work', 'commit'] | closed True",
+   "steps ['begin', 'work', 'commit'] | closed False"
+  ],
+  "correctIndex": 0,
+  "why": "ثلاث خطوات آخرها commit."
  },
  {
   "id": "odoo/3/0/1#q1",
