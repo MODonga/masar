@@ -41940,6 +41940,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/2/0/11#q1",
+  "lessonKey": "mobile/2/0/11",
+  "phaseKey": "mobile/2",
+  "kind": "concept",
+  "prompt": "onPressIn بيتنادى إمتى؟",
+  "options": [
+   "لما الضغط يبدأ",
+   "لما الإصبع يتشال",
+   "بعد 500 مللي ثانية",
+   "لما العنصر يتخفى"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة للمرحلة الأولى."
+ },
+ {
+  "id": "mobile/2/0/11#q2",
+  "lessonKey": "mobile/2/0/11",
+  "phaseKey": "mobile/2",
+  "kind": "concept",
+  "prompt": "لو الإصبع قعد أكتر من 500 مللي ثانية، بيتنادى إيه؟",
+  "options": [
+   "onLongPress",
+   "onPress بس",
+   "onPressOut بس",
+   "مفيش حاجة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحدد الشرط ده صريح."
+ },
+ {
+  "id": "mobile/2/0/11#q3",
+  "lessonKey": "mobile/2/0/11",
+  "phaseKey": "mobile/2",
+  "kind": "concept",
+  "prompt": "HitRect بيعمل إيه؟",
+  "options": [
+   "بيحدد مساحة اللمس حوالين العنصر",
+   "بيغيّر لون العنصر",
+   "بيلغي onPressOut",
+   "بيزوّد حجم الخط"
+  ],
+  "correctIndex": 0,
+  "why": "موجود عشان الصوابع مش دقيقة."
+ },
+ {
   "lessonKey": "mobile/2/0/12",
   "kind": "concept",
   "prompt": "إيه معنى parameter ليه default value؟",
@@ -42568,6 +42613,51 @@
   ],
   "correctIndex": 0,
   "why": "ده اللي الصفحة بتنصح بيه."
+ },
+ {
+  "id": "mobile/3/0/10#q1",
+  "lessonKey": "mobile/3/0/10",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "الـ status bar بيعرض إيه من اللي جوه الصفحة؟",
+  "options": [
+   "الوقت و مستوى البطارية و أيقونات حالة",
+   "أسماء التطبيقات",
+   "الـ logs",
+   "ملفات المشروع"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة للمنطقة دي."
+ },
+ {
+  "id": "mobile/3/0/10#q2",
+  "lessonKey": "mobile/3/0/10",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "لو فيه أكتر من StatusBar mounted، الـ props بتتدمج إزاي؟",
+  "options": [
+   "بترتيب التركيب",
+   "بترتيب أبجدي",
+   "آخر واحد بيتلغى",
+   "مش بتتدمج خالص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول merged in the order mounted."
+ },
+ {
+  "id": "mobile/3/0/10#q3",
+  "lessonKey": "mobile/3/0/10",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "ليه مش منصوح تخلط الـ static API و الـ component على نفس الـ prop؟",
+  "options": [
+   "قيمة الـ static بتتلغى في الرندر اللي بعده",
+   "الـ component بيقع",
+   "الـ static أسرع فبيغلب",
+   "مفيش مشكلة أصلًا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشرح الـ override."
  },
  {
   "lessonKey": "mobile/3/0/11",

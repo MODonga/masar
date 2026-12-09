@@ -67,6 +67,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-pressable",
+   "name": "React Native: Pressable",
+   "url": "https://reactnative.dev/docs/pressable",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Pressable · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-statusbar",
+   "name": "React Native: StatusBar",
+   "url": "https://reactnative.dev/docs/statusbar",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "StatusBar · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -305,6 +327,87 @@
    "passCheck": [
     "onRequestClose مذكور كرد فعل لزرار الرجوع",
     "مذكور إن BackHandler مش بيطلع أحداث طول ما الـ modal مفتوح"
+   ]
+  },
+  {
+   "key": "mobile/2/0/11",
+   "trackSlug": "mobile",
+   "phaseOrder": 2,
+   "topic": "Pressable & Touch Feedback",
+   "sourceSlug": "rn-pressable",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "Pressable بيلقط مراحل الضغط",
+     "body": "Pressable مش مجرد زرار: هو Core Component wrapper بيلقط مراحل الضغط المختلفة على أي children جواه، فتقدر تبني الـ feedback اللي يناسبك.",
+     "quotes": [
+      "Pressable is a Core Component wrapper that can detect various stages of press interactions on any of its defined children."
+     ]
+    },
+    {
+     "heading": "الترتيب: in ثم out ثم press",
+     "body": "الصفحة بتحدد الترتيب: onPressIn لما الضغط يبدأ، و onPressOut لما الإصبع يتشال، و بعدين onPress. لو الإصبع قعد أكتر من 500 مللي ثانية، onLongPress هو اللي بيتنادى.",
+     "quotes": [
+      "onPressIn is called when a press is activated.",
+      "If the person leaves their finger longer than 500 milliseconds before removing it, onLongPress is triggered."
+     ]
+    },
+    {
+     "heading": "ليه HitRect موجود",
+     "body": "الصوابع مش دقيقة، فالمستخدم بيدوس على العنصر الغلط أو بيعدي منطقة التنشيط. عشان كده Pressable فيه HitRect اختياري بيوسّع مساحة اللمس حوالين العنصر.",
+     "quotes": [
+      "Fingers are not the most precise instruments, and it is common for users to accidentally activate the wrong element or miss the activation area.",
+      "To help, Pressable has an optional HitRect you can use to define how far a touch can register away from the wrapped element."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Pressable و اكتب ترتيب الـ callbacks لما المستخدم يدوس و يسيب، و بعدين اكتب إمتى onLongPress بيتنادى بالرقم اللي في الصفحة.",
+   "passCheck": [
+    "ترتيب onPressIn و onPressOut و onPress مكتوب صح",
+    "شرط الـ long press مكتوب بالرقم (500 مللي ثانية)"
+   ]
+  },
+  {
+   "key": "mobile/3/0/10",
+   "trackSlug": "mobile",
+   "phaseOrder": 3,
+   "topic": "StatusBar",
+   "sourceSlug": "rn-statusbar",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ status bar بيعرض إيه",
+     "body": "الصفحة بتعرّف المنطقة اللي فوق الشاشة: الوقت، شبكة الواي فاي و الموبايل، مستوى البطارية و أيقونات حالة تانية.",
+     "quotes": [
+      "The status bar is the zone, typically at the top of the screen, that displays the current time, Wi-Fi and cellular network information, battery level and/or other status icons."
+     ]
+    },
+    {
+     "heading": "أكتر من StatusBar في نفس الوقت",
+     "body": "ممكن يكون فيه أكتر من StatusBar mounted في نفس الوقت، و الصفحة بتقول إن الـ props بتتدمج بترتيب التركيب.",
+     "quotes": [
+      "It is possible to have multiple StatusBar components mounted at the same time.",
+      "The props will be merged in the order the StatusBar components were mounted."
+     ]
+    },
+    {
+     "heading": "متعملش الحاجة مرتين",
+     "body": "لو استخدمت الـ static API و الـ component على نفس الـ prop، اللي جاي من الـ static بيتلغى في الرندر اللي بعده، فالصفحة مش بتنصح بالخلط.",
+     "quotes": [
+      "It is however not recommended to use the static API and the component for the same prop because any value set by the static API will get overridden by the one set by the component in the next render."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة StatusBar و اكتب إيه اللي بيحصل لو ظبطت نفس الـ prop بالـ static API و بالـ component مع بعض، و اذكر حاجة واحدة بتظهرها الـ status bar.",
+   "passCheck": [
+    "الـ override مذكور و في أي رندر بيحصل",
+    "عنصر واحد على الأقل من اللي بيعرضهم الـ status bar مذكور"
    ]
   }
  ],
@@ -578,6 +681,96 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتحذر من ده صريح."
+  },
+  {
+   "id": "mobile/2/0/11#q1",
+   "lessonKey": "mobile/2/0/11",
+   "phaseKey": "mobile/2",
+   "kind": "concept",
+   "prompt": "onPressIn بيتنادى إمتى؟",
+   "options": [
+    "لما الضغط يبدأ",
+    "لما الإصبع يتشال",
+    "بعد 500 مللي ثانية",
+    "لما العنصر يتخفى"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة للمرحلة الأولى."
+  },
+  {
+   "id": "mobile/2/0/11#q2",
+   "lessonKey": "mobile/2/0/11",
+   "phaseKey": "mobile/2",
+   "kind": "concept",
+   "prompt": "لو الإصبع قعد أكتر من 500 مللي ثانية، بيتنادى إيه؟",
+   "options": [
+    "onLongPress",
+    "onPress بس",
+    "onPressOut بس",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتحدد الشرط ده صريح."
+  },
+  {
+   "id": "mobile/2/0/11#q3",
+   "lessonKey": "mobile/2/0/11",
+   "phaseKey": "mobile/2",
+   "kind": "concept",
+   "prompt": "HitRect بيعمل إيه؟",
+   "options": [
+    "بيحدد مساحة اللمس حوالين العنصر",
+    "بيغيّر لون العنصر",
+    "بيلغي onPressOut",
+    "بيزوّد حجم الخط"
+   ],
+   "correctIndex": 0,
+   "why": "موجود عشان الصوابع مش دقيقة."
+  },
+  {
+   "id": "mobile/3/0/10#q1",
+   "lessonKey": "mobile/3/0/10",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "الـ status bar بيعرض إيه من اللي جوه الصفحة؟",
+   "options": [
+    "الوقت و مستوى البطارية و أيقونات حالة",
+    "أسماء التطبيقات",
+    "الـ logs",
+    "ملفات المشروع"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة للمنطقة دي."
+  },
+  {
+   "id": "mobile/3/0/10#q2",
+   "lessonKey": "mobile/3/0/10",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "لو فيه أكتر من StatusBar mounted، الـ props بتتدمج إزاي؟",
+   "options": [
+    "بترتيب التركيب",
+    "بترتيب أبجدي",
+    "آخر واحد بيتلغى",
+    "مش بتتدمج خالص"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول merged in the order mounted."
+  },
+  {
+   "id": "mobile/3/0/10#q3",
+   "lessonKey": "mobile/3/0/10",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "ليه مش منصوح تخلط الـ static API و الـ component على نفس الـ prop؟",
+   "options": [
+    "قيمة الـ static بتتلغى في الرندر اللي بعده",
+    "الـ component بيقع",
+    "الـ static أسرع فبيغلب",
+    "مفيش مشكلة أصلًا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتشرح الـ override."
   }
  ]
 }
