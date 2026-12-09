@@ -66870,6 +66870,96 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/1/0/15#q1",
+  "lessonKey": "web/1/0/15",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "flex-grow: 2 معناها إيه؟",
+  "options": [
+   "العنصر بياخد ضعف نصيب العنصر اللي grow بتاعه 1",
+   "العرض بيبقى 2px",
+   "العنصر بياخد مساحة عمودين",
+   "بيتكرر مرتين"
+  ],
+  "correctIndex": 0,
+  "why": "ده معناها."
+ },
+ {
+  "id": "web/1/0/15#q2",
+  "lessonKey": "web/1/0/15",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "المساحة الحرة بتتحسب إزاي؟",
+  "options": [
+   "عرض الحاوية ناقص مجموع الـ flex-basis",
+   "عرض الحاوية كله",
+   "الـ margin بس",
+   "مفيش حساب"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفها."
+ },
+ {
+  "id": "web/1/0/15#q3",
+  "lessonKey": "web/1/0/15",
+  "phaseKey": "web/1",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "A 2 100px 233.33",
+   "A 2 100px 233.33\nB 1 100px 166.67",
+   "A 2 100px 233.33\nB 1 100px 166.67 (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
+  "id": "web/1/0/16#q1",
+  "lessonKey": "web/1/0/16",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "grid-column: 2 / span 2 معناها إيه؟",
+  "options": [
+   "ابدأ من الخط 2 و خد عمودين",
+   "ابدأ من العمود 2 و خد خطين",
+   "خد عمودين من الأول",
+   "مفيش معنى"
+  ],
+  "correctIndex": 0,
+  "why": "ده معناها."
+ },
+ {
+  "id": "web/1/0/16#q2",
+  "lessonKey": "web/1/0/16",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "ليه repeat(4, 100px) عندها 5 خطوط؟",
+  "options": [
+   "لأن الخطوط بتحوط الأعمدة من الجهتين",
+   "لأن فيه عمود زيادة",
+   "لأن الـ gap بيتحسب خط",
+   "ده خطأ في المتصفح"
+  ],
+  "correctIndex": 0,
+  "why": "ده طبيعي."
+ },
+ {
+  "id": "web/1/0/16#q3",
+  "lessonKey": "web/1/0/16",
+  "phaseKey": "web/1",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "a auto auto auto 8",
+   "a auto auto auto 8\nb 2 span 2 1 118\nc auto auto auto 338\nd auto auto auto 8",
+   "a auto auto auto 8\nb 2 span 2 1 118",
+   "a auto auto auto 8\nb 2 span 2 1 118\nc auto auto auto 338\nd auto auto auto 8 (سطر زيادة)"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
   "id": "web/1/0/2#q1",
   "lessonKey": "web/1/0/2",
   "phaseKey": "web/1",
@@ -67095,6 +67185,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/1/0/8#q1",
+  "lessonKey": "web/1/0/8",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيدخل في clientWidth؟",
+  "options": [
+   "المحتوى و الـ padding",
+   "المحتوى و الـ border",
+   "الـ margin كمان",
+   "الـ border بس"
+  ],
+  "correctIndex": 0,
+  "why": "الـ padding بس اللي داخل."
+ },
+ {
+  "id": "web/1/0/8#q2",
+  "lessonKey": "web/1/0/8",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "إمتى border-box بيقلل العرض الكلي؟",
+  "options": [
+   "لما padding أو border موجودين",
+   "لما مفيش padding",
+   "لما height متحدد",
+   "مش بيقلله أبدًا"
+  ],
+  "correctIndex": 0,
+  "why": "ده الفرق."
+ },
+ {
+  "id": "web/1/0/8#q3",
+  "lessonKey": "web/1/0/8",
+  "phaseKey": "web/1",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "c 220 230 230 30",
+   "c 220 230 230 30\nb 190 200 200 30",
+   "c 220 230 230 30\nb 190 200 200 30 (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
+ },
+ {
   "id": "web/1/0/9#q1",
   "lessonKey": "web/1/0/9",
   "phaseKey": "web/1",
@@ -67228,6 +67363,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/10/0/9#q1",
+  "lessonKey": "web/10/0/9",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "الـ IntersectionObserver بيغنيك عن إيه؟",
+  "options": [
+   "قراءة scroll و حساب الموضع يدويًا",
+   "تحميل الصور",
+   "كتابة CSS",
+   "الـ routing"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيعمله."
+ },
+ {
+  "id": "web/10/0/9#q2",
+  "lessonKey": "web/10/0/9",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "الـ threshold: [0, 0.5, 1] معناها إيه؟",
+  "options": [
+   "الكولباك هيتنفّذ عند 0% و 50% و 100% ظهور",
+   "العنصر لازم يظهر 1 مرة",
+   "بيتحسب 0.5 ثانية",
+   "مفيش معنى"
+  ],
+  "correctIndex": 0,
+  "why": "ده معناها."
+ },
+ {
+  "id": "web/10/0/9#q3",
+  "lessonKey": "web/10/0/9",
+  "phaseKey": "web/10",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"} (سطر زيادة)",
+   "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"}",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
  },
  {
   "id": "web/11/0/0#q1",
@@ -72313,6 +72493,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/9/0/11#q1",
+  "lessonKey": "web/9/0/11",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "1cqw بيساوي إيه؟",
+  "options": [
+   "1% من عرض الحاوية",
+   "1% من عرض الشاشة",
+   "1rem",
+   "1px"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفها."
+ },
+ {
+  "id": "web/9/0/11#q2",
+  "lessonKey": "web/9/0/11",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتحط على الحاوية؟",
+  "options": [
+   "container-type: inline-size",
+   "display: block",
+   "overflow: hidden",
+   "position: sticky"
+  ],
+  "correctIndex": 0,
+  "why": "ده شرط الحساب."
+ },
+ {
+  "id": "web/9/0/11#q3",
+  "lessonKey": "web/9/0/11",
+  "phaseKey": "web/9",
+  "kind": "output",
+  "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+  "options": [
+   "300 15px",
+   "300 15px\n600 30px",
+   "300 15px\n600 30px (سطر زيادة)",
+   "خطأ في الـ console"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output الحقيقي من المتصفح."
  },
  {
   "id": "web/9/0/13#q1",

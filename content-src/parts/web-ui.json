@@ -7525,6 +7525,101 @@
    "status": "published",
    "checkedAt": "2026-12-09",
    "expected": "p1 rtl ltr isolate\np2 rtl ltr isolate-override\n"
+  },
+  {
+   "key": "web/1/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "The Box Model",
+   "sourceSlug": "mdn-box-model",
+   "lang": "browser",
+   "explanation": "box-sizing: content-box بيخلي width المقاس الداخلي، فالـ padding و الـ border بيتزادوا فوقه.\nbox-sizing: border-box بيخلي width المقاس الكلي، فالـ clientWidth بيبقى width ناقص الـ border.",
+   "code": "<!doctype html>\n<html><head><style>\n.box { width: 200px; padding: 10px; border: 5px solid }\n.content { box-sizing: content-box }\n.border { box-sizing: border-box }\n</style></head><body>\n<div class=\"box content\" id=\"c\"></div>\n<div class=\"box border\" id=\"b\"></div>\n<script>\nfor (const id of ['c', 'b']) {\n  const el = document.getElementById(id)\n  const r = el.getBoundingClientRect()\n  console.log(id, el.clientWidth, el.offsetWidth, r.width, r.height)\n}\n</script></body></html>",
+   "exercise": "غيّر الـ padding لـ 20px و اتأكد إن الفرق بين clientWidth و offsetWidth لسه 10.",
+   "passCheck": [
+    "الـ offsetWidth كبر 20 في الحالتين",
+    "الفرق بين clientWidth و offsetWidth فضل 10"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "c 220 230 230 30\nb 190 200 200 30\n"
+  },
+  {
+   "key": "web/1/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "Flexbox",
+   "sourceSlug": "mdn-flexbox",
+   "lang": "browser",
+   "explanation": "flex-grow بيقسم المساحة الحرة بنسبة، مش بيحدد العرض النهائي لوحده.\nflex-basis هو نقطة البداية، و المساحة الحرة = عرض الحاوية ناقص مجموع الـ basis.",
+   "code": "<!doctype html>\n<html><head><style>\n.row { display: flex; width: 400px }\n.a { flex: 2 1 100px }\n.b { flex: 1 1 100px }\n</style></head><body>\n<div class=\"row\"><div class=\"a\">A</div><div class=\"b\">B</div></div>\n<script>\nconst row = document.querySelector('.row')\nfor (const el of row.children) {\n  const cs = getComputedStyle(el)\n  const w = el.getBoundingClientRect().width\n  console.log(el.textContent, cs.flexGrow, cs.flexBasis,\n    Math.round(w * 100) / 100)\n}\n</script></body></html>",
+   "exercise": "خلي الـ .b تبقى flex: 3 1 100px و شوف العرضين اتوزعوا إزاي.",
+   "passCheck": [
+    "عرض A قل و عرض B كبر",
+    "مجموع العرضين فضل 400"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "A 2 100px 233.33\nB 1 100px 166.67\n"
+  },
+  {
+   "key": "web/1/0/16",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "CSS Grid",
+   "sourceSlug": "mdn-grid",
+   "lang": "browser",
+   "explanation": "أرقام الأعمدة في grid هي أرقام خطوط، مش أرقام أعمدة: repeat(4, 100px) عندها 5 خطوط.\ngrid-column: 2 / span 2 معناها ابدأ من الخط 2 و خد عمودين، و ده اللي بيتطبّق كـ gridColumnStart و End.",
+   "code": "<!doctype html>\n<html><head><style>\n.g { display: grid; grid-template-columns: repeat(4, 100px); gap: 10px }\n.g div:nth-child(2) { grid-column: 2 / span 2; grid-row: 1 / span 2 }\n</style></head><body>\n<div class=\"g\"><div>a</div><div>b</div><div>c</div><div>d</div></div>\n<script>\nconst g = document.querySelector('.g')\nfor (const el of g.children) {\n  const cs = getComputedStyle(el)\n  console.log(el.textContent, cs.gridColumnStart, cs.gridColumnEnd,\n    cs.gridRowStart, el.offsetLeft)\n}\n</script></body></html>",
+   "exercise": "غيّر الـ placement لـ 1 / span 3 و اتأكد إن offsetLeft بقى صفر.",
+   "passCheck": [
+    "b بقى بيبدأ من offsetLeft 0",
+    "قيم gridColumnStart اتغيّرت"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "a auto auto auto 8\nb 2 span 2 1 118\nc auto auto auto 338\nd auto auto auto 8\n"
+  },
+  {
+   "key": "web/9/0/11",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Container Queries",
+   "sourceSlug": "mdn-container",
+   "lang": "browser",
+   "explanation": "وحدة cqw = 1% من عرض الحاوية، فبتتغيّر مع الحاوية نفسها مش مع الشاشة.\ncontainer-type: inline-size هو اللي بيسجّل الحاوية، و من غيره الـ cqw مش هيتحسب.",
+   "code": "<!doctype html>\n<html><head><style>\n.wrap { container-type: inline-size }\nh3 { font-size: 5cqw; margin: 0 }\n</style></head><body>\n<div class=\"wrap\" style=\"width: 300px\"><h3>a</h3></div>\n<div class=\"wrap\" style=\"width: 600px\"><h3>b</h3></div>\n<script>\nfor (const w of document.querySelectorAll('.wrap')) {\n  const h = w.querySelector('h3')\n  const fs = getComputedStyle(h).fontSize\n  console.log(w.getBoundingClientRect().width, fs)\n}\n</script></body></html>",
+   "exercise": "غيّر الـ font-size لـ 10cqw و اتأكد إن كل حجم بقى الضعف.",
+   "passCheck": [
+    "الحجمين بقوا 30px و 60px",
+    "عرض الحاويتين ما اتغيّرش"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "300 15px\n600 30px\n"
+  },
+  {
+   "key": "web/10/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Intersection Observer",
+   "sourceSlug": "mdn-intersection",
+   "lang": "browser",
+   "explanation": "الـ IntersectionObserver بيبلّغك لما عنصر يدخل أو يخرج من الشاشة، من غير ما تقرا scroll بنفسك.\nالـ threshold بتحدد نسب الظهور اللي بيتنفّذ عندها الكولباك، و isIntersecting بيقول هل العنصر ظاهر دلوقتي.",
+   "code": "<!doctype html>\n<html><head><style>body{margin:0;font:16px sans-serif}</style></head><body>\n<div id=\"tall\" style=\"height:1500px\">tall</div>\n<div id=\"low\" style=\"height:200px\">low</div>\n<script>\nconst seen = {}\nconst ob = new IntersectionObserver((es) => {\n  for (const e of es) {\n    seen[e.target.id] = e.isIntersecting + \" \" +\n      e.intersectionRatio.toFixed(2)\n  }\n  if (Object.keys(seen).length === 2) console.log(JSON.stringify(seen))\n}, { threshold: [0, 0.5, 1] })\nob.observe(document.getElementById(\"tall\"))\nob.observe(document.getElementById(\"low\"))\n</script></body></html>",
+   "exercise": "غيّر الـ threshold لـ [0.25] و اتأكد إن الكولباك اتنفّذ مرة واحدة بس بعد الـ scroll.",
+   "passCheck": [
+    "الـ tall بيتطبع true 0.48",
+    "الـ low بيتطبع false 0.00"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "expected": "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"}\n"
   }
  ],
  "questions": [
@@ -15264,6 +15359,231 @@
     "p1 rtl ltr isolate\np2 rtl ltr isolate-override",
     "p1 rtl ltr isolate\np2 rtl ltr isolate-override (سطر زيادة)",
     "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من المتصفح."
+  },
+  {
+   "id": "web/1/0/8#q1",
+   "lessonKey": "web/1/0/8",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "إيه اللي بيدخل في clientWidth؟",
+   "options": [
+    "المحتوى و الـ padding",
+    "المحتوى و الـ border",
+    "الـ margin كمان",
+    "الـ border بس"
+   ],
+   "correctIndex": 0,
+   "why": "الـ padding بس اللي داخل."
+  },
+  {
+   "id": "web/1/0/8#q2",
+   "lessonKey": "web/1/0/8",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "إمتى border-box بيقلل العرض الكلي؟",
+   "options": [
+    "لما padding أو border موجودين",
+    "لما مفيش padding",
+    "لما height متحدد",
+    "مش بيقلله أبدًا"
+   ],
+   "correctIndex": 0,
+   "why": "ده الفرق."
+  },
+  {
+   "id": "web/1/0/8#q3",
+   "lessonKey": "web/1/0/8",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+   "options": [
+    "c 220 230 230 30",
+    "c 220 230 230 30\nb 190 200 200 30",
+    "c 220 230 230 30\nb 190 200 200 30 (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من المتصفح."
+  },
+  {
+   "id": "web/1/0/15#q1",
+   "lessonKey": "web/1/0/15",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "flex-grow: 2 معناها إيه؟",
+   "options": [
+    "العنصر بياخد ضعف نصيب العنصر اللي grow بتاعه 1",
+    "العرض بيبقى 2px",
+    "العنصر بياخد مساحة عمودين",
+    "بيتكرر مرتين"
+   ],
+   "correctIndex": 0,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/1/0/15#q2",
+   "lessonKey": "web/1/0/15",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "المساحة الحرة بتتحسب إزاي؟",
+   "options": [
+    "عرض الحاوية ناقص مجموع الـ flex-basis",
+    "عرض الحاوية كله",
+    "الـ margin بس",
+    "مفيش حساب"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفها."
+  },
+  {
+   "id": "web/1/0/15#q3",
+   "lessonKey": "web/1/0/15",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+   "options": [
+    "A 2 100px 233.33",
+    "A 2 100px 233.33\nB 1 100px 166.67",
+    "A 2 100px 233.33\nB 1 100px 166.67 (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من المتصفح."
+  },
+  {
+   "id": "web/1/0/16#q1",
+   "lessonKey": "web/1/0/16",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "grid-column: 2 / span 2 معناها إيه؟",
+   "options": [
+    "ابدأ من الخط 2 و خد عمودين",
+    "ابدأ من العمود 2 و خد خطين",
+    "خد عمودين من الأول",
+    "مفيش معنى"
+   ],
+   "correctIndex": 0,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/1/0/16#q2",
+   "lessonKey": "web/1/0/16",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "ليه repeat(4, 100px) عندها 5 خطوط؟",
+   "options": [
+    "لأن الخطوط بتحوط الأعمدة من الجهتين",
+    "لأن فيه عمود زيادة",
+    "لأن الـ gap بيتحسب خط",
+    "ده خطأ في المتصفح"
+   ],
+   "correctIndex": 0,
+   "why": "ده طبيعي."
+  },
+  {
+   "id": "web/1/0/16#q3",
+   "lessonKey": "web/1/0/16",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+   "options": [
+    "a auto auto auto 8",
+    "a auto auto auto 8\nb 2 span 2 1 118\nc auto auto auto 338\nd auto auto auto 8",
+    "a auto auto auto 8\nb 2 span 2 1 118",
+    "a auto auto auto 8\nb 2 span 2 1 118\nc auto auto auto 338\nd auto auto auto 8 (سطر زيادة)"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من المتصفح."
+  },
+  {
+   "id": "web/9/0/11#q1",
+   "lessonKey": "web/9/0/11",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "1cqw بيساوي إيه؟",
+   "options": [
+    "1% من عرض الحاوية",
+    "1% من عرض الشاشة",
+    "1rem",
+    "1px"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريفها."
+  },
+  {
+   "id": "web/9/0/11#q2",
+   "lessonKey": "web/9/0/11",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يتحط على الحاوية؟",
+   "options": [
+    "container-type: inline-size",
+    "display: block",
+    "overflow: hidden",
+    "position: sticky"
+   ],
+   "correctIndex": 0,
+   "why": "ده شرط الحساب."
+  },
+  {
+   "id": "web/9/0/11#q3",
+   "lessonKey": "web/9/0/11",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+   "options": [
+    "300 15px",
+    "300 15px\n600 30px",
+    "300 15px\n600 30px (سطر زيادة)",
+    "خطأ في الـ console"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output الحقيقي من المتصفح."
+  },
+  {
+   "id": "web/10/0/9#q1",
+   "lessonKey": "web/10/0/9",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ IntersectionObserver بيغنيك عن إيه؟",
+   "options": [
+    "قراءة scroll و حساب الموضع يدويًا",
+    "تحميل الصور",
+    "كتابة CSS",
+    "الـ routing"
+   ],
+   "correctIndex": 0,
+   "why": "ده اللي بيعمله."
+  },
+  {
+   "id": "web/10/0/9#q2",
+   "lessonKey": "web/10/0/9",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "الـ threshold: [0, 0.5, 1] معناها إيه؟",
+   "options": [
+    "الكولباك هيتنفّذ عند 0% و 50% و 100% ظهور",
+    "العنصر لازم يظهر 1 مرة",
+    "بيتحسب 0.5 ثانية",
+    "مفيش معنى"
+   ],
+   "correctIndex": 0,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/10/0/9#q3",
+   "lessonKey": "web/10/0/9",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "الـ console هيطبع إيه لما تفتح الصفحة زي ما هي؟",
+   "options": [
+    "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"} (سطر زيادة)",
+    "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"}",
+    "خطأ في الـ console",
+    null
    ],
    "correctIndex": 1,
    "why": "ده الـ output الحقيقي من المتصفح."

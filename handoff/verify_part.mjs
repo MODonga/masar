@@ -68,6 +68,9 @@ for (const l of lessons) {
   else if (Number(l.key.split('/')[1]) !== l.phaseOrder) fail('lesson ' + l.key, 'phaseOrder ' + l.phaseOrder + ' does not match the key')
   if (!['published', 'draft'].includes(l.status)) fail('lesson ' + l.key, 'status must be published or draft')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checkedAt ?? '')) fail('lesson ' + l.key, 'checkedAt must be YYYY-MM-DD')
+  if (l.browserWaitMs !== undefined && (typeof l.browserWaitMs !== 'number' || l.browserWaitMs < 0 || l.browserWaitMs > 5000)) fail('lesson ' + l.key, 'browserWaitMs must be a number of milliseconds between 0 and 5000')
+  if (l.browserInput !== undefined && typeof l.browserInput !== 'string') fail('lesson ' + l.key, 'browserInput must be a string')
+  if (l.browserFiles !== undefined && (typeof l.browserFiles !== 'object' || Array.isArray(l.browserFiles))) fail('lesson ' + l.key, 'browserFiles must be an object of path -> file content')
   if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, python, bash, csharp, redis or mongo')
   if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
   if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
@@ -261,16 +264,46 @@ if (browserLessons.length) {
   let chromium
   try { ({ chromium } = await import('playwright')) } catch { fail('setup', 'playwright not installed: npm i playwright') }
   if (chromium) {
+    const http = await import('node:http')
+    // Lessons are served over http from 127.0.0.1, not about:blank: a service worker cannot register on
+    // an opaque origin, and a real origin is what the lessons are about. `browserFiles` lets a lesson
+    // ship extra files (a sw.js, a JSON fixture) next to its document.
+    let served = { html: '', files: {} }
+    const server = http.createServer((req, res) => {
+      const url = (req.url || '/').split('?')[0]
+      if (url === '/' || url === '/index.html') {
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' })
+        res.end(served.html)
+        return
+      }
+      const body = served.files[url]
+      if (body === undefined) { res.writeHead(404, { 'content-type': 'text/plain' }); res.end('not found'); return }
+      const type = url.endsWith('.js') ? 'text/javascript' : url.endsWith('.css') ? 'text/css' : url.endsWith('.json') ? 'application/json' : 'text/plain'
+      res.writeHead(200, { 'content-type': type + '; charset=utf-8', 'cache-control': 'no-store' })
+      res.end(body)
+    })
+    await new Promise(r => server.listen(0, '127.0.0.1', r))
+    const port = server.address().port
     const browser = await chromium.launch()
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } })
     for (const l of browserLessons) {
+      served = { html: l.code, files: l.browserFiles || {} }
       const page = await ctx.newPage()
       const lines = []
       page.on('console', m => lines.push(m.text()))
       page.on('pageerror', e => lines.push('ERROR ' + e.message))
       try {
-        await page.setContent(l.code, { waitUntil: 'load' })
-        await page.waitForTimeout(120)
+        await page.goto('http://127.0.0.1:' + port + '/', { waitUntil: 'load' })
+        // Real input, for lessons that measure interaction (INP). "selector:css" clicks the element,
+        // anything else is evaluated in the page, so a lesson can synthesise a keypress or a scroll.
+        if (l.browserInput) {
+          const spec = String(l.browserInput)
+          if (spec.startsWith('selector:')) await page.click(spec.slice('selector:'.length))
+          else await page.evaluate(spec)
+        }
+        // A layout-shift or paint entry can land after load; the wait is per lesson so a timing lesson
+        // can ask for more time without slowing every other lesson down.
+        await page.waitForTimeout(Number(l.browserWaitMs ?? 250))
       } catch (e) { await page.close(); fail('browser ' + l.key, String(e.message).slice(0, 200)); continue }
       await page.close()
       const out = lines.length ? lines.join('\n') + '\n' : ''
@@ -279,6 +312,7 @@ if (browserLessons.length) {
       else console.log('ok browser', l.key)
     }
     await browser.close()
+    await new Promise(r => server.close(r))
   }
 }
 
