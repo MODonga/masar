@@ -34,6 +34,39 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-js-env",
+   "name": "React Native: JavaScript Environment",
+   "url": "https://reactnative.dev/docs/javascript-environment",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "JavaScript Environment · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-handling-touches",
+   "name": "React Native: Handling Touches",
+   "url": "https://reactnative.dev/docs/handling-touches",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Handling Touches · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-modal",
+   "name": "React Native: Modal",
+   "url": "https://reactnative.dev/docs/modal",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Modal · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -152,6 +185,126 @@
    "passCheck": [
     "الشرطين (ارتفاع محدود للـ ScrollView، و رسم بالطلب للـ FlatList) مذكورين",
     "الاختيار مربوط بعدد العناصر أو طول الليست"
+   ]
+  },
+  {
+   "key": "mobile/1/0/3",
+   "trackSlug": "mobile",
+   "phaseOrder": 1,
+   "topic": "JavaScript Environment in React Native",
+   "sourceSlug": "rn-js-env",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "المحرّك اللي بيشغّل الـ JS",
+     "body": "React Native بيشغّل JavaScript على محرّك جوه التطبيق نفسه، و الصفحة بتشرح إن الـ JIT مش متاح على iOS، فالأداء بيعتمد على المحرّك و على اللي بيعمله.",
+     "quotes": [
+      "Note that on iOS, JavaScriptCore does not use JIT due to the absence of writable executable memory in iOS apps."
+     ]
+    },
+    {
+     "heading": "البيئات المختلفة و تناقضاتها",
+     "body": "لو شغّلت الكود في Chrome debugging، الـ JavaScript بيشتغل جوه Chrome و بيكلم الـ native code عبر WebSockets. الصفحة بتحذر إن البيئات متشابهة بس مش متطابقة.",
+     "quotes": [
+      "When using Chrome debugging, all JavaScript code runs within Chrome itself, communicating with native code via WebSockets.",
+      "It is best to avoid relying on specifics of any runtime."
+     ]
+    },
+    {
+     "heading": "Babel و الـ syntax الجديد",
+     "body": "React Native بيستخدم Babel عشان تكتب syntax حديث من غير ما تستنى دعم كل المحرّكات. الـ transformers هي اللي بتخلي ده ممكن.",
+     "quotes": [
+      "Syntax transformers make writing code more enjoyable by allowing you to use new JavaScript syntax without having to wait for support on all interpreters."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة الـ JavaScript Environment و اكتب اسمين لمحرّكات JavaScript مذكورين فيها، و بعدين اكتب سبب واحد ليه الاعتماد على تفاصيل محرّك معيّن فكرة وحشة.",
+   "passCheck": [
+    "اسمين لمحرّكات مذكورين في الصفحة",
+    "سبب واحد مأخوذ من تحذير الصفحة عن اختلاف البيئات"
+   ]
+  },
+  {
+   "key": "mobile/1/0/14",
+   "trackSlug": "mobile",
+   "phaseOrder": 1,
+   "topic": "Handling Touches",
+   "sourceSlug": "rn-handling-touches",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "اللمس هو المدخل الأساسي",
+     "body": "الصفحة بتبدأ من فكرة إن المستخدم بيتعامل مع تطبيق الموبايل باللمس أساسًا، و الأشكال اللي بيستخدمها: ضغطة على زرار، سكرول في ليست، زووم على خريطة.",
+     "quotes": [
+      "Users interact with mobile apps mainly through touch.",
+      "They can use a combination of gestures, such as tapping on a button, scrolling a list, or zooming on a map."
+     ]
+    },
+    {
+     "heading": "Button أبسط حاجة",
+     "body": "لو محتاج زرار عادي، Button بيرسمه بشكل مقبول على كل المنصات، و الضغط بينادي onPress.",
+     "quotes": [
+      "Button provides a basic button component that is rendered nicely on all platforms."
+     ]
+    },
+    {
+     "heading": "Touchables لما تحتاج شكل و feedback مختلف",
+     "body": "الـ Touchable components بتلقط اللمس و تعرض feedback، بس مش بتدي ستايل جاهز، فالشغل على الشكل يقع عليك.",
+     "quotes": [
+      "However, these components do not provide any default styling, so you will need to do a bit of work to get them looking nice in your app."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Handling Touches و اكتب إمتى تختار Button و إمتى تختار Touchable، و اذكر الـ Touchable اللي بيستخدم لما مش عايز أي feedback.",
+   "passCheck": [
+    "الفرق بين Button و Touchable مكتوب بشرطين",
+    "الـ Touchable اللي من غير feedback مذكور باسمه"
+   ]
+  },
+  {
+   "key": "mobile/3/0/8",
+   "trackSlug": "mobile",
+   "phaseOrder": 3,
+   "topic": "Modal",
+   "sourceSlug": "rn-modal",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "Modal بيعرض محتوى فوق الشاشة",
+     "body": "الـ Modal طريقة أساسية تعرض بيها محتوى فوق الـ view اللي حواليه، زي تأكيد أو فورم قصير.",
+     "quotes": [
+      "The Modal component is a basic way to present content above an enclosing view."
+     ]
+    },
+    {
+     "heading": "onRequestClose مش اختياري على Android",
+     "body": "الصفحة بتقول إن onRequestClose بيتنادى لما المستخدم يدوس زرار الرجوع في Android، و عشان كده الـ BackHandler events مش هتطلع طول ما الـ modal مفتوح.",
+     "quotes": [
+      "The onRequestClose callback is called when the user taps the hardware back button on Android or the menu button on Apple TV.",
+      "Because of this required prop, be aware that BackHandler events will not be emitted as long as the modal is open."
+     ]
+    },
+    {
+     "heading": "شكل الظهور على الشاشات الكبيرة",
+     "body": "على الأجهزة الكبيرة زي iPad، الصفحة بتقول إن presentationStyle هو اللي بيتحكم في شكل ظهور الـ modal.",
+     "quotes": [
+      "The presentationStyle prop controls how the modal appears (generally on larger devices such as iPad or plus-sized iPhones)."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Modal و اكتب إيه اللي بيحصل لما المستخدم يدوس زرار الرجوع في Android و الـ modal مفتوح، و ليه الـ prop ده مطلوب.",
+   "passCheck": [
+    "onRequestClose مذكور كرد فعل لزرار الرجوع",
+    "مذكور إن BackHandler مش بيطلع أحداث طول ما الـ modal مفتوح"
    ]
   }
  ],
@@ -290,6 +443,141 @@
    ],
    "correctIndex": 0,
    "why": "lazy rendering مع إزالة العناصر البعيدة."
+  },
+  {
+   "id": "mobile/1/0/3#q1",
+   "lessonKey": "mobile/1/0/3",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "على iOS، JavaScriptCore بيستخدم JIT ليه؟",
+   "options": [
+    "مش بيستخدمه بسبب عدم وجود writable executable memory",
+    "بيستخدمه دايمًا",
+    "بيستخدمه في الـ debug بس",
+    "بيستخدمه لما Hermes يتقفل"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر السبب ده صريح."
+  },
+  {
+   "id": "mobile/1/0/3#q2",
+   "lessonKey": "mobile/1/0/3",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "في Chrome debugging الكود بيشتغل فين؟",
+   "options": [
+    "جوه Chrome، و بيكلم الـ native code عبر WebSockets",
+    "جوه التطبيق بس",
+    "على السيرفر",
+    "في Hermes"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة للـ Chrome debugging."
+  },
+  {
+   "id": "mobile/1/0/3#q3",
+   "lessonKey": "mobile/1/0/3",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "Babel بيفيدك في إيه هنا؟",
+   "options": [
+    "بتكتب syntax حديث من غير ما تستنى دعم كل المحرّكات",
+    "بيزوّد سرعة اللمس",
+    "بيشيل الحاجة للـ native code",
+    "بيغيّر محرّك الـ JS"
+   ],
+   "correctIndex": 0,
+   "why": "ده شغل الـ syntax transformers."
+  },
+  {
+   "id": "mobile/1/0/14#q1",
+   "lessonKey": "mobile/1/0/14",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "المستخدم بيتعامل مع تطبيق الموبايل أساسًا بإيه؟",
+   "options": [
+    "اللمس",
+    "الكيبورد",
+    "الماوس",
+    "الصوت"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتبدأ بالجملة دي."
+  },
+  {
+   "id": "mobile/1/0/14#q2",
+   "lessonKey": "mobile/1/0/14",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "Button بيرسم نفسه إزاي؟",
+   "options": [
+    "بشكل مقبول على كل المنصات",
+    "على iOS بس",
+    "على Android بس",
+    "بشكل افتراضي من غير ستايل"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول rendered nicely on all platforms."
+  },
+  {
+   "id": "mobile/1/0/14#q3",
+   "lessonKey": "mobile/1/0/14",
+   "phaseKey": "mobile/1",
+   "kind": "concept",
+   "prompt": "عيب Touchables إيه؟",
+   "options": [
+    "مش بتدي ستايل افتراضي، فالشغل على الشكل عليك",
+    "مش بتلقط اللمس",
+    "مش بتشتغل على iOS",
+    "مش بتعرض feedback"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنها من غير default styling."
+  },
+  {
+   "id": "mobile/3/0/8#q1",
+   "lessonKey": "mobile/3/0/8",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "Modal بيعرض المحتوى فين؟",
+   "options": [
+    "فوق الـ view اللي حواليه",
+    "تحت الشاشة",
+    "في تاب تاني",
+    "جوه الـ ScrollView بس"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "mobile/3/0/8#q2",
+   "lessonKey": "mobile/3/0/8",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "إمتى بيتنادى onRequestClose على Android؟",
+   "options": [
+    "لما المستخدم يدوس زرار الرجوع",
+    "لما الـ modal يفتح",
+    "لما الـ modal يتقفل لوحده",
+    "لما الشاشة تدور"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر زرار الرجوع و منيو Apple TV."
+  },
+  {
+   "id": "mobile/3/0/8#q3",
+   "lessonKey": "mobile/3/0/8",
+   "phaseKey": "mobile/3",
+   "kind": "concept",
+   "prompt": "طول ما الـ modal مفتوح، أحداث BackHandler بتحصل إيه؟",
+   "options": [
+    "مش بتطلع خالص",
+    "بتطلع عادي",
+    "بتطلع مرتين",
+    "بتطلع على iOS بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتحذر من ده صريح."
   }
  ]
 }

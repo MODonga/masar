@@ -555,15 +555,23 @@ if (readingLessons.length) {
     for (const l of readingLessons) {
       const src = registry.get(l.sourceSlug)
       if (!src) { fail('reading ' + l.key, 'sourceSlug ' + l.sourceSlug + ' is not in the registry'); continue }
+      // A page that is briefly unreachable is not a lesson that cites something false. Three attempts
+      // on transport errors and on 429/5xx, and then it fails loudly: the quote check itself is never
+      // retried, because a quote that is not on the page stays not on the page.
       let page = ''
-      try {
-        const res = await fetch(src.url, { headers: { 'user-agent': 'masar-verify/1.0 (+lesson check)' } })
-        if (res.status !== 200) { fail('reading ' + l.key, 'source returned ' + res.status + ': ' + src.url); continue }
-        page = plain(await res.text())
-      } catch (e) {
-        fail('reading ' + l.key, 'could not fetch ' + src.url + ': ' + String(e.message).slice(0, 120))
-        continue
+      let lastErr = ''
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const res = await fetch(src.url, { headers: { 'user-agent': 'masar-verify/1.0 (+lesson check)' } })
+          if (res.status === 200) { page = plain(await res.text()); lastErr = ''; break }
+          lastErr = 'source returned ' + res.status + ': ' + src.url
+          if (res.status !== 429 && res.status < 500) break
+        } catch (e) {
+          lastErr = 'could not fetch ' + src.url + ': ' + String(e.message).slice(0, 120)
+        }
+        if (attempt < 3) await new Promise(r => setTimeout(r, 800 * attempt))
       }
+      if (!page) { fail('reading ' + l.key, lastErr); continue }
       // Every quoted phrase has to be on the page as it is served right now. A quote that is not
       // there means the lesson is citing something the source does not say, or the source changed
       // under it; either way the lesson is not evidence and it fails rather than passing quietly.

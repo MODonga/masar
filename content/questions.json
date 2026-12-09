@@ -40455,6 +40455,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/1/0/14#q1",
+  "lessonKey": "mobile/1/0/14",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "المستخدم بيتعامل مع تطبيق الموبايل أساسًا بإيه؟",
+  "options": [
+   "اللمس",
+   "الكيبورد",
+   "الماوس",
+   "الصوت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتبدأ بالجملة دي."
+ },
+ {
+  "id": "mobile/1/0/14#q2",
+  "lessonKey": "mobile/1/0/14",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "Button بيرسم نفسه إزاي؟",
+  "options": [
+   "بشكل مقبول على كل المنصات",
+   "على iOS بس",
+   "على Android بس",
+   "بشكل افتراضي من غير ستايل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول rendered nicely on all platforms."
+ },
+ {
+  "id": "mobile/1/0/14#q3",
+  "lessonKey": "mobile/1/0/14",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "عيب Touchables إيه؟",
+  "options": [
+   "مش بتدي ستايل افتراضي، فالشغل على الشكل عليك",
+   "مش بتلقط اللمس",
+   "مش بتشتغل على iOS",
+   "مش بتعرض feedback"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها من غير default styling."
+ },
+ {
   "lessonKey": "mobile/1/0/15",
   "kind": "concept",
   "prompt": "إيه اللي بيقراه الـ screen reader لو الزرار فيه أيقونة بس؟",
@@ -40543,6 +40588,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتقول إنها built-in و ready for you to use."
+ },
+ {
+  "id": "mobile/1/0/3#q1",
+  "lessonKey": "mobile/1/0/3",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "على iOS، JavaScriptCore بيستخدم JIT ليه؟",
+  "options": [
+   "مش بيستخدمه بسبب عدم وجود writable executable memory",
+   "بيستخدمه دايمًا",
+   "بيستخدمه في الـ debug بس",
+   "بيستخدمه لما Hermes يتقفل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر السبب ده صريح."
+ },
+ {
+  "id": "mobile/1/0/3#q2",
+  "lessonKey": "mobile/1/0/3",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "في Chrome debugging الكود بيشتغل فين؟",
+  "options": [
+   "جوه Chrome، و بيكلم الـ native code عبر WebSockets",
+   "جوه التطبيق بس",
+   "على السيرفر",
+   "في Hermes"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة للـ Chrome debugging."
+ },
+ {
+  "id": "mobile/1/0/3#q3",
+  "lessonKey": "mobile/1/0/3",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "Babel بيفيدك في إيه هنا؟",
+  "options": [
+   "بتكتب syntax حديث من غير ما تستنى دعم كل المحرّكات",
+   "بيزوّد سرعة اللمس",
+   "بيشيل الحاجة للـ native code",
+   "بيغيّر محرّك الـ JS"
+  ],
+  "correctIndex": 0,
+  "why": "ده شغل الـ syntax transformers."
  },
  {
   "lessonKey": "mobile/1/0/4",
@@ -42838,6 +42928,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/3/0/8#q1",
+  "lessonKey": "mobile/3/0/8",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "Modal بيعرض المحتوى فين؟",
+  "options": [
+   "فوق الـ view اللي حواليه",
+   "تحت الشاشة",
+   "في تاب تاني",
+   "جوه الـ ScrollView بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/3/0/8#q2",
+  "lessonKey": "mobile/3/0/8",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "إمتى بيتنادى onRequestClose على Android؟",
+  "options": [
+   "لما المستخدم يدوس زرار الرجوع",
+   "لما الـ modal يفتح",
+   "لما الـ modal يتقفل لوحده",
+   "لما الشاشة تدور"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر زرار الرجوع و منيو Apple TV."
+ },
+ {
+  "id": "mobile/3/0/8#q3",
+  "lessonKey": "mobile/3/0/8",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "طول ما الـ modal مفتوح، أحداث BackHandler بتحصل إيه؟",
+  "options": [
+   "مش بتطلع خالص",
+   "بتطلع عادي",
+   "بتطلع مرتين",
+   "بتطلع على iOS بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحذر من ده صريح."
  },
  {
   "lessonKey": "mobile/4/0/1",

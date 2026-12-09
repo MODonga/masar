@@ -18507,6 +18507,46 @@
   "expected": "0101 234 5678\n\n"
  },
  {
+  "key": "mobile/1/0/14",
+  "trackSlug": "mobile",
+  "phaseOrder": 1,
+  "topic": "Handling Touches",
+  "sourceSlug": "rn-handling-touches",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "اللمس هو المدخل الأساسي",
+    "body": "الصفحة بتبدأ من فكرة إن المستخدم بيتعامل مع تطبيق الموبايل باللمس أساسًا، و الأشكال اللي بيستخدمها: ضغطة على زرار، سكرول في ليست، زووم على خريطة.",
+    "quotes": [
+     "Users interact with mobile apps mainly through touch.",
+     "They can use a combination of gestures, such as tapping on a button, scrolling a list, or zooming on a map."
+    ]
+   },
+   {
+    "heading": "Button أبسط حاجة",
+    "body": "لو محتاج زرار عادي، Button بيرسمه بشكل مقبول على كل المنصات، و الضغط بينادي onPress.",
+    "quotes": [
+     "Button provides a basic button component that is rendered nicely on all platforms."
+    ]
+   },
+   {
+    "heading": "Touchables لما تحتاج شكل و feedback مختلف",
+    "body": "الـ Touchable components بتلقط اللمس و تعرض feedback، بس مش بتدي ستايل جاهز، فالشغل على الشكل يقع عليك.",
+    "quotes": [
+     "However, these components do not provide any default styling, so you will need to do a bit of work to get them looking nice in your app."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Handling Touches و اكتب إمتى تختار Button و إمتى تختار Touchable، و اذكر الـ Touchable اللي بيستخدم لما مش عايز أي feedback.",
+  "passCheck": [
+   "الفرق بين Button و Touchable مكتوب بشرطين",
+   "الـ Touchable اللي من غير feedback مذكور باسمه"
+  ]
+ },
+ {
   "key": "mobile/1/0/15",
   "topic": "Accessibility Basics",
   "sourceSlug": "rn-accessibility",
@@ -18567,6 +18607,46 @@
   "passCheck": [
    "خمسة أسماء مكتوبة من قسم Basic Components",
    "محدد بوضوح الـ component اللي بياخد input و اللي بيعرض نص"
+  ]
+ },
+ {
+  "key": "mobile/1/0/3",
+  "trackSlug": "mobile",
+  "phaseOrder": 1,
+  "topic": "JavaScript Environment in React Native",
+  "sourceSlug": "rn-js-env",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المحرّك اللي بيشغّل الـ JS",
+    "body": "React Native بيشغّل JavaScript على محرّك جوه التطبيق نفسه، و الصفحة بتشرح إن الـ JIT مش متاح على iOS، فالأداء بيعتمد على المحرّك و على اللي بيعمله.",
+    "quotes": [
+     "Note that on iOS, JavaScriptCore does not use JIT due to the absence of writable executable memory in iOS apps."
+    ]
+   },
+   {
+    "heading": "البيئات المختلفة و تناقضاتها",
+    "body": "لو شغّلت الكود في Chrome debugging، الـ JavaScript بيشتغل جوه Chrome و بيكلم الـ native code عبر WebSockets. الصفحة بتحذر إن البيئات متشابهة بس مش متطابقة.",
+    "quotes": [
+     "When using Chrome debugging, all JavaScript code runs within Chrome itself, communicating with native code via WebSockets.",
+     "It is best to avoid relying on specifics of any runtime."
+    ]
+   },
+   {
+    "heading": "Babel و الـ syntax الجديد",
+    "body": "React Native بيستخدم Babel عشان تكتب syntax حديث من غير ما تستنى دعم كل المحرّكات. الـ transformers هي اللي بتخلي ده ممكن.",
+    "quotes": [
+     "Syntax transformers make writing code more enjoyable by allowing you to use new JavaScript syntax without having to wait for support on all interpreters."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الـ JavaScript Environment و اكتب اسمين لمحرّكات JavaScript مذكورين فيها، و بعدين اكتب سبب واحد ليه الاعتماد على تفاصيل محرّك معيّن فكرة وحشة.",
+  "passCheck": [
+   "اسمين لمحرّكات مذكورين في الصفحة",
+   "سبب واحد مأخوذ من تحذير الصفحة عن اختلاف البيئات"
   ]
  },
  {
@@ -19825,6 +19905,46 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "pressIn -> pressed\nlongPress -> long\npressOut -> long\n"
+ },
+ {
+  "key": "mobile/3/0/8",
+  "trackSlug": "mobile",
+  "phaseOrder": 3,
+  "topic": "Modal",
+  "sourceSlug": "rn-modal",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Modal بيعرض محتوى فوق الشاشة",
+    "body": "الـ Modal طريقة أساسية تعرض بيها محتوى فوق الـ view اللي حواليه، زي تأكيد أو فورم قصير.",
+    "quotes": [
+     "The Modal component is a basic way to present content above an enclosing view."
+    ]
+   },
+   {
+    "heading": "onRequestClose مش اختياري على Android",
+    "body": "الصفحة بتقول إن onRequestClose بيتنادى لما المستخدم يدوس زرار الرجوع في Android، و عشان كده الـ BackHandler events مش هتطلع طول ما الـ modal مفتوح.",
+    "quotes": [
+     "The onRequestClose callback is called when the user taps the hardware back button on Android or the menu button on Apple TV.",
+     "Because of this required prop, be aware that BackHandler events will not be emitted as long as the modal is open."
+    ]
+   },
+   {
+    "heading": "شكل الظهور على الشاشات الكبيرة",
+    "body": "على الأجهزة الكبيرة زي iPad، الصفحة بتقول إن presentationStyle هو اللي بيتحكم في شكل ظهور الـ modal.",
+    "quotes": [
+     "The presentationStyle prop controls how the modal appears (generally on larger devices such as iPad or plus-sized iPhones)."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Modal و اكتب إيه اللي بيحصل لما المستخدم يدوس زرار الرجوع في Android و الـ modal مفتوح، و ليه الـ prop ده مطلوب.",
+  "passCheck": [
+   "onRequestClose مذكور كرد فعل لزرار الرجوع",
+   "مذكور إن BackHandler مش بيطلع أحداث طول ما الـ modal مفتوح"
+  ]
  },
  {
   "key": "mobile/4/0/1",
