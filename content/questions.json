@@ -40860,6 +40860,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/1/0/7#q1",
+  "lessonKey": "mobile/1/0/7",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "أحسن طريقة تجرب بيها React Native حسب صفحة Get Started إيه؟",
+  "options": [
+   "Framework فيه الـ APIs اللي تحتاجها لتطبيق جاهز للإنتاج",
+   "React Native لوحده من غير أي مكتبات",
+   "WebView جاهز",
+   "مشروع Android Studio فاضي"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتبدأ بـ Framework كأول توصية."
+ },
+ {
+  "id": "mobile/1/0/7#q2",
+  "lessonKey": "mobile/1/0/7",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "EAS بالنسبة لـ Expo Framework إيه؟",
+  "options": [
+   "جزء إلزامي في الـ Framework",
+   "مجموعة خدمات اختيارية بتكمّل الـ Framework",
+   "بديل لـ React Native",
+   "أداة تصميم"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتوصفه كـ optional set of services."
+ },
+ {
+  "id": "mobile/1/0/7#q3",
+  "lessonKey": "mobile/1/0/7",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "إمتى الصفحة بتسمح إنك تبني من غير Framework؟",
+  "options": [
+   "لما التطبيق عنده قيود غير معتادة مش مناسبة لـ Framework",
+   "لما تكون مبتدئ",
+   "لما تستخدم TypeScript",
+   "لما التطبيق يكون صغير"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتربط الحالة دي بالقيود الغريبة أو إنك تفضل تحل المشاكل بنفسك."
+ },
+ {
+  "id": "mobile/1/0/8#q1",
+  "lessonKey": "mobile/1/0/8",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "شرط Node.js في صفحة Create a project إيه؟",
+  "options": [
+   "أي نسخة حديثة",
+   "نسخة LTS",
+   "نسخة 18 بالتحديد",
+   "مفيش شرط"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتكتب Node.js (LTS)."
+ },
+ {
+  "id": "mobile/1/0/8#q2",
+  "lessonKey": "mobile/1/0/8",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيجيبه خيار --example؟",
+  "options": [
+   "template فاضي",
+   "تطبيق example جاهز بيوري ميزة معينة",
+   "مشروع React Native من غير Expo",
+   "بيانات تجريبية بس"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إن الـ examples تطبيقات صغيرة كل واحدة بتوري ميزة أو integration."
+ },
+ {
+  "id": "mobile/1/0/8#q3",
+  "lessonKey": "mobile/1/0/8",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "المشروع الافتراضي فيه إيه؟",
+  "options": [
+   "مفيش كود خالص",
+   "كود أمثلة يساعدك تبدأ",
+   "مشروع Detox جاهز",
+   "إعدادات نشر على المتاجر"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إن الافتراضي بيضم كود أمثلة."
+ },
+ {
   "lessonKey": "mobile/1/0/9",
   "kind": "concept",
   "prompt": "إيه دور default في Platform.select؟",
@@ -41083,6 +41173,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتقول builds on top of React's test renderer."
+ },
+ {
+  "id": "mobile/10/0/3#q1",
+  "lessonKey": "mobile/10/0/3",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "اختبار E2E بيتشغّل على أنهي نسخة؟",
+  "options": [
+   "نسخة التطوير",
+   "نسخة release",
+   "أي نسخة",
+   "نسخة الويب"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إن البناء و الاختبار على release configuration."
+ },
+ {
+  "id": "mobile/10/0/3#q2",
+  "lessonKey": "mobile/10/0/3",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "إيه اللي مبيبقاش متاح في اختبار E2E؟",
+  "options": [
+   "عناصر الشاشة",
+   "الـ React components و الـ business logic",
+   "الأزرار",
+   "حقل الكتابة"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إنك بتنسى الـ components و الـ APIs و الـ stores."
+ },
+ {
+  "id": "mobile/10/0/3#q3",
+  "lessonKey": "mobile/10/0/3",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "أهم عيبين للـ E2E حسب الصفحة إيه؟",
+  "options": [
+   "أبطأ و أكثر عرضة للـ flakiness",
+   "أرخص و أسرع",
+   "مش بيشتغل على iOS",
+   "محتاج سيرفر داتابيز"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحذّر من الوقت و الـ flakiness."
  },
  {
   "lessonKey": "mobile/10/0/4",
@@ -41533,6 +41668,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/11/0/3#q1",
+  "lessonKey": "mobile/11/0/3",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "حد الـ payload في FCM حسب الصفحة كام؟",
+  "options": [
+   "1024 بايت",
+   "2048 بايت",
+   "4096 بايت",
+   "مفيش حد"
+  ],
+  "correctIndex": 2,
+  "why": "الصفحة بتذكر 4096 bytes في حالة الشات."
+ },
+ {
+  "id": "mobile/11/0/3#q2",
+  "lessonKey": "mobile/11/0/3",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "الفرق بين notification message و data message إيه؟",
+  "options": [
+   "مفيش فرق",
+   "الـ notification بتظهر للمستخدم، و الـ data انت بتقرر إيه اللي يحصل في كودك",
+   "الـ data أسرع بس",
+   "الـ notification للإنتاج بس"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتفرّق بينهم بالسطر ده."
+ },
+ {
+  "id": "mobile/11/0/3#q3",
+  "lessonKey": "mobile/11/0/3",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "مكوّني تنفيذ FCM إيه؟",
+  "options": [
+   "بيئة موثوقة بتبعت، و تطبيق عميل بيستقبل",
+   "داتابيز و كاش",
+   "سيرفرين للـ push",
+   "كونسول بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول مكوّنين: بيئة موثوقة للإرسال و تطبيق عميل للاستقبال."
  },
  {
   "kind": "concept",
@@ -43063,6 +43243,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/3/0/0#q1",
+  "lessonKey": "mobile/3/0/0",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "View بيدعم إيه من اللي ذكرته الصفحة؟",
+  "options": [
+   "Layout بـ flexbox و style و touch handling و accessibility",
+   "قواعد بيانات محلية",
+   "توجيه الشاشات",
+   "إشعارات push"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّد الأربعة دول كخصائص الـ View."
+ },
+ {
+  "id": "mobile/3/0/0#q2",
+  "lessonKey": "mobile/3/0/0",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "View بيتحوّل لإيه على المنصة؟",
+  "options": [
+   "WebView",
+   "الـ native view المقابل على المنصة",
+   "ملف JSON",
+   "شاشة HTML"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إنه بيقابل الـ native view equivalent."
+ },
+ {
+  "id": "mobile/3/0/0#q3",
+  "lessonKey": "mobile/3/0/0",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "الصفحة بتفضّل إيه للـ styles؟",
+  "options": [
+   "inline styles",
+   "StyleSheet",
+   "CSS files",
+   "styled-components"
+  ],
+  "correctIndex": 1,
+  "why": "StyleSheet للوضوح و الأداء، و الـ inline مدعوم بس مش مفضّل."
  },
  {
   "id": "mobile/3/0/1#q1",

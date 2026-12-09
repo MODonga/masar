@@ -1687,7 +1687,8 @@
       "items": [
        {
         "name": "How React Native Runs Your Code",
-        "source": "rn-intro"
+        "source": "rn-intro",
+        "sourceNote": "الصفحة المصدر (reactnative.dev/docs/getting-started) هي صفحة Introduction للتوثيق، أقسامها: How to use these docs / Prerequisites / Interactive examples / Developer Notes / Formatting. مفيش فيها أي فقرة عن الـ JS engine أو الـ renderer أو إزاي الكود بيتنفّذ، فالموضوع مش مغطى بالصفحة دي. محتاج صفحة تانية (docs/hermes أو architecture/landing-page) قبل ما الدرس يتكتب."
        },
        {
         "name": "React Fundamentals: Components & JSX",
@@ -2330,7 +2331,8 @@
        },
        {
         "name": "Startup Time & Bundle",
-        "source": "rn-performance"
+        "source": "rn-performance",
+        "sourceNote": "صفحة Performance Overview مفيهاش ولا مرة كلمة bundle ولا startup (بحث في نص الصفحة: 0 نتيجة لكل واحدة). اللي فيها: frames و JS/UI thread و dev mode و console.log و FlatList و animations. الصفحة اللي بتذكر start-up time و app size هي docs/hermes."
        },
        {
         "name": "Memory Leaks & Cleanup",

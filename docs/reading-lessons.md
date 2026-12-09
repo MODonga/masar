@@ -115,3 +115,15 @@ as published.
   checked this" with "trust the author", and the two never share a badge.
 - It is not for a topic that needs a tool to be true (the Unity editor, the Figma canvas, a phone).
   Those stay held and say why.
+
+## Copying a quote that contains inline code
+
+The leg compares each quote against the page with the tags stripped and the whitespace collapsed, so
+an inline code element leaves a space where the reader sees none. A sentence that renders as
+`a Framework, a toolbox` is compared as `a Framework , a toolbox`, and one that renders as
+`(LTS).` is compared as `(LTS) .`. Copy the quote from the compared text, not from the rendered
+sentence, or the leg reports a quote that is plainly on the page as missing.
+
+`content-src/fix_batch14_quotes.mjs` does this mechanically: give it a start anchor and an end anchor
+for each quote and it stores the exact page substring. That is faster and safer than hand-editing a
+quote twice.
