@@ -29,6 +29,9 @@ const pkg = {
     next: '16.5.1',
     react: '19.3.1',
     'react-dom': '19.3.1',
+    // The js leg mounts components with jsdom. Masar's own package.json carries it as a
+    // devDependency, so CI has it and a runner without it fails 40 js lessons that pass there.
+    jsdom: '^31.0.1',
     playwright: '^1.56.0',
     tsx: '^4.20.0',
     typescript: '^5.9.0',

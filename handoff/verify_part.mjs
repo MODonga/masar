@@ -73,8 +73,13 @@ for (const l of lessons) {
   if (l.browserFiles !== undefined && (typeof l.browserFiles !== 'object' || Array.isArray(l.browserFiles))) fail('lesson ' + l.key, 'browserFiles must be an object of path -> file content')
   if (l.lang === 'next') {
     if (!l.nextFiles || typeof l.nextFiles !== 'object' || Array.isArray(l.nextFiles) || !Object.keys(l.nextFiles).length) fail('lesson ' + l.key, 'a next lesson needs nextFiles: an object of app-relative path -> file content')
-    if (!['text', 'status', 'header', 'build'].includes(l.nextRead || 'text')) fail('lesson ' + l.key, "nextRead must be text, status, header or build")
-    if ((l.nextRead || 'text') === 'text' && !l.nextSelect) fail('lesson ' + l.key, 'nextRead text needs nextSelect, the id of the element to read')
+    if (!['text', 'status', 'header', 'build', 'first-chunk'].includes(l.nextRead || 'text')) fail('lesson ' + l.key, 'nextRead must be text, status, header, build or first-chunk')
+    if (['text', 'first-chunk'].includes(l.nextRead || 'text') && !l.nextSelect) fail('lesson ' + l.key, 'nextRead ' + (l.nextRead || 'text') + ' needs nextSelect, the id of the element to read')
+    for (const [rel, body] of Object.entries(l.nextFiles)) {
+      const okText = typeof body === 'string'
+      const okBinary = body && typeof body === 'object' && typeof body.base64 === 'string'
+      if (!okText && !okBinary) fail('lesson ' + l.key, 'nextFiles[' + rel + '] must be a string, or an object {base64} for a binary file')
+    }
     if (l.nextRead === 'header' && !l.nextHeader) fail('lesson ' + l.key, 'nextRead header needs nextHeader')
   }
   if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'next', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, next, python, bash, csharp, redis or mongo')
@@ -406,7 +411,9 @@ if (nextLessons.length) {
     for (const [rel, body] of Object.entries(l.nextFiles)) {
       const target = path.join(dir, rel)
       fs.mkdirSync(path.dirname(target), { recursive: true })
-      fs.writeFileSync(target, body)
+      // {base64} entries are real bytes: an image, a font, anything next/image or next/font needs to
+      // see on disk rather than a data URL typed into a page.
+      fs.writeFileSync(target, typeof body === 'string' ? body : Buffer.from(body.base64, 'base64'))
     }
     const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1', NODE_ENV: 'production' }
     let built = true, buildOut = ''
@@ -431,6 +438,25 @@ if (nextLessons.length) {
         const res = await fetch('http://127.0.0.1:' + port + (l.nextRoute || '/'), { redirect: 'manual' })
         if (l.nextRead === 'status') out = String(res.status) + '\n'
         else if (l.nextRead === 'header') out = (res.headers.get(l.nextHeader) ?? '') + '\n'
+        else if (l.nextRead === 'first-chunk') {
+          // A Suspense fallback is in the first bytes of the stream and is replaced once the boundary
+          // resolves, so reading the finished body would never see it. Read the stream as it arrives,
+          // stop as soon as the element's text is there, then drop the connection.
+          const reader = res.body.getReader()
+          let seen = ''
+          const deadline = Date.now() + 5000
+          const sel = String(l.nextSelect)
+          while (Date.now() < deadline && seen.length < 512 * 1024) {
+            const { value, done } = await reader.read()
+            if (done) break
+            seen += Buffer.from(value).toString('utf8')
+            if (!extractText(seen, sel).error) break
+          }
+          try { await reader.cancel() } catch {}
+          const got = extractText(seen, sel)
+          if (got.error) { fail('next ' + l.key, got.error); continue }
+          out = got.text + '\n'
+        }
         else {
           const html = await res.text()
           const sel = String(l.nextSelect)
