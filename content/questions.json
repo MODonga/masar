@@ -40815,6 +40815,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/10/0/0#q1",
+  "lessonKey": "mobile/10/0/0",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "التحليل الساكن بيفحص الكود إمتى؟",
+  "options": [
+   "و انت بتكتبه، من غير ما تشغله",
+   "بعد النشر",
+   "وقت التشغيل على الجهاز",
+   "في الـ CI بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول without running any of that code."
+ },
+ {
+  "id": "mobile/10/0/0#q2",
+  "lessonKey": "mobile/10/0/0",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "الـ unit tests بتغطي إيه؟",
+  "options": [
+   "أصغر أجزاء الكود زي الدوال و الـ classes",
+   "شاشات كاملة",
+   "الـ API",
+   "الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "mobile/10/0/0#q3",
+  "lessonKey": "mobile/10/0/0",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "الـ integration tests بتعمل إيه؟",
+  "options": [
+   "بتجمع وحدات حقيقية و تختبرها مع بعض",
+   "بتشغّل الجهاز الحقيقي",
+   "بتستبدل كل حاجة بـ mocks",
+   "بتقيس الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول real individual units are combined."
+ },
+ {
   "kind": "concept",
   "prompt": "إيه معنى دالة صافية في الاختبار؟",
   "options": [
@@ -40903,6 +40948,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/10/0/2#q1",
+  "lessonKey": "mobile/10/0/2",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "ليه component tests ضرورية لو الـ logic متغطي؟",
+  "options": [
+   "لأن الـ UI ممكن يوصل مكسور برضه",
+   "لأن الـ logic مش مهم",
+   "عشان تزوّد عدد الاختبارات",
+   "عشان تشتغل على الجهاز"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول broken UI despite high coverage."
+ },
+ {
+  "id": "mobile/10/0/2#q2",
+  "lessonKey": "mobile/10/0/2",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "حدود الـ component tests إيه؟",
+  "options": [
+   "مش بتشوف كود iOS/Android اللي ورا المكوّنات",
+   "مش بتشتغل في Node",
+   "مش بتقدر تختبر props",
+   "مش بتدعم TypeScript"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر المنصات صريح."
+ },
+ {
+  "id": "mobile/10/0/2#q3",
+  "lessonKey": "mobile/10/0/2",
+  "phaseKey": "mobile/10",
+  "kind": "concept",
+  "prompt": "React Native Testing Library بتبني على إيه؟",
+  "options": [
+   "React test renderer",
+   "Jest preset",
+   "Detox",
+   "Appium"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول builds on top of React's test renderer."
  },
  {
   "lessonKey": "mobile/10/0/4",
@@ -46123,6 +46213,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/9/0/10#q1",
+  "lessonKey": "mobile/9/0/10",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "قارئ الشاشة على iOS اسمه إيه؟",
+  "options": [
+   "VoiceOver",
+   "TalkBack",
+   "Narrator",
+   "Orca"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر VoiceOver لـ iOS."
+ },
+ {
+  "id": "mobile/9/0/10#q2",
+  "lessonKey": "mobile/9/0/10",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "قارئ الشاشة على Android اسمه إيه؟",
+  "options": [
+   "TalkBack",
+   "VoiceOver",
+   "Narrator",
+   "Orca"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر TalkBack لـ Android."
+ },
+ {
+  "id": "mobile/9/0/10#q3",
+  "lessonKey": "mobile/9/0/10",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "لما تعلم view إنها accessible، الكويس تعمل إيه؟",
+  "options": [
+   "تحدد accessibilityLabel",
+   "تشيل النص كله",
+   "تخفيها",
+   "تغيّر لونها"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول good practice to set an accessibilityLabel."
  },
  {
   "id": "mobile/9/0/11#q1",

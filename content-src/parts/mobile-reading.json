@@ -177,6 +177,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "rn-testing-overview",
+   "name": "React Native: Testing",
+   "url": "https://reactnative.dev/docs/testing-overview",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Testing · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "rn-accessibility",
+   "name": "React Native: Accessibility",
+   "url": "https://reactnative.dev/docs/accessibility",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Accessibility · React Native",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -808,6 +830,127 @@
    "passCheck": [
     "ثلاث حاجات على الأقل من اللي configureStore بيعملها مذكورة",
     "البداية الموصى بها (template رسمي) مذكورة"
+   ]
+  },
+  {
+   "key": "mobile/10/0/0",
+   "trackSlug": "mobile",
+   "phaseOrder": 10,
+   "topic": "Testing Pyramid for Mobile",
+   "sourceSlug": "rn-testing-overview",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "التحليل الساكن أول طبقة",
+     "body": "الصفحة بتبدأ من التحليل الساكن: أداة بتفحص الكود و انت بتكتبه من غير ما تشغله أصلًا، فتلقط أخطاء شائعة قبل أي تشغيل.",
+     "quotes": [
+      "Static analysis checks your code for errors as you write it, but without running any of that code."
+     ]
+    },
+    {
+     "heading": "وحدة ثم تكامل",
+     "body": "الـ unit tests بتغطي أصغر أجزاء الكود زي دوال أو classes، و هي سريعة في الكتابة و التشغيل. الـ integration tests بتجمع وحدات حقيقية و تختبرها مع بعض عشان تتأكد إن تعاونهم شغال.",
+     "quotes": [
+      "Unit tests cover the smallest parts of code, like individual functions or classes.",
+      "The great thing about unit tests is that they are quick to write and run.",
+      "In integration testing, real individual units are combined (same as in your app) and tested together to ensure that their cooperation works as expected."
+     ]
+    },
+    {
+     "heading": "الترتيب من الأصغر للأكبر",
+     "body": "الصفحة بتحط المسار كله في سطر واحد: من التحليل الساكن لحد الـ end-to-end tests، و ده اللي بيشكل هرم الاختبار عندك.",
+     "quotes": [
+      "In this guide, we will cover different, automated ways to ensure your app works as expected, ranging from static analysis to end-to-end tests."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Testing و اكتب ترتيب طبقات الاختبار من الأصغر للأكبر زي ما الصفحة بتقول، و بعدين حدد طبقة واحدة سريعة و طبقة واحدة بتجمع وحدات حقيقية.",
+   "passCheck": [
+    "الترتيب من التحليل الساكن لحد الـ end-to-end مذكور",
+    "الطبقة السريعة و طبقة التكامل محددتين بالاسم"
+   ]
+  },
+  {
+   "key": "mobile/10/0/2",
+   "trackSlug": "mobile",
+   "phaseOrder": 10,
+   "topic": "Component Testing",
+   "sourceSlug": "rn-testing-overview",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "ليه component tests",
+     "body": "الصفحة بتحذر: ممكن الـ business logic تكون مغطاة و صح، و برضه توصل للمستخدم بـ UI مكسور. الـ component tests هي اللي بتقفل الفرق ده.",
+     "quotes": [
+      "Even if your app's business logic has high testing coverage and is correct, without component tests you may still deliver a broken UI to your users."
+     ]
+    },
+    {
+     "heading": "حدودها الحقيقية",
+     "body": "الـ component tests بتشتغل JavaScript في Node، فمش بتشوف كود iOS أو Android اللي واقف ورا المكوّنات، و عشان كده مش بتديك ثقة كاملة.",
+     "quotes": [
+      "They do not take into account any iOS, Android, or other platform code which is backing the React Native components.",
+      "It follows that they cannot give you a 100% confidence that everything works for the user."
+     ]
+    },
+    {
+     "heading": "المكتبة اللي بتستخدمها",
+     "body": "React Native Testing Library بتبني فوق React test renderer و بتضيف fireEvent و query APIs عشان تتعامل مع المكوّن زي ما المستخدم بيعمل.",
+     "quotes": [
+      "React Native Testing Library builds on top of React’s test renderer and adds fireEvent and query APIs described in the next paragraph."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Testing و اكتب إيه اللي component tests مش بتشوفه، و بعدين اذكر مكتبة واحدة بتستخدمها و إيه اللي بتضيفه.",
+   "passCheck": [
+    "حدود الـ component tests (كود المنصات) مذكورة",
+    "المكتبة و إضافتها (fireEvent/query) مذكورين"
+   ]
+  },
+  {
+   "key": "mobile/9/0/10",
+   "trackSlug": "mobile",
+   "phaseOrder": 9,
+   "topic": "Accessibility Services",
+   "sourceSlug": "rn-accessibility",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "المنصتين بيدوا APIs",
+     "body": "الصفحة بتقول إن Android و iOS بيدوا APIs للتعامل مع assistive technologies زي قارئات الشاشة VoiceOver على iOS و TalkBack على Android.",
+     "quotes": [
+      "Both Android and iOS provide APIs for integrating apps with assistive technologies like the bundled screen readers VoiceOver (iOS) and TalkBack (Android)."
+     ]
+    },
+    {
+     "heading": "React Native بيكمّل الناقص",
+     "body": "React Native فيه APIs مكمّلة تخلي التطبيق يستوعب كل المستخدمين، بس الصفحة بتحذر إن التنفيذ ممكن يختلف من منصة للتانية.",
+     "quotes": [
+      "React Native has complementary APIs that let your app accommodate all users.",
+      "Android and iOS differ slightly in their approaches, and thus the React Native implementations may vary by platform."
+     ]
+    },
+    {
+     "heading": "label مش رفاهية",
+     "body": "لما تعلم view إنها accessible، الصفحة بتقول إن من الكويس تحدد accessibilityLabel عشان اللي بيستخدم VoiceOver أو TalkBack يعرف هو واقف على إيه.",
+     "quotes": [
+      "When a view is marked as accessible, it is a good practice to set an accessibilityLabel on the view, so that people who use VoiceOver or TalkBack know what element they have selected."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Accessibility و اكتب اسم قارئ الشاشة على كل منصة، و بعدين اكتب مثال مكوّن محتاج accessibilityLabel و السبب.",
+   "passCheck": [
+    "اسمي قارئات الشاشة (VoiceOver و TalkBack) مكتوبين للمنصة الصح",
+    "مثال مكوّن و سبب الحاجة للـ label مذكورين"
    ]
   }
  ],
@@ -1531,6 +1674,141 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتنصح بالـ template الرسمي."
+  },
+  {
+   "id": "mobile/10/0/0#q1",
+   "lessonKey": "mobile/10/0/0",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "التحليل الساكن بيفحص الكود إمتى؟",
+   "options": [
+    "و انت بتكتبه، من غير ما تشغله",
+    "بعد النشر",
+    "وقت التشغيل على الجهاز",
+    "في الـ CI بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول without running any of that code."
+  },
+  {
+   "id": "mobile/10/0/0#q2",
+   "lessonKey": "mobile/10/0/0",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "الـ unit tests بتغطي إيه؟",
+   "options": [
+    "أصغر أجزاء الكود زي الدوال و الـ classes",
+    "شاشات كاملة",
+    "الـ API",
+    "الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "ده تعريف الصفحة."
+  },
+  {
+   "id": "mobile/10/0/0#q3",
+   "lessonKey": "mobile/10/0/0",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "الـ integration tests بتعمل إيه؟",
+   "options": [
+    "بتجمع وحدات حقيقية و تختبرها مع بعض",
+    "بتشغّل الجهاز الحقيقي",
+    "بتستبدل كل حاجة بـ mocks",
+    "بتقيس الأداء"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول real individual units are combined."
+  },
+  {
+   "id": "mobile/10/0/2#q1",
+   "lessonKey": "mobile/10/0/2",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "ليه component tests ضرورية لو الـ logic متغطي؟",
+   "options": [
+    "لأن الـ UI ممكن يوصل مكسور برضه",
+    "لأن الـ logic مش مهم",
+    "عشان تزوّد عدد الاختبارات",
+    "عشان تشتغل على الجهاز"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول broken UI despite high coverage."
+  },
+  {
+   "id": "mobile/10/0/2#q2",
+   "lessonKey": "mobile/10/0/2",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "حدود الـ component tests إيه؟",
+   "options": [
+    "مش بتشوف كود iOS/Android اللي ورا المكوّنات",
+    "مش بتشتغل في Node",
+    "مش بتقدر تختبر props",
+    "مش بتدعم TypeScript"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر المنصات صريح."
+  },
+  {
+   "id": "mobile/10/0/2#q3",
+   "lessonKey": "mobile/10/0/2",
+   "phaseKey": "mobile/10",
+   "kind": "concept",
+   "prompt": "React Native Testing Library بتبني على إيه؟",
+   "options": [
+    "React test renderer",
+    "Jest preset",
+    "Detox",
+    "Appium"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول builds on top of React's test renderer."
+  },
+  {
+   "id": "mobile/9/0/10#q1",
+   "lessonKey": "mobile/9/0/10",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "قارئ الشاشة على iOS اسمه إيه؟",
+   "options": [
+    "VoiceOver",
+    "TalkBack",
+    "Narrator",
+    "Orca"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر VoiceOver لـ iOS."
+  },
+  {
+   "id": "mobile/9/0/10#q2",
+   "lessonKey": "mobile/9/0/10",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "قارئ الشاشة على Android اسمه إيه؟",
+   "options": [
+    "TalkBack",
+    "VoiceOver",
+    "Narrator",
+    "Orca"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر TalkBack لـ Android."
+  },
+  {
+   "id": "mobile/9/0/10#q3",
+   "lessonKey": "mobile/9/0/10",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "لما تعلم view إنها accessible، الكويس تعمل إيه؟",
+   "options": [
+    "تحدد accessibilityLabel",
+    "تشيل النص كله",
+    "تخفيها",
+    "تغيّر لونها"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول good practice to set an accessibilityLabel."
   }
  ]
 }
