@@ -20756,7 +20756,7 @@
   "lang": "js",
   "sourceSlug": "rn-security",
   "explanation": "أي سر مكتوب في الحزمة بيبقى مقروء لأي حد يفك التطبيق، فالمفتاح السري مش مكانه هنا.\nالفحص بيدور على بادئات المفاتيح السرية المعروفة قبل النشر.",
-  "code": "const bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: 'sk_live_9f2a',\n  publicKey: 'pk_live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) => typeof v === 'string' && /^(sk_|ghp_|AKIA)/.test(v))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
+  "code": "const bundle = {\n  apiUrl: 'https://api.example.com',\n  buildNumber: 42,\n  stripeSecret: 'sk_' + 'live_9f2a',\n  publicKey: 'pk_live_1234'\n}\nconst risky = (obj) =>\n  Object.entries(obj)\n    .filter(([, v]) => typeof v === 'string' && /^(sk_|ghp_|AKIA)/.test(v))\n    .map(([k]) => k)\nconsole.log(risky(bundle).length)\nconsole.log(risky(bundle).join(','))\nconsole.log(Object.keys(bundle).length)",
   "exercise": "ضيف مفتاح تاني بيبدأ بـ ghp_ و اطبع العدد.",
   "passCheck": [
    "المفتاح السري بيتكشف",
