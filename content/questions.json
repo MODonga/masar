@@ -41715,6 +41715,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "mobile/12/0/0#q1",
+  "lessonKey": "mobile/12/0/0",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "Expo Build بيبني إيه؟",
+  "options": [
+   "binaries للتطبيق",
+   "قاعدة بيانات",
+   "اختبارات",
+   "سيرفر API"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول app binaries."
+ },
+ {
+  "id": "mobile/12/0/0#q2",
+  "lessonKey": "mobile/12/0/0",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "أوامر Expo Build بتبدأ بإيه؟",
+  "options": [
+   "eas",
+   "expo build",
+   "rn",
+   "npx"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول start with eas."
+ },
+ {
+  "id": "mobile/12/0/0#q3",
+  "lessonKey": "mobile/12/0/0",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "إيه اللي الخدمة بتعمله لو عايز؟",
+  "options": [
+   "بتهتم بتوقيع التطبيق",
+   "بتكتب الكود",
+   "بتصمم الواجهة",
+   "بتترجم النصوص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول handling your app signing credentials."
+ },
+ {
   "lessonKey": "mobile/12/0/1",
   "kind": "concept",
   "prompt": "إيه اللي بيحصل لو فقدت الـ keystore؟",
@@ -46843,6 +46888,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/9/0/7#q1",
+  "lessonKey": "mobile/9/0/7",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "expo-notifications بيدي API ليعمل إيه؟",
+  "options": [
+   "يجيب push tokens و يعرض و يستقبل الإشعارات",
+   "يشتري شهادات",
+   "يعمل build للتطبيق",
+   "يدير قاعدة البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
+  "id": "mobile/9/0/7#q2",
+  "lessonKey": "mobile/9/0/7",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "من SDK 53، الإشعارات البعيدة في Expo Go على Android إيه حكمها؟",
+  "options": [
+   "مش متاحة، محتاج development build",
+   "متاحة عادي",
+   "متاحة بإذن بس",
+   "متاحة على iOS بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول unavailable in Expo Go."
+ },
+ {
+  "id": "mobile/9/0/7#q3",
+  "lessonKey": "mobile/9/0/7",
+  "phaseKey": "mobile/9",
+  "kind": "concept",
+  "prompt": "الإشعارات المحلية في Expo Go؟",
+  "options": [
+   "لسه متاحة",
+   "اتشالت",
+   "لازم development build",
+   "بقت مدفوعة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول remain available."
  },
  {
   "lessonKey": "mobile/9/0/8",

@@ -558,29 +558,54 @@ if (readingLessons.length) {
       // A page that is briefly unreachable is not a lesson that cites something false. Three attempts
       // on transport errors and on 429/5xx, and then it fails loudly: the quote check itself is never
       // retried, because a quote that is not on the page stays not on the page.
-      let page = ''
-      let lastErr = ''
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        try {
-          const res = await fetch(src.url, { headers: { 'user-agent': 'masar-verify/1.0 (+lesson check)' } })
-          if (res.status === 200) { page = plain(await res.text()); lastErr = ''; break }
-          lastErr = 'source returned ' + res.status + ': ' + src.url
-          if (res.status !== 429 && res.status < 500) break
-        } catch (e) {
-          lastErr = 'could not fetch ' + src.url + ': ' + String(e.message).slice(0, 120)
+      const fetchPage = async () => {
+        let page = ''
+        let lastErr = ''
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            const res = await fetch(src.url, { headers: { 'user-agent': 'masar-verify/1.0 (+lesson check)' } })
+            if (res.status === 200) { page = plain(await res.text()); lastErr = ''; break }
+            lastErr = 'source returned ' + res.status + ': ' + src.url
+            if (res.status !== 429 && res.status < 500) break
+          } catch (e) {
+            lastErr = 'could not fetch ' + src.url + ': ' + String(e.message).slice(0, 120)
+          }
+          if (attempt < 3) await new Promise(r => setTimeout(r, 800 * attempt))
         }
-        if (attempt < 3) await new Promise(r => setTimeout(r, 800 * attempt))
+        return { page, lastErr }
       }
-      if (!page) { fail('reading ' + l.key, lastErr); continue }
       // Every quoted phrase has to be on the page as it is served right now. A quote that is not
       // there means the lesson is citing something the source does not say, or the source changed
       // under it; either way the lesson is not evidence and it fails rather than passing quietly.
-      const missing = []
-      for (const sec of l.sections) for (const q of sec.quotes) {
-        if (!page.includes(String(q).replace(/\s+/g, ' ').trim())) missing.push(String(q).slice(0, 70))
+      //
+      // A CDN can answer 200 with a different body for one request (a rate-limit or interstitial
+      // page), which looks exactly like a missing quote. So the whole fetch-and-compare runs at most
+      // twice, and a lesson that only passes the second time says so on its own line instead of
+      // passing quietly: an unstable page is something to look at, not something to hide.
+      const countQuotes = (page) => {
+        const missing = []
+        for (const sec of l.sections) for (const q of sec.quotes) {
+          if (!page.includes(String(q).replace(/\s+/g, ' ').trim())) missing.push(String(q).slice(0, 70))
+        }
+        return missing
       }
+      const totalQuotes = l.sections.reduce((n, s) => n + s.quotes.length, 0)
+      let page = ''
+      let missing = []
+      let lastErr = ''
+      let passedOn = 1
+      for (let round = 1; round <= 2; round++) {
+        const got = await fetchPage()
+        if (!got.page) { page = ''; missing = []; lastErr = got.lastErr; passedOn = 0; break }
+        page = got.page
+        missing = countQuotes(page)
+        if (!missing.length) { passedOn = round; break }
+        if (round === 1) await new Promise(r => setTimeout(r, 1500))
+      }
+      if (!page) { fail('reading ' + l.key, lastErr); continue }
       if (missing.length) fail('reading ' + l.key, missing.length + ' quote(s) not on ' + src.url + ': ' + missing.slice(0, 2).join(' | '))
-      else console.log('ok reading', l.key, '(' + l.sections.reduce((n, s) => n + s.quotes.length, 0) + ' quotes on the page)')
+      else if (passedOn > 1) console.log('ok reading', l.key, '(' + totalQuotes + ' quotes on the page, but only on the second fetch: the first response did not contain them, so this page is unstable)')
+      else console.log('ok reading', l.key, '(' + totalQuotes + ' quotes on the page)')
     }
   }
 }

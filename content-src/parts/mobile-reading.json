@@ -254,6 +254,28 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-06",
    "humanUrl": ""
+  },
+  {
+   "slug": "expo-notifications",
+   "name": "Expo Notifications",
+   "url": "https://docs.expo.dev/versions/latest/sdk/notifications/",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Expo Notifications",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
+  },
+  {
+   "slug": "expo-build",
+   "name": "Expo Build",
+   "url": "https://docs.expo.dev/build/introduction/",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Expo Build",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-06",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -1326,6 +1348,89 @@
    "passCheck": [
     "سبب إن custom scheme مش مثالي مذكور",
     "الاسم على Android و iOS مكتوبين"
+   ]
+  },
+  {
+   "key": "mobile/9/0/7",
+   "trackSlug": "mobile",
+   "phaseOrder": 9,
+   "topic": "Push Notifications Setup",
+   "sourceSlug": "expo-notifications",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "expo-notifications بيدي إيه",
+     "body": "الصفحة بتعرّف المكتبة: API تجيب بيها push tokens، و تعرض و تجدول و تستقبل و ترد على الإشعارات.",
+     "quotes": [
+      "expo-notifications provides an API to fetch push notification tokens and to present, schedule, receive and respond to notifications."
+     ]
+    },
+    {
+     "heading": "Expo Go مش كفاية على Android",
+     "body": "من SDK 53، الإشعارات البعيدة (push) في Expo Go على Android مش متاحة، و محتاج development build. الإشعارات المحلية لسه شغالة في Expo Go.",
+     "quotes": [
+      "Push notifications (remote notifications) functionality provided by expo-notifications is unavailable in Expo Go on Android from SDK 53.",
+      "A development build is required to use push notifications.",
+      "Local notifications (in-app notifications) remain available in Expo Go."
+     ]
+    },
+    {
+     "heading": "بيشتغل فين",
+     "body": "الصفحة بتحدد البيئات اللي الـ push بيشتغل فيها: أجهزة حقيقية، محاكيات Android اللي فيها Google Play services، و محاكيات iOS بإصدارات حديثة من Xcode.",
+     "quotes": [
+      "Push notifications work on physical devices, Android emulators with Google Play services, and iOS simulators on Xcode 14 or later (macOS 13+, iOS 16+)."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة expo-notifications و اكتب إمتى تحتاج development build، و بعدين اذكر بيئة واحدة من اللي الـ push بيشتغل فيها.",
+   "passCheck": [
+    "شرط الـ development build مربوط بـ Android/Expo Go",
+    "بيئة واحدة صحيحة من قائمة الصفحة مذكورة"
+   ]
+  },
+  {
+   "key": "mobile/12/0/0",
+   "trackSlug": "mobile",
+   "phaseOrder": 12,
+   "topic": "Release Builds with Expo",
+   "sourceSlug": "expo-build",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-09",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "Expo Build خدمة مستضافة",
+     "body": "الصفحة بتعرّف Expo Build كخدمة مستضافة بتبني بيها binaries لتطبيقات Expo و React Native، بدل ما تجهز البناء بنفسك.",
+     "quotes": [
+      "Expo Build is a hosted service for building app binaries for your Expo and React Native projects."
+     ]
+    },
+    {
+     "heading": "مش لازم Expo حتى",
+     "body": "الصفحة بتقول إن الخدمة مصممة تشتغل مع أي مشروع native، سواء استخدمت Expo و React Native أو لأ، و بتدي إعدادات افتراضية كويسة للمشاريع دي.",
+     "quotes": [
+      "Expo Build is also designed to work for any native project, whether or not you use Expo and React Native.",
+      "Expo Build makes building your apps for distribution simple and easy to automate by providing defaults that work well for Expo and React Native projects out of the box, and by handling your app signing credentials for you (if you wish)."
+     ]
+    },
+    {
+     "heading": "الأمر بيبدأ بـ eas",
+     "body": "أوامر Expo Build بتبدأ بـ eas و محتاجة EAS CLI، و الأمر بيبعت المشروع و يطلع binaries قابلة للتركيب على Android و iOS.",
+     "quotes": [
+      "The commands for Expo Build start with eas and require EAS CLI.",
+      "This command sends your project to Expo Build and produces installable binaries for Android and iOS."
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Expo Build و اكتب الأمر اللي بيبني للتطبيق، و اذكر إيه اللي الخدمة بتعمله بدل ما تعمله بنفسك، و حدد إذا كانت بتشتغل مع مشروع مش Expo.",
+   "passCheck": [
+    "الأمر (eas build) مذكور",
+    "مسؤولية التوقيع أو الـ binaries مذكورة",
+    "دعم المشاريع اللي مش Expo مذكور"
    ]
   }
  ],
@@ -2544,6 +2649,96 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتقول Universal Links على iOS."
+  },
+  {
+   "id": "mobile/9/0/7#q1",
+   "lessonKey": "mobile/9/0/7",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "expo-notifications بيدي API ليعمل إيه؟",
+   "options": [
+    "يجيب push tokens و يعرض و يستقبل الإشعارات",
+    "يشتري شهادات",
+    "يعمل build للتطبيق",
+    "يدير قاعدة البيانات"
+   ],
+   "correctIndex": 0,
+   "why": "ده وصف الصفحة."
+  },
+  {
+   "id": "mobile/9/0/7#q2",
+   "lessonKey": "mobile/9/0/7",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "من SDK 53، الإشعارات البعيدة في Expo Go على Android إيه حكمها؟",
+   "options": [
+    "مش متاحة، محتاج development build",
+    "متاحة عادي",
+    "متاحة بإذن بس",
+    "متاحة على iOS بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول unavailable in Expo Go."
+  },
+  {
+   "id": "mobile/9/0/7#q3",
+   "lessonKey": "mobile/9/0/7",
+   "phaseKey": "mobile/9",
+   "kind": "concept",
+   "prompt": "الإشعارات المحلية في Expo Go؟",
+   "options": [
+    "لسه متاحة",
+    "اتشالت",
+    "لازم development build",
+    "بقت مدفوعة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول remain available."
+  },
+  {
+   "id": "mobile/12/0/0#q1",
+   "lessonKey": "mobile/12/0/0",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "Expo Build بيبني إيه؟",
+   "options": [
+    "binaries للتطبيق",
+    "قاعدة بيانات",
+    "اختبارات",
+    "سيرفر API"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول app binaries."
+  },
+  {
+   "id": "mobile/12/0/0#q2",
+   "lessonKey": "mobile/12/0/0",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "أوامر Expo Build بتبدأ بإيه؟",
+   "options": [
+    "eas",
+    "expo build",
+    "rn",
+    "npx"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول start with eas."
+  },
+  {
+   "id": "mobile/12/0/0#q3",
+   "lessonKey": "mobile/12/0/0",
+   "phaseKey": "mobile/12",
+   "kind": "concept",
+   "prompt": "إيه اللي الخدمة بتعمله لو عايز؟",
+   "options": [
+    "بتهتم بتوقيع التطبيق",
+    "بتكتب الكود",
+    "بتصمم الواجهة",
+    "بتترجم النصوص"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول handling your app signing credentials."
   }
  ]
 }
