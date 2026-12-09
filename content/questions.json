@@ -41715,6 +41715,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/12/0/3#q1",
+  "lessonKey": "mobile/12/0/3",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "Bundle Identifier لازم يبقى إيه؟",
+  "options": [
+   "مطابق للـ Identifier في Apple Developer Dashboard",
+   "أي اسم",
+   "نفس اسم المشروع المحلي",
+   "نفس اسم الشركة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشدد على المطابقة."
+ },
+ {
+  "id": "mobile/12/0/3#q2",
+  "lessonKey": "mobile/12/0/3",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "التوقيع بيتظبط فين؟",
+  "options": [
+   "في Xcode، تلقائي أو يدوي",
+   "في الـ terminal بس",
+   "في App Store Connect",
+   "في ملف package.json"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الخيارين من Xcode."
+ },
+ {
+  "id": "mobile/12/0/3#q3",
+  "lessonKey": "mobile/12/0/3",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "عملية النشر في React Native مختلفة عن تطبيق iOS عادي؟",
+  "options": [
+   "لأ، نفس العملية مع اعتبارات زيادة",
+   "أيوه، مختلفة تمامًا",
+   "بتتم من غير Xcode",
+   "مش محتاجة حساب مطوّر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول same as any other native iOS app."
+ },
+ {
+  "id": "mobile/12/0/4#q1",
+  "lessonKey": "mobile/12/0/4",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "الـ App Store بيطلب سكرين شوتس لإيه؟",
+  "options": [
+   "لأحدث الأجهزة",
+   "لأقدم الأجهزة بس",
+   "لجهاز واحد",
+   "مش بيطلب سكرين شوتس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول latest devices."
+ },
+ {
+  "id": "mobile/12/0/4#q2",
+  "lessonKey": "mobile/12/0/4",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "لو عندك سكرين شوتس لمقاسات تانية، المقاسات الناقصة إيه حكمها؟",
+  "options": [
+   "مش مطلوبة",
+   "بتترفض",
+   "لازم تتعمل",
+   "بتتمسح"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول not required if provided for other sizes."
+ },
+ {
+  "id": "mobile/12/0/4#q3",
+  "lessonKey": "mobile/12/0/4",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "بعد ما تختار الـ build، الخطوة إيه؟",
+  "options": [
+   "Submit For Review",
+   "Archive",
+   "Distribute",
+   "TestFlight"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر Submit For Review بعد اختيار الـ build."
+ },
+ {
   "kind": "concept",
   "prompt": "ليه الطرح على مراحل؟",
   "options": [
@@ -41758,6 +41848,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/12/0/6#q1",
+  "lessonKey": "mobile/12/0/6",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "الـ Release build بيعمل إيه في Dev Menu؟",
+  "options": [
+   "بيقفله تلقائيًا",
+   "بيفتحه دايمًا",
+   "بيغيّر لونه",
+   "مش بيأثر فيه"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول automatically disable."
+ },
+ {
+  "id": "mobile/12/0/6#q2",
+  "lessonKey": "mobile/12/0/6",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "البناء بيظهر فين في App Store Connect؟",
+  "options": [
+   "تحت TestFlight",
+   "تحت Users",
+   "تحت Certificates",
+   "تحت Sales"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر TestFlight."
+ },
+ {
+  "id": "mobile/12/0/6#q3",
+  "lessonKey": "mobile/12/0/6",
+  "phaseKey": "mobile/12",
+  "kind": "concept",
+  "prompt": "الصفحة دي بتغطي إيه بالظبط؟",
+  "options": [
+   "مسار البناء و الإرسال لأي تطبيق React Native",
+   "قواعد المراجعة نفسها",
+   "أسعار الاشتراكات",
+   "إعدادات الـ signing certificates بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول automate the deployment process."
  },
  {
   "lessonKey": "mobile/12/0/7",

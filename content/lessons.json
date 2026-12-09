@@ -19256,6 +19256,84 @@
   "expected": "{\"versionName\":\"1.4.3\",\"versionCode\":42}\n{\"versionName\":\"1.4.2\",\"versionCode\":42}\n"
  },
  {
+  "key": "mobile/12/0/3",
+  "trackSlug": "mobile",
+  "phaseOrder": 12,
+  "topic": "iOS Signing & Provisioning",
+  "sourceSlug": "rn-publishing-app-store",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "التوقيع مش تفصيلة",
+    "body": "الصفحة بتحط اختيار التوقيع في إيدك: تديره تلقائي أو يدوي حسب احتياجك، و الحالتين بيتموا من Xcode قبل الـ archive.",
+    "quotes": [
+     "Choose between Automatically manage signing and Manually manage signing based on your needs."
+    ]
+   },
+   {
+    "heading": "Bundle Identifier لازم يطابق",
+    "body": "قبل ما تعمل archive، الصفحة بتقول تأكد إن Bundle Identifier مطابق بالظبط للـ Identifier اللي عملته في Apple Developer Dashboard.",
+    "quotes": [
+     "Check your Bundle Identifier and make sure it is exactly same as the one you have created in the Identifiers in Apple Developer Dashboard."
+    ]
+   },
+   {
+    "heading": "نفس مسار أي تطبيق iOS",
+    "body": "الصفحة بتبدأ من فكرة إن النشر مش حاجة خاصة بـ React Native: نفس عملية أي تطبيق iOS native، مع شوية اعتبارات زيادة.",
+    "quotes": [
+     "The publishing process is the same as any other native iOS app, with some additional considerations to take into account."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Publishing to Apple App Store و اكتب إيه اللي لازم تتأكد منه في Bundle Identifier قبل الـ archive، و اذكر الاختيارين في التوقيع.",
+  "passCheck": [
+   "مطابقة الـ Bundle Identifier للـ Dashboard مذكورة",
+   "الاختيارين (تلقائي و يدوي) مكتوبين"
+  ]
+ },
+ {
+  "key": "mobile/12/0/4",
+  "trackSlug": "mobile",
+  "phaseOrder": 12,
+  "topic": "App Store Metadata & Screenshots",
+  "sourceSlug": "rn-publishing-app-store",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "سكرين شوتس للأجهزة الحديثة",
+    "body": "الصفحة بتقول إن الـ App Store بيطلب سكرين شوتس لأحدث الأجهزة، و بتحدد المرجع للأجهزة دي في صفحة Apple.",
+    "quotes": [
+     "The Apple Store requires you have screenshots for the latest devices."
+    ]
+   },
+   {
+    "heading": "مش كل المقاسات إلزامية",
+    "body": "مش كل مقاسات الشاشة مطلوبة لو عندك مقاسات تانية، فمش لازم تعمل سكرين شوتس لكل مقاس موجود.",
+    "quotes": [
+     "Note that screenshots for some display sizes are not required if they are provided for other sizes."
+    ]
+   },
+   {
+    "heading": "إيه اللي بيتبعت للـ Review",
+    "body": "بعد الـ upload، الصفحة بتمشي على المسار: تعبّي المعلومات المطلوبة، و تختار الـ build، و بعدين Submit For Review.",
+    "quotes": [
+     "Now fill up the necessary information and in the Build Section, select the build of the app and click on Save → Submit For Review ."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة النشر و اكتب متطلب السكرين شوتس اللي الصفحة بتذكره، و بعدين اذكر الخطوات من الـ upload لحد الـ Submit For Review.",
+  "passCheck": [
+   "متطلب الأجهزة الحديثة مذكور",
+   "المسار من الـ upload للـ Submit مكتوب بخطوات"
+  ]
+ },
+ {
   "lang": "js",
   "sourceSlug": "rn-signed-apk",
   "explanation": "الطرح المرحلي بيوسع النسبة على مراحل، فلو المشكلة ظهرت بتوقف عند عدد صغير من المستخدمين.\nحد الأعطال هو اللي بيقرر الاستمرار، مش عدد التحميلات.",
@@ -19279,6 +19357,46 @@
   "phaseOrder": 12,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "mobile/12/0/6",
+  "trackSlug": "mobile",
+  "phaseOrder": 12,
+  "topic": "Review Guidelines & Rejections",
+  "sourceSlug": "rn-publishing-app-store",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ Release build بيقفل أدوات المطوّر",
+    "body": "لو بنيت بـ Release، الـ in-app Dev Menu بيتقفل تلقائيًا، و ده بيمنع المستخدم إنه يوصل للمنيو في الإنتاج بالغلط.",
+    "quotes": [
+     "Apps built for Release will automatically disable the in-app Dev Menu, which will prevent your users from inadvertently accessing the menu in production."
+    ]
+   },
+   {
+    "heading": "TestFlight قبل الـ Store",
+    "body": "بعد البناء للـ release، الصفحة بتقول إنك تقدر توزّع على beta testers، و إنك تلاقي البناء في App Store Connect تحت TestFlight.",
+    "quotes": [
+     "Once built for release, you'll be able to distribute the app to beta testers and submit the app to the App Store.",
+     "Now you can find it in the App Store Connect under TestFlight."
+    ]
+   },
+   {
+    "heading": "اللي الصفحة مش بتغطيه",
+    "body": "الصفحة دي بتغطي مسار البناء و الإرسال، مش قواعد المراجعة نفسها اللي Apple بتنشرها. لو محتاج تفاصيل الرفض و أسبابه، المصدر هو قواعد Apple المنشورة، مش الصفحة دي.",
+    "quotes": [
+     "This guide works with any React Native app to automate the deployment process."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة النشر و اكتب إيه اللي بيتقفل تلقائيًا في Release، و بعدين اكتب الخطوة اللي بتسبق الـ Submit For Review.",
+  "passCheck": [
+   "قفل الـ Dev Menu في Release مذكور",
+   "TestFlight مذكور كخطوة قبل الـ Store"
+  ]
  },
  {
   "key": "mobile/12/0/7",
