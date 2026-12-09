@@ -36,6 +36,11 @@ def uniq(items, key, label):
         seen[k] = it; out.append(it)
     return out
 
+# Host-dependent lesson output and output-question options are pinned before every merge,
+# so an integration cannot skip that step.
+import subprocess as _sp
+_sp.run(['node', 'scripts/pin-host-dependent.mjs'], check=True)
+
 def uniq_sources(items):
     # Two agents can register the same URL under the same slug with different display names.
     # That is not a conflict: the facts that matter are the URL, the live page title, the kind and the check date.

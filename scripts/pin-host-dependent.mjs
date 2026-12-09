@@ -28,10 +28,24 @@ const PINS = {
     expected: 'id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19',
   },
 }
+// Every output question must carry its lesson's recorded output, byte for byte apart from the
+// trailing newline the runner strips. Part builders regenerate the option in different ways, so it
+// is realigned here on every merge.
+let realigned = 0
 let touched = 0
 for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {
   const p = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
   let dirty = false
+  for (const l of (p.lessons || [])) {
+    if (typeof l.expected !== 'string' || !l.expected) continue
+    const want = l.expected.replace(/\n+$/, '')
+    for (const q of (p.questions || []).filter(x => x.lessonKey === l.key && x.kind === 'output')) {
+      if (q.options[q.correctIndex] === want) continue
+      const at = q.options.findIndex(o => typeof o === 'string' && o.replace(/\n+$/, '') === want)
+      if (at >= 0) { q.options[at] = want; q.correctIndex = at } else { q.options[q.correctIndex] = want }
+      realigned++; dirty = true
+    }
+  }
   for (const [key, pin] of Object.entries(PINS)) {
     const l = (p.lessons || []).find(x => x.key === key)
     if (!l) continue
@@ -42,3 +56,4 @@ for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {
   if (dirty) fs.writeFileSync(path.join(dir, f), JSON.stringify(p, null, 1) + '\n')
 }
 console.log(touched ? `pinned ${touched} lesson(s)` : 'no host-dependent lesson needed pinning')
+console.log(`output questions realigned: ${realigned}`)

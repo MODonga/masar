@@ -6651,6 +6651,310 @@
    "estMinutes": 30,
    "status": "published",
    "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/7",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "The Cascade and Specificity",
+   "sourceSlug": "mdn-cascade",
+   "lang": "js",
+   "explanation": "الـ cascade بتحدد مين يكسب لما أكتر من قاعدة تنطبق على نفس العنصر، و الـ specificity بتدي وزن لكل نوع selector.\nالـ id أقوى من الـ class و الـ class أقوى من اسم الـ tag، فالأقوى هو اللي بيظهر في الـ computed style.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  'p{color:rgb(255,0,0)}' +\n  '.note{color:rgb(0,0,255)}' +\n  '#lead{color:rgb(0,128,0)}' +\n  '</style><p id=\"lead\" class=\"note\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst p = w.document.querySelector('p')\nconsole.log(w.getComputedStyle(p).color)",
+   "expected": "rgb(0, 128, 0)\n",
+   "exercise": "شيل الـ id من العنصر عشان قاعدة الـ class تكسب، و اطبع اللون الجديد.",
+   "passCheck": [
+    "الـ output بقى rgb(0, 0, 255)",
+    "مفيش id مطابق في الـ HTML"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "CSS Colors",
+   "sourceSlug": "mdn-color",
+   "lang": "js",
+   "explanation": "الـ computed value للون بيتحوّل لـ rgb، فمهما كتبت hex أو hsl هتقرأ نفس الشكل في الـ CSSOM.\nلو اللون فيه شفافية، القيمة بتفضل rgba و ده اللي بيورّي إن اللون مش معتم.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<div id=\"a\" style=\"color:hsl(210, 50%, 20%)\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst el = w.document.getElementById('a')\nconst cs = () => w.getComputedStyle(el).color\nconsole.log(cs())\nel.style.color = 'rgba(10, 20, 30, 0.5)'\nconsole.log(cs())",
+   "expected": "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)\n",
+   "exercise": "جرّب hex زي #0a141e و اطبع الـ computed value بتاعه.",
+   "passCheck": [
+    "الـ output بقى rgb(10, 20, 30)",
+    "مفيش hsl في الـ output"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/12",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "CSS Custom Properties",
+   "sourceSlug": "mdn-custom-props",
+   "lang": "js",
+   "explanation": "الـ custom property بتخزّن قيمة و بنستخدمها بـ var()، فتغييرها في مكان واحد بيغيّر كل اللي بيقرا منها.\nالـ var بتتحل وقت الحساب، فلو غيّرت --brand على العنصر نفسه القيمة الجديدة بتظهر فوراً.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--brand: rgb(10, 20, 30)}' +\n  '.btn{background-color: var(--brand)}' +\n  '</style><button class=\"btn\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst btn = w.document.querySelector('.btn')\nconst bg = () => w.getComputedStyle(btn).backgroundColor\nconsole.log(bg())\nbtn.style.setProperty('--brand', 'rgb(1, 2, 3)')\nconsole.log(bg())",
+   "expected": "rgb(10, 20, 30)\nrgb(1, 2, 3)\n",
+   "exercise": "غيّر قيمة --brand في :root بدل العنصر و اطبع الـ background من تاني.",
+   "passCheck": [
+    "الـ output بقى rgb(9, 9, 9)",
+    "مفيش var() في الـ output"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "Text Styling",
+   "sourceSlug": "mdn-typography",
+   "lang": "js",
+   "explanation": "الـ em بتتحسب من حجم خط الأب، فالـ 1.25em جوه 16px بتبقى 20px.\nالـ line-height لما تبقى رقم من غير وحدة بتتضرب في حجم الخط، يعني 1.5 في 20 = 30px.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  'body{font-size:16px}' +\n  '.lead{font-size:1.25em;line-height:1.5;font-weight:700}' +\n  '</style><p class=\"lead\">Hi</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = w.getComputedStyle(w.document.querySelector('.lead'))\nconsole.log(cs.fontSize, cs.lineHeight, cs.fontWeight)",
+   "expected": "20px 30px 700\n",
+   "exercise": "غيّر الـ line-height لـ 2 و اطبع الـ computed value الجديدة.",
+   "passCheck": [
+    "الـ line-height بقى 40px",
+    "حجم الخط فضل 20px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/13",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "Logical Properties",
+   "sourceSlug": "mdn-logical",
+   "lang": "js",
+   "explanation": "الـ logical property زي margin-inline-start بتتحسب حسب اتجاه الكتابة، مش حسب الشمال و اليمين.\nفي LTR بتبقى على الشمال، و في RTL بتتحول لوحدها على اليمين من غير قاعدة تانية.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>.m{margin-inline-start:12px}</style>' +\n  '<div class=\"m\" id=\"ltr\">L</div>' +\n  '<div class=\"m\" id=\"rtl\" dir=\"rtl\">R</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = (id) => w.getComputedStyle(w.document.getElementById(id))\nconsole.log(cs('ltr').marginLeft, cs('ltr').marginRight)\nconsole.log(cs('rtl').marginLeft, cs('rtl').marginRight)",
+   "expected": "12px 0px\n0px 12px\n",
+   "exercise": "استخدم margin-inline-end بدل start و اطبع القيمتين للـ LTR و الـ RTL.",
+   "passCheck": [
+    "الـ RTL بقى فيه margin-left 12px",
+    "الـ LTR بقى فيه margin-right 12px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/2/0/11",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "CSS Custom Properties for Style Values",
+   "sourceSlug": "mdn-custom-props",
+   "lang": "js",
+   "explanation": "الـ design tokens بتتكتب كـ custom properties، فالـ component بيقرا اسم المعنى (surface) مش قيمة ثابتة.\nتبديل الـ theme بيغيّر قيم الـ tokens على :root، و كل الـ components بتتحدّث من غير ما تلمسها.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--surface: rgb(255, 255, 255)}' +\n  '[data-theme=\"dark\"]{--surface: rgb(17, 17, 17)}' +\n  '.card{background-color: var(--surface)}' +\n  '</style><div class=\"card\" id=\"c\">C</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst card = w.document.getElementById('c')\nconst bg = () => w.getComputedStyle(card).backgroundColor\nconsole.log(bg())\nw.document.documentElement.setAttribute('data-theme', 'dark')\nconsole.log(bg())",
+   "expected": "rgb(255, 255, 255)\nrgb(17, 17, 17)\n",
+   "exercise": "ضيف token تاني --text و استخدمه في لون النص، و اطبعه في الـ light و الـ dark.",
+   "passCheck": [
+    "الـ light طلع rgb(255, 255, 255)",
+    "الـ dark طلع rgb(17, 17, 17)"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/2/0/8",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "CSS Fonts",
+   "sourceSlug": "mdn-fonts",
+   "lang": "js",
+   "explanation": "الـ font-family قايمة بترتيب الأولوية: أول خط موجود على الجهاز هو اللي بيتستخدم.\nآخر واحد في القايمة عادةً generic family زي serif أو sans-serif عشان يبقى فيه fallback دايماً.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.x{font-family:\"Inter\", system-ui, sans-serif}' +\n  '.y{font-family:Georgia, serif;font-size:18px}' +\n  '</style><p class=\"x\">A</p><p class=\"y\" id=\"y\">B</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst x = w.getComputedStyle(w.document.querySelector('.x'))\nconst y = w.getComputedStyle(w.document.getElementById('y'))\nconsole.log(x.fontFamily)\nconsole.log(y.fontFamily, y.fontSize)",
+   "expected": "Inter, system-ui, sans-serif\nGeorgia, serif 18px\n",
+   "exercise": "شيل \"Inter\" من القايمة و اطبع الـ computed value، و شوف أول خط بقى إيه.",
+   "passCheck": [
+    "الـ output بدأ بـ system-ui",
+    "آخر عنصر فضل sans-serif"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/16",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "CSS Transitions",
+   "sourceSlug": "mdn-transitions",
+   "lang": "js",
+   "explanation": "الـ transition بتوصف الخاصية و المدة و الـ timing function اللي الحركة بتمشي بيها.\nالـ 200ms بتتكتب في الـ computed value كـ 0.2s، و الـ cubic-bezier بتفضل زي ما هي.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.t{transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1)}' +\n  '</style><div class=\"t\" id=\"t\">T</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst t = w.document.getElementById('t')\nconst tr = () => w.getComputedStyle(t).transition\nconsole.log(tr())\nt.style.transition = 'transform 1s ease-out'\nconsole.log(tr())",
+   "expected": "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)\ntransform 1s ease-out\n",
+   "exercise": "غيّر المدة لـ 400ms و اطبع القيمة الجديدة، و شوف إزاي اتكتبت.",
+   "passCheck": [
+    "المدة بقت 0.4s",
+    "الـ easing فضل زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/10/0/9",
+   "trackSlug": "ui-design",
+   "phaseOrder": 10,
+   "topic": "CSS Logical Properties for RTL",
+   "sourceSlug": "mdn-logical",
+   "lang": "js",
+   "explanation": "لما تبني واجهة عربية، اكتب الـ spacing و الـ alignment بـ logical properties بدل left و right.\nنفس القاعدة بتشتغل في الاتجاهين، فمش محتاج نسخة تانية من الـ CSS للـ RTL.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.row{padding-inline-start:16px;text-align:start}' +\n  '</style>' +\n  '<div class=\"row\" id=\"ltr\">A</div>' +\n  '<div class=\"row\" id=\"rtl\" dir=\"rtl\">B</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = (id) => w.getComputedStyle(w.document.getElementById(id))\nconsole.log(cs('ltr').paddingLeft, cs('ltr').paddingRight)\nconsole.log(cs('rtl').paddingLeft, cs('rtl').paddingRight)",
+   "expected": "16px 0px\n0px 16px\n",
+   "exercise": "جرّب padding-inline-end و اطبع القيمتين للـ LTR و الـ RTL.",
+   "passCheck": [
+    "الـ LTR بقى فيه padding-right 16px",
+    "الـ RTL بقى فيه padding-left 16px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/2/0/10",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "Elevation",
+   "sourceSlug": "m3-elevation",
+   "lang": "js",
+   "explanation": "الـ elevation في Material بيتعبّر عنه بـ shadow، و الأفضل إنه يبقى token مش قيمة مكتوبة في كل card.\nلما الـ token يتغيّر، الـ shadow بتتغيّر معاه، و الـ computed value بتعيد ترتيب القيمة (اللون الأول).",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--e1: 0 1px 2px rgb(0, 0, 0, 0.3)}' +\n  '.card{box-shadow: var(--e1)}' +\n  '</style><div class=\"card\" id=\"c\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst card = w.document.getElementById('c')\nconst sh = () => w.getComputedStyle(card).boxShadow\nconsole.log(sh())\ncard.style.setProperty('--e1', '0 6px 16px rgb(0, 0, 0, 0.5)')\nconsole.log(sh())",
+   "expected": "rgba(0, 0, 0, 0.3) 0px 1px 2px\nrgba(0, 0, 0, 0.5) 0px 6px 16px\n",
+   "exercise": "ضيف --e2 بظل أعلى و اطبعه على card تانية، و قارن القيمتين.",
+   "passCheck": [
+    "الظل التاني طلع بقيمة أعلى",
+    "الشكل فضل rgba"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/1/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 1,
+   "topic": "CSS Styling Basics",
+   "sourceSlug": "mdn-css-first",
+   "lang": "js",
+   "explanation": "الـ CSS بتتحط في style جوه الصفحة أو في ملف، و الـ computed style هو اللي بيحدد الشكل النهائي.\nالـ inline style على العنصر نفسه أقوى من القاعدة العادية، فبيغلبها من غير !important.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.tag{color: rgb(0, 0, 255);padding: 4px}' +\n  '</style><span class=\"tag\" id=\"t\">A</span>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst t = w.document.getElementById('t')\nconst cs = () => w.getComputedStyle(t)\nconsole.log(cs().color, cs().padding)\nt.style.color = 'rgb(255, 0, 0)'\nconsole.log(cs().color)",
+   "expected": "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)\n",
+   "exercise": "شيل الـ inline style بـ removeAttribute و اطبع اللون من تاني.",
+   "passCheck": [
+    "اللون رجع أزرق",
+    "الـ padding فضل 4px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/2/0/7",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "Text Styling in CSS",
+   "sourceSlug": "mdn-typography",
+   "lang": "js",
+   "explanation": "الـ text-transform بتغيّر شكل الحروف في العرض من غير ما تلمس النص الأصلي في الـ HTML.\nو الـ letter-spacing و الـ text-decoration بيتحكموا في التباعد و الخط اللي تحت النص.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.cap{text-transform: uppercase;letter-spacing: 1px}' +\n  '.note{font-style: italic;text-decoration: underline}' +\n  '</style><p class=\"cap\" id=\"a\">new</p>' +\n  '<p class=\"note\" id=\"b\">read</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = (id) => w.getComputedStyle(w.document.getElementById(id))\nconsole.log(cs('a').textTransform, cs('a').letterSpacing)\nconsole.log(cs('b').fontStyle, cs('b').textDecoration)",
+   "expected": "uppercase 1px\nitalic underline\n",
+   "exercise": "غيّر الـ text-transform لـ lowercase و اطبع القيمة الجديدة.",
+   "passCheck": [
+    "الـ output بقى lowercase",
+    "النص في الـ HTML فضل new"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Media Queries",
+   "sourceSlug": "mdn-media-queries",
+   "lang": "js",
+   "explanation": "الـ media query بتخلي مجموعة قواعد تشتغل بس لو الشرط اتحقق، زي عرض الشاشة.\njsdom بيقرأ الشرط من الـ CSSOM و ما بينفّذوش؛ التنفيذ الحقيقي بيحصل في المتصفح.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@media (min-width: 768px){.row{display:grid}}' +\n  '@media (min-width: 1024px){.row{grid-template-columns:1fr 1fr}}' +\n  '</style><div class=\"row\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst conds = [...sheet.cssRules].map((r) => r.conditionText)\nconsole.log(conds.join(' | '))",
+   "expected": "(min-width: 768px) | (min-width: 1024px)\n",
+   "exercise": "ضيف media query تالتة بـ min-width: 1280px و اطبع الشروط من تاني.",
+   "passCheck": [
+    "الشرط الجديد ظهر في الـ output",
+    "الشروط لسه مفصولة بـ |"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/13",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "prefers-reduced-motion",
+   "sourceSlug": "mdn-reduced-motion",
+   "lang": "js",
+   "explanation": "في ناس بتفضل تقليل الحركة في النظام، و الـ prefers-reduced-motion بتقرأ التفضيل ده.\nالقاعدة اللي جوه الشرط بتلغي الـ transition، فبتوصل لنفس المحتوى من غير حركة.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@media (prefers-reduced-motion: reduce){.anim{transition:none}}' +\n  '.anim{transition:transform 300ms}' +\n  '</style><div class=\"anim\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst rule = [...sheet.cssRules].find((r) => r.conditionText)\nconst inner = rule.cssRules[0]\nconsole.log(rule.conditionText)\nconsole.log(inner.selectorText, inner.style.transition)",
+   "expected": "(prefers-reduced-motion: reduce)\n.anim none\n",
+   "exercise": "غيّر الـ transition لـ 0s بدل none و اطبع القيمة الجديدة.",
+   "passCheck": [
+    "الـ output بقى 0s",
+    "الشرط فضل زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/3/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 3,
+   "topic": "Container Queries for Components",
+   "sourceSlug": "mdn-container",
+   "lang": "js",
+   "explanation": "الـ container query بتقيس عرض الحاوية نفسها مش الشاشة، فالـ component بيتكيّف حسب مكانه.\nالشرط بيحدد اسم الحاوية و العرض، و jsdom بيقراه من الـ CSSOM زي ما المتصفح بيحلله.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.card{container-type:inline-size;container-name:card}' +\n  '@container card (min-width: 400px){.inner{padding:16px}}' +\n  '</style><div class=\"card\"><div class=\"inner\"></div></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst rule = [...sheet.cssRules].find((r) => r.conditionText)\nconst inner = rule.cssRules[0]\nconsole.log(rule.conditionText)\nconsole.log(inner.selectorText, inner.style.padding)",
+   "expected": "card (min-width: 400px)\n.inner 16px\n",
+   "exercise": "غيّر اسم الحاوية من card لـ panel في القاعدة و في الشرط، و اطبع الشرط الجديد.",
+   "passCheck": [
+    "الشرط بقى panel",
+    "العرض فضل 400px"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/8/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 8,
+   "topic": "Form Actions",
+   "sourceSlug": "react-forms-actions",
+   "lang": "js",
+   "explanation": "الـ action بيتحوّل لـ absolute URL على أساس عنوان الصفحة، و الـ method بتتقرا lowercase.\nلو سبت الـ action فاضي، الفورم بيرجع لنفس العنوان اللي هو فيه.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<form action=\"/submit\" method=\"post\">' +\n  '<input name=\"q\" value=\"css\"></form>'\nconst dom = new JSDOM(html, { url: 'https://example.com/cart' })\nconst w = dom.window\nconst f = w.document.querySelector('form')\nconsole.log(f.action, f.method, f.getAttribute('action'))",
+   "expected": "https://example.com/submit post /submit\n",
+   "exercise": "شيل الـ action من الفورم و اطبع f.action من تاني، و شوف بيرجع لإيه.",
+   "passCheck": [
+    "الـ action بقى عنوان الصفحة نفسه",
+    "الـ method فضل post"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
   }
  ],
  "questions": [
@@ -12320,6 +12624,726 @@
     "skips 1",
     "levels 1,2,3",
     "levels 1,3\nskips 1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/7#q1",
+   "lessonKey": "web/1/0/7",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "إيه أقوى selector في التلاتة؟",
+   "options": [
+    "اسم الـ tag",
+    "الـ id",
+    "الـ class",
+    "الـ universal selector"
+   ],
+   "correctIndex": 1,
+   "why": "الـ id أقوى وزن."
+  },
+  {
+   "id": "web/1/0/7#q2",
+   "lessonKey": "web/1/0/7",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ computed style بيعرض إيه؟",
+   "options": [
+    "كل القواعد اللي بتنطبق",
+    "آخر قاعدة في الملف",
+    "القيمة اللي كسبت بعد الـ cascade",
+    "القيمة الافتراضية"
+   ],
+   "correctIndex": 2,
+   "why": "ده اللي بيحدد الشكل النهائي."
+  },
+  {
+   "id": "web/1/0/7#q3",
+   "lessonKey": "web/1/0/7",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(255, 0, 0)",
+    "rgb(0, 0, 255)",
+    "rgb(0,128,0)",
+    "rgb(0, 128, 0)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/9#q1",
+   "lessonKey": "web/1/0/9",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ hsl(210, 50%, 20%) بيظهر في الـ computed value إزاي؟",
+   "options": [
+    "hsl(210, 50%, 20%)",
+    "rgb(26, 51, 77)",
+    "rgb(210, 50, 20)",
+    "rgb(20, 77, 51)"
+   ],
+   "correctIndex": 1,
+   "why": "التحويل بيتم للـ rgb."
+  },
+  {
+   "id": "web/1/0/9#q2",
+   "lessonKey": "web/1/0/9",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "إمتى الـ computed value بتفضل rgba؟",
+   "options": [
+    "لما اللون غامق",
+    "لما نستخدم hsl",
+    "لما اللون يكون فيه شفافية",
+    "دايماً"
+   ],
+   "correctIndex": 2,
+   "why": "الشفافية محتاجة قناة رابعة."
+  },
+  {
+   "id": "web/1/0/9#q3",
+   "lessonKey": "web/1/0/9",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(26,51,77)",
+    "hsl(210, 50%, 20%)",
+    "rgb(26, 51, 77, 1)",
+    "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/12#q1",
+   "lessonKey": "web/1/0/12",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ var() بتقرأ من إيه؟",
+   "options": [
+    "class",
+    "custom property اسمها بيبدأ بـ --",
+    "id",
+    "attribute"
+   ],
+   "correctIndex": 1,
+   "why": "ده تعريفها."
+  },
+  {
+   "id": "web/1/0/12#q2",
+   "lessonKey": "web/1/0/12",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "غيّرت الـ custom property على العنصر نفسه، القيمة بقت إيه؟",
+   "options": [
+    "لازم reload",
+    "مش بتتغيّر",
+    "اللي بتقرا منها بتتغيّر فوراً",
+    "بتتغيّر بعد ثانية"
+   ],
+   "correctIndex": 2,
+   "why": "الحساب بيحصل وقت القراءة."
+  },
+  {
+   "id": "web/1/0/12#q3",
+   "lessonKey": "web/1/0/12",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(10, 20, 30)",
+    "rgb(1, 2, 3)",
+    "rgb(0, 0, 0)",
+    "rgb(10, 20, 30)\nrgb(1, 2, 3)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/10#q1",
+   "lessonKey": "web/1/0/10",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ 1.25em بتتحسب من إيه؟",
+   "options": [
+    "عرض الشاشة",
+    "حجم خط الأب",
+    "عرض العنصر",
+    "حجم افتراضي ثابت"
+   ],
+   "correctIndex": 1,
+   "why": "الـ em نسبي للأب."
+  },
+  {
+   "id": "web/1/0/10#q2",
+   "lessonKey": "web/1/0/10",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "line-height: 1.5 بتبقى كام لو حجم الخط 20px؟",
+   "options": [
+    "1.5px",
+    "15px",
+    "30px",
+    "20px"
+   ],
+   "correctIndex": 2,
+   "why": "بتتضرب في حجم الخط."
+  },
+  {
+   "id": "web/1/0/10#q3",
+   "lessonKey": "web/1/0/10",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "16px 24px 700",
+    "20px 20px 700",
+    "20px 30px 400",
+    "20px 30px 700"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/13#q1",
+   "lessonKey": "web/1/0/13",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "margin-inline-start بتعتمد على إيه؟",
+   "options": [
+    "عرض الشاشة",
+    "اتجاه الكتابة",
+    "اسم الـ class",
+    "حجم الخط"
+   ],
+   "correctIndex": 1,
+   "why": "ده معنى logical."
+  },
+  {
+   "id": "web/1/0/13#q2",
+   "lessonKey": "web/1/0/13",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "في RTL الـ inline-start بتقع فين؟",
+   "options": [
+    "على الشمال",
+    "فوق",
+    "على اليمين",
+    "تحت"
+   ],
+   "correctIndex": 2,
+   "why": "البداية في RTL هي اليمين."
+  },
+  {
+   "id": "web/1/0/13#q3",
+   "lessonKey": "web/1/0/13",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "12px 12px",
+    "0px 0px",
+    "12px 0px",
+    "12px 0px\n0px 12px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/2/0/11#q1",
+   "lessonKey": "ui-design/2/0/11",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "ليه نستخدم tokens بدل قيم ثابتة؟",
+   "options": [
+    "الكود يبقى أطول",
+    "تبديل الـ theme من مكان واحد",
+    "الـ CSS يتحمّل أسرع",
+    "الـ HTML يبقى أصغر"
+   ],
+   "correctIndex": 1,
+   "why": "ده الهدف الأساسي."
+  },
+  {
+   "id": "ui-design/2/0/11#q2",
+   "lessonKey": "ui-design/2/0/11",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "تغيير الـ attribute على html أثّر إزاي؟",
+   "options": [
+    "لازم reload",
+    "مش أثّر خالص",
+    "الـ var() قرأت القيمة الجديدة",
+    "أثّر بعد ثانية"
+   ],
+   "correctIndex": 2,
+   "why": "الحساب بيحصل وقت القراءة."
+  },
+  {
+   "id": "ui-design/2/0/11#q3",
+   "lessonKey": "ui-design/2/0/11",
+   "phaseKey": "ui-design/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(17, 17, 17)",
+    "rgb(0, 0, 0)",
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)\nrgb(17, 17, 17)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/2/0/8#q1",
+   "lessonKey": "ui-design/2/0/8",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "لو أول خط مش موجود على الجهاز؟",
+   "options": [
+    "الصفحة بتفشل",
+    "بيجرب اللي بعده في القايمة",
+    "بيستخدم خط عشوائي",
+    "الخط بيبقى أسود"
+   ],
+   "correctIndex": 1,
+   "why": "ده معنى fallback."
+  },
+  {
+   "id": "ui-design/2/0/8#q2",
+   "lessonKey": "ui-design/2/0/8",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "ليه نحط generic family في الآخر؟",
+   "options": [
+    "بيحمّل أسرع",
+    "بيصغّر الملف",
+    "يضمن شكل مقروء لو كل الخطوط غابت",
+    "بيشتغل على الموبايل بس"
+   ],
+   "correctIndex": 2,
+   "why": "ده دوره."
+  },
+  {
+   "id": "ui-design/2/0/8#q3",
+   "lessonKey": "ui-design/2/0/8",
+   "phaseKey": "ui-design/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "Georgia, serif 18px",
+    "Inter 16px",
+    "sans-serif 18px",
+    "Inter, system-ui, sans-serif\nGeorgia, serif 18px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/16#q1",
+   "lessonKey": "web/9/0/16",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ timing function بتحدد إيه؟",
+   "options": [
+    "مدة الحركة",
+    "شكل منحنى السرعة",
+    "لون العنصر",
+    "حجم العنصر"
+   ],
+   "correctIndex": 1,
+   "why": "ده دورها."
+  },
+  {
+   "id": "web/9/0/16#q2",
+   "lessonKey": "web/9/0/16",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "200ms في الـ computed value بتتكتب إزاي؟",
+   "options": [
+    "200s",
+    "2s",
+    "0.2s",
+    "0.02s"
+   ],
+   "correctIndex": 2,
+   "why": "الوحدة بتتوحّد للثانية."
+  },
+  {
+   "id": "web/9/0/16#q3",
+   "lessonKey": "web/9/0/16",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "opacity 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+    "transform 1s ease-out",
+    "opacity 0.2s ease-in",
+    "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)\ntransform 1s ease-out"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/10/0/9#q1",
+   "lessonKey": "ui-design/10/0/9",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "ليه نستخدم logical properties في واجهة RTL؟",
+   "options": [
+    "الكود يبقى أطول",
+    "نفس القاعدة تخدم الاتجاهين",
+    "بتشتغل في Chrome بس",
+    "بتقلل حجم الملف"
+   ],
+   "correctIndex": 1,
+   "why": "ده السبب."
+  },
+  {
+   "id": "ui-design/10/0/9#q2",
+   "lessonKey": "ui-design/10/0/9",
+   "phaseKey": "ui-design/10",
+   "kind": "concept",
+   "prompt": "padding-inline-start في RTL بتقع فين؟",
+   "options": [
+    "على الشمال",
+    "فوق",
+    "على اليمين",
+    "في النص"
+   ],
+   "correctIndex": 2,
+   "why": "البداية في RTL يمين."
+  },
+  {
+   "id": "ui-design/10/0/9#q3",
+   "lessonKey": "ui-design/10/0/9",
+   "phaseKey": "ui-design/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "16px 16px",
+    "0px 0px",
+    "16px 0px",
+    "16px 0px\n0px 16px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/2/0/10#q1",
+   "lessonKey": "ui-design/2/0/10",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "ليه الـ elevation يبقى token؟",
+   "options": [
+    "الكود يبقى أطول",
+    "تغيير مستوى الظل من مكان واحد",
+    "بيقلل حجم الصفحة",
+    "بيشتغل في Safari بس"
+   ],
+   "correctIndex": 1,
+   "why": "ده فايدة الـ tokens."
+  },
+  {
+   "id": "ui-design/2/0/10#q2",
+   "lessonKey": "ui-design/2/0/10",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "الـ computed value بترتب box-shadow إزاي؟",
+   "options": [
+    "الإزاحة الأول بعدين اللون",
+    "من غير لون خالص",
+    "اللون الأول بعدين الإزاحة",
+    "بالعكس حسب المتصفح"
+   ],
+   "correctIndex": 2,
+   "why": "ده اللي ظهر في الـ output."
+  },
+  {
+   "id": "ui-design/2/0/10#q3",
+   "lessonKey": "ui-design/2/0/10",
+   "phaseKey": "ui-design/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "0px 1px 2px rgba(0, 0, 0, 0.3)",
+    "rgba(0, 0, 0, 0.5) 0px 1px 2px",
+    "none",
+    "rgba(0, 0, 0, 0.3) 0px 1px 2px\nrgba(0, 0, 0, 0.5) 0px 6px 16px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/1/0/6#q1",
+   "lessonKey": "web/1/0/6",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "مين بيكسب: inline style ولا قاعدة class؟",
+   "options": [
+    "قاعدة الـ class",
+    "الـ inline style",
+    "اللي مكتوب الأول",
+    "اللي مكتوب الأخير"
+   ],
+   "correctIndex": 1,
+   "why": "الـ inline أعلى وزن."
+  },
+  {
+   "id": "web/1/0/6#q2",
+   "lessonKey": "web/1/0/6",
+   "phaseKey": "web/1",
+   "kind": "concept",
+   "prompt": "الـ computed style بيجي من إيه؟",
+   "options": [
+    "ملف الـ CSS بس",
+    "الـ HTML بس",
+    "تطبيق كل القواعد اللي بتنطبق على العنصر",
+    "الـ inline بس"
+   ],
+   "correctIndex": 2,
+   "why": "ده معنى computed."
+  },
+  {
+   "id": "web/1/0/6#q3",
+   "lessonKey": "web/1/0/6",
+   "phaseKey": "web/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "rgb(255, 0, 0)",
+    "rgb(0, 0, 255) 4px",
+    "rgb(255, 0, 0) 4px",
+    "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/2/0/7#q1",
+   "lessonKey": "ui-design/2/0/7",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "الـ text-transform بتغيّر إيه؟",
+   "options": [
+    "النص نفسه في الـ HTML",
+    "شكل الحروف وقت العرض",
+    "حجم الخط",
+    "لون النص"
+   ],
+   "correctIndex": 1,
+   "why": "العرض بس."
+  },
+  {
+   "id": "ui-design/2/0/7#q2",
+   "lessonKey": "ui-design/2/0/7",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "عشان نعمل خط تحت النص نستخدم؟",
+   "options": [
+    "font-style: italic",
+    "text-transform",
+    "text-decoration: underline",
+    "letter-spacing"
+   ],
+   "correctIndex": 2,
+   "why": "ده الخاصية الصح."
+  },
+  {
+   "id": "ui-design/2/0/7#q3",
+   "lessonKey": "ui-design/2/0/7",
+   "phaseKey": "ui-design/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "uppercase 0px",
+    "NEW 1px",
+    "italic underline",
+    "uppercase 1px\nitalic underline"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/10#q1",
+   "lessonKey": "web/9/0/10",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ media query بتخلي القواعد تشتغل إمتى؟",
+   "options": [
+    "دايماً",
+    "لما الشرط يتحقق",
+    "لما الـ class موجود بس",
+    "بعد التحميل"
+   ],
+   "correctIndex": 1,
+   "why": "ده معناها."
+  },
+  {
+   "id": "web/9/0/10#q2",
+   "lessonKey": "web/9/0/10",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "min-width: 768px معناها إيه؟",
+   "options": [
+    "768 أو أضيق",
+    "بالظبط 768",
+    "الشاشة 768 أو أوسع",
+    "أكبر من 768 بس"
+   ],
+   "correctIndex": 2,
+   "why": "الـ min شامل."
+  },
+  {
+   "id": "web/9/0/10#q3",
+   "lessonKey": "web/9/0/10",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "(min-width: 768px)",
+    "(min-width: 1024px) | (min-width: 1280px)",
+    "(min-width: 768px) | (min-width: 1024px)",
+    "(min-width: 768px) | (min-width: 1024px)\n"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/13#q1",
+   "lessonKey": "web/9/0/13",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ prefers-reduced-motion بتقرأ إيه؟",
+   "options": [
+    "سرعة النت",
+    "تفضيل المستخدم لتقليل الحركة",
+    "حجم الشاشة",
+    "لغة المتصفح"
+   ],
+   "correctIndex": 1,
+   "why": "ده مصدرها."
+  },
+  {
+   "id": "web/9/0/13#q2",
+   "lessonKey": "web/9/0/13",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الهدف من القاعدة اللي جوه الشرط؟",
+   "options": [
+    "تسريع الأنيميشن",
+    "تكبير الخط",
+    "إلغاء الحركة لمن طلب تقليلها",
+    "تغيير اللون"
+   ],
+   "correctIndex": 2,
+   "why": "ده الغرض."
+  },
+  {
+   "id": "web/9/0/13#q3",
+   "lessonKey": "web/9/0/13",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "(prefers-reduced-motion: reduce)",
+    ".anim transform 300ms",
+    "reduce none",
+    "(prefers-reduced-motion: reduce)\n.anim none"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/3/0/4#q1",
+   "lessonKey": "ui-design/3/0/4",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "الـ container query بتقيس إيه؟",
+   "options": [
+    "عرض الشاشة",
+    "عرض الحاوية",
+    "ارتفاع الشاشة",
+    "حجم الخط"
+   ],
+   "correctIndex": 1,
+   "why": "ده الفرق عن media query."
+  },
+  {
+   "id": "ui-design/3/0/4#q2",
+   "lessonKey": "ui-design/3/0/4",
+   "phaseKey": "ui-design/3",
+   "kind": "concept",
+   "prompt": "ليه ده مفيد للـ components؟",
+   "options": [
+    "بيقلل حجم الـ CSS",
+    "بيشتغل في المتصفحات القديمة",
+    "الـ component بيتكيّف حسب مكانه",
+    "بيغني عن الـ flexbox"
+   ],
+   "correctIndex": 2,
+   "why": "ده الهدف."
+  },
+  {
+   "id": "ui-design/3/0/4#q3",
+   "lessonKey": "ui-design/3/0/4",
+   "phaseKey": "ui-design/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "card (min-width: 400px)",
+    "(min-width: 400px)",
+    "panel (min-width: 400px)",
+    "card (min-width: 400px)\n.inner 16px"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/8/0/6#q1",
+   "lessonKey": "web/8/0/6",
+   "phaseKey": "web/8",
+   "kind": "concept",
+   "prompt": "الـ action النسبي بيتحوّل إزاي؟",
+   "options": [
+    "بيفضل زي ما هو",
+    "لعنوان كامل على أساس عنوان الصفحة",
+    "بيرجع للدومين الجذر بس",
+    "بيتشال خالص"
+   ],
+   "correctIndex": 1,
+   "why": "ده URL resolution."
+  },
+  {
+   "id": "web/8/0/6#q2",
+   "lessonKey": "web/8/0/6",
+   "phaseKey": "web/8",
+   "kind": "concept",
+   "prompt": "الـ method الافتراضية للفورم؟",
+   "options": [
+    "post",
+    "put",
+    "get",
+    "delete"
+   ],
+   "correctIndex": 2,
+   "why": "ده الافتراضي."
+  },
+  {
+   "id": "web/8/0/6#q3",
+   "lessonKey": "web/8/0/6",
+   "phaseKey": "web/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "https://example.com/submit post",
+    "/submit post",
+    "https://example.com/cart post",
+    "https://example.com/submit post /submit"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
