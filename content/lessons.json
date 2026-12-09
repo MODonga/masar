@@ -18531,6 +18531,45 @@
   "expected": "Pay button\nPay button, opens checkout\n"
  },
  {
+  "key": "mobile/1/0/2",
+  "trackSlug": "mobile",
+  "phaseOrder": 1,
+  "topic": "Core Components and Native APIs",
+  "sourceSlug": "rn-core-components",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Core Components جاهزة مع الإطار",
+    "body": "React Native بيجي معاه مجموعة Core Components مدمجة جاهزة للاستخدام، مش محتاج تبنيها من الصفر. الصفحة بتقسمهم: Basic Components زي View و Text و Pressable، و List Views زي FlatList و SectionList.",
+    "quotes": [
+     "React Native provides a number of built-in Core Components ready for you to use in your app."
+    ]
+   },
+   {
+    "heading": "List Views بتفرق في الأداء",
+    "body": "لو هتعرض ليست طويلة، الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي، و ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
+    "quotes": [
+     "This makes them a performant choice for displaying long lists of data."
+    ]
+   },
+   {
+    "heading": "مش محدود باللي جوه الإطار",
+    "body": "الإطار مش سقف: فيه community كبير بيكتب مكتبات، و الصفحة بتحوّلك على دليل يشرحلك تلاقي المكتبة المناسبة.",
+    "quotes": [
+     "React Native has a community of thousands of developers."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الـ Core Components و اكتب أسماء خمسة components من قسم Basic Components، و بعدين حدد منهم واحد بيستقبل نص من المستخدم و واحد بيعرض نص بس.",
+  "passCheck": [
+   "خمسة أسماء مكتوبة من قسم Basic Components",
+   "محدد بوضوح الـ component اللي بياخد input و اللي بيعرض نص"
+  ]
+ },
+ {
   "key": "mobile/1/0/4",
   "topic": "Modules, Packages & npm",
   "sourceSlug": "node-packages",
@@ -19442,6 +19481,45 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "mobile/2/0/6",
+  "trackSlug": "mobile",
+  "phaseOrder": 2,
+  "topic": "ScrollView",
+  "sourceSlug": "rn-scrollview",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "ScrollView لازم يكون ليه ارتفاع محدود",
+    "body": "الصفحة بتحذر من أول حاجة: ScrollView جواه children بارتفاع غير محدود، فهو محتاج أب بارتفاع محدود عشان يشتغل. الحل إن كل الـ parent views يكون ليها ارتفاع محدود.",
+    "quotes": [
+     "Keep in mind that ScrollViews must have a bounded height in order to work, since they contain unbounded-height children into a bounded container (via a scroll interaction)."
+    ]
+   },
+   {
+    "heading": "الثمن: بيرسم كل حاجة مرة واحدة",
+    "body": "ScrollView بيرسم كل الـ children مرة واحدة، و ده مش مشكلة في محتوى صغير، لكنه تكلفة في قوايم طويلة.",
+    "quotes": [
+     "ScrollView renders all its react child components at once, but this has a performance downside."
+    ]
+   },
+   {
+    "heading": "FlatList بترسم بالطلب",
+    "body": "FlatList بترسم العناصر لما تقرب تظهر، و بتشيل اللي بعد عن الشاشة، فالذاكرة و المعالجة بيوفروا.",
+    "quotes": [
+     "FlatList renders items lazily, when they are about to appear, and removes items that scroll way off screen to save memory and processing time."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة ScrollView و اكتب في جملتين إمتى تختار ScrollView و إمتى تختار FlatList، و اذكر الشرط اللي من غيره ScrollView مش هيشتغل.",
+  "passCheck": [
+   "الشرطين (ارتفاع محدود للـ ScrollView، و رسم بالطلب للـ FlatList) مذكورين",
+   "الاختيار مربوط بعدد العناصر أو طول الليست"
+  ]
+ },
+ {
   "key": "mobile/2/0/7",
   "topic": "Styling with StyleSheet",
   "sourceSlug": "rn-style",
@@ -19514,6 +19592,45 @@
   "phaseOrder": 2,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "mobile/3/0/1",
+  "trackSlug": "mobile",
+  "phaseOrder": 3,
+  "topic": "Text & Nested Text",
+  "sourceSlug": "rn-text",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Text مكوّن مش عنصر HTML",
+    "body": "في React Native مفيش text nodes سايبة جوه View: النص لازم يكون جوه Text component. الصفحة بتقول إن القاعدة أشد من الويب، و بتشرح إن الـ nesting بيورّث الستايل.",
+    "quotes": [
+     "Text supports nesting, styling, and touch handling."
+    ]
+   },
+   {
+    "heading": "وراثة الستايل محدودة بالنص",
+    "body": "الوراثة في React Native مش زي CSS: الصفحة بتقول إنها موجودة بس محدودة على شجرة النص، مش بتتسرب لباقي المكوّنات.",
+    "quotes": [
+     "React Native still has the concept of style inheritance, but limited to text subtrees."
+    ]
+   },
+   {
+    "heading": "الخطوط: مكوّن واحد للكل",
+    "body": "بدل ما تكرر نفس الـ fontFamily و الأحجام في كل مكان، الصفحة بتنصح تعمل component واحد زي MyAppText و تستخدمه في التطبيق كله.",
+    "quotes": [
+     "The recommended way to use consistent fonts and sizes across your application is to create a component MyAppText that includes them and use this component across your app."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Text و اكتب مثال صغير فيه View جواه Text و نص متداخل جوه Text، و بعدين اشرح بكلامك ليه النص مش مسموح يكون جوه View على طول.",
+  "passCheck": [
+   "المثال فيه Text جوه View و Text جوه Text",
+   "الشرح بيذكر إن نص جوه View مش مسموح"
+  ]
  },
  {
   "key": "mobile/3/0/11",

@@ -40500,6 +40500,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/1/0/2#q1",
+  "lessonKey": "mobile/1/0/2",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "الـ List Views في React Native بترسم إيه؟",
+  "options": [
+   "بس العناصر اللي ظاهرة على الشاشة دلوقتي",
+   "كل العناصر مرة واحدة",
+   "أول عشرة عناصر بس",
+   "العناصر اللي المستخدم يلمسها"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيخليها أسرع في القوايم الطويلة."
+ },
+ {
+  "id": "mobile/1/0/2#q2",
+  "lessonKey": "mobile/1/0/2",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "لو محتاج مكتبة مش موجودة في الإطار، الصفحة بتحوّلك على إيه؟",
+  "options": [
+   "دليل يشرحلك تلاقي المكتبة المناسبة",
+   "صفحة أسعار",
+   "لا حاجة، لازم تكتبها بنفسك",
+   "قسم الشهادات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحيل على دليل اختيار المكتبات."
+ },
+ {
+  "id": "mobile/1/0/2#q3",
+  "lessonKey": "mobile/1/0/2",
+  "phaseKey": "mobile/1",
+  "kind": "concept",
+  "prompt": "Core Components معناها إيه؟",
+  "options": [
+   "مكوّنات مدمجة جاهزة للاستخدام في تطبيقك",
+   "مكوّنات لازم تنزلها من متجر",
+   "مكوّنات خاصة بالويب بس",
+   "مكوّنات بتشتغل على Android بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها built-in و ready for you to use."
+ },
+ {
   "lessonKey": "mobile/1/0/4",
   "kind": "concept",
   "prompt": "إيه اللي بيحدد إن ملف .js في المشروع يتعامل كـ ESM ولا CommonJS؟",
@@ -42210,6 +42255,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/2/0/6#q1",
+  "lessonKey": "mobile/2/0/6",
+  "phaseKey": "mobile/2",
+  "kind": "concept",
+  "prompt": "ScrollView محتاج إيه عشان يشتغل؟",
+  "options": [
+   "ارتفاع محدود من الأب",
+   "إنترنت",
+   "صلاحية كاميرا",
+   "إنه يكون جوه FlatList"
+  ],
+  "correctIndex": 0,
+  "why": "children بارتفاع غير محدود جوه حاوية محدودة."
+ },
+ {
+  "id": "mobile/2/0/6#q2",
+  "lessonKey": "mobile/2/0/6",
+  "phaseKey": "mobile/2",
+  "kind": "concept",
+  "prompt": "عيب ScrollView في القوايم الطويلة إيه؟",
+  "options": [
+   "بيرسم كل الـ children مرة واحدة",
+   "مش بيدعم اللمس",
+   "مش بيشتغل على iOS",
+   "مش بيقبل ستايل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتسميها performance downside."
+ },
+ {
+  "id": "mobile/2/0/6#q3",
+  "lessonKey": "mobile/2/0/6",
+  "phaseKey": "mobile/2",
+  "kind": "concept",
+  "prompt": "FlatList بيرسم العناصر إمتى؟",
+  "options": [
+   "لما تقرب تظهر، و بيشيل اللي بعد عن الشاشة",
+   "كلها مرة واحدة",
+   "أول 20 عنصر بس",
+   "لما المستخدم يعمل refresh"
+  ],
+  "correctIndex": 0,
+  "why": "lazy rendering مع إزالة العناصر البعيدة."
+ },
+ {
   "lessonKey": "mobile/2/0/7",
   "kind": "concept",
   "prompt": "في مصفوفة styles، مين اللي بيكسب لو نفس الخاصية موجودة في أكتر من عنصر؟",
@@ -42343,6 +42433,51 @@
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/3/0/1#q1",
+  "lessonKey": "mobile/3/0/1",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "النص في React Native لازم يكون جوه إيه؟",
+  "options": [
+   "Text component",
+   "View على طول",
+   "ScrollView",
+   "Image"
+  ],
+  "correctIndex": 0,
+  "why": "نص جوه View على طول بيرمي exception."
+ },
+ {
+  "id": "mobile/3/0/1#q2",
+  "lessonKey": "mobile/3/0/1",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "وراثة الستايل في React Native محدودة بإيه؟",
+  "options": [
+   "شجرة النص (text subtrees)",
+   "كل التطبيق",
+   "الـ View الأب بس",
+   "مفيش وراثة خالص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول limited to text subtrees."
+ },
+ {
+  "id": "mobile/3/0/1#q3",
+  "lessonKey": "mobile/3/0/1",
+  "phaseKey": "mobile/3",
+  "kind": "concept",
+  "prompt": "إيه الطريقة الموصى بها لتوحيد الخطوط و الأحجام؟",
+  "options": [
+   "تعمل component زي MyAppText و تستخدمه في كل التطبيق",
+   "تكتب fontFamily في كل عنصر",
+   "تستخدم CSS variables",
+   "تحط الستايل inline في كل Text"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي الصفحة بتنصح بيه."
  },
  {
   "lessonKey": "mobile/3/0/11",
