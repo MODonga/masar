@@ -73260,6 +73260,96 @@
   "why": "ده اللي الصفحة بترجّعه فعلاً."
  },
  {
+  "id": "web/6/0/12#q1",
+  "lessonKey": "web/6/0/12",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ next/image بيجيب أبعاد الصورة منين؟",
+  "options": [
+   "من الملف نفسه وقت البناء",
+   "من الـ CSS",
+   "من الـ viewport",
+   "من الـ metadata"
+  ],
+  "correctIndex": 0,
+  "why": "ده مصدرها."
+ },
+ {
+  "id": "web/6/0/12#q2",
+  "lessonKey": "web/6/0/12",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "ليه الأبعاد مهمة؟",
+  "options": [
+   "بتحجز مساحة و بتمنع القفزة في التخطيط",
+   "بتسرّع الـ build",
+   "بتغيّر الـ route",
+   "بتشيل الـ alt"
+  ],
+  "correctIndex": 0,
+  "why": "ده سببها."
+ },
+ {
+  "id": "web/6/0/12#q3",
+  "lessonKey": "web/6/0/12",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "4x3 (سطر زيادة)",
+   "4x3",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/13#q1",
+  "lessonKey": "web/6/0/13",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "الـ next/font/local بيجيب الخط منين؟",
+  "options": [
+   "من ملف جوه المشروع",
+   "من سيرفر جوجل",
+   "من الـ CDN",
+   "من الـ CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده مصدره."
+ },
+ {
+  "id": "web/6/0/13#q2",
+  "lessonKey": "web/6/0/13",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة توليد اسم عائلة فريد؟",
+  "options": [
+   "يمنع التعارض و يخلي الخط يتحمّل مع الصفحة",
+   "بيصغّر الملف",
+   "بيغيّر الـ route",
+   "بيشيل الـ CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده سببها."
+ },
+ {
+  "id": "web/6/0/13#q3",
+  "lessonKey": "web/6/0/13",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "'font', 'font Fallback' (سطر زيادة)",
+   "'font', 'font Fallback'",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
   "id": "web/6/0/14#q1",
   "lessonKey": "web/6/0/14",
   "phaseKey": "web/6",
@@ -73478,6 +73568,51 @@
   "options": [
    "server says hi (سطر زيادة)",
    "server says hi",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده اللي الصفحة بترجّعه فعلاً."
+ },
+ {
+  "id": "web/6/0/5#q1",
+  "lessonKey": "web/6/0/5",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "ليه loading.js مش بيظهر على صفحة static؟",
+  "options": [
+   "لأن الصفحة بتتعمل prerender وقت البناء فمفيش streaming",
+   "لأن الملف مش مظبوط",
+   "لأن الـ CSS مش محمّل",
+   "لأنه محتاج client component"
+  ],
+  "correctIndex": 0,
+  "why": "ده السبب."
+ },
+ {
+  "id": "web/6/0/5#q2",
+  "lessonKey": "web/6/0/5",
+  "phaseKey": "web/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي loading.js يشتغل وقت الطلب؟",
+  "options": [
+   "dynamic API أو force-dynamic",
+   "ملف CSS",
+   "الـ metadata",
+   "الـ Link"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيخليه."
+ },
+ {
+  "id": "web/6/0/5#q3",
+  "lessonKey": "web/6/0/5",
+  "phaseKey": "web/6",
+  "kind": "output",
+  "prompt": "الـ output اللي الفاحص هيسجله من الصفحة دي؟",
+  "options": [
+   "loading... (سطر زيادة)",
+   "loading...",
    "خطأ في الـ console",
    null
   ],
