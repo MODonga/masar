@@ -1265,7 +1265,7 @@
      },
      {
       "name": "Regression Testing",
-      "source": null
+      "source": "t-fowler-selftest"
      },
      {
       "name": "Code Coverage",
