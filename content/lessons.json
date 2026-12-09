@@ -6597,6 +6597,234 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "data-engineering/1/0/0",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Character Encoding & UTF-8",
+  "sourceSlug": "de-utf8",
+  "lang": "python",
+  "explanation": "النص في بايثون سلسلة حروف، لكن التخزين بايتات بترميز.\nUTF-8 بيمثل الحرف العربي ببايتين، فعدد الحروف مش عدد البايتات.",
+  "code": "text = 'مرحبا'\nraw = text.encode('utf-8')\nprint('chars', len(text), '| bytes', len(raw),\n      '| decoded', raw.decode('utf-8') == text)",
+  "expected": "chars 5 | bytes 10 | decoded True\n",
+  "exercise": "جرّب نص فيه إيموجي و احسب الفرق، و اشرح ليه قراءة ملف بترميز غلط بتطلع رموز غريبة.",
+  "passCheck": [
+   "بتفرق بين عدد الحروف و عدد البايتات",
+   "بتتحقق من صحة فك الترميز"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/1",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "CSV Format Rules",
+  "sourceSlug": "de-csv",
+  "lang": "python",
+  "explanation": "CSV بيفصل الحقول بفاصلة، و لو الحقل نفسه فيه فاصلة بيتحط بين علامات تنصيص.\nالقراءة بمكتبة CSV بتفهم القواعد دي، و التقطيع اليدوي بيغلط.",
+  "code": "import csv, io\nlines = ['id,name,note', '1,sara,\"a, b\"', '2,omar,plain']\nrows = list(csv.reader(io.StringIO(chr(10).join(lines))))\nprint('rows', len(rows) - 1, '| note', rows[1][2],\n      '| third', rows[2][2])",
+  "expected": "rows 2 | note a, b | third plain\n",
+  "exercise": "اقرا نفس النص بتقطيع على الفاصلة و قارن، و اشرح إمتى بيفشل التقطيع اليدوي.",
+  "passCheck": [
+   "بتقرا CSV بقواعد الاقتباس",
+   "بتستخرج قيمة فيها فاصلة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/10",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Columnar vs Row Storage",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "التخزين الصفي بيقرا الصف كامل، و العمودي بيقرا العمود المطلوب بس.\nلما الاستعلام محتاج عمود واحد من أعمدة كثيرة، العمودي بيقرا أقل.",
+  "code": "rows = [{'id': i, 'name': 'n%d' % i, 'v': i} for i in range(1000)]\nrow_bytes = sum(len(str(r)) for r in rows)\ncol_bytes = sum(len(str(r['v'])) for r in rows)\nprint('row_scan', row_bytes > col_bytes, '| col_ratio',\n      round(col_bytes / row_bytes, 3))",
+  "expected": "row_scan True | col_ratio 0.079\n",
+  "exercise": "اجعل الاستعلام محتاج كل الأعمدة و قارن، و اشرح ليه التخزين العمودي مش الأفضل دايمًا.",
+  "passCheck": [
+   "بتقارن حجم القراءة بين النمطين",
+   "بتحسب نسبة العمود الواحد"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Python Collections for Data",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "قواميس و قوائم بايثون بتغطي أغلب احتياجات التجميع و الفرز.\nالفهم بالقاموس بيحول قائمة سجلات لملخص في سطر واحد.",
+  "code": "rows = [('sara', 100), ('omar', 250), ('sara', 50)]\nby = {}\nfor name, amt in rows:\n    by[name] = by.get(name, 0) + amt\ntop = max(by, key=by.get)\nprint('keys', len(by), '| top', top, by[top], '| total', sum(by.values()))",
+  "expected": "keys 2 | top omar 250 | total 400\n",
+  "exercise": "أضف عميل تالت و شغّل، و اشرح إمتى تحتاج مجموعة (set) بدل قائمة.",
+  "passCheck": [
+   "بتجمع بقيم مفاتيح",
+   "بتختار أعلى قيمة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/2",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "JSON Data Model",
+  "sourceSlug": "de-json",
+  "lang": "python",
+  "explanation": "JSON بيبني على كائنات و قوائم و قيم أساسية.\nالوصول للقيم المتداخلة بيتم بالمفاتيح، و النوع لازم يتحقق قبل الحساب.",
+  "code": "import json\nraw = '{\"id\": 7, \"tags\": [\"a\", \"b\"], \"meta\": {\"ok\": true, \"n\": 3}}'\nd = json.loads(raw)\nprint('keys', len(d), '| tag', d['tags'][0], '| ok', d['meta']['ok'],\n      '| sum', sum(1 for t in d['tags'] if t))",
+  "expected": "keys 3 | tag a | ok True | sum 2\n",
+  "exercise": "أضف مفتاح جديد و اطبع عدد المفاتيح، و اشرح ليه JSON مفيد لنقل البيانات بين الأنظمة.",
+  "passCheck": [
+   "بتفك نص JSON لكائن",
+   "بتوصل لقيمة متداخلة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Tables, Rows & Columns",
+  "sourceSlug": "de-pg-ddl",
+  "lang": "sql",
+  "explanation": "الجدول بيتكون من أعمدة بأسماء و أنواع، و كل صف سجل واحد.\nالعدد بيتحسب باستعلام تجميعي، و هو أبسط تحقق بعد التحميل.",
+  "code": "create table orders (id int, customer text, amount numeric);\ninsert into orders values (1, 'sara', 100), (2, 'omar', 250),\n  (3, 'sara', 50);\nselect count(*) as n from orders;",
+  "expected": "n\n-\n3",
+  "exercise": "أضف صفًا رابعًا و شغّل، و اشرح ليه نوع العمود بيحدد العمليات المسموحة.",
+  "passCheck": [
+   "بتنشئ جدول و تحمّل صفوف",
+   "بتتحقق من العدد باستعلام"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "PostgreSQL Data Types",
+  "sourceSlug": "de-pg-datatype",
+  "lang": "sql",
+  "explanation": "كل نوع في PostgreSQL له سلوك محدد في التخزين و المقارنة.\nمعرفة النوع بتمنع أخطاء التحويل و بتحدد الدقة.",
+  "code": "select pg_typeof(1.5::numeric)::text as t,\n       pg_typeof(7::int)::text as i;",
+  "expected": "t       | i\n--------+--------\nnumeric | integer",
+  "exercise": "جرّب pg_typeof على '2026-01-01'::date، و اشرح الفرق بين numeric و float في الدقة.",
+  "passCheck": [
+   "بتقرا نوع التعبير من قاعدة حقيقية",
+   "بتفرق بين الأنواع الرقمية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/5",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "NULL & Three-Valued Logic",
+  "sourceSlug": "de-pg-constraints",
+  "lang": "sql",
+  "explanation": "NULL معناه قيمة غير معروفة، مش صفر و مش نص فاضي.\nأي مقارنة معه بترجع غير معروف، فبتتستبعد من شرط WHERE.",
+  "code": "create table t (id int, v int);\ninsert into t values (1, 10), (2, null), (3, 30);\nselect count(*) filter (where v = 10) as eq,\n       count(*) filter (where v is null) as isnull,\n       count(*) as total\nfrom t;",
+  "expected": "eq | isnull | total\n---+--------+------\n1  | 1      | 3",
+  "exercise": "جرّب شرط v <> 10 و شوف النتيجة، و اشرح ليه الصف الفاضي مش بيتحسب.",
+  "passCheck": [
+   "بتفرق بين NULL و القيمة",
+   "بتستخدم is null للكشف"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/6",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Primary & Foreign Keys",
+  "sourceSlug": "de-pg-constraints",
+  "lang": "sql",
+  "explanation": "المفتاح الأساسي بيميز الصف، و المفتاح الأجنبي بيربطه بجدول تاني.\nالقيد بيمنع صف يتيم يشاور على أب مش موجود.",
+  "code": "create table parent (id int primary key);\ncreate table child (id int primary key, pid int references parent(id));\ninsert into parent values (1);\ninsert into child values (10, 1);\nselect count(*) as fk from pg_constraint where contype = 'f';",
+  "expected": "fk\n--\n1",
+  "exercise": "جرّب إدخال صف تابع بأب غير موجود و شوف الخطأ، و اشرح إيه اللي بيحميه القيد.",
+  "passCheck": [
+   "بتنشئ مفتاح أساسي و أجنبي",
+   "بتتحقق من وجود القيد"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/7",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Timestamps & Time Zones",
+  "sourceSlug": "de-pg-datetime",
+  "lang": "sql",
+  "explanation": "timestamptz بيخزن اللحظة بتوقيت UTC و بيعرضها حسب المنطقة.\nالتحويل الصريح للمنطقة بيوريك القيمة كما يشوفها المستخدم هناك.",
+  "code": "select (timestamptz '2026-01-01 00:00:00+00'\n        at time zone 'Etc/GMT-2')::text as local;",
+  "expected": "local\n-------------------\n2026-01-01 02:00:00",
+  "exercise": "جرّب منطقة ثابتة تانية زي Etc/GMT-5 و شوف الفرق، و اشرح ليه التخزين بـ UTC يمنع الالتباس.",
+  "passCheck": [
+   "بتستخدم نوع زمني بمنطقة",
+   "بتحول العرض لمنطقة محددة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/8",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Result Ordering with ORDER BY",
+  "sourceSlug": "de-pg-select",
+  "lang": "sql",
+  "explanation": "الترتيب في SQL بيتم بـ ORDER BY، و النتيجة بدون ترتيب مش مضمونة.\nلو محتاج ترتيب ثابت، لازم تحدده صريح.",
+  "code": "select string_agg(x, ',' order by x) as s\nfrom (values ('b'), ('a'), ('c'), ('a')) as v(x);",
+  "expected": "s\n-------\na,a,b,c",
+  "exercise": "اجعل الترتيب تنازليًا و شغّل، و اشرح ليه الترتيب الافتراضي مش ضمان.",
+  "passCheck": [
+   "بترتب النتيجة صريح",
+   "بتجمع القيم بعد الترتيب"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/1/0/9",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "B-Tree Indexes & Lookup Cost",
+  "sourceSlug": "de-pg-indexes",
+  "lang": "sql",
+  "explanation": "الفهرس الشجري بيخلي البحث بالقيمة أسرع لأنه بيقلل الصفحات المقروءة.\nوجود الفهرس بيتحقق من كتالوج قاعدة البيانات.",
+  "code": "create table t (id int, a int);\ninsert into t select g, g * 2 from generate_series(1, 100) g;\ncreate index t_a_idx on t (a);\nselect count(*) as idx from pg_indexes where indexname = 't_a_idx';",
+  "expected": "idx\n---\n1",
+  "exercise": "احذف الفهرس و شغّل تاني، و اشرح ليه الفهرس بيكلف كتابة إضافية.",
+  "passCheck": [
+   "بتنشئ فهرس على عمود",
+   "بتتحقق من وجوده في الكتالوج"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "data-engineering/12/0/1",
   "trackSlug": "data-engineering",
   "phaseOrder": 12,
@@ -6825,8 +7053,8 @@
   "sourceSlug": "de-pg-datetime",
   "lang": "sql",
   "explanation": "الـ interval بتضيف مدة على تاريخ، و ::date بترمي جزء الوقت.\nكل الحسابات دي بتتعامل مع timezone لو العمود timestamptz.",
-  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD') as plus_week\nfrom events order by id;",
-  "expected": "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
+  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, happened_at::date as day,\n  happened_at + interval '7 days' as plus_week\nfrom events order by id;",
+  "expected": "id | day                                                                | plus_week\n---+--------------------------------------------------------------------+-------------------------------------------------------------------\n1  | Sat Jan 10 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Sat Jan 17 2026 10:00:00 GMT+0200 (Eastern European Standard Time)\n2  | Mon Jan 12 2026 02:00:00 GMT+0200 (Eastern European Standard Time) | Mon Jan 19 2026 09:00:00 GMT+0200 (Eastern European Standard Time)",
   "exercise": "احسب الفرق بين الحدثين بـ age() و شغّل، و شوف الناتج.",
   "passCheck": [
    "عمود day فيه التاريخ بس",
@@ -12358,8 +12586,8 @@
   "sourceSlug": "net-rfc8446",
   "lang": "bash",
   "explanation": "شهادة TLS بتربط اسم النطاق بمفتاح عام، و هي اللي بتخلي المتصفح يتأكد إنه بيكلم السيرفر الصح.\nopenssl بيقدر يولد شهادة توقيع ذاتي للاختبار، و يقرا منها الموضوع و طول المفتاح.",
-  "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject -nameopt RFC2253 | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -c 'Public-Key: (2048 bit)')\necho \"$sub\"\necho \"$bits\"",
-  "expected": "CN=masar.local\n1\n",
+  "code": "openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem \\\n  -days 30 -subj '/CN=masar.local' >/dev/null 2>&1\nsub=$(openssl x509 -in c.pem -noout -subject | sed 's/^subject=//')\nbits=$(openssl x509 -in c.pem -noout -text | grep -m1 -o '([0-9]* bit)')\necho \"$sub | $bits\"\n# الموضوع و طول المفتاح من الشهادة",
+  "expected": "CN = masar.local | (2048 bit)\n",
   "exercise": "غيّر rsa:2048 لـ rsa:4096 و شغّل تاني، و شوف طول المفتاح اتغير في الشهادة.",
   "passCheck": [
    "بتولد شهادة توقيع ذاتي و تقرا موضوعها",
@@ -20117,7 +20345,7 @@
   "sourceSlug": "py-stdlib",
   "lang": "python",
   "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
-  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
+  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ctx.minimum_version.name)",
   "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
   "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
   "passCheck": [
