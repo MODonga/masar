@@ -372,7 +372,7 @@
   },
   {
    "slug": "laravel-lifecycle",
-   "name": "Laravel Laravel 13.x: Request Lifecycle",
+   "name": "Laravel 13.x: Request Lifecycle",
    "url": "https://laravel.com/docs/13.x/lifecycle",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -382,7 +382,7 @@
   },
   {
    "slug": "laravel-container",
-   "name": "Laravel Laravel 13.x: Service Container",
+   "name": "Laravel 13.x: Service Container",
    "url": "https://laravel.com/docs/13.x/container",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -392,7 +392,7 @@
   },
   {
    "slug": "laravel-providers",
-   "name": "Laravel Laravel 13.x: Service Providers",
+   "name": "Laravel 13.x: Service Providers",
    "url": "https://laravel.com/docs/13.x/providers",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -402,7 +402,7 @@
   },
   {
    "slug": "laravel-routing",
-   "name": "Laravel Laravel 13.x: Routing",
+   "name": "Laravel 13.x: Routing",
    "url": "https://laravel.com/docs/13.x/routing",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -412,7 +412,7 @@
   },
   {
    "slug": "laravel-middleware",
-   "name": "Laravel Laravel 13.x: Middleware",
+   "name": "Laravel 13.x: Middleware",
    "url": "https://laravel.com/docs/13.x/middleware",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -422,7 +422,7 @@
   },
   {
    "slug": "laravel-controllers",
-   "name": "Laravel Laravel 13.x: Controllers",
+   "name": "Laravel 13.x: Controllers",
    "url": "https://laravel.com/docs/13.x/controllers",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -432,7 +432,7 @@
   },
   {
    "slug": "laravel-eloquent",
-   "name": "Laravel Laravel 13.x: Eloquent: Getting Started",
+   "name": "Laravel 13.x: Eloquent: Getting Started",
    "url": "https://laravel.com/docs/13.x/eloquent",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -442,7 +442,7 @@
   },
   {
    "slug": "laravel-eloquent-relationships",
-   "name": "Laravel Laravel 13.x: Eloquent: Relationships",
+   "name": "Laravel 13.x: Eloquent: Relationships",
    "url": "https://laravel.com/docs/13.x/eloquent-relationships",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -452,7 +452,7 @@
   },
   {
    "slug": "laravel-queries",
-   "name": "Laravel Laravel 13.x: Database: Query Builder",
+   "name": "Laravel 13.x: Database: Query Builder",
    "url": "https://laravel.com/docs/13.x/queries",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -462,7 +462,7 @@
   },
   {
    "slug": "laravel-eloquent-resources",
-   "name": "Laravel Laravel 13.x: Eloquent: API Resources",
+   "name": "Laravel 13.x: Eloquent: API Resources",
    "url": "https://laravel.com/docs/13.x/eloquent-resources",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -472,7 +472,7 @@
   },
   {
    "slug": "laravel-authorization",
-   "name": "Laravel Laravel 13.x: Authorization",
+   "name": "Laravel 13.x: Authorization",
    "url": "https://laravel.com/docs/13.x/authorization",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -482,7 +482,7 @@
   },
   {
    "slug": "laravel-authentication",
-   "name": "Laravel Laravel 13.x: Authentication",
+   "name": "Laravel 13.x: Authentication",
    "url": "https://laravel.com/docs/13.x/authentication",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -492,7 +492,7 @@
   },
   {
    "slug": "laravel-events",
-   "name": "Laravel Laravel 13.x: Events",
+   "name": "Laravel 13.x: Events",
    "url": "https://laravel.com/docs/13.x/events",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -502,7 +502,7 @@
   },
   {
    "slug": "laravel-notifications",
-   "name": "Laravel Laravel 13.x: Notifications",
+   "name": "Laravel 13.x: Notifications",
    "url": "https://laravel.com/docs/13.x/notifications",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -512,7 +512,7 @@
   },
   {
    "slug": "laravel-mail",
-   "name": "Laravel Laravel 13.x: Mail",
+   "name": "Laravel 13.x: Mail",
    "url": "https://laravel.com/docs/13.x/mail",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -522,7 +522,7 @@
   },
   {
    "slug": "laravel-filesystem",
-   "name": "Laravel Laravel 13.x: File Storage",
+   "name": "Laravel 13.x: File Storage",
    "url": "https://laravel.com/docs/13.x/filesystem",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -532,7 +532,7 @@
   },
   {
    "slug": "laravel-configuration",
-   "name": "Laravel Laravel 13.x: Configuration",
+   "name": "Laravel 13.x: Configuration",
    "url": "https://laravel.com/docs/13.x/configuration",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -542,7 +542,7 @@
   },
   {
    "slug": "laravel-logging",
-   "name": "Laravel Laravel 13.x: Logging",
+   "name": "Laravel 13.x: Logging",
    "url": "https://laravel.com/docs/13.x/logging",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -552,7 +552,7 @@
   },
   {
    "slug": "laravel-errors",
-   "name": "Laravel Laravel 13.x: Error Handling",
+   "name": "Laravel 13.x: Error Handling",
    "url": "https://laravel.com/docs/13.x/errors",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -562,7 +562,7 @@
   },
   {
    "slug": "laravel-queues",
-   "name": "Laravel Laravel 13.x: Queues",
+   "name": "Laravel 13.x: Queues",
    "url": "https://laravel.com/docs/13.x/queues",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -572,7 +572,7 @@
   },
   {
    "slug": "laravel-database",
-   "name": "Laravel Laravel 13.x: Database: Getting Started",
+   "name": "Laravel 13.x: Database: Getting Started",
    "url": "https://laravel.com/docs/13.x/database",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -582,7 +582,7 @@
   },
   {
    "slug": "laravel-scheduling",
-   "name": "Laravel Laravel 13.x: Task Scheduling",
+   "name": "Laravel 13.x: Task Scheduling",
    "url": "https://laravel.com/docs/13.x/scheduling",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -592,7 +592,7 @@
   },
   {
    "slug": "laravel-cache",
-   "name": "Laravel Laravel 13.x: Cache",
+   "name": "Laravel 13.x: Cache",
    "url": "https://laravel.com/docs/13.x/cache",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -602,17 +602,17 @@
   },
   {
    "slug": "laravel-redis",
-   "name": "Laravel Laravel 13.x: Redis",
+   "name": "Laravel 13.x: Redis",
    "url": "https://laravel.com/docs/13.x/redis",
    "version": "Laravel 13.x",
    "kind": "official-docs",
    "pageTitle": "Redis",
    "httpStatus": 200,
-   "checkedAt": "2026-12-07"
+   "checkedAt": "2026-12-06"
   },
   {
    "slug": "laravel-rate-limiting",
-   "name": "Laravel Laravel 13.x: Rate Limiting",
+   "name": "Laravel 13.x: Rate Limiting",
    "url": "https://laravel.com/docs/13.x/rate-limiting",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -622,7 +622,7 @@
   },
   {
    "slug": "laravel-artisan",
-   "name": "Laravel Laravel 13.x: Artisan Console",
+   "name": "Laravel 13.x: Artisan Console",
    "url": "https://laravel.com/docs/13.x/artisan",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -632,7 +632,7 @@
   },
   {
    "slug": "laravel-testing",
-   "name": "Laravel Laravel 13.x: Testing: Getting Started",
+   "name": "Laravel 13.x: Testing: Getting Started",
    "url": "https://laravel.com/docs/13.x/testing",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -642,7 +642,7 @@
   },
   {
    "slug": "laravel-deployment",
-   "name": "Laravel Laravel 13.x: Deployment",
+   "name": "Laravel 13.x: Deployment",
    "url": "https://laravel.com/docs/13.x/deployment",
    "version": "Laravel 13.x",
    "kind": "official-docs",
@@ -659,26 +659,6 @@
    "pageTitle": "Designing the infrastructure persistence layer - .NET | Microsoft Learn",
    "httpStatus": 200,
    "checkedAt": "2026-12-06"
-  },
-  {
-   "slug": "redis-develop",
-   "name": "Redis: Develop with Redis",
-   "url": "https://redis.io/docs/latest/develop/",
-   "version": "Redis 8",
-   "kind": "official-docs",
-   "pageTitle": "Develop with Redis",
-   "httpStatus": 200,
-   "checkedAt": "2026-12-07"
-  },
-  {
-   "slug": "mongo-intro",
-   "name": "MongoDB: Introduction",
-   "url": "https://www.mongodb.com/docs/manual/introduction/",
-   "version": "MongoDB 8.0",
-   "kind": "official-docs",
-   "pageTitle": "What is MongoDB? An Overview of the Database - Database Manual - MongoDB Docs",
-   "httpStatus": 200,
-   "checkedAt": "2026-12-07"
   }
  ],
  "phases": [
@@ -2516,67 +2496,23 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/3/0/30",
-   "trackSlug": "backend",
-   "phaseOrder": 3,
-   "topic": "Redis للتخزين المؤقت وإدارة البيانات المؤقتة",
-   "sourceSlug": "redis-develop",
-   "lang": "redis",
-   "explanation": "Redis مخزن key/value بياناته في الـ memory، بتخزّن قيمة تحت اسم (key) و ترجّعها في خطوة واحدة بدل ما تسأل الداتابيز كل مرة.\nالـ TTL بيحدد مدة الصلاحية بالثواني، فأول ما الوقت يخلص الـ key بيختفي لوحده، و ده اللي بيمنع الـ cache إنه يفضل قديم.",
-   "code": "SET user:1:name \"Mona\"\nGET user:1:name\nEXPIRE user:1:name 60\nEXISTS user:1:name\nDEL user:1:name\nEXISTS user:1:name",
-   "expected": "OK\nMona\n1\n1\n1\n0\n",
-   "exercise": "خزّن key اسمه `user:2:name` بالقيمة `Ali`، حدد له 30 ثانية بـ `EXPIRE`، و اطبع `EXISTS` قبل الحذف و بعده.",
-   "passCheck": [
-    "الـ `GET` بيرجع نفس القيمة اللي اتخزنت",
-    "`EXISTS` بترجع 0 بعد `DEL`"
-   ],
-   "estMinutes": 25,
-   "status": "published",
-   "checkedAt": "2026-12-07",
-   "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
-   "executedAt": "2026-12-07"
-  },
-  {
-   "key": "backend/3/0/31",
-   "trackSlug": "backend",
-   "phaseOrder": 3,
-   "topic": "MongoDB لفهم قواعد البيانات غير العلائقية ومتى تكون مناسبة",
-   "sourceSlug": "mongo-intro",
-   "lang": "mongo",
-   "explanation": "MongoDB بيخزّن documents بصيغة JSON-like جوه collections، و الـ collection مش بتفرض schema ثابت زي الجدول في SQL.\nعشان كده documents في نفس الـ collection ممكن يختلف شكلها، و بتسأل بـ filter زي `{ age: { $gt: 25 } }` بدل `WHERE`.",
-   "code": "const d = db.getSiblingDB('masar_demo');\nd.users.drop();\nd.users.insertMany([\n  { name: 'Mona', age: 24, tags: ['php', 'sql'] },\n  { name: 'Ali', age: 31, tags: ['js'] },\n]);\nprint('count', d.users.countDocuments());\nprint('mona', d.users.findOne({ name: 'Mona' }).tags.join(','));\nprint('older', d.users.countDocuments({ age: { $gt: 25 } }));",
-   "expected": "count 2\nmona php,sql\nolder 1\n",
-   "exercise": "ضيف document تالت باسم `Sara` و عمرها 28، و اطبع عدد اللي أعمارهم أكبر من 25 بعد الإضافة.",
-   "passCheck": [
-    "عدد الـ documents المطبوع 2",
-    "الـ filter ب `$gt` بيرجع 1"
-   ],
-   "estMinutes": 30,
-   "status": "published",
-   "checkedAt": "2026-12-07",
-   "executedWith": "MongoDB 8.0.38 (mongod + mongosh)",
-   "executedAt": "2026-12-07"
-  },
-  {
    "key": "backend/6/0/29",
    "trackSlug": "backend",
    "phaseOrder": 6,
    "topic": "Redis",
    "sourceSlug": "laravel-redis",
-   "lang": "redis",
-   "explanation": "Laravel بيوصل Redis بالـ facade: `Redis::set('name', 'Taylor')` و `Redis::get('name')`، و تحت الكواليس ده أمر `SET` و `GET` على نفس السيرفر.\nالـ connection config فيه `prefix`، فلو ظابطه هتلاقي الـ key في Redis بالشكل `<prefix>name` بدل `name`.",
-   "code": "SET name \"Taylor\"\nGET name\nEXISTS name\nDEL name",
-   "expected": "OK\nTaylor\n1\n1\n",
-   "exercise": "خزّن `user:profile:15` بالقيمة `Mona` بالأمر `SET` و اقراها بـ `GET`، زي ما `Redis::get('user:profile:15')` بيعمل.",
+   "lang": "php",
+   "explanation": "الـ Redis مخزن key-value في الذاكرة، و Laravel بيوصله من الـ Redis facade بأوامر زي `set` و `get` و `incr`، و المفتاح ممكن ياخد TTL فينتهي لوحده.\nالمثال ده محاكاة مصغّرة لأوامر Redis مش Redis حقيقي: المكوّن الحقيقي هو Redis facade في Laravel و بيكلم سيرفر Redis عن طريق phpredis أو predis.",
+   "code": "<?php\ndeclare(strict_types=1);\n// محاكاة مصغّرة لأوامر Redis بساعة مزروعة\nfinal class MiniRedis\n{\n    private array $data = [];\n    private array $ttl = [];\n    public function __construct(private int $now)\n    {\n    }\n    private function purge(string $key): void\n    {\n        if (isset($this->ttl[$key]) && $this->ttl[$key] <= $this->now) {\n            unset($this->data[$key], $this->ttl[$key]);\n        }\n    }\n    public function set(string $key, string $value, ?int $ttl = null): string\n    {\n        $this->data[$key] = $value;\n        if ($ttl !== null) {\n            $this->ttl[$key] = $this->now + $ttl;\n        }\n        return 'OK';\n    }\n    public function get(string $key): ?string\n    {\n        $this->purge($key);\n        return $this->data[$key] ?? null;\n    }\n    public function incr(string $key): int\n    {\n        $this->purge($key);\n        $value = (int) ($this->data[$key] ?? 0) + 1;\n        $this->data[$key] = (string) $value;\n        return $value;\n    }\n    public function ttl(string $key): int\n    {\n        $this->purge($key);\n        return isset($this->ttl[$key]) ? $this->ttl[$key] - $this->now : -1;\n    }\n    public function del(string $key): int\n    {\n        $this->purge($key);\n        if (!isset($this->data[$key])) {\n            return 0;\n        }\n        unset($this->data[$key], $this->ttl[$key]);\n        return 1;\n    }\n    public function tick(int $seconds): void\n    {\n        $this->now += $seconds;\n    }\n}\n$redis = new MiniRedis(1000);\necho 'set: ', $redis->set('page:home', 'cached-html', 30), \"\\n\";\necho 'get: ', $redis->get('page:home'), \"\\n\";\necho 'incr hits: ', $redis->incr('hits'), \"\\n\";\necho 'incr hits: ', $redis->incr('hits'), \"\\n\";\necho 'ttl page:home: ', $redis->ttl('page:home'), \"\\n\";\n$redis->tick(31);\necho 'after 31s get: ', var_export($redis->get('page:home'), true), \"\\n\";\necho 'del hits: ', $redis->del('hits'), \"\\n\";\necho 'hits after del: ', var_export($redis->get('hits'), true), \"\\n\";",
+   "expected": "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 1\nhits after del: NULL\n",
+   "exercise": "خلي الـ TTL 5 ثواني بدل 30، و شوف `ttl page:home` و `get` بعد 6 ثواني بقوا إيه.",
    "passCheck": [
-    "`SET` رجّع `OK`",
-    "`GET` رجّع نفس القيمة اللي اتخزنت"
+    "المفتاح رجع قيمته قبل ما الـ TTL يخلص",
+    "بعد ما الـ TTL خلص الـ get رجع NULL"
    ],
-   "estMinutes": 20,
+   "estMinutes": 35,
    "status": "published",
-   "checkedAt": "2026-12-07",
-   "executedWith": "Redis 8.12.1 (redis-server + redis-cli, built from source)",
-   "executedAt": "2026-12-07"
+   "checkedAt": "2026-12-09"
   }
  ],
  "questions": [
@@ -6091,124 +6027,34 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/3/0/30#q1",
-   "lessonKey": "backend/3/0/30",
-   "phaseKey": "backend/3",
-   "kind": "concept",
-   "prompt": "إيه فايدة الـ TTL على key في Redis؟",
-   "options": [
-    "الـ key بيتشال تلقائيًا بعد المدة",
-    "القيمة بتتشفر",
-    "بيعمل backup للـ key",
-    "بيغيّر نوع القيمة"
-   ],
-   "correctIndex": 0,
-   "why": "`EXPIRE` بيحدد مدة بالثواني، و أول ما تخلص الـ key بيختفي لوحده."
-  },
-  {
-   "id": "backend/3/0/30#q2",
-   "lessonKey": "backend/3/0/30",
-   "phaseKey": "backend/3",
-   "kind": "concept",
-   "prompt": "`EXISTS` بترجع إيه لو الـ key اتحذف؟",
-   "options": [
-    "0",
-    "1",
-    "nil",
-    "error"
-   ],
-   "correctIndex": 0,
-   "why": "`EXISTS` بترجع عدد الـ keys الموجودة، فبعد `DEL` بترجع 0."
-  },
-  {
-   "id": "backend/3/0/30#q3",
-   "lessonKey": "backend/3/0/30",
-   "phaseKey": "backend/3",
-   "kind": "output",
-   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "OK\nMona\n1\n1\n1\n0",
-    "Mona\nOK\n1\n1\n0\n1",
-    "OK\nMona\n1\n0\n1\n0",
-    "OK\nmona\n1\n1\n1\n0"
-   ],
-   "correctIndex": 0,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
-  },
-  {
-   "id": "backend/3/0/31#q1",
-   "lessonKey": "backend/3/0/31",
-   "phaseKey": "backend/3",
-   "kind": "concept",
-   "prompt": "الـ collection في MongoDB بتفرض schema ثابت زي الجدول في SQL؟",
-   "options": [
-    "لأ، documents في نفس الـ collection ممكن تختلف",
-    "أيوة، بنفس صرامة الجدول",
-    "أيوة، بس في الـ sharding بس",
-    "لأ، لأنها مش بتخزّن documents"
-   ],
-   "correctIndex": 0,
-   "why": "الـ collection مش بتفرض شكل ثابت، و ده اللي بيسمح بـ flexible schema."
-  },
-  {
-   "id": "backend/3/0/31#q2",
-   "lessonKey": "backend/3/0/31",
-   "phaseKey": "backend/3",
-   "kind": "concept",
-   "prompt": "`{ age: { $gt: 25 } }` معناه إيه؟",
-   "options": [
-    "age أكبر من 25",
-    "age أصغر من 25",
-    "age يساوي 25",
-    "age مش موجود خالص"
-   ],
-   "correctIndex": 0,
-   "why": "`$gt` اختصار greater than."
-  },
-  {
-   "id": "backend/3/0/31#q3",
-   "lessonKey": "backend/3/0/31",
-   "phaseKey": "backend/3",
-   "kind": "output",
-   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "count 2\nmona php,sql\nolder 1",
-    "count 2\nmona php,sql\nolder 2",
-    "count 3\nmona php,sql\nolder 1",
-    "count 2\nmona sql,php\nolder 1"
-   ],
-   "correctIndex": 0,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
-  },
-  {
    "id": "backend/6/0/29#q1",
    "lessonKey": "backend/6/0/29",
    "phaseKey": "backend/6",
    "kind": "concept",
-   "prompt": "`Redis::set('name', 'Taylor')` بيبعت للسيرفر أنهي أمر؟",
+   "prompt": "الـ Redis بيخزن البيانات فين؟",
    "options": [
-    "SET",
-    "GET",
-    "HSET",
-    "PUBLISH"
+    "في الذاكرة",
+    "في ملف على الديسك بس",
+    "في cookie",
+    "في الـ HTML"
    ],
    "correctIndex": 0,
-   "why": "الـ facade بتنادي أمر `SET` على نفس الـ key."
+   "why": "الذاكرة هي سبب سرعته، و عشان كده البيانات مش دائمة بطبيعتها."
   },
   {
    "id": "backend/6/0/29#q2",
    "lessonKey": "backend/6/0/29",
    "phaseKey": "backend/6",
    "kind": "concept",
-   "prompt": "الـ `prefix` في connection config بيعمل إيه؟",
+   "prompt": "الـ TTL على مفتاح في Redis بيعمل إيه؟",
    "options": [
-    "بيتضاف قبل اسم الـ key",
-    "بيتشال من اسم الـ key",
-    "بيغيّر البورت",
-    "بيشفّر الاتصال"
+    "بيمسح المفتاح لوحده بعد المدة",
+    "بيمنع الكتابة على المفتاح",
+    "بيشفّر القيمة",
+    "بيحفظ نسخة على الديسك"
    ],
    "correctIndex": 0,
-   "why": "كل الـ keys بتبقى `<prefix><name>`، فمينفعش تلاقي `name` لوحده."
+   "why": "الـ TTL هو اللي بيمنع المفاتيح المؤقتة تتراكم."
   },
   {
    "id": "backend/6/0/29#q3",
@@ -6217,10 +6063,10 @@
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "OK\nTaylor\n1\n1",
-    "OK\ntaylor\n1\n1",
-    "Taylor\nOK\n1\n1",
-    "OK\nTaylor\n0\n1"
+    "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 1\nhits after del: NULL",
+    "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: cached-html\ndel hits: 1\nhits after del: NULL",
+    "set: 1\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 0\nhits after del: NULL",
+    "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 1\nhits after del: 0"
    ],
    "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

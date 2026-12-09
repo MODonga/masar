@@ -7069,30 +7069,30 @@
   "lessonKey": "backend/6/0/29",
   "phaseKey": "backend/6",
   "kind": "concept",
-  "prompt": "`Redis::set('name', 'Taylor')` بيبعت للسيرفر أنهي أمر؟",
+  "prompt": "الـ Redis بيخزن البيانات فين؟",
   "options": [
-   "SET",
-   "GET",
-   "HSET",
-   "PUBLISH"
+   "في الذاكرة",
+   "في ملف على الديسك بس",
+   "في cookie",
+   "في الـ HTML"
   ],
   "correctIndex": 0,
-  "why": "الـ facade بتنادي أمر `SET` على نفس الـ key."
+  "why": "الذاكرة هي سبب سرعته، و عشان كده البيانات مش دائمة بطبيعتها."
  },
  {
   "id": "backend/6/0/29#q2",
   "lessonKey": "backend/6/0/29",
   "phaseKey": "backend/6",
   "kind": "concept",
-  "prompt": "الـ `prefix` في connection config بيعمل إيه؟",
+  "prompt": "الـ TTL على مفتاح في Redis بيعمل إيه؟",
   "options": [
-   "بيتضاف قبل اسم الـ key",
-   "بيتشال من اسم الـ key",
-   "بيغيّر البورت",
-   "بيشفّر الاتصال"
+   "بيمسح المفتاح لوحده بعد المدة",
+   "بيمنع الكتابة على المفتاح",
+   "بيشفّر القيمة",
+   "بيحفظ نسخة على الديسك"
   ],
   "correctIndex": 0,
-  "why": "كل الـ keys بتبقى `<prefix><name>`، فمينفعش تلاقي `name` لوحده."
+  "why": "الـ TTL هو اللي بيمنع المفاتيح المؤقتة تتراكم."
  },
  {
   "id": "backend/6/0/29#q3",
@@ -7101,10 +7101,10 @@
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "OK\nTaylor\n1\n1",
-   "OK\ntaylor\n1\n1",
-   "Taylor\nOK\n1\n1",
-   "OK\nTaylor\n0\n1"
+   "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 1\nhits after del: NULL",
+   "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: cached-html\ndel hits: 1\nhits after del: NULL",
+   "set: 1\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 0\nhits after del: NULL",
+   "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 1\nhits after del: 0"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -26100,6 +26100,231 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/3/0/1#q1",
+  "lessonKey": "web/3/0/1",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "الـ types بتتشال وقت إيه؟",
+  "options": [
+   "وقت التشغيل",
+   "وقت الـ compile قبل التشغيل",
+   "وقت الـ build على السيرفر بس",
+   "مابتتشالش"
+  ],
+  "correctIndex": 1,
+  "why": "الناتج JS عادي."
+ },
+ {
+  "id": "web/3/0/1#q2",
+  "lessonKey": "web/3/0/1",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "ملف JS عادي ينفع يتسمى .ts؟",
+  "options": [
+   "لأ لازم تعديل",
+   "لأ لازم framework",
+   "أيوه و بيشتغل",
+   "بس لو فيه class"
+  ],
+  "correctIndex": 2,
+  "why": "TS هي JS + types."
+ },
+ {
+  "id": "web/3/0/1#q3",
+  "lessonKey": "web/3/0/1",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "5 string",
+   "23 number",
+   "5 number\n",
+   "5 number"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/10#q1",
+  "lessonKey": "web/3/0/10",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "[K in keyof T] بيلف على إيه؟",
+  "options": [
+   "قيم T",
+   "مفاتيح النوع T",
+   "أرقام",
+   "arrays"
+  ],
+  "correctIndex": 1,
+  "why": "لف على المفاتيح."
+ },
+ {
+  "id": "web/3/0/10#q2",
+  "lessonKey": "web/3/0/10",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "الـ mapped types هي أساس؟",
+  "options": [
+   "الـ loops",
+   "الـ CSS",
+   "Partial و Readonly و غيرها",
+   "الـ fetch"
+  ],
+  "correctIndex": 2,
+  "why": "utility types مبنية عليها."
+ },
+ {
+  "id": "web/3/0/10#q3",
+  "lessonKey": "web/3/0/10",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "a,b 12",
+   "a 3",
+   "a,b 3\n",
+   "a,b 3"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/11#q1",
+  "lessonKey": "web/3/0/11",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "T extends U ? A : B ده إيه؟",
+  "options": [
+   "union",
+   "conditional type",
+   "interface",
+   "enum"
+  ],
+  "correctIndex": 1,
+  "why": "بيختار نوع حسب شرط."
+ },
+ {
+  "id": "web/3/0/11#q2",
+  "lessonKey": "web/3/0/11",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "الشرط بيتحسب إمتى؟",
+  "options": [
+   "وقت التشغيل",
+   "كل render",
+   "وقت الـ compile",
+   "مابيتحسبش"
+  ],
+  "correctIndex": 2,
+  "why": "ده نوع مش كود."
+ },
+ {
+  "id": "web/3/0/11#q3",
+  "lessonKey": "web/3/0/11",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "no yes",
+   "yes yes",
+   "yes no\n",
+   "yes no"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/12#q1",
+  "lessonKey": "web/3/0/12",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "`btn-${Size}` بتعمل إيه؟",
+  "options": [
+   "بتعمل string عادي",
+   "بتبني أنواع نصية من union",
+   "بتعمل array",
+   "بتنادي function"
+  ],
+  "correctIndex": 1,
+  "why": "ده نوع نصي مركّب."
+ },
+ {
+  "id": "web/3/0/12#q2",
+  "lessonKey": "web/3/0/12",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "القيمة اللي برّه الـ union بيحصلها إيه؟",
+  "options": [
+   "تتحول لأقرب قيمة",
+   "تتحول any",
+   "خطأ وقت الـ compile",
+   "مفيش حاجة"
+  ],
+  "correctIndex": 2,
+  "why": "الأنواع محدودة."
+ },
+ {
+  "id": "web/3/0/12#q3",
+  "lessonKey": "web/3/0/12",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "btn-sm btn-sm",
+   "btn lg",
+   "btn-sm BTN-SM\n",
+   "btn-sm BTN-SM"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/13#q1",
+  "lessonKey": "web/3/0/13",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "Partial<T> بتخلي كل الحقول؟",
+  "options": [
+   "مطلوبة",
+   "اختيارية",
+   "readonly",
+   "number"
+  ],
+  "correctIndex": 1,
+  "why": "بتضيف ?."
+ },
+ {
+  "id": "web/3/0/13#q2",
+  "lessonKey": "web/3/0/13",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "Omit<T, \"age\"> بتعمل إيه؟",
+  "options": [
+   "تحول age لـ number",
+   "تضيف age",
+   "تشيل حقل من النوع",
+   "تجعل age مطلوب"
+  ],
+  "correctIndex": 2,
+  "why": "بتشيل مفتاح."
+ },
+ {
+  "id": "web/3/0/13#q3",
+  "lessonKey": "web/3/0/13",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "name,age id,name,age 2",
+   "name id 1",
+   "name id,name 2\n",
+   "name id,name 2"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/3/0/14#q1",
   "lessonKey": "web/3/0/14",
   "phaseKey": "web/3",
@@ -26325,6 +26550,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/3/0/5#q1",
+  "lessonKey": "web/3/0/5",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "? بعد اسم الـ property معناها؟",
+  "options": [
+   "مطلوبة",
+   "اختيارية",
+   "null",
+   "readonly"
+  ],
+  "correctIndex": 1,
+  "why": "ممكن تتشال."
+ },
+ {
+  "id": "web/3/0/5#q2",
+  "lessonKey": "web/3/0/5",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "لو كتبت نوع غلط في object مطابق للـ type، بيحصل إيه؟",
+  "options": [
+   "خطأ وقت التشغيل",
+   "مفيش حاجة",
+   "خطأ وقت الـ compile",
+   "بيتحول تلقائياً"
+  ],
+  "correctIndex": 2,
+  "why": "TS بتفحص وقت البناء."
+ },
+ {
+  "id": "web/3/0/5#q3",
+  "lessonKey": "web/3/0/5",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1 undefined true",
+   "1 Mona false",
+   "1 Mona true\n",
+   "1 Mona true"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/3/0/6#q1",
   "lessonKey": "web/3/0/6",
   "phaseKey": "web/3",
@@ -26365,6 +26635,231 @@
    "[ 5 ] x undefined",
    "5 6 undefined",
    "5 x undefined"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/7#q1",
+  "lessonKey": "web/3/0/7",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "keyof T بترجّع؟",
+  "options": [
+   "قيم المفاتيح",
+   "union بأسماء المفاتيح",
+   "عدد المفاتيح",
+   "النوع نفسه"
+  ],
+  "correctIndex": 1,
+  "why": "ده نوع من أنواع المفاتيح."
+ },
+ {
+  "id": "web/3/0/7#q2",
+  "lessonKey": "web/3/0/7",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "ليه keyof مفيدة في function زي get؟",
+  "options": [
+   "بتسرّع التشغيل",
+   "بتخلي القيمة any",
+   "بتمنع تمرير مفتاح مش موجود",
+   "بتشيل الـ type"
+  ],
+  "correctIndex": 2,
+  "why": "أمان وقت الـ compile."
+ },
+ {
+  "id": "web/3/0/7#q3",
+  "lessonKey": "web/3/0/7",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1 Mona",
+   "name id",
+   "Mona 1\n",
+   "Mona 1"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/8#q1",
+  "lessonKey": "web/3/0/8",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "typeof في سياق النوع بيطلّع؟",
+  "options": [
+   "نص اسم النوع",
+   "نوع القيمة",
+   "القيمة نفسها",
+   "undefined"
+  ],
+  "correctIndex": 1,
+  "why": "بيشتغل على القيمة و بيرجّع نوعها."
+ },
+ {
+  "id": "web/3/0/8#q2",
+  "lessonKey": "web/3/0/8",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "الفايدة الأساسية؟",
+  "options": [
+   "أسرع تشغيل",
+   "أقل ذاكرة",
+   "تجنب تكرار تعريف نفس الشكل",
+   "أحسن CSS"
+  ],
+  "correctIndex": 2,
+  "why": "مصدر واحد للحقيقة."
+ },
+ {
+  "id": "web/3/0/8#q3",
+  "lessonKey": "web/3/0/8",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "localhost 5432 host,port",
+   "db 1 port",
+   "db 1 host,port\n",
+   "db 1 host,port"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/9#q1",
+  "lessonKey": "web/3/0/9",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "User[\"roles\"][number] بترجّع؟",
+  "options": [
+   "الـ array نفسها",
+   "نوع عناصر الـ array",
+   "عدد العناصر",
+   "string دايماً"
+  ],
+  "correctIndex": 1,
+  "why": "number بياخد نوع العنصر."
+ },
+ {
+  "id": "web/3/0/9#q2",
+  "lessonKey": "web/3/0/9",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "الفايدة؟",
+  "options": [
+   "تسريع الكود",
+   "تقليل الحجم",
+   "استخراج نوع جزئي من نوع كبير",
+   "تغيير القيمة"
+  ],
+  "correctIndex": 2,
+  "why": "من غير تكرار."
+ },
+ {
+  "id": "web/3/0/9#q3",
+  "lessonKey": "web/3/0/9",
+  "phaseKey": "web/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "admin string",
+   "roles number",
+   "admin number\n",
+   "admin number"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/4/0/0#q1",
+  "lessonKey": "web/4/0/0",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "إيه أول خطوة عشان تعرض component في الصفحة؟",
+  "options": [
+   "تكتبه في HTML مباشرة",
+   "تعمل root بـ createRoot و تنادي render",
+   "تعمل import بس",
+   "تحطه في CSS"
+  ],
+  "correctIndex": 1,
+  "why": "mount لازم root."
+ },
+ {
+  "id": "web/4/0/0#q2",
+  "lessonKey": "web/4/0/0",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "الـ component بترجّع إيه؟",
+  "options": [
+   "string HTML جاهز",
+   "CSS",
+   "JSX",
+   "Promise"
+  ],
+  "correctIndex": 2,
+  "why": "JSX بيتحول لاستدعاءات React."
+ },
+ {
+  "id": "web/4/0/0#q3",
+  "lessonKey": "web/4/0/0",
+  "phaseKey": "web/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<h1>Hello, Masar</h1> BODY",
+   "<h1>Hello, Masar</h1>",
+   "Hello, Masar",
+   "<h1>Hello, Masar</h1> DIV"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/4/0/1#q1",
+  "lessonKey": "web/4/0/1",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "الـ component بيرجّع عنصر واحد ولا أكتر؟",
+  "options": [
+   "عنصرين جذريين دايماً",
+   "عنصر واحد جذري، جواه أي عدد",
+   "مفيش عنصر",
+   "حسب الـ CSS"
+  ],
+  "correctIndex": 1,
+  "why": "الـ fragment بيحل حالة أكتر من عنصر."
+ },
+ {
+  "id": "web/4/0/1#q2",
+  "lessonKey": "web/4/0/1",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "إزاي بتبعث بيانات للـ child؟",
+  "options": [
+   "بـ CSS",
+   "بـ innerHTML",
+   "بـ props",
+   "مش ممكن"
+  ],
+  "correctIndex": 2,
+  "why": "props هي واجهة الـ child."
+ },
+ {
+  "id": "web/4/0/1#q3",
+  "lessonKey": "web/4/0/1",
+  "phaseKey": "web/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<ul><li>a</li></ul>",
+   "<ul>a b</ul>",
+   "<ul><li>a</li><li>b</li></ul>\n",
+   "<ul><li>a</li><li>b</li></ul>"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -26415,6 +26910,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/4/0/12#q1",
+  "lessonKey": "web/4/0/12",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "تغيير ref.current بيعمل re-render؟",
+  "options": [
+   "أيوه دايماً",
+   "لأ",
+   "لو كان رقم",
+   "لو كان object"
+  ],
+  "correctIndex": 1,
+  "why": "الـ ref مش state."
+ },
+ {
+  "id": "web/4/0/12#q2",
+  "lessonKey": "web/4/0/12",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "الـ ref بيتقرا من؟",
+  "options": [
+   ".value",
+   ".state",
+   ".current",
+   ".get()"
+  ],
+  "correctIndex": 2,
+  "why": "الـ ref object فيه current."
+ },
+ {
+  "id": "web/4/0/12#q3",
+  "lessonKey": "web/4/0/12",
+  "phaseKey": "web/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<button>1</button>",
+   "<button>2</button>",
+   "<button>0</button>\n",
+   "<button>0</button>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/4/0/14#q1",
   "lessonKey": "web/4/0/14",
   "phaseKey": "web/4",
@@ -26455,6 +26995,51 @@
    "<p>x</p>",
    "<p>false</p> x",
    "<p>x</p> false"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/4/0/16#q1",
+  "lessonKey": "web/4/0/16",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "إيه أول سؤال في Thinking in React؟",
+  "options": [
+   "إيه لون الزرار؟",
+   "إيه الـ state الأدنى اللي محتاجه؟",
+   "أنهي مكتبة نستخدم؟",
+   "كام ملف؟"
+  ],
+  "correctIndex": 1,
+  "why": "بنبدأ من البيانات."
+ },
+ {
+  "id": "web/4/0/16#q2",
+  "lessonKey": "web/4/0/16",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "القيمة اللي بتتحسب من غيرها تبقى؟",
+  "options": [
+   "state إضافية",
+   "ref",
+   "مشتقة مش state",
+   "context"
+  ],
+  "correctIndex": 2,
+  "why": "تجنب تكرار الـ state."
+ },
+ {
+  "id": "web/4/0/16#q3",
+  "lessonKey": "web/4/0/16",
+  "phaseKey": "web/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<table><tbody></tbody></table>",
+   "<table><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table>",
+   "<table><tbody><tr><td>a</td></tr></tbody></table>\n",
+   "<table><tbody><tr><td>a</td></tr></tbody></table>"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -26775,6 +27360,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/4/0/9#q1",
+  "lessonKey": "web/4/0/9",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيخلي الـ component يعيد الرسم؟",
+  "options": [
+   "تغيير متغير عادي",
+   "تغيير state",
+   "تغيير ref",
+   "إعادة تحميل الصفحة بس"
+  ],
+  "correctIndex": 1,
+  "why": "state هي اللي بتنبّه React."
+ },
+ {
+  "id": "web/4/0/9#q2",
+  "lessonKey": "web/4/0/9",
+  "phaseKey": "web/4",
+  "kind": "concept",
+  "prompt": "الـ onClick بتاخد؟",
+  "options": [
+   "string",
+   "boolean",
+   "function",
+   "number"
+  ],
+  "correctIndex": 2,
+  "why": "بتاخد handler."
+ },
+ {
+  "id": "web/4/0/9#q3",
+  "lessonKey": "web/4/0/9",
+  "phaseKey": "web/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<button>0</button>",
+   "<button>1</button>",
+   "<button>0</button>\n<button>0</button>",
+   "<button>0</button>\n<button>1</button>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/5/0/0#q1",
   "lessonKey": "web/5/0/0",
   "phaseKey": "web/5",
@@ -27000,6 +27630,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/7/0/1#q1",
+  "lessonKey": "web/7/0/1",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "جسم الـ component بيتنفذ إمتى؟",
+  "options": [
+   "مرة واحدة بس",
+   "في كل render",
+   "لما الـ props تتغير بس",
+   "وقت الـ build"
+  ],
+  "correctIndex": 1,
+  "why": "كل render بينفذ الجسم."
+ },
+ {
+  "id": "web/7/0/1#q2",
+  "lessonKey": "web/7/0/1",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "الـ commit معناه؟",
+  "options": [
+   "تنفيذ الـ handlers",
+   "تحميل الصفحة",
+   "React بتحط الفرق في الـ DOM",
+   "قراءة الـ state"
+  ],
+  "correctIndex": 2,
+  "why": "ده آخر مرحلة."
+ },
+ {
+  "id": "web/7/0/1#q3",
+  "lessonKey": "web/7/0/1",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<p>2</p> 2",
+   "<p>1</p> 3",
+   "<p>2</p> 3\n",
+   "<p>2</p> 3"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/7/0/10#q1",
   "lessonKey": "web/7/0/10",
   "phaseKey": "web/7",
@@ -27180,6 +27855,231 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "web/7/0/2#q1",
+  "lessonKey": "web/7/0/2",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "تلات setN(n + 1) في نفس الـ handler بتزود كام؟",
+  "options": [
+   "3",
+   "1",
+   "0",
+   "2"
+  ],
+  "correctIndex": 1,
+  "why": "n ثابتة جوه الـ render ده."
+ },
+ {
+  "id": "web/7/0/2#q2",
+  "lessonKey": "web/7/0/2",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "الـ state جوه الـ render بتتقرا كـ؟",
+  "options": [
+   "متغير حي",
+   "Promise",
+   "snapshot",
+   "ref"
+  ],
+  "correctIndex": 2,
+  "why": "كل render ليه snapshot."
+ },
+ {
+  "id": "web/7/0/2#q3",
+  "lessonKey": "web/7/0/2",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<p>3</p>",
+   "<p>0</p>",
+   "<p>1</p>\n",
+   "<p>1</p>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/3#q1",
+  "lessonKey": "web/7/0/3",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "الشكل setN(v => v + 1) بياخد؟",
+  "options": [
+   "قيمة الـ render الحالي",
+   "أحدث قيمة للـ state",
+   "صفر",
+   "undefined"
+  ],
+  "correctIndex": 1,
+  "why": "الـ updater بياخد القيمة المعلّقة."
+ },
+ {
+  "id": "web/7/0/3#q2",
+  "lessonKey": "web/7/0/3",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "ليه التحديثات بتتراكم في نفس الـ handler؟",
+  "options": [
+   "لأن React بتجمعهم عشوائي",
+   "لأن الـ state global",
+   "لأن كل واحد بياخد نتيجة اللي قبله",
+   "لأن الـ DOM بطيء"
+  ],
+  "correctIndex": 2,
+  "why": "الـ queue بتتنفذ بالترتيب."
+ },
+ {
+  "id": "web/7/0/3#q3",
+  "lessonKey": "web/7/0/3",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<p>1</p>",
+   "<p>0</p>",
+   "<p>3</p>\n",
+   "<p>3</p>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/4#q1",
+  "lessonKey": "web/7/0/4",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إزاي نغيّر حقل في object state؟",
+  "options": [
+   "تعديل مباشر للـ object",
+   "object جديد بـ spread",
+   "delete",
+   "push"
+  ],
+  "correctIndex": 1,
+  "why": "الـ state لازم تتبدل بـ reference جديد."
+ },
+ {
+  "id": "web/7/0/4#q2",
+  "lessonKey": "web/7/0/4",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "التعديل المباشر بيعمل re-render؟",
+  "options": [
+   "أيوه",
+   "أحياناً",
+   "لأ",
+   "لو الحقل رقم"
+  ],
+  "correctIndex": 2,
+  "why": "React بتقارن الـ reference."
+ },
+ {
+  "id": "web/7/0/4#q3",
+  "lessonKey": "web/7/0/4",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<p>a:1</p>",
+   "<p>a:1</p>\n<p>a:2</p>",
+   "<p>a:2</p>\n",
+   "<p>a:2</p>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/5#q1",
+  "lessonKey": "web/7/0/5",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إزاي تضيف عنصر لـ array state؟",
+  "options": [
+   "push على الأصل",
+   "array جديدة بـ spread",
+   "splice",
+   "length++"
+  ],
+  "correctIndex": 1,
+  "why": "لازم reference جديد."
+ },
+ {
+  "id": "web/7/0/5#q2",
+  "lessonKey": "web/7/0/5",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إزاي تشيل عنصر؟",
+  "options": [
+   "delete",
+   "pop بس",
+   "filter",
+   "splice على الأصل"
+  ],
+  "correctIndex": 2,
+  "why": "filter بيرجّع array جديدة."
+ },
+ {
+  "id": "web/7/0/5#q3",
+  "lessonKey": "web/7/0/5",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<div><button>add</button><button>del</button><p>a</p></div>",
+   "<p>a|b</p>",
+   "<div><p>a|b</p></div>",
+   "<div><button>add</button><button>del</button><p>a|b</p></div>\n<div><button>add</button><button>del</button><p>b</p></div>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/6#q1",
+  "lessonKey": "web/7/0/6",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "القيمة اللي بتتحسب من غيرها تتخزن؟",
+  "options": [
+   "أيوه كـ state",
+   "لأ، تتحسب في الـ render",
+   "في ref",
+   "في CSS"
+  ],
+  "correctIndex": 1,
+  "why": "تجنب التكرار."
+ },
+ {
+  "id": "web/7/0/6#q2",
+  "lessonKey": "web/7/0/6",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "ليه نفضل نحسبها في الـ render؟",
+  "options": [
+   "عشان أسرع دايماً",
+   "عشان أقل كود",
+   "عشان ماتبقاش متناقضة مع الأصل",
+   "عشان الـ CSS"
+  ],
+  "correctIndex": 2,
+  "why": "مصدر حقيقة واحد."
+ },
+ {
+  "id": "web/7/0/6#q3",
+  "lessonKey": "web/7/0/6",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<div><button>b</button><p>apple|banana</p></div>",
+   "<p>banana</p>",
+   "<div><p></p></div>",
+   "<div><button>b</button><p>apple|banana</p></div>\n<div><button>b</button><p>banana</p></div>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "web/7/0/7#q1",
   "lessonKey": "web/7/0/7",
   "phaseKey": "web/7",
@@ -27220,6 +28120,51 @@
    "<p>2</p><p></p>",
    "<p>2</p><p>2</p>\n",
    "<p>2</p><p>2</p>"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/7/0/8#q1",
+  "lessonKey": "web/7/0/8",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيصفّر state الـ child؟",
+  "options": [
+   "إعادة الـ render",
+   "تغيير الـ key",
+   "تغيير props",
+   "تغيير الـ CSS"
+  ],
+  "correctIndex": 1,
+  "why": "الـ key هوية."
+ },
+ {
+  "id": "web/7/0/8#q2",
+  "lessonKey": "web/7/0/8",
+  "phaseKey": "web/7",
+  "kind": "concept",
+  "prompt": "الـ state بتفضل إمتى؟",
+  "options": [
+   "دايماً",
+   "لو الـ props اتغيرت",
+   "نفس المكان و نفس الـ key",
+   "لو الأب اتعمل render"
+  ],
+  "correctIndex": 2,
+  "why": "React بتحافظ على الهوية."
+ },
+ {
+  "id": "web/7/0/8#q3",
+  "lessonKey": "web/7/0/8",
+  "phaseKey": "web/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "<div><i>2</i><b>swap</b></div>",
+   "<div><i>0</i><b>swap</b></div>",
+   "<div><i>2</i></div>",
+   "<div><i>2</i><b>swap</b></div>\n<div><i>0</i><b>swap</b></div>"
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

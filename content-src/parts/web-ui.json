@@ -4217,7 +4217,7 @@
    "lang": "js",
    "explanation": "الـ let و const بيعرّفوا متغيرات بنطاق block، والـ const مابيسمحش بإعادة الإسناد.\nالـ typeof بيرجّع نوع القيمة كـ string، و typeof null بترجع object لأسباب تاريخية.",
    "code": "const a = 5\nlet b = 'hi'\nconsole.log(typeof a, typeof b, typeof null, typeof undefined)",
-   "expected": "number string object undefined\n",
+   "expected": "number string object undefined",
    "exercise": "غيّر المثال عشان يطبع typeof لقيمة 10n و لـ Symbol() و لـ function فاضية.",
    "passCheck": [
     "الـ output بيطبع 3 قيم إضافية جديدة",
@@ -4236,7 +4236,7 @@
    "lang": "js",
    "explanation": "الـ if و switch و الـ loops بيتحكموا في أنهي سطور تتنفذ و كام مرة.\nالـ continue بيتخطى باقي الـ iteration الحالية، و الـ break بيخرج من الـ loop كلها.",
    "code": "for (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) continue\n  console.log(i)\n}",
-   "expected": "1\n3\n5\n",
+   "expected": "1\n3\n5",
    "exercise": "عدّل الـ loop بحيث تقف بـ break أول ما توصل للرقم 4.",
    "passCheck": [
     "الأرقام بتتطبع لحد 3 بس",
@@ -4255,7 +4255,7 @@
    "lang": "js",
    "explanation": "الـ arrow function صيغة أقصر للـ function، و ممكن تاخد default parameter.\nلو الـ argument ماتبعتش بتاخد الـ default، و لو بعتّه بيتستبدل.",
    "code": "const add = (a, b = 10) => a + b\nconsole.log(add(1), add(1, 2))",
-   "expected": "11 3\n",
+   "expected": "11 3",
    "exercise": "اكتب arrow function اسمها mul بـ default للـ b قيمته 2 و اطبع mul(5) و mul(5, 3).",
    "passCheck": [
     "mul(5) طبعت 10",
@@ -4274,7 +4274,7 @@
    "lang": "js",
    "explanation": "الـ closure هي function فاكرة المتغيرات اللي اتعرّفت حواليها حتى بعد ما النطاق الخارجي يخلص.\nبنستخدمها عشان نعمل private state زي counter.",
    "code": "function counter() {\n  let n = 0\n  return () => ++n\n}\nconst c = counter()\nc()\nc()\nconsole.log(c())",
-   "expected": "3\n",
+   "expected": "3",
    "exercise": "اعمل counter تاني باسم d و اتأكد إنه بيبدأ من 1 لوحده من غير ما يتأثر بـ c.",
    "passCheck": [
     "d() الأولى طبعت 1",
@@ -4293,7 +4293,7 @@
    "lang": "js",
    "explanation": "الـ template literal بتتكتب بـ backticks و بتحط تعبير جواها بـ ${ }.\nأي JavaScript expression جواها بيتحسب و بيتحوّل لـ string.",
    "code": "const name = 'Masar', v = 2\nconsole.log(`${name} v${v + 1}`)",
-   "expected": "Masar v3\n",
+   "expected": "Masar v3",
    "exercise": "اطبع جملة فيها اسمك و سنك بعد 5 سنين باستخدام template literal.",
    "passCheck": [
     "الـ output فيه اسمك",
@@ -4312,7 +4312,7 @@
    "lang": "js",
    "explanation": "الـ destructuring بيفك الـ array أو الـ object لمتغيرات في سطر واحد.\nبتقدر تتخطى عناصر بـ فاصلة فاضية و تنزل جوه nested object.",
    "code": "const { a, b: { c } } = { a: 1, b: { c: 2 } }\nconst [x, , z] = [7, 8, 9]\nconsole.log(a, c, x, z)",
-   "expected": "1 2 7 9\n",
+   "expected": "1 2 7 9",
    "exercise": "فك object فيه name و city و اطبعهم، و غيّر اسم المتغير بتاع city لـ town.",
    "passCheck": [
     "الـ output فيه القيمتين",
@@ -4331,7 +4331,7 @@
    "lang": "js",
    "explanation": "الـ ... في الـ call أو الـ array بتنشر العناصر (spread)، و في الـ parameters بتجمّعهم (rest).\nبنستخدمها لعمل copy و دمج arrays من غير ما نعدّل الأصل.",
    "code": "const a = [1, 2]\nconst b = [...a, 3]\nconst f = (...r) => r.length\nconsole.log(b, f(...b, 4))",
-   "expected": "[ 1, 2, 3 ] 4\n",
+   "expected": "[ 1, 2, 3 ] 4",
    "exercise": "ادمج object في object تاني بـ spread و غيّر قيمة واحدة، و اتأكد إن الأصل ماتغيرش.",
    "passCheck": [
     "الـ object الجديد فيه القيمة المعدلة",
@@ -4350,7 +4350,7 @@
    "lang": "js",
    "explanation": "الـ array بتخزّن عناصر مترتبة بـ index يبدأ من 0.\nمن أشهر الـ methods: push و slice و indexOf، و slice مابتغيرش الأصل.",
    "code": "const a = [3, 1, 2]\na.push(4)\nconsole.log(a.length, a.slice(1, 3), a.indexOf(2))",
-   "expected": "4 [ 1, 2 ] 2\n",
+   "expected": "4 [ 1, 2 ] 2",
    "exercise": "استخدم splice عشان تشيل عنصر من النص و اطبع الـ array قبل و بعد.",
    "passCheck": [
     "الطول نقص بواحد",
@@ -4369,7 +4369,7 @@
    "lang": "js",
    "explanation": "الـ map بترجّع array جديدة بنفس الطول بعد ما تطبّق function على كل عنصر.\nالـ filter بترجّع بس العناصر اللي الشرط فيها true.",
    "code": "console.log([1, 2, 3].map(n => n * 2), [1, 2, 3].filter(n => n > 1))",
-   "expected": "[ 2, 4, 6 ] [ 2, 3 ]\n",
+   "expected": "[ 2, 4, 6 ] [ 2, 3 ]",
    "exercise": "من array أسماء، اعمل array للأسماء اللي أطول من 3 حروف و بعدين حوّلها لـ uppercase.",
    "passCheck": [
     "الـ output فيه أسماء طويلة بس",
@@ -4388,7 +4388,7 @@
    "lang": "js",
    "explanation": "الـ reduce بتلف على الـ array و بتجمّعها في قيمة واحدة باستخدام accumulator.\nالقيمة التانية للـ reduce هي القيمة الابتدائية للـ accumulator.",
    "code": "const sum = [1, 2, 3, 4].reduce((s, n) => s + n, 0)\nconst flat = [[1], [2]].reduce((a, b) => a.concat(b), [])\nconsole.log(sum, flat)",
-   "expected": "10 [ 1, 2 ]\n",
+   "expected": "10 [ 1, 2 ]",
    "exercise": "استخدم reduce لحساب أكبر رقم في array.",
    "passCheck": [
     "الـ output هو أكبر رقم فعلاً",
@@ -4407,7 +4407,7 @@
    "lang": "js",
    "explanation": "قيمة this في method بتتحدد حسب مين نادى عليها مش مكان تعريفها.\nالـ call بتخليك تحدد this يدوياً.",
    "code": "const o = { n: 'a', f() { return this.n } }\nconst g = o.f\nconsole.log(o.f(), g.call({ n: 'b' }))",
-   "expected": "a b\n",
+   "expected": "a b",
    "exercise": "اعمل object تاني و استخدم call عشان تنادي f عليه.",
    "passCheck": [
     "الـ output بيرجّع اسم الـ object التاني",
@@ -4426,7 +4426,7 @@
    "lang": "js",
    "explanation": "الـ ?. بتوقف التسلسل و ترجّع undefined لو القيمة قبلها null أو undefined.\nبتمنع TypeError لما بتقرأ property من حاجة ممكن تكون ناقصة.",
    "code": "const u = { p: { city: 'Cairo' } }\nconsole.log(u.p?.city, u.q?.city, u.q?.city?.length)",
-   "expected": "Cairo undefined undefined\n",
+   "expected": "Cairo undefined undefined",
    "exercise": "اقرأ property من object فيه 3 مستويات و بعض المستويات ناقصة من غير ما يحصل error.",
    "passCheck": [
     "مفيش TypeError ظهر",
@@ -4445,7 +4445,7 @@
    "lang": "js",
    "explanation": "الـ ?? بترجّع القيمة اللي على اليمين بس لو اللي على الشمال null أو undefined.\nبعكس || اللي بتعتبر 0 و \"\" و false قيم فاضية.",
    "code": "console.log(0 ?? 5, null ?? 5, 0 || 5, false ?? 'x')",
-   "expected": "0 5 5 false\n",
+   "expected": "0 5 5 false",
    "exercise": "اعمل default للـ port من قيمة ممكن تكون 0 من غير ما الصفر يتستبدل.",
    "passCheck": [
     "port=0 فضل 0",
@@ -4464,7 +4464,7 @@
    "lang": "js",
    "explanation": "الـ object مجموعة key و value، و بنضيف و نحذف properties بحرية.\nالـ Object.keys و entries بيطلّعوا المفاتيح و الأزواج.",
    "code": "const o = { a: 1 }\no.b = 2\ndelete o.a\nconsole.log(Object.keys(o), 'a' in o, Object.entries(o))",
-   "expected": "[ 'b' ] false [ [ 'b', 2 ] ]\n",
+   "expected": "[ 'b' ] false [ [ 'b', 2 ] ]",
    "exercise": "اعمل object بـ 3 مفاتيح و اطبع القيم بس بـ Object.values بعد حذف مفتاح.",
    "passCheck": [
     "الـ output فيه قيمتين",
@@ -4483,7 +4483,7 @@
    "lang": "js",
    "explanation": "الـ class صيغة أنضف لعمل constructor و methods، و extends بيورّث من class تانية.\nالـ super بينادي على نسخة الـ parent.",
    "code": "class A {\n  constructor(n) { this.n = n }\n  hi() { return 'hi ' + this.n }\n}\nclass B extends A {\n  hi() { return super.hi() + '!' }\n}\nconsole.log(new B('x').hi())",
-   "expected": "hi x!\n",
+   "expected": "hi x!",
    "exercise": "ضيف method جديدة في B بتنادي على hi و ترجّعها بحروف كبيرة.",
    "passCheck": [
     "الـ output uppercase",
@@ -4502,7 +4502,7 @@
    "lang": "js",
    "explanation": "كل object ليه prototype بيدوّر فيه لما الـ property مش موجودة عليه.\nالـ Object.hasOwn بتفرّق بين property على الـ object نفسه و اللي جاية من الـ prototype.",
    "code": "function P() {}\nP.prototype.v = 1\nconst i = new P()\nconst same = Object.getPrototypeOf(i) === P.prototype\nconsole.log(i.v, Object.hasOwn(i, 'v'), same)",
-   "expected": "1 false true\n",
+   "expected": "1 false true",
    "exercise": "ضيف method على P.prototype و نادي عليها من instance.",
    "passCheck": [
     "الـ method اشتغلت",
@@ -4521,7 +4521,7 @@
    "lang": "js",
    "explanation": "الـ Map بتخزّن key و value بأي نوع key، و الـ Set بتخزّن قيم من غير تكرار.\nبتحافظ على ترتيب الإدخال و عندها خاصية size.",
    "code": "const m = new Map([['a', 1]])\nm.set('b', 5)\nconst s = new Set([1, 1, 2, 3])\nconsole.log(m.size, m.get('b'), s.size)",
-   "expected": "2 5 3\n",
+   "expected": "2 5 3",
    "exercise": "استخدم Set عشان تشيل التكرار من array و اطبع الطول قبل و بعد.",
    "passCheck": [
     "الطول بعد التنضيف أقل",
@@ -4540,7 +4540,7 @@
    "lang": "js",
    "explanation": "الـ generator function بتعلّم بـ * و بتوقف عند كل yield و تكمّل لما تطلب القيمة اللي بعدها.\nالـ spread بيستهلك الـ iterator و بيتجاهل قيمة return.",
    "code": "function* g() {\n  yield 1\n  yield 2\n  return 3\n}\nconsole.log([...g()], g().next())",
-   "expected": "[ 1, 2 ] { value: 1, done: false }\n",
+   "expected": "[ 1, 2 ] { value: 1, done: false }",
    "exercise": "اعمل generator بيطلّع الأرقام من 1 لـ 3 و اطبعها بـ for...of.",
    "passCheck": [
     "3 أرقام اتطبعت",
@@ -4559,7 +4559,7 @@
    "lang": "js",
    "explanation": "الـ Promise بتمثل نتيجة هتيجي بعدين، و then و catch بيشتغلوا كـ microtasks بعد الكود العادي.\nلو الـ Promise اترفضت بتروح لأقرب catch.",
    "code": "Promise.resolve(1)\n  .then(v => v + 1)\n  .then(v => console.log('v', v))\nPromise.reject(new Error('x'))\n  .catch(e => console.log(e.message))\nconsole.log('sync')",
-   "expected": "sync\nx\nv 2\n",
+   "expected": "sync\nx\nv 2",
    "exercise": "اعمل Promise بترفض و catch بتطبع الرسالة بعد سطر sync.",
    "passCheck": [
     "sync اتطبعت قبل رسالة الـ catch",
@@ -4578,7 +4578,7 @@
    "lang": "js",
    "explanation": "الـ await بيوقف الـ async function لحد ما الـ Promise تخلص من غير ما يقفل الـ thread.\nالـ Promise.all بتشغّل كذا Promise مع بعض و ترجّع نتايجهم بترتيبهم.",
    "code": "const sleep = (ms, v) => new Promise(r => setTimeout(() => r(v), ms))\nasync function main() {\n  const [a, b] = await Promise.all([sleep(20, 'a'), sleep(10, 'b')])\n  console.log(a, b)\n}\nmain()",
-   "expected": "a b\n",
+   "expected": "a b",
    "exercise": "غيّر المثال عشان ينفذ الاتنين ورا بعض بـ await منفصلين و قارن الوقت بـ Date.now().",
    "passCheck": [
     "الـ output بنفس الترتيب",
@@ -4597,7 +4597,7 @@
    "lang": "js",
    "explanation": "الكود العادي بيتنفذ الأول، بعده الـ microtasks زي then، وبعدها الـ macrotasks زي setTimeout.\nحتى لو الـ timeout بـ 0 هيستنى لحد ما الـ microtasks تخلص.",
    "code": "console.log(1)\nsetTimeout(() => console.log(2), 0)\nPromise.resolve().then(() => console.log(3))\nconsole.log(4)",
-   "expected": "1\n4\n3\n2\n",
+   "expected": "1\n4\n3\n2",
    "exercise": "ضيف queueMicrotask و setTimeout تاني و توقّع الترتيب قبل ما تشغّل.",
    "passCheck": [
     "توقعك طابق الـ output",
@@ -4616,7 +4616,7 @@
    "lang": "js",
    "explanation": "الـ try بيجرب الكود، و catch بيمسك الـ error، و finally بيتنفذ في كل الحالات.\nالـ error.name بيقولك نوع الخطأ زي SyntaxError.",
    "code": "function f() {\n  try {\n    JSON.parse('{bad')\n    return 'ok'\n  } catch (e) {\n    return e.name\n  } finally {\n    console.log('done')\n  }\n}\nconsole.log(f())",
-   "expected": "done\nSyntaxError\n",
+   "expected": "done\nSyntaxError",
    "exercise": "ارمي Error بنفسك بـ throw و امسكه و اطبع message بتاعه.",
    "passCheck": [
     "الـ message اتطبعت",
@@ -4635,7 +4635,7 @@
    "lang": "js",
    "explanation": "الـ JSON.stringify بتحوّل object لنص و بتشيل undefined و الـ functions.\nالـ JSON.parse بترجّع النص لـ object.",
    "code": "const s = JSON.stringify({ a: 1, b: [1, 2], c: undefined, d: () => 1 })\nconsole.log(s, JSON.parse(s).b[1])",
-   "expected": "{\"a\":1,\"b\":[1,2]} 2\n",
+   "expected": "{\"a\":1,\"b\":[1,2]} 2",
    "exercise": "حوّل object فيه Date لـ JSON و اقرأه تاني و شوف نوع الـ Date بعد parse.",
    "passCheck": [
     "الـ Date رجعت string",
@@ -4654,7 +4654,7 @@
    "lang": "js",
    "explanation": "الـ regex بتوصف نمط نصي، و الأقواس بتعمل capture groups.\nالـ flag g بيخلّي replace يشتغل على كل التطابقات.",
    "code": "const m = '2026-12-06'.match(/(\\d{4})-(\\d{2})-(\\d{2})/)\nconsole.log(m[1], m[3], /^a.c$/.test('abc'), 'a1b22'.replace(/\\d+/g, '#'))",
-   "expected": "2026 06 true a#b#\n",
+   "expected": "2026 06 true a#b#",
    "exercise": "اكتب regex تمسك الساعة و الدقيقة من \"14:30\".",
    "passCheck": [
     "الساعة 14 اتطبعت",
@@ -4673,7 +4673,7 @@
    "lang": "js",
    "explanation": "الـ Date.UTC بتبني تاريخ من غير تأثير timezone، و الـ getUTC* بتقرا منه.\nالشهور بتبدأ من 0 يعني ديسمبر = 11.",
    "code": "const d = new Date(Date.UTC(2026, 11, 6, 13, 30))\nconsole.log(d.toISOString(), d.getUTCDay(), d.getUTCMonth())",
-   "expected": "2026-12-06T13:30:00.000Z 0 11\n",
+   "expected": "2026-12-06T13:30:00.000Z 0 11",
    "exercise": "ضيف 30 يوم للتاريخ ده بـ setUTCDate و اطبعه.",
    "passCheck": [
     "التاريخ الجديد بعد 6 ديسمبر بـ 30 يوم",
@@ -4692,7 +4692,7 @@
    "lang": "js",
    "explanation": "الـ Intl بيفرمت الأرقام و التواريخ حسب الـ locale.\nبنحدد الـ style و الـ currency و الـ timeZone عشان الناتج يبقى متوقع.",
    "code": "const money = new Intl.NumberFormat('en-US', {\n  style: 'currency', currency: 'USD'\n}).format(1234.5)\nconst day = new Intl.DateTimeFormat('en-US', {\n  timeZone: 'UTC', dateStyle: 'medium'\n}).format(new Date(Date.UTC(2026, 11, 6)))\nconsole.log(money, day)",
-   "expected": "$1,234.50 Dec 6, 2026\n",
+   "expected": "$1,234.50 Dec 6, 2026",
    "exercise": "غيّر الـ currency لـ EUR و اطبع الرقم.",
    "passCheck": [
     "الرمز تغيّر",
@@ -4711,7 +4711,7 @@
    "lang": "js",
    "explanation": "الـ Response object في Fetch API بتمثل رد الـ HTTP و ليها status و ok و headers.\nالـ json() بترجّع Promise بالبيانات بعد التحليل.",
    "code": "const r = new Response(JSON.stringify({ ok: true }), {\n  status: 201,\n  headers: { 'content-type': 'application/json' }\n})\nconsole.log(r.status, r.ok, r.headers.get('content-type'))\nr.json().then(j => console.log(j.ok))",
-   "expected": "201 true application/json\ntrue\n",
+   "expected": "201 true application/json\ntrue",
    "exercise": "ابنِ Response بـ status 404 و اطبع ok.",
    "passCheck": [
     "ok طبعت false",
@@ -4730,7 +4730,7 @@
    "lang": "js",
    "explanation": "الـ URL بتحلل العنوان لأجزاء زي pathname و searchParams.\nالـ searchParams.set بتعدّل الـ query و الـ href بيتحدّث لوحده.",
    "code": "const u = new URL('https://masar.dev/learn?id=7&tab=a#top')\nu.searchParams.set('tab', 'b')\nconsole.log(u.pathname, u.searchParams.get('id'), u.href)",
-   "expected": "/learn 7 https://masar.dev/learn?id=7&tab=b#top\n",
+   "expected": "/learn 7 https://masar.dev/learn?id=7&tab=b#top",
    "exercise": "ضيف parameter جديد page=2 و اطبع الـ href.",
    "passCheck": [
     "page=2 ظاهرة في الـ href",
@@ -4749,7 +4749,7 @@
    "lang": "js",
    "explanation": "الـ AbortController بيدّيك signal تبعته لأي عملية async و تلغيها بـ abort().\nلما بيتلغي الـ signal.aborted بتبقى true و بيتبعت حدث abort.",
    "code": "const c = new AbortController()\nc.signal.addEventListener('abort', () => console.log('aborted'))\nconsole.log(c.signal.aborted)\nc.abort()\nconsole.log(c.signal.aborted, c.signal.reason.name)",
-   "expected": "false\naborted\ntrue AbortError\n",
+   "expected": "false\naborted\ntrue AbortError",
    "exercise": "اعمل abort بسبب مخصص و اطبع reason.",
    "passCheck": [
     "reason بتاعك اتطبع",
@@ -4768,7 +4768,7 @@
    "lang": "ts",
    "explanation": "الـ TypeScript بيضيف types فوق JavaScript و بتتشال وقت التشغيل.\nالـ union زي string | number بيسمح بنوعين.",
    "code": "const n: number = 42\nconst tags: string[] = ['a', 'b']\nlet id: string | number = 'x1'\nid = 7\nconsole.log(typeof n, tags.length, typeof id)",
-   "expected": "number 2 number\n",
+   "expected": "number 2 number",
    "exercise": "اعمل type alias لـ union و استخدمه في متغير. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "الـ alias معرّف",
@@ -4787,7 +4787,7 @@
    "lang": "ts",
    "explanation": "الـ narrowing بيضيّق النوع جوه الـ if بـ typeof و غيره.\nبعد الفحص TypeScript بيعرف النوع بالظبط فتقدر تستخدم methods بتاعته.",
    "code": "function show(v: string | number) {\n  if (typeof v === 'string') return v.toUpperCase()\n  return v.toFixed(1)\n}\nconsole.log(show('ab'), show(3))",
-   "expected": "AB 3.0\n",
+   "expected": "AB 3.0",
    "exercise": "ضيف حالة boolean للدالة بـ typeof. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "الدالة بتتعامل مع 3 أنواع",
@@ -4806,7 +4806,7 @@
    "lang": "ts",
    "explanation": "بنكتب types للـ parameters و الـ return، و ? معناها parameter اختياري.\nالـ rest parameter بياخد array من نوع محدد.",
    "code": "function greet(name: string, greeting?: string, ...rest: number[]): string {\n  return `${greeting ?? 'Hi'} ${name} ${rest.length}`\n}\nconsole.log(greet('Sam'), greet('Sam', 'Yo', 1, 2))",
-   "expected": "Hi Sam 0 Yo Sam 2\n",
+   "expected": "Hi Sam 0 Yo Sam 2",
    "exercise": "ضيف default value بدل ? للـ greeting. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "الاستدعاء من غير greeting اشتغل",
@@ -4825,7 +4825,7 @@
    "lang": "ts",
    "explanation": "الـ generic بيخلي function تشتغل على أي نوع و تحافظ على علاقته بالنتيجة.\nT هو placeholder للنوع بيتحدد وقت الاستدعاء.",
    "code": "function first<T>(a: T[]): T | undefined {\n  return a[0]\n}\nconsole.log(first([5, 6]), first(['x']), first([]))",
-   "expected": "5 x undefined\n",
+   "expected": "5 x undefined",
    "exercise": "اكتب generic function last<T> بترجّع آخر عنصر. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "last طبعت آخر عنصر",
@@ -4844,7 +4844,7 @@
    "lang": "ts",
    "explanation": "الـ enum بيدّي أسامي لقيم ثابتة، و الأرقام بتبدأ من 0 وتزيد تلقائياً.\nالـ numeric enum بيعمل mapping عكسي من الرقم للاسم.",
    "code": "enum Dir { Up, Down = 5, Left }\nconsole.log(Dir.Up, Dir.Left, Dir[5])",
-   "expected": "0 6 Down\n",
+   "expected": "0 6 Down",
    "exercise": "اعمل enum بـ 3 حالات و اطبع اسم القيمة 1 بالـ reverse mapping. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "الاسم اتطبع من الرقم",
@@ -4863,7 +4863,7 @@
    "lang": "ts",
    "explanation": "الـ public و private في الـ constructor بيعرّفوا الـ property تلقائياً.\nالـ return this بتسمح بـ method chaining.",
    "code": "class Acc {\n  constructor(public owner: string, private bal = 0) {}\n  dep(n: number) { this.bal += n; return this }\n  get balance() { return this.bal }\n}\nconsole.log(new Acc('a').dep(5).dep(2).balance)",
-   "expected": "7\n",
+   "expected": "7",
    "exercise": "ضيف method withdraw بتنقص الرصيد. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "الرصيد قلّ بعد withdraw",
@@ -4882,7 +4882,7 @@
    "lang": "js",
    "explanation": "نسبة التباين بتتحسب من الـ relative luminance للون الفاتح والغامق: (L1 + 0.05) / (L2 + 0.05).\nالـ WCAG بيطلب 4.5:1 على الأقل للنص العادي.",
    "code": "const lum = h => {\n  const c = [1, 3, 5]\n    .map(i => parseInt(h.slice(i, i + 2), 16) / 255)\n    .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))\n  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]\n}\nconst ratio = (a, b) => {\n  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)\n  return (x + 0.05) / (y + 0.05)\n}\nconsole.log(ratio('#000000', '#ffffff').toFixed(2))\nconsole.log(ratio('#777777', '#ffffff').toFixed(2))",
-   "expected": "21.00\n4.48\n",
+   "expected": "21.00\n4.48",
    "exercise": "جرّب لون رمادي تاني على الأبيض و لاقي أفتح درجة رمادي تعدّي 4.5.",
    "passCheck": [
     "النسبة اتطبعت لكل لون جربته",
@@ -4901,7 +4901,7 @@
    "lang": "react",
    "explanation": "الـ component في React هو function بترجّع markup، واسمها لازم يبدأ بحرف كبير.\nبتستخدمها كأنها tag زي <Greeting /> و الـ renderToStaticMarkup بيحوّلها لـ HTML.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction Greeting() {\n  return <h1>Hello, Masar</h1>\n}\nconsole.log(render(<Greeting />))",
-   "expected": "<h1>Hello, Masar</h1>\n",
+   "expected": "<h1>Hello, Masar</h1>",
    "exercise": "اعمل component تانية اسمها Footer و اطبعها جنب Greeting.",
    "passCheck": [
     "الـ output فيه HTML للـ component التانية",
@@ -4920,7 +4920,7 @@
    "lang": "react",
    "explanation": "الـ JSX بيشبه HTML بس بيستخدم className بدل class و بيقبل تعبيرات JavaScript جوه { }.\nالـ key لازم تتحط على العناصر اللي بتطلع من map.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconst items = ['a', 'b']\nconst el = (\n  <ul className=\"x\">\n    {items.map(i => <li key={i}>{i.toUpperCase()}</li>)}\n  </ul>\n)\nconsole.log(render(el))",
-   "expected": "<ul class=\"x\"><li>A</li><li>B</li></ul>\n",
+   "expected": "<ul class=\"x\"><li>A</li><li>B</li></ul>",
    "exercise": "غيّر الـ className لـ list و ضيف عنصر تالت للـ array.",
    "passCheck": [
     "الـ output فيه class=\"list\"",
@@ -4939,7 +4939,7 @@
    "lang": "react",
    "explanation": "الـ props بتتبعت للـ component كأنها attributes و بتتقرا كـ object.\nتقدر تحط default value بالـ destructuring زي size = 1.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction Card({ title, size = 1 }) {\n  return <div data-size={size}>{title}</div>\n}\nconsole.log(render(<Card title=\"T\" />))\nconsole.log(render(<Card title=\"U\" size={3} />))",
-   "expected": "<div data-size=\"1\">T</div>\n<div data-size=\"3\">U</div>\n",
+   "expected": "<div data-size=\"1\">T</div>\n<div data-size=\"3\">U</div>",
    "exercise": "ضيف prop تالتة اسمها tone و اظهرها كـ data-tone.",
    "passCheck": [
     "data-tone ظاهرة في الـ output",
@@ -4958,7 +4958,7 @@
    "lang": "react",
    "explanation": "بتستخدم && أو ?: جوه JSX عشان تظهر أو تخفي جزء.\nالـ false و null مابيتطبعوش في الـ HTML خالص.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction Badge({ on }) {\n  return <div>{on && <b>on</b>}</div>\n}\nconsole.log(render(<Badge on />), render(<Badge on={false} />))",
-   "expected": "<div><b>on</b></div> <div></div>\n",
+   "expected": "<div><b>on</b></div> <div></div>",
    "exercise": "استخدم ?: عشان تظهر off لما on تبقى false.",
    "passCheck": [
     "المثال بيظهر on أو off",
@@ -4977,7 +4977,7 @@
    "lang": "react",
    "explanation": "بنعمل map على array عشان نطلّع عنصر JSX لكل قيمة، و key فريد لكل واحد.\nالـ key المفروض يكون id ثابت مش index لو الترتيب ممكن يتغير.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction List({ xs }) {\n  return <ol>{xs.map(x => <li key={x.id}>{x.n}</li>)}</ol>\n}\nconsole.log(render(<List xs={[{ id: 1, n: 'x' }, { id: 2, n: 'y' }]} />))",
-   "expected": "<ol><li>x</li><li>y</li></ol>\n",
+   "expected": "<ol><li>x</li><li>y</li></ol>",
    "exercise": "ضيف عنصر تالت و رتّب القايمة بـ sort قبل الـ map.",
    "passCheck": [
     "العناصر طالعة مرتبة",
@@ -4996,7 +4996,7 @@
    "lang": "react",
    "explanation": "الـ component النقي بيرجّع نفس الـ output لنفس الـ props من غير ما يغيّر حاجة برّاه.\nعشان كده الـ render مرتين بنفس الـ props بيدّي نفس HTML.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nfunction A({ n }) {\n  return <p>{n * 2}</p>\n}\nconsole.log(render(<A n={2} />))\nconsole.log(render(<A n={2} />) === render(<A n={2} />))",
-   "expected": "<p>4</p>\ntrue\n",
+   "expected": "<p>4</p>\ntrue",
    "exercise": "جرّب n مختلفة و اتأكد إن كل قيمة بتدّي نفس HTML كل مرة.",
    "passCheck": [
     "كل n بتدّي نتيجة ثابتة",
@@ -5015,7 +5015,7 @@
    "lang": "react",
    "explanation": "الـ event handler زي onClick بتتحط على الـ element كـ function.\nفي الـ render على السيرفر الـ handlers مابتظهرش في الـ HTML، بتتربط بعدين في الـ browser.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconst btn = <button onClick={() => console.log('hi')}>Go</button>\nconsole.log(render(btn))",
-   "expected": "<button>Go</button>\n",
+   "expected": "<button>Go</button>",
    "exercise": "غيّر الـ button لـ div بـ onClick و اطبع الـ HTML.",
    "passCheck": [
     "الـ HTML ماظهرش فيه onClick",
@@ -5034,7 +5034,7 @@
    "lang": "react",
    "explanation": "الـ useState بترجّع القيمة الحالية و function تغيّرها، و بتفضل محفوظة بين الـ renders.\nأول render بيستخدم القيمة الابتدائية اللي بعتّها.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useState } from 'react'\nfunction C() {\n  const [n, setN] = useState(3)\n  return <p onClick={() => setN(n + 1)}>{n}</p>\n}\nconsole.log(render(<C />))",
-   "expected": "<p>3</p>\n",
+   "expected": "<p>3</p>",
    "exercise": "غيّر القيمة الابتدائية لـ 10 و اتأكد إن الـ output اتغير.",
    "passCheck": [
     "الـ output فيه 10",
@@ -5053,7 +5053,7 @@
    "lang": "react",
    "explanation": "الـ context بيوصّل قيمة لأي component تحت الـ Provider من غير ما تمررها props واحدة واحدة.\nلو مفيش Provider بتتستخدم القيمة الافتراضية.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { createContext, useContext } from 'react'\nconst T = createContext('light')\nfunction B() {\n  return <i>{useContext(T)}</i>\n}\nconst p = <T.Provider value=\"dark\"><B /></T.Provider>\nconsole.log(render(<B />), render(p))",
-   "expected": "<i>light</i> <i>dark</i>\n",
+   "expected": "<i>light</i> <i>dark</i>",
    "exercise": "اعمل context تاني للغة و اقراه جوه نفس B.",
    "passCheck": [
     "الاتنين ظاهرين في الـ output",
@@ -5072,7 +5072,7 @@
    "lang": "react",
    "explanation": "الـ reducer function نقية بتاخد state و action و ترجّع state جديدة.\nبتتجرب لوحدها من غير React، و بعدين useReducer بتربطها بالـ component.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useReducer } from 'react'\nconst reducer = (s, a) => (a.type === 'inc' ? s + 1 : s)\nconst acts = [{ type: 'inc' }, { type: 'inc' }, { type: 'x' }]\nfunction C() {\n  const [n] = useReducer(reducer, 0)\n  return <p>{n}</p>\n}\nconsole.log(acts.reduce(reducer, 0), render(<C />))",
-   "expected": "2 <p>0</p>\n",
+   "expected": "2 <p>0</p>",
    "exercise": "ضيف action من نوع dec بتنقص 1 و جرّبها على acts.",
    "passCheck": [
     "الـ reducer بيتعامل مع dec",
@@ -5091,7 +5091,7 @@
    "lang": "react",
    "explanation": "الـ custom hook هو function اسمها يبدأ بـ use و بتنادي hooks تانية جواها.\nبتخليك تعيد استخدام منطق بين أكتر من component.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useMemo } from 'react'\nfunction useLabel(first, last) {\n  return useMemo(() => first + ' ' + last, [first, last])\n}\nfunction V({ a, b }) {\n  return <p>{useLabel(a, b)}</p>\n}\nconsole.log(render(<V a=\"Mo\" b=\"E\" />))",
-   "expected": "<p>Mo E</p>\n",
+   "expected": "<p>Mo E</p>",
    "exercise": "اكتب hook تاني useUpper بيرجّع الـ label بحروف كبيرة.",
    "passCheck": [
     "الـ output uppercase",
@@ -5110,7 +5110,7 @@
    "lang": "react",
    "explanation": "الـ useMemo بتحفظ نتيجة حساب و ماتعيدوش غير لما الـ dependencies تتغير.\nفي أول render الحساب بيتنفذ مرة واحدة.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useMemo } from 'react'\nlet calls = 0\nfunction C() {\n  const v = useMemo(() => { calls++; return 5 }, [])\n  return <p>{v}</p>\n}\nconsole.log(render(<C />), calls)",
-   "expected": "<p>5</p> 1\n",
+   "expected": "<p>5</p> 1",
    "exercise": "ضيف dependency واحدة و قارن عدد المرات.",
    "passCheck": [
     "calls اتطبعت",
@@ -5129,7 +5129,7 @@
    "lang": "react",
    "explanation": "الـ useEffect بتشتغل بعد ما الـ component يتعرض في الـ browser مش وقت الـ render على السيرفر.\nعشان كده renderToStaticMarkup مابينفذهاش.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useEffect } from 'react'\nlet ran = false\nfunction C() {\n  useEffect(() => { ran = true })\n  return <p>x</p>\n}\nconsole.log(render(<C />), ran)",
-   "expected": "<p>x</p> false\n",
+   "expected": "<p>x</p> false",
    "exercise": "غيّر المثال عشان تطبع ran قبل و بعد الـ render.",
    "passCheck": [
     "ran فضل false",
@@ -5148,7 +5148,7 @@
    "lang": "react",
    "explanation": "الـ useRef بتحتفظ بقيمة قابلة للتعديل بين الـ renders من غير ما تعمل re-render لما تتغير.\nالقيمة بتتقرا من .current.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useRef } from 'react'\nfunction C() {\n  const r = useRef(7)\n  return <p>{r.current}</p>\n}\nconsole.log(render(<C />))",
-   "expected": "<p>7</p>\n",
+   "expected": "<p>7</p>",
    "exercise": "غيّر القيمة الابتدائية لـ 0 و اطبع.",
    "passCheck": [
     "الـ output فيه 0",
@@ -5167,7 +5167,7 @@
    "lang": "react",
    "explanation": "الـ input اللي بتتحكم فيه بـ value بيبقى controlled و لازم تدّيه onChange أو readOnly.\nالـ readOnly بتطلع كـ attribute فاضي في الـ HTML.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconsole.log(render(<input value=\"abc\" readOnly />))",
-   "expected": "<input readOnly=\"\" value=\"abc\"/>\n",
+   "expected": "<input readOnly=\"\" value=\"abc\"/>",
    "exercise": "اعمل input بـ type=\"email\" و placeholder و اطبع الـ HTML.",
    "passCheck": [
     "type و placeholder ظاهرين",
@@ -5186,7 +5186,7 @@
    "lang": "react",
    "explanation": "الـ renderToStaticMarkup بتحوّل الـ JSX لـ HTML string من غير attributes زيادة، و بتعمل escape للنص.\nده بيخلي الاختبار على الـ output بسيط و آمن.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nconsole.log(render(<p title='a\"b'>{'<b>'}</p>))",
-   "expected": "<p title=\"a&quot;b\">&lt;b&gt;</p>\n",
+   "expected": "<p title=\"a&quot;b\">&lt;b&gt;</p>",
    "exercise": "جرّب نص فيه & و اتأكد إنه اتحول لـ &amp;.",
    "passCheck": [
     "& اتحولت",
@@ -5205,7 +5205,7 @@
    "lang": "react",
    "explanation": "لما اتنين components يحتاجوا نفس الـ state بنرفعها للـ parent المشترك و نبعتها props.\nكده الاتنين دايماً متزامنين.",
    "code": "import { renderToStaticMarkup as render } from 'react-dom/server'\nimport { useState } from 'react'\nconst Pane = ({ n }) => <p>{n}</p>\nfunction App() {\n  const [n] = useState(2)\n  return <><Pane n={n} /><Pane n={n} /></>\n}\nconsole.log(render(<App />))",
-   "expected": "<p>2</p><p>2</p>\n",
+   "expected": "<p>2</p><p>2</p>",
    "exercise": "ضيف Pane تالتة بتعرض n * 2.",
    "passCheck": [
     "التالتة بتعرض ضعف القيمة",
@@ -5224,7 +5224,7 @@
    "lang": "ts",
    "explanation": "الـ querySelector بترجّع أول عنصر بيطابق الـ CSS selector، و querySelectorAll بترجّع كل العناصر.\nالـ textContent بتقرا النص جوه العنصر.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<ul><li class=\"a\">x</li><li>y</li></ul>'\n).window\nconsole.log(document.querySelector('.a')?.textContent)\nconsole.log(document.querySelectorAll('li').length)",
-   "expected": "x\n2\n",
+   "expected": "x\n2",
    "exercise": "اختار العنصر التاني و اطبع نصه.",
    "passCheck": [
     "y اتطبعت",
@@ -5243,7 +5243,7 @@
    "lang": "ts",
    "explanation": "الـ createElement بتعمل عنصر جديد، و appendChild بتحطه في الصفحة.\nالـ innerHTML بتوريك الشكل النهائي للـ body.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<body></body>').window\nconst el = document.createElement('p')\nel.textContent = 'hi'\ndocument.body.appendChild(el)\nconsole.log(document.body.innerHTML)",
-   "expected": "<p>hi</p>\n",
+   "expected": "<p>hi</p>",
    "exercise": "اعمل عنصرين و حطهم ورا بعض.",
    "passCheck": [
     "الاتنين ظاهرين في innerHTML",
@@ -5262,7 +5262,7 @@
    "lang": "ts",
    "explanation": "الـ classList بتضيف و تشيل و تبدّل classes من غير ما تلمس باقي الـ classes.\nالـ toggle بتضيف الـ class لو مش موجودة و تشيلها لو موجودة.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<div class=\"a\"></div>').window\nconst d = document.querySelector('div')\nd.classList.add('b')\nd.classList.toggle('a')\nconsole.log(d.className, d.classList.contains('b'))",
-   "expected": "b true\n",
+   "expected": "b true",
    "exercise": "استخدم remove عشان تشيل b.",
    "passCheck": [
     "className فاضية أو فيها a",
@@ -5281,7 +5281,7 @@
    "lang": "ts",
    "explanation": "الـ attributes اللي بتبدأ بـ data- بتتقرا من dataset بـ camelCase.\nالقيم بتيجي دايماً strings.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<div data-user-id=\"7\"></div>').window\nconst d = document.querySelector('div')\nconsole.log(d.dataset.userId, typeof d.dataset.userId)",
-   "expected": "7 string\n",
+   "expected": "7 string",
    "exercise": "ضيف data-role و اقراها.",
    "passCheck": [
     "role اتطبعت",
@@ -5300,7 +5300,7 @@
    "lang": "ts",
    "explanation": "الـ addEventListener بتسجّل function تتنفذ لما الحدث يحصل على العنصر.\nبنستخدم dispatchEvent عشان نحاكي الحدث في الاختبار.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document, MouseEvent } = new JSDOM('<button></button>').window\nconst b = document.querySelector('button')\nlet clicks = 0\nb.addEventListener('click', () => { clicks++ })\nb.dispatchEvent(new MouseEvent('click'))\nb.dispatchEvent(new MouseEvent('click'))\nconsole.log(clicks)",
-   "expected": "2\n",
+   "expected": "2",
    "exercise": "ضيف listener تاني بيطبع كل click.",
    "passCheck": [
     "الاتنين اشتغلوا",
@@ -5319,7 +5319,7 @@
    "lang": "js",
    "explanation": "الـ FormData بتجمع حقول الفورم كأزواج name و value، و ممكن الاسم يتكرر.\nالـ getAll بترجّع كل القيم لنفس الاسم.",
    "code": "const fd = new FormData()\nfd.append('a', '1')\nfd.append('a', '2')\nfd.set('b', 'x')\nconsole.log(fd.getAll('a'), fd.get('b'), [...fd.keys()])",
-   "expected": "[ '1', '2' ] x [ 'a', 'a', 'b' ]\n",
+   "expected": "[ '1', '2' ] x [ 'a', 'a', 'b' ]",
    "exercise": "استخدم set على a و اطبع getAll تاني.",
    "passCheck": [
     "getAll رجّعت قيمة واحدة",
@@ -5338,7 +5338,7 @@
    "lang": "ts",
    "explanation": "أي صفحة HTML ليها doctype و عنصر html بـ lang و head فيه title و body فيه المحتوى.\nالـ parser بيبني شجرة من الكود و بنقدر نفحصها من document.",
    "code": "import { JSDOM } from 'jsdom'\nconst html = '<!doctype html><html lang=\"ar\"><head><title>Masar</title>'\n  + '</head><body><h1>Hi</h1></body></html>'\nconst { document } = new JSDOM(html).window\nconsole.log(document.doctype.name, document.documentElement.lang)\nconsole.log(document.title, document.head.children.length)",
-   "expected": "html ar\nMasar 1\n",
+   "expected": "html ar\nMasar 1",
    "exercise": "غيّر الـ lang لـ en و ضيف meta charset في الـ head و اطبع عدد أولاد الـ head.",
    "passCheck": [
     "lang بقت en",
@@ -5357,7 +5357,7 @@
    "lang": "ts",
    "explanation": "الـ semantic tags زي header و nav و main و footer بتوصف دور الجزء، مش بس شكله.\nالـ div مالوش معنى، فاستخدمه لما مفيش tag أنسب.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<header></header><nav></nav><main><article></article></main>'\n  + '<footer></footer><div></div>'\n).window\nconst tags = [...document.body.children].map(e => e.tagName.toLowerCase())\nconsole.log(tags.join(','), document.querySelector('main article') !== null)",
-   "expected": "header,nav,main,footer,div true\n",
+   "expected": "header,nav,main,footer,div true",
    "exercise": "ضيف aside بعد main و اتأكد إنه ظاهر في القايمة.",
    "passCheck": [
     "aside ظاهرة بعد main",
@@ -5376,7 +5376,7 @@
    "lang": "ts",
    "explanation": "الـ DOM شجرة من nodes، و كل عنصر ليه parent و children و nodeType.\nالـ childNodes بتحسب كل node و الـ children بتحسب العناصر بس.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<ul id=\"l\"><li>a</li><li>b</li></ul>').window\nconst ul = document.getElementById('l')\nconsole.log(ul.childNodes.length, ul.firstChild.nodeType)\nconsole.log(ul.lastElementChild.textContent, ul.parentElement.tagName)",
-   "expected": "2 1\nb BODY\n",
+   "expected": "2 1\nb BODY",
    "exercise": "ضيف مسافات بين الـ li في الـ HTML و قارن childNodes و children.",
    "passCheck": [
     "childNodes أكبر من children",
@@ -5395,7 +5395,7 @@
    "lang": "ts",
    "explanation": "الحدث بيطلع من العنصر اللي حصل عليه لأبوه (bubbling) لو bubbles مفعّلة.\nبنقدر نسجّل listener على الـ parent و يسمع أحداث أولاده.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document, Event } = new JSDOM(\n  '<div id=\"p\"><button id=\"c\"></button></div>'\n).window\nconst log = []\nconst p = document.getElementById('p')\nconst c = document.getElementById('c')\np.addEventListener('click', () => log.push('parent'))\nc.addEventListener('click', () => log.push('child'))\nc.dispatchEvent(new Event('click', { bubbles: true }))\nconsole.log(log.join(' > '))",
-   "expected": "child > parent\n",
+   "expected": "child > parent",
    "exercise": "اعمل الحدث من غير bubbles و شوف مين اتنفذ.",
    "passCheck": [
     "الـ parent ماظهرش",
@@ -5414,7 +5414,7 @@
    "lang": "ts",
    "explanation": "الـ input بياخد type زي email و number، و لو النوع مش معروف المتصفح بيعامله كـ text.\nالـ form.elements بيدّيك كل الحقول بالاسم.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<form><input name=\"a\" type=\"email\"><input name=\"b\" type=\"foo\">'\n  + '<select name=\"s\"></select></form>'\n).window\nconst f = document.forms[0]\nconsole.log(f.elements.length, f.elements.a.type)\nconsole.log(f.elements.b.type, f.elements.s.type)",
-   "expected": "3 email\ntext select-one\n",
+   "expected": "3 email\ntext select-one",
    "exercise": "ضيف input type=\"number\" و اطبع type بتاعه.",
    "passCheck": [
     "type اتطبعت number",
@@ -5433,7 +5433,7 @@
    "lang": "ts",
    "explanation": "الـ constraint validation بتفحص required و type و pattern من غير JavaScript إضافي.\nالـ validity بتقولك سبب الفشل، و setCustomValidity بتحط رسالتك.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<input id=\"e\" type=\"email\" required>').window\nconst i = document.getElementById('e')\nconsole.log(i.checkValidity(), i.validity.valueMissing)\ni.value = 'bad'\nconsole.log(i.validity.typeMismatch)\ni.setCustomValidity('nope')\nconsole.log(i.validationMessage)",
-   "expected": "false true\ntrue\nnope\n",
+   "expected": "false true\ntrue\nnope",
    "exercise": "اكتب قيمة إيميل صح و اتأكد إن checkValidity بترجّع true.",
    "passCheck": [
     "checkValidity طبعت true",
@@ -5452,7 +5452,7 @@
    "lang": "ts",
    "explanation": "الـ label مربوط بالـ input بـ for و id عشان القارئات تقرا اسم الحقل.\nالصورة لازم تبقى ليها alt، و alt فاضية معناها صورة تزيينية.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<label for=\"n\">Name</label><input id=\"n\"><img src=\"a.png\">'\n  + '<img src=\"b.png\" alt=\"\">'\n).window\nconst imgs = [...document.images]\nconsole.log(document.getElementById('n').labels[0].textContent)\nconsole.log(imgs.map(i => i.hasAttribute('alt')))",
-   "expected": "Name\n[ false, true ]\n",
+   "expected": "Name\n[ false, true ]",
    "exercise": "ضيف alt مناسب للصورة الأولى و اتأكد إن القايمة بقت true و true.",
    "passCheck": [
     "القايمة طلعت true و true",
@@ -5471,7 +5471,7 @@
    "lang": "ts",
    "explanation": "الـ ARIA attributes زي role و aria-label بتوصف العنصر للـ assistive tech لما HTML العادي مش كفاية.\nالـ role وحدها مابتضيفش سلوك الكيبورد، لازم tabindex و JavaScript.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<div role=\"button\" aria-label=\"Close\" '\n  + 'aria-pressed=\"false\" tabindex=\"0\"></div>'\n).window\nconst d = document.querySelector('[role=button]')\nconst a = n => d.getAttribute(n)\nconsole.log(a('aria-label'), a('aria-pressed'), d.tabIndex)",
-   "expected": "Close false 0\n",
+   "expected": "Close false 0",
    "exercise": "غيّر aria-pressed لـ true بـ setAttribute و اطبع.",
    "passCheck": [
     "aria-pressed بقت true",
@@ -5490,7 +5490,7 @@
    "lang": "ts",
    "explanation": "الـ localStorage بتخزّن أزواج key و value كـ strings بس.\nالـ getItem بترجّع null لو المفتاح مش موجود.",
    "code": "import { JSDOM } from 'jsdom'\nconst { localStorage } = new JSDOM('', { url: 'https://example.com' }).window\nlocalStorage.setItem('theme', 'dark')\nlocalStorage.setItem('n', 5)\nconsole.log(localStorage.getItem('theme'), typeof localStorage.getItem('n'))\nconsole.log(localStorage.length)\nlocalStorage.removeItem('theme')\nconsole.log(localStorage.getItem('theme'))",
-   "expected": "dark string\n2\nnull\n",
+   "expected": "dark string\n2\nnull",
    "exercise": "خزّن object بـ JSON.stringify و اقرأه بـ JSON.parse.",
    "passCheck": [
     "الـ object رجع كامل",
@@ -5509,7 +5509,7 @@
    "lang": "ts",
    "explanation": "الـ SVG عناصر XML ليها namespace خاص و بتتحكم فيها بـ attributes زي r و viewBox.\nالـ viewBox بيحدد نظام الإحداثيات اللي الشكل بيترسم فيه.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>'\n).window\nconst c = document.querySelector('circle')\nconsole.log(c.namespaceURI, c.getAttribute('r'))\nconsole.log(document.querySelector('svg').getAttribute('viewBox'))",
-   "expected": "http://www.w3.org/2000/svg 4\n0 0 10 10\n",
+   "expected": "http://www.w3.org/2000/svg 4\n0 0 10 10",
    "exercise": "ضيف rect جوه svg و اطبع الـ namespaceURI بتاعه.",
    "passCheck": [
     "الـ namespace هو SVG",
@@ -5528,7 +5528,7 @@
    "lang": "ts",
    "explanation": "الـ srcset بيدّي المتصفح قايمة صور بعرض كل واحدة، و sizes بيقوله العرض المتوقع للصورة في الصفحة.\nالمتصفح هو اللي بيختار الأنسب.",
    "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<img src=\"s.jpg\" alt=\"x\" '\n  + 'srcset=\"s.jpg 480w, l.jpg 1200w\" '\n  + 'sizes=\"(max-width: 600px) 480px, 1200px\">').window\nconst img = document.querySelector('img')\nconst widths = img.srcset.split(',').map(s => s.trim().split(' ')[1])\nconsole.log(widths.join(' '), img.sizes.split(',').length)",
-   "expected": "480w 1200w 2\n",
+   "expected": "480w 1200w 2",
    "exercise": "ضيف صورة تالتة بعرض 800w في الـ srcset و اطبع الأعراض.",
    "passCheck": [
     "الأعراض فيها 800w",
@@ -5537,6 +5537,405 @@
    "estMinutes": 20,
    "status": "published",
    "checkedAt": "2026-12-06"
+  },
+  {
+   "key": "web/4/0/0",
+   "trackSlug": "web",
+   "phaseOrder": 4,
+   "topic": "React Quick Start",
+   "sourceSlug": "react-learn",
+   "lang": "react",
+   "explanation": "أول component هو function بترجّع JSX، و بتركبها في الصفحة بـ createRoot و render.\nالـ innerHTML بعد الـ render بيوريك الـ HTML اللي React طلعته فعلاً.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction App() {\n  return <h1>Hello, Masar</h1>\n}\nact(() => { root.render(<App />) })\nconsole.log(el.innerHTML, el.tagName)",
+   "expected": "<h1>Hello, Masar</h1> DIV",
+   "exercise": "غيّر النص و ضيف <p> تحت الـ h1 و اطبع الـ innerHTML تاني.",
+   "passCheck": [
+    "الـ h1 و الـ p الاتنين في الـ output",
+    "الـ tagName لسه DIV"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/4/0/1",
+   "trackSlug": "web",
+   "phaseOrder": 4,
+   "topic": "Describing the UI",
+   "sourceSlug": "react-describing",
+   "lang": "react",
+   "explanation": "الـ UI بتتوصف كشجرة components، كل واحد بيرجّع جزء صغير و بتركبهم جوه بعض.\nالـ parent بيبعت props و الـ child بيرجّع markup.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Item({ label }: { label: string }) {\n  return <li>{label}</li>\n}\nfunction List() {\n  return <ul><Item label=\"a\" /><Item label=\"b\" /></ul>\n}\nact(() => { root.render(<List />) })\nconsole.log(el.innerHTML)",
+   "expected": "<ul><li>a</li><li>b</li></ul>",
+   "exercise": "ضيف Item تالتة و اطبع الشجرة.",
+   "passCheck": [
+    "3 عناصر li في الـ output",
+    "الـ ul لسه الأب"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/4/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 4,
+   "topic": "Adding Interactivity",
+   "sourceSlug": "react-adding",
+   "lang": "react",
+   "explanation": "الـ state بتخلي الـ component يعيد الرسم لما تتغير، و الـ event handler بيغيّرها.\nكل setState بيعمل render جديد و الصفحة بتتحدّث بالـ HTML الجديد.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Counter() {\n  const [n, setN] = useState(0)\n  return <button onClick={() => setN(n + 1)}>{n}</button>\n}\nact(() => { root.render(<Counter />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
+   "expected": "<button>0</button>\n<button>1</button>",
+   "exercise": "ضيف زرار تاني بيقلل بـ 1 و اطبع بعد كل ضغطة.",
+   "passCheck": [
+    "الزرارين بيغيّروا نفس الـ state",
+    "الـ output بيورّي القيمة بعد كل ضغطة"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/4/0/16",
+   "trackSlug": "web",
+   "phaseOrder": 4,
+   "topic": "Thinking in React",
+   "sourceSlug": "react-thinking",
+   "lang": "react",
+   "explanation": "بنبدأ من البيانات: نحدد الـ state الأدنى، و نشتق منها الـ UI بالـ filter و map.\nمفيش state مكررة، اللي يتشيّر بيطلع فوق.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst rows = [{ n: 'a', on: true }, { n: 'b', on: false }]\nfunction Table() {\n  return (\n    <table><tbody>\n      {rows.filter(r => r.on).map(r => <tr key={r.n}><td>{r.n}</td></tr>)}\n    </tbody></table>\n  )\n}\nact(() => { root.render(<Table />) })\nconsole.log(el.innerHTML)",
+   "expected": "<table><tbody><tr><td>a</td></tr></tbody></table>",
+   "exercise": "خلي الصفوف كلها on: true و اطبع الجدول تاني.",
+   "passCheck": [
+    "الصفين ظهروا",
+    "الـ filter لسه في المثال"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/4/0/12",
+   "trackSlug": "web",
+   "phaseOrder": 4,
+   "topic": "Referencing Values with Refs",
+   "sourceSlug": "react-refs",
+   "lang": "react",
+   "explanation": "الـ ref بيحفظ قيمة بين الـ renders من غير ما يعمل re-render لما تتغير.\nالـ state بتعمل re-render، الـ ref لأ، و ده الفرق الأساسي.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const r = useRef(0)\n  const [tick, setTick] = useState(0)\n  return (\n    <button onClick={() => { r.current++; setTick(tick) }}>{r.current}</button>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nconsole.log(el.innerHTML)",
+   "expected": "<button>0</button>",
+   "exercise": "خلّي الزرار يطبع r.current في console كمان و شوف الفرق عن الـ DOM.",
+   "passCheck": [
+    "الـ DOM فضل 0",
+    "الـ console ورّى القيمة الجديدة"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/1",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Render and Commit",
+   "sourceSlug": "react-render-commit",
+   "lang": "react",
+   "explanation": "كل render بينفذ جسم الـ component من الأول و بيرجّع شجرة JSX جديدة.\nبعدها React بيقارن و بيحدّث الـ DOM بالفرق بس (commit).",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet renders = 0\nfunction C() {\n  renders++\n  const [n, setN] = useState(0)\n  return <p onClick={() => setN(n + 1)}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nclick('p')\nconsole.log(el.innerHTML, renders)",
+   "expected": "<p>2</p> 3",
+   "exercise": "ضيف زرار بيعمل setN بنفس القيمة و شوف عدد الـ renders.",
+   "passCheck": [
+    "renders مازادش مع نفس القيمة",
+    "القيمة في الـ DOM ماتغيرتش"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/2",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "State as a Snapshot",
+   "sourceSlug": "react-snapshot",
+   "lang": "react",
+   "explanation": "الـ state بتتقرا كـ snapshot ثابتة جوه الـ render الحالي، مش بتتحدث في نص التنفيذ.\nعشان كده تلات setN(n + 1) في نفس الـ handler بتزود 1 بس.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  const go = () => { setN(n + 1); setN(n + 1); setN(n + 1) }\n  return <p onClick={go}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nconsole.log(el.innerHTML)",
+   "expected": "<p>1</p>",
+   "exercise": "غيّر الـ handler لـ setN(n => n + 1) تلات مرات و قارن.",
+   "passCheck": [
+    "النتيجة بقت 3",
+    "الفرق بين الشكلين واضح"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/3",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Queueing State Updates",
+   "sourceSlug": "react-queue",
+   "lang": "react",
+   "explanation": "لما التحديث بيعتمد على القيمة السابقة بنستخدم الشكل setN(n => n + 1).\nالـ updater بياخد أحدث قيمة، فالتحديثات بتتراكم في نفس الـ handler.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  const go = () => { setN(v => v + 1); setN(v => v + 1); setN(v => v + 1) }\n  return <p onClick={go}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nconsole.log(el.innerHTML)",
+   "expected": "<p>3</p>",
+   "exercise": "خلط بين setN(v => v + 1) و setN(n + 1) في نفس الـ handler و توقّع الناتج.",
+   "passCheck": [
+    "النتيجة اتغيرت",
+    "تعرف تفسر الفرق"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/4",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Updating Objects in State",
+   "sourceSlug": "react-objects",
+   "lang": "react",
+   "explanation": "الـ state بتتعامل كـ read-only، فبنعمل object جديد بـ spread و نغيّر الحقل المطلوب.\nتعديل الـ object الأصلي مباشرة مابيعملش render جديد.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [u, setU] = useState({ name: 'a', age: 1 })\n  const bump = () => setU({ ...u, age: u.age + 1 })\n  return <p onClick={bump}>{u.name}:{u.age}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nconsole.log(el.innerHTML)",
+   "expected": "<p>a:2</p>",
+   "exercise": "ضيف حقل city في نفس التحديث من غير ما تلمس الـ object القديم.",
+   "passCheck": [
+    "city ظهرت",
+    "الـ name ماتغيرش"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/5",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Updating Arrays in State",
+   "sourceSlug": "react-arrays",
+   "lang": "react",
+   "explanation": "بنضيف بـ spread و بنشيل بـ filter من غير ما نعدّل الـ array الأصلية.\nالـ push و splice بيعدلوا الأصل فمابيضمنوش render صح.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [xs, setXs] = useState(['a'])\n  return (\n    <div>\n      <button onClick={() => setXs([...xs, 'b'])}>add</button>\n      <button onClick={() => setXs(xs.filter(x => x !== 'a'))}>del</button>\n      <p>{xs.join('|')}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nconsole.log(el.innerHTML)\nclick('button:nth-of-type(2)')\nconsole.log(el.innerHTML)",
+   "expected": "<div><button>add</button><button>del</button><p>a|b</p></div>\n<div><button>add</button><button>del</button><p>b</p></div>",
+   "exercise": "غيّر الـ filter عشان يشيل b بدل a و اطبع تاني.",
+   "passCheck": [
+    "b اختفت",
+    "a فضل موجود"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Choosing the State Structure",
+   "sourceSlug": "react-structure-state",
+   "lang": "react",
+   "explanation": "بنحتفظ بالـ state الأدنى بس، و الباقي بيتحسب في الـ render.\nتخزين قيمة مشتقة بيعرّضك لتناقض بينها و بين الأصل.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [q, setQ] = useState('')\n  const xs = ['apple', 'banana']\n  const shown = xs.filter(x => x.startsWith(q))\n  return (\n    <div>\n      <button onClick={() => setQ('b')}>b</button>\n      <p>{shown.join('|')}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
+   "expected": "<div><button>b</button><p>apple|banana</p></div>\n<div><button>b</button><p>banana</p></div>",
+   "exercise": "ضيف زرار بيرجّع q لـ \"\" و اطبع بعد كل ضغطة.",
+   "passCheck": [
+    "القايمة رجعت كاملة",
+    "مفيش state زيادة"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/7/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 7,
+   "topic": "Preserving and Resetting State",
+   "sourceSlug": "react-preserving",
+   "lang": "react",
+   "explanation": "الـ state بتفضل مع نفس الـ component في نفس المكان، و بتتصفّر لو الـ key اتغير.\nالـ key بيقول لـ React إن ده component تاني.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useRef, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Box() {\n  const [n, setN] = useState(0)\n  return <i onClick={() => setN(n + 1)}>{n}</i>\n}\nfunction App() {\n  const [k, setK] = useState('a')\n  return (\n    <div><Box key={k} /><b onClick={() => setK('b')}>swap</b></div>\n  )\n}\nact(() => { root.render(<App />) })\nclick('i')\nclick('i')\nconsole.log(el.innerHTML)\nclick('b')\nconsole.log(el.innerHTML)",
+   "expected": "<div><i>2</i><b>swap</b></div>\n<div><i>0</i><b>swap</b></div>",
+   "exercise": "شيل الـ key و اعمل نفس الضغطات و قارن.",
+   "passCheck": [
+    "من غير key الحالة فضلت",
+    "مع key اتصفّرت"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/1",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "TypeScript for JavaScript Programmers",
+   "sourceSlug": "ts-js",
+   "lang": "ts",
+   "explanation": "TypeScript هو JavaScript مع types، و أي ملف JS صالح بيشتغل زي ما هو.\nالـ types بتتفحص وقت الـ compile و بتتشال من الناتج، فالكود اللي بيشتغل هو JS.",
+   "code": "function add(a: number, b: number): number {\n  return a + b\n}\nconsole.log(add(2, 3), typeof add(2, 3))",
+   "expected": "5 number",
+   "exercise": "غيّر الـ return type لـ string و اجمع نصين، و اطبع الناتج. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "الناتج نص متجمّع",
+    "الـ typeof ورّى string"
+   ],
+   "estMinutes": 15,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/5",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Object Types",
+   "sourceSlug": "ts-objects",
+   "lang": "ts",
+   "explanation": "بنوصف شكل الـ object بـ type، و ? معناها property اختيارية.\nلو نسيت property مطلوبة أو كتبت نوع غلط، الـ compile بيفشل قبل التشغيل.",
+   "code": "type User = { id: number; name: string; tag?: string }\nconst u: User = { id: 1, name: 'Mona' }\nconsole.log(u.id, u.name, u.tag === undefined)",
+   "expected": "1 Mona true",
+   "exercise": "ضيف property اختيارية تانية اسمها bio و اطبع هل هي undefined. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "الـ output فيه true للـ bio",
+    "الـ type اتعدّل"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/7",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "keyof Type Operator",
+   "sourceSlug": "ts-keyof",
+   "lang": "ts",
+   "explanation": "keyof T بترجّع union بأسماء مفاتيح النوع T.\nبنستخدمها لما نكتب function بتاخد اسم مفتاح و ترجّع قيمته بأمان.",
+   "code": "type U = { id: number; name: string }\nfunction get(u: U, k: keyof U) {\n  return u[k]\n}\nconst u: U = { id: 1, name: 'Mona' }\nconsole.log(get(u, 'name'), get(u, 'id'))",
+   "expected": "Mona 1",
+   "exercise": "استخدم keyof عشان تعمل function بترجّع عدد المفاتيح من غير ما تكتب أسماءها. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "العدد اتطبع",
+    "مفيش اسم مفتاح مكتوب بالإيد"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/8",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "typeof Type Operator",
+   "sourceSlug": "ts-typeofop",
+   "lang": "ts",
+   "explanation": "typeof على قيمة في سياق النوع بيطلّع نوعها، فتقدر تعيد استخدام شكل object موجود.\nده بيمنع تكرار تعريف نفس الشكل مرتين.",
+   "code": "const cfg = { host: 'localhost', port: 5432 }\ntype Cfg = typeof cfg\nconst c: Cfg = { host: 'db', port: 1 }\nconsole.log(c.host, c.port, Object.keys(c).join(','))",
+   "expected": "db 1 host,port",
+   "exercise": "ضيف حقل user للنوع من غير ما تكتب النوع بالإيد. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "user ظهر في المفاتيح",
+    "الـ type جه من typeof"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Indexed Access Types",
+   "sourceSlug": "ts-indexed",
+   "lang": "ts",
+   "explanation": "T[\"k\"] بتجيب نوع property معينة، و T[number] بتجيب نوع عناصر الـ array.\nبنستخدمها عشان نستخرج أنواع جزئية من نوع كبير.",
+   "code": "type User = { id: number; roles: string[] }\ntype Role = User['roles'][number]\nconst r: Role = 'admin'\nconst id: User['id'] = 7\nconsole.log(r, typeof id)",
+   "expected": "admin number",
+   "exercise": "استخرج نوع أول عنصر من tuple و اطبعه. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "النوع المستخرج صح",
+    "الـ output فيه القيمة"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/10",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Mapped Types",
+   "sourceSlug": "ts-mapped",
+   "lang": "ts",
+   "explanation": "الـ mapped type بيلف على مفاتيح نوع و يعمل نوع جديد بنفس المفاتيح و نوع قيم مختلف.\nده أساس الـ utility types زي Partial و Readonly.",
+   "code": "type Flags = { a: boolean; b: boolean }\ntype Counts = { [K in keyof Flags]: number }\nconst c: Counts = { a: 1, b: 2 }\nconsole.log(Object.keys(c).join(','), c.a + c.b)",
+   "expected": "a,b 3",
+   "exercise": "اعمل mapped type بيحوّل كل قيمة لـ string و اطبع المفاتيح. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "كل القيم بقت strings",
+    "المفاتيح هي هي"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/11",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Conditional Types",
+   "sourceSlug": "ts-conditional",
+   "lang": "ts",
+   "explanation": "T extends U ? A : B بيختار نوع حسب الشرط، و ده بيشتغل وقت الـ compile.\nبنستخدمه لبناء أنواع بتتغير حسب النوع المدخل.",
+   "code": "type IsString<T> = T extends string ? 'yes' : 'no'\nconst a: IsString<string> = 'yes'\nconst b: IsString<number> = 'no'\nconsole.log(a, b)",
+   "expected": "yes no",
+   "exercise": "اعمل type IsArray<T> بترجّع yes لو النوع array. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "الـ type اشتغل على نوعين",
+    "الـ output مطابق"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/12",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Template Literal Types",
+   "sourceSlug": "ts-template",
+   "lang": "ts",
+   "explanation": "الـ template literal type بيبني أنواع نصية من union، زي `btn-${Size}`.\nالنتيجة نوع نصي محدود، فأي قيمة برّاه بتبقى خطأ compile.",
+   "code": "type Size = 'sm' | 'lg'\ntype Cls = `btn-${Size}`\nconst c: Cls = 'btn-sm'\nconsole.log(c, c.toUpperCase())",
+   "expected": "btn-sm BTN-SM",
+   "exercise": "ضيف مقاس md للـ union و جرّب القيمة الجديدة. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "md اشتغلت",
+    "القيمة القديمة لسه شغالة"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/13",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Utility Types",
+   "sourceSlug": "ts-utility",
+   "lang": "ts",
+   "explanation": "TypeScript جاهزة بأنواع جاهزة زي Partial و Pick و Omit و Required.\nبتعدل نوع موجود من غير ما تعيد كتابته.",
+   "code": "type User = { id: number; name: string; age: number }\nconst p: Partial<User> = { name: 'Mona' }\nconst o: Omit<User, 'age'> = { id: 1, name: 'Mona' }\nconst pk: Pick<User, 'id'> = { id: 2 }\nconsole.log(Object.keys(p).join(','), Object.keys(o).join(','), pk.id)",
+   "expected": "name id,name 2",
+   "exercise": "استخدم Required على Partial و اطبع المفاتيح. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "كل المفاتيح بقت مطلوبة",
+    "الـ output فيه المفاتيح"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
   }
  ],
  "questions": [
@@ -8686,6 +9085,951 @@
     "s.jpg l.jpg 2",
     "480 1200 2",
     "480w 1200w 2"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/4/0/0#q1",
+   "lessonKey": "web/4/0/0",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "إيه أول خطوة عشان تعرض component في الصفحة؟",
+   "options": [
+    "تكتبه في HTML مباشرة",
+    "تعمل root بـ createRoot و تنادي render",
+    "تعمل import بس",
+    "تحطه في CSS"
+   ],
+   "correctIndex": 1,
+   "why": "mount لازم root."
+  },
+  {
+   "id": "web/4/0/0#q2",
+   "lessonKey": "web/4/0/0",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "الـ component بترجّع إيه؟",
+   "options": [
+    "string HTML جاهز",
+    "CSS",
+    "JSX",
+    "Promise"
+   ],
+   "correctIndex": 2,
+   "why": "JSX بيتحول لاستدعاءات React."
+  },
+  {
+   "id": "web/4/0/0#q3",
+   "lessonKey": "web/4/0/0",
+   "phaseKey": "web/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<h1>Hello, Masar</h1> BODY",
+    "<h1>Hello, Masar</h1>",
+    "Hello, Masar",
+    "<h1>Hello, Masar</h1> DIV"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/4/0/1#q1",
+   "lessonKey": "web/4/0/1",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "الـ component بيرجّع عنصر واحد ولا أكتر؟",
+   "options": [
+    "عنصرين جذريين دايماً",
+    "عنصر واحد جذري، جواه أي عدد",
+    "مفيش عنصر",
+    "حسب الـ CSS"
+   ],
+   "correctIndex": 1,
+   "why": "الـ fragment بيحل حالة أكتر من عنصر."
+  },
+  {
+   "id": "web/4/0/1#q2",
+   "lessonKey": "web/4/0/1",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "إزاي بتبعث بيانات للـ child؟",
+   "options": [
+    "بـ CSS",
+    "بـ innerHTML",
+    "بـ props",
+    "مش ممكن"
+   ],
+   "correctIndex": 2,
+   "why": "props هي واجهة الـ child."
+  },
+  {
+   "id": "web/4/0/1#q3",
+   "lessonKey": "web/4/0/1",
+   "phaseKey": "web/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<ul><li>a</li></ul>",
+    "<ul>a b</ul>",
+    "<ul><li>a</li><li>b</li></ul>\n",
+    "<ul><li>a</li><li>b</li></ul>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/4/0/9#q1",
+   "lessonKey": "web/4/0/9",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي الـ component يعيد الرسم؟",
+   "options": [
+    "تغيير متغير عادي",
+    "تغيير state",
+    "تغيير ref",
+    "إعادة تحميل الصفحة بس"
+   ],
+   "correctIndex": 1,
+   "why": "state هي اللي بتنبّه React."
+  },
+  {
+   "id": "web/4/0/9#q2",
+   "lessonKey": "web/4/0/9",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "الـ onClick بتاخد؟",
+   "options": [
+    "string",
+    "boolean",
+    "function",
+    "number"
+   ],
+   "correctIndex": 2,
+   "why": "بتاخد handler."
+  },
+  {
+   "id": "web/4/0/9#q3",
+   "lessonKey": "web/4/0/9",
+   "phaseKey": "web/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<button>0</button>",
+    "<button>1</button>",
+    "<button>0</button>\n<button>0</button>",
+    "<button>0</button>\n<button>1</button>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/4/0/16#q1",
+   "lessonKey": "web/4/0/16",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "إيه أول سؤال في Thinking in React؟",
+   "options": [
+    "إيه لون الزرار؟",
+    "إيه الـ state الأدنى اللي محتاجه؟",
+    "أنهي مكتبة نستخدم؟",
+    "كام ملف؟"
+   ],
+   "correctIndex": 1,
+   "why": "بنبدأ من البيانات."
+  },
+  {
+   "id": "web/4/0/16#q2",
+   "lessonKey": "web/4/0/16",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "القيمة اللي بتتحسب من غيرها تبقى؟",
+   "options": [
+    "state إضافية",
+    "ref",
+    "مشتقة مش state",
+    "context"
+   ],
+   "correctIndex": 2,
+   "why": "تجنب تكرار الـ state."
+  },
+  {
+   "id": "web/4/0/16#q3",
+   "lessonKey": "web/4/0/16",
+   "phaseKey": "web/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<table><tbody></tbody></table>",
+    "<table><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table>",
+    "<table><tbody><tr><td>a</td></tr></tbody></table>\n",
+    "<table><tbody><tr><td>a</td></tr></tbody></table>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/4/0/12#q1",
+   "lessonKey": "web/4/0/12",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "تغيير ref.current بيعمل re-render؟",
+   "options": [
+    "أيوه دايماً",
+    "لأ",
+    "لو كان رقم",
+    "لو كان object"
+   ],
+   "correctIndex": 1,
+   "why": "الـ ref مش state."
+  },
+  {
+   "id": "web/4/0/12#q2",
+   "lessonKey": "web/4/0/12",
+   "phaseKey": "web/4",
+   "kind": "concept",
+   "prompt": "الـ ref بيتقرا من؟",
+   "options": [
+    ".value",
+    ".state",
+    ".current",
+    ".get()"
+   ],
+   "correctIndex": 2,
+   "why": "الـ ref object فيه current."
+  },
+  {
+   "id": "web/4/0/12#q3",
+   "lessonKey": "web/4/0/12",
+   "phaseKey": "web/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<button>1</button>",
+    "<button>2</button>",
+    "<button>0</button>\n",
+    "<button>0</button>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/1#q1",
+   "lessonKey": "web/7/0/1",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "جسم الـ component بيتنفذ إمتى؟",
+   "options": [
+    "مرة واحدة بس",
+    "في كل render",
+    "لما الـ props تتغير بس",
+    "وقت الـ build"
+   ],
+   "correctIndex": 1,
+   "why": "كل render بينفذ الجسم."
+  },
+  {
+   "id": "web/7/0/1#q2",
+   "lessonKey": "web/7/0/1",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "الـ commit معناه؟",
+   "options": [
+    "تنفيذ الـ handlers",
+    "تحميل الصفحة",
+    "React بتحط الفرق في الـ DOM",
+    "قراءة الـ state"
+   ],
+   "correctIndex": 2,
+   "why": "ده آخر مرحلة."
+  },
+  {
+   "id": "web/7/0/1#q3",
+   "lessonKey": "web/7/0/1",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>2</p> 2",
+    "<p>1</p> 3",
+    "<p>2</p> 3\n",
+    "<p>2</p> 3"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/2#q1",
+   "lessonKey": "web/7/0/2",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "تلات setN(n + 1) في نفس الـ handler بتزود كام؟",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "2"
+   ],
+   "correctIndex": 1,
+   "why": "n ثابتة جوه الـ render ده."
+  },
+  {
+   "id": "web/7/0/2#q2",
+   "lessonKey": "web/7/0/2",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "الـ state جوه الـ render بتتقرا كـ؟",
+   "options": [
+    "متغير حي",
+    "Promise",
+    "snapshot",
+    "ref"
+   ],
+   "correctIndex": 2,
+   "why": "كل render ليه snapshot."
+  },
+  {
+   "id": "web/7/0/2#q3",
+   "lessonKey": "web/7/0/2",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>3</p>",
+    "<p>0</p>",
+    "<p>1</p>\n",
+    "<p>1</p>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/3#q1",
+   "lessonKey": "web/7/0/3",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "الشكل setN(v => v + 1) بياخد؟",
+   "options": [
+    "قيمة الـ render الحالي",
+    "أحدث قيمة للـ state",
+    "صفر",
+    "undefined"
+   ],
+   "correctIndex": 1,
+   "why": "الـ updater بياخد القيمة المعلّقة."
+  },
+  {
+   "id": "web/7/0/3#q2",
+   "lessonKey": "web/7/0/3",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "ليه التحديثات بتتراكم في نفس الـ handler؟",
+   "options": [
+    "لأن React بتجمعهم عشوائي",
+    "لأن الـ state global",
+    "لأن كل واحد بياخد نتيجة اللي قبله",
+    "لأن الـ DOM بطيء"
+   ],
+   "correctIndex": 2,
+   "why": "الـ queue بتتنفذ بالترتيب."
+  },
+  {
+   "id": "web/7/0/3#q3",
+   "lessonKey": "web/7/0/3",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>1</p>",
+    "<p>0</p>",
+    "<p>3</p>\n",
+    "<p>3</p>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/4#q1",
+   "lessonKey": "web/7/0/4",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إزاي نغيّر حقل في object state؟",
+   "options": [
+    "تعديل مباشر للـ object",
+    "object جديد بـ spread",
+    "delete",
+    "push"
+   ],
+   "correctIndex": 1,
+   "why": "الـ state لازم تتبدل بـ reference جديد."
+  },
+  {
+   "id": "web/7/0/4#q2",
+   "lessonKey": "web/7/0/4",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "التعديل المباشر بيعمل re-render؟",
+   "options": [
+    "أيوه",
+    "أحياناً",
+    "لأ",
+    "لو الحقل رقم"
+   ],
+   "correctIndex": 2,
+   "why": "React بتقارن الـ reference."
+  },
+  {
+   "id": "web/7/0/4#q3",
+   "lessonKey": "web/7/0/4",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>a:1</p>",
+    "<p>a:1</p>\n<p>a:2</p>",
+    "<p>a:2</p>\n",
+    "<p>a:2</p>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/5#q1",
+   "lessonKey": "web/7/0/5",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إزاي تضيف عنصر لـ array state؟",
+   "options": [
+    "push على الأصل",
+    "array جديدة بـ spread",
+    "splice",
+    "length++"
+   ],
+   "correctIndex": 1,
+   "why": "لازم reference جديد."
+  },
+  {
+   "id": "web/7/0/5#q2",
+   "lessonKey": "web/7/0/5",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إزاي تشيل عنصر؟",
+   "options": [
+    "delete",
+    "pop بس",
+    "filter",
+    "splice على الأصل"
+   ],
+   "correctIndex": 2,
+   "why": "filter بيرجّع array جديدة."
+  },
+  {
+   "id": "web/7/0/5#q3",
+   "lessonKey": "web/7/0/5",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<div><button>add</button><button>del</button><p>a</p></div>",
+    "<p>a|b</p>",
+    "<div><p>a|b</p></div>",
+    "<div><button>add</button><button>del</button><p>a|b</p></div>\n<div><button>add</button><button>del</button><p>b</p></div>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/6#q1",
+   "lessonKey": "web/7/0/6",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "القيمة اللي بتتحسب من غيرها تتخزن؟",
+   "options": [
+    "أيوه كـ state",
+    "لأ، تتحسب في الـ render",
+    "في ref",
+    "في CSS"
+   ],
+   "correctIndex": 1,
+   "why": "تجنب التكرار."
+  },
+  {
+   "id": "web/7/0/6#q2",
+   "lessonKey": "web/7/0/6",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "ليه نفضل نحسبها في الـ render؟",
+   "options": [
+    "عشان أسرع دايماً",
+    "عشان أقل كود",
+    "عشان ماتبقاش متناقضة مع الأصل",
+    "عشان الـ CSS"
+   ],
+   "correctIndex": 2,
+   "why": "مصدر حقيقة واحد."
+  },
+  {
+   "id": "web/7/0/6#q3",
+   "lessonKey": "web/7/0/6",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<div><button>b</button><p>apple|banana</p></div>",
+    "<p>banana</p>",
+    "<div><p></p></div>",
+    "<div><button>b</button><p>apple|banana</p></div>\n<div><button>b</button><p>banana</p></div>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/7/0/8#q1",
+   "lessonKey": "web/7/0/8",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "إيه اللي بيصفّر state الـ child؟",
+   "options": [
+    "إعادة الـ render",
+    "تغيير الـ key",
+    "تغيير props",
+    "تغيير الـ CSS"
+   ],
+   "correctIndex": 1,
+   "why": "الـ key هوية."
+  },
+  {
+   "id": "web/7/0/8#q2",
+   "lessonKey": "web/7/0/8",
+   "phaseKey": "web/7",
+   "kind": "concept",
+   "prompt": "الـ state بتفضل إمتى؟",
+   "options": [
+    "دايماً",
+    "لو الـ props اتغيرت",
+    "نفس المكان و نفس الـ key",
+    "لو الأب اتعمل render"
+   ],
+   "correctIndex": 2,
+   "why": "React بتحافظ على الهوية."
+  },
+  {
+   "id": "web/7/0/8#q3",
+   "lessonKey": "web/7/0/8",
+   "phaseKey": "web/7",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<div><i>2</i><b>swap</b></div>",
+    "<div><i>0</i><b>swap</b></div>",
+    "<div><i>2</i></div>",
+    "<div><i>2</i><b>swap</b></div>\n<div><i>0</i><b>swap</b></div>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/1#q1",
+   "lessonKey": "web/3/0/1",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الـ types بتتشال وقت إيه؟",
+   "options": [
+    "وقت التشغيل",
+    "وقت الـ compile قبل التشغيل",
+    "وقت الـ build على السيرفر بس",
+    "مابتتشالش"
+   ],
+   "correctIndex": 1,
+   "why": "الناتج JS عادي."
+  },
+  {
+   "id": "web/3/0/1#q2",
+   "lessonKey": "web/3/0/1",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "ملف JS عادي ينفع يتسمى .ts؟",
+   "options": [
+    "لأ لازم تعديل",
+    "لأ لازم framework",
+    "أيوه و بيشتغل",
+    "بس لو فيه class"
+   ],
+   "correctIndex": 2,
+   "why": "TS هي JS + types."
+  },
+  {
+   "id": "web/3/0/1#q3",
+   "lessonKey": "web/3/0/1",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "5 string",
+    "23 number",
+    "5 number\n",
+    "5 number"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/5#q1",
+   "lessonKey": "web/3/0/5",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "? بعد اسم الـ property معناها؟",
+   "options": [
+    "مطلوبة",
+    "اختيارية",
+    "null",
+    "readonly"
+   ],
+   "correctIndex": 1,
+   "why": "ممكن تتشال."
+  },
+  {
+   "id": "web/3/0/5#q2",
+   "lessonKey": "web/3/0/5",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "لو كتبت نوع غلط في object مطابق للـ type، بيحصل إيه؟",
+   "options": [
+    "خطأ وقت التشغيل",
+    "مفيش حاجة",
+    "خطأ وقت الـ compile",
+    "بيتحول تلقائياً"
+   ],
+   "correctIndex": 2,
+   "why": "TS بتفحص وقت البناء."
+  },
+  {
+   "id": "web/3/0/5#q3",
+   "lessonKey": "web/3/0/5",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1 undefined true",
+    "1 Mona false",
+    "1 Mona true\n",
+    "1 Mona true"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/7#q1",
+   "lessonKey": "web/3/0/7",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "keyof T بترجّع؟",
+   "options": [
+    "قيم المفاتيح",
+    "union بأسماء المفاتيح",
+    "عدد المفاتيح",
+    "النوع نفسه"
+   ],
+   "correctIndex": 1,
+   "why": "ده نوع من أنواع المفاتيح."
+  },
+  {
+   "id": "web/3/0/7#q2",
+   "lessonKey": "web/3/0/7",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "ليه keyof مفيدة في function زي get؟",
+   "options": [
+    "بتسرّع التشغيل",
+    "بتخلي القيمة any",
+    "بتمنع تمرير مفتاح مش موجود",
+    "بتشيل الـ type"
+   ],
+   "correctIndex": 2,
+   "why": "أمان وقت الـ compile."
+  },
+  {
+   "id": "web/3/0/7#q3",
+   "lessonKey": "web/3/0/7",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1 Mona",
+    "name id",
+    "Mona 1\n",
+    "Mona 1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/8#q1",
+   "lessonKey": "web/3/0/8",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "typeof في سياق النوع بيطلّع؟",
+   "options": [
+    "نص اسم النوع",
+    "نوع القيمة",
+    "القيمة نفسها",
+    "undefined"
+   ],
+   "correctIndex": 1,
+   "why": "بيشتغل على القيمة و بيرجّع نوعها."
+  },
+  {
+   "id": "web/3/0/8#q2",
+   "lessonKey": "web/3/0/8",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الفايدة الأساسية؟",
+   "options": [
+    "أسرع تشغيل",
+    "أقل ذاكرة",
+    "تجنب تكرار تعريف نفس الشكل",
+    "أحسن CSS"
+   ],
+   "correctIndex": 2,
+   "why": "مصدر واحد للحقيقة."
+  },
+  {
+   "id": "web/3/0/8#q3",
+   "lessonKey": "web/3/0/8",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "localhost 5432 host,port",
+    "db 1 port",
+    "db 1 host,port\n",
+    "db 1 host,port"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/9#q1",
+   "lessonKey": "web/3/0/9",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "User[\"roles\"][number] بترجّع؟",
+   "options": [
+    "الـ array نفسها",
+    "نوع عناصر الـ array",
+    "عدد العناصر",
+    "string دايماً"
+   ],
+   "correctIndex": 1,
+   "why": "number بياخد نوع العنصر."
+  },
+  {
+   "id": "web/3/0/9#q2",
+   "lessonKey": "web/3/0/9",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الفايدة؟",
+   "options": [
+    "تسريع الكود",
+    "تقليل الحجم",
+    "استخراج نوع جزئي من نوع كبير",
+    "تغيير القيمة"
+   ],
+   "correctIndex": 2,
+   "why": "من غير تكرار."
+  },
+  {
+   "id": "web/3/0/9#q3",
+   "lessonKey": "web/3/0/9",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "admin string",
+    "roles number",
+    "admin number\n",
+    "admin number"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/10#q1",
+   "lessonKey": "web/3/0/10",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "[K in keyof T] بيلف على إيه؟",
+   "options": [
+    "قيم T",
+    "مفاتيح النوع T",
+    "أرقام",
+    "arrays"
+   ],
+   "correctIndex": 1,
+   "why": "لف على المفاتيح."
+  },
+  {
+   "id": "web/3/0/10#q2",
+   "lessonKey": "web/3/0/10",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الـ mapped types هي أساس؟",
+   "options": [
+    "الـ loops",
+    "الـ CSS",
+    "Partial و Readonly و غيرها",
+    "الـ fetch"
+   ],
+   "correctIndex": 2,
+   "why": "utility types مبنية عليها."
+  },
+  {
+   "id": "web/3/0/10#q3",
+   "lessonKey": "web/3/0/10",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "a,b 12",
+    "a 3",
+    "a,b 3\n",
+    "a,b 3"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/11#q1",
+   "lessonKey": "web/3/0/11",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "T extends U ? A : B ده إيه؟",
+   "options": [
+    "union",
+    "conditional type",
+    "interface",
+    "enum"
+   ],
+   "correctIndex": 1,
+   "why": "بيختار نوع حسب شرط."
+  },
+  {
+   "id": "web/3/0/11#q2",
+   "lessonKey": "web/3/0/11",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الشرط بيتحسب إمتى؟",
+   "options": [
+    "وقت التشغيل",
+    "كل render",
+    "وقت الـ compile",
+    "مابيتحسبش"
+   ],
+   "correctIndex": 2,
+   "why": "ده نوع مش كود."
+  },
+  {
+   "id": "web/3/0/11#q3",
+   "lessonKey": "web/3/0/11",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "no yes",
+    "yes yes",
+    "yes no\n",
+    "yes no"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/12#q1",
+   "lessonKey": "web/3/0/12",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "`btn-${Size}` بتعمل إيه؟",
+   "options": [
+    "بتعمل string عادي",
+    "بتبني أنواع نصية من union",
+    "بتعمل array",
+    "بتنادي function"
+   ],
+   "correctIndex": 1,
+   "why": "ده نوع نصي مركّب."
+  },
+  {
+   "id": "web/3/0/12#q2",
+   "lessonKey": "web/3/0/12",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "القيمة اللي برّه الـ union بيحصلها إيه؟",
+   "options": [
+    "تتحول لأقرب قيمة",
+    "تتحول any",
+    "خطأ وقت الـ compile",
+    "مفيش حاجة"
+   ],
+   "correctIndex": 2,
+   "why": "الأنواع محدودة."
+  },
+  {
+   "id": "web/3/0/12#q3",
+   "lessonKey": "web/3/0/12",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "btn-sm btn-sm",
+    "btn lg",
+    "btn-sm BTN-SM\n",
+    "btn-sm BTN-SM"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/13#q1",
+   "lessonKey": "web/3/0/13",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "Partial<T> بتخلي كل الحقول؟",
+   "options": [
+    "مطلوبة",
+    "اختيارية",
+    "readonly",
+    "number"
+   ],
+   "correctIndex": 1,
+   "why": "بتضيف ?."
+  },
+  {
+   "id": "web/3/0/13#q2",
+   "lessonKey": "web/3/0/13",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "Omit<T, \"age\"> بتعمل إيه؟",
+   "options": [
+    "تحول age لـ number",
+    "تضيف age",
+    "تشيل حقل من النوع",
+    "تجعل age مطلوب"
+   ],
+   "correctIndex": 2,
+   "why": "بتشيل مفتاح."
+  },
+  {
+   "id": "web/3/0/13#q3",
+   "lessonKey": "web/3/0/13",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "name,age id,name,age 2",
+    "name id 1",
+    "name id,name 2\n",
+    "name id,name 2"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

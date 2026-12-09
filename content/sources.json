@@ -2211,7 +2211,7 @@
  },
  {
   "slug": "laravel-artisan",
-  "name": "Laravel Laravel 13.x: Artisan Console",
+  "name": "Laravel 13.x: Artisan Console",
   "url": "https://laravel.com/docs/13.x/artisan",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2221,7 +2221,7 @@
  },
  {
   "slug": "laravel-authentication",
-  "name": "Laravel Laravel 13.x: Authentication",
+  "name": "Laravel 13.x: Authentication",
   "url": "https://laravel.com/docs/13.x/authentication",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2231,7 +2231,7 @@
  },
  {
   "slug": "laravel-authorization",
-  "name": "Laravel Laravel 13.x: Authorization",
+  "name": "Laravel 13.x: Authorization",
   "url": "https://laravel.com/docs/13.x/authorization",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2241,7 +2241,7 @@
  },
  {
   "slug": "laravel-cache",
-  "name": "Laravel Laravel 13.x: Cache",
+  "name": "Laravel 13.x: Cache",
   "url": "https://laravel.com/docs/13.x/cache",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2251,7 +2251,7 @@
  },
  {
   "slug": "laravel-configuration",
-  "name": "Laravel Laravel 13.x: Configuration",
+  "name": "Laravel 13.x: Configuration",
   "url": "https://laravel.com/docs/13.x/configuration",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2261,7 +2261,7 @@
  },
  {
   "slug": "laravel-container",
-  "name": "Laravel Laravel 13.x: Service Container",
+  "name": "Laravel 13.x: Service Container",
   "url": "https://laravel.com/docs/13.x/container",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2271,7 +2271,7 @@
  },
  {
   "slug": "laravel-controllers",
-  "name": "Laravel Laravel 13.x: Controllers",
+  "name": "Laravel 13.x: Controllers",
   "url": "https://laravel.com/docs/13.x/controllers",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2281,7 +2281,7 @@
  },
  {
   "slug": "laravel-database",
-  "name": "Laravel Laravel 13.x: Database: Getting Started",
+  "name": "Laravel 13.x: Database: Getting Started",
   "url": "https://laravel.com/docs/13.x/database",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2291,7 +2291,7 @@
  },
  {
   "slug": "laravel-deployment",
-  "name": "Laravel Laravel 13.x: Deployment",
+  "name": "Laravel 13.x: Deployment",
   "url": "https://laravel.com/docs/13.x/deployment",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2301,7 +2301,7 @@
  },
  {
   "slug": "laravel-eloquent",
-  "name": "Laravel Laravel 13.x: Eloquent: Getting Started",
+  "name": "Laravel 13.x: Eloquent: Getting Started",
   "url": "https://laravel.com/docs/13.x/eloquent",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2311,7 +2311,7 @@
  },
  {
   "slug": "laravel-eloquent-relationships",
-  "name": "Laravel Laravel 13.x: Eloquent: Relationships",
+  "name": "Laravel 13.x: Eloquent: Relationships",
   "url": "https://laravel.com/docs/13.x/eloquent-relationships",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2321,7 +2321,7 @@
  },
  {
   "slug": "laravel-eloquent-resources",
-  "name": "Laravel Laravel 13.x: Eloquent: API Resources",
+  "name": "Laravel 13.x: Eloquent: API Resources",
   "url": "https://laravel.com/docs/13.x/eloquent-resources",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2331,7 +2331,7 @@
  },
  {
   "slug": "laravel-errors",
-  "name": "Laravel Laravel 13.x: Error Handling",
+  "name": "Laravel 13.x: Error Handling",
   "url": "https://laravel.com/docs/13.x/errors",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2341,7 +2341,7 @@
  },
  {
   "slug": "laravel-events",
-  "name": "Laravel Laravel 13.x: Events",
+  "name": "Laravel 13.x: Events",
   "url": "https://laravel.com/docs/13.x/events",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2351,7 +2351,7 @@
  },
  {
   "slug": "laravel-filesystem",
-  "name": "Laravel Laravel 13.x: File Storage",
+  "name": "Laravel 13.x: File Storage",
   "url": "https://laravel.com/docs/13.x/filesystem",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2361,7 +2361,7 @@
  },
  {
   "slug": "laravel-lifecycle",
-  "name": "Laravel Laravel 13.x: Request Lifecycle",
+  "name": "Laravel 13.x: Request Lifecycle",
   "url": "https://laravel.com/docs/13.x/lifecycle",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2371,7 +2371,7 @@
  },
  {
   "slug": "laravel-logging",
-  "name": "Laravel Laravel 13.x: Logging",
+  "name": "Laravel 13.x: Logging",
   "url": "https://laravel.com/docs/13.x/logging",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2381,7 +2381,7 @@
  },
  {
   "slug": "laravel-mail",
-  "name": "Laravel Laravel 13.x: Mail",
+  "name": "Laravel 13.x: Mail",
   "url": "https://laravel.com/docs/13.x/mail",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2391,7 +2391,7 @@
  },
  {
   "slug": "laravel-middleware",
-  "name": "Laravel Laravel 13.x: Middleware",
+  "name": "Laravel 13.x: Middleware",
   "url": "https://laravel.com/docs/13.x/middleware",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2401,7 +2401,7 @@
  },
  {
   "slug": "laravel-notifications",
-  "name": "Laravel Laravel 13.x: Notifications",
+  "name": "Laravel 13.x: Notifications",
   "url": "https://laravel.com/docs/13.x/notifications",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2411,7 +2411,7 @@
  },
  {
   "slug": "laravel-providers",
-  "name": "Laravel Laravel 13.x: Service Providers",
+  "name": "Laravel 13.x: Service Providers",
   "url": "https://laravel.com/docs/13.x/providers",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2421,7 +2421,7 @@
  },
  {
   "slug": "laravel-queries",
-  "name": "Laravel Laravel 13.x: Database: Query Builder",
+  "name": "Laravel 13.x: Database: Query Builder",
   "url": "https://laravel.com/docs/13.x/queries",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2431,7 +2431,7 @@
  },
  {
   "slug": "laravel-queues",
-  "name": "Laravel Laravel 13.x: Queues",
+  "name": "Laravel 13.x: Queues",
   "url": "https://laravel.com/docs/13.x/queues",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2441,7 +2441,7 @@
  },
  {
   "slug": "laravel-rate-limiting",
-  "name": "Laravel Laravel 13.x: Rate Limiting",
+  "name": "Laravel 13.x: Rate Limiting",
   "url": "https://laravel.com/docs/13.x/rate-limiting",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2451,17 +2451,17 @@
  },
  {
   "slug": "laravel-redis",
-  "name": "Laravel Laravel 13.x: Redis",
+  "name": "Laravel 13.x: Redis",
   "url": "https://laravel.com/docs/13.x/redis",
   "version": "Laravel 13.x",
   "kind": "official-docs",
   "pageTitle": "Redis",
   "httpStatus": 200,
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-06"
  },
  {
   "slug": "laravel-routing",
-  "name": "Laravel Laravel 13.x: Routing",
+  "name": "Laravel 13.x: Routing",
   "url": "https://laravel.com/docs/13.x/routing",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2471,7 +2471,7 @@
  },
  {
   "slug": "laravel-scheduling",
-  "name": "Laravel Laravel 13.x: Task Scheduling",
+  "name": "Laravel 13.x: Task Scheduling",
   "url": "https://laravel.com/docs/13.x/scheduling",
   "version": "Laravel 13.x",
   "kind": "official-docs",
@@ -2481,7 +2481,7 @@
  },
  {
   "slug": "laravel-testing",
-  "name": "Laravel Laravel 13.x: Testing: Getting Started",
+  "name": "Laravel 13.x: Testing: Getting Started",
   "url": "https://laravel.com/docs/13.x/testing",
   "version": "Laravel 13.x",
   "kind": "official-docs",
