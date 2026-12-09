@@ -19119,6 +19119,85 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "mobile/11/0/0",
+  "trackSlug": "mobile",
+  "phaseOrder": 11,
+  "topic": "Push Notification Architecture",
+  "sourceSlug": "expo-push-overview",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Expo بيغطي التعقيد",
+    "body": "الصفحة بتشرح إن خدمة إشعارات Expo بتشيل جزء كبير من التعقيد اللي في الكلام مع Firebase Cloud Messaging على Android و Apple Push Notification Service على iOS.",
+    "quotes": [
+     "Expo simplifies implementing push notifications by handling much of the complexity involved in communicating with Firebase Cloud Messaging (FCM) or Apple Push Notification Service (APNs)."
+    ]
+   },
+   {
+    "heading": "منصة واحدة للاتنين",
+    "body": "النتيجة إنك تتعامل مع إشعارات Android و iOS بنفس الطريقة، و توفّر وقت في الفرونت و الباك.",
+    "quotes": [
+     "This allows you to treat Android and iOS notifications in the same way and save time both on the front-end and back-end."
+    ]
+   },
+   {
+    "heading": "الإرسال من السيرفر",
+    "body": "الصفحة بتحيل على قسم يشرح استدعاء Expo Push Service API عشان تبعت إشعارات من السيرفر بتاعك.",
+    "quotes": [
+     "See how to call Expo Push Service API to send push notifications from your server."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Expo push notifications Overview و اكتب اسمي الخدمتين اللي Expo بيتعامل معاهم، و اذكر مكسب واحد من الطبقة دي.",
+  "passCheck": [
+   "FCM و APNs مكتوبين",
+   "مكسب واحد (توحيد المنصتين أو توفير وقت) مذكور"
+  ]
+ },
+ {
+  "key": "mobile/11/0/1",
+  "trackSlug": "mobile",
+  "phaseOrder": 11,
+  "topic": "Getting a Push Token",
+  "sourceSlug": "expo-push-setup",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المتطلبات قبل أي إشعار",
+    "body": "الصفحة بتحدد اللي لازم تعمله: تثبّت المكتبات، و تكتب دوال التعامل مع الإشعارات، و تجهز credentials للـ Android و iOS.",
+    "quotes": [
+     "To utilize Expo push notification service, you must configure your app by installing a set of libraries, implement functions to handle notifications, and set up credentials for Android and iOS."
+    ]
+   },
+   {
+    "heading": "إذن المستخدم",
+    "body": "من غير إذن المستخدم مفيش إشعارات، و الصفحة بتحط الإذن في أول قائمة المتطلبات على العميل.",
+    "quotes": [
+     "The user's permission to send them push notifications."
+    ]
+   },
+   {
+    "heading": "مش مربوط بخدمة واحدة",
+    "body": "لو محتاج تحكم أدق، الصفحة بتقول إنك تقدر تكلم FCM و APNs على طول، و إن expo-notifications مش بيفرض عليك خدمة معينة.",
+    "quotes": [
+     "If you need finer-grained control over your notifications, communicating directly with FCM and APNs may be necessary.",
+     "Expo does not lock you into using Expo Services, and the expo-notifications API is push-service agnostic."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة push notifications setup و اكتب إيه اللي لازم تجهزه قبل أول إشعار، و بعدين اذكر إمتى تكلم FCM و APNs على طول.",
+  "passCheck": [
+   "الثلاث متطلبات (مكتبات، دوال، credentials) مذكورة",
+   "حالة التحكم الأدق مذكورة"
+  ]
+ },
+ {
   "key": "mobile/11/0/10",
   "topic": "Delivery Failures & Retries",
   "sourceSlug": "expo-push-overview",

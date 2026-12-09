@@ -545,12 +545,19 @@ if (readingLessons.length) {
   if (!registry.size) {
     fail('reading', readingLessons.length + ' reading lesson(s) but no source registry: pass --sources content/sources.json')
   } else {
+    // Numeric character references are decoded first, before the named ones: a page that shows the
+    // literal text "&amp;#x27;" must not turn into an apostrophe, while a page that encodes an
+    // apostrophe as &#x27; (hex) or &#39; (decimal) has to read as the apostrophe a person sees.
+    // Before this, only &#39; was decoded, so a quote containing an apostrophe failed on any page
+    // that used the hex form, which is most of the docs sites that escape quotes at all.
     const plain = html => html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
+      .replace(/&#x([0-9a-fA-F]+);/g, (m, h) => String.fromCodePoint(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(parseInt(d, 10)))
       .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+      .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
       .replace(/\s+/g, ' ').trim()
     for (const l of readingLessons) {
       const src = registry.get(l.sourceSlug)

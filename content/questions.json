@@ -41355,6 +41355,96 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "mobile/11/0/0#q1",
+  "lessonKey": "mobile/11/0/0",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "Expo بيشيل تعقيد الكلام مع أنهي خدمتين؟",
+  "options": [
+   "FCM و APNs",
+   "SMS gateway",
+   "SMTP",
+   "WebSocket"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتسميهم صريح."
+ },
+ {
+  "id": "mobile/11/0/0#q2",
+  "lessonKey": "mobile/11/0/0",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "الطبقة دي بتديك إيه؟",
+  "options": [
+   "تتعامل مع Android و iOS بنفس الطريقة",
+   "تلغي الحاجة للسيرفر",
+   "تلغي إذن المستخدم",
+   "تشتغل في الإنتاج بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول treat them in the same way."
+ },
+ {
+  "id": "mobile/11/0/0#q3",
+  "lessonKey": "mobile/11/0/0",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "الإرسال بيتم من فين؟",
+  "options": [
+   "من السيرفر عبر Expo Push Service API",
+   "من التطبيق بس",
+   "من المتصفح",
+   "من لوحة Apple"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحيل على الإرسال من السيرفر."
+ },
+ {
+  "id": "mobile/11/0/1#q1",
+  "lessonKey": "mobile/11/0/1",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "قبل ما تبعت إشعارات، إيه اللي لازم تجهزه؟",
+  "options": [
+   "مكتبات و دوال و credentials",
+   "صورة و وصف",
+   "قاعدة بيانات",
+   "اختبارات E2E"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الثلاثة."
+ },
+ {
+  "id": "mobile/11/0/1#q2",
+  "lessonKey": "mobile/11/0/1",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "لو محتاج تحكم أدق في الإشعارات، تعمل إيه؟",
+  "options": [
+   "تكلم FCM و APNs على طول",
+   "تستخدم Expo Services بس",
+   "تلغي الإشعارات",
+   "تستخدم SMS"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الحالة دي."
+ },
+ {
+  "id": "mobile/11/0/1#q3",
+  "lessonKey": "mobile/11/0/1",
+  "phaseKey": "mobile/11",
+  "kind": "concept",
+  "prompt": "expo-notifications مربوط بخدمة إشعارات معينة؟",
+  "options": [
+   "لأ، هو push-service agnostic",
+   "أيوه، Expo بس",
+   "أيوه، FCM بس",
+   "أيوه، APNs بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول مش بيفرض عليك خدمة."
+ },
+ {
   "lessonKey": "mobile/11/0/10",
   "kind": "concept",
   "prompt": "إيه التصرف الصح مع DeviceNotRegistered؟",
