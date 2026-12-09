@@ -167,7 +167,8 @@ model Resource {
 model Source {
   slug       String   @id
   name       String
-  url        String
+  url        String   // the url the lesson was verified against (Apple's .md alternate where one exists)
+  humanUrl   String   @default("") // the page a person should read; empty when it is the same as url
   version    String   @default("")
   kind       String   // official-docs | official-standard
   pageTitle  String

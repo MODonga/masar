@@ -20,7 +20,7 @@ async function main() {
     id: q.id, lessonKey: q.lessonKey, phaseKey: q.phaseKey, kind: q.kind ?? 'concept', prompt: q.prompt,
     options: JSON.stringify(q.options), correctIndex: q.correctIndex, why: q.why })) })
   const sources = read('sources.json')
-  await db.source.createMany({ data: sources.map((s: any) => ({
+  await db.source.createMany({ data: sources.map((s: any) => ({ humanUrl: s.humanUrl ?? '',
     slug: s.slug, name: s.name, url: s.url, version: s.version ?? '', kind: s.kind,
     pageTitle: s.pageTitle ?? '', httpStatus: s.httpStatus ?? 200, checkedAt: new Date(s.checkedAt) })) })
   await db.track.create({ data: {

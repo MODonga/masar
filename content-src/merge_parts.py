@@ -114,6 +114,15 @@ for _l in acc['lessons']:
         if _url:
             _reading_url[_l['sourceSlug']] = _url
 sources = uniq_sources(acc['sources'], _reading_url)
+# A source whose verified url is a machine-readable alternate of a page (Apple publishes each HIG page
+# as <page>.md next to the page itself) keeps the alternate as the url a reading lesson is checked
+# against, and carries the page a person should read as humanUrl. The app links to humanUrl when it is
+# set, so a citation click lands on the page, not on a .md file.
+for _s in sources:
+    if _s.get('url', '').endswith('.md'):
+        _s['humanUrl'] = _s['url'][:-3]
+    else:
+        _s.setdefault('humanUrl', '')
 lessons = uniq(acc['lessons'], 'key', 'lessons')
 questions = uniq(acc['questions'], 'id', 'questions')
 lessons.sort(key=lambda x: x['key'])
