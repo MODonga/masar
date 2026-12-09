@@ -41,10 +41,10 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const noLesson = groups.reduce((n, g, gi) => n + g.items.filter((_, ii) => !lessons.has(`${gi}:${ii}`)).length, 0)
   // A draft lesson is written and ran on the author's machine, but the platform has not re-executed it.
   // Say how many of those this phase has, in the same plain voice as the missing-lesson count.
-  const draftLessons = [...lessons.values()].filter((l: any) => l.status !== 'published').length
+  const draftLessons = [...lessons.values()].filter(l => l.status !== 'published').length
   // The rail card must tell the same story as the body: a phase full of topics with draft lessons is
   // not an empty phase, and "0 من 13" on its own reads as if nothing existed.
-  const verifiedLessons = [...lessons.values()].filter((l: any) => l.status === 'published').length
+  const verifiedLessons = [...lessons.values()].filter(l => l.status === 'published').length
   return (<div className="lesson-layout"><div className="lesson-main">
     <p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>

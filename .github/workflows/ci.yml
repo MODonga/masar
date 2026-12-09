@@ -103,6 +103,11 @@ jobs:
       - name: Python packages the lessons import
         if: matrix.lang == 'python'
         run: python3 -m pip install --quiet pandas
+      # The browser leg launches a real Chromium. The runner has no browser until Playwright installs
+      # one, so without this step the leg fails at launch instead of on a lesson mismatch.
+      - name: Chromium for the browser leg
+        if: matrix.lang == 'browser'
+        run: npx playwright install --with-deps chromium
       - name: Re-run every lesson in this language and compare with the recorded output
         run: node handoff/verify_part.mjs content/lessons.json --run-only --lang ${{ matrix.lang }}
   report:
