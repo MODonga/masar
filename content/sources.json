@@ -607,7 +607,7 @@
   "kind": "official-docs",
   "pageTitle": "Develop with Redis",
   "httpStatus": 200,
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-06"
  },
  {
   "slug": "d-rfc1034",
@@ -4580,6 +4580,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "nn-critique-derailed",
+  "name": "Industry practice source (not an official standard): Derailed Design Critiques: Tactics for Getting Back on Track - NN/G",
+  "url": "https://www.nngroup.com/articles/derailed-design-critiques/",
+  "version": "live page",
+  "kind": "industry-practice",
+  "pageTitle": "Derailed Design Critiques: Tactics for Getting Back on Track - NN/G",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "nn-heuristics",
   "name": "Industry practice source (not an official standard): 10 Usability Heuristics for User Interface Design - NN/G",
   "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
@@ -4600,6 +4610,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "nn-iterative-case",
+  "name": "Industry practice source (not an official standard): Case Study: Iterative Design and Prototype Testing of the NN/g Homepage - NN/G",
+  "url": "https://www.nngroup.com/articles/case-study-iterative-design-prototyping/",
+  "version": "live page",
+  "kind": "industry-practice",
+  "pageTitle": "Case Study: Iterative Design and Prototype Testing of the NN/g Homepage - NN/G",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "nn-lowfi",
   "name": "Industry practice source (not an official standard): UX Prototypes: Low Fidelity vs. High Fidelity - NN/G",
   "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
@@ -4618,6 +4638,36 @@
   "pageTitle": "Personas Make Users Memorable - NN/G",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
+ },
+ {
+  "slug": "nn-portfolio",
+  "name": "Industry practice source (not an official standard): 5 Steps to Creating a UX-Design Portfolio - NN/G",
+  "url": "https://www.nngroup.com/articles/ux-design-portfolios/",
+  "version": "live page",
+  "kind": "industry-practice",
+  "pageTitle": "5 Steps to Creating a UX-Design Portfolio - NN/G",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "nn-specs",
+  "name": "Industry practice source (not an official standard): Use Good Prototype Specifications to Empower Team Collaboration - NN/G",
+  "url": "https://www.nngroup.com/articles/prototype-specifications/",
+  "version": "live page",
+  "kind": "industry-practice",
+  "pageTitle": "Use Good Prototype Specifications to Empower Team Collaboration - NN/G",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "nn-stories",
+  "name": "Industry practice source (not an official standard): UX Stories Communicate Designs - NN/G",
+  "url": "https://www.nngroup.com/articles/ux-stories/",
+  "version": "live page",
+  "kind": "industry-practice",
+  "pageTitle": "UX Stories Communicate Designs - NN/G",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "nn-usabtest",
@@ -4917,7 +4967,7 @@
   "kind": "official-docs",
   "pageTitle": "ORM API — Odoo 18.0 documentation",
   "httpStatus": 200,
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-06"
  },
  {
   "slug": "od-owl",
@@ -5117,7 +5167,7 @@
   "kind": "official-docs",
   "pageTitle": "Key eviction",
   "httpStatus": 200,
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-06"
  },
  {
   "slug": "p-explain",
@@ -7918,6 +7968,16 @@
   "pageTitle": "Refactoring",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
+ },
+ {
+  "slug": "t-fowler-selftest",
+  "name": "Martin Fowler: Self Testing Code (industry-practice source, not an official standard)",
+  "url": "https://martinfowler.com/bliki/SelfTestingCode.html",
+  "version": "Fowler bliki",
+  "kind": "industry-practice",
+  "pageTitle": "Self Testing Code",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "t-fowler-tdd",

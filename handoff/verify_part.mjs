@@ -156,8 +156,13 @@ if (sqlLessons.length) {
 
 // ---------- run JavaScript examples (node) ----------
 const jsLessons = lessons.filter(l => l.lang === 'js' && l.status === 'published')
+// The temp file lives inside the project's node_modules so a bare import in a lesson (jsdom, for
+// example) resolves exactly as it does for the ts leg; ESM ignores NODE_PATH and walks up from the
+// file instead.
+const jsWorkBase = path.join(process.cwd(), 'node_modules', '.verify')
+fs.mkdirSync(jsWorkBase, { recursive: true })
 for (const l of jsLessons) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'masar-js-'))
+  const dir = fs.mkdtempSync(path.join(jsWorkBase, 'js-'))
   const f = path.join(dir, 'main.mjs')
   fs.writeFileSync(f, l.code)
   let out = ''

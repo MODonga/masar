@@ -1631,6 +1631,16 @@
    "checkedAt": "2026-12-06"
   },
   {
+   "slug": "nn-critique-derailed",
+   "name": "Industry practice source (not an official standard): Derailed Design Critiques: Tactics for Getting Back on Track - NN/G",
+   "url": "https://www.nngroup.com/articles/derailed-design-critiques/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Derailed Design Critiques: Tactics for Getting Back on Track - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
    "slug": "nn-heuristics",
    "name": "Industry practice source (not an official standard): 10 Usability Heuristics for User Interface Design - NN/G",
    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
@@ -1651,6 +1661,16 @@
    "checkedAt": "2026-12-06"
   },
   {
+   "slug": "nn-iterative-case",
+   "name": "Industry practice source (not an official standard): Case Study: Iterative Design and Prototype Testing of the NN/g Homepage - NN/G",
+   "url": "https://www.nngroup.com/articles/case-study-iterative-design-prototyping/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Case Study: Iterative Design and Prototype Testing of the NN/g Homepage - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
    "slug": "nn-lowfi",
    "name": "Industry practice source (not an official standard): UX Prototypes: Low Fidelity vs. High Fidelity - NN/G",
    "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
@@ -1669,6 +1689,36 @@
    "pageTitle": "Personas Make Users Memorable - NN/G",
    "httpStatus": 200,
    "checkedAt": "2026-12-06"
+  },
+  {
+   "slug": "nn-portfolio",
+   "name": "Industry practice source (not an official standard): 5 Steps to Creating a UX-Design Portfolio - NN/G",
+   "url": "https://www.nngroup.com/articles/ux-design-portfolios/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "5 Steps to Creating a UX-Design Portfolio - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-specs",
+   "name": "Industry practice source (not an official standard): Use Good Prototype Specifications to Empower Team Collaboration - NN/G",
+   "url": "https://www.nngroup.com/articles/prototype-specifications/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "Use Good Prototype Specifications to Empower Team Collaboration - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "nn-stories",
+   "name": "Industry practice source (not an official standard): UX Stories Communicate Designs - NN/G",
+   "url": "https://www.nngroup.com/articles/ux-stories/",
+   "version": "live page",
+   "kind": "industry-practice",
+   "pageTitle": "UX Stories Communicate Designs - NN/G",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-09"
   },
   {
    "slug": "nn-usabtest",
@@ -4035,8 +4085,8 @@
        "source": "nn-lowfi"
       },
       {
-       "name": "Wireframe Annotations",
-       "source": null
+       "name": "Wireframe Annotations (industry practice source)",
+       "source": "nn-specs"
       }
      ]
     }
@@ -4160,12 +4210,12 @@
        "source": "nn-critique"
       },
       {
-       "name": "Giving Actionable Feedback",
-       "source": null
+       "name": "Giving Actionable Feedback (industry practice source)",
+       "source": "nn-critique-derailed"
       },
       {
-       "name": "Iterating on Feedback",
-       "source": null
+       "name": "Iterating on Feedback (industry practice source)",
+       "source": "nn-iterative-case"
       },
       {
        "name": "Comments in Figma for Review",
@@ -4187,16 +4237,16 @@
      "title": "Portfolio of Interface Work",
      "items": [
       {
-       "name": "Case Study Structure",
-       "source": null
+       "name": "Case Study Structure (industry practice source)",
+       "source": "nn-portfolio"
       },
       {
-       "name": "Selecting Interface Work",
-       "source": null
+       "name": "Selecting Interface Work (industry practice source)",
+       "source": "nn-portfolio"
       },
       {
-       "name": "Presenting Design Decisions",
-       "source": null
+       "name": "Presenting Design Decisions (industry practice source)",
+       "source": "nn-stories"
       },
       {
        "name": "Exporting Designs for Presentation",
@@ -6392,6 +6442,215 @@
    "estMinutes": 20,
    "status": "published",
    "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/5",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Contrast Minimum",
+   "sourceSlug": "wai-contrast",
+   "lang": "js",
+   "explanation": "نسبة التباين بين لون النص و الخلفية بتتحسب من الـ luminance، و WCAG AA بيطلب 4.5:1 للنص العادي.\nالمثال بيحسب النسبة و يقارنها بالحد و بيطبع القرار.",
+   "code": "const lum = h => {\n  const c = [1, 3, 5]\n    .map(i => parseInt(h.slice(i, i + 2), 16) / 255)\n    .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))\n  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]\n}\nconst check = (a, b) => {\n  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)\n  const r = (x + 0.05) / (y + 0.05)\n  return [r.toFixed(2), r >= 4.5 ? 'pass' : 'fail'].join(' ')\n}\nconsole.log(check('#000000', '#ffffff'))\nconsole.log(check('#999999', '#ffffff'))",
+   "expected": "21.00 pass\n2.85 fail\n",
+   "exercise": "جرّب رمادي أفتح و لاقي أول قيمة تعدّي 4.5 على الأبيض.",
+   "passCheck": [
+    "لقيت قيمة بـ pass",
+    "القيمة اللي فشلت لسه fail"
+   ],
+   "estMinutes": 25,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Images Tutorial",
+   "sourceSlug": "wai-images",
+   "lang": "ts",
+   "explanation": "الصورة اللي بتنقل معنى لازم alt بيوصفها، و اللي تزيينية بتاخد alt فاضية.\nلو الصورة جوه figure الـ figcaption بيوصفها في السياق.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<figure><img src=\"a.png\" alt=\"Sales chart\">'\n  + '<figcaption>Sales 2026</figcaption></figure>'\n  + '<img src=\"b.png\" alt=\"\">')\nconst d = dom.window.document\nconst imgs = [...d.images]\nconsole.log(imgs[0].closest('figure') !== null, imgs[0].alt)\nconsole.log(imgs[1].alt === '', d.querySelector('figcaption')!.textContent)",
+   "expected": "true Sales chart\ntrue Sales 2026\n",
+   "exercise": "ضيف صورة تالتة تزيينية جوه الـ figure و اتأكد إنها alt فاضية.",
+   "passCheck": [
+    "الصورة التالتة alt فاضية",
+    "الـ figcaption زي ما هو"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/10/0/6",
+   "trackSlug": "web",
+   "phaseOrder": 10,
+   "topic": "Lazy Loading",
+   "sourceSlug": "mdn-lazy",
+   "lang": "ts",
+   "explanation": "تحميل الصور المتأخر بيتفعّل بـ loading=\"lazy\"، و المتصفح بيحمّل الصورة لما تقرب من الشاشة.\nالمثال بيقرا الـ attributes و بيفحص هل IntersectionObserver موجود في البيئة.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<img src=\"a.png\" alt=\"x\" loading=\"lazy\"'\n  + ' decoding=\"async\">')\nconst d = dom.window.document\nconst img = d.querySelector('img')!\nconsole.log(img.getAttribute('loading'), img.decoding)\nconsole.log(typeof (dom.window as any).IntersectionObserver)",
+   "expected": "lazy undefined\nundefined\n",
+   "exercise": "شيل loading و شوف القيمة اللي بترجع.",
+   "passCheck": [
+    "القيمة بقت null",
+    "الباقي زي ما هو"
+   ],
+   "estMinutes": 20,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "ARIA Authoring Practices Guide",
+   "sourceSlug": "wai-apg",
+   "lang": "react",
+   "explanation": "الـ APG بيوصف أنماط جاهزة للـ components، زي disclosure: زرار بـ aria-expanded و منطقة بتظهر و تختفي.\nالـ aria-expanded هو اللي بيقول للقارئ إن المحتوى مفتوح ولا مقفول.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction Disclosure() {\n  const [open, setOpen] = useState(false)\n  return (\n    <div>\n      <button aria-expanded={open} onClick={() => setOpen(!open)}>Info</button>\n      {open && <div id=\"panel\">Details</div>}\n    </div>\n  )\n}\nact(() => { root.render(<Disclosure />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
+   "expected": "<div><button aria-expanded=\"false\">Info</button></div>\n<div><button aria-expanded=\"true\">Info</button><div id=\"panel\">Details</div></div>\n",
+   "exercise": "ضيف aria-controls يشاور على id الـ panel و اطبعه.",
+   "passCheck": [
+    "aria-controls ظهر على الزرار",
+    "الـ panel لسه بتفتح"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "WCAG 2.2 Overview",
+   "sourceSlug": "wcag22",
+   "lang": "ts",
+   "explanation": "الـ WCAG 2.2 مجموعة معايير مرقمة، كل واحدة ليها رقم زي 1.1.1 للنص البديل و 4.1.2 للاسم و الدور.\nالمثال بيفحص HTML و بيطلّع أرقام المعايير اللي اتكسرت.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<img src=\"a.png\"><input id=\"n\"><button></button>')\nconst d = dom.window.document\nconst issues: string[] = []\nconst img = d.querySelector('img')!\nif (!img.hasAttribute('alt')) issues.push('1.1.1 alt')\nconst inp = d.querySelector('input')!\nif (!inp.labels || inp.labels.length === 0) issues.push('4.1.2 label')\nconsole.log(issues.join(', '))",
+   "expected": "1.1.1 alt, 4.1.2 label\n",
+   "exercise": "صلّح الحقل اللي مالوش label و اتأكد إن 4.1.2 اختفت من الـ output.",
+   "passCheck": [
+    "4.1.2 مش موجودة",
+    "1.1.1 لسه موجودة"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/5/0/14",
+   "trackSlug": "web",
+   "phaseOrder": 5,
+   "topic": "use",
+   "sourceSlug": "react-use",
+   "lang": "react",
+   "explanation": "الـ use hook بيقرأ promise جوه الـ render، فلازم حاجة فوقه تمسكه و هي معلّقة، و ده شغل Suspense.\nلما الـ promise تتحل، الـ React بيعيد الـ render و بيعرض القيمة.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, Suspense, lazy, use } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst p = Promise.resolve('Mona')\nfunction Name() {\n  const n = use(p)\n  return <p>{n}</p>\n}\nawait act(async () => {\n  root.render(<Suspense fallback={<p>loading</p>}><Name /></Suspense>)\n})\nconsole.log(el.innerHTML)",
+   "expected": "<p>Mona</p>\n",
+   "exercise": "خلّي الـ promise تتحل بقيمة تانية و اطبع نفس الـ output من جديد.",
+   "passCheck": [
+    "الاسم الجديد ظهر في الـ output",
+    "الـ fallback مش ظاهر"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/5/0/9",
+   "trackSlug": "web",
+   "phaseOrder": 5,
+   "topic": "lazy",
+   "sourceSlug": "react-lazy",
+   "lang": "react",
+   "explanation": "الـ lazy بيأجل تحميل الـ component لحد أول استخدام، و لازم يتلف في Suspense.\nالـ output بيورّي الـ component بعد ما اتحمّل، مش الـ fallback.",
+   "code": "import { JSDOM } from 'jsdom'\nimport { act, Suspense, lazy, use } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst Late = lazy(() => Promise.resolve({ default: () => <p>Loaded</p> }))\nawait act(async () => {\n  root.render(<Suspense fallback={<p>wait</p>}><Late /></Suspense>)\n})\nconsole.log(el.innerHTML)",
+   "expected": "<p>Loaded</p>\n",
+   "exercise": "غيّر النص اللي جوه الـ component و اتأكد إن الـ output اتحرك معاه.",
+   "passCheck": [
+    "النص الجديد ظهر",
+    "الـ output اتغيّر"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "ui-design/9/0/10",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Forms Tutorial",
+   "sourceSlug": "wai-forms",
+   "lang": "ts",
+   "explanation": "الفورم بيقدر يتحقق من نفسه قبل الإرسال: required و type بيمنعوا القيم الغلط.\nالـ checkValidity بترجّع true أو false، و FormData بتجمع الحقول بالاسم.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<form id=\"f\"><input name=\"email\" type=\"email\" required></form>'\nconst dom = new JSDOM(html)\nconst d = dom.window.document\nconst f = d.getElementById('f') as HTMLFormElement\nconst input = d.querySelector('input')!\nconsole.log(f.checkValidity())\ninput.value = 'moha@example.com'\nconsole.log(f.checkValidity())\nconst fd = new dom.window.FormData(f)\nconsole.log(fd.get('email'))",
+   "expected": "false\ntrue\nmoha@example.com\n",
+   "exercise": "جرّب قيمة مش إيميل و اطبع checkValidity من تاني، و سجّل اللي هيطلع.",
+   "passCheck": [
+    "false ظهرت مع القيمة الغلط",
+    "true اختفت"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/8/0/2",
+   "trackSlug": "web",
+   "phaseOrder": 8,
+   "topic": "Form Design Course",
+   "sourceSlug": "web-learn-forms",
+   "lang": "js",
+   "explanation": "لما الفورم تتبعت، بنمسك الحدث و بنقرأ الحقول من FormData بدل ما نجمع كل input بإيدينا.\nالـ preventDefault بيمنع إعادة تحميل الصفحة.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<form id=\"f\"><input name=\"city\"><input name=\"age\"></form>'\nconst dom = new JSDOM(html)\nconst d = dom.window.document\nconst f = d.getElementById('f')\nf.addEventListener('submit', (e) => {\n  e.preventDefault()\n  const fd = new dom.window.FormData(f)\n  const out = []\n  for (const [k, v] of fd) out.push(k + '=' + v)\n  console.log(out.join('&'))\n})\nd.querySelector('[name=city]').value = 'Cairo'\nd.querySelector('[name=age]').value = '24'\nf.dispatchEvent(new dom.window.Event('submit', { bubbles: true }))",
+   "expected": "city=Cairo&age=24\n",
+   "exercise": "ضيف حقل تالت و خلي الـ output يظهر بيه.",
+   "passCheck": [
+    "الحقل الجديد ظهر في الـ output",
+    "الترتيب زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/3/0/15",
+   "trackSlug": "web",
+   "phaseOrder": 3,
+   "topic": "Modules in TypeScript",
+   "sourceSlug": "ts-modules",
+   "lang": "ts",
+   "explanation": "الـ type مش موجود في الـ JavaScript اللي بيتنفّذ، فـ export type بيتشال وقت التحويل.\nالمثال بيكتب module صغير و بيستورده، و بيطبع اللي موجود فعلاً في الـ runtime.",
+   "code": "import { mkdtempSync, writeFileSync } from 'node:fs'\nimport { tmpdir } from 'node:os'\nimport { join } from 'node:path'\nimport { pathToFileURL } from 'node:url'\n\nconst dir = mkdtempSync(join(tmpdir(), 'tsmod-'))\nconst src = 'export type Shape = { w: number }\\n' +\n  'export const area = (s: Shape) => s.w * s.w\\n'\nwriteFileSync(join(dir, 'shapes.ts'), src)\nconst url = pathToFileURL(join(dir, 'shapes.ts')).href\nconst mod = await import(url)\nconsole.log(Object.keys(mod).join(','))\nconsole.log(mod.area({ w: 3 }))",
+   "expected": "area\n9\n",
+   "exercise": "ضيف دالة تانية في الـ module و اطبع الـ keys من تاني، و شوف الاسم الجديد. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+   "passCheck": [
+    "الاسم الجديد ظهر في الـ keys",
+    "الناتج القديم زي ما هو"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "web/9/0/3",
+   "trackSlug": "web",
+   "phaseOrder": 9,
+   "topic": "Accessibility Principles",
+   "sourceSlug": "wai-fundamentals",
+   "lang": "ts",
+   "explanation": "الـ headings هي خريطة الصفحة للقارئ، فالفروق في المستوى بتلخبط التنقل.\nالمثال بيمشي على الـ headings بالترتيب و بيحسب الفروق اللي بتتخطى مستوى.",
+   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<main><h1>A</h1><h3>B</h3></main>'\nconst dom = new JSDOM(html)\nconst d = dom.window.document\nconst levels = [...d.querySelectorAll('h1,h2,h3,h4,h5,h6')]\n  .map((h) => Number(h.tagName[1]))\nconst skips = levels.filter((n, i) => i > 0 && n - levels[i - 1] > 1)\nconsole.log('levels', levels.join(','))\nconsole.log('skips', skips.length)",
+   "expected": "levels 1,3\nskips 1\n",
+   "exercise": "خلّي الـ h3 يبقى h2 و اطبع من تاني، و شوف الـ skips بقت كام.",
+   "passCheck": [
+    "skips بقت صفر",
+    "levels اتغيّرت"
+   ],
+   "estMinutes": 30,
+   "status": "published",
+   "checkedAt": "2026-12-09"
   }
  ],
  "questions": [
@@ -8504,10 +8763,10 @@
    "options": [
     "<p>Mo</p>",
     "<p>E Mo</p>",
-    "<p>Mo E</p>\n",
-    "<p>Mo E</p>"
+    "<p>Mo E</p>",
+    "<p>Mo E</p>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8729,10 +8988,10 @@
    "options": [
     "<p title=\"a\"b\"><b></p>",
     "<p title=\"a&quot;b\"><b></b></p>",
-    "<p title=\"a&quot;b\">&lt;b&gt;</p>\n",
-    "<p title=\"a&quot;b\">&lt;b&gt;</p>"
+    "<p title=\"a&quot;b\">&lt;b&gt;</p>",
+    "<p title=\"a&quot;b\">&lt;b&gt;</p>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -8774,10 +9033,10 @@
    "options": [
     "<p>2</p>",
     "<p>2</p><p></p>",
-    "<p>2</p><p>2</p>\n",
-    "<p>2</p><p>2</p>"
+    "<p>2</p><p>2</p>",
+    "<p>2</p><p>2</p>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9629,10 +9888,10 @@
    "options": [
     "<ul><li>a</li></ul>",
     "<ul>a b</ul>",
-    "<ul><li>a</li><li>b</li></ul>\n",
-    "<ul><li>a</li><li>b</li></ul>"
+    "<ul><li>a</li><li>b</li></ul>",
+    "<ul><li>a</li><li>b</li></ul>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9719,10 +9978,10 @@
    "options": [
     "<table><tbody></tbody></table>",
     "<table><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table>",
-    "<table><tbody><tr><td>a</td></tr></tbody></table>\n",
-    "<table><tbody><tr><td>a</td></tr></tbody></table>"
+    "<table><tbody><tr><td>a</td></tr></tbody></table>",
+    "<table><tbody><tr><td>a</td></tr></tbody></table>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9764,10 +10023,10 @@
    "options": [
     "<button>1</button>",
     "<button>2</button>",
-    "<button>0</button>\n",
-    "<button>0</button>"
+    "<button>0</button>",
+    "<button>0</button>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9809,10 +10068,10 @@
    "options": [
     "<p>2</p> 2",
     "<p>1</p> 3",
-    "<p>2</p> 3\n",
-    "<p>2</p> 3"
+    "<p>2</p> 3",
+    "<p>2</p> 3\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9854,10 +10113,10 @@
    "options": [
     "<p>3</p>",
     "<p>0</p>",
-    "<p>1</p>\n",
-    "<p>1</p>"
+    "<p>1</p>",
+    "<p>1</p>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9899,10 +10158,10 @@
    "options": [
     "<p>1</p>",
     "<p>0</p>",
-    "<p>3</p>\n",
-    "<p>3</p>"
+    "<p>3</p>",
+    "<p>3</p>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -9944,10 +10203,10 @@
    "options": [
     "<p>a:1</p>",
     "<p>a:1</p>\n<p>a:2</p>",
-    "<p>a:2</p>\n",
-    "<p>a:2</p>"
+    "<p>a:2</p>",
+    "<p>a:2</p>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10124,10 +10383,10 @@
    "options": [
     "5 string",
     "23 number",
-    "5 number\n",
-    "5 number"
+    "5 number",
+    "5 number\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10169,10 +10428,10 @@
    "options": [
     "1 undefined true",
     "1 Mona false",
-    "1 Mona true\n",
-    "1 Mona true"
+    "1 Mona true",
+    "1 Mona true\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10214,10 +10473,10 @@
    "options": [
     "1 Mona",
     "name id",
-    "Mona 1\n",
-    "Mona 1"
+    "Mona 1",
+    "Mona 1\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10259,10 +10518,10 @@
    "options": [
     "localhost 5432 host,port",
     "db 1 port",
-    "db 1 host,port\n",
-    "db 1 host,port"
+    "db 1 host,port",
+    "db 1 host,port\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10304,10 +10563,10 @@
    "options": [
     "admin string",
     "roles number",
-    "admin number\n",
-    "admin number"
+    "admin number",
+    "admin number\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10349,10 +10608,10 @@
    "options": [
     "a,b 12",
     "a 3",
-    "a,b 3\n",
-    "a,b 3"
+    "a,b 3",
+    "a,b 3\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10394,10 +10653,10 @@
    "options": [
     "no yes",
     "yes yes",
-    "yes no\n",
-    "yes no"
+    "yes no",
+    "yes no\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10439,10 +10698,10 @@
    "options": [
     "btn-sm btn-sm",
     "btn lg",
-    "btn-sm BTN-SM\n",
-    "btn-sm BTN-SM"
+    "btn-sm BTN-SM",
+    "btn-sm BTN-SM\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10484,10 +10743,10 @@
    "options": [
     "name,age id,name,age 2",
     "name id 1",
-    "name id,name 2\n",
-    "name id,name 2"
+    "name id,name 2",
+    "name id,name 2\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10619,10 +10878,10 @@
    "options": [
     "3 <div><button>2</button><i>fixed</i></div>",
     "1 <div><button>1</button><i>fixed</i></div>",
-    "1 <div><button>2</button><i>fixed</i></div>\n",
-    "1 <div><button>2</button><i>fixed</i></div>"
+    "1 <div><button>2</button><i>fixed</i></div>",
+    "1 <div><button>2</button><i>fixed</i></div>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10664,10 +10923,10 @@
    "options": [
     "3 <div><button>2</button><i>pick</i></div>",
     "1 <div><button>1</button><i>pick</i></div>",
-    "1 <div><button>2</button><i>pick</i></div>\n",
-    "1 <div><button>2</button><i>pick</i></div>"
+    "1 <div><button>2</button><i>pick</i></div>",
+    "1 <div><button>2</button><i>pick</i></div>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10799,10 +11058,10 @@
    "options": [
     "2 2",
     "1 1",
-    "1 2\n",
-    "1 2"
+    "1 2",
+    "1 2\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -10844,10 +11103,10 @@
    "options": [
     "app:update",
     "mount:app",
-    "app:mount\n",
-    "app:mount"
+    "app:mount",
+    "app:mount\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11024,10 +11283,10 @@
    "options": [
     "<div><button>+</button><button>-</button><p>0</p></div>",
     "<p>1</p>",
-    "<div><button>+</button><button>-</button><p>1</p></div>\n",
-    "<div><button>+</button><button>-</button><p>1</p></div>"
+    "<div><button>+</button><button>-</button><p>1</p></div>",
+    "<div><button>+</button><button>-</button><p>1</p></div>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11113,11 +11372,11 @@
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
     "0",
-    "!\n",
     "undefined",
-    "!"
+    "!",
+    "!\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11204,10 +11463,10 @@
    "options": [
     "fail",
     "1",
-    "pass\n",
-    "pass"
+    "pass",
+    "pass\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11249,10 +11508,10 @@
    "options": [
     "1 2 object",
     "x f function",
-    "1 2 function\n",
-    "1 2 function"
+    "1 2 function",
+    "1 2 function\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11339,10 +11598,10 @@
    "options": [
     "200 200 max-age=60",
     "304 304 max-age=60",
-    "200 304 max-age=60\n",
-    "200 304 max-age=60"
+    "200 304 max-age=60",
+    "200 304 max-age=60\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11429,10 +11688,10 @@
    "options": [
     "<div role=\"button\" tabindex=\"0\">none</div>",
     "<div>Enter</div>",
-    "<div role=\"button\" tabindex=\"0\">Enter</div>\n",
-    "<div role=\"button\" tabindex=\"0\">Enter</div>"
+    "<div role=\"button\" tabindex=\"0\">Enter</div>",
+    "<div role=\"button\" tabindex=\"0\">Enter</div>\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11519,10 +11778,10 @@
    "options": [
     "{color.base} color",
     "#111111 {color.base}",
-    "#111111 color\n",
-    "#111111 color"
+    "#111111 color",
+    "#111111 color\n"
    ],
-   "correctIndex": 3,
+   "correctIndex": 2,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -11564,8 +11823,503 @@
    "options": [
     "3 8 2 rgb(3 8 2)",
     "59 130 246 #3b82f6",
-    "59 130 246 rgb(59 130 246)\n",
-    "59 130 246 rgb(59 130 246)"
+    "59 130 246 rgb(59 130 246)",
+    "59 130 246 rgb(59 130 246)\n"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/5#q1",
+   "lessonKey": "web/9/0/5",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "حد WCAG AA للنص العادي؟",
+   "options": [
+    "3:1",
+    "4.5:1",
+    "7:1",
+    "2:1"
+   ],
+   "correctIndex": 1,
+   "why": "ده الحد الأدنى."
+  },
+  {
+   "id": "web/9/0/5#q2",
+   "lessonKey": "web/9/0/5",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "النسبة بتتحسب من؟",
+   "options": [
+    "طول النص",
+    "حجم الخط",
+    "luminance اللونين",
+    "نوع الخط"
+   ],
+   "correctIndex": 2,
+   "why": "اللون بس."
+  },
+  {
+   "id": "web/9/0/5#q3",
+   "lessonKey": "web/9/0/5",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "21.00 fail\n2.85 pass",
+    "4.50 pass\n2.85 fail",
+    "21.00 pass",
+    "21.00 pass\n2.85 fail"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/9#q1",
+   "lessonKey": "web/9/0/9",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "alt فاضية معناها؟",
+   "options": [
+    "خطأ في الكود",
+    "صورة تزيينية تتخطاها القارئات",
+    "صورة كبيرة",
+    "صورة مش موجودة"
+   ],
+   "correctIndex": 1,
+   "why": "alt فاضية مقصودة."
+  },
+  {
+   "id": "web/9/0/9#q2",
+   "lessonKey": "web/9/0/9",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ figcaption بيفيد في؟",
+   "options": [
+    "تحميل أسرع",
+    "تغيير المقاس",
+    "وصف الصورة في سياقها",
+    "الـ SEO بس"
+   ],
+   "correctIndex": 2,
+   "why": "وصف مرتبط بالمحتوى."
+  },
+  {
+   "id": "web/9/0/9#q3",
+   "lessonKey": "web/9/0/9",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "true Sales chart\nfalse Sales 2026",
+    "false Sales chart\ntrue Sales 2026",
+    "true Sales chart",
+    "true Sales chart\ntrue Sales 2026"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/10/0/6#q1",
+   "lessonKey": "web/10/0/6",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "loading=\"lazy\" بتعمل إيه؟",
+   "options": [
+    "بتخفي الصورة",
+    "بتأخر تحميل الصورة لحد ما تقرب",
+    "بتصغّرها",
+    "بتلغي تحميلها"
+   ],
+   "correctIndex": 1,
+   "why": "تحميل عند الحاجة."
+  },
+  {
+   "id": "web/10/0/6#q2",
+   "lessonKey": "web/10/0/6",
+   "phaseKey": "web/10",
+   "kind": "concept",
+   "prompt": "IntersectionObserver بيستخدم في؟",
+   "options": [
+    "تحميل CSS",
+    "الـ routing",
+    "معرفة إمتى العنصر داخل الشاشة",
+    "الـ forms"
+   ],
+   "correctIndex": 2,
+   "why": "أساس التحميل الذكي."
+  },
+  {
+   "id": "web/10/0/6#q3",
+   "lessonKey": "web/10/0/6",
+   "phaseKey": "web/10",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "lazy async\nfunction",
+    "lazy async\nundefined",
+    "null async\nundefined",
+    "lazy undefined\nundefined"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/5#q1",
+   "lessonKey": "ui-design/9/0/5",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "الـ aria-expanded بيوصف إيه؟",
+   "options": [
+    "لون الزرار",
+    "حالة الفتح و القفل",
+    "مكان الزرار",
+    "اسم الزرار"
+   ],
+   "correctIndex": 1,
+   "why": "حالة المحتوى."
+  },
+  {
+   "id": "ui-design/9/0/5#q2",
+   "lessonKey": "ui-design/9/0/5",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "ليه نستخدم زرار حقيقي بدل div؟",
+   "options": [
+    "أسرع",
+    "أصغر",
+    "بياخد التركيز و لوحة المفاتيح مجاناً",
+    "أحسن في الـ CSS"
+   ],
+   "correctIndex": 2,
+   "why": "السلوك الأصلي أفضل."
+  },
+  {
+   "id": "ui-design/9/0/5#q3",
+   "lessonKey": "ui-design/9/0/5",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<div><button aria-expanded=\"false\">Info</button></div>",
+    "<div><button aria-expanded=\"true\">Info</button><div id=\"panel\">Details</div></div>",
+    "<div><button>Info</button><div id=\"panel\">Details</div></div>",
+    "<div><button aria-expanded=\"false\">Info</button></div>\n<div><button aria-expanded=\"true\">Info</button><div id=\"panel\">Details</div></div>"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/0#q1",
+   "lessonKey": "ui-design/9/0/0",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "رقم 1.1.1 في WCAG بيعني؟",
+   "options": [
+    "التباين",
+    "النص البديل للصور",
+    "حجم الهدف",
+    "التركيز"
+   ],
+   "correctIndex": 1,
+   "why": "كل رقم ليه معيار."
+  },
+  {
+   "id": "ui-design/9/0/0#q2",
+   "lessonKey": "ui-design/9/0/0",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "طبقة AA معناها؟",
+   "options": [
+    "أعلى مستوى",
+    "أدنى مستوى",
+    "مستوى قبول متوسط شائع",
+    "مش معيار"
+   ],
+   "correctIndex": 2,
+   "why": "AA هو الشائع في اللوائح."
+  },
+  {
+   "id": "ui-design/9/0/0#q3",
+   "lessonKey": "ui-design/9/0/0",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1.1.1 alt",
+    "4.1.2 label",
+    "1.1.1 alt, 4.1.2 label",
+    "1.1.1 alt, 4.1.2 label\n"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/5/0/14#q1",
+   "lessonKey": "web/5/0/14",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ use محتاج إيه حواليه؟",
+   "options": [
+    "useEffect",
+    "Suspense",
+    "زرار",
+    "Context"
+   ],
+   "correctIndex": 1,
+   "why": "الـ Suspense هو اللي بيمسك التعليق."
+  },
+  {
+   "id": "web/5/0/14#q2",
+   "lessonKey": "web/5/0/14",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ fallback بيظهر إمتى؟",
+   "options": [
+    "بعد ما تتحل",
+    "عمره ما بيظهر",
+    "طول ما الـ promise لسه ما اتحلّتش",
+    "بس مع lazy"
+   ],
+   "correctIndex": 2,
+   "why": "ده معناه."
+  },
+  {
+   "id": "web/5/0/14#q3",
+   "lessonKey": "web/5/0/14",
+   "phaseKey": "web/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>loading</p>",
+    "<P>MONA</P>",
+    "<p>Mona</p>",
+    "<p>Mona</p>\n"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/5/0/9#q1",
+   "lessonKey": "web/5/0/9",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "الـ lazy بيرجّع إيه؟",
+   "options": [
+    "promise من الـ fetch",
+    "component بيتحمّل عند الطلب",
+    "دالة عادية",
+    "string"
+   ],
+   "correctIndex": 1,
+   "why": "الـ lazy بيلف الـ import."
+  },
+  {
+   "id": "web/5/0/9#q2",
+   "lessonKey": "web/5/0/9",
+   "phaseKey": "web/5",
+   "kind": "concept",
+   "prompt": "لو شيلت الـ Suspense حوالين lazy؟",
+   "options": [
+    "بيشتغل عادي",
+    "بيبطأ بس",
+    "React بيرمي error",
+    "بيظهر الـ fallback"
+   ],
+   "correctIndex": 2,
+   "why": "الـ lazy محتاج Suspense."
+  },
+  {
+   "id": "web/5/0/9#q3",
+   "lessonKey": "web/5/0/9",
+   "phaseKey": "web/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "<p>wait</p>",
+    "<P>LOADED</P>",
+    "<p>Loaded</p>",
+    "<p>Loaded</p>\n"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "ui-design/9/0/10#q1",
+   "lessonKey": "ui-design/9/0/10",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "الـ required بيمنع إيه؟",
+   "options": [
+    "كتابة الأرقام",
+    "إرسال الحقل فاضي",
+    "الـ copy",
+    "الـ focus"
+   ],
+   "correctIndex": 1,
+   "why": "ده معناه."
+  },
+  {
+   "id": "ui-design/9/0/10#q2",
+   "lessonKey": "ui-design/9/0/10",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "FormData بتجمع الحقول إزاي؟",
+   "options": [
+    "بالـ id",
+    "بالترتيب بس",
+    "بالـ name attribute",
+    "بالـ placeholder"
+   ],
+   "correctIndex": 2,
+   "why": "الـ name هو المفتاح."
+  },
+  {
+   "id": "ui-design/9/0/10#q3",
+   "lessonKey": "ui-design/9/0/10",
+   "phaseKey": "ui-design/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "true",
+    "false",
+    "moha@example.com",
+    "false\ntrue\nmoha@example.com"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/8/0/2#q1",
+   "lessonKey": "web/8/0/2",
+   "phaseKey": "web/8",
+   "kind": "concept",
+   "prompt": "الـ preventDefault بيعمل إيه؟",
+   "options": [
+    "بيمنع الـ console",
+    "بيمنع السلوك الافتراضي للحدث",
+    "بيوقف الـ JS",
+    "بيمسح الفورم"
+   ],
+   "correctIndex": 1,
+   "why": "ده معناه."
+  },
+  {
+   "id": "web/8/0/2#q2",
+   "lessonKey": "web/8/0/2",
+   "phaseKey": "web/8",
+   "kind": "concept",
+   "prompt": "FormData بتتقرأ إزاي؟",
+   "options": [
+    "بـ JSON.parse",
+    "بـ map",
+    "بـ for of على الأزواج",
+    "مش بتتقرأ"
+   ],
+   "correctIndex": 2,
+   "why": "الـ iteration بيدي key و value."
+  },
+  {
+   "id": "web/8/0/2#q3",
+   "lessonKey": "web/8/0/2",
+   "phaseKey": "web/8",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "city=Cairo",
+    "24",
+    "city=Cairo&age=24",
+    "city=Cairo&age=24\n"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/3/0/15#q1",
+   "lessonKey": "web/3/0/15",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الـ export type بيوصل للـ runtime؟",
+   "options": [
+    "أيوه كـ object",
+    "لأ، بيتشال وقت التحويل",
+    "بيتحوّل لـ string",
+    "بيتبعت في الـ import"
+   ],
+   "correctIndex": 1,
+   "why": "الأنواع بس للـ compiler."
+  },
+  {
+   "id": "web/3/0/15#q2",
+   "lessonKey": "web/3/0/15",
+   "phaseKey": "web/3",
+   "kind": "concept",
+   "prompt": "الـ import(url) بيرجّع إيه؟",
+   "options": [
+    "object جاهز",
+    "string",
+    "promise فيها الـ module",
+    "undefined"
+   ],
+   "correctIndex": 2,
+   "why": "الـ dynamic import دايماً promise."
+  },
+  {
+   "id": "web/3/0/15#q3",
+   "lessonKey": "web/3/0/15",
+   "phaseKey": "web/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "area,Shape",
+    "area",
+    "9",
+    "area\n9"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "web/9/0/3#q1",
+   "lessonKey": "web/9/0/3",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "ليه الترتيب مهم؟",
+   "options": [
+    "بيأثر على اللون",
+    "القارئ بيتنقل بالعناوين",
+    "بيبطأ التحميل",
+    "مش مهم"
+   ],
+   "correctIndex": 1,
+   "why": "ده استخدام العناوين."
+  },
+  {
+   "id": "web/9/0/3#q2",
+   "lessonKey": "web/9/0/3",
+   "phaseKey": "web/9",
+   "kind": "concept",
+   "prompt": "الـ main بيعمل إيه؟",
+   "options": [
+    "بيخفي المحتوى",
+    "بيكبر الخط",
+    "بيحدد المحتوى الأساسي",
+    "بيضيف لينك"
+   ],
+   "correctIndex": 2,
+   "why": "ده معناه."
+  },
+  {
+   "id": "web/9/0/3#q3",
+   "lessonKey": "web/9/0/3",
+   "phaseKey": "web/9",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "levels 1,3",
+    "skips 1",
+    "levels 1,2,3",
+    "levels 1,3\nskips 1"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

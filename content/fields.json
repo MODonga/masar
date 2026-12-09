@@ -2,7 +2,7 @@
  {
   "title": "DevOps Engineering",
   "goal": "تكون DevOps Engineer قادرًا على تجهيز البنية التحتية، وأتمتة بناء التطبيقات واختبارها ونشرها ومراقبتها.",
-  "duration": "9–12 شهر",
+  "duration": "9–12 شهرًا",
   "phases": [
    [
     1,
@@ -814,7 +814,7 @@
  {
   "title": "Penetration Testing & Cybersecurity",
   "goal": "تكون Penetration Tester قادرًا على تقييم أمن الأنظمة والشبكات والتطبيقات، واكتشاف الثغرات وإثبات أثرها وإعداد تقارير احترافية.",
-  "duration": "12–18 شهر",
+  "duration": "12–18 شهرًا",
   "phases": [
    [
     1,
@@ -2452,7 +2452,7 @@
  {
   "title": "Data Engineering",
   "goal": "تكون Data Engineer قادرًا على تصميم وبناء pipelines تجهّز البيانات للتحليل، و تضمن جودتها و مراقبة تشغيلها.",
-  "duration": "10–14 شهر",
+  "duration": "10–14 شهرًا",
   "phases": [
    [
     1,
@@ -5728,7 +5728,7 @@
  {
   "title": "Odoo ERP Development & Business Systems",
   "goal": "تكون Odoo Developer قادرًا على تحليل احتياجات الشركات، وتخصيص وتطوير أنظمة ERP وربطها بالأنظمة الخارجية.",
-  "duration": "9–12 شهر",
+  "duration": "9–12 شهرًا",
   "phases": [
    [
     1,
@@ -7980,8 +7980,8 @@
         "source": "nn-lowfi"
        },
        {
-        "name": "Wireframe Annotations",
-        "source": null
+        "name": "Wireframe Annotations (industry practice source)",
+        "source": "nn-specs"
        }
       ]
      }
@@ -8102,12 +8102,12 @@
         "source": "nn-critique"
        },
        {
-        "name": "Giving Actionable Feedback",
-        "source": null
+        "name": "Giving Actionable Feedback (industry practice source)",
+        "source": "nn-critique-derailed"
        },
        {
-        "name": "Iterating on Feedback",
-        "source": null
+        "name": "Iterating on Feedback (industry practice source)",
+        "source": "nn-iterative-case"
        },
        {
         "name": "Comments in Figma for Review",
@@ -8128,16 +8128,16 @@
       "title": "Portfolio of Interface Work",
       "items": [
        {
-        "name": "Case Study Structure",
-        "source": null
+        "name": "Case Study Structure (industry practice source)",
+        "source": "nn-portfolio"
        },
        {
-        "name": "Selecting Interface Work",
-        "source": null
+        "name": "Selecting Interface Work (industry practice source)",
+        "source": "nn-portfolio"
        },
        {
-        "name": "Presenting Design Decisions",
-        "source": null
+        "name": "Presenting Design Decisions (industry practice source)",
+        "source": "nn-stories"
        },
        {
         "name": "Exporting Designs for Presentation",
