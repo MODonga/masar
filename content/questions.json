@@ -67590,6 +67590,51 @@
   "why": "ده الـ output الحقيقي من المتصفح."
  },
  {
+  "id": "web/1/0/17#q1",
+  "lessonKey": "web/1/0/17",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "إيه أول موديول في كورس CSS؟",
+  "options": [
+   "Box Model",
+   "Selectors",
+   "The cascade",
+   "Nesting"
+  ],
+  "correctIndex": 0,
+  "why": "ده ترتيب الصفحة."
+ },
+ {
+  "id": "web/1/0/17#q2",
+  "lessonKey": "web/1/0/17",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "ليه الـ box model أساس؟",
+  "options": [
+   "لأن كل عنصر بيتعرض على الشاشة هو box",
+   "لأنه أصعب موديول",
+   "لأنه بيتكلم عن الألوان",
+   "لأنه آخر موديول"
+  ],
+  "correctIndex": 0,
+  "why": "ده السبب المكتوب."
+ },
+ {
+  "id": "web/1/0/17#q3",
+  "lessonKey": "web/1/0/17",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "موديول الـ cascade بيتكلم عن إيه؟",
+  "options": [
+   "تعارض أكتر من قاعدة على نفس العنصر",
+   "تحميل الخطوط",
+   "الـ grid",
+   "الـ animations"
+  ],
+  "correctIndex": 0,
+  "why": "ده موضوعه."
+ },
+ {
   "id": "web/1/0/2#q1",
   "lessonKey": "web/1/0/2",
   "phaseKey": "web/1",
@@ -67723,6 +67768,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/1/0/5#q1",
+  "lessonKey": "web/1/0/5",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "الكورس موجه لمين حسب الصفحة؟",
+  "options": [
+   "من المبتدئ للمتقدم",
+   "للمتقدمين بس",
+   "للمبتدئين بس",
+   "لمطوري الباك إند بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي مكتوب في وصف الكورس."
+ },
+ {
+  "id": "web/1/0/5#q2",
+  "lessonKey": "web/1/0/5",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "إيه أول حاجة بيبدأ بيها الكورس؟",
+  "options": [
+   "مقدمة في المفاهيم الأساسية",
+   "موديول الـ semantic HTML",
+   "الـ metadata",
+   "الـ forms"
+  ],
+  "correctIndex": 0,
+  "why": "ده ترتيب الصفحة."
+ },
+ {
+  "id": "web/1/0/5#q3",
+  "lessonKey": "web/1/0/5",
+  "phaseKey": "web/1",
+  "kind": "concept",
+  "prompt": "موديول الـ semantic HTML بيتكلم عن إيه؟",
+  "options": [
+   "اختيار العناصر اللي بتوصف المحتوى",
+   "تنسيق الصفحة بالـ CSS",
+   "تحميل الصور",
+   "ربط الصفحات ببعض"
+  ],
+  "correctIndex": 0,
+  "why": "ده موضوعه."
  },
  {
   "id": "web/1/0/6#q1",
@@ -68313,46 +68403,91 @@
   "id": "web/10/0/4#q1",
   "lessonKey": "web/10/0/4",
   "phaseKey": "web/10",
-  "kind": "mcq",
-  "prompt": "حسب MDN، الأداء بيتكوّن من إيه؟",
+  "kind": "concept",
+  "prompt": "أداء الويب بيتكوّن من إيه حسب تعريف الصفحة؟",
   "options": [
-   "قياسات موضوعية بس",
-   "إحساس المستخدم بس",
-   "قياسات موضوعية و إحساس المستخدم مع بعض",
-   "سرعة السيرفر بس"
+   "قياسات موضوعية + تجربة مستخدم محسوسة",
+   "سرعة السيرفر بس",
+   "حجم الصور بس",
+   "عدد أسطر الـ JavaScript"
   ],
-  "correctIndex": 2,
-  "why": "المصدر بيقول objective measurements و perceived user experience مع بعض."
+  "correctIndex": 0,
+  "why": "ده نص التعريف."
  },
  {
   "id": "web/10/0/4#q2",
   "lessonKey": "web/10/0/4",
   "phaseKey": "web/10",
-  "kind": "mcq",
-  "prompt": "إمتى المستخدم بيسيب الموقع حسب الصفحة؟",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لما الموقع ياخد وقت طويل يرد؟",
   "options": [
-   "لما التصميم يبقى وحش",
-   "لما الموقع يتأخر في الرد",
-   "لما المحتوى يبقى طويل",
-   "لما الصفحة تبقى مجانية"
+   "نسبة أكبر من المستخدمين بيسيبوه",
+   "المتصفح بيقفل الصفحة",
+   "الـ CSS بيتمسح",
+   "السيرفر بيرفض الطلب"
   ],
-  "correctIndex": 1,
-  "why": "المصدر: كل ما الموقع يتأخر في الرد، نسبة أكبر من المستخدمين بتسيب الموقع."
+  "correctIndex": 0,
+  "why": "ده اللي بتقوله الصفحة."
  },
  {
   "id": "web/10/0/4#q3",
   "lessonKey": "web/10/0/4",
   "phaseKey": "web/10",
-  "kind": "mcq",
-  "prompt": "الرقم الإرشادي للحركة (animating) في الصفحة كام؟",
+  "kind": "concept",
+  "prompt": "الـ critical rendering path بيعمل إيه؟",
   "options": [
-   "16.7ms",
-   "50ms",
-   "1 ثانية",
-   "200ms"
+   "بيحوّل HTML و CSS و JS لبكسلات على الشاشة",
+   "بيحمّل الصور في الخلفية",
+   "بيحفظ الصفحة في الكاش",
+   "بيضغط ملفات الـ JS"
   ],
   "correctIndex": 0,
-  "why": "الصفحة بتحط 16.7ms للحركة، 50ms للـ idle، ثانية للمحتوى اللي باين إنه جاي، و 50-200ms للرد على الإدخال."
+  "why": "ده تعريفه في الصفحة."
+ },
+ {
+  "id": "web/10/0/5#q1",
+  "lessonKey": "web/10/0/5",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "الكورس موجه لمين؟",
+  "options": [
+   "اللي لسه بيبدأ في أداء الويب",
+   "الخبراء بس",
+   "مصممين الجرافيك",
+   "مطوري الباك إند بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي مكتوب."
+ },
+ {
+  "id": "web/10/0/5#q2",
+  "lessonKey": "web/10/0/5",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "أول موديول بيتكلم عن إيه؟",
+  "options": [
+   "ليه السرعة مهمة في تجربة المستخدم",
+   "تحسين الصور",
+   "الـ caching",
+   "الـ CDN"
+  ],
+  "correctIndex": 0,
+  "why": "ده ترتيبه."
+ },
+ {
+  "id": "web/10/0/5#q3",
+  "lessonKey": "web/10/0/5",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "الكورس بيغطي إيه؟",
+  "options": [
+   "مفاهيم و تقنيات لتحسين الأداء",
+   "أدوات الديزاين",
+   "إدارة السيرفرات",
+   "قواعد البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصفه."
  },
  {
   "id": "web/10/0/6#q1",
@@ -68443,6 +68578,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/10/0/8#q1",
+  "lessonKey": "web/10/0/8",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "الكورس بيبدأ من أنهي سنة؟",
+  "options": [
+   "1993",
+   "2001",
+   "2010",
+   "2018"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي مكتوب."
+ },
+ {
+  "id": "web/10/0/8#q2",
+  "lessonKey": "web/10/0/8",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "إيه مثال على صورة نقطية من الصفحة؟",
+  "options": [
+   "JPEG",
+   "SVG",
+   "HTML",
+   "CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده مذكور."
+ },
+ {
+  "id": "web/10/0/8#q3",
+  "lessonKey": "web/10/0/8",
+  "phaseKey": "web/10",
+  "kind": "concept",
+  "prompt": "موديول الأداء بيتكلم عن إيه؟",
+  "options": [
+   "إن طلبات الصور تبقى صغيرة و سريعة",
+   "تاريخ الصور",
+   "الـ SVG بس",
+   "الـ fonts"
+  ],
+  "correctIndex": 0,
+  "why": "ده موضوعه."
  },
  {
   "id": "web/10/0/9#q1",
@@ -68893,6 +69073,51 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/12/0/14#q1",
+  "lessonKey": "web/12/0/14",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "الكورس بيساعدك تبني إيه؟",
+  "options": [
+   "مواقع بتحافظ على الخصوصية",
+   "مواقع أسرع",
+   "مواقع أرخص",
+   "مواقع بلا JavaScript"
+  ],
+  "correctIndex": 0,
+  "why": "ده هدفه."
+ },
+ {
+  "id": "web/12/0/14#q2",
+  "lessonKey": "web/12/0/14",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "الـ fingerprinting بيعمل إيه؟",
+  "options": [
+   "بيحاول يحدد مستخدم من خصائص جهازه",
+   "بيشفّر البيانات",
+   "بيحذف الكوكيز",
+   "بيحمي الصور"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفه."
+ },
+ {
+  "id": "web/12/0/14#q3",
+  "lessonKey": "web/12/0/14",
+  "phaseKey": "web/12",
+  "kind": "concept",
+  "prompt": "أول موديول بيتكلم عن إيه؟",
+  "options": [
+   "جمع البيانات المطلوبة بس",
+   "الـ encryption",
+   "الـ third parties",
+   "الـ fingerprinting"
+  ],
+  "correctIndex": 0,
+  "why": "ده ترتيبه."
  },
  {
   "id": "web/12/0/2#q1",
@@ -70783,6 +71008,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/3/0/0#q1",
+  "lessonKey": "web/3/0/0",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "إيه أكتر نوع أخطاء بيتكتب؟",
+  "options": [
+   "أخطاء الأنواع",
+   "أخطاء الشبكة",
+   "أخطاء الـ CSS",
+   "أخطاء الـ routing"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بتقوله الصفحة."
+ },
+ {
+  "id": "web/3/0/0#q2",
+  "lessonKey": "web/3/0/0",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "TypeScript بيشتغل إمتى؟",
+  "options": [
+   "قبل ما الكود يشتغل",
+   "بعد ما الكود يشتغل",
+   "وقت الـ deploy بس",
+   "مش بيشتغل"
+  ],
+  "correctIndex": 0,
+  "why": "ده معنى static."
+ },
+ {
+  "id": "web/3/0/0#q3",
+  "lessonKey": "web/3/0/0",
+  "phaseKey": "web/3",
+  "kind": "concept",
+  "prompt": "إزاي JavaScript كبرت حسب الصفحة؟",
+  "options": [
+   "من سكربت صغير للتفاعل للفرونت و الباك إند",
+   "من لغة للباك إند بس",
+   "من لغة للفرونت بس",
+   "مكبرتش"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي مكتوب."
  },
  {
   "id": "web/3/0/1#q1",
@@ -75465,6 +75735,51 @@
   "why": "ده الـ output الحقيقي من المتصفح."
  },
  {
+  "id": "web/9/0/12#q1",
+  "lessonKey": "web/9/0/12",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "الكورس بيهدف لإيه؟",
+  "options": [
+   "مواقع تبان حلو و تشتغل كويس للكل",
+   "مواقع أسرع بس",
+   "مواقع أرخص",
+   "مواقع بلا CSS"
+  ],
+  "correctIndex": 0,
+  "why": "ده هدفه."
+ },
+ {
+  "id": "web/9/0/12#q2",
+  "lessonKey": "web/9/0/12",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "إيه أول أداة بيتكلم عنها الكورس للتجاوب؟",
+  "options": [
+   "CSS media queries",
+   "الـ flexbox",
+   "الـ grid",
+   "الـ JavaScript"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي مكتوب."
+ },
+ {
+  "id": "web/9/0/12#q3",
+  "lessonKey": "web/9/0/12",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "موديول الـ internationalization بيتكلم عن إيه؟",
+  "options": [
+   "لغات و اتجاهات كتابة مختلفة",
+   "الترجمة الآلية",
+   "الخطوط بس",
+   "الـ SEO"
+  ],
+  "correctIndex": 0,
+  "why": "ده موضوعه."
+ },
+ {
   "id": "web/9/0/13#q1",
   "lessonKey": "web/9/0/13",
   "phaseKey": "web/9",
@@ -75688,6 +76003,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/9/0/2#q1",
+  "lessonKey": "web/9/0/2",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "الكورس بيبني مواقع لصالح مين؟",
+  "options": [
+   "الناس اللي عندهم إعاقات",
+   "المطورين بس",
+   "محركات البحث",
+   "الفرق اللي بتشتغل في التصميم"
+  ],
+  "correctIndex": 0,
+  "why": "ده هدفه."
+ },
+ {
+  "id": "web/9/0/2#q2",
+  "lessonKey": "web/9/0/2",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "إيه سؤال موديول ARIA؟",
+  "options": [
+   "إمتى تستخدم ARIA و إمتى HTML",
+   "إزاي تكتب CSS",
+   "إزاي تحمّل صور",
+   "إزاي تعمل deploy"
+  ],
+  "correctIndex": 0,
+  "why": "ده موضوعه."
+ },
+ {
+  "id": "web/9/0/2#q3",
+  "lessonKey": "web/9/0/2",
+  "phaseKey": "web/9",
+  "kind": "concept",
+  "prompt": "وصف الكورس على الصفحة إيه؟",
+  "options": [
+   "مرجع دايم بيتحدّث",
+   "كورس لمدة يوم",
+   "كورس للباك إند",
+   "كورس مدفوع"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصفه."
  },
  {
   "id": "web/9/0/3#q1",

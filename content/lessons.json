@@ -31458,6 +31458,46 @@
   "expected": "a auto auto auto 8\nb 2 span 2 1 118\nc auto auto auto 338\nd auto auto auto 8\n"
  },
  {
+  "key": "web/1/0/17",
+  "trackSlug": "web",
+  "phaseOrder": 1,
+  "topic": "Learn CSS Course",
+  "sourceSlug": "web-learn-css",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "مرجع مش كورس بس",
+    "body": "الصفحة بتوصف الكورس إنه مرجع دايم بيتحدّث، فتقدر ترجع له في أي وقت مش تقراه مرة و خلاص.",
+    "quotes": [
+     "An evergreen CSS course and reference to level up your web styling expertise."
+    ]
+   },
+   {
+    "heading": "كل حاجة على الشاشة box",
+    "body": "أول موديول في الكورس هو الـ box model، و السبب إن كل عنصر بيترسم على الشاشة هو box، فالـ box model أساس أي حاجة بعد كده.",
+    "quotes": [
+     "Everything displayed by CSS is a box.",
+     "Understanding how the CSS Box Model works is therefore a core foundation of CSS."
+    ]
+   },
+   {
+    "heading": "لما قاعدتين يتعارضوا",
+    "body": "في الكورس موديول مخصص للـ cascade: إيه اللي بيحصل لما أكتر من قاعدة تنطبق على نفس العنصر، و إزاي المتصفح بيختار.",
+    "quotes": [
+     "Sometimes two or more competing CSS rules could apply to an element."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و دوّر على موديول الـ cascade، و اكتب من وصفه إزاي بتعرف إن ده الموديول الصح.",
+  "passCheck": [
+   "لقيت موديول الـ cascade في الصفحة",
+   "مكتوب عندك وصف الموديول بكلامك"
+  ]
+ },
+ {
   "key": "web/1/0/2",
   "trackSlug": "web",
   "phaseOrder": 1,
@@ -31513,6 +31553,46 @@
   "estMinutes": 20,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/1/0/5",
+  "trackSlug": "web",
+  "phaseOrder": 1,
+  "topic": "Learn HTML Course",
+  "sourceSlug": "web-learn-html",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الكورس ده لمين",
+    "body": "الكورس بيبدأ من الصفر و بيمشي لحد المستوى المتقدم، فمش محتاج تكون خبير HTML عشان تبدأه. الصفحة نفسها بتوصفه إنه نظرة شاملة للمطورين على كل المستويات.",
+    "quotes": [
+     "This HTML course for web developers provides a solid overview for developers, from novice to expert level HTML."
+    ]
+   },
+   {
+    "heading": "أول الموديولات",
+    "body": "الترتيب بيبدأ بمقدمة في المفاهيم الأساسية، بعدين بنية المستند، بعدين الميتاداتا. كل موديول صفحة قصيرة بتشرح جزء واحد من اللغة.",
+    "quotes": [
+     "A brief introduction to the key concepts in HTML.",
+     "Learn how to structure your HTML documents with a solid foundation."
+    ]
+   },
+   {
+    "heading": "الـ semantic HTML",
+    "body": "ده أهم موديول في الكورس بالنسبة للشغل الحقيقي: إنك تختار العنصر اللي بيوصف المحتوى فعلًا بدل ما تستخدم div لكل حاجة.",
+    "quotes": [
+     "Using the correct HTML elements to describe your document content."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و اكتب أسماء أول تلات موديولات بالترتيب اللي ظاهرين بيه، و بعدين افتح موديول الـ semantic HTML و اقرا أول فقرة.",
+  "passCheck": [
+   "التلات موديولات مكتوبين بنفس ترتيب الصفحة",
+   "تقدر تقول بجملة واحدة إيه اللي بيميز موديول الـ semantic HTML"
+  ]
  },
  {
   "key": "web/1/0/6",
@@ -31804,31 +31884,77 @@
   "sections": [
    {
     "heading": "الأداء مش رقم واحد",
-    "body": "الأداء عند MDN حاجتين مع بعض: قياسات موضوعية (objective measurements) زي وقت التحميل و الـ frames per second، و إحساس المستخدم (perceived experience) اللي بيبقى عن الوقت اللي حاسس إنه استناه. الرقم لوحده مش كفاية، و الإحساس لوحده مش دليل، عشان كده الاتنين بيتقاسوا.",
+    "body": "الصفحة بتعرّف أداء الويب كحاجتين مع بعض: قياسات موضوعية زي وقت التحميل و عدد الفريمات، و تجربة محسوسة هي إحساس المستخدم بالسرعة. الاتنين مش نفس الحاجة.",
     "quotes": [
      "Web performance is the objective measurements and the perceived user experience of load time and runtime."
     ]
    },
    {
-    "heading": "ليه الأداء بيتحوّل لفلوس",
-    "body": "المستخدم مش مستني. لما الموقع يتأخر في الرد، نسبة كبيرة بتسيب الموقع. يعني الأداء مش تحسين تجميلي في الآخر، هو جزء من إن الموقع يتستخدم أصلًا.",
+    "heading": "لو اتأخر، المستخدم بيمشي",
+    "body": "التكلفة الحقيقية للبطء إن المستخدم بيسيب الموقع، فالصفحة بتوصي إنك تقلل وقت التحميل و الرد، و تخفي التأخير إنك تعرض حاجة مفيدة بسرعة و تحمّل الباقي في الخلفية.",
     "quotes": [
      "The longer it takes for a site to respond, the more users will abandon the site."
     ]
    },
    {
-    "heading": "الأرقام اللي بتتكرر في كل مقالة أداء",
-    "body": "مفيش قاعدة قاطعة بتقول إمتى الصفحة بطيئة، بس فيه أرقام إرشادية بتتكرر: ثانية إن المحتوى باين إنه جاي، 50ms للـ idle، 16.7ms للحركة، و من 50 لـ 200ms للرد على إدخال المستخدم. الأرقام دي إرشادات مش حدود مقدسة، و المصدر بيقولها كده.",
+    "heading": "الـ critical rendering path",
+    "body": "ده المسار اللي المتصفح بيمشي فيه من HTML و CSS و JavaScript لحد بكسلات على الشاشة. تحسين المسار ده هو اللي بيخلي أول رسم يظهر بسرعة.",
     "quotes": [
-     "There are no clear set rules as to what constitutes a slow pace when loading pages, but there are specific guidelines for indicating content will load (1 second), idling (50ms), animating (16.7ms) and responding to user input (50 to 200ms)."
+     "The Critical Rendering Path is the sequence of steps the browser goes through to convert the HTML, CSS, and JavaScript into pixels on the screen."
+    ]
+   },
+   {
+    "heading": "ميزانية أداء و تحميل عند الحاجة",
+    "body": "الـ performance budget حد بتحطه عشان تمنع إن الأداء يسوء مع الوقت، و الـ lazy loading استراتيجية إن الموارد غير الحرجة تتحمّل وقت ما تحتاجها بس.",
+    "quotes": [
+     "A performance budget is a limit to prevent regressions.",
+     "Lazy loading is a strategy to identify resources as non-blocking (non-critical) and load these only when needed."
     ]
    }
   ],
-  "exercise": "افتح صفحة الموقع بتاعك على موبايل و شبكة 3G من الـ DevTools Network throttling، و قيس وقتين: أول محتوى بيبان، و وقت ما الصفحة بقت interactive. اكتب الرقمين في notes المحطة، و قول أنهي واحد فيهم كان أسوأ و ليه.",
+  "exercise": "افتح صفحة MDN دي و دوّر على دليل Recommended Web Performance Timings، و اكتب الأربع أرقام اللي فيه (وقت ظهور إن المحتوى جايّ، الـ idle، الأنيميشن، الرد على الإدخال) و بعدين اشرح الفرق بين RUM و الـ synthetic monitoring في سطرين.",
   "passCheck": [
-   "الاقتباس التلاتة موجودين في صفحة المصدر زي ما هما",
-   "الفرق بين القياس الموضوعي و إحساس المستخدم مكتوب بكلامك",
-   "الرقمين اللي قستهم مسجلين في notes المحطة"
+   "الأربع أرقام مكتوبين بالأرقام زي ما في الصفحة",
+   "الفرق بين RUM و synthetic مكتوب بكلامك من غير نسخ"
+  ]
+ },
+ {
+  "key": "web/10/0/5",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Learn Performance Course",
+  "sourceSlug": "web-learn-perf",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الكورس لمين",
+    "body": "الصفحة بتقول إن الكورس مخصص للي لسه بيبدأ في أداء الويب، و إن الأداء جزء أساسي من تجربة المستخدم.",
+    "quotes": [
+     "This course is designed for those new to web performance, a vital aspect of the user experience."
+    ]
+   },
+   {
+    "heading": "الكورس بيغطي إيه",
+    "body": "الكورس بيغطي المفاهيم الأساسية و التقنيات اللي بتحسّن الأداء، يعني مش قايمة حيل متفرقة.",
+    "quotes": [
+     "It covers key web performance concepts and techniques for improving performance."
+    ]
+   },
+   {
+    "heading": "ابدأ من ليه بيهمنا",
+    "body": "أول موديول مش عن كود، هو عن دور السرعة في تجربة المستخدم و إزاي بتحسّن النتايج، عشان تفهم قبل ما تحسّن.",
+    "quotes": [
+     "Before you can get started with learning performance, you first have to understand its role in the user experience, and how it can result in better outcomes for users."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و اقرا وصف أول موديولين، و اكتب جملة واحدة عن الفرق بينهم.",
+  "passCheck": [
+   "وصف الموديولين مكتوب بكلامك",
+   "الفرق بينهم واضح في جملة واحدة"
   ]
  },
  {
@@ -31868,6 +31994,46 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/10/0/8",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Image Optimization Course",
+  "sourceSlug": "web-learn-images",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الكورس ده عن إيه",
+    "body": "الصفحة بتوصفه إنه كورس متعمق عن الصور على الويب، مش مقدمة سريعة.",
+    "quotes": [
+     "An in-depth course on images for the web."
+    ]
+   },
+   {
+    "heading": "من أول عنصر img",
+    "body": "الكورس بيبدأ بتاريخ الصور على الويب من عنصر img سنة 1993، عشان تفهم منين جت المشاكل الحالية.",
+    "quotes": [
+     "A history of images on the web, starting with the image element in 1993"
+    ]
+   },
+   {
+    "heading": "الأداء و الأنواع",
+    "body": "فيه موديول عن إن طلبات الصور تبقى صغيرة و سريعة، و موديول تاني عن الصور النقطية زي JPEG و PNG و WebP.",
+    "quotes": [
+     "Learn ways to ensure that your image requests are as small and performant as possible.",
+     "Discover raster images, such as JPEG, GIF, PNG, and WebP."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و اكتب اسم موديول الصور النقطية و الموديول اللي قبله بالترتيب.",
+  "passCheck": [
+   "الموديولين مكتوبين بالترتيب الصح",
+   "الفرق بين الصور النقطية و الـ SVG مكتوب بكلامك"
+  ]
  },
  {
   "key": "web/10/0/9",
@@ -32107,6 +32273,45 @@
   ],
   "estMinutes": 20,
   "nextSelect": "#out"
+ },
+ {
+  "key": "web/12/0/14",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "Privacy Course",
+  "sourceSlug": "web-learn-privacy",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الكورس ده عن إيه",
+    "body": "الصفحة بتوصفه إنه كورس يساعدك تبني مواقع بتحافظ على خصوصية المستخدم أكتر.",
+    "quotes": [
+     "A course to help you build more privacy-preserving websites."
+    ]
+   },
+   {
+    "heading": "اجمع اللي تحتاجه بس",
+    "body": "أول موديول عن استراتيجيات جمع البيانات المطلوبة بس، و إدارة و حذف اللي جمعته، و شرح اللي بتجمعه للمستخدم.",
+    "quotes": [
+     "In this module learn strategies for collecting only the required data, managing and removing data you have collected, and explaining what you collect to users."
+    ]
+   },
+   {
+    "heading": "الـ fingerprinting",
+    "body": "موديول عن الـ fingerprinting: محاولة تحديد مستخدم معين من خصائص جهازه، و إزاي ده بيضر الخصوصية.",
+    "quotes": [
+     "Fingerprinting is the action of trying to identify a specific user, by using characteristics of their setup."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و اكتب موديول الـ fingerprinting بوصفه، و بعده موديول الـ encryption زي ما هو مكتوب.",
+  "passCheck": [
+   "موديول الـ fingerprinting مكتوب بوصفه",
+   "موديول الـ encryption مذكور"
+  ]
  },
  {
   "key": "web/12/0/2",
@@ -32942,6 +33147,45 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/3/0/0",
+  "trackSlug": "web",
+  "phaseOrder": 3,
+  "topic": "TypeScript Handbook Overview",
+  "sourceSlug": "ts-handbook",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المشكلة اللي الـ types بتحلها",
+    "body": "أغلب الأخطاء اللي بنكتبها هي إن قيمة من نوع استخدمت مكان نوع تاني، سواء غلطة كتابة أو فهم غلط لواجهة مكتبة.",
+    "quotes": [
+     "The most common kinds of errors that programmers write can be described as type errors: a certain kind of value was used where a different kind of value was expected."
+    ]
+   },
+   {
+    "heading": "TypeScript بيعمل إيه بالظبط",
+    "body": "TypeScript مش بيشتغل بدل JavaScript، هو بيفحص الأنواع قبل ما الكود يشتغل، و ده معنى static typechecker.",
+    "quotes": [
+     "The goal of TypeScript is to be a static typechecker for JavaScript programs - in other words, a tool that runs before your code runs (static) and ensures that the types of the program are correct (typechecked)."
+    ]
+   },
+   {
+    "heading": "JavaScript كبر إزاي",
+    "body": "الصفحة بتحكي إن JavaScript بدأت صغيرة للتفاعل البسيط، و بقت لغة أساسية للفرونت و الباك إند، و ده اللي خلق الحاجة للأنواع.",
+    "quotes": [
+     "Starting as a small scripting language for adding trivial interactivity to webpages, JavaScript has grown to be a language of choice for both frontend and backend applications of every size."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الـ Handbook و اقرا قسم About this Handbook، و اكتب جملة واحدة بتفرّق بين static و runtime بمثال من عندك.",
+  "passCheck": [
+   "الفرق بين static و runtime مكتوب بكلامك",
+   "الجملة فيها مثال من كود بسيط"
+  ]
  },
  {
   "key": "web/3/0/1",
@@ -35410,6 +35654,46 @@
   "expected": "300 15px\n600 30px\n"
  },
  {
+  "key": "web/9/0/12",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Responsive Design Course",
+  "sourceSlug": "web-learn-design",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الكورس بيغطي إيه",
+    "body": "الصفحة بتوصف الكورس إنه بيتكلم عن كل جوانب التصميم المتجاوب، بهدف إن الموقع يبان حلو و يشتغل كويس للكل.",
+    "quotes": [
+     "A course exploring all aspects of responsive design.",
+     "Learn how to make sites that look great and work well for everyone."
+    ]
+   },
+   {
+    "heading": "الـ media queries",
+    "body": "موديول الـ media queries هو اللي بيتعلمك تكيّف التصميم مع مقاسات شاشات مختلفة، و ده أول أداة في الموضوع.",
+    "quotes": [
+     "Adapt your designs to different screen sizes using CSS media queries."
+    ]
+   },
+   {
+    "heading": "مش بس المقاسات",
+    "body": "الكورس فيه موديول عن الـ internationalization، يعني تجهيز التصميم للغات و اتجاهات كتابة مختلفة، و ده جزء من التجاوب برضه.",
+    "quotes": [
+     "Prepare your designs for different languages and writing modes."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و اكتب موديولين غير الـ media queries من القايمة، و بعدين اذكر أي واحد فيهم بيهمك أكتر في شغلك.",
+  "passCheck": [
+   "موديولين مكتوبين من القايمة",
+   "سبب الاختيار مكتوب بجملة"
+  ]
+ },
+ {
   "key": "web/9/0/13",
   "trackSlug": "web",
   "phaseOrder": 9,
@@ -35503,6 +35787,45 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/9/0/2",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Learn Accessibility Course",
+  "sourceSlug": "web-learn-a11y",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الكورس بيعالج مشكلة إيه",
+    "body": "الصفحة بتقول إن الكورس عن بناء مواقع و تطبيقات يستخدمها الناس اللي عندهم إعاقات بشكل معنى و مكافئ، مش مجرد شكل.",
+    "quotes": [
+     "Design and build websites and web apps so that people with disabilities can interact in a meaningful and equivalent way."
+    ]
+   },
+   {
+    "heading": "الكورس دايم بيتحدّث",
+    "body": "زي باقي كورسات web.dev، الكورس موصوف إنه مرجع دايم بيتحدّث لرفع مستوى تطوير الويب.",
+    "quotes": [
+     "An evergreen accessibility course and reference to level up your web development."
+    ]
+   },
+   {
+    "heading": "ARIA مش بديل HTML",
+    "body": "في الكورس موديول بيتكلم عن إمتى تستخدم ARIA و إمتى تستخدم HTML، و ده سؤال بيتكرر كتير في الشغل.",
+    "quotes": [
+     "When to use ARIA versus HTML."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة الكورس و اكتب اسم موديول ARIA زي ما هو مكتوب، و بعده موديول واحد تاني بوصفه.",
+  "passCheck": [
+   "اسم موديول ARIA مكتوب زي الصفحة",
+   "موديول تاني مكتوب مع وصفه"
+  ]
  },
  {
   "key": "web/9/0/3",
