@@ -1,4 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import manifest from './app/route-manifest.json'
+
+// A track or phase that is not in the build-time snapshot answers with a real 404 status. The
+// rendered page is the same handled not-found page; only the status differs.
+function missingPath(pathname: string): boolean {
+  const m = pathname.match(/^\/tracks\/([^/]+)(?:\/([^/]+))?/)
+  if (!m) return false
+  const tracks = (manifest as { tracks?: Record<string, number[]> }).tracks || {}
+  const slugs = Object.keys(tracks)
+  if (!slugs.length) return false
+  let slug = m[1]
+  try { slug = decodeURIComponent(slug) } catch { /* keep raw */ }
+  if (!(slug in tracks)) return true
+  if (m[2] === undefined) return false
+  const order = Number(m[2])
+  return !tracks[slug].includes(order)
+}
 
 // One CSP for the whole app, built per request so it can carry a nonce. Next reads the policy
 // from the request headers and stamps its own inline bootstrap scripts with the same nonce,
@@ -22,6 +39,11 @@ export function middleware(req: NextRequest) {
   // forwarded to the renderer. Server-action POSTs pass through untouched: rewriting their
   // request headers makes Next treat the action response as a document, and the client then
   // never applies the redirect the action returned.
+  if (req.method === 'GET' && missingPath(req.nextUrl.pathname)) {
+    const res = NextResponse.rewrite(new URL('/missing', req.url), { status: 404 })
+    res.headers.set('content-security-policy', csp)
+    return res
+  }
   if (req.method !== 'GET') {
     const res = NextResponse.next()
     res.headers.set('content-security-policy', csp)
