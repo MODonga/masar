@@ -36,6 +36,9 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
   const withSource = items.filter(i => i.source && src.has(i.source)).length
   const doneCount = all.filter(k => done.has(k)).length
   const totalMinutes = lessonRows.reduce((n, l) => n + l.estMinutes, 0)
+  // A topic with no lesson yet is a real state of this page: the topic and its source are here, the
+  // lesson body is not. Say so, so a reader who came for the lesson is not left guessing.
+  const noLesson = groups.reduce((n, g, gi) => n + g.items.filter((_, ii) => !lessons.has(`${gi}:${ii}`)).length, 0)
   return (<div className="lesson-layout"><div className="lesson-main">
     <p className="muted"><Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة {p.order}{p.month && ` / ${p.month}`}</p>
     <h1>{p.title}</h1>
@@ -45,6 +48,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
     {p.intro && <p>{mixed(p.intro)}</p>}
     {!open ? null : groups.length > 0 ? (<div className="topics-panel">
       <p className="muted num">المواضيع: {items.length}{withSource === items.length ? '، كلهم جنبهم لينك مصدر رسمي اتأكدنا منه.' : `، ${withSource} منهم جنبهم لينك مصدر رسمي اتأكدنا منه، و ${items.length - withSource} من غير مصدر رسمي.`}</p>
+      {noLesson > 0 && <p className="muted num">{noLesson} من {items.length} موضوع في المحطة دي لسه من غير درس. الدرس بيتنشر لما يتجرب على محرك حقيقي، و مش بنكتب شرح من غير مصدر رسمي.</p>}
       {groups.map((g, gi) => (<section key={gi} aria-label={g.title}>{g.title !== p.title && <h2>{g.title}</h2>}<ul className="topics">{g.items.map((it, ii) => { const key = `${gi}:${ii}`; const d = done.has(key); const s = it.source ? src.get(it.source) : undefined
         return (<li key={key} className={d ? 'done' : ''}>
           <TopicForm phaseId={p.id} k={key} done={d} open={open} label={it.name} />
