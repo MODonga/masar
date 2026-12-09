@@ -6151,10 +6151,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "70\n5\nTrue\n"
   },
   {
@@ -6177,10 +6177,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "3\n1\n3.5\n"
   },
   {
@@ -6203,10 +6203,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "silver\nB\n"
   },
   {
@@ -6229,10 +6229,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "13\n"
   },
   {
@@ -6255,10 +6255,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 1,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "85\n100\n"
   },
   {
@@ -6281,10 +6281,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "<4, 6>\n<8, 12>\n"
   },
   {
@@ -6307,10 +6307,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "0\n90\n"
   },
   {
@@ -6333,10 +6333,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "25\n20\n"
   },
   {
@@ -6359,10 +6359,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "100\n0\n50\n"
   },
   {
@@ -6385,10 +6385,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 2,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "True\nTrue\n"
   },
   {
@@ -6411,10 +6411,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "6\n3\n"
   },
   {
@@ -6437,10 +6437,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "-2.94\n9.41\n"
   },
   {
@@ -6463,10 +6463,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "True\nFalse\nFalse\n"
   },
   {
@@ -6489,10 +6489,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "3\n-1.5\n"
   },
   {
@@ -6515,10 +6515,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 3,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "4\n"
   },
   {
@@ -6541,10 +6541,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "100\n0\n"
   },
   {
@@ -6567,10 +6567,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "boss\n30\n"
   },
   {
@@ -6593,10 +6593,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "10\n6\n"
   },
   {
@@ -6619,10 +6619,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "2\n2\n"
   },
   {
@@ -6645,10 +6645,10 @@
    ],
    "trackSlug": "game-dev",
    "phaseOrder": 4,
-   "status": "published",
+   "status": "draft",
    "checkedAt": "2026-12-06",
-   "executedWith": "dotnet 9.0.321 (owner re-run)",
-   "executedAt": "2026-12-07",
+   "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+   "executedAt": "2026-12-06",
    "expected": "80,50,180\n174\n"
   },
   {
@@ -8404,6 +8404,150 @@
    "expected": "assigned\nnew!>closed invalid\nreopened\n"
   },
   {
+   "sourceSlug": "iso-29119",
+   "explanation": "دورة حياة البرنامج مراحل مرتبة، كل مرحلة ليها مدخل و مخرج، و اللي بعدها بيستنى اللي قبلها.\nالترتيب مش تفضيل شخصي: لو حاولت تختبر قبل ما فيه كود، مفيش حاجة تختبرها.",
+   "code": "const phases = [\n  { name: 'plan', needs: [] },\n  { name: 'build', needs: ['plan'] },\n  { name: 'test', needs: ['build'] },\n  { name: 'release', needs: ['test'] }\n]\nfunction order(list) {\n  const done = []\n  while (done.length < list.length) {\n    for (const p of list) {\n      if (done.includes(p.name)) continue\n      if (p.needs.every((n) => done.includes(n))) done.push(p.name)\n    }\n  }\n  return done.join('>')\n}\nconsole.log(order(phases))\nconsole.log(phases.filter((p) => p.needs.length === 0).length)",
+   "exercise": "ضيف مرحلة monitoring بعد release، و اطبع الترتيب الجديد.",
+   "passCheck": [
+    "كل مرحلة بتظهر بعد اللي بتعتمد عليه",
+    "عدد المراحل اللي مالهاش تبعيات مطابق"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "build>plan>test>release\n1",
+    "plan>build>test>release\n2",
+    "plan>test>build>release\n1"
+   ],
+   "key": "qa-automation/1/0/0",
+   "topic": "What a Software Lifecycle Is",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "plan>build>test>release\n1\n"
+  },
+  {
+   "sourceSlug": "iso-29119",
+   "explanation": "في الشلال التغذية الراجعة بتيجي مرة واحدة في الآخر، و في التكراري كل دورة بترجّع معلومة.\nالفرق في زمن أول معلومة هو اللي بيحدد تكلفة التصحيح، مش شكل الخطة على الورق.",
+   "code": "function firstFeedback(cycleDays, cycles, iterative) {\n  return iterative ? cycleDays : cycleDays * cycles\n}\nconsole.log(firstFeedback(10, 4, true))\nconsole.log(firstFeedback(10, 4, false))\nconsole.log(firstFeedback(5, 6, true))",
+   "exercise": "احسب زمن أول تغذية راجعة لدورة 3 أيام في 8 دورات، و اطبع الناتج.",
+   "passCheck": [
+    "التكراري بيرجّع أول دورة بس",
+    "الشلال بيرجّع مجموع الدورات"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "40\n10\n5",
+    "10\n10\n5",
+    "10\n40\n30"
+   ],
+   "key": "qa-automation/1/0/2",
+   "topic": "Waterfall vs Iterative Delivery",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "10\n40\n5\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "طاقة الفريق في السبرنت = عدد الأفراد × الأيام × نسبة التركيز الفعلي.\nلما الاختبارات بتتحسب في نفس الطاقة، الخطة اللي بتعدي الطاقة بتفشل في النص.",
+   "code": "function capacity(people, days, focus) {\n  return Math.floor(people * days * focus)\n}\nconst cap = capacity(4, 10, 0.7)\nconst planned = 30\nconsole.log(cap)\nconsole.log(planned <= cap ? 'fits' : 'over by ' + (planned - cap))",
+   "exercise": "خلّي المخطط 40، و اطبع الفرق عن الطاقة.",
+   "passCheck": [
+    "الطاقة بتتحسب من الفريق و الأيام",
+    "المخطط اللي أكبر من الطاقة بيطلع زيادة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "28\nfits",
+    "40\nover by 2",
+    "28\nover by 12"
+   ],
+   "key": "qa-automation/1/0/3",
+   "topic": "Agile Ceremonies & Testing",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "28\nover by 2\n"
+  },
+  {
+   "sourceSlug": "iso-29119",
+   "explanation": "كل مستوى بناء في V-Model ليه مستوى اختبار مقابل: المتطلبات مع القبول، و الكود مع الوحدة.\nالربط ده بيخلي الاختبار يبدأ من بدري على مستوى المستندات مش بس بعد الكود.",
+   "code": "const pairs = {\n  requirements: 'acceptance',\n  design: 'system',\n  detailed: 'integration',\n  code: 'unit'\n}\nconst buildLevels = ['requirements', 'design', 'detailed', 'code']\nconst missing = buildLevels.filter((b) => !pairs[b])\nconsole.log(missing.length)\nconsole.log(pairs.requirements)\nconsole.log(buildLevels.map((b) => pairs[b]).join(','))",
+   "exercise": "شيل مستوى detailed من الخريطة، و اطبع عدد الناقص.",
+   "passCheck": [
+    "كل مستوى بناء ليه مستوى اختبار",
+    "الترتيب بيبدأ من القبول للوحدة"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "1\nacceptance\nacceptance,system,integration,unit",
+    "0\nsystem\nacceptance,system,integration,unit",
+    "0\nacceptance\nunit,integration,system,acceptance"
+   ],
+   "key": "qa-automation/1/0/5",
+   "topic": "V-Model & Early Testing",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "0\nacceptance\nacceptance,system,integration,unit\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "بوابات الإصدار بتتقيّم كلها، و أي بوابة فاشلة بتمنع النشر مهما كان الباقي ناجح.\nالتقرير لازم يسمي البوابة الفاشلة، مش يقول مرفوض بس.",
+   "code": "const gates = [\n  { name: 'tests green', pass: true },\n  { name: 'no blockers', pass: true },\n  { name: 'docs updated', pass: false }\n]\nconst failed = gates.filter((g) => !g.pass).map((g) => g.name)\nconsole.log(failed.length ? 'blocked: ' + failed.join(',') : 'released')\nconsole.log(gates.length - failed.length)",
+   "exercise": "خلّي كل البوابات ناجحة، و اطبع النتيجة.",
+   "passCheck": [
+    "بوابة واحدة فاشلة بتمنع النشر",
+    "عدد الناجح بيتحسب صح"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "released\n3",
+    "blocked: tests green\n2",
+    "blocked: docs updated\n3"
+   ],
+   "key": "qa-automation/1/0/10",
+   "topic": "Definition of Done & Release Gates",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "blocked: docs updated\n2\n"
+  },
+  {
+   "sourceSlug": "iso-29119",
+   "explanation": "سجل الاختبار لازم يوثّق المدخل و المتوقع و الفعلي و الحكم، عشان يبقى دليل.\nسجل ناقص حقل واحد ما ينفعش كإثبات، لأنه مش قابل للإعادة و لا للمراجعة.",
+   "code": "const required = ['id', 'input', 'expected', 'actual', 'verdict']\nconst record = {\n  id: 'T1',\n  input: 'age=20',\n  expected: 'adult',\n  actual: 'adult'\n}\nconst missing = required.filter((f) => !(f in record))\nconsole.log(missing.join(','))\nconsole.log(missing.length === 0 ? 'complete' : 'incomplete')",
+   "exercise": "ضيف verdict للسجل، و اطبع حالته.",
+   "passCheck": [
+    "الحقل الناقص بيتسمى",
+    "السجل الكامل بيتحسب complete"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "\ncomplete",
+    "actual,verdict\nincomplete",
+    "verdict\ncomplete"
+   ],
+   "key": "qa-automation/1/0/11",
+   "topic": "Test Documentation & Evidence",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 1,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "verdict\nincomplete\n"
+  },
+  {
    "key": "qa-automation/2/0/10",
    "topic": "Oracles & Expected Results",
    "sourceSlug": "istqb-ctfl",
@@ -8524,6 +8668,150 @@
    "expected": "verification\nvalidation\nunclear\n"
   },
   {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "الاختبار بيوري وجود العيوب، مش بيوري عدم وجودها، لأن اللي بيتنفذ عينة من المدخلات.\nحساب نسبة العينة بيوضح قد إيه الاستنتاج من التشغيل محدود.",
+   "code": "const inputs = 1000000\nconst sampled = 500\nconsole.log((sampled / inputs) * 100 + '% of inputs')\nconsole.log(sampled < inputs ? 'absence not proven' : 'proven')",
+   "exercise": "خلّي العينة 5000، و اطبع النسبة الجديدة.",
+   "passCheck": [
+    "النسبة بتتحسب من العينة",
+    "الاستنتاج بيقول إن الغياب مش مثبت"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "5% of inputs\nabsence not proven",
+    "0.05% of inputs\nproven",
+    "50% of inputs\nabsence not proven"
+   ],
+   "key": "qa-automation/2/0/0",
+   "topic": "What Testing Can and Cannot Prove",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "0.05% of inputs\nabsence not proven\n"
+  },
+  {
+   "sourceSlug": "iso-29119",
+   "explanation": "عملية الاختبار أنشطة ليها ترتيب: تخطيط، تحليل، تصميم، تنفيذ، تشغيل، إغلاق.\nكل نشاط ليه مخرج مكتوب، و النشاط اللي مخرجاته ناقصة بيبان فوراً في الفحص.",
+   "code": "const steps = [\n  'plan',\n  'analysis',\n  'design',\n  'implementation',\n  'execution',\n  'completion'\n]\nconst outputs = { plan: 'test plan', analysis: 'test conditions' }\nconst missing = steps.filter((s) => !outputs[s])\nconsole.log(steps.length)\nconsole.log(missing.join(','))",
+   "exercise": "ضيف مخرج لـ design، و اطبع الناقص بعدها.",
+   "passCheck": [
+    "عدد الأنشطة مطابق",
+    "الأنشطة اللي مالهاش مخرج بتتسمى"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "6\nplan,analysis",
+    "4\ndesign,implementation,execution,completion",
+    "6\ncompletion"
+   ],
+   "key": "qa-automation/2/0/3",
+   "topic": "Test Process Activities",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "6\ndesign,implementation,execution,completion\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "الاختبار الساكن بيفحص المستند أو الكود من غير تشغيل، و الديناميكي بيشغل و يشوف النتيجة.\nالاتنين بيكملوا بعض: الساكن بيمسك مشاكل بدري و الديناميكي بيكشف السلوك الفعلي.",
+   "code": "function kind(check) {\n  if (check.includes('review') || check.includes('lint')) {\n    return 'static'\n  }\n  if (check.includes('run')) return 'dynamic'\n  return 'unknown'\n}\nconst checks = ['code review', 'lint rules', 'run suite']\nconsole.log(checks.map(kind).join(','))\nconsole.log(checks.filter((c) => kind(c) === 'static').length)",
+   "exercise": "ضيف فحص اسمه 'manual inspection'، و شوف بيتصنف إيه.",
+   "passCheck": [
+    "الفحص اللي مش بيشغل بيتصنف static",
+    "عدد الفحوص الساكنة مطابق"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "static,dynamic,dynamic\n1",
+    "static,static,dynamic\n1",
+    "dynamic,dynamic,dynamic\n0"
+   ],
+   "key": "qa-automation/2/0/4",
+   "topic": "Static vs Dynamic Testing",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "static,static,dynamic\n2\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "الصندوق الأسود بيشتغل على المدخلات و المخرجات، و الأبيض بيشوف الفروع جوه الكود.\nتغطية الفروع بتتحسب من المسارات اللي الكود سلكها فعلاً مع المدخلات المستخدمة.",
+   "code": "function grade(n) {\n  if (n >= 90) return 'A'\n  if (n >= 50) return 'B'\n  return 'C'\n}\nconst inputs = [95, 60]\nconst results = inputs.map(grade)\nconsole.log(results.join(','))\nconsole.log(new Set(results).size)\nconst uncovered = inputs.length < 3\nconsole.log(uncovered ? 'branch C not covered' : 'all covered')",
+   "exercise": "ضيف مدخل 20، و اطبع حالة التغطية الجديدة.",
+   "passCheck": [
+    "المخرجات بتتحسب من المدخلات",
+    "الفرع غير المغطى بيتبين"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "A,B\n2\nall covered",
+    "A,C\n2\nbranch C not covered",
+    "A,B\n3\nbranch C not covered"
+   ],
+   "key": "qa-automation/2/0/5",
+   "topic": "Black-Box vs White-Box",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "A,B\n2\nbranch C not covered\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "الاختبار الوظيفي بيسأل: هل بيعمل اللي المفروض؟ و غير الوظيفي: بأي جودة؟\nالتصنيف بيفرق في نوع الدليل المطلوب: سلوك مقابل رقم مقاس.",
+   "code": "const checks = [\n  { name: 'login works', type: 'functional' },\n  { name: 'page loads < 2s', type: 'non-functional' },\n  { name: 'export csv', type: 'functional' }\n]\nconst fn = checks.filter((c) => c.type === 'functional').length\nconsole.log(fn)\nconsole.log(checks.length - fn)\nconsole.log(checks[1].name)",
+   "exercise": "ضيف فحص وظيفي تالت، و اطبع العدد الجديد.",
+   "passCheck": [
+    "الوظيفي و غير الوظيفي بيتفصلوا",
+    "العدد بيتحسب صح"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1\n2\npage loads < 2s",
+    "2\n1\nlogin works",
+    "3\n0\npage loads < 2s"
+   ],
+   "key": "qa-automation/2/0/6",
+   "topic": "Functional vs Non-Functional Testing",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "2\n1\npage loads < 2s\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "تقرير العيب لازم فيه خطوات إعادة و متوقع و فعلي و بيئة، عشان حد تاني يقدر يعيده.\nمن غير الحقول دي التقرير بيرجع لصاحبه بدل ما يتصلح.",
+   "code": "const fields = ['title', 'steps', 'expected', 'actual', 'env']\nconst report = {\n  title: 'crash on save',\n  steps: '1. open 2. save',\n  expected: 'saved'\n}\nconst missing = fields.filter((f) => !report[f])\nconsole.log(missing.join(','))\nconsole.log(missing.length > 1 ? 'needs rework' : 'triaged')",
+   "exercise": "ضيف actual و env للتقرير، و اطبع حالته.",
+   "passCheck": [
+    "الحقول الناقصة بتتسمى",
+    "تقرير بحقلين ناقصين بيرجع للمراجعة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "env\nneeds rework",
+    "actual,env\ntriaged",
+    "\nneeds rework"
+   ],
+   "key": "qa-automation/2/0/12",
+   "topic": "Bug Reports that Get Fixed",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 2,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "actual,env\nneeds rework\n"
+  },
+  {
    "key": "qa-automation/3/0/0",
    "topic": "Equivalence Partitioning",
    "sourceSlug": "istqb-ctfl",
@@ -8642,6 +8930,150 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "chrome/s,chrome/l,firefox/s,firefox/l\n4\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "حالة الاستخدام ليها مسار رئيسي و مسارات بديلة، و التغطية بتحسب المسارات اللي اتنفذت.\nالمسار البديل اللي ما اتغطاش هو مكان متوقع لعيب مش متكشف.",
+   "code": "const paths = ['main', 'alt:no-stock', 'alt:payment-fail']\nconst covered = ['main']\nconst missing = paths.filter((p) => !covered.includes(p))\nconsole.log(missing.length)\nconsole.log(Math.round((covered.length / paths.length) * 100) + '%')",
+   "exercise": "غطّي مسار payment-fail، و اطبع نسبة التغطية الجديدة.",
+   "passCheck": [
+    "المسارات غير المغطاة بتتحسب",
+    "نسبة التغطية بتتقرب لعدد صحيح"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "2\n67%",
+    "3\n33%",
+    "1\n33%"
+   ],
+   "key": "qa-automation/3/0/4",
+   "topic": "Use Case Testing",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "2\n33%\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "تغطية الأسطر أضعف من تغطية الفروع، و تغطية المسارات أقواهم لأنها بتجمع تركيبات.\nالفروع اللي ما اتغطتش بتظهر من مقارنة نتائج التشغيل بالفروع الموجودة.",
+   "code": "function classify(n) {\n  let out = 'low'\n  if (n > 10) out = 'high'\n  if (n > 100) out = 'huge'\n  return out\n}\nconst inputs = [5, 50]\nconst seen = inputs.map(classify)\nconst branches = [seen.includes('high'), seen.includes('huge')]\nconsole.log(seen.join(','))\nconsole.log(branches.filter(Boolean).length + '/' + branches.length)",
+   "exercise": "ضيف مدخل 500، و اطبع تغطية الفروع الجديدة.",
+   "passCheck": [
+    "المخرجات بتتحسب من المدخلات",
+    "نسبة الفروع المغطاة مطابقة"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "low,high\n2/2",
+    "low,low\n1/2",
+    "low,high\n0/2"
+   ],
+   "key": "qa-automation/3/0/7",
+   "topic": "Coverage: Statement, Branch, Path",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "low,high\n1/2\n"
+  },
+  {
+   "sourceSlug": "iso-29119",
+   "explanation": "حالة الاختبار لازم تحدد الشرط المسبق، و إلا النتيجة بتختلف حسب حالة النظام.\nالحالة اللي ناقصة شرط مسبق مش قابلة للتكرار، و بتتحسب غير صالحة.",
+   "code": "const required = ['id', 'precondition', 'steps', 'expected']\nconst cases = [\n  { id: 'TC1', precondition: 'user', steps: ['login'], expected: 'home' },\n  { id: 'TC2', steps: ['login'], expected: 'error' }\n]\nconst bad = cases\n  .filter((c) => required.some((f) => !c[f]))\n  .map((c) => c.id)\nconsole.log(bad.join(','))\nconsole.log(cases.length - bad.length)",
+   "exercise": "ضيف precondition للحالة التانية، و اطبع عدد الحالات الصالحة.",
+   "passCheck": [
+    "الحالة الناقصة بتتسمى",
+    "عدد الصالح بيتحسب صح"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "TC1,TC2\n0",
+    "TC2\n2",
+    "TC1\n1"
+   ],
+   "key": "qa-automation/3/0/8",
+   "topic": "Test Case Structure & Preconditions",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "TC2\n1\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "الاختبار السلبي بيتبني من القيود: فاضي، نوع غلط، خارج المدى.\nكل قيد بيدي حالة سلبية واحدة على الأقل، و الرسالة بتقول أي قيد اتكسر.",
+   "code": "function check(v) {\n  if (v === '') return 'empty'\n  if (typeof v !== 'number') return 'wrong type'\n  if (v < 1 || v > 10) return 'out of range'\n  return 'valid'\n}\nconsole.log(check(''))\nconsole.log(check('abc'))\nconsole.log(check(11))",
+   "exercise": "جرّب القيمة 0، و اطبع الناتج عشان تشوف أي قيد اتكسر.",
+   "passCheck": [
+    "القيمة الفاضية بترجع empty",
+    "القيمة خارج المدى بترجع out of range"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "empty\nempty\nout of range",
+    "empty\nwrong type\nvalid",
+    "wrong type\nwrong type\nout of range"
+   ],
+   "key": "qa-automation/3/0/9",
+   "topic": "Designing Negative Tests",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "empty\nwrong type\nout of range\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "جدول البيانات بيحط كل صف كحالة مستقلة بمدخل و متوقع، و التشغيل بيلف على الصفوف.\nالفشل بيترجع برقم الصف، فالتقرير بيقول أنهي حالة بالظبط اتكسرت.",
+   "code": "const rows = [\n  { id: 1, input: 2, expected: 4 },\n  { id: 2, input: 3, expected: 9 },\n  { id: 3, input: 4, expected: 15 }\n]\nconst fails = rows\n  .filter((r) => r.input * r.input !== r.expected)\n  .map((r) => r.id)\nconsole.log(fails.join(','))\nconsole.log(rows.length - fails.length)",
+   "exercise": "صلّح الصف الفاشل، و اطبع عدد الصفوف الناجحة.",
+   "passCheck": [
+    "الصف الفاشل بيتسمى برقمه",
+    "عدد الناجح مطابق"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "2\n1",
+    "3\n3",
+    "1,3\n1"
+   ],
+   "key": "qa-automation/3/0/10",
+   "topic": "Data-Driven Test Tables",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "3\n2\n"
+  },
+  {
+   "sourceSlug": "istqb-ctfl",
+   "explanation": "أولوية الحالة = خطرها × تكرار استخدامها، و الترتيب تنازلي قبل ما نحشرها في ميزانية وقت.\nالحالة اللي ما دخلتش الميزانية بتفضل معروفة، مش بتتشال بصمت.",
+   "code": "const cases = [\n  { id: 'T1', risk: 5, freq: 3, min: 10 },\n  { id: 'T2', risk: 2, freq: 1, min: 5 },\n  { id: 'T3', risk: 4, freq: 4, min: 20 }\n]\nconst ranked = cases\n  .map((c) => ({ ...c, score: c.risk * c.freq }))\n  .sort((a, b) => b.score - a.score)\nlet used = 0\nconst picked = []\nfor (const c of ranked) {\n  if (used + c.min <= 25) {\n    picked.push(c.id)\n    used += c.min\n  }\n}\nconsole.log(ranked.map((c) => c.id + ':' + c.score).join(','))\nconsole.log(picked.join(','))\nconsole.log(used)",
+   "exercise": "زوّد الميزانية لـ 40، و اطبع الحالات اللي هتدخل.",
+   "passCheck": [
+    "الترتيب تنازلي بالدرجة",
+    "الميزانية بتمنع تجاوز الوقت"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "T1:15,T3:16,T2:2\nT3,T2\n25",
+    "T3:16,T1:15,T2:2\nT3\n20",
+    "T3:16,T1:15,T2:2\nT3,T2\n30"
+   ],
+   "key": "qa-automation/3/0/11",
+   "topic": "Prioritizing Test Cases",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 3,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "T3:16,T1:15,T2:2\nT3,T2\n25\n"
   },
   {
    "key": "qa-automation/4/0/2",
@@ -8765,6 +9197,152 @@
    "expected": "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\ntrue\n"
   },
   {
+   "sourceSlug": "node-test",
+   "explanation": "الـ stack trace بيسمي الدالة و الملف و السطر اللي حصل فيه الخطأ، و أول إطار هو مكان الرمي.\nقراءة الإطار بتوديك للملف الصح على طول بدل ما تدور في المشروع كله.",
+   "code": "const trace = [\n  'Error: boom',\n  '    at parse (src/parse.js:12:5)',\n  '    at run (src/run.js:40:9)'\n]\nconst frames = trace.filter((l) => l.includes('at '))\nfunction where(line) {\n  const m = line.match(/\\(?([^\\s()]+):(\\d+):\\d+\\)?/)\n  return m ? m[1] + ':' + m[2] : 'unknown'\n}\nconsole.log(frames.length)\nconsole.log(where(frames[0]))\nconsole.log(where('Error: boom'))",
+   "exercise": "اقرأ الإطار التاني، و اطبع الملف و السطر بتاعه.",
+   "passCheck": [
+    "عدد الإطارات بيتحسب",
+    "الإطار بيرجع ملف و سطر",
+    "السطر اللي بلا إطار بيرجع unknown"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "3\nsrc/parse.js:12\nunknown",
+    "2\nat parse (src/parse.js:12\nunknown",
+    "2\nsrc/run.js:40\nunknown"
+   ],
+   "key": "qa-automation/4/0/0",
+   "topic": "Reading Stack Traces",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "2\nsrc/parse.js:12\nunknown\n"
+  },
+  {
+   "sourceSlug": "node-test",
+   "explanation": "الـ describe بتجمع الحالات في مجموعة، و كل it بياخد اسمه الكامل من المجموعة.\nالاسم الكامل هو اللي بيظهر في التقرير، فالتجميع بيخلي الفشل مفهوم من غير ما تفتح الملف.",
+   "code": "const groups = [\n  { name: 'cart', tests: ['adds', 'removes'] },\n  { name: 'checkout', tests: ['pays'] }\n]\nconst full = groups.flatMap((g) =>\n  g.tests.map((t) => g.name + ' > ' + t)\n)\nconsole.log(full.join('|'))\nconsole.log(full.length)",
+   "exercise": "ضيف اختبار تاني لمجموعة checkout، و اطبع العدد الجديد.",
+   "passCheck": [
+    "الاسم الكامل فيه المجموعة و الحالة",
+    "العدد مطابق لكل الحالات"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "cart > adds|cart > removes|checkout > pays\n2",
+    "adds|removes|pays\n3",
+    "cart.adds|cart.removes|checkout.pays\n3"
+   ],
+   "key": "qa-automation/4/0/3",
+   "topic": "Test Structure with node:test",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "cart > adds|cart > removes|checkout > pays\n3\n"
+  },
+  {
+   "sourceSlug": "node-test",
+   "explanation": "أي حالة بتتعمل بره الاختبار و بتتشارك بينهم بتخلي النتيجة تعتمد على ترتيب التشغيل.\nالتصفير بين الاختبارات بيرجّع كل واحد لنفس نقطة البداية.",
+   "code": "const shared = []\nfunction testA() {\n  shared.push('a')\n  return shared.length\n}\nfunction testB() {\n  return shared.length\n}\nconsole.log(testA())\nconsole.log(testB())\nshared.length = 0\nfunction testB2() {\n  return shared.length\n}\nconsole.log(testB2())",
+   "exercise": "شيل التصفير، و اطبع نتيجة testB2 عشان تشوف التسريب.",
+   "passCheck": [
+    "الحالة المشتركة بتأثر على الاختبار التاني",
+    "التصفير بيرجع القيمة لأصلها"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "1\n2\n0",
+    "0\n1\n0",
+    "1\n1\n1"
+   ],
+   "key": "qa-automation/4/0/5",
+   "topic": "Test Isolation & Shared State",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "1\n1\n0\n"
+  },
+  {
+   "sourceSlug": "node-test",
+   "explanation": "الـ rejection لازم يتلقط بـ try/catch أو catch، و إلا الاختبار بيفشل بسبب خارج عنه.\nالرفض بقيمة مش Error مالوش message، فالتقرير بيطلع undefined لو ما اتعاملتش معاه.",
+   "code": "async function run(promise) {\n  try {\n    const v = await promise\n    return 'resolved:' + v\n  } catch (e) {\n    return 'rejected:' + e.message\n  }\n}\nconsole.log(await run(Promise.resolve('ok')))\nconsole.log(await run(Promise.reject(new Error('boom'))))\nconsole.log(await run(Promise.reject('plain')))",
+   "exercise": "ارفض بقيمة رقم، و اطبع الناتج عشان تشوف الفرق.",
+   "passCheck": [
+    "النجاح بيرجع القيمة",
+    "الرفض بيرجع الرسالة",
+    "الرفض بقيمة بلا message بيبان"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "resolved:ok\nrejected:boom\nrejected:plain",
+    "resolved:ok\nrejected:Error: boom\nrejected:undefined",
+    "resolved:ok\nresolved:boom\nrejected:undefined"
+   ],
+   "key": "qa-automation/4/0/8",
+   "topic": "Promise Rejection Cases",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "resolved:ok\nrejected:boom\nrejected:undefined\n"
+  },
+  {
+   "sourceSlug": "mdn-js",
+   "explanation": "المساعد النقي بياخد قيمة و يرجّع قيمة، فبيتختبر لوحده و يتستخدم في أي اختبار.\nتنظيف النص لشكل موحد بيمنع اختلافات التسمية بين الاختبارات و الملفات.",
+   "code": "function slug(text) {\n  return text\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-|-$/g, '')\n}\nconst inputs = ['Login Page', 'Cart -- Items', '  ok  ']\nconsole.log(inputs.map(slug).join(','))\nconsole.log(slug('!!').length)",
+   "exercise": "جرّب نص فيه أرقام و رموز، و اطبع الناتج.",
+   "passCheck": [
+    "المسافات و الرموز بتتحول لشرطة واحدة",
+    "نص بلا حروف بيرجع فاضي"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "login-page,cart-items,ok\n1",
+    "Login-Page,Cart-Items,ok\n0",
+    "login-page,cart-items,ok\n2"
+   ],
+   "key": "qa-automation/4/0/10",
+   "topic": "Helper Modules & Utilities",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "login-page,cart-items,ok\n0\n"
+  },
+  {
+   "sourceSlug": "node-test",
+   "explanation": "الـ spy بيسجل كل نداء و بيرجّع نتيجة محددة، فبتقدر تتأكد إن النداء حصل و بالمعاملات الصح.\nمن غير الـ spy الاختبار بيعتمد على أثر خارجي زي إرسال بريد حقيقي.",
+   "code": "function makeSpy(impl) {\n  const spy = (...args) => {\n    spy.calls.push(args)\n    return impl ? impl(...args) : undefined\n  }\n  spy.calls = []\n  return spy\n}\nconst send = makeSpy((to) => 'sent to ' + to)\nconsole.log(send('a@x'))\nconsole.log(send('b@x'))\nconsole.log(send.calls.length)\nconsole.log(send.calls[0][0])",
+   "exercise": "ضيف نداء تالت، و اطبع عدد النداءات.",
+   "passCheck": [
+    "كل نداء بيتسجل بمعاملاته",
+    "النتيجة بترجع من التنفيذ المحدد"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "sent to a@x\nsent to b@x\n1\na@x",
+    "sent to a@x\nsent to b@x\n2\nb@x",
+    "sent to a@x\nsent to b@x\n2\nundefined"
+   ],
+   "key": "qa-automation/4/0/11",
+   "topic": "Mocking with Test Doubles",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 4,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "sent to a@x\nsent to b@x\n2\na@x\n"
+  },
+  {
    "key": "qa-automation/5/0/2",
    "topic": "Locator Strategy: Role, Text, CSS",
    "sourceSlug": "pw-locators",
@@ -8885,6 +9463,150 @@
    "expected": "ok,not-found,client-error,server-error\nother\n"
   },
   {
+   "sourceSlug": "mdn-testing",
+   "explanation": "المتصفح بيحلل الـ HTML لشجرة DOM، و يبني CSSOM، بعدها يحسب التخطيط ثم يرسم.\nكل مرحلة بتعتمد على اللي قبلها، فخطأ في الـ DOM بيظهر في التخطيط مش في التحليل.",
+   "code": "const stages = ['parse', 'dom', 'cssom', 'layout', 'paint']\nfunction after(stage) {\n  const i = stages.indexOf(stage)\n  return i === -1 ? 'unknown' : stages.slice(i + 1).join('>')\n}\nconsole.log(stages.length)\nconsole.log(after('cssom'))\nconsole.log(after('paint').length)",
+   "exercise": "اطبع المراحل اللي بعد dom، و شوف الترتيب.",
+   "passCheck": [
+    "عدد المراحل مطابق",
+    "المراحل اللي بعد مرحلة معينة بترجع بالترتيب"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "4\nlayout>paint\n0",
+    "5\nlayout>paint\n1",
+    "5\ndom>cssom>layout>paint\n0"
+   ],
+   "key": "qa-automation/5/0/0",
+   "topic": "How Browsers Render a Page",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "5\nlayout>paint\n0\n"
+  },
+  {
+   "sourceSlug": "mdn-js",
+   "explanation": "الـ selector بيطابق عناصر حسب الصفة، و الاختبار بيشوف العناصر المطابقة بس.\nلو كلاس مشترك بين أكتر من عنصر، الـ selector بيرجع أكتر من واحد و لازم تحديد أدق.",
+   "code": "const tree = [\n  { tag: 'div', cls: ['card'] },\n  { tag: 'button', cls: ['btn', 'primary'] },\n  { tag: 'a', cls: ['btn'] }\n]\nfunction select(cls) {\n  return tree.filter((n) => n.cls.includes(cls)).map((n) => n.tag)\n}\nconsole.log(select('btn').join(','))\nconsole.log(select('card').length)",
+   "exercise": "اعمل selector على الكلاس primary، و اطبع العنصر اللي بيرجع.",
+   "passCheck": [
+    "الكلاس المشترك بيرجع أكتر من عنصر",
+    "الكلاس الفريد بيرجع عنصر واحد"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "button\n1",
+    "button,a\n2",
+    "div\n1"
+   ],
+   "key": "qa-automation/5/0/1",
+   "topic": "DOM Structure & Selectors",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "button,a\n1\n"
+  },
+  {
+   "sourceSlug": "pw-best-practices",
+   "explanation": "المحتوى المتغير بيحتاج انتظار لحد ما القيمة تثبت، مش قراءة واحدة.\nالثبات لعدد قراءات متتالية بيمنع الاختبار من إنه يقرا قيمة في نص التحديث.",
+   "code": "function waitStable(values, needed) {\n  let stable = 0\n  let last\n  for (let i = 0; i < values.length; i++) {\n    if (values[i] === last) stable++\n    else {\n      stable = 1\n      last = values[i]\n    }\n    if (stable >= needed) return 'stable at ' + i\n  }\n  return 'never stable'\n}\nconsole.log(waitStable(['a', 'a', 'a'], 2))\nconsole.log(waitStable(['a', 'b', 'a', 'b'], 2))",
+   "exercise": "اطلب ثبات 3 قراءات على نفس القيم، و اطبع الناتج.",
+   "passCheck": [
+    "الثبات بيتحسب بعدد قراءات متتالية",
+    "القيم المتغيرة ما بتوصلش للثبات"
+   ],
+   "estMinutes": 25,
+   "wrong": [
+    "stable at 2\nnever stable",
+    "stable at 1\nstable at 3",
+    "never stable\nnever stable"
+   ],
+   "key": "qa-automation/5/0/4",
+   "topic": "Handling Dynamic Content",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "stable at 1\nnever stable\n"
+  },
+  {
+   "sourceSlug": "mdn-testing",
+   "explanation": "كل حقل ليه قاعدة، و التحقق بيجمع كل الحقول الغلط في رسالة واحدة.\nالاختبار بيغطي الحقل الغلط لوحده و الاتنين مع بعض.",
+   "code": "const rules = {\n  email: (v) => v.includes('@') && v.includes('.'),\n  age: (v) => Number.isInteger(v) && v >= 18\n}\nfunction validate(form) {\n  const bad = Object.keys(rules).filter((k) => !rules[k](form[k]))\n  return bad.length ? 'invalid: ' + bad.join(',') : 'valid'\n}\nconsole.log(validate({ email: 'a@b.co', age: 20 }))\nconsole.log(validate({ email: 'nope', age: 20 }))\nconsole.log(validate({ email: 'a@b.co', age: 12 }))",
+   "exercise": "ابعت الحقلين غلط، و اطبع رسالة الفشل.",
+   "passCheck": [
+    "الحقل الغلط بيتسمى",
+    "النموذج السليم بيرجع valid"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "valid\ninvalid: email\nvalid",
+    "valid\ninvalid: email,age\ninvalid: age",
+    "invalid: email\ninvalid: email\ninvalid: age"
+   ],
+   "key": "qa-automation/5/0/5",
+   "topic": "Forms & Input Validation",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "valid\ninvalid: email\ninvalid: age\n"
+  },
+  {
+   "sourceSlug": "mdn-testing",
+   "explanation": "كل متصفح بيدعم مجموعة ميزات مختلفة، فالميزة اللي شغالة في واحد ممكن تغيب في التاني.\nمصفوفة الدعم بتوريك المتصفحات الناقصة قبل ما تكتب اختبار مش هينفع.",
+   "code": "const support = {\n  chrome: ['grid', 'dialog'],\n  firefox: ['grid'],\n  safari: ['grid', 'dialog', 'webgl2']\n}\nconst feature = 'dialog'\nconst missing = Object.keys(support).filter(\n  (b) => !support[b].includes(feature)\n)\nconsole.log(missing.join(','))\nconsole.log(Object.keys(support).length - missing.length)",
+   "exercise": "جرّب ميزة webgl2، و اطبع المتصفحات الناقصة.",
+   "passCheck": [
+    "المتصفح الناقص بيتسمى",
+    "عدد الداعمين مطابق"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "firefox\n1",
+    "chrome,firefox\n1",
+    "\n3"
+   ],
+   "key": "qa-automation/5/0/7",
+   "topic": "Cross-Browser Testing",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "firefox\n2\n"
+  },
+  {
+   "sourceSlug": "pw-best-practices",
+   "explanation": "الاختبار المتذبذب بيفشل أحياناً و بينجح أحياناً بنفس الكود، فمعدل الفشل هو الدليل.\nالمعدل بين صفر و النص معناه تذبذب، و صفر أو نص و فوق ليهم تفسيرات تانية.",
+   "code": "const runs = [1, 1, 0, 1, 0, 1, 1, 1]\nconst fails = runs.filter((r) => r === 0).length\nconst rate = Math.round((fails / runs.length) * 100)\nconsole.log(fails)\nconsole.log(rate + '%')\nconsole.log(rate > 0 && rate < 50 ? 'flaky' : 'stable or broken')",
+   "exercise": "خلّي كل التشغيلات ناجحة، و اطبع التصنيف.",
+   "passCheck": [
+    "عدد الفشل بيتحسب من التشغيلات",
+    "المعدل بيتحول لنسبة مئوية"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "2\n25%\nstable or broken",
+    "2\n75%\nflaky",
+    "6\n25%\nflaky"
+   ],
+   "key": "qa-automation/5/0/12",
+   "topic": "Flaky Test Diagnosis",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 5,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "2\n25%\nflaky\n"
+  },
+  {
    "key": "qa-automation/6/0/1",
    "topic": "Test Structure: test, expect, Hooks",
    "sourceSlug": "pw-writing-tests",
@@ -9003,6 +9725,150 @@
    "status": "published",
    "checkedAt": "2026-12-06",
    "expected": "200\n500\n404\n"
+  },
+  {
+   "sourceSlug": "pw-intro",
+   "explanation": "إعداد التشغيل بيتجمع من قيم افتراضية و تعديلات البيئة، و التعديل بيغلب الافتراضي.\nعلى الـ CI بنقلل العمال و نزود المحاولات، فالإعداد نفسه بيتغير مش الكود.",
+   "code": "const defaults = { headless: true, retries: 0, workers: 4 }\nconst ci = { retries: 2, workers: 2 }\nconst config = { ...defaults, ...ci }\nconsole.log(config.headless)\nconsole.log(config.retries)\nconsole.log(config.workers * config.retries + 1)",
+   "exercise": "خلّي headless = false في إعداد الـ CI، و اطبع القيمة النهائية.",
+   "passCheck": [
+    "التعديل بيغلب القيمة الافتراضية",
+    "القيم اللي ما اتعدلتش بتفضل زي ما هي"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "true\n0\n1",
+    "false\n2\n5",
+    "true\n2\n9"
+   ],
+   "key": "qa-automation/6/0/0",
+   "topic": "Installing & Running Playwright",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "true\n2\n5\n"
+  },
+  {
+   "sourceSlug": "pw-best-practices",
+   "explanation": "الـ assertion بتعيد المحاولة لحد المهلة، فبتنجح لما الحالة توصل للقيمة المطلوبة.\nلما الحالة ما توصلش، الرسالة بتبقى timeout واضح مش فشل غامض.",
+   "code": "function expectEventually(states, match, maxTries) {\n  for (let i = 0; i < maxTries; i++) {\n    if (match(states[i])) return 'passed at try ' + (i + 1)\n  }\n  return 'timed out'\n}\nconst states = ['loading', 'loading', 'ready']\nconsole.log(expectEventually(states, (s) => s === 'ready', 3))\nconsole.log(expectEventually(states, (s) => s === 'error', 3))",
+   "exercise": "قلل المحاولات لـ 2، و اطبع نتيجة الحالة اللي بتوصل في التالتة.",
+   "passCheck": [
+    "النجاح بيظهر برقم المحاولة",
+    "الحالة اللي ما بتيجيش بترجع timeout"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "passed at try 1\ntimed out",
+    "passed at try 3\npassed at try 3",
+    "passed at try 2\ntimed out"
+   ],
+   "key": "qa-automation/6/0/3",
+   "topic": "Assertions on Page State",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "passed at try 3\ntimed out\n"
+  },
+  {
+   "sourceSlug": "pw-writing-tests",
+   "explanation": "كل نافذة منبثقة أو إطار أو تاب ليه سياقه الخاص، و التعامل لازم يكون جوه السياق الصح.\nالتوجيه حسب النوع بيمنع محاولة البحث عن عنصر في الإطار الغلط.",
+   "code": "const actions = [\n  { type: 'dialog', text: 'confirm' },\n  { type: 'frame', text: 'pay' },\n  { type: 'page', text: 'docs' }\n]\nfunction handle(a) {\n  if (a.type === 'dialog') return 'dialog:' + a.text\n  if (a.type === 'frame') return 'frame:' + a.text\n  return 'page:' + a.text\n}\nconsole.log(actions.map(handle).join('|'))\nconsole.log(actions.filter((a) => a.type !== 'page').length)",
+   "exercise": "ضيف إجراء في إطار تاني، و اطبع عدد الإجراءات اللي مش في الصفحة الرئيسية.",
+   "passCheck": [
+    "كل نوع بيتوجه لسياقه",
+    "العدد بيتحسب من الأنواع"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "dialog:confirm|frame:pay|page:docs\n3",
+    "page:confirm|page:pay|page:docs\n2",
+    "dialog:confirm|frame:pay\n2"
+   ],
+   "key": "qa-automation/6/0/6",
+   "topic": "Dialogs, Frames & Tabs",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "dialog:confirm|frame:pay|page:docs\n2\n"
+  },
+  {
+   "sourceSlug": "pw-writing-tests",
+   "explanation": "التقسيم بيقسم الاختبارات على شظايا، و كل شظية بتتقسم على العمال جواها.\nالحساب بيوريك زمن الدورة المتوقع قبل ما تشغل الـ CI، فتعرف لو العمال زيادة على الشغل.",
+   "code": "function plan(tests, workers, shards) {\n  const perShard = Math.ceil(tests / shards)\n  const perWorker = Math.ceil(tests / (shards * workers))\n  return perShard + '/' + perWorker\n}\nconsole.log(plan(100, 2, 4))\nconsole.log(plan(10, 1, 3))",
+   "exercise": "احسب الخطة لـ 30 اختبار على 3 شظايا و 2 عمال، و اطبع الناتج.",
+   "passCheck": [
+    "عدد الاختبارات لكل شظية بيتحسب بالتقريب لأعلى",
+    "عدد الاختبارات لكل عامل بيتحسب من الشظايا"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "25/12\n4/4",
+    "100/50\n10/3",
+    "25/13\n3/3"
+   ],
+   "key": "qa-automation/6/0/9",
+   "topic": "Parallelism & Sharding",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "25/13\n4/4\n"
+  },
+  {
+   "sourceSlug": "pw-fixtures",
+   "explanation": "تسجيل الدخول مرة واحدة و تخزين الحالة بيوفر وقت كل اختبار محتاج جلسة.\nالشرط إن الحالة تتخزن قبل الاختبارات و تتستخدم من غير تسجيل جديد.",
+   "code": "const state = { cookies: [] }\nlet logins = 0\nfunction ensureAuth() {\n  if (state.cookies.length === 0) {\n    state.cookies.push('session=abc')\n    logins++\n  }\n  return state.cookies.length\n}\nconsole.log(ensureAuth())\nconsole.log(ensureAuth())\nconsole.log(logins)",
+   "exercise": "امسح الكوكيز قبل النداء التالت، و اطبع عدد مرات الدخول.",
+   "passCheck": [
+    "الدخول بيحصل مرة واحدة",
+    "النداء التاني بيلاقي الحالة موجودة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "1\n2\n2",
+    "2\n2\n1",
+    "1\n1\n2"
+   ],
+   "key": "qa-automation/6/0/10",
+   "topic": "Auth State & Storage Reuse",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "1\n1\n1\n"
+  },
+  {
+   "sourceSlug": "pw-locators",
+   "explanation": "الـ selector المستقر بيعتمد على الدور أو معرّف اختبار، مش على الشكل أو الترتيب.\nتقييم الـ selector بقواعد واضحة بيخلي المراجعة موضوعية بدل رأي.",
+   "code": "const checks = [\n  { rule: 'role', weight: 3 },\n  { rule: 'text', weight: 2 },\n  { rule: 'testid', weight: 3 },\n  { rule: 'css', weight: 1 }\n]\nfunction score(sel) {\n  return checks\n    .filter((c) => sel.startsWith(c.rule))\n    .reduce((a, c) => a + c.weight, 0)\n}\nconsole.log(score('role=button'))\nconsole.log(score('css=.btn'))\nconsole.log(score('testid=save'))",
+   "exercise": "قيّم selector بيبدأ بـ text، و اطبع درجته.",
+   "passCheck": [
+    "الدرجة بتتجمع من القواعد المطابقة",
+    "الـ css بيدي أقل درجة"
+   ],
+   "estMinutes": 20,
+   "wrong": [
+    "3\n2\n3",
+    "3\n1\n2",
+    "6\n1\n3"
+   ],
+   "key": "qa-automation/6/0/11",
+   "topic": "Stable Selector Checklist",
+   "lang": "js",
+   "trackSlug": "qa-automation",
+   "phaseOrder": 6,
+   "status": "published",
+   "checkedAt": "2026-12-06",
+   "expected": "3\n1\n3\n"
   },
   {
    "key": "qa-automation/7/0/1",
@@ -14317,6 +15183,186 @@
    "id": "qa-automation/1/0/4#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد ترتيب المراحل؟",
+   "options": [
+    "التبعيات بين مخرجات و مدخلات المراحل",
+    "اسم المرحلة",
+    "عدد الملفات",
+    "حجم الفريق"
+   ],
+   "correctIndex": 0,
+   "why": "المرحلة بتبدأ لما مدخلاتها تبقى جاهزة.",
+   "lessonKey": "qa-automation/1/0/0",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لو مرحلة اتعملت بدري؟",
+   "options": [
+    "بتشتغل على مدخلات ناقصة",
+    "بتسرع التسليم",
+    "بتقلل التكلفة",
+    "مفيش تأثير"
+   ],
+   "correctIndex": 0,
+   "why": "المخرج بيبقى مبني على مدخل مش جاهز.",
+   "lessonKey": "qa-automation/1/0/0",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه الفرق الأساسي بين الشلال و التكراري؟",
+   "options": [
+    "زمن أول تغذية راجعة",
+    "عدد الملفات",
+    "لغة الكود",
+    "حجم الفريق"
+   ],
+   "correctIndex": 0,
+   "why": "الفرق بيظهر في سرعة المعلومة الراجعة.",
+   "lessonKey": "qa-automation/1/0/2",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/2#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه التغذية الراجعة المتأخرة أغلى؟",
+   "options": [
+    "لأن التصحيح بيحصل بعد ما بنى عليه شغل تاني",
+    "لأن الملفات بتكبر",
+    "لأن الفريق بيقل",
+    "لأن الاختبارات بتبطأ"
+   ],
+   "correctIndex": 0,
+   "why": "التغيير بيرجع يفك شغل متراكم.",
+   "lessonKey": "qa-automation/1/0/2",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/2#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بتحدده الطاقة في السبرنت؟",
+   "options": [
+    "الكمية اللي الفريق يقدر يخلصها فعلاً",
+    "عدد الاجتماعات",
+    "عدد الملفات",
+    "حجم المنتج"
+   ],
+   "correctIndex": 0,
+   "why": "الطاقة سقف واقعي للخطة.",
+   "lessonKey": "qa-automation/1/0/3",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنحسب نسبة تركيز أقل من 100%؟",
+   "options": [
+    "لأن وقت الفريق مش كله شغل مباشر",
+    "لأن الاختبارات بتبطأ",
+    "لأن الأداة بطيئة",
+    "لأن المنتج كبير"
+   ],
+   "correctIndex": 0,
+   "why": "الاجتماعات و الدعم بياكلوا وقت.",
+   "lessonKey": "qa-automation/1/0/3",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيقابله مستوى المتطلبات في V-Model؟",
+   "options": [
+    "اختبار القبول",
+    "اختبار الوحدة",
+    "اختبار التكامل",
+    "اختبار النظام"
+   ],
+   "correctIndex": 0,
+   "why": "المتطلبات بتتحقق على مستوى القبول.",
+   "lessonKey": "qa-automation/1/0/5",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة الربط بين المستويات؟",
+   "options": [
+    "الاختبار بيبدأ من بدري على المستندات",
+    "تقليل عدد الاختبارات",
+    "زيادة السرعة",
+    "إلغاء التوثيق"
+   ],
+   "correctIndex": 0,
+   "why": "كل مستوى بناء له مستوى تحقق.",
+   "lessonKey": "qa-automation/1/0/5",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى الإصدار بيتمنع؟",
+   "options": [
+    "لما أي بوابة تفشل",
+    "لما كل البوابات تفشل",
+    "لما نص البوابات تفشل",
+    "لما المستخدم يطلب"
+   ],
+   "correctIndex": 0,
+   "why": "البوابات شرط كلي.",
+   "lessonKey": "qa-automation/1/0/10",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يوضحه تقرير البوابات؟",
+   "options": [
+    "اسم البوابة الفاشلة",
+    "عدد الملفات",
+    "وقت البناء",
+    "اسم المطور"
+   ],
+   "correctIndex": 0,
+   "why": "التسمية بتوجه الإصلاح.",
+   "lessonKey": "qa-automation/1/0/10",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي السجل دليل؟",
+   "options": [
+    "وجود المدخل و المتوقع و الفعلي و الحكم",
+    "طول التقرير",
+    "اسم الأداة",
+    "تاريخ الإنشاء بس"
+   ],
+   "correctIndex": 0,
+   "why": "من غيرهم مش قابل للإعادة.",
+   "lessonKey": "qa-automation/1/0/11",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي يحصل لسجل ناقص حقل؟",
+   "options": [
+    "بيتحسب غير مكتمل",
+    "بيتحسب مكتمل",
+    "بيتشال من التقرير",
+    "بيتحول لملف"
+   ],
+   "correctIndex": 0,
+   "why": "الحقل الناقص بيكسر الإثبات.",
+   "lessonKey": "qa-automation/1/0/11",
+   "phaseKey": "qa-automation/1",
+   "id": "qa-automation/1/0/11#q2"
+  },
+  {
    "lessonKey": "qa-automation/2/0/10",
    "kind": "concept",
    "prompt": "إيه اللي بيحدد إن النتيجة صح؟",
@@ -14465,6 +15511,186 @@
    "why": "الحاجة الصح فعلاً.",
    "phaseKey": "qa-automation/2",
    "id": "qa-automation/2/0/1#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيثبته الاختبار؟",
+   "options": [
+    "وجود عيوب في اللي اتشغّل",
+    "غياب كل العيوب",
+    "جودة التصميم",
+    "سرعة الفريق"
+   ],
+   "correctIndex": 0,
+   "why": "التشغيل بيغطي عينة من المدخلات.",
+   "lessonKey": "qa-automation/2/0/0",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه ما ينفعش نقول إن الغياب مثبت؟",
+   "options": [
+    "لأن المدخلات اللي اتغطت جزء من الكل",
+    "لأن الأدوات بطيئة",
+    "لأن الفريق صغير",
+    "لأن الكود طويل"
+   ],
+   "correctIndex": 0,
+   "why": "العينة ما بتمثلش كل الحالات.",
+   "lessonKey": "qa-automation/2/0/0",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز كل نشاط في عملية الاختبار؟",
+   "options": [
+    "مخرج مكتوب",
+    "عدد الملفات",
+    "اسم الأداة",
+    "حجم الفريق"
+   ],
+   "correctIndex": 0,
+   "why": "المخرج هو دليل إتمام النشاط.",
+   "lessonKey": "qa-automation/2/0/3",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بيتحسب النشاط ناقص؟",
+   "options": [
+    "لما مخرجاته مش موجودة",
+    "لما بياخد وقت",
+    "لما بيتعمل مرتين",
+    "لما بيتعمله مراجعة"
+   ],
+   "correctIndex": 0,
+   "why": "بدون مخرج مفيش أثر.",
+   "lessonKey": "qa-automation/2/0/3",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيميز الاختبار الساكن؟",
+   "options": [
+    "بيتفحص من غير تشغيل",
+    "بيشغل الكود مرتين",
+    "بيحتاج سيرفر",
+    "بيختبر الأداء"
+   ],
+   "correctIndex": 0,
+   "why": "المراجعة و اللينت مش بيشغلوا البرنامج.",
+   "lessonKey": "qa-automation/2/0/4",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/4#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه الاتنين مكملين لبعض؟",
+   "options": [
+    "الساكن بيمسك بدري و الديناميكي بيكشف السلوك",
+    "لأنهم نفس الحاجة",
+    "لأن الاتنين بيكلفوا نفس التكلفة",
+    "لأن الديناميكي بيلغي الساكن"
+   ],
+   "correctIndex": 0,
+   "why": "كل واحد بيكشف نوع مختلف.",
+   "lessonKey": "qa-automation/2/0/4",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/4#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيشتغل عليه الصندوق الأسود؟",
+   "options": [
+    "المدخلات و المخرجات",
+    "الفروع جوه الكود",
+    "الملفات",
+    "الشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "المستخدم بيشوف السلوك بس.",
+   "lessonKey": "qa-automation/2/0/5",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنقيس تغطية الفروع؟",
+   "options": [
+    "بمقارنة الفروع اللي الكود سلكها بالفروع الموجودة",
+    "بعدد الملفات",
+    "بعدد الأسطر",
+    "بوقت التنفيذ"
+   ],
+   "correctIndex": 0,
+   "why": "التغطية بتتحسب من المسارات الفعلية.",
+   "lessonKey": "qa-automation/2/0/5",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه سؤال الاختبار الوظيفي؟",
+   "options": [
+    "هل بيعمل اللي المفروض؟",
+    "بأي سرعة؟",
+    "بأي تكلفة؟",
+    "بأي لغة؟"
+   ],
+   "correctIndex": 0,
+   "why": "الوظيفة هي المعيار.",
+   "lessonKey": "qa-automation/2/0/6",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه نوع دليل الاختبار غير الوظيفي؟",
+   "options": [
+    "رقم مقاس زي الزمن",
+    "نص الخطوات",
+    "اسم المستخدم",
+    "عدد الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "الجودة بتتقاس بأرقام.",
+   "lessonKey": "qa-automation/2/0/6",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيخلي العيب قابل للإعادة؟",
+   "options": [
+    "خطوات واضحة و بيئة محددة",
+    "عنوان قصير",
+    "صورة بس",
+    "اسم المطور"
+   ],
+   "correctIndex": 0,
+   "why": "من غير خطوات مفيش إعادة.",
+   "lessonKey": "qa-automation/2/0/12",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لتقرير ناقص؟",
+   "options": [
+    "بيرجع لصاحبه للمراجعة",
+    "بيتصلح على طول",
+    "بيتشال من النظام",
+    "بيتحول لمهمة جديدة"
+   ],
+   "correctIndex": 0,
+   "why": "التقرير الناقص بيضيع وقت.",
+   "lessonKey": "qa-automation/2/0/12",
+   "phaseKey": "qa-automation/2",
+   "id": "qa-automation/2/0/12#q2"
   },
   {
    "lessonKey": "qa-automation/3/0/0",
@@ -14617,6 +15843,186 @@
    "id": "qa-automation/3/0/5#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يتغطى في حالة الاستخدام؟",
+   "options": [
+    "المسار الرئيسي و المسارات البديلة",
+    "المسار الرئيسي بس",
+    "المسار البديل بس",
+    "لا شيء"
+   ],
+   "correctIndex": 0,
+   "why": "البديل هو مكان العيوب.",
+   "lessonKey": "qa-automation/3/0/4",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/4#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى مسار غير مغطى؟",
+   "options": [
+    "سلوك متاح من غير اختبار",
+    "ملف ناقص",
+    "خطأ إملائي",
+    "بطء في التنفيذ"
+   ],
+   "correctIndex": 0,
+   "why": "المستخدم ممكن يوصله.",
+   "lessonKey": "qa-automation/3/0/4",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/4#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أقوى أنواع التغطية الثلاثة؟",
+   "options": [
+    "تغطية المسارات",
+    "تغطية الأسطر",
+    "تغطية الفروع",
+    "تغطية الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "المسار بيجمع تركيبات الفروع.",
+   "lessonKey": "qa-automation/3/0/7",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/7#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه تغطية الأسطر أضعف؟",
+   "options": [
+    "لأن السطر ممكن يتنفذ من غير ما كل فرع يتجرب",
+    "لأنها أبطأ",
+    "لأنها تحتاج أدوات",
+    "لأنها بتشغل السيرفر"
+   ],
+   "correctIndex": 0,
+   "why": "التنفيذ مش معناه تغطية كل مسار.",
+   "lessonKey": "qa-automation/3/0/7",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه الشرط المسبق مهم؟",
+   "options": [
+    "عشان النتيجة تبقى قابلة للتكرار",
+    "عشان التقرير أطول",
+    "عشان السرعة",
+    "عشان الأداة"
+   ],
+   "correctIndex": 0,
+   "why": "بدونه الحالة بتختلف.",
+   "lessonKey": "qa-automation/3/0/8",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/8#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي يحصل لحالة بلا شرط مسبق؟",
+   "options": [
+    "بتتحسب غير صالحة",
+    "بتعدي عادي",
+    "بتتحول لسيناريو",
+    "بتتشال من التقرير"
+   ],
+   "correctIndex": 0,
+   "why": "مش قابلة للإعادة.",
+   "lessonKey": "qa-automation/3/0/8",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "من فين بنطلع الحالات السلبية؟",
+   "options": [
+    "من القيود المفروضة على المدخل",
+    "من عدد الملفات",
+    "من اسم الأداة",
+    "من حجم الفريق"
+   ],
+   "correctIndex": 0,
+   "why": "كل قيد بيكسر بطريقة.",
+   "lessonKey": "qa-automation/3/0/9",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي لازم تقوله رسالة الخطأ؟",
+   "options": [
+    "أي قيد اتكسر",
+    "اسم المطور",
+    "وقت التنفيذ",
+    "اسم الملف"
+   ],
+   "correctIndex": 0,
+   "why": "التسمية بتسرع الإصلاح.",
+   "lessonKey": "qa-automation/3/0/9",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/9#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "كل صف في الجدول بيمثل إيه؟",
+   "options": [
+    "حالة مستقلة بمدخل و متوقع",
+    "ملف اختبار",
+    "مستخدم",
+    "سيرفر"
+   ],
+   "correctIndex": 0,
+   "why": "صف = حالة.",
+   "lessonKey": "qa-automation/3/0/10",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة رقم الصف في التقرير؟",
+   "options": [
+    "بيحدد الحالة الفاشلة بالظبط",
+    "بيحدد السرعة",
+    "بيحدد الحجم",
+    "بيحدد الترتيب الأبجدي"
+   ],
+   "correctIndex": 0,
+   "why": "التشخيص بيبقى مباشر.",
+   "lessonKey": "qa-automation/3/0/10",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بتتحسب أولوية الحالة؟",
+   "options": [
+    "الخطر × التكرار",
+    "عدد الأسطر",
+    "اسم الملف",
+    "وقت التنفيذ"
+   ],
+   "correctIndex": 0,
+   "why": "الأثر مضروب في الاحتمال.",
+   "lessonKey": "qa-automation/3/0/11",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يحصل للحالات اللي ما دخلتش الميزانية؟",
+   "options": [
+    "تفضل معروفة و مسجلة",
+    "تتشال بصمت",
+    "تتحول لملفات",
+    "تتكرر"
+   ],
+   "correctIndex": 0,
+   "why": "السكوت بيخفي التغطية الناقصة.",
+   "lessonKey": "qa-automation/3/0/11",
+   "phaseKey": "qa-automation/3",
+   "id": "qa-automation/3/0/11#q2"
+  },
+  {
    "lessonKey": "qa-automation/4/0/2",
    "kind": "concept",
    "prompt": "إيه اللي بتعمله الـ assertion؟",
@@ -14765,6 +16171,186 @@
    "why": "الـ overrides بتغلب الافتراضي.",
    "phaseKey": "qa-automation/4",
    "id": "qa-automation/4/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أول إطار في الـ stack trace؟",
+   "options": [
+    "مكان رمي الخطأ",
+    "ملف الإعداد",
+    "السطر الأخير في الملف",
+    "اسم المشروع"
+   ],
+   "correctIndex": 0,
+   "why": "الأطر مرتبة من الأحدث للأقدم.",
+   "lessonKey": "qa-automation/4/0/0",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيديك إياه الإطار؟",
+   "options": [
+    "ملف و رقم سطر",
+    "حجم الملف",
+    "اسم المستخدم",
+    "وقت التنفيذ"
+   ],
+   "correctIndex": 0,
+   "why": "التحديد المباشر بيوفر وقت.",
+   "lessonKey": "qa-automation/4/0/0",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بتعمله describe؟",
+   "options": [
+    "بتجمع الحالات تحت اسم مجموعة",
+    "بتشغل الاختبار مرتين",
+    "بتقفل الملف",
+    "بتحدد المهلة"
+   ],
+   "correctIndex": 0,
+   "why": "التجميع بيوضح الاسم الكامل.",
+   "lessonKey": "qa-automation/4/0/3",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه الاسم الكامل مفيد في التقرير؟",
+   "options": [
+    "بيوضح المجموعة و الحالة مع بعض",
+    "بيقلل الحجم",
+    "بيسرع التنفيذ",
+    "بيمنع الأخطاء"
+   ],
+   "correctIndex": 0,
+   "why": "الفشل بيبقى مفهوم من غير فتح الملف.",
+   "lessonKey": "qa-automation/4/0/3",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه خطر الحالة المشتركة؟",
+   "options": [
+    "النتيجة بتعتمد على ترتيب التشغيل",
+    "بطء في التنفيذ",
+    "حجم أكبر",
+    "نقص في التغطية"
+   ],
+   "correctIndex": 0,
+   "why": "الاختبارات مش مستقلة.",
+   "lessonKey": "qa-automation/4/0/5",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه الحل؟",
+   "options": [
+    "تجهيز و تصفير الحالة لكل اختبار",
+    "تشغيل الاختبارات بالترتيب",
+    "زيادة المهل",
+    "تعطيل الاختبار التاني"
+   ],
+   "correctIndex": 0,
+   "why": "كل اختبار يبدأ من نفس النقطة.",
+   "lessonKey": "qa-automation/4/0/5",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يعمل الاختبار مع الـ rejection؟",
+   "options": [
+    "يلقطه و يتحقق من نوعه",
+    "يتجاهله",
+    "يعيد المحاولة للأبد",
+    "يقفل العملية"
+   ],
+   "correctIndex": 0,
+   "why": "الرفض جزء من السلوك.",
+   "lessonKey": "qa-automation/4/0/8",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/8#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيطلع لو الرفض بقيمة مش Error؟",
+   "options": [
+    "message بيطلع undefined",
+    "رسالة واضحة",
+    "نفس القيمة",
+    "صفر"
+   ],
+   "correctIndex": 0,
+   "why": "القيمة النصية مالهاش message.",
+   "lessonKey": "qa-automation/4/0/8",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/8#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه صفة المساعد الجيد؟",
+   "options": [
+    "نقي و بياخد قيمة و يرجّع قيمة",
+    "بيمسك حالة عامة",
+    "بيطبع على الشاشة",
+    "بيعتمد على الشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "النقاء بيخليه سهل الاختبار.",
+   "lessonKey": "qa-automation/4/0/10",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنوحد شكل النصوص؟",
+   "options": [
+    "عشان المقارنات ما تفشلش بسبب فروق شكلية",
+    "عشان السرعة",
+    "عشان الحجم",
+    "عشان الترجمة"
+   ],
+   "correctIndex": 0,
+   "why": "التوحيد بيشيل الضوضاء",
+   "lessonKey": "qa-automation/4/0/10",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيسجله الـ spy؟",
+   "options": [
+    "كل نداء و معاملاته",
+    "حجم الملف",
+    "وقت التشغيل",
+    "اسم المطور"
+   ],
+   "correctIndex": 0,
+   "why": "التسجيل هو أساس التحقق.",
+   "lessonKey": "qa-automation/4/0/11",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنستخدم بديل بدل الخدمة الحقيقية؟",
+   "options": [
+    "عشان الاختبار ما يعتمدش على أثر خارجي",
+    "عشان السرعة بس",
+    "عشان الحجم",
+    "عشان الألوان"
+   ],
+   "correctIndex": 0,
+   "why": "الاعتماد الخارجي بيجعل الاختبار هش.",
+   "lessonKey": "qa-automation/4/0/11",
+   "phaseKey": "qa-automation/4",
+   "id": "qa-automation/4/0/11#q2"
   },
   {
    "lessonKey": "qa-automation/5/0/2",
@@ -14917,6 +16503,186 @@
    "id": "qa-automation/5/0/9#q2"
   },
   {
+   "kind": "concept",
+   "prompt": "إيه ترتيب مراحل الرسم؟",
+   "options": [
+    "تحليل ثم DOM ثم CSSOM ثم تخطيط ثم رسم",
+    "رسم ثم تحليل",
+    "تخطيط ثم تحليل",
+    "CSSOM ثم تحليل"
+   ],
+   "correctIndex": 0,
+   "why": "كل مرحلة بتعتمد على اللي قبلها.",
+   "lessonKey": "qa-automation/5/0/0",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد مكان العناصر؟",
+   "options": [
+    "مرحلة التخطيط",
+    "مرحلة التحليل",
+    "مرحلة الرسم",
+    "مرحلة التحميل"
+   ],
+   "correctIndex": 0,
+   "why": "التخطيط بيحسب الأحجام و المواقع.",
+   "lessonKey": "qa-automation/5/0/0",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجعه selector على كلاس مشترك؟",
+   "options": [
+    "كل العناصر المطابقة",
+    "عنصر واحد بس",
+    "لا شيء",
+    "أول عنصر دايماً"
+   ],
+   "correctIndex": 0,
+   "why": "المطابقة مش حصرية.",
+   "lessonKey": "qa-automation/5/0/1",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/1#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى تحتاج selector أدق؟",
+   "options": [
+    "لما المطابقة ترجع أكتر من عنصر",
+    "لما الصفحة بطيئة",
+    "لما الصفحة كبيرة",
+    "لما المستخدم يطلب"
+   ],
+   "correctIndex": 0,
+   "why": "التفاعل مع أكتر من عنصر غامض.",
+   "lessonKey": "qa-automation/5/0/1",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/1#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إزاي بنتعامل مع محتوى بيتغير؟",
+   "options": [
+    "نستنى لحد ما القيمة تثبت",
+    "نقرا مرة واحدة",
+    "نستنى رقم ثابت",
+    "نعيد تحميل الصفحة"
+   ],
+   "correctIndex": 0,
+   "why": "الثبات بيمنع قراءة في نص التحديث.",
+   "lessonKey": "qa-automation/5/0/4",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/4#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه معنى never stable؟",
+   "options": [
+    "القيمة ما ثبتتش في عدد القراءات المطلوب",
+    "الصفحة اتقفلت",
+    "الاختبار نجح",
+    "العنصر اتشال"
+   ],
+   "correctIndex": 0,
+   "why": "التحديث مستمر أو البيانات متضاربة.",
+   "lessonKey": "qa-automation/5/0/4",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/4#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه الأفضل في رسالة التحقق؟",
+   "options": [
+    "تسمية كل الحقول الغلط",
+    "أول حقل بس",
+    "بدون تفاصيل",
+    "كود الخطأ فقط"
+   ],
+   "correctIndex": 0,
+   "why": "التجميع بيوفر جولة إضافية.",
+   "lessonKey": "qa-automation/5/0/5",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/5#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي لازم يغطيه الاختبار؟",
+   "options": [
+    "حقل غلط لوحده و الحقلين مع بعض",
+    "الحالة السليمة بس",
+    "الحقل الأول بس",
+    "لا شيء"
+   ],
+   "correctIndex": 0,
+   "why": "التركيبات بتكشف قواعد متعارضة.",
+   "lessonKey": "qa-automation/5/0/5",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/5#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه مصفوفة الدعم مهمة؟",
+   "options": [
+    "بتوريك المتصفحات الناقصة للميزة",
+    "بتسرع التنفيذ",
+    "بتقلل الملفات",
+    "بتلغي الاختبارات"
+   ],
+   "correctIndex": 0,
+   "why": "الدعم بيختلف بين المتصفحات.",
+   "lessonKey": "qa-automation/5/0/7",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/7#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لميزة ناقصة في متصفح؟",
+   "options": [
+    "الاختبار عليها بيفشل أو ما ينفعش",
+    "بتشتغل عادي",
+    "بتتحول لميزة تانية",
+    "بتتجاهل"
+   ],
+   "correctIndex": 0,
+   "why": "الدعم مش موحد.",
+   "lessonKey": "qa-automation/5/0/7",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه دليل التذبذب؟",
+   "options": [
+    "فشل متقطع بنفس الكود",
+    "فشل ثابت دايماً",
+    "نجاح دائم",
+    "بطء في التنفيذ"
+   ],
+   "correctIndex": 0,
+   "why": "التذبذب بيفصل بين العيب و البيئة.",
+   "lessonKey": "qa-automation/5/0/12",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/12#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحتاجه التشخيص؟",
+   "options": [
+    "سجل تشغيلات متعددة",
+    "ملف واحد",
+    "اسم الأداة",
+    "حجم المشروع"
+   ],
+   "correctIndex": 0,
+   "why": "المعدل بيتحسب من التشغيلات.",
+   "lessonKey": "qa-automation/5/0/12",
+   "phaseKey": "qa-automation/5",
+   "id": "qa-automation/5/0/12#q2"
+  },
+  {
    "lessonKey": "qa-automation/6/0/1",
    "kind": "concept",
    "prompt": "إيه اللي بيحصل لما اختبار يفشل؟",
@@ -15065,6 +16831,186 @@
    "why": "الافتراضي بيقفل الشبكة الحقيقية.",
    "phaseKey": "qa-automation/6",
    "id": "qa-automation/6/0/7#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيغلب عند دمج الإعداد؟",
+   "options": [
+    "التعديل الخاص بالبيئة",
+    "القيمة الافتراضية",
+    "أول قيمة",
+    "آخر قيمة في الملف"
+   ],
+   "correctIndex": 0,
+   "why": "الدمج بيدي الأولوية للتعديل.",
+   "lessonKey": "qa-automation/6/0/0",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/0#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه بنقلل العمال على الـ CI؟",
+   "options": [
+    "لأن موارد الجهاز محدودة",
+    "لأن الاختبارات أقل",
+    "لأن المحاولات بتزيد",
+    "لأن التغطية بتقل"
+   ],
+   "correctIndex": 0,
+   "why": "التوازي الزيادة بيبطأ أو بيفشل.",
+   "lessonKey": "qa-automation/6/0/0",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/0#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بتعمله الـ assertion بإعادة المحاولة؟",
+   "options": [
+    "بتستنى الحالة توصل للقيمة",
+    "بتستنى رقم ثابت",
+    "بتعيد تحميل الصفحة",
+    "بتقفل المتصفح"
+   ],
+   "correctIndex": 0,
+   "why": "الانتظار الذكي بيقلل الهشاشة.",
+   "lessonKey": "qa-automation/6/0/3",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/3#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيرجعه فشل الوصول للحالة؟",
+   "options": [
+    "timeout واضح",
+    "نجاح كاذب",
+    "خطأ في الشبكة",
+    "صفحة فاضية"
+   ],
+   "correctIndex": 0,
+   "why": "الرسالة بتبين نوع الفشل.",
+   "lessonKey": "qa-automation/6/0/3",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/3#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "فين لازم يكون التفاعل مع عنصر جوه إطار؟",
+   "options": [
+    "جوه سياق الإطار",
+    "في الصفحة الرئيسية",
+    "في التاب التاني",
+    "في نافذة منبثقة"
+   ],
+   "correctIndex": 0,
+   "why": "كل إطار ليه شجرة خاصة.",
+   "lessonKey": "qa-automation/6/0/6",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/6#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحصل لو استخدمت سياق غلط؟",
+   "options": [
+    "العنصر مش هيتلاقى",
+    "الصفحة هتتقفل",
+    "الاختبار هيسرع",
+    "الحالة هتتخزن"
+   ],
+   "correctIndex": 0,
+   "why": "البحث بيحصل في شجرة غلط.",
+   "lessonKey": "qa-automation/6/0/6",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/6#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدده عدد الشظايا؟",
+   "options": [
+    "عدد الاختبارات لكل شظية",
+    "حجم الملفات",
+    "عدد المتصفحات",
+    "وقت التحميل"
+   ],
+   "correctIndex": 0,
+   "why": "التقسيم بيوزع الاختبارات.",
+   "lessonKey": "qa-automation/6/0/9",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/9#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد الاختبارات لكل عامل؟",
+   "options": [
+    "عدد الاختبارات مقسوم على الشظايا في العمال",
+    "عدد الملفات",
+    "عدد الأسطر",
+    "حجم المشروع"
+   ],
+   "correctIndex": 0,
+   "why": "العمال جوه الشظية.",
+   "lessonKey": "qa-automation/6/0/9",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/9#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه فايدة تخزين حالة الدخول؟",
+   "options": [
+    "توفير تسجيل الدخول في كل اختبار",
+    "زيادة التغطية",
+    "تقليل الملفات",
+    "إلغاء الـ assertions"
+   ],
+   "correctIndex": 0,
+   "why": "الوقت بيتوفر مع نفس النتيجة.",
+   "lessonKey": "qa-automation/6/0/10",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/10#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إمتى بنسجل الدخول تاني؟",
+   "options": [
+    "لما الحالة تكون فاضية",
+    "كل اختبار",
+    "كل شظية",
+    "أبداً"
+   ],
+   "correctIndex": 0,
+   "why": "الشرط هو غياب الحالة.",
+   "lessonKey": "qa-automation/6/0/10",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/10#q2"
+  },
+  {
+   "kind": "concept",
+   "prompt": "إيه أساس الـ selector المستقر؟",
+   "options": [
+    "الدور أو معرّف اختبار",
+    "الشكل و الترتيب",
+    "لون العنصر",
+    "حجم الخط"
+   ],
+   "correctIndex": 0,
+   "why": "المعنى مش الشكل.",
+   "lessonKey": "qa-automation/6/0/11",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/11#q1"
+  },
+  {
+   "kind": "concept",
+   "prompt": "ليه التقييم بالقواعد أفضل من الرأي؟",
+   "options": [
+    "بيخلي المراجعة موضوعية و متكررة",
+    "بيقلل عدد الاختبارات",
+    "بيسرع التنفيذ",
+    "بيزود التغطية"
+   ],
+   "correctIndex": 0,
+   "why": "القواعد بتدي نتيجة قابلة للمقارنة.",
+   "lessonKey": "qa-automation/6/0/11",
+   "phaseKey": "qa-automation/6",
+   "id": "qa-automation/6/0/11#q2"
   },
   {
    "lessonKey": "qa-automation/7/0/1",
@@ -18262,6 +20208,96 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "qa-automation/1/0/0#q3",
+   "lessonKey": "qa-automation/1/0/0",
+   "phaseKey": "qa-automation/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "plan>build>test>release\n1",
+    "build>plan>test>release\n1",
+    "plan>build>test>release\n2",
+    "plan>test>build>release\n1"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/1/0/2#q3",
+   "lessonKey": "qa-automation/1/0/2",
+   "phaseKey": "qa-automation/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "10\n40\n5",
+    "40\n10\n5",
+    "10\n10\n5",
+    "10\n40\n30"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/1/0/3#q3",
+   "lessonKey": "qa-automation/1/0/3",
+   "phaseKey": "qa-automation/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "28\nover by 2",
+    "28\nfits",
+    "40\nover by 2",
+    "28\nover by 12"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/1/0/5#q3",
+   "lessonKey": "qa-automation/1/0/5",
+   "phaseKey": "qa-automation/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\nacceptance\nacceptance,system,integration,unit",
+    "0\nsystem\nacceptance,system,integration,unit",
+    "0\nacceptance\nunit,integration,system,acceptance",
+    "0\nacceptance\nacceptance,system,integration,unit"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/1/0/10#q3",
+   "lessonKey": "qa-automation/1/0/10",
+   "phaseKey": "qa-automation/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "released\n3",
+    "blocked: tests green\n2",
+    "blocked: docs updated\n2",
+    "blocked: docs updated\n3"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/1/0/11#q3",
+   "lessonKey": "qa-automation/1/0/11",
+   "phaseKey": "qa-automation/1",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "\ncomplete",
+    "actual,verdict\nincomplete",
+    "verdict\nincomplete",
+    "verdict\ncomplete"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "qa-automation/2/0/10#q3",
    "lessonKey": "qa-automation/2/0/10",
    "phaseKey": "qa-automation/2",
@@ -18334,6 +20370,96 @@
     "verification\nvalidation\nverification"
    ],
    "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/2/0/0#q3",
+   "lessonKey": "qa-automation/2/0/0",
+   "phaseKey": "qa-automation/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "0.05% of inputs\nabsence not proven",
+    "5% of inputs\nabsence not proven",
+    "0.05% of inputs\nproven",
+    "50% of inputs\nabsence not proven"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/2/0/3#q3",
+   "lessonKey": "qa-automation/2/0/3",
+   "phaseKey": "qa-automation/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "6\nplan,analysis",
+    "6\ndesign,implementation,execution,completion",
+    "4\ndesign,implementation,execution,completion",
+    "6\ncompletion"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/2/0/4#q3",
+   "lessonKey": "qa-automation/2/0/4",
+   "phaseKey": "qa-automation/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "static,dynamic,dynamic\n1",
+    "static,static,dynamic\n1",
+    "static,static,dynamic\n2",
+    "dynamic,dynamic,dynamic\n0"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/2/0/5#q3",
+   "lessonKey": "qa-automation/2/0/5",
+   "phaseKey": "qa-automation/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "A,B\n2\nall covered",
+    "A,B\n2\nbranch C not covered",
+    "A,C\n2\nbranch C not covered",
+    "A,B\n3\nbranch C not covered"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/2/0/6#q3",
+   "lessonKey": "qa-automation/2/0/6",
+   "phaseKey": "qa-automation/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\n2\npage loads < 2s",
+    "2\n1\nlogin works",
+    "2\n1\npage loads < 2s",
+    "3\n0\npage loads < 2s"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/2/0/12#q3",
+   "lessonKey": "qa-automation/2/0/12",
+   "phaseKey": "qa-automation/2",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "actual,env\nneeds rework",
+    "env\nneeds rework",
+    "actual,env\ntriaged",
+    "\nneeds rework"
+   ],
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
@@ -18412,6 +20538,96 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "qa-automation/3/0/4#q3",
+   "lessonKey": "qa-automation/3/0/4",
+   "phaseKey": "qa-automation/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\n67%",
+    "3\n33%",
+    "1\n33%",
+    "2\n33%"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/3/0/7#q3",
+   "lessonKey": "qa-automation/3/0/7",
+   "phaseKey": "qa-automation/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "low,high\n2/2",
+    "low,low\n1/2",
+    "low,high\n0/2",
+    "low,high\n1/2"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/3/0/8#q3",
+   "lessonKey": "qa-automation/3/0/8",
+   "phaseKey": "qa-automation/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "TC2\n1",
+    "TC1,TC2\n0",
+    "TC2\n2",
+    "TC1\n1"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/3/0/9#q3",
+   "lessonKey": "qa-automation/3/0/9",
+   "phaseKey": "qa-automation/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "empty\nempty\nout of range",
+    "empty\nwrong type\nvalid",
+    "wrong type\nwrong type\nout of range",
+    "empty\nwrong type\nout of range"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/3/0/10#q3",
+   "lessonKey": "qa-automation/3/0/10",
+   "phaseKey": "qa-automation/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\n1",
+    "3\n2",
+    "3\n3",
+    "1,3\n1"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/3/0/11#q3",
+   "lessonKey": "qa-automation/3/0/11",
+   "phaseKey": "qa-automation/3",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "T1:15,T3:16,T2:2\nT3,T2\n25",
+    "T3:16,T1:15,T2:2\nT3\n20",
+    "T3:16,T1:15,T2:2\nT3,T2\n30",
+    "T3:16,T1:15,T2:2\nT3,T2\n25"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "qa-automation/4/0/2#q3",
    "lessonKey": "qa-automation/4/0/2",
    "phaseKey": "qa-automation/4",
@@ -18482,6 +20698,96 @@
     "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"role\":\"admin\",\"active\":false}\nfalse",
     "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\nfalse",
     "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\ntrue"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/4/0/0#q3",
+   "lessonKey": "qa-automation/4/0/0",
+   "phaseKey": "qa-automation/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\nsrc/parse.js:12\nunknown",
+    "2\nat parse (src/parse.js:12\nunknown",
+    "2\nsrc/run.js:40\nunknown",
+    "2\nsrc/parse.js:12\nunknown"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/4/0/3#q3",
+   "lessonKey": "qa-automation/4/0/3",
+   "phaseKey": "qa-automation/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "cart > adds|cart > removes|checkout > pays\n2",
+    "adds|removes|pays\n3",
+    "cart > adds|cart > removes|checkout > pays\n3",
+    "cart.adds|cart.removes|checkout.pays\n3"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/4/0/5#q3",
+   "lessonKey": "qa-automation/4/0/5",
+   "phaseKey": "qa-automation/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\n2\n0",
+    "0\n1\n0",
+    "1\n1\n0",
+    "1\n1\n1"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/4/0/8#q3",
+   "lessonKey": "qa-automation/4/0/8",
+   "phaseKey": "qa-automation/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "resolved:ok\nrejected:boom\nrejected:plain",
+    "resolved:ok\nrejected:Error: boom\nrejected:undefined",
+    "resolved:ok\nrejected:boom\nrejected:undefined",
+    "resolved:ok\nresolved:boom\nrejected:undefined"
+   ],
+   "correctIndex": 2,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/4/0/10#q3",
+   "lessonKey": "qa-automation/4/0/10",
+   "phaseKey": "qa-automation/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "login-page,cart-items,ok\n0",
+    "login-page,cart-items,ok\n1",
+    "Login-Page,Cart-Items,ok\n0",
+    "login-page,cart-items,ok\n2"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/4/0/11#q3",
+   "lessonKey": "qa-automation/4/0/11",
+   "phaseKey": "qa-automation/4",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "sent to a@x\nsent to b@x\n1\na@x",
+    "sent to a@x\nsent to b@x\n2\nb@x",
+    "sent to a@x\nsent to b@x\n2\nundefined",
+    "sent to a@x\nsent to b@x\n2\na@x"
    ],
    "correctIndex": 3,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
@@ -18562,6 +20868,96 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
+   "id": "qa-automation/5/0/0#q3",
+   "lessonKey": "qa-automation/5/0/0",
+   "phaseKey": "qa-automation/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "4\nlayout>paint\n0",
+    "5\nlayout>paint\n0",
+    "5\nlayout>paint\n1",
+    "5\ndom>cssom>layout>paint\n0"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/5/0/1#q3",
+   "lessonKey": "qa-automation/5/0/1",
+   "phaseKey": "qa-automation/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "button\n1",
+    "button,a\n2",
+    "div\n1",
+    "button,a\n1"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/5/0/4#q3",
+   "lessonKey": "qa-automation/5/0/4",
+   "phaseKey": "qa-automation/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "stable at 2\nnever stable",
+    "stable at 1\nstable at 3",
+    "never stable\nnever stable",
+    "stable at 1\nnever stable"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/5/0/5#q3",
+   "lessonKey": "qa-automation/5/0/5",
+   "phaseKey": "qa-automation/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "valid\ninvalid: email\nvalid",
+    "valid\ninvalid: email\ninvalid: age",
+    "valid\ninvalid: email,age\ninvalid: age",
+    "invalid: email\ninvalid: email\ninvalid: age"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/5/0/7#q3",
+   "lessonKey": "qa-automation/5/0/7",
+   "phaseKey": "qa-automation/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "firefox\n2",
+    "firefox\n1",
+    "chrome,firefox\n1",
+    "\n3"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/5/0/12#q3",
+   "lessonKey": "qa-automation/5/0/12",
+   "phaseKey": "qa-automation/5",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "2\n25%\nflaky",
+    "2\n25%\nstable or broken",
+    "2\n75%\nflaky",
+    "6\n25%\nflaky"
+   ],
+   "correctIndex": 0,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
    "id": "qa-automation/6/0/1#q3",
    "lessonKey": "qa-automation/6/0/1",
    "phaseKey": "qa-automation/6",
@@ -18634,6 +21030,96 @@
     "404\n500\n404"
    ],
    "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/6/0/0#q3",
+   "lessonKey": "qa-automation/6/0/0",
+   "phaseKey": "qa-automation/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "true\n0\n1",
+    "true\n2\n5",
+    "false\n2\n5",
+    "true\n2\n9"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/6/0/3#q3",
+   "lessonKey": "qa-automation/6/0/3",
+   "phaseKey": "qa-automation/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "passed at try 1\ntimed out",
+    "passed at try 3\npassed at try 3",
+    "passed at try 2\ntimed out",
+    "passed at try 3\ntimed out"
+   ],
+   "correctIndex": 3,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/6/0/6#q3",
+   "lessonKey": "qa-automation/6/0/6",
+   "phaseKey": "qa-automation/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "dialog:confirm|frame:pay|page:docs\n3",
+    "dialog:confirm|frame:pay|page:docs\n2",
+    "page:confirm|page:pay|page:docs\n2",
+    "dialog:confirm|frame:pay\n2"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/6/0/9#q3",
+   "lessonKey": "qa-automation/6/0/9",
+   "phaseKey": "qa-automation/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "25/12\n4/4",
+    "25/13\n4/4",
+    "100/50\n10/3",
+    "25/13\n3/3"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/6/0/10#q3",
+   "lessonKey": "qa-automation/6/0/10",
+   "phaseKey": "qa-automation/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "1\n2\n2",
+    "1\n1\n1",
+    "2\n2\n1",
+    "1\n1\n2"
+   ],
+   "correctIndex": 1,
+   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+  },
+  {
+   "id": "qa-automation/6/0/11#q3",
+   "lessonKey": "qa-automation/6/0/11",
+   "phaseKey": "qa-automation/6",
+   "kind": "output",
+   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "options": [
+    "3\n1\n3",
+    "3\n2\n3",
+    "3\n1\n2",
+    "6\n1\n3"
+   ],
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {

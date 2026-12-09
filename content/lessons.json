@@ -7285,10 +7285,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 1,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "70\n5\nTrue\n"
  },
  {
@@ -7311,10 +7311,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 1,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "3\n1\n3.5\n"
  },
  {
@@ -7337,10 +7337,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 1,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "silver\nB\n"
  },
  {
@@ -7363,10 +7363,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 1,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "13\n"
  },
  {
@@ -7389,10 +7389,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 1,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "85\n100\n"
  },
  {
@@ -7415,10 +7415,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 2,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "<4, 6>\n<8, 12>\n"
  },
  {
@@ -7441,10 +7441,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 2,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "True\nTrue\n"
  },
  {
@@ -7467,10 +7467,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 2,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "0\n90\n"
  },
  {
@@ -7493,10 +7493,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 2,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "25\n20\n"
  },
  {
@@ -7519,10 +7519,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 2,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "100\n0\n50\n"
  },
  {
@@ -7545,10 +7545,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 3,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "6\n3\n"
  },
  {
@@ -7571,10 +7571,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 3,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "-2.94\n9.41\n"
  },
  {
@@ -7597,10 +7597,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 3,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "True\nFalse\nFalse\n"
  },
  {
@@ -7623,10 +7623,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 3,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "3\n-1.5\n"
  },
  {
@@ -7649,10 +7649,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 3,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "4\n"
  },
  {
@@ -7675,10 +7675,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 4,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "100\n0\n"
  },
  {
@@ -7701,10 +7701,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 4,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "boss\n30\n"
  },
  {
@@ -7727,10 +7727,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 4,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "10\n6\n"
  },
  {
@@ -7753,10 +7753,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 4,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "2\n2\n"
  },
  {
@@ -7779,10 +7779,10 @@
   ],
   "trackSlug": "game-dev",
   "phaseOrder": 4,
-  "status": "published",
+  "status": "draft",
   "checkedAt": "2026-12-06",
-  "executedWith": "dotnet 9.0.321 (owner re-run)",
-  "executedAt": "2026-12-07",
+  "executedWith": "dotnet 9.0.321 (net9.0 console app)",
+  "executedAt": "2026-12-06",
   "expected": "80,50,180\n174\n"
  },
  {
@@ -10057,6 +10057,30 @@
   "executedAt": "2026-12-06"
  },
  {
+  "sourceSlug": "iso-29119",
+  "explanation": "دورة حياة البرنامج مراحل مرتبة، كل مرحلة ليها مدخل و مخرج، و اللي بعدها بيستنى اللي قبلها.\nالترتيب مش تفضيل شخصي: لو حاولت تختبر قبل ما فيه كود، مفيش حاجة تختبرها.",
+  "code": "const phases = [\n  { name: 'plan', needs: [] },\n  { name: 'build', needs: ['plan'] },\n  { name: 'test', needs: ['build'] },\n  { name: 'release', needs: ['test'] }\n]\nfunction order(list) {\n  const done = []\n  while (done.length < list.length) {\n    for (const p of list) {\n      if (done.includes(p.name)) continue\n      if (p.needs.every((n) => done.includes(n))) done.push(p.name)\n    }\n  }\n  return done.join('>')\n}\nconsole.log(order(phases))\nconsole.log(phases.filter((p) => p.needs.length === 0).length)",
+  "exercise": "ضيف مرحلة monitoring بعد release، و اطبع الترتيب الجديد.",
+  "passCheck": [
+   "كل مرحلة بتظهر بعد اللي بتعتمد عليه",
+   "عدد المراحل اللي مالهاش تبعيات مطابق"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "build>plan>test>release\n1",
+   "plan>build>test>release\n2",
+   "plan>test>build>release\n1"
+  ],
+  "key": "qa-automation/1/0/0",
+  "topic": "What a Software Lifecycle Is",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "plan>build>test>release\n1\n"
+ },
+ {
   "key": "qa-automation/1/0/1",
   "topic": "Requirements & Acceptance Criteria",
   "sourceSlug": "istqb-ctfl",
@@ -10081,6 +10105,102 @@
   "expected": "rejected: session expires\n2\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "بوابات الإصدار بتتقيّم كلها، و أي بوابة فاشلة بتمنع النشر مهما كان الباقي ناجح.\nالتقرير لازم يسمي البوابة الفاشلة، مش يقول مرفوض بس.",
+  "code": "const gates = [\n  { name: 'tests green', pass: true },\n  { name: 'no blockers', pass: true },\n  { name: 'docs updated', pass: false }\n]\nconst failed = gates.filter((g) => !g.pass).map((g) => g.name)\nconsole.log(failed.length ? 'blocked: ' + failed.join(',') : 'released')\nconsole.log(gates.length - failed.length)",
+  "exercise": "خلّي كل البوابات ناجحة، و اطبع النتيجة.",
+  "passCheck": [
+   "بوابة واحدة فاشلة بتمنع النشر",
+   "عدد الناجح بيتحسب صح"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "released\n3",
+   "blocked: tests green\n2",
+   "blocked: docs updated\n3"
+  ],
+  "key": "qa-automation/1/0/10",
+  "topic": "Definition of Done & Release Gates",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "blocked: docs updated\n2\n"
+ },
+ {
+  "sourceSlug": "iso-29119",
+  "explanation": "سجل الاختبار لازم يوثّق المدخل و المتوقع و الفعلي و الحكم، عشان يبقى دليل.\nسجل ناقص حقل واحد ما ينفعش كإثبات، لأنه مش قابل للإعادة و لا للمراجعة.",
+  "code": "const required = ['id', 'input', 'expected', 'actual', 'verdict']\nconst record = {\n  id: 'T1',\n  input: 'age=20',\n  expected: 'adult',\n  actual: 'adult'\n}\nconst missing = required.filter((f) => !(f in record))\nconsole.log(missing.join(','))\nconsole.log(missing.length === 0 ? 'complete' : 'incomplete')",
+  "exercise": "ضيف verdict للسجل، و اطبع حالته.",
+  "passCheck": [
+   "الحقل الناقص بيتسمى",
+   "السجل الكامل بيتحسب complete"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "\ncomplete",
+   "actual,verdict\nincomplete",
+   "verdict\ncomplete"
+  ],
+  "key": "qa-automation/1/0/11",
+  "topic": "Test Documentation & Evidence",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "verdict\nincomplete\n"
+ },
+ {
+  "sourceSlug": "iso-29119",
+  "explanation": "في الشلال التغذية الراجعة بتيجي مرة واحدة في الآخر، و في التكراري كل دورة بترجّع معلومة.\nالفرق في زمن أول معلومة هو اللي بيحدد تكلفة التصحيح، مش شكل الخطة على الورق.",
+  "code": "function firstFeedback(cycleDays, cycles, iterative) {\n  return iterative ? cycleDays : cycleDays * cycles\n}\nconsole.log(firstFeedback(10, 4, true))\nconsole.log(firstFeedback(10, 4, false))\nconsole.log(firstFeedback(5, 6, true))",
+  "exercise": "احسب زمن أول تغذية راجعة لدورة 3 أيام في 8 دورات، و اطبع الناتج.",
+  "passCheck": [
+   "التكراري بيرجّع أول دورة بس",
+   "الشلال بيرجّع مجموع الدورات"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "40\n10\n5",
+   "10\n10\n5",
+   "10\n40\n30"
+  ],
+  "key": "qa-automation/1/0/2",
+  "topic": "Waterfall vs Iterative Delivery",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "10\n40\n5\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "طاقة الفريق في السبرنت = عدد الأفراد × الأيام × نسبة التركيز الفعلي.\nلما الاختبارات بتتحسب في نفس الطاقة، الخطة اللي بتعدي الطاقة بتفشل في النص.",
+  "code": "function capacity(people, days, focus) {\n  return Math.floor(people * days * focus)\n}\nconst cap = capacity(4, 10, 0.7)\nconst planned = 30\nconsole.log(cap)\nconsole.log(planned <= cap ? 'fits' : 'over by ' + (planned - cap))",
+  "exercise": "خلّي المخطط 40، و اطبع الفرق عن الطاقة.",
+  "passCheck": [
+   "الطاقة بتتحسب من الفريق و الأيام",
+   "المخطط اللي أكبر من الطاقة بيطلع زيادة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "28\nfits",
+   "40\nover by 2",
+   "28\nover by 12"
+  ],
+  "key": "qa-automation/1/0/3",
+  "topic": "Agile Ceremonies & Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "28\nover by 2\n"
+ },
+ {
   "key": "qa-automation/1/0/4",
   "topic": "Test Levels: Unit, Integration, System, Acceptance",
   "sourceSlug": "istqb-ctfl",
@@ -10103,6 +10223,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "assigned\nnew!>closed invalid\nreopened\n"
+ },
+ {
+  "sourceSlug": "iso-29119",
+  "explanation": "كل مستوى بناء في V-Model ليه مستوى اختبار مقابل: المتطلبات مع القبول، و الكود مع الوحدة.\nالربط ده بيخلي الاختبار يبدأ من بدري على مستوى المستندات مش بس بعد الكود.",
+  "code": "const pairs = {\n  requirements: 'acceptance',\n  design: 'system',\n  detailed: 'integration',\n  code: 'unit'\n}\nconst buildLevels = ['requirements', 'design', 'detailed', 'code']\nconst missing = buildLevels.filter((b) => !pairs[b])\nconsole.log(missing.length)\nconsole.log(pairs.requirements)\nconsole.log(buildLevels.map((b) => pairs[b]).join(','))",
+  "exercise": "شيل مستوى detailed من الخريطة، و اطبع عدد الناقص.",
+  "passCheck": [
+   "كل مستوى بناء ليه مستوى اختبار",
+   "الترتيب بيبدأ من القبول للوحدة"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "1\nacceptance\nacceptance,system,integration,unit",
+   "0\nsystem\nacceptance,system,integration,unit",
+   "0\nacceptance\nunit,integration,system,acceptance"
+  ],
+  "key": "qa-automation/1/0/5",
+  "topic": "V-Model & Early Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "0\nacceptance\nacceptance,system,integration,unit\n"
  },
  {
   "key": "qa-automation/1/0/7",
@@ -10537,6 +10681,30 @@
   "expected": "id-1\nid-2\nid-1\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار بيوري وجود العيوب، مش بيوري عدم وجودها، لأن اللي بيتنفذ عينة من المدخلات.\nحساب نسبة العينة بيوضح قد إيه الاستنتاج من التشغيل محدود.",
+  "code": "const inputs = 1000000\nconst sampled = 500\nconsole.log((sampled / inputs) * 100 + '% of inputs')\nconsole.log(sampled < inputs ? 'absence not proven' : 'proven')",
+  "exercise": "خلّي العينة 5000، و اطبع النسبة الجديدة.",
+  "passCheck": [
+   "النسبة بتتحسب من العينة",
+   "الاستنتاج بيقول إن الغياب مش مثبت"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "5% of inputs\nabsence not proven",
+   "0.05% of inputs\nproven",
+   "50% of inputs\nabsence not proven"
+  ],
+  "key": "qa-automation/2/0/0",
+  "topic": "What Testing Can and Cannot Prove",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "0.05% of inputs\nabsence not proven\n"
+ },
+ {
   "key": "qa-automation/2/0/1",
   "topic": "Verification vs Validation",
   "sourceSlug": "istqb-ctfl",
@@ -10607,6 +10775,126 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "u1@test.local|u2@test.local|u3@test.local\n3\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "تقرير العيب لازم فيه خطوات إعادة و متوقع و فعلي و بيئة، عشان حد تاني يقدر يعيده.\nمن غير الحقول دي التقرير بيرجع لصاحبه بدل ما يتصلح.",
+  "code": "const fields = ['title', 'steps', 'expected', 'actual', 'env']\nconst report = {\n  title: 'crash on save',\n  steps: '1. open 2. save',\n  expected: 'saved'\n}\nconst missing = fields.filter((f) => !report[f])\nconsole.log(missing.join(','))\nconsole.log(missing.length > 1 ? 'needs rework' : 'triaged')",
+  "exercise": "ضيف actual و env للتقرير، و اطبع حالته.",
+  "passCheck": [
+   "الحقول الناقصة بتتسمى",
+   "تقرير بحقلين ناقصين بيرجع للمراجعة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "env\nneeds rework",
+   "actual,env\ntriaged",
+   "\nneeds rework"
+  ],
+  "key": "qa-automation/2/0/12",
+  "topic": "Bug Reports that Get Fixed",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "actual,env\nneeds rework\n"
+ },
+ {
+  "sourceSlug": "iso-29119",
+  "explanation": "عملية الاختبار أنشطة ليها ترتيب: تخطيط، تحليل، تصميم، تنفيذ، تشغيل، إغلاق.\nكل نشاط ليه مخرج مكتوب، و النشاط اللي مخرجاته ناقصة بيبان فوراً في الفحص.",
+  "code": "const steps = [\n  'plan',\n  'analysis',\n  'design',\n  'implementation',\n  'execution',\n  'completion'\n]\nconst outputs = { plan: 'test plan', analysis: 'test conditions' }\nconst missing = steps.filter((s) => !outputs[s])\nconsole.log(steps.length)\nconsole.log(missing.join(','))",
+  "exercise": "ضيف مخرج لـ design، و اطبع الناقص بعدها.",
+  "passCheck": [
+   "عدد الأنشطة مطابق",
+   "الأنشطة اللي مالهاش مخرج بتتسمى"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "6\nplan,analysis",
+   "4\ndesign,implementation,execution,completion",
+   "6\ncompletion"
+  ],
+  "key": "qa-automation/2/0/3",
+  "topic": "Test Process Activities",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "6\ndesign,implementation,execution,completion\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار الساكن بيفحص المستند أو الكود من غير تشغيل، و الديناميكي بيشغل و يشوف النتيجة.\nالاتنين بيكملوا بعض: الساكن بيمسك مشاكل بدري و الديناميكي بيكشف السلوك الفعلي.",
+  "code": "function kind(check) {\n  if (check.includes('review') || check.includes('lint')) {\n    return 'static'\n  }\n  if (check.includes('run')) return 'dynamic'\n  return 'unknown'\n}\nconst checks = ['code review', 'lint rules', 'run suite']\nconsole.log(checks.map(kind).join(','))\nconsole.log(checks.filter((c) => kind(c) === 'static').length)",
+  "exercise": "ضيف فحص اسمه 'manual inspection'، و شوف بيتصنف إيه.",
+  "passCheck": [
+   "الفحص اللي مش بيشغل بيتصنف static",
+   "عدد الفحوص الساكنة مطابق"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "static,dynamic,dynamic\n1",
+   "static,static,dynamic\n1",
+   "dynamic,dynamic,dynamic\n0"
+  ],
+  "key": "qa-automation/2/0/4",
+  "topic": "Static vs Dynamic Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "static,static,dynamic\n2\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الصندوق الأسود بيشتغل على المدخلات و المخرجات، و الأبيض بيشوف الفروع جوه الكود.\nتغطية الفروع بتتحسب من المسارات اللي الكود سلكها فعلاً مع المدخلات المستخدمة.",
+  "code": "function grade(n) {\n  if (n >= 90) return 'A'\n  if (n >= 50) return 'B'\n  return 'C'\n}\nconst inputs = [95, 60]\nconst results = inputs.map(grade)\nconsole.log(results.join(','))\nconsole.log(new Set(results).size)\nconst uncovered = inputs.length < 3\nconsole.log(uncovered ? 'branch C not covered' : 'all covered')",
+  "exercise": "ضيف مدخل 20، و اطبع حالة التغطية الجديدة.",
+  "passCheck": [
+   "المخرجات بتتحسب من المدخلات",
+   "الفرع غير المغطى بيتبين"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "A,B\n2\nall covered",
+   "A,C\n2\nbranch C not covered",
+   "A,B\n3\nbranch C not covered"
+  ],
+  "key": "qa-automation/2/0/5",
+  "topic": "Black-Box vs White-Box",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "A,B\n2\nbranch C not covered\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار الوظيفي بيسأل: هل بيعمل اللي المفروض؟ و غير الوظيفي: بأي جودة؟\nالتصنيف بيفرق في نوع الدليل المطلوب: سلوك مقابل رقم مقاس.",
+  "code": "const checks = [\n  { name: 'login works', type: 'functional' },\n  { name: 'page loads < 2s', type: 'non-functional' },\n  { name: 'export csv', type: 'functional' }\n]\nconst fn = checks.filter((c) => c.type === 'functional').length\nconsole.log(fn)\nconsole.log(checks.length - fn)\nconsole.log(checks[1].name)",
+  "exercise": "ضيف فحص وظيفي تالت، و اطبع العدد الجديد.",
+  "passCheck": [
+   "الوظيفي و غير الوظيفي بيتفصلوا",
+   "العدد بيتحسب صح"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "1\n2\npage loads < 2s",
+   "2\n1\nlogin works",
+   "3\n0\npage loads < 2s"
+  ],
+  "key": "qa-automation/2/0/6",
+  "topic": "Functional vs Non-Functional Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 2,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\n1\npage loads < 2s\n"
  },
  {
   "key": "qa-automation/2/0/7",
@@ -10705,6 +10993,54 @@
   "expected": "0,1,10,11\n2\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "جدول البيانات بيحط كل صف كحالة مستقلة بمدخل و متوقع، و التشغيل بيلف على الصفوف.\nالفشل بيترجع برقم الصف، فالتقرير بيقول أنهي حالة بالظبط اتكسرت.",
+  "code": "const rows = [\n  { id: 1, input: 2, expected: 4 },\n  { id: 2, input: 3, expected: 9 },\n  { id: 3, input: 4, expected: 15 }\n]\nconst fails = rows\n  .filter((r) => r.input * r.input !== r.expected)\n  .map((r) => r.id)\nconsole.log(fails.join(','))\nconsole.log(rows.length - fails.length)",
+  "exercise": "صلّح الصف الفاشل، و اطبع عدد الصفوف الناجحة.",
+  "passCheck": [
+   "الصف الفاشل بيتسمى برقمه",
+   "عدد الناجح مطابق"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n1",
+   "3\n3",
+   "1,3\n1"
+  ],
+  "key": "qa-automation/3/0/10",
+  "topic": "Data-Driven Test Tables",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "3\n2\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "أولوية الحالة = خطرها × تكرار استخدامها، و الترتيب تنازلي قبل ما نحشرها في ميزانية وقت.\nالحالة اللي ما دخلتش الميزانية بتفضل معروفة، مش بتتشال بصمت.",
+  "code": "const cases = [\n  { id: 'T1', risk: 5, freq: 3, min: 10 },\n  { id: 'T2', risk: 2, freq: 1, min: 5 },\n  { id: 'T3', risk: 4, freq: 4, min: 20 }\n]\nconst ranked = cases\n  .map((c) => ({ ...c, score: c.risk * c.freq }))\n  .sort((a, b) => b.score - a.score)\nlet used = 0\nconst picked = []\nfor (const c of ranked) {\n  if (used + c.min <= 25) {\n    picked.push(c.id)\n    used += c.min\n  }\n}\nconsole.log(ranked.map((c) => c.id + ':' + c.score).join(','))\nconsole.log(picked.join(','))\nconsole.log(used)",
+  "exercise": "زوّد الميزانية لـ 40، و اطبع الحالات اللي هتدخل.",
+  "passCheck": [
+   "الترتيب تنازلي بالدرجة",
+   "الميزانية بتمنع تجاوز الوقت"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "T1:15,T3:16,T2:2\nT3,T2\n25",
+   "T3:16,T1:15,T2:2\nT3\n20",
+   "T3:16,T1:15,T2:2\nT3,T2\n30"
+  ],
+  "key": "qa-automation/3/0/11",
+  "topic": "Prioritizing Test Cases",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "T3:16,T1:15,T2:2\nT3,T2\n25\n"
+ },
+ {
   "key": "qa-automation/3/0/2",
   "topic": "Decision Tables",
   "sourceSlug": "istqb-ctfl",
@@ -10753,6 +11089,30 @@
   "expected": "active->paused,paused->active\n2\n"
  },
  {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "حالة الاستخدام ليها مسار رئيسي و مسارات بديلة، و التغطية بتحسب المسارات اللي اتنفذت.\nالمسار البديل اللي ما اتغطاش هو مكان متوقع لعيب مش متكشف.",
+  "code": "const paths = ['main', 'alt:no-stock', 'alt:payment-fail']\nconst covered = ['main']\nconst missing = paths.filter((p) => !covered.includes(p))\nconsole.log(missing.length)\nconsole.log(Math.round((covered.length / paths.length) * 100) + '%')",
+  "exercise": "غطّي مسار payment-fail، و اطبع نسبة التغطية الجديدة.",
+  "passCheck": [
+   "المسارات غير المغطاة بتتحسب",
+   "نسبة التغطية بتتقرب لعدد صحيح"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n67%",
+   "3\n33%",
+   "1\n33%"
+  ],
+  "key": "qa-automation/3/0/4",
+  "topic": "Use Case Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\n33%\n"
+ },
+ {
   "key": "qa-automation/3/0/5",
   "topic": "Pairwise & Combinatorial Testing",
   "sourceSlug": "istqb-ctfl",
@@ -10775,6 +11135,103 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "chrome/s,chrome/l,firefox/s,firefox/l\n4\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "تغطية الأسطر أضعف من تغطية الفروع، و تغطية المسارات أقواهم لأنها بتجمع تركيبات.\nالفروع اللي ما اتغطتش بتظهر من مقارنة نتائج التشغيل بالفروع الموجودة.",
+  "code": "function classify(n) {\n  let out = 'low'\n  if (n > 10) out = 'high'\n  if (n > 100) out = 'huge'\n  return out\n}\nconst inputs = [5, 50]\nconst seen = inputs.map(classify)\nconst branches = [seen.includes('high'), seen.includes('huge')]\nconsole.log(seen.join(','))\nconsole.log(branches.filter(Boolean).length + '/' + branches.length)",
+  "exercise": "ضيف مدخل 500، و اطبع تغطية الفروع الجديدة.",
+  "passCheck": [
+   "المخرجات بتتحسب من المدخلات",
+   "نسبة الفروع المغطاة مطابقة"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "low,high\n2/2",
+   "low,low\n1/2",
+   "low,high\n0/2"
+  ],
+  "key": "qa-automation/3/0/7",
+  "topic": "Coverage: Statement, Branch, Path",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "low,high\n1/2\n"
+ },
+ {
+  "sourceSlug": "iso-29119",
+  "explanation": "حالة الاختبار لازم تحدد الشرط المسبق، و إلا النتيجة بتختلف حسب حالة النظام.\nالحالة اللي ناقصة شرط مسبق مش قابلة للتكرار، و بتتحسب غير صالحة.",
+  "code": "const required = ['id', 'precondition', 'steps', 'expected']\nconst cases = [\n  { id: 'TC1', precondition: 'user', steps: ['login'], expected: 'home' },\n  { id: 'TC2', steps: ['login'], expected: 'error' }\n]\nconst bad = cases\n  .filter((c) => required.some((f) => !c[f]))\n  .map((c) => c.id)\nconsole.log(bad.join(','))\nconsole.log(cases.length - bad.length)",
+  "exercise": "ضيف precondition للحالة التانية، و اطبع عدد الحالات الصالحة.",
+  "passCheck": [
+   "الحالة الناقصة بتتسمى",
+   "عدد الصالح بيتحسب صح"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "TC1,TC2\n0",
+   "TC2\n2",
+   "TC1\n1"
+  ],
+  "key": "qa-automation/3/0/8",
+  "topic": "Test Case Structure & Preconditions",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "TC2\n1\n"
+ },
+ {
+  "sourceSlug": "istqb-ctfl",
+  "explanation": "الاختبار السلبي بيتبني من القيود: فاضي، نوع غلط، خارج المدى.\nكل قيد بيدي حالة سلبية واحدة على الأقل، و الرسالة بتقول أي قيد اتكسر.",
+  "code": "function check(v) {\n  if (v === '') return 'empty'\n  if (typeof v !== 'number') return 'wrong type'\n  if (v < 1 || v > 10) return 'out of range'\n  return 'valid'\n}\nconsole.log(check(''))\nconsole.log(check('abc'))\nconsole.log(check(11))",
+  "exercise": "جرّب القيمة 0، و اطبع الناتج عشان تشوف أي قيد اتكسر.",
+  "passCheck": [
+   "القيمة الفاضية بترجع empty",
+   "القيمة خارج المدى بترجع out of range"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "empty\nempty\nout of range",
+   "empty\nwrong type\nvalid",
+   "wrong type\nwrong type\nout of range"
+  ],
+  "key": "qa-automation/3/0/9",
+  "topic": "Designing Negative Tests",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "empty\nwrong type\nout of range\n"
+ },
+ {
+  "sourceSlug": "node-test",
+  "explanation": "الـ stack trace بيسمي الدالة و الملف و السطر اللي حصل فيه الخطأ، و أول إطار هو مكان الرمي.\nقراءة الإطار بتوديك للملف الصح على طول بدل ما تدور في المشروع كله.",
+  "code": "const trace = [\n  'Error: boom',\n  '    at parse (src/parse.js:12:5)',\n  '    at run (src/run.js:40:9)'\n]\nconst frames = trace.filter((l) => l.includes('at '))\nfunction where(line) {\n  const m = line.match(/\\(?([^\\s()]+):(\\d+):\\d+\\)?/)\n  return m ? m[1] + ':' + m[2] : 'unknown'\n}\nconsole.log(frames.length)\nconsole.log(where(frames[0]))\nconsole.log(where('Error: boom'))",
+  "exercise": "اقرأ الإطار التاني، و اطبع الملف و السطر بتاعه.",
+  "passCheck": [
+   "عدد الإطارات بيتحسب",
+   "الإطار بيرجع ملف و سطر",
+   "السطر اللي بلا إطار بيرجع unknown"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "3\nsrc/parse.js:12\nunknown",
+   "2\nat parse (src/parse.js:12\nunknown",
+   "2\nsrc/run.js:40\nunknown"
+  ],
+  "key": "qa-automation/4/0/0",
+  "topic": "Reading Stack Traces",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\nsrc/parse.js:12\nunknown\n"
  },
  {
   "key": "qa-automation/4/0/1",
@@ -10801,6 +11258,54 @@
   "expected": "adds:pass|fails:fail\n"
  },
  {
+  "sourceSlug": "mdn-js",
+  "explanation": "المساعد النقي بياخد قيمة و يرجّع قيمة، فبيتختبر لوحده و يتستخدم في أي اختبار.\nتنظيف النص لشكل موحد بيمنع اختلافات التسمية بين الاختبارات و الملفات.",
+  "code": "function slug(text) {\n  return text\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-|-$/g, '')\n}\nconst inputs = ['Login Page', 'Cart -- Items', '  ok  ']\nconsole.log(inputs.map(slug).join(','))\nconsole.log(slug('!!').length)",
+  "exercise": "جرّب نص فيه أرقام و رموز، و اطبع الناتج.",
+  "passCheck": [
+   "المسافات و الرموز بتتحول لشرطة واحدة",
+   "نص بلا حروف بيرجع فاضي"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "login-page,cart-items,ok\n1",
+   "Login-Page,Cart-Items,ok\n0",
+   "login-page,cart-items,ok\n2"
+  ],
+  "key": "qa-automation/4/0/10",
+  "topic": "Helper Modules & Utilities",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "login-page,cart-items,ok\n0\n"
+ },
+ {
+  "sourceSlug": "node-test",
+  "explanation": "الـ spy بيسجل كل نداء و بيرجّع نتيجة محددة، فبتقدر تتأكد إن النداء حصل و بالمعاملات الصح.\nمن غير الـ spy الاختبار بيعتمد على أثر خارجي زي إرسال بريد حقيقي.",
+  "code": "function makeSpy(impl) {\n  const spy = (...args) => {\n    spy.calls.push(args)\n    return impl ? impl(...args) : undefined\n  }\n  spy.calls = []\n  return spy\n}\nconst send = makeSpy((to) => 'sent to ' + to)\nconsole.log(send('a@x'))\nconsole.log(send('b@x'))\nconsole.log(send.calls.length)\nconsole.log(send.calls[0][0])",
+  "exercise": "ضيف نداء تالت، و اطبع عدد النداءات.",
+  "passCheck": [
+   "كل نداء بيتسجل بمعاملاته",
+   "النتيجة بترجع من التنفيذ المحدد"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "sent to a@x\nsent to b@x\n1\na@x",
+   "sent to a@x\nsent to b@x\n2\nb@x",
+   "sent to a@x\nsent to b@x\n2\nundefined"
+  ],
+  "key": "qa-automation/4/0/11",
+  "topic": "Mocking with Test Doubles",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "sent to a@x\nsent to b@x\n2\na@x\n"
+ },
+ {
   "key": "qa-automation/4/0/2",
   "topic": "Assertions with node:assert",
   "sourceSlug": "node-test",
@@ -10823,6 +11328,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "ok\nno throw\nassertions ok\n"
+ },
+ {
+  "sourceSlug": "node-test",
+  "explanation": "الـ describe بتجمع الحالات في مجموعة، و كل it بياخد اسمه الكامل من المجموعة.\nالاسم الكامل هو اللي بيظهر في التقرير، فالتجميع بيخلي الفشل مفهوم من غير ما تفتح الملف.",
+  "code": "const groups = [\n  { name: 'cart', tests: ['adds', 'removes'] },\n  { name: 'checkout', tests: ['pays'] }\n]\nconst full = groups.flatMap((g) =>\n  g.tests.map((t) => g.name + ' > ' + t)\n)\nconsole.log(full.join('|'))\nconsole.log(full.length)",
+  "exercise": "ضيف اختبار تاني لمجموعة checkout، و اطبع العدد الجديد.",
+  "passCheck": [
+   "الاسم الكامل فيه المجموعة و الحالة",
+   "العدد مطابق لكل الحالات"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "cart > adds|cart > removes|checkout > pays\n2",
+   "adds|removes|pays\n3",
+   "cart.adds|cart.removes|checkout.pays\n3"
+  ],
+  "key": "qa-automation/4/0/3",
+  "topic": "Test Structure with node:test",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "cart > adds|cart > removes|checkout > pays\n3\n"
  },
  {
   "key": "qa-automation/4/0/4",
@@ -10848,6 +11377,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "before,each 1,each 2,after\n2\n"
+ },
+ {
+  "sourceSlug": "node-test",
+  "explanation": "أي حالة بتتعمل بره الاختبار و بتتشارك بينهم بتخلي النتيجة تعتمد على ترتيب التشغيل.\nالتصفير بين الاختبارات بيرجّع كل واحد لنفس نقطة البداية.",
+  "code": "const shared = []\nfunction testA() {\n  shared.push('a')\n  return shared.length\n}\nfunction testB() {\n  return shared.length\n}\nconsole.log(testA())\nconsole.log(testB())\nshared.length = 0\nfunction testB2() {\n  return shared.length\n}\nconsole.log(testB2())",
+  "exercise": "شيل التصفير، و اطبع نتيجة testB2 عشان تشوف التسريب.",
+  "passCheck": [
+   "الحالة المشتركة بتأثر على الاختبار التاني",
+   "التصفير بيرجع القيمة لأصلها"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "1\n2\n0",
+   "0\n1\n0",
+   "1\n1\n1"
+  ],
+  "key": "qa-automation/4/0/5",
+  "topic": "Test Isolation & Shared State",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\n1\n0\n"
  },
  {
   "key": "qa-automation/4/0/6",
@@ -10898,6 +11451,103 @@
   "expected": "passed on attempt 3\nfailed after 2\n"
  },
  {
+  "sourceSlug": "node-test",
+  "explanation": "الـ rejection لازم يتلقط بـ try/catch أو catch، و إلا الاختبار بيفشل بسبب خارج عنه.\nالرفض بقيمة مش Error مالوش message، فالتقرير بيطلع undefined لو ما اتعاملتش معاه.",
+  "code": "async function run(promise) {\n  try {\n    const v = await promise\n    return 'resolved:' + v\n  } catch (e) {\n    return 'rejected:' + e.message\n  }\n}\nconsole.log(await run(Promise.resolve('ok')))\nconsole.log(await run(Promise.reject(new Error('boom'))))\nconsole.log(await run(Promise.reject('plain')))",
+  "exercise": "ارفض بقيمة رقم، و اطبع الناتج عشان تشوف الفرق.",
+  "passCheck": [
+   "النجاح بيرجع القيمة",
+   "الرفض بيرجع الرسالة",
+   "الرفض بقيمة بلا message بيبان"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "resolved:ok\nrejected:boom\nrejected:plain",
+   "resolved:ok\nrejected:Error: boom\nrejected:undefined",
+   "resolved:ok\nresolved:boom\nrejected:undefined"
+  ],
+  "key": "qa-automation/4/0/8",
+  "topic": "Promise Rejection Cases",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 4,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "resolved:ok\nrejected:boom\nrejected:undefined\n"
+ },
+ {
+  "sourceSlug": "mdn-testing",
+  "explanation": "المتصفح بيحلل الـ HTML لشجرة DOM، و يبني CSSOM، بعدها يحسب التخطيط ثم يرسم.\nكل مرحلة بتعتمد على اللي قبلها، فخطأ في الـ DOM بيظهر في التخطيط مش في التحليل.",
+  "code": "const stages = ['parse', 'dom', 'cssom', 'layout', 'paint']\nfunction after(stage) {\n  const i = stages.indexOf(stage)\n  return i === -1 ? 'unknown' : stages.slice(i + 1).join('>')\n}\nconsole.log(stages.length)\nconsole.log(after('cssom'))\nconsole.log(after('paint').length)",
+  "exercise": "اطبع المراحل اللي بعد dom، و شوف الترتيب.",
+  "passCheck": [
+   "عدد المراحل مطابق",
+   "المراحل اللي بعد مرحلة معينة بترجع بالترتيب"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "4\nlayout>paint\n0",
+   "5\nlayout>paint\n1",
+   "5\ndom>cssom>layout>paint\n0"
+  ],
+  "key": "qa-automation/5/0/0",
+  "topic": "How Browsers Render a Page",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "5\nlayout>paint\n0\n"
+ },
+ {
+  "sourceSlug": "mdn-js",
+  "explanation": "الـ selector بيطابق عناصر حسب الصفة، و الاختبار بيشوف العناصر المطابقة بس.\nلو كلاس مشترك بين أكتر من عنصر، الـ selector بيرجع أكتر من واحد و لازم تحديد أدق.",
+  "code": "const tree = [\n  { tag: 'div', cls: ['card'] },\n  { tag: 'button', cls: ['btn', 'primary'] },\n  { tag: 'a', cls: ['btn'] }\n]\nfunction select(cls) {\n  return tree.filter((n) => n.cls.includes(cls)).map((n) => n.tag)\n}\nconsole.log(select('btn').join(','))\nconsole.log(select('card').length)",
+  "exercise": "اعمل selector على الكلاس primary، و اطبع العنصر اللي بيرجع.",
+  "passCheck": [
+   "الكلاس المشترك بيرجع أكتر من عنصر",
+   "الكلاس الفريد بيرجع عنصر واحد"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "button\n1",
+   "button,a\n2",
+   "div\n1"
+  ],
+  "key": "qa-automation/5/0/1",
+  "topic": "DOM Structure & Selectors",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "button,a\n1\n"
+ },
+ {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "الاختبار المتذبذب بيفشل أحياناً و بينجح أحياناً بنفس الكود، فمعدل الفشل هو الدليل.\nالمعدل بين صفر و النص معناه تذبذب، و صفر أو نص و فوق ليهم تفسيرات تانية.",
+  "code": "const runs = [1, 1, 0, 1, 0, 1, 1, 1]\nconst fails = runs.filter((r) => r === 0).length\nconst rate = Math.round((fails / runs.length) * 100)\nconsole.log(fails)\nconsole.log(rate + '%')\nconsole.log(rate > 0 && rate < 50 ? 'flaky' : 'stable or broken')",
+  "exercise": "خلّي كل التشغيلات ناجحة، و اطبع التصنيف.",
+  "passCheck": [
+   "عدد الفشل بيتحسب من التشغيلات",
+   "المعدل بيتحول لنسبة مئوية"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "2\n25%\nstable or broken",
+   "2\n75%\nflaky",
+   "6\n25%\nflaky"
+  ],
+  "key": "qa-automation/5/0/12",
+  "topic": "Flaky Test Diagnosis",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "2\n25%\nflaky\n"
+ },
+ {
   "key": "qa-automation/5/0/2",
   "topic": "Locator Strategy: Role, Text, CSS",
   "sourceSlug": "pw-locators",
@@ -10946,6 +11596,54 @@
   "expected": "ready at 3\ntimeout after 2\n"
  },
  {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "المحتوى المتغير بيحتاج انتظار لحد ما القيمة تثبت، مش قراءة واحدة.\nالثبات لعدد قراءات متتالية بيمنع الاختبار من إنه يقرا قيمة في نص التحديث.",
+  "code": "function waitStable(values, needed) {\n  let stable = 0\n  let last\n  for (let i = 0; i < values.length; i++) {\n    if (values[i] === last) stable++\n    else {\n      stable = 1\n      last = values[i]\n    }\n    if (stable >= needed) return 'stable at ' + i\n  }\n  return 'never stable'\n}\nconsole.log(waitStable(['a', 'a', 'a'], 2))\nconsole.log(waitStable(['a', 'b', 'a', 'b'], 2))",
+  "exercise": "اطلب ثبات 3 قراءات على نفس القيم، و اطبع الناتج.",
+  "passCheck": [
+   "الثبات بيتحسب بعدد قراءات متتالية",
+   "القيم المتغيرة ما بتوصلش للثبات"
+  ],
+  "estMinutes": 25,
+  "wrong": [
+   "stable at 2\nnever stable",
+   "stable at 1\nstable at 3",
+   "never stable\nnever stable"
+  ],
+  "key": "qa-automation/5/0/4",
+  "topic": "Handling Dynamic Content",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "stable at 1\nnever stable\n"
+ },
+ {
+  "sourceSlug": "mdn-testing",
+  "explanation": "كل حقل ليه قاعدة، و التحقق بيجمع كل الحقول الغلط في رسالة واحدة.\nالاختبار بيغطي الحقل الغلط لوحده و الاتنين مع بعض.",
+  "code": "const rules = {\n  email: (v) => v.includes('@') && v.includes('.'),\n  age: (v) => Number.isInteger(v) && v >= 18\n}\nfunction validate(form) {\n  const bad = Object.keys(rules).filter((k) => !rules[k](form[k]))\n  return bad.length ? 'invalid: ' + bad.join(',') : 'valid'\n}\nconsole.log(validate({ email: 'a@b.co', age: 20 }))\nconsole.log(validate({ email: 'nope', age: 20 }))\nconsole.log(validate({ email: 'a@b.co', age: 12 }))",
+  "exercise": "ابعت الحقلين غلط، و اطبع رسالة الفشل.",
+  "passCheck": [
+   "الحقل الغلط بيتسمى",
+   "النموذج السليم بيرجع valid"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "valid\ninvalid: email\nvalid",
+   "valid\ninvalid: email,age\ninvalid: age",
+   "invalid: email\ninvalid: email\ninvalid: age"
+  ],
+  "key": "qa-automation/5/0/5",
+  "topic": "Forms & Input Validation",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "valid\ninvalid: email\ninvalid: age\n"
+ },
+ {
   "key": "qa-automation/5/0/6",
   "topic": "Viewport & Responsive Checks",
   "sourceSlug": "mdn-testing",
@@ -10968,6 +11666,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "mobile,tablet\ntrue\n"
+ },
+ {
+  "sourceSlug": "mdn-testing",
+  "explanation": "كل متصفح بيدعم مجموعة ميزات مختلفة، فالميزة اللي شغالة في واحد ممكن تغيب في التاني.\nمصفوفة الدعم بتوريك المتصفحات الناقصة قبل ما تكتب اختبار مش هينفع.",
+  "code": "const support = {\n  chrome: ['grid', 'dialog'],\n  firefox: ['grid'],\n  safari: ['grid', 'dialog', 'webgl2']\n}\nconst feature = 'dialog'\nconst missing = Object.keys(support).filter(\n  (b) => !support[b].includes(feature)\n)\nconsole.log(missing.join(','))\nconsole.log(Object.keys(support).length - missing.length)",
+  "exercise": "جرّب ميزة webgl2، و اطبع المتصفحات الناقصة.",
+  "passCheck": [
+   "المتصفح الناقص بيتسمى",
+   "عدد الداعمين مطابق"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "firefox\n1",
+   "chrome,firefox\n1",
+   "\n3"
+  ],
+  "key": "qa-automation/5/0/7",
+  "topic": "Cross-Browser Testing",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 5,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "firefox\n2\n"
  },
  {
   "key": "qa-automation/5/0/8",
@@ -11018,6 +11740,30 @@
   "expected": "ok,not-found,client-error,server-error\nother\n"
  },
  {
+  "sourceSlug": "pw-intro",
+  "explanation": "إعداد التشغيل بيتجمع من قيم افتراضية و تعديلات البيئة، و التعديل بيغلب الافتراضي.\nعلى الـ CI بنقلل العمال و نزود المحاولات، فالإعداد نفسه بيتغير مش الكود.",
+  "code": "const defaults = { headless: true, retries: 0, workers: 4 }\nconst ci = { retries: 2, workers: 2 }\nconst config = { ...defaults, ...ci }\nconsole.log(config.headless)\nconsole.log(config.retries)\nconsole.log(config.workers * config.retries + 1)",
+  "exercise": "خلّي headless = false في إعداد الـ CI، و اطبع القيمة النهائية.",
+  "passCheck": [
+   "التعديل بيغلب القيمة الافتراضية",
+   "القيم اللي ما اتعدلتش بتفضل زي ما هي"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "true\n0\n1",
+   "false\n2\n5",
+   "true\n2\n9"
+  ],
+  "key": "qa-automation/6/0/0",
+  "topic": "Installing & Running Playwright",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "true\n2\n5\n"
+ },
+ {
   "key": "qa-automation/6/0/1",
   "topic": "Test Structure: test, expect, Hooks",
   "sourceSlug": "pw-writing-tests",
@@ -11042,6 +11788,54 @@
   "expected": "fail: fails\n1/2\n"
  },
  {
+  "sourceSlug": "pw-fixtures",
+  "explanation": "تسجيل الدخول مرة واحدة و تخزين الحالة بيوفر وقت كل اختبار محتاج جلسة.\nالشرط إن الحالة تتخزن قبل الاختبارات و تتستخدم من غير تسجيل جديد.",
+  "code": "const state = { cookies: [] }\nlet logins = 0\nfunction ensureAuth() {\n  if (state.cookies.length === 0) {\n    state.cookies.push('session=abc')\n    logins++\n  }\n  return state.cookies.length\n}\nconsole.log(ensureAuth())\nconsole.log(ensureAuth())\nconsole.log(logins)",
+  "exercise": "امسح الكوكيز قبل النداء التالت، و اطبع عدد مرات الدخول.",
+  "passCheck": [
+   "الدخول بيحصل مرة واحدة",
+   "النداء التاني بيلاقي الحالة موجودة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "1\n2\n2",
+   "2\n2\n1",
+   "1\n1\n2"
+  ],
+  "key": "qa-automation/6/0/10",
+  "topic": "Auth State & Storage Reuse",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "1\n1\n1\n"
+ },
+ {
+  "sourceSlug": "pw-locators",
+  "explanation": "الـ selector المستقر بيعتمد على الدور أو معرّف اختبار، مش على الشكل أو الترتيب.\nتقييم الـ selector بقواعد واضحة بيخلي المراجعة موضوعية بدل رأي.",
+  "code": "const checks = [\n  { rule: 'role', weight: 3 },\n  { rule: 'text', weight: 2 },\n  { rule: 'testid', weight: 3 },\n  { rule: 'css', weight: 1 }\n]\nfunction score(sel) {\n  return checks\n    .filter((c) => sel.startsWith(c.rule))\n    .reduce((a, c) => a + c.weight, 0)\n}\nconsole.log(score('role=button'))\nconsole.log(score('css=.btn'))\nconsole.log(score('testid=save'))",
+  "exercise": "قيّم selector بيبدأ بـ text، و اطبع درجته.",
+  "passCheck": [
+   "الدرجة بتتجمع من القواعد المطابقة",
+   "الـ css بيدي أقل درجة"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "3\n2\n3",
+   "3\n1\n2",
+   "6\n1\n3"
+  ],
+  "key": "qa-automation/6/0/11",
+  "topic": "Stable Selector Checklist",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "3\n1\n3\n"
+ },
+ {
   "key": "qa-automation/6/0/2",
   "topic": "Locators & Auto-Waiting",
   "sourceSlug": "pw-locators",
@@ -11064,6 +11858,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "1\n0\n"
+ },
+ {
+  "sourceSlug": "pw-best-practices",
+  "explanation": "الـ assertion بتعيد المحاولة لحد المهلة، فبتنجح لما الحالة توصل للقيمة المطلوبة.\nلما الحالة ما توصلش، الرسالة بتبقى timeout واضح مش فشل غامض.",
+  "code": "function expectEventually(states, match, maxTries) {\n  for (let i = 0; i < maxTries; i++) {\n    if (match(states[i])) return 'passed at try ' + (i + 1)\n  }\n  return 'timed out'\n}\nconst states = ['loading', 'loading', 'ready']\nconsole.log(expectEventually(states, (s) => s === 'ready', 3))\nconsole.log(expectEventually(states, (s) => s === 'error', 3))",
+  "exercise": "قلل المحاولات لـ 2، و اطبع نتيجة الحالة اللي بتوصل في التالتة.",
+  "passCheck": [
+   "النجاح بيظهر برقم المحاولة",
+   "الحالة اللي ما بتيجيش بترجع timeout"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "passed at try 1\ntimed out",
+   "passed at try 3\npassed at try 3",
+   "passed at try 2\ntimed out"
+  ],
+  "key": "qa-automation/6/0/3",
+  "topic": "Assertions on Page State",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "passed at try 3\ntimed out\n"
  },
  {
   "key": "qa-automation/6/0/4",
@@ -11114,6 +11932,30 @@
   "expected": "7\n7\n1\n"
  },
  {
+  "sourceSlug": "pw-writing-tests",
+  "explanation": "كل نافذة منبثقة أو إطار أو تاب ليه سياقه الخاص، و التعامل لازم يكون جوه السياق الصح.\nالتوجيه حسب النوع بيمنع محاولة البحث عن عنصر في الإطار الغلط.",
+  "code": "const actions = [\n  { type: 'dialog', text: 'confirm' },\n  { type: 'frame', text: 'pay' },\n  { type: 'page', text: 'docs' }\n]\nfunction handle(a) {\n  if (a.type === 'dialog') return 'dialog:' + a.text\n  if (a.type === 'frame') return 'frame:' + a.text\n  return 'page:' + a.text\n}\nconsole.log(actions.map(handle).join('|'))\nconsole.log(actions.filter((a) => a.type !== 'page').length)",
+  "exercise": "ضيف إجراء في إطار تاني، و اطبع عدد الإجراءات اللي مش في الصفحة الرئيسية.",
+  "passCheck": [
+   "كل نوع بيتوجه لسياقه",
+   "العدد بيتحسب من الأنواع"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "dialog:confirm|frame:pay|page:docs\n3",
+   "page:confirm|page:pay|page:docs\n2",
+   "dialog:confirm|frame:pay\n2"
+  ],
+  "key": "qa-automation/6/0/6",
+  "topic": "Dialogs, Frames & Tabs",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "dialog:confirm|frame:pay|page:docs\n2\n"
+ },
+ {
   "key": "qa-automation/6/0/7",
   "topic": "Network Interception & Mocking",
   "sourceSlug": "pw-best-practices",
@@ -11136,6 +11978,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "200\n500\n404\n"
+ },
+ {
+  "sourceSlug": "pw-writing-tests",
+  "explanation": "التقسيم بيقسم الاختبارات على شظايا، و كل شظية بتتقسم على العمال جواها.\nالحساب بيوريك زمن الدورة المتوقع قبل ما تشغل الـ CI، فتعرف لو العمال زيادة على الشغل.",
+  "code": "function plan(tests, workers, shards) {\n  const perShard = Math.ceil(tests / shards)\n  const perWorker = Math.ceil(tests / (shards * workers))\n  return perShard + '/' + perWorker\n}\nconsole.log(plan(100, 2, 4))\nconsole.log(plan(10, 1, 3))",
+  "exercise": "احسب الخطة لـ 30 اختبار على 3 شظايا و 2 عمال، و اطبع الناتج.",
+  "passCheck": [
+   "عدد الاختبارات لكل شظية بيتحسب بالتقريب لأعلى",
+   "عدد الاختبارات لكل عامل بيتحسب من الشظايا"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "25/12\n4/4",
+   "100/50\n10/3",
+   "25/13\n3/3"
+  ],
+  "key": "qa-automation/6/0/9",
+  "topic": "Parallelism & Sharding",
+  "lang": "js",
+  "trackSlug": "qa-automation",
+  "phaseOrder": 6,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "25/13\n4/4\n"
  },
  {
   "key": "qa-automation/7/0/1",
@@ -11498,6 +12364,25 @@
   "expected": "{\"version\":2,\"data\":\"token\"}\n{\"version\":2,\"data\":null}\n"
  },
  {
+  "key": "ui-design/2/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 2,
+  "topic": "CSS Colors for Designers",
+  "sourceSlug": "mdn-color",
+  "lang": "js",
+  "explanation": "اللون في CSS بيتكتب hex أو rgb أو hsl، و كلهم بيرجعوا لنفس القيم الرقمية.\nالمثال بيحوّل hex لـ rgb و بيطبع القنوات.",
+  "code": "const hex = '#3b82f6'\nconst [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))\nconsole.log(r, g, b, `rgb(${r} ${g} ${b})`)",
+  "expected": "59 130 246 rgb(59 130 246)",
+  "exercise": "حوّل لون تاني و اطبع القنوات، و اتأكد إن كل قيمة بين 0 و 255.",
+  "passCheck": [
+   "القيم في المدى الصح",
+   "الصيغة rgb ظاهرة"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "ui-design/2/0/2",
   "trackSlug": "ui-design",
   "phaseOrder": 2,
@@ -11515,6 +12400,44 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "ui-design/5/0/10",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Design Tokens Format",
+  "sourceSlug": "w3-dtcg",
+  "lang": "js",
+  "explanation": "ملف الـ tokens بيخزن القيم في $value و نوعها في $type، و ممكن قيمة تشاور على قيمة تانية بـ {group.token}.\nالمثال بيحل الـ alias لحد ما يوصل للقيمة النهائية.",
+  "code": "const tokens = {\n  color: {\n    base: { $value: '#111111', $type: 'color' },\n    text: { $value: '{color.base}', $type: 'color' }\n  }\n}\nconst resolve = (t, path) => {\n  const node = path.split('.').reduce((o, k) => o[k], t)\n  const v = node.$value\n  return v.startsWith('{') ? resolve(t, v.slice(1, -1)) : v\n}\nconsole.log(resolve(tokens, 'color.text'), tokens.color.text.$type)",
+  "expected": "#111111 color",
+  "exercise": "ضيف token تالت بيشاور على color.text و اطبعه.",
+  "passCheck": [
+   "الـ alias المزدوج اتحل",
+   "النوع لسه color"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/1/0/0",
+  "trackSlug": "web",
+  "phaseOrder": 1,
+  "topic": "How the Web and HTTP Work",
+  "sourceSlug": "mdn-http",
+  "lang": "ts",
+  "explanation": "الـ HTTP بروتوكول request و response: العميل بيبعت method و path، و السيرفر بيرد بـ status و headers و body.\nالمثال بيشغّل سيرفر حقيقي على localhost و بيعمل عليه طلب فعلي.",
+  "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  res.writeHead(200, { 'content-type': 'text/plain' })\n  res.end('hello ' + req.method + ' ' + req.url)\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst port = (srv.address() as any).port\nconst r = await fetch('http://127.0.0.1:' + port + '/learn')\nconsole.log(r.status, r.headers.get('content-type'), await r.text())\nsrv.close()",
+  "expected": "200 text/plain hello GET /learn",
+  "exercise": "غيّر الـ path لـ /x و اطبع الـ body تاني. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+  "passCheck": [
+   "الـ path الجديد ظهر في الـ body",
+   "الـ status فضل 200"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/1/0/1",
@@ -11593,6 +12516,44 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/10/0/7",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "HTTP Caching",
+  "sourceSlug": "mdn-caching",
+  "lang": "ts",
+  "explanation": "السيرفر بيبعت cache-control و etag، و العميل بيبعت if-none-match في الطلب الجاي.\nلو الـ etag مطابق السيرفر بيرد 304 من غير body، فالعميل يستخدم النسخة المحفوظة.",
+  "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  if (req.headers['if-none-match'] === '\"v1\"') {\n    res.writeHead(304, { etag: '\"v1\"', 'cache-control': 'max-age=60' })\n    return res.end()\n  }\n  res.writeHead(200, { etag: '\"v1\"', 'cache-control': 'max-age=60' })\n  res.end('body')\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst url = 'http://127.0.0.1:' + (srv.address() as any).port + '/'\nconst a = await fetch(url)\nconst tag = a.headers.get('etag')!\nconst b = await fetch(url, { headers: { 'if-none-match': tag } })\nconsole.log(a.status, b.status, b.headers.get('cache-control'))\nsrv.close()",
+  "expected": "200 304 max-age=60",
+  "exercise": "غيّر الـ etag في الطلب التاني عشان مايطابقش و شوف الـ status. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+  "passCheck": [
+   "الـ status التاني بقى 200",
+   "الـ body رجع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/11/0/0",
+  "trackSlug": "web",
+  "phaseOrder": 11,
+  "topic": "Testing with act",
+  "sourceSlug": "react-testing",
+  "lang": "react",
+  "explanation": "الـ act بتخلي React تخلّص كل التحديثات و الـ effects قبل ما تقرا النتيجة.\nبنستخدمها في الاختبار عشان نتأكد إن الـ DOM وصل للحالة المتوقعة.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  return <b onClick={() => setN(n + 1)}>{n}</b>\n}\nact(() => { root.render(<C />) })\nclick('b')\nconst got = el.querySelector('b')!.textContent\nconsole.log(got === '1' ? 'pass' : 'fail')",
+  "expected": "pass",
+  "exercise": "غيّر الـ handler بحيث يزود 2 و حدّث التوقع، و اتأكد إن النتيجة pass تاني.",
+  "passCheck": [
+   "الاختبار pass بعد التعديل",
+   "الـ expected اتغير معاه"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/11/0/1",
   "trackSlug": "web",
   "phaseOrder": 11,
@@ -11610,6 +12571,25 @@
   "estMinutes": 15,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/12/0/7",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "CORS",
+  "sourceSlug": "mdn-cors",
+  "lang": "ts",
+  "explanation": "الـ CORS بيحدد مين يقدر يقرا رد السيرفر من origin تاني، و المتصفح بيبعت OPTIONS قبل الطلب لو محتاج.\nالسيرفر بيرد بـ access-control-allow-origin و allow-headers.",
+  "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  const h = {\n    'access-control-allow-origin': 'https://app.example',\n    'access-control-allow-headers': 'content-type'\n  }\n  if (req.method === 'OPTIONS') { res.writeHead(204, h); return res.end() }\n  res.writeHead(200, { ...h, 'content-type': 'application/json' })\n  res.end('{\"ok\":true}')\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst url = 'http://127.0.0.1:' + (srv.address() as any).port + '/'\nconst pre = await fetch(url, { method: 'OPTIONS' })\nconst get = await fetch(url)\nconsole.log(pre.status, pre.headers.get('access-control-allow-origin'))\nconsole.log(get.status, get.headers.get('access-control-allow-headers'))\nsrv.close()",
+  "expected": "204 https://app.example\n200 content-type",
+  "exercise": "غيّر الـ allow-origin لـ * و اطبع الـ header تاني. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+  "passCheck": [
+   "النجمة ظهرت",
+   "الـ preflight فضل 204"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/2/0/0",
@@ -11800,6 +12780,25 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/2/0/18",
+  "trackSlug": "web",
+  "phaseOrder": 2,
+  "topic": "JavaScript Modules",
+  "sourceSlug": "mdn-js-modules",
+  "lang": "ts",
+  "explanation": "الـ module بيصدّر بـ export و بيستورد بـ import، و كل ملف ليه نطاقه الخاص.\nلاحظ إن الموديول هنا متعرّف inline كـ data URL عشان المثال يشتغل في ملف واحد.",
+  "code": "const src = 'export const x = 1\\nexport default function f() { return 2 }'\nconst url = 'data:text/javascript,' + encodeURIComponent(src)\nconst m = await import(url)\nconsole.log(m.x, m.default(), typeof m.default)",
+  "expected": "1 2 function",
+  "exercise": "ضيف export تاني باسم y و اطبعه من الـ namespace. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
+  "passCheck": [
+   "y اتطبعت من الـ namespace",
+   "الـ default export لسه شغال"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/2/0/19",
@@ -12372,6 +13371,25 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/3/0/19",
+  "trackSlug": "web",
+  "phaseOrder": 3,
+  "topic": "JSX in TypeScript",
+  "sourceSlug": "ts-jsx",
+  "lang": "react",
+  "explanation": "JSX في TypeScript بيتفحص: الـ props الغلط أو الناقصة بتبقى خطأ compile.\nالـ props الاختيارية بتتعلم بـ ? و بتاخد default في الـ destructuring.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\ntype Props = { title: string; count?: number }\nfunction Card({ title, count = 0 }: Props) {\n  return <h2>{title} ({count})</h2>\n}\nact(() => { root.render(<Card title=\"A\" />) })\nconsole.log(el.innerHTML)\nact(() => { root.render(<Card title=\"B\" count={2} />) })\nconsole.log(el.innerHTML)",
+  "expected": "<h2>A (0)</h2>\n<h2>B (2)</h2>",
+  "exercise": "ضيف prop اختيارية اسمها note و اظهرها في الـ output.",
+  "passCheck": [
+   "note ظهرت لما اتبعتت",
+   "الاستدعاء من غيرها لسه شغال"
+  ],
+  "estMinutes": 20,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/3/0/2",
   "trackSlug": "web",
   "phaseOrder": 3,
@@ -12389,6 +13407,25 @@
   "estMinutes": 20,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/3/0/20",
+  "trackSlug": "web",
+  "phaseOrder": 3,
+  "topic": "Using TypeScript with React",
+  "sourceSlug": "react-tsx",
+  "lang": "react",
+  "explanation": "بنوع الـ state و الـ event handlers، فالـ handler بيعرف شكل الـ event و الحقول اللي فيه.\nده بيمنع أخطاء زي قراءة e.target.value من عنصر مش input.",
+  "code": "import type { ChangeEvent } from 'react'\nimport { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [v, setV] = useState('')\n  const onChange = (e: ChangeEvent<HTMLInputElement>) => setV(e.target.value)\n  return (\n    <div>\n      <input value={v} onChange={onChange} />\n      <button onClick={() => setV(v + '!')}>add</button>\n      <p>{v}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nconsole.log(el.querySelector('p')!.textContent)",
+  "expected": "!",
+  "exercise": "ضيف state تانية من نوع number و اطبعها.",
+  "passCheck": [
+   "النوع محدد بـ number",
+   "الـ output فيه القيمة"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/3/0/3",
@@ -12562,6 +13599,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "web/4/0/10",
+  "trackSlug": "web",
+  "phaseOrder": 4,
+  "topic": "useState",
+  "sourceSlug": "react-usestate",
+  "lang": "react",
+  "explanation": "الـ useState بترجّع القيمة الحالية و setter، و كل نداء للـ setter بيعمل render جديد بالقيمة الجديدة.\nلو التحديث بيعتمد على القيمة السابقة استخدم الشكل الدالّي setN(v => v + 1).",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  const [name] = useState('Masar')\n  return (\n    <div>\n      <button onClick={() => setN(v => v + 1)}>{n}</button>\n      <p>{name}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('button')\nclick('button')\nconsole.log(el.innerHTML)",
+  "expected": "<div><button>0</button><p>Masar</p></div>\n<div><button>2</button><p>Masar</p></div>",
+  "exercise": "ضيف state تالتة لـ boolean و زرار بيقلبها.",
+  "passCheck": [
+   "الـ boolean بيتقلب مع كل ضغطة",
+   "باقي الـ state زي ما هي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/4/0/11",
   "trackSlug": "web",
   "phaseOrder": 4,
@@ -12596,6 +13652,25 @@
    "الـ console ورّى القيمة الجديدة"
   ],
   "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/4/0/13",
+  "trackSlug": "web",
+  "phaseOrder": 4,
+  "topic": "useEffect",
+  "sourceSlug": "react-useeffect",
+  "lang": "react",
+  "explanation": "الـ useEffect بتشتغل بعد ما الـ DOM يتحدث، و الـ cleanup بترجعها بتتنفذ قبل التشغيل الجاي أو عند الـ unmount.\nالـ dependency array بتحدد إمتى تتشغل تاني.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(0)\n  useEffect(() => {\n    console.log('effect', n)\n    return () => console.log('cleanup', n)\n  }, [n])\n  return <p onClick={() => setN(n + 1)}>{n}</p>\n}\nact(() => { root.render(<C />) })\nclick('p')\nact(() => { root.unmount() })\nconsole.log('done')",
+  "expected": "effect 0\ncleanup 0\neffect 1\ncleanup 1\ndone",
+  "exercise": "شيل الـ dependency array و شوف الفرق في عدد مرات الـ effect.",
+  "passCheck": [
+   "الـ effect اشتغلت بعد كل render",
+   "الـ cleanup اتنفذت قبلها"
+  ],
+  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
@@ -12809,6 +13884,120 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/5/0/1",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "Passing Data Deeply with Context",
+  "sourceSlug": "react-context",
+  "lang": "react",
+  "explanation": "الـ context بيمرر قيمة لكل الشجرة تحت الـ Provider من غير props في كل مستوى.\nأي component تحت الـ Provider بيقراها بـ useContext و بيتحدث لما تتغير.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst Theme = createContext('light')\nfunction Label() {\n  const t = useContext(Theme)\n  return <b>{t}</b>\n}\nfunction Mid() { return <span><Label /></span> }\nfunction App() {\n  const [t, setT] = useState('light')\n  return (\n    <Theme.Provider value={t}>\n      <button onClick={() => setT('dark')}>swap</button>\n      <Mid />\n    </Theme.Provider>\n  )\n}\nact(() => { root.render(<App />) })\nconsole.log(el.innerHTML)\nclick('button')\nconsole.log(el.innerHTML)",
+  "expected": "<button>swap</button><span><b>light</b></span>\n<button>swap</button><span><b>dark</b></span>",
+  "exercise": "ضيف component تالتة في العمق بتقرا نفس الـ context و اتأكد إنها بتتحدث مع الضغط.",
+  "passCheck": [
+   "التالتة اتحدثت",
+   "مفيش props اتمررت"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/10",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "startTransition",
+  "sourceSlug": "react-startTransition",
+  "lang": "react",
+  "explanation": "الـ startTransition بيعلّم تحديث إنه غير مستعجل، فـ React تقدر تسبقه بتحديث أهم.\nالنتيجة النهائية هي هي، الفرق في الأولوية مش في القيمة.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [s, setS] = useState('a')\n  return <p onClick={() => startTransition(() => setS('b'))}>{s}</p>\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('p')\nconsole.log(el.innerHTML)",
+  "expected": "<p>a</p>\n<p>b</p>",
+  "exercise": "ضيف تحديث عادي جنبه (setS مباشرة) و شوف الترتيب.",
+  "passCheck": [
+   "التحديث العادي نافذ",
+   "النتيجة النهائية نفسها"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/11",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "useDeferredValue",
+  "sourceSlug": "react-usedeferred",
+  "lang": "react",
+  "explanation": "الـ useDeferredValue بترجّع نسخة متأخرة من القيمة، فبتخلي الجزء التقيل يتحدث بعدين.\nالقيمة المتأخرة بتلحق القيمة الأصلية في الآخر.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [s, setS] = useState('a')\n  const d = useDeferredValue(s)\n  return <p onClick={() => setS('b')}>{s}:{d}</p>\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('p')\nconsole.log(el.innerHTML)",
+  "expected": "<p>a:a</p>\n<p>b:b</p>",
+  "exercise": "غيّر المثال عشان تطبع الاتنين و انت بتكتب حرف حرف.",
+  "passCheck": [
+   "القيمة المتأخرة لحقت",
+   "مفيش تعارض بين الاتنين"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/16",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "StrictMode",
+  "sourceSlug": "react-strictmode",
+  "lang": "react",
+  "explanation": "الـ StrictMode بيفحص الـ component مرتين في التطوير عشان يكشف side effects مش نقية.\nفي نسخة الـ production الفحص ده مابيحصلش.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet plain = 0\nlet strict = 0\nfunction A() { plain++; return <p>a</p> }\nfunction B() { strict++; return <p>b</p> }\nact(() => { root.render(<><A /><StrictMode><B /></StrictMode></>) })\nconsole.log(plain, strict)",
+  "expected": "1 2",
+  "exercise": "حط A جوه StrictMode كمان و قارن الأرقام.",
+  "passCheck": [
+   "الرقمين بقوا 2",
+   "الـ output مطابق للتوقع"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/17",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "Profiler",
+  "sourceSlug": "react-profiler",
+  "lang": "react",
+  "explanation": "الـ Profiler بيقيس وقت الـ render و بينادي onRender بـ id و phase (mount أو update).\nبنستخدمه لتحديد الأجزاء البطيئة مش لتغيير السلوك.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst seen: string[] = []\nfunction C() { return <p>c</p> }\nact(() => {\n  root.render(\n    <Profiler id=\"app\" onRender={(id, phase) => seen.push(id + ':' + phase)}>\n      <C />\n    </Profiler>\n  )\n})\nconsole.log(seen.join(','))",
+  "expected": "app:mount",
+  "exercise": "خلي C فيها state و اضغط زرار و اطبع الـ phases التانية.",
+  "passCheck": [
+   "ظهر update بعد mount",
+   "الـ id ثابت"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/19",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "Escape Hatches",
+  "sourceSlug": "react-escape",
+  "lang": "react",
+  "explanation": "الـ escape hatches هي الـ refs و الـ effects: بتخرج بيهم عن تدفق الـ props و الـ state لما تحتاج تتعامل مع DOM أو نظام خارجي.\nالـ ref بيتحط على عنصر و بيديك العنصر نفسه بعد الـ render.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const r = useRef<HTMLInputElement>(null)\n  useEffect(() => { r.current?.focus() })\n  return <input ref={r} />\n}\nact(() => { root.render(<C />) })\nconst d = dom.window.document\nconsole.log(d.activeElement?.tagName, el.innerHTML)",
+  "expected": "INPUT <input>",
+  "exercise": "شيل الـ focus و اتأكد إن الـ activeElement بيتغير.",
+  "passCheck": [
+   "الـ focus مابقاش على الـ input",
+   "الـ HTML زي ما هو"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/5/0/2",
   "trackSlug": "web",
   "phaseOrder": 5,
@@ -12847,6 +14036,44 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/5/0/4",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "Built-in React Hooks",
+  "sourceSlug": "react-hooks-ref",
+  "lang": "react",
+  "explanation": "الـ hooks دوال بتبدأ بـ use و بتشتغل جوه الـ component بس.\nكل واحد ليه غرض: useState للـ state، useEffect للـ side effects، useRef للقيمة الثابتة، useMemo للحساب المحفوظ.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [n, setN] = useState(1)\n  const r = useRef(0)\n  const m = useMemo(() => n * 10, [n])\n  useEffect(() => { r.current++ })\n  return <p onClick={() => setN(n + 1)}>{n}-{m}-{r.current}</p>\n}\nact(() => { root.render(<C />) })\nconsole.log(el.innerHTML)\nclick('p')\nconsole.log(el.innerHTML)",
+  "expected": "<p>1-10-0</p>\n<p>2-20-1</p>",
+  "exercise": "ضيف useCallback و اطبعه في الـ output.",
+  "passCheck": [
+   "الـ hook الجديد ظاهر",
+   "الـ output فضل متوقع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/5",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "memo",
+  "sourceSlug": "react-memo",
+  "lang": "react",
+  "explanation": "الـ memo بيمنع re-render للـ component لو الـ props ماغيرتش (مقارنة سطحية).\nبيفيد لما الـ parent بيتعمل render كتير و الـ child تقيل.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet childRuns = 0\nconst Child = memo(({ label }: { label: string }) => {\n  childRuns++\n  return <i>{label}</i>\n})\nfunction Parent() {\n  const [n, setN] = useState(0)\n  return (\n    <div>\n      <button onClick={() => setN(n + 1)}>{n}</button>\n      <Child label=\"fixed\" />\n    </div>\n  )\n}\nact(() => { root.render(<Parent />) })\nclick('button')\nclick('button')\nconsole.log(childRuns, el.innerHTML)",
+  "expected": "1 <div><button>2</button><i>fixed</i></div>",
+  "exercise": "شيل memo و اعمل نفس الضغطات و قارن عدد مرات الـ child.",
+  "passCheck": [
+   "من غير memo العدد زاد",
+   "مع memo فضل 1"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/5/0/6",
   "trackSlug": "web",
   "phaseOrder": 5,
@@ -12864,6 +14091,25 @@
   "estMinutes": 20,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/5/0/7",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "useCallback",
+  "sourceSlug": "react-usecallback",
+  "lang": "react",
+  "explanation": "الـ useCallback بترجّع نفس الـ function reference طول ما الـ dependencies ماغيرتش.\nده بيخلي memo يفيد لما الـ child بياخد function كـ prop.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nlet childRuns = 0\nconst Child = memo(({ onPick }: { onPick: () => void }) => {\n  childRuns++\n  return <i onClick={onPick}>pick</i>\n})\nfunction Parent() {\n  const [n, setN] = useState(0)\n  const onPick = useCallback(() => setN(v => v + 1), [])\n  return (\n    <div>\n      <button onClick={() => setN(v => v + 1)}>{n}</button>\n      <Child onPick={onPick} />\n    </div>\n  )\n}\nact(() => { root.render(<Parent />) })\nclick('button')\nclick('button')\nconsole.log(childRuns, el.innerHTML)",
+  "expected": "1 <div><button>2</button><i>pick</i></div>",
+  "exercise": "شيل useCallback و قارن عدد مرات render الـ child.",
+  "passCheck": [
+   "من غيرها الـ child اتعمل له render كل مرة",
+   "معها فضل 1"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/7/0/0",
@@ -13113,6 +14359,25 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "web/7/0/9",
+  "trackSlug": "web",
+  "phaseOrder": 7,
+  "topic": "Managing State",
+  "sourceSlug": "react-manage-state",
+  "lang": "react",
+  "explanation": "لما الـ state تكتر، بنجمعها في reducer و نوزّعها على الشجرة بـ context بدل props.\nده نفس فكرة مكتبات إدارة الحالة، من غير مكتبة.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useReducer, useRef, useState, useEffect } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nconst reducer = (s: number, a: { type: string }) =>\n  a.type === 'inc' ? s + 1 : a.type === 'dec' ? s - 1 : s\nfunction C() {\n  const [n, dispatch] = useReducer(reducer, 0)\n  return (\n    <div>\n      <button onClick={() => dispatch({ type: 'inc' })}>+</button>\n      <button onClick={() => dispatch({ type: 'dec' })}>-</button>\n      <p>{n}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nclick('button')\nclick('button')\nclick('button:nth-of-type(2)')\nconsole.log(el.innerHTML)",
+  "expected": "<div><button>+</button><button>-</button><p>1</p></div>",
+  "exercise": "ضيف action من نوع reset و زرار ليه.",
+  "passCheck": [
+   "reset رجّع القيمة 0",
+   "باقي الأزرار شغالة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/8/0/0",
   "trackSlug": "web",
   "phaseOrder": 8,
@@ -13170,6 +14435,25 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/8/0/4",
+  "trackSlug": "web",
+  "phaseOrder": 8,
+  "topic": "Reacting to Input with State",
+  "sourceSlug": "react-controlled",
+  "lang": "react",
+  "explanation": "بنربط الـ input بالـ state بـ value و onChange، فالقيمة تبقى مصدرها الـ state.\nده controlled component: أي كتابة بتعدي على الـ state الأول.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, createContext, memo, Profiler, StrictMode, useContext,\n  useCallback, useEffect, useMemo, useRef, useState, startTransition,\n  useDeferredValue } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nconst click = (sel: string) => {\n  const t = dom.window.document.querySelector(sel)!\n  const ev = new dom.window.MouseEvent('click', { bubbles: true })\n  act(() => { t.dispatchEvent(ev) })\n}\nfunction C() {\n  const [v, setV] = useState('')\n  return (\n    <div>\n      <input value={v} onChange={e => setV(e.target.value)} />\n      <button onClick={() => setV('hi')}>fill</button>\n      <p>{v.length}</p>\n    </div>\n  )\n}\nact(() => { root.render(<C />) })\nconst inp = el.querySelector('input') as HTMLInputElement\nconsole.log(inp.value, el.querySelector('p')!.textContent)\nclick('button')\nconsole.log(inp.value, el.querySelector('p')!.textContent)",
+  "expected": " 0\nhi 2",
+  "exercise": "غيّر النص اللي الزرار بيحطه و اتأكد إن عدد الحروف بيتغير.",
+  "passCheck": [
+   "العدد بيتحدث مع الكتابة",
+   "الـ input لسه controlled"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "web/8/0/5",
   "trackSlug": "web",
   "phaseOrder": 8,
@@ -13187,6 +14471,25 @@
   "estMinutes": 15,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/8/0/9",
+  "trackSlug": "web",
+  "phaseOrder": 8,
+  "topic": "Forms Tutorial for Accessibility",
+  "sourceSlug": "wai-forms",
+  "lang": "ts",
+  "explanation": "كل حقل لازم label مربوط بـ for و id، و رسالة الخطأ تتوصل بالحقل بـ aria-describedby.\nالـ aria-invalid بيقول للقارئ إن القيمة الحالية غلط.",
+  "code": "import { JSDOM } from 'jsdom'\n\nconst dom = new JSDOM('<form><label for=\"e\">Email</label>'\n  + '<input id=\"e\" aria-describedby=\"hint\" aria-invalid=\"true\">'\n  + '<p id=\"hint\">Use your work email</p></form>')\nconst d = dom.window.document\nconst i = d.getElementById('e')!\nconst hint = d.getElementById(i.getAttribute('aria-describedby')!)!\nconsole.log(i.labels![0].textContent, i.getAttribute('aria-invalid'))\nconsole.log(hint.textContent)",
+  "expected": "Email true\nUse your work email",
+  "exercise": "غيّر aria-invalid لـ false و اطبع تاني.",
+  "passCheck": [
+   "القيمة بقت false",
+   "الـ hint لسه مربوط"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "web/9/0/0",
@@ -13225,5 +14528,24 @@
   "estMinutes": 20,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/9/0/4",
+  "trackSlug": "web",
+  "phaseOrder": 9,
+  "topic": "Keyboard Accessible",
+  "sourceSlug": "wai-keyboard",
+  "lang": "react",
+  "explanation": "العنصر اللي بيتعامل بالكيبورد لازم يبقى قابل للتركيز (tabindex) و يسمع keydown.\nفي المثال بنحاكي ضغطة Enter على عنصر بـ role=button.",
+  "code": "import { JSDOM } from 'jsdom'\nimport { act, useState } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nconst dom = new JSDOM('<div id=\"root\"></div>')\nconst g: any = globalThis\ng.IS_REACT_ACT_ENVIRONMENT = true\ng.window = dom.window\ng.document = dom.window.document\nconst el = dom.window.document.getElementById('root')!\nconst root = createRoot(el)\nfunction C() {\n  const [k, setK] = useState('none')\n  return (\n    <div role=\"button\" tabIndex={0} onKeyDown={e => setK(e.key)}>{k}</div>\n  )\n}\nact(() => { root.render(<C />) })\nconst d = el.querySelector('div')!\nconst ev = new dom.window.KeyboardEvent('keydown',\n  { key: 'Enter', bubbles: true })\nact(() => { d.dispatchEvent(ev) })\nconsole.log(el.innerHTML)",
+  "expected": "<div role=\"button\" tabindex=\"0\">Enter</div>",
+  "exercise": "جرّب مفتاح Space كمان و اطبع الـ output.",
+  "passCheck": [
+   "Space ظهرت في الـ output",
+   "الـ role لسه button"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  }
 ]
