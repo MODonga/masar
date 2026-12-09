@@ -1,0 +1,30 @@
+import { chromium } from 'playwright'
+const base = 'http://127.0.0.1:3124'
+const b = await chromium.launch()
+const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } })
+const page = await ctx.newPage()
+const email = `draft-${Date.now()}@masar.local`
+await page.goto(base + '/register')
+await page.fill('input[name=name]', 'محمد')
+await page.fill('input[name=email]', email)
+await page.fill('input[name=password]', 'a-long-password-1')
+await page.click('button.btn')
+await page.waitForURL('**/', { timeout: 30000 })
+await page.goto(base + '/tracks/game-dev')
+const btn = page.getByRole('button', { name: 'ابدأ المجال ده' })
+if (await btn.count()) { await btn.click(); await page.waitForTimeout(1200) }
+await page.goto(base + '/tracks/game-dev/1')
+await page.waitForTimeout(800)
+const draftLine = await page.locator('p.muted.num', { hasText: 'مسودة' }).first().textContent().catch(() => null)
+const notes = await page.locator('.draftnote').count()
+const lessons = await page.locator('details.lesson').count()
+const draftOnly = await page.locator('details.lesson:has(.draftnote)').count()
+console.log('phase draft line:', JSON.stringify(draftLine))
+console.log('draft notes rendered:', notes, '| lessons rendered:', lessons, '| of those draft:', draftOnly)
+await page.screenshot({ path: '/downloads/draft-phase-page.png', fullPage: false })
+// also the C# draft phase, odoo 5
+await page.goto(base + '/tracks/odoo/5')
+await page.waitForTimeout(600)
+const odooLine = await page.locator('p.muted.num', { hasText: 'مسودة' }).first().textContent().catch(() => null)
+console.log('odoo/5 draft line:', JSON.stringify(odooLine))
+await b.close()
