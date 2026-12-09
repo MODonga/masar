@@ -70,7 +70,7 @@
      },
      {
       "name": "Composition",
-      "source": null
+      "source": "php-oop"
      },
      {
       "name": "Data Structures",
@@ -90,7 +90,7 @@
      },
      {
       "name": "Trees & Graphs",
-      "source": null
+      "source": "algs4-graphs"
      },
      {
       "name": "Sets & Maps",
@@ -98,7 +98,7 @@
      },
      {
       "name": "Algorithms",
-      "source": null
+      "source": "algs4-sorts"
      },
      {
       "name": "Searching & Sorting",
@@ -106,35 +106,35 @@
      },
      {
       "name": "Recursion",
-      "source": null
+      "source": "mdn-recursion"
      },
      {
       "name": "Big O Notation",
-      "source": null
+      "source": "algs4-analysis"
      },
      {
       "name": "Time & Space Complexity",
-      "source": null
+      "source": "algs4-analysis"
      },
      {
       "name": "Problem Solving",
-      "source": null
+      "source": "ocw-6006"
      },
      {
       "name": "تحليل المشكلة",
-      "source": null
+      "source": "ocw-6006"
      },
      {
       "name": "تقسيمها إلى خطوات",
-      "source": null
+      "source": "algs4-model"
      },
      {
       "name": "اختيار الحل المناسب",
-      "source": null
+      "source": "algs4-model"
      },
      {
       "name": "تحليل كفاءة الحل",
-      "source": null
+      "source": "algs4-analysis"
      }
     ]
    }
@@ -233,7 +233,7 @@
     "items": [
      {
       "name": "SOLID Principles",
-      "source": null
+      "source": "ms-arch"
      },
      {
       "name": "Clean Code",
@@ -241,7 +241,7 @@
      },
      {
       "name": "Design Patterns",
-      "source": null
+      "source": "rg-patterns"
      },
      {
       "name": "Dependency Injection",
@@ -249,7 +249,7 @@
      },
      {
       "name": "Separation of Concerns",
-      "source": null
+      "source": "ms-arch"
      }
     ]
    }
@@ -295,11 +295,11 @@
      },
      {
       "name": "Normalization 1NF, 2NF, 3NF",
-      "source": null
+      "source": "ms-normalization"
      },
      {
       "name": "ERD & Schema Design",
-      "source": null
+      "source": "pg-ddl"
      },
      {
       "name": "SELECT, INSERT, UPDATE, DELETE",

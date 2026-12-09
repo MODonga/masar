@@ -114,6 +114,25 @@
   "lang": "php"
  },
  {
+  "key": "backend/1/0/14",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Composition",
+  "sourceSlug": "php-oop",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\ninterface Engine\n{\n    public function start(): string;\n}\nfinal class PetrolEngine implements Engine\n{\n    public function start(): string\n    {\n        return 'petrol on';\n    }\n}\nfinal class ElectricEngine implements Engine\n{\n    public function start(): string\n    {\n        return 'motor on';\n    }\n}\nfinal class Car\n{\n    public function __construct(private Engine $engine)\n    {\n    }\n    public function start(): string\n    {\n        return 'car: ' . $this->engine->start();\n    }\n}\necho (new Car(new PetrolEngine()))->start(), \"\\n\";\necho (new Car(new ElectricEngine()))->start(), \"\\n\";",
+  "expected": "car: petrol on\ncar: motor on\n",
+  "explanation": "الـ Composition معناه إن الكلاس بيمتلك كلاس تاني و يفوّض له الشغل، بدل ما يورث منه و يبقى مربوط بيه للأبد.\nفي المثال `Car` بتاخد `Engine` من برة عن طريق interface، فبتقدر تبدّل petrol بـ electric من غير ما تلمس `Car`.",
+  "exercise": "ضيف `DieselEngine` جديدة و استخدمها في `Car`، و شوف الـ output.",
+  "passCheck": [
+   "`Car` اشتغلت بنوعين مختلفين من الـ Engine",
+   "الكود مالمسش `Car` لما نوع الـ Engine اتغير"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/1/0/15",
   "trackSlug": "backend",
   "phaseOrder": 1,
@@ -190,6 +209,25 @@
   "lang": "php"
  },
  {
+  "key": "backend/1/0/19",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Trees & Graphs",
+  "sourceSlug": "algs4-graphs",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class Node\n{\n    public ?Node $left = null;\n    public ?Node $right = null;\n    public function __construct(public int $value)\n    {\n    }\n}\nfunction insert(?Node $root, int $value): Node\n{\n    if ($root === null) {\n        return new Node($value);\n    }\n    if ($value < $root->value) {\n        $root->left = insert($root->left, $value);\n    } elseif ($value > $root->value) {\n        $root->right = insert($root->right, $value);\n    }\n    return $root;\n}\nfunction inorder(?Node $node, array &$out): void\n{\n    if ($node === null) {\n        return;\n    }\n    inorder($node->left, $out);\n    $out[] = $node->value;\n    inorder($node->right, $out);\n}\n$root = null;\nforeach ([5, 3, 8, 2, 4] as $value) {\n    $root = insert($root, $value);\n}\n$out = [];\ninorder($root, $out);\necho 'tree inorder: ', implode(' ', $out), \"\\n\";\n$graph = ['A' => ['B', 'C'], 'B' => ['D'], 'C' => [], 'D' => []];\n$queue = ['A'];\n$seen = ['A' => true];\n$order = [];\nwhile ($queue !== []) {\n    $node = array_shift($queue);\n    $order[] = $node;\n    foreach ($graph[$node] as $next) {\n        if (!isset($seen[$next])) {\n            $seen[$next] = true;\n            $queue[] = $next;\n        }\n    }\n}\necho 'graph bfs: ', implode(' ', $order), \"\\n\";",
+  "expected": "tree inorder: 2 3 4 5 8\ngraph bfs: A B C D\n",
+  "explanation": "الـ Binary Search Tree بيحط الأصغر شمال و الأكبر يمين، فالـ in-order traversal بيطلع القيم مرتبة.\nالـ Graph هنا adjacency list، و الـ BFS بيمشي مستوى مستوى بـ queue عشان يزور كل عقدة مرة واحدة.",
+  "exercise": "ضيف القيمة 6 للشجرة و شوف الـ inorder، و ضيف الحافة C → D و شوف الـ bfs.",
+  "passCheck": [
+   "الـ inorder طلع مرتب تصاعدي",
+   "الـ BFS زار كل عقدة مرة واحدة"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/1/0/2",
   "trackSlug": "backend",
   "phaseOrder": 1,
@@ -228,6 +266,25 @@
   "lang": "php"
  },
  {
+  "key": "backend/1/0/21",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Algorithms",
+  "sourceSlug": "algs4-sorts",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction insertionSort(array $items): array\n{\n    for ($i = 1; $i < count($items); $i++) {\n        $key = $items[$i];\n        $j = $i - 1;\n        while ($j >= 0 && $items[$j] > $key) {\n            $items[$j + 1] = $items[$j];\n            $j--;\n        }\n        $items[$j + 1] = $key;\n    }\n    return $items;\n}\nfunction binarySearch(array $sorted, int $target): array\n{\n    $low = 0;\n    $high = count($sorted) - 1;\n    $checks = 0;\n    while ($low <= $high) {\n        $checks++;\n        $mid = intdiv($low + $high, 2);\n        if ($sorted[$mid] === $target) {\n            return [$mid, $checks];\n        }\n        if ($sorted[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return [-1, $checks];\n}\n$sorted = insertionSort([5, 1, 8, 3, 2]);\necho 'sorted: ', implode(' ', $sorted), \"\\n\";\n[$index, $checks] = binarySearch($sorted, 5);\necho 'found 5 at index ', $index, ' after ', $checks, ' checks', \"\\n\";",
+  "expected": "sorted: 1 2 3 5 8\nfound 5 at index 3 after 2 checks\n",
+  "explanation": "الـ Sorting بيرتب البيانات، و الـ Binary Search بيلاقي عنصر في مصفوفة مرتبة بنص المصفوفة كل مرة.\nالمثال بيرتب بـ insertion sort و بعدها بيدور على 5 و بيعد عدد المقارنات اللي البحث احتاجها.",
+  "exercise": "دور على 8 بدل 5، و شوف عدد المقارنات اتغير إزاي.",
+  "passCheck": [
+   "المصفوفة طلعت مرتبة",
+   "البحث رجع مكان العنصر الصح"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/1/0/22",
   "trackSlug": "backend",
   "phaseOrder": 1,
@@ -247,6 +304,139 @@
   "lang": "php"
  },
  {
+  "key": "backend/1/0/23",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Recursion",
+  "sourceSlug": "mdn-recursion",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction factorial(int $n): int\n{\n    if ($n <= 1) {\n        return 1;\n    }\n    return $n * factorial($n - 1);\n}\nfunction sumList(array $items): int\n{\n    if ($items === []) {\n        return 0;\n    }\n    return $items[0] + sumList(array_slice($items, 1));\n}\necho 'factorial(5): ', factorial(5), \"\\n\";\necho 'sum list: ', sumList([1, 2, 3, 4, 5]), \"\\n\";",
+  "expected": "factorial(5): 120\nsum list: 15\n",
+  "explanation": "الـ Recursion دالة بتنادي نفسها على نسخة أصغر من المشكلة، و لازم يكون فيه base case بيوقف النداء.\nالمثال بيحسب factorial و مجموع list بالـ recursion، و الـ base case هو أول شرط بيتفحص في الدالة.",
+  "exercise": "احسب `factorial(0)`، و بعدها علّق الـ base case و شوف إيه اللي بيحصل.",
+  "passCheck": [
+   "النتيجة صح للـ factorial و للمجموع",
+   "الـ base case هو اللي وقف النداء"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/24",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Big O Notation",
+  "sourceSlug": "algs4-analysis",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction linearChecks(array $items, int $target): int\n{\n    $checks = 0;\n    foreach ($items as $item) {\n        $checks++;\n        if ($item === $target) {\n            return $checks;\n        }\n    }\n    return $checks;\n}\nfunction binaryChecks(int $size, int $target): int\n{\n    $low = 0;\n    $high = $size - 1;\n    $checks = 0;\n    while ($low <= $high) {\n        $checks++;\n        $mid = intdiv($low + $high, 2);\n        if ($mid === $target) {\n            return $checks;\n        }\n        if ($mid < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return $checks;\n}\nforeach ([8, 64, 512] as $n) {\n    $items = range(0, $n - 1);\n    $linear = linearChecks($items, $n - 1);\n    $binary = binaryChecks($n, $n - 1);\n    echo 'n=', $n, ' linear=', $linear, ' binary=', $binary, \"\\n\";\n}",
+  "expected": "n=8 linear=8 binary=4\nn=64 linear=64 binary=7\nn=512 linear=512 binary=10\n",
+  "explanation": "الـ Big O بيوصف إزاي عدد الخطوات بيكبر مع حجم البيانات، مش الوقت بالثواني على جهاز معين.\nالمثال بيعد الخطوات في linear search و binary search على أحجام 8 و 64 و 512، فالـ linear بيكبر مع n و الـ binary بيكبر ببطء.",
+  "exercise": "ضيف n=1024 للـ loop، و شوف الـ binary زاد بكام خطوة.",
+  "passCheck": [
+   "الـ linear checks بتساوي n بالظبط",
+   "الـ binary checks بتزيد أبطأ بكتير من n"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/25",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Time & Space Complexity",
+  "sourceSlug": "algs4-analysis",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction pairSumNested(array $items, int $target): array\n{\n    $steps = 0;\n    $pairs = 0;\n    $n = count($items);\n    for ($i = 0; $i < $n; $i++) {\n        for ($j = $i + 1; $j < $n; $j++) {\n            $steps++;\n            if ($items[$i] + $items[$j] === $target) {\n                $pairs++;\n            }\n        }\n    }\n    return [$steps, $pairs, 0];\n}\nfunction pairSumHash(array $items, int $target): array\n{\n    $steps = 0;\n    $pairs = 0;\n    $seen = [];\n    foreach ($items as $item) {\n        $steps++;\n        if (isset($seen[$target - $item])) {\n            $pairs++;\n        }\n        $seen[$item] = true;\n    }\n    return [$steps, $pairs, count($seen)];\n}\n$items = [3, 7, 1, 9, 5];\n[$nestedSteps, $nestedPairs] = pairSumNested($items, 10);\n[$hashSteps, $hashPairs, $hashSpace] = pairSumHash($items, 10);\necho 'nested: steps=', $nestedSteps, ' pairs=', $nestedPairs;\necho ' extra=', 0, \"\\n\";\necho 'hash: steps=', $hashSteps, ' pairs=', $hashPairs;\necho ' extra=', $hashSpace, \"\\n\";",
+  "expected": "nested: steps=10 pairs=2 extra=0\nhash: steps=5 pairs=2 extra=5\n",
+  "explanation": "الـ Time complexity بيتكلم عن عدد الخطوات، و الـ Space complexity عن الذاكرة الزيادة اللي الحل بيحتاجها.\nالمثال بيحل نفس المسألة بطريقتين: nested loops من غير ذاكرة زيادة، و hash set أسرع بس بيستهلك مساحة.",
+  "exercise": "كبّر الـ list لـ 20 عنصر و شوف الفرق بين steps الاتنين كبر إزاي.",
+  "passCheck": [
+   "الحلين رجعوا نفس عدد الأزواج",
+   "الـ hash استخدم ذاكرة زيادة و الـ nested لأ"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/26",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Problem Solving",
+  "sourceSlug": "ocw-6006",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\n$orders = ['A-1', 'A-2', 'A-3', 'A-2', 'A-4', 'A-3'];\necho '1 analyze: ', count($orders), \" order ids\\n\";\n$steps = ['count each id', 'keep ids above 1', 'report them'];\necho '2 decompose: ', implode(' | ', $steps), \"\\n\";\n$counts = [];\nforeach ($orders as $id) {\n    $counts[$id] = ($counts[$id] ?? 0) + 1;\n}\necho '3 choose: hash map, ', count($orders), \" lookups\\n\";\n$duplicates = array_keys(array_filter($counts, fn ($c) => $c > 1));\nsort($duplicates);\necho '4 evaluate: duplicates ', implode(',', $duplicates), \"\\n\";",
+  "expected": "1 analyze: 6 order ids\n2 decompose: count each id | keep ids above 1 | report them\n3 choose: hash map, 6 lookups\n4 evaluate: duplicates A-2,A-3\n",
+  "explanation": "حل المشكلة بيمشي في أربع خطوات: تفهم المطلوب، تقسّمه خطوات، تختار الحل، و تقيّم النتيجة.\nالمثال بيمشي الخطوات الأربعة على قائمة order ids فيها تكرار، و بيطبع نتيجة كل خطوة عشان تشوف القرار فين.",
+  "exercise": "غيّر القائمة و خلي كل الـ ids مختلفة، و شوف الخطوة الرابعة طلعت إيه.",
+  "passCheck": [
+   "كل خطوة طبعت نتيجتها لوحدها",
+   "الخطوة الرابعة طلعت التكرارات الصح"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/27",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "تحليل المشكلة",
+  "sourceSlug": "ocw-6006",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\n$input = [120, 0, 80, 0, 50];\necho 'input: ', count($input), \" values\\n\";\n$usable = array_values(array_filter($input, fn ($value) => $value > 0));\necho 'constraint: skip zeros -> ', count($usable), \" usable\\n\";\n$average = array_sum($usable) / count($usable);\necho 'output: average = ', number_format($average, 2), \"\\n\";",
+  "expected": "input: 5 values\nconstraint: skip zeros -> 3 usable\noutput: average = 83.33\n",
+  "explanation": "تحليل المشكلة معناه تحدد الـ input و الـ output و الشروط قبل ما تكتب أي حل.\nالمثال بياخد قيم فيها أصفار، و الشرط إن الصفر بيتشال قبل حساب المتوسط، و بيطبع كل جزء من التحليل.",
+  "exercise": "ضيف قيمة سالبة، و قرر تتشال زي الصفر و لا لأ، و عدّل الشرط.",
+  "passCheck": [
+   "الـ input و الشرط و الـ output مطبوعين",
+   "المتوسط اتحسب على القيم الصالحة بس"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/28",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "تقسيمها إلى خطوات",
+  "sourceSlug": "algs4-model",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\n$raw = \"pen,20\\nbook,0\\nbag,230\";\n$rows = array_values(array_filter(explode(\"\\n\", $raw)));\necho 'step 1 parse: ', count($rows), \" rows\\n\";\n$items = [];\nforeach ($rows as $row) {\n    [$name, $price] = explode(',', $row);\n    if ((int) $price > 0) {\n        $items[$name] = (int) $price;\n    }\n}\necho 'step 2 filter: ', count($items), \" rows with price\\n\";\necho 'step 3 total: ', array_sum($items), \"\\n\";",
+  "expected": "step 1 parse: 3 rows\nstep 2 filter: 2 rows with price\nstep 3 total: 250\n",
+  "explanation": "تقسيم المشكلة لخطوات معناه كل خطوة تبقى صغيرة و ليها input و output واضح.\nالمثال بيقسّم نص فيه أسعار لتلات خطوات: parse ثم filter ثم total، و كل خطوة بتطبع مخرجها لوحدها.",
+  "exercise": "ضيف سطر رابع بمنتج سعره 100، و شوف التلات أرقام اتغيروا إزاي.",
+  "passCheck": [
+   "كل خطوة طبعت مخرجها لوحدها",
+   "المجموع جاي من الصفوف اللي عدّت الـ filter"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/29",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "اختيار الحل المناسب",
+  "sourceSlug": "algs4-model",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction hasDuplicateNested(array $ids): array\n{\n    $checks = 0;\n    $n = count($ids);\n    for ($i = 0; $i < $n; $i++) {\n        for ($j = $i + 1; $j < $n; $j++) {\n            $checks++;\n            if ($ids[$i] === $ids[$j]) {\n                return [true, $checks];\n            }\n        }\n    }\n    return [false, $checks];\n}\nfunction hasDuplicateHash(array $ids): array\n{\n    $checks = 0;\n    $seen = [];\n    foreach ($ids as $id) {\n        $checks++;\n        if (isset($seen[$id])) {\n            return [true, $checks];\n        }\n        $seen[$id] = true;\n    }\n    return [false, $checks];\n}\n$ids = ['A', 'B', 'C', 'D', 'B'];\n[, $nested] = hasDuplicateNested($ids);\n[, $hash] = hasDuplicateHash($ids);\necho 'nested loops: ', $nested, \" checks\\n\";\necho 'hash set: ', $hash, \" checks\\n\";\necho 'chosen: ', $hash < $nested ? 'hash set' : 'nested loops', \"\\n\";",
+  "expected": "nested loops: 7 checks\nhash set: 5 checks\nchosen: hash set\n",
+  "explanation": "اختيار الحل مش معناه الأقصر، معناه اللي مناسب لحجم البيانات و شروط المشكلة.\nالمثال بيقارن حلين لنفس السؤال (فيه تكرار؟) بعدد العمليات: nested loops و hash set، و بيختار الأقل.",
+  "exercise": "غيّر القائمة لـ 20 عنصر و شوف الفرق بين الحلين كبر إزاي.",
+  "passCheck": [
+   "الحلين رجعوا نفس الإجابة",
+   "الاختيار اتبنى على عدد العمليات"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/1/0/3",
   "trackSlug": "backend",
   "phaseOrder": 1,
@@ -264,6 +454,25 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "lang": "php"
+ },
+ {
+  "key": "backend/1/0/30",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "تحليل كفاءة الحل",
+  "sourceSlug": "algs4-analysis",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction countLinear(int $n): int\n{\n    $steps = 0;\n    for ($i = 0; $i < $n; $i++) {\n        $steps++;\n    }\n    return $steps;\n}\nfunction countQuadratic(int $n): int\n{\n    $steps = 0;\n    for ($i = 0; $i < $n; $i++) {\n        for ($j = 0; $j < $n; $j++) {\n            $steps++;\n        }\n    }\n    return $steps;\n}\nforeach ([10, 100] as $n) {\n    echo 'n=', $n, ' linear=', countLinear($n);\n    echo ' quadratic=', countQuadratic($n), \"\\n\";\n}\necho \"growth: n x10 -> linear x10, quadratic x100\\n\";",
+  "expected": "n=10 linear=10 quadratic=100\nn=100 linear=100 quadratic=10000\ngrowth: n x10 -> linear x10, quadratic x100\n",
+  "explanation": "تحليل الكفاءة معناه تشوف عدد العمليات بيكبر إزاي لما n يكبر، مش تقيس ثواني على جهاز معين.\nالمثال بيعد خطوات حل O(n) و حل O(n²) عند n=10 و n=100، فالـ quadratic بيكبر أسرع بكتير.",
+  "exercise": "احسب n=1000 و شوف النسبة بين الحلين بقت كام.",
+  "passCheck": [
+   "عدد خطوات الـ linear بيساوي n",
+   "عدد خطوات الـ quadratic بيساوي n×n"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "backend/1/0/4",
@@ -2850,6 +3059,25 @@
   "lang": "php"
  },
  {
+  "key": "backend/2/1/0",
+  "trackSlug": "backend",
+  "phaseOrder": 2,
+  "topic": "SOLID Principles",
+  "sourceSlug": "ms-arch",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\ninterface TaxProvider\n{\n    public function tax(int $subtotal): int;\n}\nfinal class EgyptTax implements TaxProvider\n{\n    public function tax(int $subtotal): int\n    {\n        return (int) round($subtotal * 0.14);\n    }\n}\nfinal class NoTax implements TaxProvider\n{\n    public function tax(int $subtotal): int\n    {\n        return 0;\n    }\n}\nfinal class OrderTotal\n{\n    public function __construct(private TaxProvider $tax)\n    {\n    }\n    public function line(int $subtotal): string\n    {\n        $tax = $this->tax->tax($subtotal);\n        $total = $subtotal + $tax;\n        return 'subtotal=' . $subtotal . ' tax=' . $tax . ' total=' . $total;\n    }\n}\necho (new OrderTotal(new EgyptTax()))->line(250), \"\\n\";\necho (new OrderTotal(new NoTax()))->line(250), \"\\n\";",
+  "expected": "subtotal=250 tax=35 total=285\nsubtotal=250 tax=0 total=250\n",
+  "explanation": "مبادئ SOLID بتخلي الكلاس مسؤولية واحدة، و بتخليك تعتمد على abstraction بدل implementation.\nالمثال بيفصل حساب الضريبة في `TaxProvider`، و `OrderTotal` بتاخده من برة، فتقدر تبدّل الضريبة من غير ما تلمس حساب الإجمالي.",
+  "exercise": "ضيف `TaxProvider` بنسبة 10% و استخدمها في `OrderTotal`.",
+  "passCheck": [
+   "`OrderTotal` مالمسش كود الضريبة",
+   "تبديل الـ provider غيّر الناتج"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/2/1/1",
   "trackSlug": "backend",
   "phaseOrder": 2,
@@ -2869,6 +3097,25 @@
   "lang": "php"
  },
  {
+  "key": "backend/2/1/2",
+  "trackSlug": "backend",
+  "phaseOrder": 2,
+  "topic": "Design Patterns",
+  "sourceSlug": "rg-patterns",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\ninterface PaymentStrategy\n{\n    public function pay(int $amount): string;\n}\nfinal class CardPayment implements PaymentStrategy\n{\n    public function pay(int $amount): string\n    {\n        return 'card charged ' . $amount;\n    }\n}\nfinal class WalletPayment implements PaymentStrategy\n{\n    public function pay(int $amount): string\n    {\n        return 'wallet debited ' . $amount;\n    }\n}\nfinal class Checkout\n{\n    public function __construct(private PaymentStrategy $strategy)\n    {\n    }\n    public function run(int $amount): string\n    {\n        return $this->strategy->pay($amount);\n    }\n}\necho (new Checkout(new CardPayment()))->run(100), \"\\n\";\necho (new Checkout(new WalletPayment()))->run(100), \"\\n\";",
+  "expected": "card charged 100\nwallet debited 100\n",
+  "explanation": "الـ Design Pattern حل متكرر لمشكلة تصميم متكررة، مش كود جاهز تنسخه زي ما هو.\nالمثال بيطبق Strategy: `Checkout` بتشتغل بأي `PaymentStrategy`، فتضيف طريقة دفع جديدة من غير ما تعدّل `Checkout`.",
+  "exercise": "ضيف `CashPayment` و استخدمها جوه `Checkout`.",
+  "passCheck": [
+   "نفس `Checkout` اشتغلت باستراتيجيتين",
+   "إضافة استراتيجية جديدة مالمستش `Checkout`"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/2/1/3",
   "trackSlug": "backend",
   "phaseOrder": 2,
@@ -2886,6 +3133,25 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "lang": "php"
+ },
+ {
+  "key": "backend/2/1/4",
+  "trackSlug": "backend",
+  "phaseOrder": 2,
+  "topic": "Separation of Concerns",
+  "sourceSlug": "ms-arch",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class SignupValidator\n{\n    public function validate(array $data): array\n    {\n        $errors = [];\n        if (strlen($data['email'] ?? '') < 5) {\n            $errors[] = 'email too short';\n        }\n        if (($data['age'] ?? 0) < 18) {\n            $errors[] = 'age below 18';\n        }\n        return $errors;\n    }\n}\nfinal class UserStore\n{\n    private array $rows = [];\n    public function save(array $data): int\n    {\n        $this->rows[] = $data;\n        return count($this->rows);\n    }\n}\nfinal class SignupPresenter\n{\n    public function render(array $errors, int $saved): string\n    {\n        if ($errors !== []) {\n            return 'rejected: ' . implode('; ', $errors);\n        }\n        return 'saved user #' . $saved;\n    }\n}\n$validator = new SignupValidator();\n$store = new UserStore();\n$presenter = new SignupPresenter();\n$bad = ['email' => 'a@b', 'age' => 16];\necho $presenter->render($validator->validate($bad), 0), \"\\n\";\n$good = ['email' => 'mona@example.com', 'age' => 24];\necho $presenter->render([], $store->save($good)), \"\\n\";",
+  "expected": "rejected: email too short; age below 18\nsaved user #1\n",
+  "explanation": "فصل الاهتمامات معناه كل جزء يشتغل في حاجة واحدة: التحقق، التخزين، و العرض كل واحد في كلاس.\nالمثال بيفصل `SignupValidator` و `UserStore` و `SignupPresenter`، فتقدر تختبر أو تبدّل أي طبقة لوحدها.",
+  "exercise": "ضيف شرط إن الإيميل لازم يكون فيه @، و شوف الرد بقى إيه.",
+  "passCheck": [
+   "كل طبقة كلاس لوحدها",
+   "الرد اتغير من غير أي تعديل في التخزين"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "backend/3/0/0",
@@ -3192,6 +3458,25 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "backend/3/0/23",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "Deadlocks",
+  "sourceSlug": "pg-locking",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\n// محاكاة مصغّرة: مدير أقفال و كشف deadlock بدورة\nfinal class LockManager\n{\n    private array $owner = [];\n    private array $waits = [];\n    public function acquire(string $tx, string $row): string\n    {\n        if (!isset($this->owner[$row])) {\n            $this->owner[$row] = $tx;\n            return $tx . ' locks ' . $row;\n        }\n        if ($this->owner[$row] === $tx) {\n            return $tx . ' already holds ' . $row;\n        }\n        $this->waits[$tx] = $this->owner[$row];\n        $cycle = $this->findCycle($tx);\n        if ($cycle !== null) {\n            return 'deadlock detected: ' . implode(' -> ', $cycle);\n        }\n        return $tx . ' waits for ' . $row;\n    }\n    private function findCycle(string $start): ?array\n    {\n        $path = [$start];\n        $current = $start;\n        while (isset($this->waits[$current])) {\n            $current = $this->waits[$current];\n            if ($current === $start) {\n                $path[] = $start;\n                return $path;\n            }\n            $path[] = $current;\n        }\n        return null;\n    }\n    public function release(string $tx): string\n    {\n        foreach ($this->owner as $row => $holder) {\n            if ($holder === $tx) {\n                unset($this->owner[$row]);\n            }\n        }\n        unset($this->waits[$tx]);\n        return $tx . ' released';\n    }\n}\n$locks = new LockManager();\necho $locks->acquire('tx1', 'rowA'), \"\\n\";\necho $locks->acquire('tx2', 'rowB'), \"\\n\";\necho $locks->acquire('tx1', 'rowB'), \"\\n\";\necho $locks->acquire('tx2', 'rowA'), \"\\n\";\necho $locks->release('tx2'), \"\\n\";\necho $locks->acquire('tx1', 'rowB'), \"\\n\";",
+  "expected": "tx1 locks rowA\ntx2 locks rowB\ntx1 waits for rowB\ndeadlock detected: tx2 -> tx1 -> tx2\ntx2 released\ntx1 locks rowB\n",
+  "explanation": "الـ Deadlock بيحصل لما معاملتين كل واحدة ماسكة قفل و مستنية قفل التانية، فمفيش واحدة فيهم تقدر تكمّل.\nالمثال محاكاة مصغّرة مش PostgreSQL حقيقي: مدير أقفال بيكشف دورة في wait-for graph، و PostgreSQL بيعمل نفس الحاجة و بيرجع error 40P01 deadlock detected.",
+  "exercise": "خلي tx2 تاخد rowA الأول، و شوف هل الدورة لسه بتتكوّن.",
+  "passCheck": [
+   "الدورة اتكشفت قبل ما المعاملتين يستنوا للأبد",
+   "بعد release المعاملة التانية قدرت تاخد القفل"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
   "key": "backend/3/0/24",
   "trackSlug": "backend",
   "phaseOrder": 3,
@@ -3228,6 +3513,25 @@
   "estMinutes": 40,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/3/0/26",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "Database Replication",
+  "sourceSlug": "pg-ha",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\n// محاكاة مصغّرة: primary بيكتب WAL و replica بيطبقه\nfinal class Replica\n{\n    private array $rows = [];\n    public function apply(array $wal, int $from): int\n    {\n        for ($i = $from; $i < count($wal); $i++) {\n            $this->rows[] = $wal[$i];\n        }\n        return count($this->rows);\n    }\n    public function count(): int\n    {\n        return count($this->rows);\n    }\n}\n$wal = [];\n$replica = new Replica();\n$wal[] = 'insert order 1';\necho 'primary wal: ', count($wal), \" record\\n\";\necho 'replica rows before apply: ', $replica->count(), \"\\n\";\n$replica->apply($wal, 0);\necho 'replica rows after apply: ', $replica->count(), \"\\n\";\n$wal[] = 'insert order 2';\n$wal[] = 'insert order 3';\necho 'replica lag: ', count($wal) - $replica->count(), \" records\\n\";\n$replica->apply($wal, $replica->count());\necho 'replica rows after catch up: ', $replica->count(), \"\\n\";",
+  "expected": "primary wal: 1 record\nreplica rows before apply: 0\nreplica rows after apply: 1\nreplica lag: 2 records\nreplica rows after catch up: 3\n",
+  "explanation": "الـ Replication معناه الـ primary بيسجّل التغييرات في WAL و الـ replica بيطبّقها، فبيبقى فيه lag بسيط بينهم.\nالمثال محاكاة مصغّرة مش PostgreSQL حقيقي: قائمة WAL و replica بيطبّق منها، فالقراءة من الـ replica قبل التطبيق بترجع بيانات قديمة.",
+  "exercise": "خلي الـ replica يطبّق سجل واحد كل مرة، و شوف الـ lag بيتغير إزاي.",
+  "passCheck": [
+   "الـ replica فضل صفر قبل تطبيق الـ WAL",
+   "بعد التطبيق عدده طابق الـ primary"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "backend/3/0/27",
@@ -3365,6 +3669,44 @@
   "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/3/0/5",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "Normalization 1NF, 2NF, 3NF",
+  "sourceSlug": "ms-normalization",
+  "lang": "sql",
+  "code": "create table raw_orders (\n  order_id int,\n  customer text,\n  city text,\n  product text,\n  price int\n);\ninsert into raw_orders values\n  (1, 'Mona', 'Cairo', 'Pen', 20),\n  (1, 'Mona', 'Cairo', 'Book', 80),\n  (2, 'Ali', 'Giza', 'Bag', 230);\nselect * from raw_orders;\ncreate table customers (\n  id int primary key,\n  name text not null,\n  city text not null\n);\ncreate table products (\n  id int primary key,\n  name text not null,\n  price int not null\n);\ncreate table orders (\n  id int primary key,\n  customer_id int not null references customers(id)\n);\ncreate table order_items (\n  order_id int not null references orders(id),\n  product_id int not null references products(id),\n  qty int not null,\n  primary key (order_id, product_id)\n);\ninsert into customers values (1, 'Mona', 'Cairo'), (2, 'Ali', 'Giza');\ninsert into products values (1, 'Pen', 20), (2, 'Book', 80), (3, 'Bag', 230);\ninsert into orders values (1, 1), (2, 2);\ninsert into order_items values (1, 1, 1), (1, 2, 1), (2, 3, 1);\nselect c.name as customer, p.name as product, p.price\nfrom orders o\njoin customers c on c.id = o.customer_id\njoin order_items i on i.order_id = o.id\njoin products p on p.id = i.product_id\norder by o.id, p.id;",
+  "expected": "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230",
+  "explanation": "الـ Normalization بتفصل البيانات المتكررة في جداول و تربطها بـ keys، عشان تعديل واحد ما يتكررش في كذا صف.\nالمثال بيبدأ بجدول واحد فيه تكرار، بعدها يفصله لـ customers و products و orders و order_items، و الاستعلام بيرجع نفس المعلومات من غير تكرار.",
+  "exercise": "ضيف order تالت فيه منتجين، و شوف الاستعلام بيرجع كام صف.",
+  "passCheck": [
+   "الجدول الأول فيه تكرار للعميل و المدينة",
+   "النسخة المطبّعة بترجع نفس المعلومات من غير تكرار"
+  ],
+  "estMinutes": 45,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/3/0/6",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "ERD & Schema Design",
+  "sourceSlug": "pg-ddl",
+  "lang": "sql",
+  "code": "create table customers (\n  id int primary key,\n  name text not null,\n  email text not null unique\n);\ncreate table orders (\n  id int primary key,\n  customer_id int not null references customers(id),\n  placed_on date not null,\n  total int not null check (total >= 0)\n);\ninsert into customers values\n  (1, 'Mona', 'mona@example.com'),\n  (2, 'Ali', 'ali@example.com');\ninsert into orders values\n  (10, 1, '2026-01-05', 285),\n  (11, 1, '2026-01-09', 120),\n  (12, 2, '2026-01-11', 230);\nselect c.name, count(o.id) as orders, sum(o.total) as spent\nfrom customers c\njoin orders o on o.customer_id = c.id\ngroup by c.name\norder by c.name;",
+  "expected": "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 2      | 405",
+  "explanation": "الـ ERD بيرسم الكيانات و علاقاتها، و الـ schema بيحوّل الرسم لجداول فيها primary keys و foreign keys و constraints.\nالمثال بيعمل customers و orders بعلاقة one-to-many، و الـ unique و الـ check بيمنعوا بيانات غلط، و الاستعلام بيجمع لكل عميل عدد طلباته و مجموعها.",
+  "exercise": "ضيف عميل من غير طلبات، و شوفه ظهر في الاستعلام و لا لأ و ليه.",
+  "passCheck": [
+   "العلاقة بين الجدولين موجودة كـ foreign key",
+   "الاستعلام رجع عدد الطلبات و المجموع لكل عميل"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
  },
  {
   "key": "backend/3/0/7",

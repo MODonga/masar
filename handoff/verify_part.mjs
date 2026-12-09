@@ -68,7 +68,7 @@ for (const l of lessons) {
   else if (Number(l.key.split('/')[1]) !== l.phaseOrder) fail('lesson ' + l.key, 'phaseOrder ' + l.phaseOrder + ' does not match the key')
   if (!['published', 'draft'].includes(l.status)) fail('lesson ' + l.key, 'status must be published or draft')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checkedAt ?? '')) fail('lesson ' + l.key, 'checkedAt must be YYYY-MM-DD')
-  if (!['php', 'sql', 'js', 'ts', 'react', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, python, bash, csharp, redis or mongo')
+  if (!['php', 'sql', 'js', 'ts', 'react', 'browser', 'python', 'bash', 'csharp', 'redis', 'mongo'].includes(l.lang)) fail('lesson ' + l.key, 'lang must be php, sql, js, ts, react, browser, python, bash, csharp, redis or mongo')
   if ((l.explanation || '').split('\n').filter(x => x.trim()).length < 2) fail('lesson ' + l.key, 'explanation must be two lines')
   if (!l.code || l.code.length < 10) fail('lesson ' + l.key, 'code missing')
   if (!l.exercise || l.exercise.length < 20) fail('lesson ' + l.key, 'exercise too short')

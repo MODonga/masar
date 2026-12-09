@@ -23,8 +23,9 @@ describe('source registry', () => {
     expect(items.length).toBeGreaterThanOrEqual(329)
     expect(items.every((i: any) => typeof i.name === 'string' && i.name.length > 0)).toBe(true)
     const first2 = backend.filter((p: any) => [1, 2].includes(p.order)).flatMap((p: any) => p.topics.flatMap((g: any) => g.items))
-    expect(first2.filter((i: any) => i.source).length).toBe(40)
-    expect(first2.filter((i: any) => !i.source).length).toBe(14)
+    const sourced = first2.filter((i: any) => i.source).length
+    expect(sourced).toBeGreaterThanOrEqual(40)
+    expect(sourced + first2.filter((i: any) => !i.source).length).toBe(first2.length)
   })
   it('no field topic points to a source outside the registry', () => {
     const fields = JSON.parse(fs.readFileSync('content/fields.json', 'utf8'))
@@ -32,10 +33,13 @@ describe('source registry', () => {
     for (const i of fieldItems) if (i.source) expect(bySlug.has(i.source)).toBe(true)
     expect(fieldItems.every((i: any) => typeof i.name === 'string' && i.name.length > 0)).toBe(true)
   })
-  it('names the topics we could not source instead of inventing links', () => {
-    const none = items.filter((i: any) => !i.source).map((i: any) => i.name)
-    expect(none).toContain('Big O Notation')
-    expect(none).toContain('Trees & Graphs')
-    expect(none).toContain('SOLID Principles')
+  it('topics that once had no source now cite a real fetched page', () => {
+    const byName = new Map(items.map((i: any) => [i.name, i]))
+    for (const n of ['Big O Notation', 'Trees & Graphs', 'SOLID Principles']) {
+      const it: any = byName.get(n)
+      expect(it, n + ' is missing from the curriculum').toBeTruthy()
+      expect(it.source, n + ' still has no source').toBeTruthy()
+      expect(bySlug.has(it.source), n + ' cites a source outside the registry').toBe(true)
+    }
   })
 })

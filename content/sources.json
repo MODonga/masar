@@ -30,6 +30,46 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "algs4-analysis",
+  "name": "Princeton Algorithms 4th ed: Analysis of Algorithms",
+  "url": "https://algs4.cs.princeton.edu/14analysis/",
+  "version": "4th Edition",
+  "kind": "university-course",
+  "pageTitle": "Analysis of Algorithms",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "algs4-graphs",
+  "name": "Princeton Algorithms 4th ed: Undirected Graphs",
+  "url": "https://algs4.cs.princeton.edu/41graph/",
+  "version": "4th Edition",
+  "kind": "university-course",
+  "pageTitle": "Undirected Graphs",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "algs4-model",
+  "name": "Princeton Algorithms 4th ed: Programming Model",
+  "url": "https://algs4.cs.princeton.edu/11model/",
+  "version": "4th Edition",
+  "kind": "university-course",
+  "pageTitle": "Programming Model",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "slug": "algs4-sorts",
+  "name": "Princeton Algorithms 4th ed: Elementary Sorts",
+  "url": "https://algs4.cs.princeton.edu/21elementary/",
+  "version": "4th Edition",
+  "kind": "university-course",
+  "pageTitle": "Elementary Sorts",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "android-testing",
   "name": "Android Developers: Fundamentals of testing Android apps",
   "url": "https://developer.android.com/training/testing/fundamentals",
@@ -3540,6 +3580,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "mdn-recursion",
+  "name": "MDN Glossary: Recursion",
+  "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion",
+  "version": "MDN Web Docs",
+  "kind": "official-docs",
+  "pageTitle": "Recursion - Glossary | MDN",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "mdn-reduced-motion",
   "name": "prefers-reduced-motion CSS media feature - CSS | MDN",
   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
@@ -3660,6 +3710,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "ms-arch",
+  "name": "Microsoft Learn: Architectural principles (.NET)",
+  "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles",
+  "version": ".NET 8",
+  "kind": "official-docs",
+  "pageTitle": "Architectural principles - .NET",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "ms-arch-styles",
   "name": "Microsoft Learn: Architecture Styles (Azure Architecture Center)",
   "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/",
@@ -3688,6 +3748,16 @@
   "pageTitle": "N-tier Architecture Style - Azure Architecture Center | Microsoft Learn",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
+ },
+ {
+  "slug": "ms-normalization",
+  "name": "Microsoft: Database normalization description",
+  "url": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description",
+  "version": "Microsoft 365",
+  "kind": "official-docs",
+  "pageTitle": "Database normalization description",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "ms-repo-pattern",
@@ -4860,6 +4930,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "ocw-6006",
+  "name": "MIT OpenCourseWare 6.006: Introduction to Algorithms, Lecture Notes",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/",
+  "version": "Spring 2020",
+  "kind": "university-course",
+  "pageTitle": "Lecture Notes | Introduction to Algorithms | Electrical Engineering and Computer Science | MIT OpenCourseWare",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "od-actions",
   "name": "Odoo 18.0: Actions",
   "url": "https://www.odoo.com/documentation/18.0/developer/reference/backend/actions.html",
@@ -5390,6 +5470,16 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "pg-ddl",
+  "name": "PostgreSQL 19 Documentation: Chapter 5. Data Definition",
+  "url": "https://www.postgresql.org/docs/current/ddl.html",
+  "version": "PostgreSQL 19",
+  "kind": "official-docs",
+  "pageTitle": "PostgreSQL: Documentation: 19: Chapter 5. Data Definition",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
+ },
+ {
   "slug": "pg-ddl-basics",
   "name": "PostgreSQL 19: Table Basics",
   "url": "https://www.postgresql.org/docs/19/ddl-basics.html",
@@ -5431,13 +5521,13 @@
  },
  {
   "slug": "pg-ha",
-  "name": "PostgreSQL 19: High Availability and Replication",
-  "url": "https://www.postgresql.org/docs/19/high-availability.html",
+  "name": "PostgreSQL 19 Documentation: Chapter 26. High Availability, Load Balancing, and Replication",
+  "url": "https://www.postgresql.org/docs/current/high-availability.html",
   "version": "PostgreSQL 19",
   "kind": "official-docs",
   "pageTitle": "PostgreSQL: Documentation: 19: Chapter 26. High Availability, Load Balancing, and Replication",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "pg-indexes",
@@ -5481,13 +5571,13 @@
  },
  {
   "slug": "pg-locking",
-  "name": "PostgreSQL 19: Explicit Locking",
-  "url": "https://www.postgresql.org/docs/19/explicit-locking.html",
+  "name": "PostgreSQL 19 Documentation: 13.3. Explicit Locking",
+  "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
   "version": "PostgreSQL 19",
   "kind": "official-docs",
   "pageTitle": "PostgreSQL: Documentation: 19: 13.3. Explicit Locking",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "pg-mvcc",
@@ -5751,13 +5841,13 @@
  },
  {
   "slug": "php-oop",
-  "name": "PHP Manual: Classes and Objects (chapter)",
+  "name": "PHP Manual: Classes and Objects",
   "url": "https://www.php.net/manual/en/language.oop5.php",
   "version": "PHP 8.4",
   "kind": "official-docs",
   "pageTitle": "PHP: Classes and Objects - Manual",
   "httpStatus": 200,
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "php-oop-basics",
@@ -7148,6 +7238,16 @@
   "pageTitle": "RFC 9457: Problem Details for HTTP APIs | RFC Editor",
   "httpStatus": 200,
   "checkedAt": "2026-12-06"
+ },
+ {
+  "slug": "rg-patterns",
+  "name": "Refactoring.Guru: Design Patterns",
+  "url": "https://refactoring.guru/design-patterns",
+  "version": "2026",
+  "kind": "industry-practice",
+  "pageTitle": "Design Patterns",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-09"
  },
  {
   "slug": "rn-accessibility",

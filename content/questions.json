@@ -270,6 +270,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/1/0/14#q1",
+  "lessonKey": "backend/1/0/14",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ Composition بيختلف عن الـ Inheritance في إيه؟",
+  "options": [
+   "الكلاس بيحتوي كائن تاني و يفوّض له الشغل بدل ما يورث منه",
+   "الكلاس بيرث من أكتر من كلاس",
+   "الكلاس بيمنع استخدام الـ interfaces",
+   "الكلاس بيشتغل من غير كائنات"
+  ],
+  "correctIndex": 0,
+  "why": "الـ composition بيربط الكلاس بالسلوك اللي محتاجه بس، مش بكل تفاصيل الأب."
+ },
+ {
+  "id": "backend/1/0/14#q2",
+  "lessonKey": "backend/1/0/14",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "لو عايز تبدّل نوع الـ Engine في المثال، تعمل إيه؟",
+  "options": [
+   "تبعت implementation تاني في الـ constructor",
+   "تعدّل كود `Car` نفسه",
+   "تعمل نسخة جديدة من `Car`",
+   "تحذف الـ interface"
+  ],
+  "correctIndex": 0,
+  "why": "`Car` بتستقبل أي `Engine`، فالتغيير بيحصل من برة."
+ },
+ {
+  "id": "backend/1/0/14#q3",
+  "lessonKey": "backend/1/0/14",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "car: petrol on\ncar: motor on",
+   "car: petrol on\ncar: petrol on",
+   "petrol on\nmotor on",
+   "car: motor on\ncar: petrol on"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/1/0/15#q1",
   "lessonKey": "backend/1/0/15",
   "phaseKey": "backend/1",
@@ -450,6 +495,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/1/0/19#q1",
+  "lessonKey": "backend/1/0/19",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ in-order traversal على BST بيطلع القيم إزاي؟",
+  "options": [
+   "مرتبة تصاعدي",
+   "مرتبة تنازلي",
+   "بترتيب الإدخال",
+   "بعمق عشوائي"
+  ],
+  "correctIndex": 0,
+  "why": "شمال ثم الجذر ثم يمين بيعطي ترتيب تصاعدي."
+ },
+ {
+  "id": "backend/1/0/19#q2",
+  "lessonKey": "backend/1/0/19",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ BFS بيمشي على الـ graph إزاي؟",
+  "options": [
+   "مستوى مستوى باستخدام queue",
+   "لأعمق نقطة الأول باستخدام stack",
+   "بترتيب أبجدي دايماً",
+   "بيزور العقدة أكتر من مرة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ queue هي اللي بتخلي الزيارة بالمستويات."
+ },
+ {
+  "id": "backend/1/0/19#q3",
+  "lessonKey": "backend/1/0/19",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "tree inorder: 2 3 4 5 8\ngraph bfs: A B C D",
+   "tree inorder: 5 3 2 4 8\ngraph bfs: A B C D",
+   "tree inorder: 2 3 4 5 8\ngraph bfs: A B D C",
+   "tree inorder: 2 4 3 5 8\ngraph bfs: A B C D"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/1/0/2#q1",
   "lessonKey": "backend/1/0/2",
   "phaseKey": "backend/1",
@@ -540,6 +630,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/1/0/21#q1",
+  "lessonKey": "backend/1/0/21",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ Binary Search بيشتغل صح على أنهي مصفوفة؟",
+  "options": [
+   "مصفوفة مرتبة",
+   "مصفوفة عشوائية",
+   "مصفوفة فيها أرقام موجبة بس",
+   "مصفوفة فاضية"
+  ],
+  "correctIndex": 0,
+  "why": "من غير ترتيب مفيش طريقة تعرف تدور في النص إزاي."
+ },
+ {
+  "id": "backend/1/0/21#q2",
+  "lessonKey": "backend/1/0/21",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ Insertion Sort بيرتب إزاي؟",
+  "options": [
+   "بياخد عنصر و يحطه في مكانه الصح جوه الجزء المرتب",
+   "بيقسم المصفوفة نصين دايماً",
+   "بيدور على الأصغر و يبدله في كل لفة",
+   "بيستخدم hash table"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيخليه O(n²) في أسوأ حالة و سريع على بيانات شبه مرتبة."
+ },
+ {
+  "id": "backend/1/0/21#q3",
+  "lessonKey": "backend/1/0/21",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "sorted: 1 2 3 5 8\nfound 5 at index 3 after 2 checks",
+   "sorted: 1 2 3 5 8\nfound 5 at index 4 after 3 checks",
+   "sorted: 5 1 8 3 2\nfound 5 at index 3 after 2 checks",
+   "sorted: 1 2 3 5 8\nfound 5 at index -1 after 2 checks"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/1/0/22#q1",
   "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
@@ -585,6 +720,321 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/1/0/23#q1",
+  "lessonKey": "backend/1/0/23",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ base case في الـ recursion بيعمل إيه؟",
+  "options": [
+   "بيوقف سلسلة النداء",
+   "بيبطّأ الدالة",
+   "بيحذف الـ call stack",
+   "بيطبع النتيجة"
+  ],
+  "correctIndex": 0,
+  "why": "من غيره الدالة بتفضل تنادي نفسها لحد ما الـ stack يتملي."
+ },
+ {
+  "id": "backend/1/0/23#q2",
+  "lessonKey": "backend/1/0/23",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "لو شلت الـ base case، بيحصل إيه؟",
+  "options": [
+   "نداء مالهوش نهاية لحد ما الـ stack يتملي",
+   "الكود بيشتغل أسرع",
+   "الدالة بترجع صفر",
+   "مفيش أي فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الـ base case هو شرط الخروج الوحيد."
+ },
+ {
+  "id": "backend/1/0/23#q3",
+  "lessonKey": "backend/1/0/23",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "factorial(5): 120\nsum list: 15",
+   "factorial(5): 120\nsum list: 10",
+   "factorial(5): 24\nsum list: 15",
+   "factorial(5): 120\nsum list: 21"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/24#q1",
+  "lessonKey": "backend/1/0/24",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ Big O بيوصف إيه؟",
+  "options": [
+   "إزاي عدد الخطوات بيكبر مع حجم البيانات",
+   "الوقت بالثواني على جهازك",
+   "حجم الملف",
+   "عدد أسطر الكود"
+  ],
+  "correctIndex": 0,
+  "why": "الوصف بيتكلم عن النمو، مش عن سرعة جهاز معين."
+ },
+ {
+  "id": "backend/1/0/24#q2",
+  "lessonKey": "backend/1/0/24",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "تعقيد الـ Binary Search على مصفوفة مرتبة إيه؟",
+  "options": [
+   "O(log n)",
+   "O(n)",
+   "O(n²)",
+   "O(1)"
+  ],
+  "correctIndex": 0,
+  "why": "كل خطوة بتشيل نص المصفوفة."
+ },
+ {
+  "id": "backend/1/0/24#q3",
+  "lessonKey": "backend/1/0/24",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "n=8 linear=8 binary=4\nn=64 linear=64 binary=7\nn=512 linear=512 binary=10",
+   "n=8 linear=8 binary=3\nn=64 linear=64 binary=6\nn=512 linear=512 binary=9",
+   "n=8 linear=8 binary=8\nn=64 linear=64 binary=64\nn=512 linear=512 binary=512",
+   "n=8 linear=4 binary=8\nn=64 linear=7 binary=64\nn=512 linear=10 binary=512"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/25#q1",
+  "lessonKey": "backend/1/0/25",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ Space complexity بيسأل عن إيه؟",
+  "options": [
+   "الذاكرة الزيادة اللي الحل بيحتاجها",
+   "عدد الخطوات",
+   "سرعة الشبكة",
+   "حجم الـ output"
+  ],
+  "correctIndex": 0,
+  "why": "الذاكرة الزيادة بتتحسب لوحدها عن عدد الخطوات."
+ },
+ {
+  "id": "backend/1/0/25#q2",
+  "lessonKey": "backend/1/0/25",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ hash set في المثال كسب إيه و خسر إيه؟",
+  "options": [
+   "خطوات أقل بس ذاكرة زيادة",
+   "خطوات أكتر و ذاكرة أقل",
+   "الاتنين أقل",
+   "مفيش فرق بين الحلين"
+  ],
+  "correctIndex": 0,
+  "why": "ده المقايضة الكلاسيكية بين الوقت و المساحة."
+ },
+ {
+  "id": "backend/1/0/25#q3",
+  "lessonKey": "backend/1/0/25",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "nested: steps=10 pairs=2 extra=0\nhash: steps=5 pairs=2 extra=5",
+   "nested: steps=10 pairs=2 extra=5\nhash: steps=5 pairs=2 extra=0",
+   "nested: steps=5 pairs=2 extra=0\nhash: steps=10 pairs=2 extra=5",
+   "nested: steps=10 pairs=1 extra=0\nhash: steps=5 pairs=1 extra=5"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/26#q1",
+  "lessonKey": "backend/1/0/26",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "أول خطوة في حل مشكلة إيه؟",
+  "options": [
+   "تفهم المطلوب و تحدد الـ input و الـ output",
+   "تكتب الكود فوراً",
+   "تختار framework",
+   "تكتب test"
+  ],
+  "correctIndex": 0,
+  "why": "من غير فهم المطلوب الحل بيبقى تخمين."
+ },
+ {
+  "id": "backend/1/0/26#q2",
+  "lessonKey": "backend/1/0/26",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "تقييم الحل بيعني إيه؟",
+  "options": [
+   "تشوف النتيجة و كفاءتها على بيانات حقيقية",
+   "تشوف الكود طويل و لا قصير",
+   "تشوف عدد الملفات",
+   "تشوف اسم الدالة"
+  ],
+  "correctIndex": 0,
+  "why": "التقييم بيرجع للنتيجة و التكلفة، مش لشكل الكود."
+ },
+ {
+  "id": "backend/1/0/26#q3",
+  "lessonKey": "backend/1/0/26",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1 analyze: 6 order ids\n2 decompose: count each id | keep ids above 1 | report them\n3 choose: hash map, 6 lookups\n4 evaluate: duplicates A-2,A-3",
+   "1 analyze: 6 order ids\n2 decompose: count each id | keep ids above 1 | report them\n3 choose: hash map, 6 lookups\n4 evaluate: duplicates A-2",
+   "1 analyze: 5 order ids\n2 decompose: count each id | keep ids above 1 | report them\n3 choose: hash map, 5 lookups\n4 evaluate: duplicates A-2,A-3",
+   "1 analyze: 6 order ids\n2 decompose: count each id | keep ids above 1 | report them\n3 choose: nested loops, 6 lookups\n4 evaluate: duplicates A-2,A-3"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/27#q1",
+  "lessonKey": "backend/1/0/27",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "تحليل المشكلة بيبدأ بإيه؟",
+  "options": [
+   "تحديد الـ input و الـ output و الشروط",
+   "كتابة الـ loop",
+   "اختيار الـ database",
+   "تسمية الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "التحليل بيوصف المشكلة قبل أي كود."
+ },
+ {
+  "id": "backend/1/0/27#q2",
+  "lessonKey": "backend/1/0/27",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "ليه بنحدد الشروط قبل ما نكتب الحل؟",
+  "options": [
+   "عشان الحل يبقى مبني على قواعد واضحة",
+   "عشان الكود يبقى أطول",
+   "عشان نمنع الـ tests",
+   "عشان نستخدم framework"
+  ],
+  "correctIndex": 0,
+  "why": "الشرط هو اللي بيحدد القيم الصالحة قبل الحساب."
+ },
+ {
+  "id": "backend/1/0/27#q3",
+  "lessonKey": "backend/1/0/27",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "input: 5 values\nconstraint: skip zeros -> 3 usable\noutput: average = 83.33",
+   "input: 5 values\nconstraint: skip zeros -> 5 usable\noutput: average = 50.00",
+   "input: 5 values\nconstraint: skip zeros -> 3 usable\noutput: average = 250.00",
+   "input: 3 values\nconstraint: skip zeros -> 3 usable\noutput: average = 83.33"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/28#q1",
+  "lessonKey": "backend/1/0/28",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الخطوة الكويسة في تقسيم المشكلة بتكون إيه؟",
+  "options": [
+   "صغيرة و ليها input و output واضح",
+   "طويلة و بتعمل كل حاجة",
+   "من غير مدخلات",
+   "بتستخدم global variables"
+  ],
+  "correctIndex": 0,
+  "why": "الخطوة الواضحة بتسهل الاختبار و تتبع الأخطاء."
+ },
+ {
+  "id": "backend/1/0/28#q2",
+  "lessonKey": "backend/1/0/28",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "ترتيب الخطوات في المثال إيه؟",
+  "options": [
+   "parse ثم filter ثم total",
+   "total ثم parse ثم filter",
+   "filter ثم total ثم parse",
+   "parse ثم total ثم filter"
+  ],
+  "correctIndex": 0,
+  "why": "كل خطوة بتاخد مخرج اللي قبلها."
+ },
+ {
+  "id": "backend/1/0/28#q3",
+  "lessonKey": "backend/1/0/28",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "step 1 parse: 3 rows\nstep 2 filter: 2 rows with price\nstep 3 total: 250",
+   "step 1 parse: 3 rows\nstep 2 filter: 3 rows with price\nstep 3 total: 250",
+   "step 1 parse: 3 rows\nstep 2 filter: 2 rows with price\nstep 3 total: 230",
+   "step 1 parse: 2 rows\nstep 2 filter: 2 rows with price\nstep 3 total: 250"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/29#q1",
+  "lessonKey": "backend/1/0/29",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "على أساس إيه بنختار بين حلين؟",
+  "options": [
+   "عدد العمليات و حجم البيانات و شروط المشكلة",
+   "طول الكود بس",
+   "عدد الملفات",
+   "اسم اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "الاختيار بيتحسب على كلفة الحل عند حجم البيانات المتوقع."
+ },
+ {
+  "id": "backend/1/0/29#q2",
+  "lessonKey": "backend/1/0/29",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "إمتى الـ nested loops تبقى اختيار مقبول؟",
+  "options": [
+   "لما البيانات صغيرة و البساطة أهم",
+   "أبداً في أي حالة",
+   "لما البيانات كبيرة جداً",
+   "لما مفيش ذاكرة خالص"
+  ],
+  "correctIndex": 0,
+  "why": "على بيانات صغيرة الفرق مش محسوس و البساطة بتكسب."
+ },
+ {
+  "id": "backend/1/0/29#q3",
+  "lessonKey": "backend/1/0/29",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "nested loops: 7 checks\nhash set: 5 checks\nchosen: hash set",
+   "nested loops: 10 checks\nhash set: 5 checks\nchosen: hash set",
+   "nested loops: 7 checks\nhash set: 5 checks\nchosen: nested loops",
+   "nested loops: 5 checks\nhash set: 7 checks\nchosen: hash set"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/1/0/3#q1",
   "lessonKey": "backend/1/0/3",
   "phaseKey": "backend/1",
@@ -625,6 +1075,51 @@
    "3 odd\n8 even\n12 even",
    "8 even\n3 odd\n12 even\nsum=15",
    "4 odd\n9 even\n13 even\nsum=16"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/30#q1",
+  "lessonKey": "backend/1/0/30",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "O(n²) معناها إيه؟",
+  "options": [
+   "عدد الخطوات بيكبر مع مربع حجم البيانات",
+   "عدد الخطوات ثابت",
+   "عدد الخطوات بيساوي n",
+   "مفيش خطوات خالص"
+  ],
+  "correctIndex": 0,
+  "why": "n=100 معناها حوالي 10000 خطوة."
+ },
+ {
+  "id": "backend/1/0/30#q2",
+  "lessonKey": "backend/1/0/30",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "لو n اتضاعف في حل O(n²)، الخطوات بتكبر كام مرة؟",
+  "options": [
+   "حوالي 4 مرات",
+   "حوالي مرتين",
+   "حوالي مرة واحدة",
+   "حوالي 8 مرات"
+  ],
+  "correctIndex": 0,
+  "why": "مربع 2 بيساوي 4."
+ },
+ {
+  "id": "backend/1/0/30#q3",
+  "lessonKey": "backend/1/0/30",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "n=10 linear=10 quadratic=100\nn=100 linear=100 quadratic=10000\ngrowth: n x10 -> linear x10, quadratic x100",
+   "n=10 linear=10 quadratic=10\nn=100 linear=100 quadratic=100\ngrowth: n x10 -> linear x10, quadratic x100",
+   "n=10 linear=10 quadratic=100\nn=100 linear=100 quadratic=1000\ngrowth: n x10 -> linear x10, quadratic x10",
+   "n=10 linear=100 quadratic=10\nn=100 linear=10000 quadratic=100\ngrowth: n x10 -> linear x100, quadratic x10"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -6750,6 +7245,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/2/1/0#q1",
+  "lessonKey": "backend/2/1/0",
+  "phaseKey": "backend/2",
+  "kind": "concept",
+  "prompt": "مبدأ Single Responsibility بيقول إيه؟",
+  "options": [
+   "الكلاس يكون له سبب واحد للتغيير",
+   "الكلاس يعمل كل حاجة",
+   "كل كلاس لازم يكون interface",
+   "الـ inheritance ممنوع"
+  ],
+  "correctIndex": 0,
+  "why": "مسؤولية واحدة معناها سبب واحد للتغيير."
+ },
+ {
+  "id": "backend/2/1/0#q2",
+  "lessonKey": "backend/2/1/0",
+  "phaseKey": "backend/2",
+  "kind": "concept",
+  "prompt": "Dependency Inversion معناه إيه؟",
+  "options": [
+   "الكود يعتمد على abstraction زي interface مش على كلاس محدد",
+   "الكود يعتمد على global variables",
+   "الكلاس يعمل الـ dependency بنفسه",
+   "الـ dependency تتشال خالص"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماد على interface هو اللي بيسمح بالتبديل."
+ },
+ {
+  "id": "backend/2/1/0#q3",
+  "lessonKey": "backend/2/1/0",
+  "phaseKey": "backend/2",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "subtotal=250 tax=35 total=285\nsubtotal=250 tax=0 total=250",
+   "subtotal=250 tax=14 total=264\nsubtotal=250 tax=0 total=250",
+   "subtotal=250 tax=35 total=285\nsubtotal=250 tax=35 total=285",
+   "subtotal=250 tax=0 total=250\nsubtotal=250 tax=35 total=285"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/2/1/1#q1",
   "lessonKey": "backend/2/1/1",
   "phaseKey": "backend/2",
@@ -6795,6 +7335,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/2/1/2#q1",
+  "lessonKey": "backend/2/1/2",
+  "phaseKey": "backend/2",
+  "kind": "concept",
+  "prompt": "الـ Design Pattern هو إيه؟",
+  "options": [
+   "حل متكرر لمشكلة تصميم متكررة",
+   "مكتبة جاهزة تنسخها",
+   "لغة برمجة",
+   "أداة testing"
+  ],
+  "correctIndex": 0,
+  "why": "النمط وصف للحل، مش كود جاهز."
+ },
+ {
+  "id": "backend/2/1/2#q2",
+  "lessonKey": "backend/2/1/2",
+  "phaseKey": "backend/2",
+  "kind": "concept",
+  "prompt": "الـ Strategy pattern بيفيد في إيه؟",
+  "options": [
+   "تبديل سلوك أو خوارزمية من غير تعديل الكلاس اللي بيستخدمها",
+   "منع الـ interfaces",
+   "تسريع الـ database",
+   "توليد routes"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بيسمح بإضافة طريقة دفع جديدة من غير لمس `Checkout`."
+ },
+ {
+  "id": "backend/2/1/2#q3",
+  "lessonKey": "backend/2/1/2",
+  "phaseKey": "backend/2",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "card charged 100\nwallet debited 100",
+   "card charged 100\ncard charged 100",
+   "wallet debited 100\ncard charged 100",
+   "card charged 100\nwallet debited 0"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/2/1/3#q1",
   "lessonKey": "backend/2/1/3",
   "phaseKey": "backend/2",
@@ -6835,6 +7420,51 @@
    "logged lines=2",
    "logged lines=0",
    "logged lines=1\n0"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/2/1/4#q1",
+  "lessonKey": "backend/2/1/4",
+  "phaseKey": "backend/2",
+  "kind": "concept",
+  "prompt": "فصل الاهتمامات معناه إيه؟",
+  "options": [
+   "كل جزء يشتغل في مسؤولية واحدة",
+   "كل الكود في ملف واحد",
+   "منع استخدام الـ classes",
+   "الاعتماد على framework"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيخلي كل طبقة تتغير لوحدها."
+ },
+ {
+  "id": "backend/2/1/4#q2",
+  "lessonKey": "backend/2/1/4",
+  "phaseKey": "backend/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة الفصل في المثال؟",
+  "options": [
+   "تقدر تبدّل أو تختبر طبقة لوحدها",
+   "الكود يبقى أطول",
+   "يقلل عدد الملفات",
+   "يمنع الـ validation"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق و التخزين و العرض بقوا مستقلين."
+ },
+ {
+  "id": "backend/2/1/4#q3",
+  "lessonKey": "backend/2/1/4",
+  "phaseKey": "backend/2",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "rejected: email too short; age below 18\nsaved user #1",
+   "rejected: age below 18\nsaved user #1",
+   "rejected: email too short; age below 18\nsaved user #0",
+   "saved user #1\nrejected: email too short; age below 18"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -7560,6 +8190,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/3/0/23#q1",
+  "lessonKey": "backend/3/0/23",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ deadlock بيحصل إمتى؟",
+  "options": [
+   "لما كل معاملة ماسكة قفل و مستنية قفل التانية",
+   "لما الاستعلام يبقى بطيء",
+   "لما الجدول يبقى كبير",
+   "لما الـ index يتشال"
+  ],
+  "correctIndex": 0,
+  "why": "الانتظار المتبادل هو أساس المشكلة."
+ },
+ {
+  "id": "backend/3/0/23#q2",
+  "lessonKey": "backend/3/0/23",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "PostgreSQL بيكتشف الـ deadlock إزاي؟",
+  "options": [
+   "بدورة في wait-for graph و بيرجع error 40P01",
+   "بـ timeout بس",
+   "بإعادة تشغيل السيرفر",
+   "بمسح الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "الدورة في graph الانتظار هي الإشارة."
+ },
+ {
+  "id": "backend/3/0/23#q3",
+  "lessonKey": "backend/3/0/23",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "tx1 locks rowA\ntx2 locks rowB\ntx1 waits for rowB\ndeadlock detected: tx2 -> tx1 -> tx2\ntx2 released\ntx1 locks rowB",
+   "tx1 locks rowA\ntx2 locks rowB\ntx1 waits for rowB\ntx2 waits for rowA\ntx2 released\ntx1 locks rowB",
+   "tx1 locks rowA\ntx2 locks rowB\ntx1 already holds rowB\ndeadlock detected: tx2 -> tx1 -> tx2\ntx2 released\ntx1 locks rowB",
+   "tx1 locks rowA\ntx2 locks rowB\ntx1 waits for rowB\ndeadlock detected: tx1 -> tx2 -> tx1\ntx2 released\ntx1 locks rowB"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
   "id": "backend/3/0/24#q1",
   "lessonKey": "backend/3/0/24",
   "phaseKey": "backend/3",
@@ -7645,6 +8320,51 @@
    "ctid  | body\n------+-----\n(0,1) | v1\nctid  | body\n------+-----\n(0,2) | v2\nvisible_rows\n------------",
    "------+-----\nctid  | body\n(0,1) | v1\nctid  | body\n------+-----\n(0,2) | v2\nvisible_rows\n------------\n1",
    "ctid  | body\n------+-----\n(1,2) | v2\n\nctid  | body\n------+-----\n(1,3) | v3\n\nvisible_rows\n------------\n2"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/3/0/26#q1",
+  "lessonKey": "backend/3/0/26",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ replication lag معناه إيه؟",
+  "options": [
+   "تغييرات اتكتبت على الـ primary و لسه ما اتطبقتش على الـ replica",
+   "نسخة من الجدول على الديسك",
+   "عدد الـ indexes",
+   "حجم الـ WAL"
+  ],
+  "correctIndex": 0,
+  "why": "الـ lag هو فرق التطبيق بين الاتنين."
+ },
+ {
+  "id": "backend/3/0/26#q2",
+  "lessonKey": "backend/3/0/26",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "القراءة من الـ replica ممكن ترجع بيانات قديمة ليه؟",
+  "options": [
+   "لأن تطبيق الـ WAL بياخد وقت",
+   "لأن الـ replica بيمسح البيانات",
+   "لأن الـ primary بيقفل",
+   "لأن الـ WAL بيتشفّر"
+  ],
+  "correctIndex": 0,
+  "why": "لحد ما الـ replica يطبق السجل، بياناته متأخرة."
+ },
+ {
+  "id": "backend/3/0/26#q3",
+  "lessonKey": "backend/3/0/26",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "primary wal: 1 record\nreplica rows before apply: 0\nreplica rows after apply: 1\nreplica lag: 2 records\nreplica rows after catch up: 3",
+   "primary wal: 1 record\nreplica rows before apply: 1\nreplica rows after apply: 1\nreplica lag: 2 records\nreplica rows after catch up: 3",
+   "primary wal: 1 record\nreplica rows before apply: 0\nreplica rows after apply: 1\nreplica lag: 0 records\nreplica rows after catch up: 3",
+   "primary wal: 3 records\nreplica rows before apply: 0\nreplica rows after apply: 1\nreplica lag: 2 records\nreplica rows after catch up: 2"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -7963,6 +8683,96 @@
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/3/0/5#q1",
+  "lessonKey": "backend/3/0/5",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ 1NF بتشترط إيه؟",
+  "options": [
+   "كل خلية قيمة واحدة و مفيش مجموعات متكررة جوه العمود",
+   "كل جدول فيه عمود JSON",
+   "كل صف فيه عمود زيادة",
+   "مفيش primary key"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة الواحدة في كل خلية هي أول شرط."
+ },
+ {
+  "id": "backend/3/0/5#q2",
+  "lessonKey": "backend/3/0/5",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ 3NF بتمنع إيه؟",
+  "options": [
+   "الاعتماد الانتقالي بين عمود غير مفتاحي و عمود تاني",
+   "الـ foreign keys",
+   "الـ primary keys",
+   "الـ indexes"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماد الانتقالي هو اللي بيكرر البيانات."
+ },
+ {
+  "id": "backend/3/0/5#q3",
+  "lessonKey": "backend/3/0/5",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت الـ SQL بتاع الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230",
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nMona     | Pen     | 20\nAli      | Bag     | 230",
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 100\nAli      | Bag     | 230",
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما الـ SQL اتشغل."
+ },
+ {
+  "id": "backend/3/0/6#q1",
+  "lessonKey": "backend/3/0/6",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ foreign key بيعمل إيه؟",
+  "options": [
+   "بيربط صف بصف في جدول تاني و يمنع قيمة مش موجودة",
+   "بيمنع الحذف دايماً",
+   "بيسرّع كل الاستعلامات",
+   "بيخزن نسخة من الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "الربط و منع القيم اليتيمة هما وظيفته."
+ },
+ {
+  "id": "backend/3/0/6#q2",
+  "lessonKey": "backend/3/0/6",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ check constraint بيمنع إيه؟",
+  "options": [
+   "قيم مش مطابقة لشرط زي total >= 0",
+   "تكرار الـ primary key",
+   "الـ joins",
+   "الـ indexes"
+  ],
+  "correctIndex": 0,
+  "why": "الـ check بيحكم على قيمة العمود نفسها."
+ },
+ {
+  "id": "backend/3/0/6#q3",
+  "lessonKey": "backend/3/0/6",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت الـ SQL بتاع الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 2      | 405",
+   "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 3      | 405",
+   "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 2      | 285",
+   "name | orders | spent\n-----+--------+------\nMona | 2      | 405\nAli  | 1      | 230"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما الـ SQL اتشغل."
  },
  {
   "id": "backend/3/0/7#q1",
