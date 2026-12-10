@@ -69435,6 +69435,141 @@
   "why": "الصفحة بتذكر الـ Pen tool."
  },
  {
+  "id": "ui-design/4/0/7#q1",
+  "lessonKey": "ui-design/4/0/7",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الـ style في Figma إيه؟",
+  "options": [
+   "مجموعة خصائص قابلة لإعادة الاستخدام تتطبق على عناصر",
+   "نوع من الـ prototype",
+   "ملف منفصل",
+   "صلاحية على الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعرّفه كمجموعة خصائص بتتطبق على العناصر."
+ },
+ {
+  "id": "ui-design/4/0/7#q2",
+  "lessonKey": "ui-design/4/0/7",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "فين تلاقي الـ local styles؟",
+  "options": [
+   "في الشريط اليمين أو من الـ style picker",
+   "في قائمة الملف",
+   "في الـ Layers panel بس",
+   "في الإعدادات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول الشريط اليمين لما مفيش تحديد، أو الـ style picker لما فيه عنصر محدد."
+ },
+ {
+  "id": "ui-design/4/0/7#q3",
+  "lessonKey": "ui-design/4/0/7",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "أنهي نوع style بيتعمل من العنصر بس جوه Figma Motion؟",
+  "options": [
+   "الأنيميشن",
+   "الألوان",
+   "النص",
+   "الـ layout guides"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن animation styles بتتعمل من العناصر في Figma Motion بس."
+ },
+ {
+  "id": "ui-design/4/0/8#q1",
+  "lessonKey": "ui-design/4/0/8",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "إمتى تحتاج إذن مالك الملف عشان تصدّر؟",
+  "options": [
+   "لما يكون دخولك view",
+   "لما تكون مالك الملف",
+   "لما تكون في Dev Mode",
+   "لما تصدّر SVG"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن مالك الملف لازم يسمح بالنسخ و المشاركة لو دخولك view."
+ },
+ {
+  "id": "ui-design/4/0/8#q2",
+  "lessonKey": "ui-design/4/0/8",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "أداة Slice بتعمل إيه؟",
+  "options": [
+   "بتختار جزء من الكانفس و تصدّره",
+   "بتعمل component",
+   "بتضيف تعليق",
+   "بتعمل style"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتختار و تصدّر جزء من الكانفس."
+ },
+ {
+  "id": "ui-design/4/0/8#q3",
+  "lessonKey": "ui-design/4/0/8",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الملف كله بيتصدّر بصيغة إيه؟",
+  "options": [
+   ".fig",
+   ".svg",
+   ".png",
+   ".pdf"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر تصدير الملف كله كـ .fig."
+ },
+ {
+  "id": "ui-design/4/0/9#q1",
+  "lessonKey": "ui-design/4/0/9",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "اختصار وضع التعليق؟",
+  "options": [
+   "C",
+   "F",
+   "A",
+   "P"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول اضغط C لدخول وضع التعليق."
+ },
+ {
+  "id": "ui-design/4/0/9#q2",
+  "lessonKey": "ui-design/4/0/9",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "و انت في وضع التعليق تقدر تعدّل العناصر؟",
+  "options": [
+   "لأ، لازم تخرج من الوضع أو تختار أداة تانية",
+   "أيوه عادي",
+   "أيوه بس في FigJam",
+   "أيوه لو عندك صلاحية تعديل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك مش هتقدر تعمل تغييرات على العناصر في وضع التعليق."
+ },
+ {
+  "id": "ui-design/4/0/9#q3",
+  "lessonKey": "ui-design/4/0/9",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "التعليقات بتتضاف على إيه؟",
+  "options": [
+   "ملفات التصميم و FigJam و الـ prototypes",
+   "ملفات الكود بس",
+   "الـ components بس",
+   "الـ styles بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الملفات و FigJam و الـ prototypes."
+ },
+ {
   "id": "ui-design/5/0/10#q1",
   "lessonKey": "ui-design/5/0/10",
   "phaseKey": "ui-design/5",
@@ -69568,6 +69703,51 @@
   ],
   "correctIndex": 0,
   "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/5/0/6#q1",
+  "lessonKey": "ui-design/5/0/6",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الفرق بين main component و instance؟",
+  "options": [
+   "الـ main بيحدد الخصائص و الـ instance نسخة مربوطة بيه",
+   "الاتنين نسخ مستقلة",
+   "الـ instance هو الأصل",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن الـ main بيحدد الخصائص و الـ instance بياخد التحديثات."
+ },
+ {
+  "id": "ui-design/5/0/6#q2",
+  "lessonKey": "ui-design/5/0/6",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "تعمل component من إيه؟",
+  "options": [
+   "من أي طبقة أو عنصر صمّمته",
+   "من الـ frames بس",
+   "من النص بس",
+   "من الصور بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول من أي طبقات أو عناصر."
+ },
+ {
+  "id": "ui-design/5/0/6#q3",
+  "lessonKey": "ui-design/5/0/6",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "عشان تشارك components بين ملفات تعمل إيه؟",
+  "options": [
+   "تستخدم team library",
+   "تصدّر PNG",
+   "تعمل نسخة من الملف",
+   "تفتح Dev Mode"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر team library للمشاركة بين الملفات و المجلدات."
  },
  {
   "id": "ui-design/6/0/0#q1",

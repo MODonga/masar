@@ -33765,6 +33765,165 @@
   ]
  },
  {
+  "key": "ui-design/4/0/7",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Styles",
+  "sourceSlug": "fig-styles",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ style إيه",
+    "body": "الـ style مجموعة خصائص قابلة لإعادة الاستخدام، بتحطها على عناصر التصميم بدل ما تكرّر نفس القيم كل مرة.",
+    "quotes": [
+     "Styles are reusable collections of properties that you can apply to elements in your designs."
+    ]
+   },
+   {
+    "heading": "بتعمل style لأنواع إيه",
+    "body": "الصفحة بتعدّ الأنواع: ألوان (fill و stroke و صورة و gradient و pattern)، و نص (خط و حجم و ارتفاع السطر)، و تأثيرات (ظل و blur)، و layout guides، و أنيميشن.",
+    "quotes": [
+     "You can create styles for: Colors: Fill, stroke, image, gradient, pattern, shader fill Text: Font family, size, line height, spacing Effects: Drop shadow, inner shadow, layer blur, background blur, texture, noise, shader effect Layout guides: Row, column, grid Animations: Position, scale, rotation, size, opacity, path"
+    ]
+   },
+   {
+    "heading": "Local styles",
+    "body": "الـ local styles معرّفة جوه الملف نفسه، و بتوصلها من الشريط اليمين لما مفيش حاجة محددة، أو من الـ style picker لما تكون محدد عنصر.",
+    "quotes": [
+     "Local styles are style definitions that exist in the current file. You can access local styles from the right sidebar when nothing is selected, or from the style picker when an object is selected."
+    ]
+   },
+   {
+    "heading": "تعمل style من عنصر موجود",
+    "body": "أسرع طريق إنك تختار عنصر و تعمل منه style: تختار العنصر، تدوس Apply styles أو variables جنب القسم، بعدين New style، و تسميه و تظبط خصائصه.",
+    "quotes": [
+     "Select the object you’d like to create a style from."
+    ]
+   },
+   {
+    "heading": "استثناء الأنيميشن",
+    "body": "في حالة واحدة بس الـ style بيتعمل من العنصر: أنيميشن، و ده جوه Figma Motion.",
+    "quotes": [
+     "Animation styles can only be created from objects while in Figma Motion."
+    ]
+   }
+  ],
+  "exercise": "اعمل style لون واحد و استخدمه على تلات عناصر، و بعدين غيّر اللون من الـ style نفسه و اكتب إيه اللي حصل للعناصر التلاتة.",
+  "passCheck": [
+   "معنى الـ style مذكور",
+   "أنواع الـ styles مذكورة"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/8",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Export Designs",
+  "sourceSlug": "fig-export",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ export ليه",
+    "body": "بتصدّر عشان تشارك التصميم، أو تنقله بين أدوات، أو تحفظ نسخة منه بره Figma.",
+    "quotes": [
+     "Export content to share designs with others, move content between tools, or save copies of your work outside of Figma."
+    ]
+   },
+   {
+    "heading": "الصلاحية بتحدد",
+    "body": "لو دخولك view بس، لازم مالك الملف يسمح بالنسخ و المشاركة عشان تقدر تصدّر.",
+    "quotes": [
+     "If you have view access, the file owner must allow copying and sharing for you to export assets."
+    ]
+   },
+   {
+    "heading": "بتصدّر إيه",
+    "body": "الصفحة بتعدّ اللي ينفع يطلع: طبقات و frames و components و groups، أو جزء من الكانفس بأداة Slice، أو صفحة كاملة، أو الملف كله بصيغة .fig.",
+    "quotes": [
+     "Layers, frames, components, groups, or sections. Learn more about selecting objects in Figma. A portion of the canvas using the Slice tool. The entire canvas of a page. The entire file as a.fig file."
+    ]
+   },
+   {
+    "heading": "أداة Slice",
+    "body": "لو عندك صلاحية تعديل، الـ Slice tool بتختار بيها جزء من الكانفس و تصدّره، و تفيد في سكرين شوتس بجودة عالية أو مشاركة جزء من الشغل.",
+    "quotes": [
+     "If you have can edit access to a file, you can use the Slice tool to select and export a portion of your canvas."
+    ]
+   },
+   {
+    "heading": "الـ padding في الـ slice",
+    "body": "الـ slice بتديك تحكم في المسافة حوالين العنصر اللي بيتصدّر، بدل ما المسافة تتحسب من حدود الشكل و تتغيّر مع تغيّر حجمه.",
+    "quotes": [
+     "Slices also let you control padding around the exported object."
+    ]
+   }
+  ],
+  "exercise": "صدّر frame مرة PNG و مرة SVG، و اكتب الفرق اللي شوفته في الملفين و إمتى تستخدم كل واحد.",
+  "passCheck": [
+   "صلاحية التصدير مذكورة",
+   "أداة Slice و استخدامها مذكورين"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/9",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Comments",
+  "sourceSlug": "fig-comments",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "التعليقات للشغل مع الفريق",
+    "body": "التعليقات بتخليك ترد على الفيدباك و تعدّل التصميم و تلف أسرع، كله من نفس ملف التصميم.",
+    "quotes": [
+     "Comments takes collaboration to the next level. You can use comments to respond to feedback, tweak your designs, and iterate faster—all from the original design file."
+    ]
+   },
+   {
+    "heading": "بتعلّق فين",
+    "body": "بتضيف تعليقات على ملفات التصميم و FigJam و الـ prototypes، من المتصفح أو تطبيق الموبايل أو الديسكتوب.",
+    "quotes": [
+     "You can add comments to design and FigJam files or prototypes from a browser or the Figma mobile and desktop apps."
+    ]
+   },
+   {
+    "heading": "وضع التعليق",
+    "body": "بتدخل وضع التعليق من التولبار أو بالاختصار C، و المؤشر بيتغيّر و انت بتحط التعليق على المكان اللي عايزه.",
+    "quotes": [
+     "Click in the toolbar, or press C to enter comment mode."
+    ]
+   },
+   {
+    "heading": "التعليقات بتظهر فين",
+    "body": "التعليقات بتظهر على الكانفس في نفس المكان اللي اتحطت فيه، و تقدر ترد عليها من هناك، أو تديرها من الشريط اليمين، و تقدر تخفيها من العرض في أي وقت.",
+    "quotes": [
+     "When you and your team add comments to a file, they're displayed on the canvas or board in the regions or locations they were added to."
+    ]
+   },
+   {
+    "heading": "و انت في وضع التعليق مش بتعدّل",
+    "body": "و انت في وضع التعليق مش هتقدر تغيّر أي عنصر في الكانفس؛ لازم تخرج منه أو تختار أداة تانية عشان تكمّل تعديل.",
+    "quotes": [
+     "When you're in comment mode, you won't be able to make any changes to objects in the canvas."
+    ]
+   }
+  ],
+  "exercise": "علّق على عنصر في ملف، و بعدين حاول تعدّل نفس العنصر و انت لسه في وضع التعليق، و اكتب إيه اللي حصل.",
+  "passCheck": [
+   "اختصار وضع التعليق مذكور",
+   "إن التعديل ممنوع في وضع التعليق مذكور"
+  ]
+ },
+ {
   "key": "ui-design/5/0/10",
   "trackSlug": "ui-design",
   "phaseOrder": 5,
@@ -33861,6 +34020,59 @@
   "passCheck": [
    "التلات حاجات مكتوبين لكل زرار",
    "أي تعارض في الأدوار أو الأشكال متحدد"
+  ]
+ },
+ {
+  "key": "ui-design/5/0/6",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Components in Figma",
+  "sourceSlug": "fig-components",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ component إيه",
+    "body": "الـ components عناصر بتعيد استخدامها في تصاميمك، و بتساعدك تحافظ على تصميم متسق بين المشاريع.",
+    "quotes": [
+     "Components are elements you can reuse across your designs. They help to create and manage consistent designs across projects."
+    ]
+   },
+   {
+    "heading": "من أي طبقة تعمل component",
+    "body": "بتعمل component من أي طبقة أو عنصر صمّمته، مش من نوع معين بس.",
+    "quotes": [
+     "You can create components from any layers or objects you've designed."
+    ]
+   },
+   {
+    "heading": "main component و instance",
+    "body": "فيه ناحية main بتحدد خصائص الـ component، و ناحية instance هي نسخة تعيد استخدامها، و بتفضل مربوطة بالـ main و بتاخد أي تحديث بيتعمل عليه.",
+    "quotes": [
+     "A main component defines the properties of the component. An instance is a copy of the component you can reuse in your designs. Instances are linked to the main component and receive any updates made to the component."
+    ]
+   },
+   {
+    "heading": "جوه الملف ولا بين الملفات",
+    "body": "تقدر تعمل components تستخدمها في ملف واحد، أو تستخدم team library تشارك بيها الـ components و الـ styles بين ملفات و مجلدات.",
+    "quotes": [
+     "You can create components to use within a single file. Or, you can use a team library to share components and styles across files and folders."
+    ]
+   },
+   {
+    "heading": "الصلاحية",
+    "body": "عشان تعمل أو تعدّل component لازم يكون عندك صلاحية تعديل على الملف.",
+    "quotes": [
+     "To create or edit components, you need edit access to the file."
+    ]
+   }
+  ],
+  "exercise": "اعمل component لزرار، و استخدم منه تلات instances، و بعدين غيّر لون الـ main و اكتب إيه اللي حصل للتلاتة.",
+  "passCheck": [
+   "الفرق بين main component و instance مذكور",
+   "شرط صلاحية التعديل مذكور"
   ]
  },
  {
