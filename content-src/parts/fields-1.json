@@ -8790,7 +8790,7 @@
   {
    "lang": "csharp",
    "sourceSlug": "cs-tour",
-   "explanation": "الفهرس بره حدود المصفوفة بيرمي استثناء بنوع معروف.\nاسم النوع هو اللي بتدور عليه في اللوج، و الطول بيوريك الحد الصح.",
+   "explanation": "الفهرس بره حدود المصفوفة بيرمي استثناء.\nكل استثناء ليه نوع، و اسم النوع ده هو اللي بتدوّر عليه في اللوج.\nGetType() دالة بترجع نوع الاستثناء، و Name بياخد منه اسم النوع كنص.\nالطول Length بيوريك عدد العناصر، يعني آخر فهرس مسموح = Length - 1.",
    "code": "int[] values = { 1, 2, 3 };\ntry\n{\n    Console.WriteLine(values[5]);\n}\ncatch (IndexOutOfRangeException e)\n{\n    Console.WriteLine(e.GetType().Name);\n}\nConsole.WriteLine(values.Length);",
    "exercise": "جرّب الفهرس 2، و اطبع الناتج.",
    "passCheck": [

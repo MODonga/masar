@@ -1,0 +1,4 @@
+{
+ "game-dev/1/0/8": ["term-before-taught:GetType"],
+ "game-dev/1/0/8#note": "GetType is defined inside the lesson itself (نوع الاستثناء + GetType() بترجع النوع), so the term is introduced before it is used."
+}

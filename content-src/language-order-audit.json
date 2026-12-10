@@ -1,0 +1,1622 @@
+[
+ {
+  "track": "backend",
+  "key": "backend/10/0/14",
+  "topic": "Code Review",
+  "lang": "bash",
+  "lessonPhase": 10,
+  "langFirstPhase": 11,
+  "langFirstTopic": "Shell Scripting"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/0",
+  "topic": "Database Concepts",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/1",
+  "topic": "Relational Database Model",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/10",
+  "topic": "CTEs",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/11",
+  "topic": "Aggregate Functions",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/12",
+  "topic": "Window Functions",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/13",
+  "topic": "Views",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/14",
+  "topic": "Stored Procedures",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/15",
+  "topic": "Constraints",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/16",
+  "topic": "Indexes",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/17",
+  "topic": "Composite Indexes",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/18",
+  "topic": "Query Execution Plans",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/19",
+  "topic": "Query Optimization",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/2",
+  "topic": "Tables, Rows, Columns",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/20",
+  "topic": "Transactions",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/21",
+  "topic": "ACID Properties",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/22",
+  "topic": "Isolation Levels",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/24",
+  "topic": "Locks",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/25",
+  "topic": "MVCC",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/27",
+  "topic": "Backup & Recovery",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/28",
+  "topic": "Migrations",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/29",
+  "topic": "PostgreSQL بعمق",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/3",
+  "topic": "Primary & Foreign Keys",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/4",
+  "topic": "Relationships",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/5",
+  "topic": "Normalization 1NF, 2NF, 3NF",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/6",
+  "topic": "ERD & Schema Design",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/7",
+  "topic": "SELECT, INSERT, UPDATE, DELETE",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/8",
+  "topic": "Joins بأنواعها",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/3/0/9",
+  "topic": "Subqueries",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/0",
+  "topic": "How the Internet Works",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/1",
+  "topic": "Client–Server Architecture",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/10",
+  "topic": "Cookies & Sessions",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/11",
+  "topic": "TLS/SSL",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/12",
+  "topic": "WebSockets",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/13",
+  "topic": "REST Architecture",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/15",
+  "topic": "CORS",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/16",
+  "topic": "Reverse Proxy",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/17",
+  "topic": "Load Balancing",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/18",
+  "topic": "CDN",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/19",
+  "topic": "Browser–Server Communication",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/2",
+  "topic": "DNS",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/4",
+  "topic": "TCP & UDP",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/5",
+  "topic": "TCP Handshake",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/6",
+  "topic": "HTTP & HTTPS",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/7",
+  "topic": "HTTP Methods",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/8",
+  "topic": "HTTP Status Codes",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/9",
+  "topic": "Request & Response Headers",
+  "lang": "js",
+  "lessonPhase": 4,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/4",
+  "topic": "RESTful API Design",
+  "lang": "js",
+  "lessonPhase": 5,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/5",
+  "topic": "API Versioning",
+  "lang": "js",
+  "lessonPhase": 5,
+  "langFirstPhase": 7,
+  "langFirstTopic": "Running TypeScript in Node.js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/8",
+  "topic": "Pagination",
+  "lang": "sql",
+  "lessonPhase": 5,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/9",
+  "topic": "Filtering & Sorting",
+  "lang": "sql",
+  "lessonPhase": 5,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/6/0/25",
+  "topic": "Database Transactions",
+  "lang": "sql",
+  "lessonPhase": 6,
+  "langFirstPhase": 9,
+  "langFirstTopic": "SQL Injection"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/1/9",
+  "topic": "Running TypeScript in Node.js",
+  "lang": "bash",
+  "lessonPhase": 7,
+  "langFirstPhase": 11,
+  "langFirstTopic": "Shell Scripting"
+ },
+ {
+  "track": "backend",
+  "key": "backend/8/3/2",
+  "topic": "Nest CLI",
+  "lang": "bash",
+  "lessonPhase": 8,
+  "langFirstPhase": 11,
+  "langFirstTopic": "Shell Scripting"
+ },
+ {
+  "track": "backend",
+  "key": "backend/9/1/3",
+  "topic": "SAST / Dependency Scanning",
+  "lang": "bash",
+  "lessonPhase": 9,
+  "langFirstPhase": 11,
+  "langFirstTopic": "Shell Scripting"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/3",
+  "topic": "Tables, Rows & Columns",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/4",
+  "topic": "PostgreSQL Data Types",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/5",
+  "topic": "NULL & Three-Valued Logic",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/6",
+  "topic": "Primary & Foreign Keys",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/7",
+  "topic": "Timestamps & Time Zones",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/8",
+  "topic": "Result Ordering with ORDER BY",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/9",
+  "topic": "B-Tree Indexes & Lookup Cost",
+  "lang": "sql",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/0",
+  "topic": "SELECT Clause & Filtering",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/1",
+  "topic": "JOIN Types & Join Order",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/10",
+  "topic": "Date/Time Arithmetic",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/11",
+  "topic": "JSON Operators",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/12",
+  "topic": "VALUES Lists & Inline Data",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/13",
+  "topic": "Views",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/15",
+  "topic": "Index-Only Scans",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/2",
+  "topic": "Subqueries & EXISTS",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/3",
+  "topic": "Common Table Expressions",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/4",
+  "topic": "Recursive CTEs",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/5",
+  "topic": "Aggregates & GROUP BY",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/6",
+  "topic": "HAVING vs WHERE",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/7",
+  "topic": "Window Functions",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/8",
+  "topic": "Window Frames & Ranking",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/3/0/9",
+  "topic": "String Functions",
+  "lang": "sql",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "SQLite as an Embedded Database"
+ },
+ {
+  "track": "devops",
+  "key": "devops/1/0/10",
+  "topic": "File Descriptors & /proc",
+  "lang": "bash",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/1/0/12",
+  "topic": "Cgroups & Resource Limits",
+  "lang": "bash",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/1/0/5",
+  "topic": "File Systems & Inodes",
+  "lang": "bash",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/0",
+  "topic": "Filesystem Hierarchy Standard",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/1",
+  "topic": "File Permissions & chmod",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/10",
+  "topic": "File Copy & Attribute Preservation",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/11",
+  "topic": "Sockets & Connections with ss",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/12",
+  "topic": "Kernel Parameters & sysctl",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/13",
+  "topic": "Storage & Filesystem Administration",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/2",
+  "topic": "Process Inspection with ps",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/3",
+  "topic": "systemd Units & Service Files",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/8",
+  "topic": "Remote Access with SSH",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/9",
+  "topic": "Archives with tar",
+  "lang": "bash",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/3/0/10",
+  "topic": "TLS Handshake & Certificates",
+  "lang": "bash",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "devops",
+  "key": "devops/3/0/13",
+  "topic": "Network Debugging with ss",
+  "lang": "bash",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Bash Shell Grammar & Expansion"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/0",
+  "topic": "What a Software Lifecycle Is",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/1",
+  "topic": "Requirements & Acceptance Criteria",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/10",
+  "topic": "Definition of Done & Release Gates",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/11",
+  "topic": "Test Documentation & Evidence",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/12",
+  "topic": "Retrospectives & Process Improvement",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/2",
+  "topic": "Waterfall vs Iterative Delivery",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/3",
+  "topic": "Agile Ceremonies & Testing",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/4",
+  "topic": "Test Levels: Unit, Integration, System, Acceptance",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/5",
+  "topic": "V-Model & Early Testing",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/6",
+  "topic": "Shift-Left & Continuous Feedback",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/7",
+  "topic": "Defect Lifecycle & Severity vs Priority",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/8",
+  "topic": "Risk-Based Testing",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/9",
+  "topic": "Traceability from Requirement to Test",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/0",
+  "topic": "What Testing Can and Cannot Prove",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/1",
+  "topic": "Verification vs Validation",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/10",
+  "topic": "Oracles & Expected Results",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/11",
+  "topic": "Test Environment & Test Data",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/12",
+  "topic": "Bug Reports that Get Fixed",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/2",
+  "topic": "The Seven Testing Principles",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/3",
+  "topic": "Test Process Activities",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/4",
+  "topic": "Static vs Dynamic Testing",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/5",
+  "topic": "Black-Box vs White-Box",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/6",
+  "topic": "Functional vs Non-Functional Testing",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/7",
+  "topic": "Regression Testing & Test Selection",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/8",
+  "topic": "Smoke & Sanity Testing",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/9",
+  "topic": "Exploratory Testing",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/0",
+  "topic": "Equivalence Partitioning",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/1",
+  "topic": "Boundary Value Analysis",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/10",
+  "topic": "Data-Driven Test Tables",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/11",
+  "topic": "Prioritizing Test Cases",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/12",
+  "topic": "From Technique to Automation",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/2",
+  "topic": "Decision Tables",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/3",
+  "topic": "State Transition Testing",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/4",
+  "topic": "Use Case Testing",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/5",
+  "topic": "Pairwise & Combinatorial Testing",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/6",
+  "topic": "Experience-Based Techniques",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/7",
+  "topic": "Coverage: Statement, Branch, Path",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/8",
+  "topic": "Test Case Structure & Preconditions",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/9",
+  "topic": "Designing Negative Tests",
+  "lang": "js",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "Reading Stack Traces"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/0",
+  "topic": "How the Web and HTTP Work",
+  "lang": "ts",
+  "lessonPhase": 1,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/1",
+  "topic": "HTML Document Structure and Syntax",
+  "lang": "ts",
+  "lessonPhase": 1,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/10",
+  "topic": "Text Styling",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/11",
+  "topic": "Web Fonts",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/12",
+  "topic": "CSS Custom Properties",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/13",
+  "topic": "Logical Properties",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/14",
+  "topic": "CSS Layout Overview",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/2",
+  "topic": "Semantic HTML Elements",
+  "lang": "ts",
+  "lessonPhase": 1,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/3",
+  "topic": "Responsive Images",
+  "lang": "ts",
+  "lessonPhase": 1,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/4",
+  "topic": "SVG Basics",
+  "lang": "ts",
+  "lessonPhase": 1,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/6",
+  "topic": "CSS Styling Basics",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/7",
+  "topic": "The Cascade and Specificity",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/9",
+  "topic": "CSS Colors",
+  "lang": "js",
+  "lessonPhase": 1,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/0",
+  "topic": "Variables and Data Types",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/1",
+  "topic": "Control Flow",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/10",
+  "topic": "The this Keyword",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/11",
+  "topic": "Optional Chaining",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/12",
+  "topic": "Nullish Coalescing",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/13",
+  "topic": "Working with Objects",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/14",
+  "topic": "Classes",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/15",
+  "topic": "Prototype Chain",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/16",
+  "topic": "Map and Set",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/17",
+  "topic": "Iterators and Generators",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/18",
+  "topic": "JavaScript Modules",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/19",
+  "topic": "Promises",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/2",
+  "topic": "Functions and Arrow Functions",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/20",
+  "topic": "async and await",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/21",
+  "topic": "Event Loop and Execution Order",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/22",
+  "topic": "Error Handling with try...catch",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/23",
+  "topic": "JSON",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/24",
+  "topic": "Regular Expressions",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/25",
+  "topic": "Date",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/26",
+  "topic": "Intl Formatting",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/27",
+  "topic": "The DOM",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/28",
+  "topic": "Selecting Elements",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/29",
+  "topic": "Creating Elements",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/3",
+  "topic": "Closures",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/30",
+  "topic": "Changing Classes with classList",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/31",
+  "topic": "Custom Data Attributes with dataset",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/32",
+  "topic": "Events",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/33",
+  "topic": "Listening with addEventListener",
+  "lang": "ts",
+  "lessonPhase": 2,
+  "langFirstPhase": 3,
+  "langFirstTopic": "TypeScript Handbook Overview"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/4",
+  "topic": "Template Literals",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/5",
+  "topic": "Destructuring",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/6",
+  "topic": "Spread and Rest",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/7",
+  "topic": "Arrays and Indexed Collections",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/8",
+  "topic": "Array map and filter",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/9",
+  "topic": "Array reduce",
+  "lang": "js",
+  "lessonPhase": 2,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/19",
+  "topic": "JSX in TypeScript",
+  "lang": "react",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/20",
+  "topic": "Using TypeScript with React",
+  "lang": "react",
+  "lessonPhase": 3,
+  "langFirstPhase": 4,
+  "langFirstTopic": "React Quick Start"
+ }
+]
