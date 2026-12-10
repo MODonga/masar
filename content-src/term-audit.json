@@ -1,0 +1,2130 @@
+[
+ {
+  "track": "backend",
+  "key": "backend/1/0/6",
+  "topic": "Error Handling",
+  "term": "class/constructor",
+  "lang": "php"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/0",
+  "topic": "How the Internet Works",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/0",
+  "topic": "How the Internet Works",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/1",
+  "topic": "Client–Server Architecture",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/1",
+  "topic": "Client–Server Architecture",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/4",
+  "topic": "TCP & UDP",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/4",
+  "topic": "TCP & UDP",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/5",
+  "topic": "TCP Handshake",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/5",
+  "topic": "TCP Handshake",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/6",
+  "topic": "HTTP & HTTPS",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/6",
+  "topic": "HTTP & HTTPS",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/7",
+  "topic": "HTTP Methods",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/7",
+  "topic": "HTTP Methods",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/8",
+  "topic": "HTTP Status Codes",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/8",
+  "topic": "HTTP Status Codes",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/9",
+  "topic": "Request & Response Headers",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/9",
+  "topic": "Request & Response Headers",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/10",
+  "topic": "Cookies & Sessions",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/10",
+  "topic": "Cookies & Sessions",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/13",
+  "topic": "REST Architecture",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/13",
+  "topic": "REST Architecture",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/15",
+  "topic": "CORS",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/15",
+  "topic": "CORS",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/16",
+  "topic": "Reverse Proxy",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/16",
+  "topic": "Reverse Proxy",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/17",
+  "topic": "Load Balancing",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/17",
+  "topic": "Load Balancing",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/18",
+  "topic": "CDN",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/18",
+  "topic": "CDN",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/19",
+  "topic": "Browser–Server Communication",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/4/0/19",
+  "topic": "Browser–Server Communication",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/5",
+  "topic": "API Versioning",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/5",
+  "topic": "API Versioning",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/5/0/14",
+  "topic": "Webhooks",
+  "term": "delegate/event/lambda",
+  "lang": "php"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/0/2",
+  "topic": "File System",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/0/5",
+  "topic": "Streams",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/0/6",
+  "topic": "HTTP Server",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/0/9",
+  "topic": "Timers & Event Loop",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/0/13",
+  "topic": "Test Runner",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "backend",
+  "key": "backend/7/0/15",
+  "topic": "Util",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/1/0/1",
+  "topic": "CSV Format Rules",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "data-engineering",
+  "key": "data-engineering/2/0/12",
+  "topic": "Type Hints",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/1",
+  "topic": "Electron Project Setup",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/2",
+  "topic": "Node.js Runtime in the Main Process",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/3",
+  "topic": "Files & Paths",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/4",
+  "topic": "File System Operations",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/7",
+  "topic": "Worker Threads",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/7",
+  "topic": "Worker Threads",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/8",
+  "topic": "Events & the Event Loop",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/9",
+  "topic": "Modules & Packages",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/1/0/11",
+  "topic": "Error Handling in the Main Process",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/2",
+  "topic": "Object Types & Optional Fields",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/4",
+  "topic": "Generics for Reusable Modules",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/5",
+  "topic": "Strict Null Checks",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/6",
+  "topic": "Readonly & Immutability",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/7",
+  "topic": "Async & Await in TypeScript",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/9",
+  "topic": "ES Modules in Node",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/10",
+  "topic": "Package Exports & Entry Points",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/2/0/11",
+  "topic": "Config Files & tsconfig",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/3/0/1",
+  "topic": "Semantic HTML & Landmarks",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "desktop",
+  "key": "desktop/12/0/7",
+  "topic": "Error Budgets & Monitoring",
+  "term": "inheritance/interface",
+  "lang": "js"
+ },
+ {
+  "track": "devops",
+  "key": "devops/1/0/2",
+  "topic": "Threads & Context Switching",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/1/0/6",
+  "topic": "I/O Devices & Interrupts",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/2/0/6",
+  "topic": "Scheduled Jobs with cron",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/3/0/1",
+  "topic": "IPv4 Header & Addressing",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/3/0/8",
+  "topic": "DNS Resolution",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/3/0/9",
+  "topic": "HTTP Request & Response Semantics",
+  "term": "class/constructor",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/6/0/5",
+  "topic": "Container Lifecycle & docker run",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/6/0/6",
+  "topic": "Volumes & Bind Mounts",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/6/0/9",
+  "topic": "Compose Services",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/6/0/10",
+  "topic": "Compose Networks & Volumes",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/7/0/0",
+  "topic": "CI vs CD Pipeline Stages",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/7/0/1",
+  "topic": "Workflow File Anatomy",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/7/0/3",
+  "topic": "Jobs, Steps & Runners",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/7/0/8",
+  "topic": "Jenkinsfile & Declarative Pipeline",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/7/0/9",
+  "topic": "Pipeline Stages & Agents",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/7/0/11",
+  "topic": "Environments & Deployment Approvals",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/8/0/0",
+  "topic": "Regions & Availability Zones",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/8/0/1",
+  "topic": "IAM Users, Roles & Policies",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/8/0/7",
+  "topic": "S3 Buckets & Policies",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/8/0/9",
+  "topic": "Access Keys & Least Privilege",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/10/0/1",
+  "topic": "Pods & Containers",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/10/0/2",
+  "topic": "Deployments & ReplicaSets",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/10/0/4",
+  "topic": "Services & ClusterIP",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "devops",
+  "key": "devops/10/0/7",
+  "topic": "ConfigMaps & Secrets",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "game-dev",
+  "key": "game-dev/1/0/2",
+  "topic": "Control Flow: if & switch",
+  "term": "inheritance/interface",
+  "lang": "csharp"
+ },
+ {
+  "track": "game-dev",
+  "key": "game-dev/1/0/6",
+  "topic": "Strings & Formatting",
+  "term": "SQL",
+  "lang": "csharp"
+ },
+ {
+  "track": "game-dev",
+  "key": "game-dev/2/0/0",
+  "topic": "Vectors & Scalars",
+  "term": "class/constructor",
+  "lang": "csharp"
+ },
+ {
+  "track": "game-dev",
+  "key": "game-dev/2/0/2",
+  "topic": "Dot Product & Angle",
+  "term": "class/constructor",
+  "lang": "csharp"
+ },
+ {
+  "track": "game-dev",
+  "key": "game-dev/2/0/10",
+  "topic": "Randomness in Games",
+  "term": "class/constructor",
+  "lang": "csharp"
+ },
+ {
+  "track": "game-dev",
+  "key": "game-dev/4/0/8",
+  "topic": "LINQ Basics",
+  "term": "SQL",
+  "lang": "csharp"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/1/0/4",
+  "topic": "Modules, Packages & npm",
+  "term": "async/await",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/1/0/4",
+  "topic": "Modules, Packages & npm",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/1/0/6",
+  "topic": "TypeScript: Everyday Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/1/0/9",
+  "topic": "Platform-Specific Code",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/1/0/11",
+  "topic": "Debugging Basics",
+  "term": "inheritance/interface",
+  "lang": "reading"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/3",
+  "topic": "Lists & Keys",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/3",
+  "topic": "Lists & Keys",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/4",
+  "topic": "FlatList",
+  "term": "inheritance/interface",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/5",
+  "topic": "SectionList",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/5",
+  "topic": "SectionList",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/5",
+  "topic": "SectionList",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/10",
+  "topic": "Images",
+  "term": "inheritance/interface",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/10",
+  "topic": "Images",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/12",
+  "topic": "TypeScript: Functions",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/13",
+  "topic": "TypeScript: Object Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/14",
+  "topic": "TypeScript: Narrowing",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/15",
+  "topic": "TypeScript: Generics",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/2/0/16",
+  "topic": "TypeScript in React Native",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/3/0/0",
+  "topic": "View & Layout Containers",
+  "term": "delegate/event/lambda",
+  "lang": "reading"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/3/0/2",
+  "topic": "Flexbox Layout",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/3/0/5",
+  "topic": "Images & Image Resizing",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/3/0/6",
+  "topic": "Touchables & Press States",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/1",
+  "topic": "Stack Navigator",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/2",
+  "topic": "Bottom Tabs Navigator",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/4",
+  "topic": "Nesting Navigators",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/6",
+  "topic": "Authentication Flows",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/7",
+  "topic": "Type Checking Routes with TypeScript",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/8",
+  "topic": "Route Param Validation",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/13",
+  "topic": "Async State: Thunks",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/14",
+  "topic": "Navigation State & Resetting the Stack",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/4/0/14",
+  "topic": "Navigation State & Resetting the Stack",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/0",
+  "topic": "HTTP Semantics: Methods & Status Codes",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/2",
+  "topic": "fetch: Requests & Headers",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/3",
+  "topic": "Handling JSON Responses",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/3",
+  "topic": "Handling JSON Responses",
+  "term": "try/catch",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/4",
+  "topic": "Error Handling & Retries",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/5",
+  "topic": "Status Code 429 & Backoff",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/6",
+  "topic": "Pagination & Cursors",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/7",
+  "topic": "Caching & Offline Behaviour",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/8",
+  "topic": "File Upload with FormData",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/9",
+  "topic": "WebSockets",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/9",
+  "topic": "WebSockets",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/10",
+  "topic": "Authenticated Requests",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/5/0/11",
+  "topic": "Typed API Responses",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/6/0/0",
+  "topic": "Storage Options: SecureStore, SQLite, FileSystem",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/6/0/8",
+  "topic": "Offline-First Data Modeling",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/6/0/9",
+  "topic": "Sync Queue & Retry",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/6/0/12",
+  "topic": "Data Migration on App Update",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/7/0/5",
+  "topic": "Deep Link Hijacking Risks",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/7/0/7",
+  "topic": "Logging & Sensitive Data",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/7/0/10",
+  "topic": "Rate Limiting & Lockout",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/7/0/11",
+  "topic": "Storing PINs and Biometric Unlock",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/8/0/8",
+  "topic": "Error Boundaries & Fallbacks",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/9/0/2",
+  "topic": "Camera Access & Permissions",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/9/0/3",
+  "topic": "Location & Permission States",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/9/0/11",
+  "topic": "Clipboard, Share & System Dialogs",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/10/0/1",
+  "topic": "Unit Testing Pure Logic",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/11/0/2",
+  "topic": "Sending via Expo Push API",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/11/0/4",
+  "topic": "Notification Channels & Permissions",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "mobile",
+  "key": "mobile/11/0/6",
+  "topic": "Data-only vs Display Messages",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/1/0/6",
+  "topic": "Linux Boot Process",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/1/0/9",
+  "topic": "Windows Management with PowerShell",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/1/0/10",
+  "topic": "Binary Formats & Memory Layout",
+  "term": "struct/enum",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/2/0/0",
+  "topic": "TCP/IP Stack & Encapsulation",
+  "term": "struct/enum",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/2/0/2",
+  "topic": "IPv6 Addressing",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/2/0/3",
+  "topic": "UDP Datagrams",
+  "term": "struct/enum",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/2/0/4",
+  "topic": "TCP Handshake & States",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/2/0/11",
+  "topic": "Packet Capture & Analysis",
+  "term": "struct/enum",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/0",
+  "topic": "Users & Groups",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/2",
+  "topic": "Service Management",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/4",
+  "topic": "SSH Hardening",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/6",
+  "topic": "PowerShell Basics",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/8",
+  "topic": "Active Directory Basics",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/9",
+  "topic": "Group Policy Basics",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/3/0/11",
+  "topic": "Connection Inspection with ss",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/5/0/4",
+  "topic": "TLS 1.3 Handshake",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/5/0/8",
+  "topic": "Secure Coding Principles",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/6/0/1",
+  "topic": "OSINT Sources",
+  "term": "inheritance/interface",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/6/0/2",
+  "topic": "DNS Enumeration",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/6/0/7",
+  "topic": "Subdomain Enumeration",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/6/0/8",
+  "topic": "Web Technology Fingerprinting",
+  "term": "class/constructor",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/7/0/1",
+  "topic": "Burp Suite Proxy & Repeater",
+  "term": "class/constructor",
+  "lang": "python"
+ },
+ {
+  "track": "pentesting",
+  "key": "pentesting/7/0/2",
+  "topic": "OWASP ZAP Basics",
+  "term": "SQL",
+  "lang": "python"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/0",
+  "topic": "What a Software Lifecycle Is",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/1",
+  "topic": "Requirements & Acceptance Criteria",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/5",
+  "topic": "V-Model & Early Testing",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/8",
+  "topic": "Risk-Based Testing",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/9",
+  "topic": "Traceability from Requirement to Test",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/9",
+  "topic": "Traceability from Requirement to Test",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/10",
+  "topic": "Definition of Done & Release Gates",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/11",
+  "topic": "Test Documentation & Evidence",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/1/0/12",
+  "topic": "Retrospectives & Process Improvement",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/3",
+  "topic": "Test Process Activities",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/4",
+  "topic": "Static vs Dynamic Testing",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/5",
+  "topic": "Black-Box vs White-Box",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/5",
+  "topic": "Black-Box vs White-Box",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/7",
+  "topic": "Regression Testing & Test Selection",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/7",
+  "topic": "Regression Testing & Test Selection",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/8",
+  "topic": "Smoke & Sanity Testing",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/9",
+  "topic": "Exploratory Testing",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/11",
+  "topic": "Test Environment & Test Data",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/2/0/12",
+  "topic": "Bug Reports that Get Fixed",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/0",
+  "topic": "Equivalence Partitioning",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/0",
+  "topic": "Equivalence Partitioning",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/1",
+  "topic": "Boundary Value Analysis",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/3/0/3",
+  "topic": "State Transition Testing",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/2",
+  "topic": "Assertions with node:assert",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/2",
+  "topic": "Assertions with node:assert",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/2",
+  "topic": "Assertions with node:assert",
+  "term": "try/catch",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/8",
+  "topic": "Promise Rejection Cases",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/11",
+  "topic": "Mocking with Test Doubles",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/6/0/5",
+  "topic": "Fixtures & Custom Setup",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/7/0/4",
+  "topic": "Auth Tokens in API Tests",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/7/0/8",
+  "topic": "Mocking an API Server Locally",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/7/0/9",
+  "topic": "Test Data Setup via API",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/7/0/11",
+  "topic": "Performance Sanity for APIs",
+  "term": "inheritance/interface",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/8/0/4",
+  "topic": "Transactions in Test Setup",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/8/0/6",
+  "topic": "Verifying Data Migrations",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/8/0/7",
+  "topic": "Isolation Between Test Cases",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "qa-automation",
+  "key": "qa-automation/11/0/10",
+  "topic": "Test Reports as a Gate",
+  "term": "inheritance/interface",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/1/0/6",
+  "topic": "Accessibility Principles",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/2/0/2",
+  "topic": "Contrast Minimum Ratio",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/2/0/7",
+  "topic": "Text Styling in CSS",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/2/0/8",
+  "topic": "CSS Fonts",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/2/0/9",
+  "topic": "The CSS Box Model for Designers",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/2/0/10",
+  "topic": "Elevation",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/2/0/11",
+  "topic": "CSS Custom Properties for Style Values",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/3/0/1",
+  "topic": "CSS Layout Overview for Designers",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/3/0/1",
+  "topic": "CSS Layout Overview for Designers",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/5/0/10",
+  "topic": "Design Tokens Format",
+  "term": "delegate/event/lambda",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/6/0/2",
+  "topic": "CSS Transitions for Designers",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/6/0/3",
+  "topic": "CSS Animations for Designers",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/6/0/4",
+  "topic": "Reduced Motion",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/6/0/5",
+  "topic": "Visible Focus",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/6/0/8",
+  "topic": "Feedback Patterns",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/0",
+  "topic": "WCAG 2.2 Overview",
+  "term": "class/constructor",
+  "lang": "ts"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/1",
+  "topic": "Keyboard Accessible",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/2",
+  "topic": "Target Size Minimum",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/3",
+  "topic": "Reflow",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/4",
+  "topic": "Resize Text",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/5",
+  "topic": "ARIA Authoring Practices Guide",
+  "term": "class/constructor",
+  "lang": "react"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/5",
+  "topic": "ARIA Authoring Practices Guide",
+  "term": "delegate/event/lambda",
+  "lang": "react"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/5",
+  "topic": "ARIA Authoring Practices Guide",
+  "term": "React hooks",
+  "lang": "react"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/6",
+  "topic": "ARIA Reference",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/9",
+  "topic": "Images Tutorial",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/9/0/10",
+  "topic": "Forms Tutorial",
+  "term": "class/constructor",
+  "lang": "ts"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/10/0/4",
+  "topic": "Design Tokens Handoff",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/10/0/7",
+  "topic": "Structural Markup for RTL",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "ui-design",
+  "key": "ui-design/10/0/9",
+  "topic": "CSS Logical Properties for RTL",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/0",
+  "topic": "How the Web and HTTP Work",
+  "term": "delegate/event/lambda",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/0",
+  "topic": "How the Web and HTTP Work",
+  "term": "async/await",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/1",
+  "topic": "HTML Document Structure and Syntax",
+  "term": "class/constructor",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/2",
+  "topic": "Semantic HTML Elements",
+  "term": "class/constructor",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/2",
+  "topic": "Semantic HTML Elements",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/3",
+  "topic": "Responsive Images",
+  "term": "class/constructor",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/3",
+  "topic": "Responsive Images",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/4",
+  "topic": "SVG Basics",
+  "term": "class/constructor",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/6",
+  "topic": "CSS Styling Basics",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/7",
+  "topic": "The Cascade and Specificity",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/9",
+  "topic": "CSS Colors",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/10",
+  "topic": "Text Styling",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/11",
+  "topic": "Web Fonts",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/11",
+  "topic": "Web Fonts",
+  "term": "inheritance/interface",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/12",
+  "topic": "CSS Custom Properties",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/13",
+  "topic": "Logical Properties",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/14",
+  "topic": "CSS Layout Overview",
+  "term": "class/constructor",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/1/0/14",
+  "topic": "CSS Layout Overview",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/18",
+  "topic": "JavaScript Modules",
+  "term": "async/await",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/19",
+  "topic": "Promises",
+  "term": "try/catch",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/2/0/32",
+  "topic": "Events",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/5",
+  "topic": "Object Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/6",
+  "topic": "Generics",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/7",
+  "topic": "keyof Type Operator",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/8",
+  "topic": "typeof Type Operator",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/8",
+  "topic": "typeof Type Operator",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/9",
+  "topic": "Indexed Access Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/10",
+  "topic": "Mapped Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/10",
+  "topic": "Mapped Types",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/11",
+  "topic": "Conditional Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/12",
+  "topic": "Template Literal Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/13",
+  "topic": "Utility Types",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/13",
+  "topic": "Utility Types",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/15",
+  "topic": "Modules in TypeScript",
+  "term": "inheritance/interface",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/15",
+  "topic": "Modules in TypeScript",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/17",
+  "topic": "tsconfig.json",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/18",
+  "topic": "Declaration Files",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/19",
+  "topic": "JSX in TypeScript",
+  "term": "React hooks",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/20",
+  "topic": "Using TypeScript with React",
+  "term": "inheritance/interface",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/3/0/20",
+  "topic": "Using TypeScript with React",
+  "term": "React hooks",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/4/0/0",
+  "topic": "React Quick Start",
+  "term": "React hooks",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/4/0/1",
+  "topic": "Describing the UI",
+  "term": "React hooks",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/4/0/9",
+  "topic": "Adding Interactivity",
+  "term": "React hooks",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/5/0/12",
+  "topic": "Server Components",
+  "term": "SQL",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/5/0/17",
+  "topic": "Profiler",
+  "term": "SQL",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/6/0/1",
+  "topic": "Layouts and Pages",
+  "term": "inheritance/interface",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/6/0/3",
+  "topic": "Dynamic Route Segments",
+  "term": "inheritance/interface",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/6/0/15",
+  "topic": "TypeScript in Next.js",
+  "term": "inheritance/interface",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/7/0/5",
+  "topic": "Updating Arrays in State",
+  "term": "SQL",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/7/0/6",
+  "topic": "Choosing the State Structure",
+  "term": "SQL",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/7/0/14",
+  "topic": "Fetching Data in Next.js",
+  "term": "SQL",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/7/0/17",
+  "topic": "Streaming",
+  "term": "SQL",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/8/0/0",
+  "topic": "Web Forms and Input Types",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/8/0/2",
+  "topic": "Form Design Course",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/8/0/7",
+  "topic": "useActionState",
+  "term": "inheritance/interface",
+  "lang": "react"
+ },
+ {
+  "track": "web",
+  "key": "web/8/0/8",
+  "topic": "Forms with Server Actions",
+  "term": "inheritance/interface",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/9/0/3",
+  "topic": "Accessibility Principles",
+  "term": "SQL",
+  "lang": "ts"
+ },
+ {
+  "track": "web",
+  "key": "web/9/0/5",
+  "topic": "Contrast Minimum",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/9/0/6",
+  "topic": "Target Size Minimum",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/9/0/7",
+  "topic": "Reflow",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/9/0/8",
+  "topic": "Resize Text",
+  "term": "SQL",
+  "lang": "js"
+ },
+ {
+  "track": "web",
+  "key": "web/10/0/1",
+  "topic": "Largest Contentful Paint",
+  "term": "inheritance/interface",
+  "lang": "browser"
+ },
+ {
+  "track": "web",
+  "key": "web/12/0/5",
+  "topic": "Data Security in Next.js",
+  "term": "inheritance/interface",
+  "lang": "next"
+ },
+ {
+  "track": "web",
+  "key": "web/12/0/9",
+  "topic": "Internationalization in Next.js",
+  "term": "inheritance/interface",
+  "lang": "next"
+ }
+]

@@ -1,0 +1,797 @@
+{
+ "tracks": {
+  "devops": {
+   "items": 154,
+   "violations": 4
+  },
+  "pentesting": {
+   "items": 146,
+   "violations": 2
+  },
+  "mobile": {
+   "items": 162,
+   "violations": 15
+  },
+  "data-engineering": {
+   "items": 156,
+   "violations": 5
+  },
+  "qa-automation": {
+   "items": 156,
+   "violations": 21
+  },
+  "desktop": {
+   "items": 155,
+   "violations": 9
+  },
+  "game-dev": {
+   "items": 156,
+   "violations": 2
+  },
+  "odoo": {
+   "items": 143,
+   "violations": 3
+  },
+  "web": {
+   "items": 210,
+   "violations": 5
+  },
+  "ui-design": {
+   "items": 105,
+   "violations": 7
+  },
+  "backend": {
+   "items": 383,
+   "violations": 1
+  }
+ },
+ "violations": [
+  {
+   "track": "devops",
+   "key": "devops/1/0/2",
+   "name": "Threads & Context Switching",
+   "concept": "async / promises",
+   "missing": [
+    "/functions?|methods?/i"
+   ],
+   "at": 2
+  },
+  {
+   "track": "devops",
+   "key": "devops/3/0/0",
+   "name": "TCP/IP Model & Encapsulation",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i",
+    "/methods?|functions?/i"
+   ],
+   "at": 28
+  },
+  {
+   "track": "devops",
+   "key": "devops/3/0/9",
+   "name": "HTTP Request & Response Semantics",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 37
+  },
+  {
+   "track": "devops",
+   "key": "devops/4/0/2",
+   "name": "Conditionals & Test Expressions",
+   "concept": "testing",
+   "missing": [
+    "/functions?|methods?|code/i"
+   ],
+   "at": 44
+  },
+  {
+   "track": "pentesting",
+   "key": "pentesting/2/0/0",
+   "name": "TCP/IP Stack & Encapsulation",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i",
+    "/methods?|functions?/i"
+   ],
+   "at": 12
+  },
+  {
+   "track": "pentesting",
+   "key": "pentesting/2/0/7",
+   "name": "HTTP Semantics",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 19
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/2/0/3",
+   "name": "Lists & Keys",
+   "concept": "collections",
+   "missing": [
+    "/variables?|data types|value types/i",
+    "/loops?|iteration/i"
+   ],
+   "at": 19
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/2/0/9",
+   "name": "Text & Typography",
+   "concept": "data structures",
+   "missing": [
+    "/arrays?|variables?|loops?/i"
+   ],
+   "at": 25
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/2/0/13",
+   "name": "TypeScript: Object Types",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i"
+   ],
+   "at": 29
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/3/0/0",
+   "name": "View & Layout Containers",
+   "concept": "containers",
+   "missing": [
+    "/process(es)?|linux|filesystem|command/i"
+   ],
+   "at": 33
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/3/0/13",
+   "name": "Style Props & Inheritance",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i"
+   ],
+   "at": 46
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/5/0/0",
+   "name": "HTTP Semantics: Methods & Status Codes",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 63
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/5/0/2",
+   "name": "fetch: Requests & Headers",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 65
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/5/0/10",
+   "name": "Authenticated Requests",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 73
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/5/0/11",
+   "name": "Typed API Responses",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 74
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/6/0/2",
+   "name": "Schema & Migrations",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 79
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/6/0/5",
+   "name": "Indexes & Query Plans",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 82
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/6/0/12",
+   "name": "Data Migration on App Update",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 89
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/7/0/9",
+   "name": "Authenticated Request Headers",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 99
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/9/0/4",
+   "name": "Permission Request Flows",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 120
+  },
+  {
+   "track": "mobile",
+   "key": "mobile/11/0/2",
+   "name": "Sending via Expo Push API",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 142
+  },
+  {
+   "track": "data-engineering",
+   "key": "data-engineering/1/0/3",
+   "name": "Tables, Rows & Columns",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 3
+  },
+  {
+   "track": "data-engineering",
+   "key": "data-engineering/1/0/9",
+   "name": "B-Tree Indexes & Lookup Cost",
+   "concept": "data structures",
+   "missing": [
+    "/arrays?|variables?|loops?/i"
+   ],
+   "at": 9
+  },
+  {
+   "track": "data-engineering",
+   "key": "data-engineering/1/0/11",
+   "name": "Python Collections for Data",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 11
+  },
+  {
+   "track": "data-engineering",
+   "key": "data-engineering/2/0/1",
+   "name": "Lists, Tuples & Slicing",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 13
+  },
+  {
+   "track": "data-engineering",
+   "key": "data-engineering/6/0/13",
+   "name": "Pipeline Observability",
+   "concept": "CI pipelines",
+   "missing": [
+    "/git|build|test/i"
+   ],
+   "at": 81
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/1/0/4",
+   "name": "Test Levels: Unit, Integration, System, Acceptance",
+   "concept": "testing",
+   "missing": [
+    "/functions?|methods?|code/i"
+   ],
+   "at": 4
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/1/0/9",
+   "name": "Traceability from Requirement to Test",
+   "concept": "testing",
+   "missing": [
+    "/functions?|methods?|code/i"
+   ],
+   "at": 9
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/1/0/11",
+   "name": "Test Documentation & Evidence",
+   "concept": "testing",
+   "missing": [
+    "/functions?|methods?|code/i"
+   ],
+   "at": 11
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/2/0/3",
+   "name": "Test Process Activities",
+   "concept": "testing",
+   "missing": [
+    "/functions?|methods?|code/i"
+   ],
+   "at": 16
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/3/0/2",
+   "name": "Decision Tables",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 28
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/3/0/10",
+   "name": "Data-Driven Test Tables",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 36
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/4/0/12",
+   "name": "Typed Test Code with TypeScript",
+   "concept": "TypeScript types",
+   "missing": [
+    "/variables?|javascript|types?\\b/i"
+   ],
+   "at": 51
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/6/0/4",
+   "name": "Page Object Model",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i"
+   ],
+   "at": 69
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/0",
+   "name": "API Testing vs UI Testing",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 78
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/1",
+   "name": "HTTP Methods & Status Semantics",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 79
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/2",
+   "name": "Request Validation: Headers & Body",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 80
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/3",
+   "name": "Response Schema Validation",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 81
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/4",
+   "name": "Auth Tokens in API Tests",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 82
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/8",
+   "name": "Mocking an API Server Locally",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 86
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/9",
+   "name": "Test Data Setup via API",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 87
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/7/0/12",
+   "name": "API Test Suite Organization",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 90
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/8/0/0",
+   "name": "Why Testers Query the Database",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 91
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/8/0/2",
+   "name": "Schema Assertions",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 93
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/8/0/6",
+   "name": "Verifying Data Migrations",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 97
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/8/0/10",
+   "name": "Query Plans for Slow Checks",
+   "concept": "database tables",
+   "missing": [
+    "/data types|variables?|relational|normaliz/i"
+   ],
+   "at": 101
+  },
+  {
+   "track": "qa-automation",
+   "key": "qa-automation/12/0/5",
+   "name": "Page Objects vs Helpers",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i"
+   ],
+   "at": 148
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/1/0/7",
+   "name": "Worker Threads",
+   "concept": "async / promises",
+   "missing": [
+    "/functions?|methods?/i"
+   ],
+   "at": 7
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/1/0/8",
+   "name": "Events & the Event Loop",
+   "concept": "delegates & events",
+   "missing": [
+    "/functions?|methods?/i"
+   ],
+   "at": 8
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/2/0/0",
+   "name": "TypeScript Types & Inference",
+   "concept": "TypeScript types",
+   "missing": [
+    "/variables?|javascript|types?\\b/i"
+   ],
+   "at": 14
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/2/0/1",
+   "name": "Unions & Narrowing",
+   "concept": "TypeScript types",
+   "missing": [
+    "/variables?|javascript|types?\\b/i"
+   ],
+   "at": 15
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/2/0/2",
+   "name": "Object Types & Optional Fields",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i",
+    "/methods?|functions?/i"
+   ],
+   "at": 16
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/2/0/3",
+   "name": "Functions & Overloads",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i",
+    "/methods?|functions?/i"
+   ],
+   "at": 17
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/4/0/5",
+   "name": "Virtualization for Long Lists",
+   "concept": "collections",
+   "missing": [
+    "/variables?|data types|value types/i"
+   ],
+   "at": 44
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/7/0/4",
+   "name": "Paths: join, resolve, normalize",
+   "concept": "SQL joins",
+   "missing": [
+    "/tables?|\\bselect\\b|relational/i"
+   ],
+   "at": 81
+  },
+  {
+   "track": "desktop",
+   "key": "desktop/8/0/5",
+   "name": "Querying Rows & Mapping to Objects",
+   "concept": "class/object model",
+   "missing": [
+    "/methods?|functions?/i"
+   ],
+   "at": 95
+  },
+  {
+   "track": "game-dev",
+   "key": "game-dev/9/0/7",
+   "name": "State Machines for Enemies",
+   "concept": "React state",
+   "missing": [
+    "/javascript|functions?|\\bjsx\\b|typescript/i"
+   ],
+   "at": 111
+  },
+  {
+   "track": "game-dev",
+   "key": "game-dev/10/0/7",
+   "name": "State Pattern for Game Flow",
+   "concept": "React state",
+   "missing": [
+    "/javascript|functions?|\\bjsx\\b|typescript/i"
+   ],
+   "at": 124
+  },
+  {
+   "track": "odoo",
+   "key": "odoo/2/0/1",
+   "name": "Lists & Dictionaries",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 13
+  },
+  {
+   "track": "odoo",
+   "key": "odoo/6/0/2",
+   "name": "List Views",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 65
+  },
+  {
+   "track": "odoo",
+   "key": "odoo/10/0/9",
+   "name": "Recruitment Pipeline",
+   "concept": "CI pipelines",
+   "missing": [
+    "/git|build|test/i"
+   ],
+   "at": 116
+  },
+  {
+   "track": "web",
+   "key": "web/1/0/0",
+   "name": "How the Web and HTTP Work",
+   "concept": "HTTP / API",
+   "missing": [
+    "/variables?|data types/i"
+   ],
+   "at": 0
+  },
+  {
+   "track": "web",
+   "key": "web/2/0/7",
+   "name": "Arrays and Indexed Collections",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 25
+  },
+  {
+   "track": "web",
+   "key": "web/2/0/8",
+   "name": "Array map and filter",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 26
+  },
+  {
+   "track": "web",
+   "key": "web/2/0/9",
+   "name": "Array reduce",
+   "concept": "collections",
+   "missing": [
+    "/loops?|iteration/i"
+   ],
+   "at": 27
+  },
+  {
+   "track": "web",
+   "key": "web/9/0/11",
+   "name": "Container Queries",
+   "concept": "containers",
+   "missing": [
+    "/process(es)?|linux|filesystem|command/i"
+   ],
+   "at": 165
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/1/0/0",
+   "name": "Human Interface Guidelines Overview",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i",
+    "/methods?|functions?/i"
+   ],
+   "at": 0
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/1/0/5",
+   "name": "Writing for Interfaces",
+   "concept": "class/object model",
+   "missing": [
+    "/variables?|value types|data types/i",
+    "/methods?|functions?/i"
+   ],
+   "at": 5
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/2/0/5",
+   "name": "Typography in HIG",
+   "concept": "data structures",
+   "missing": [
+    "/arrays?|variables?|loops?/i"
+   ],
+   "at": 12
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/2/0/6",
+   "name": "Typography in Material Design",
+   "concept": "data structures",
+   "missing": [
+    "/arrays?|variables?|loops?/i"
+   ],
+   "at": 13
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/3/0/4",
+   "name": "Container Queries for Components",
+   "concept": "containers",
+   "missing": [
+    "/process(es)?|linux|filesystem|command/i"
+   ],
+   "at": 23
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/7/0/4",
+   "name": "Card Sorting (industry practice source)",
+   "concept": "algorithms",
+   "missing": [
+    "/functions?|loops?|arrays?/i"
+   ],
+   "at": 65
+  },
+  {
+   "track": "ui-design",
+   "key": "ui-design/12/0/1",
+   "name": "Selecting Interface Work (industry practice source)",
+   "concept": "class/object model",
+   "missing": [
+    "/methods?|functions?/i"
+   ],
+   "at": 102
+  },
+  {
+   "track": "backend",
+   "key": "backend/6/0/1",
+   "name": "Service Container",
+   "concept": "containers",
+   "missing": [
+    "/process(es)?|linux|filesystem|command/i"
+   ],
+   "at": 129
+  }
+ ]
+}
