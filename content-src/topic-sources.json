@@ -14,5 +14,18 @@
  "mobile/12/0/8": "sentry-react-native",
  "mobile/12/0/10": "rn-publishing-play",
  "mobile/1/0/0": "rn-hermes",
- "mobile/10/0/10": "rn-hermes"
+ "mobile/10/0/10": "rn-hermes",
+ "game-dev/5/0/0": "unity-managing-update-order",
+ "game-dev/5/0/1": "unity-scenes",
+ "game-dev/5/0/2": "unity-working-with-gameobjects",
+ "game-dev/5/0/3": "unity-transforms",
+ "game-dev/5/0/4": "unity-monobehaviour",
+ "game-dev/5/0/5": "unity-time-and-frame-rate",
+ "game-dev/5/0/6": "unity-prefabs-introduction",
+ "game-dev/5/0/7": "unity-input-manager",
+ "game-dev/5/0/8": "unity-asset-metadata",
+ "game-dev/5/0/9": "unity-time-and-frame-rate",
+ "game-dev/5/0/10": "unity-collision-layers",
+ "game-dev/5/0/11": "unity-build-profiles",
+ "game-dev/5/0/12": "unity-csharp-debugging"
 }

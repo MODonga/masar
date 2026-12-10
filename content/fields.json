@@ -5236,55 +5236,55 @@
       "items": [
        {
         "name": "What a Game Engine Does",
-        "source": "unity-manual"
+        "source": "unity-managing-update-order"
        },
        {
         "name": "Scenes & the Editor Workflow",
-        "source": "unity-manual"
+        "source": "unity-scenes"
        },
        {
         "name": "GameObjects & Components",
-        "source": "unity-gameobjects"
+        "source": "unity-working-with-gameobjects"
        },
        {
         "name": "Transforms: Position, Rotation, Scale",
-        "source": "unity-gameobjects"
+        "source": "unity-transforms"
        },
        {
         "name": "MonoBehaviour Lifecycle",
-        "source": "unity-scripting"
+        "source": "unity-monobehaviour"
        },
        {
         "name": "Update vs FixedUpdate",
-        "source": "unity-scripting"
+        "source": "unity-time-and-frame-rate"
        },
        {
         "name": "Prefabs & Instantiation",
-        "source": "unity-gameobjects"
+        "source": "unity-prefabs-introduction"
        },
        {
         "name": "Input Basics",
-        "source": "unity-scripting"
+        "source": "unity-input-manager"
        },
        {
         "name": "Assets, Import & GUIDs",
-        "source": "unity-manual"
+        "source": "unity-asset-metadata"
        },
        {
         "name": "Time & Delta Time in Unity",
-        "source": "unity-scripting"
+        "source": "unity-time-and-frame-rate"
        },
        {
         "name": "Tags, Layers & Collision Matrix",
-        "source": "unity-physics"
+        "source": "unity-collision-layers"
        },
        {
         "name": "Building & Running a Scene",
-        "source": "unity-build"
+        "source": "unity-build-profiles"
        },
        {
         "name": "Debugging in the Editor",
-        "source": "unity-scripting"
+        "source": "unity-csharp-debugging"
        }
       ]
      }

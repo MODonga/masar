@@ -9390,17 +9390,6 @@
   "humanUrl": ""
  },
  {
-  "slug": "unity-gameobjects",
-  "name": "Unity Manual: Introduction to GameObjects",
-  "url": "https://docs.unity3d.com/Manual/GameObjects.html",
-  "version": "6000.6",
-  "kind": "official-docs",
-  "pageTitle": "Unity - Manual: Introduction to GameObjects",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
   "slug": "unity-iap",
   "name": "Unity Manual: In-App Purchasing",
   "url": "https://docs.unity3d.com/Manual/UnityIAP.html",

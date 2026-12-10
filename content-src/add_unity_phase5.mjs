@@ -273,6 +273,23 @@ const QS = [
   ['game-dev/5/0/12', 'الـ breakpoint بتعمل إيه؟', ['توقف التنفيذ عند نقطة في الكود', 'تحذف السطر', 'تسرّع الـ build', 'تغيّر الـ layer'], 0],
   ['game-dev/5/0/12', 'الـ C# debugging بيشتغل على أنهي منصات؟', ['كل المنصات ما عدا Web', 'Web بس', 'Windows بس', 'مافيش منصة'], 0],
 ]
+const QX = [
+  ['game-dev/5/0/0', 'ليه ترتيب التنفيذ مهم؟', ['عشان تضمن شغل تحضيري قبل أول فريم و ترتيب صح بين السكربتات', 'عشان تحفظ الـ scene', 'عشان تصدّر الـ build', 'عشان تضيف layer'], 0],
+  ['game-dev/5/0/1', 'الـ scene الواحدة بتغطي إيه؟', ['مستوى أو شاشة قائمة أو عالم كامل', 'المشروع كله', 'الـ prefabs بس', 'إعدادات الـ build'], 0],
+  ['game-dev/5/0/2', 'الـ GameObject لوحده بيعمل سلوك؟', ['لأ، السلوك من الـ components اللي بتضيفها', 'أيوة، من اسمه', 'أيوة، من الـ tag', 'أيوة، من الـ layer'], 0],
+  ['game-dev/5/0/3', 'بتغيّر مكان الجسم في السكربت منين؟', ['من الـ Transform', 'من الـ Collider', 'من الـ Prefab', 'من الـ Tag'], 0],
+  ['game-dev/5/0/4', 'MonoBehaviour بيسمح لك تربط السكربت بإيه؟', ['GameObject في المحرر', 'build profile', 'layer', 'prefab asset بس'], 0],
+  ['game-dev/5/0/5', 'تحديثات كل فريم ترددها بيعتمد على إيه؟', ['الـ frame rate', 'الـ layer', 'عدد الـ scenes', 'حجم الـ build'], 0],
+  ['game-dev/5/0/6', 'إمتى تحتاج تعمل GameObject وقت التشغيل؟', ['لما تعمل مقذوفات أو عناصر أو NPCs مش موجودة في الـ scene', 'لما تحفظ الـ scene', 'لما تعمل build', 'لما تغيّر الـ layer'], 0],
+  ['game-dev/5/0/7', 'المحور الافتراضي مربوط بإيه؟', ['كنترول زي زرار أو مفتاح', 'كلاس MonoBehaviour', 'ملف .meta', 'layer'], 0],
+  ['game-dev/5/0/8', 'لو نقلت أو غيّرت اسم asset، ليه المراجع مش بتتكسر؟', ['لأن Unity بتستخدم الـ ID الفريد', 'لأن الاسم بيتحفظ في الكود', 'لأن الـ scene بتتحفظ من جديد', 'لأن الـ layer بيتغيّر'], 0],
+  ['game-dev/5/0/9', 'لو شغّلت نفس اللعبة على جهاز أسرع، إيه اللي بيحصل لو الحركة مش معتمدة على الوقت؟', ['الحركة تبقى أسرع', 'الحركة تقف', 'الكود ما يشتغلش', 'الـ scene تتغيّر'], 0],
+  ['game-dev/5/0/10', 'قبل ما تستخدم Layer Collision Matrix لازم تعمل إيه؟', ['تعرّف layers و تحط الأجسام عليها', 'تعمل build', 'تعمل prefab', 'تغيّر الـ shader'], 0],
+  ['game-dev/5/0/11', 'الـ build profile بيتحفظ كإيه؟', ['asset جاهز للـ version control', 'ملف .meta', 'scene', 'prefab'], 0],
+  ['game-dev/5/0/12', 'قبل ما تبدأ debug في المحرر لازم تظبط إيه؟', ['Code Optimization mode على Debug Mode', 'الـ layer', 'الـ prefab', 'الـ build profile'], 0],
+]
+for (const q of QX) QS.push(q)
+
 for (const [key, prompt, options, correct] of QS) {
   const n = part.questions.filter((x) => x.lessonKey === key).length + 1
   Q(key, n, prompt, options, correct, 'الصفحة المصدر بتقول كده.')

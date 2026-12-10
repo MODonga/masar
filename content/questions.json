@@ -40350,6 +40350,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/0#q3",
+  "lessonKey": "game-dev/5/0/0",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "ليه ترتيب التنفيذ مهم؟",
+  "options": [
+   "عشان تضمن شغل تحضيري قبل أول فريم و ترتيب صح بين السكربتات",
+   "عشان تحفظ الـ scene",
+   "عشان تصدّر الـ build",
+   "عشان تضيف layer"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/1#q1",
   "lessonKey": "game-dev/5/0/1",
   "phaseKey": "game-dev/5",
@@ -40375,6 +40390,21 @@
    "ضغط الصور",
    "إدارة الحسابات",
    "تسريع الفيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/5/0/1#q3",
+  "lessonKey": "game-dev/5/0/1",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "الـ scene الواحدة بتغطي إيه؟",
+  "options": [
+   "مستوى أو شاشة قائمة أو عالم كامل",
+   "المشروع كله",
+   "الـ prefabs بس",
+   "إعدادات الـ build"
   ],
   "correctIndex": 0,
   "why": "الصفحة المصدر بتقول كده."
@@ -40410,6 +40440,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/10#q3",
+  "lessonKey": "game-dev/5/0/10",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "قبل ما تستخدم Layer Collision Matrix لازم تعمل إيه؟",
+  "options": [
+   "تعرّف layers و تحط الأجسام عليها",
+   "تعمل build",
+   "تعمل prefab",
+   "تغيّر الـ shader"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/11#q1",
   "lessonKey": "game-dev/5/0/11",
   "phaseKey": "game-dev/5",
@@ -40435,6 +40480,21 @@
    "Edit > Preferences",
    "Window > Package Manager",
    "Assets > Import"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/5/0/11#q3",
+  "lessonKey": "game-dev/5/0/11",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "الـ build profile بيتحفظ كإيه؟",
+  "options": [
+   "asset جاهز للـ version control",
+   "ملف .meta",
+   "scene",
+   "prefab"
   ],
   "correctIndex": 0,
   "why": "الصفحة المصدر بتقول كده."
@@ -40470,6 +40530,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/12#q3",
+  "lessonKey": "game-dev/5/0/12",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "قبل ما تبدأ debug في المحرر لازم تظبط إيه؟",
+  "options": [
+   "Code Optimization mode على Debug Mode",
+   "الـ layer",
+   "الـ prefab",
+   "الـ build profile"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/2#q1",
   "lessonKey": "game-dev/5/0/2",
   "phaseKey": "game-dev/5",
@@ -40495,6 +40570,21 @@
    "من اسمه",
    "من الـ layer",
    "من الـ tag"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/5/0/2#q3",
+  "lessonKey": "game-dev/5/0/2",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "الـ GameObject لوحده بيعمل سلوك؟",
+  "options": [
+   "لأ، السلوك من الـ components اللي بتضيفها",
+   "أيوة، من اسمه",
+   "أيوة، من الـ tag",
+   "أيوة، من الـ layer"
   ],
   "correctIndex": 0,
   "why": "الصفحة المصدر بتقول كده."
@@ -40530,6 +40620,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/3#q3",
+  "lessonKey": "game-dev/5/0/3",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "بتغيّر مكان الجسم في السكربت منين؟",
+  "options": [
+   "من الـ Transform",
+   "من الـ Collider",
+   "من الـ Prefab",
+   "من الـ Tag"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/4#q1",
   "lessonKey": "game-dev/5/0/4",
   "phaseKey": "game-dev/5",
@@ -40555,6 +40660,21 @@
    "من المتصفح",
    "من الـ build",
    "من الـ prefab"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/5/0/4#q3",
+  "lessonKey": "game-dev/5/0/4",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "MonoBehaviour بيسمح لك تربط السكربت بإيه؟",
+  "options": [
+   "GameObject في المحرر",
+   "build profile",
+   "layer",
+   "prefab asset بس"
   ],
   "correctIndex": 0,
   "why": "الصفحة المصدر بتقول كده."
@@ -40590,6 +40710,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/5#q3",
+  "lessonKey": "game-dev/5/0/5",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "تحديثات كل فريم ترددها بيعتمد على إيه؟",
+  "options": [
+   "الـ frame rate",
+   "الـ layer",
+   "عدد الـ scenes",
+   "حجم الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/6#q1",
   "lessonKey": "game-dev/5/0/6",
   "phaseKey": "game-dev/5",
@@ -40615,6 +40750,21 @@
    "لازم تحدّثهم بإيدك",
    "النسخ تتمسح",
    "النسخ تبقى prefabs جديدة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/5/0/6#q3",
+  "lessonKey": "game-dev/5/0/6",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "إمتى تحتاج تعمل GameObject وقت التشغيل؟",
+  "options": [
+   "لما تعمل مقذوفات أو عناصر أو NPCs مش موجودة في الـ scene",
+   "لما تحفظ الـ scene",
+   "لما تعمل build",
+   "لما تغيّر الـ layer"
   ],
   "correctIndex": 0,
   "why": "الصفحة المصدر بتقول كده."
@@ -40650,6 +40800,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/7#q3",
+  "lessonKey": "game-dev/5/0/7",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "المحور الافتراضي مربوط بإيه؟",
+  "options": [
+   "كنترول زي زرار أو مفتاح",
+   "كلاس MonoBehaviour",
+   "ملف .meta",
+   "layer"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/8#q1",
   "lessonKey": "game-dev/5/0/8",
   "phaseKey": "game-dev/5",
@@ -40680,6 +40845,21 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/5/0/8#q3",
+  "lessonKey": "game-dev/5/0/8",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "لو نقلت أو غيّرت اسم asset، ليه المراجع مش بتتكسر؟",
+  "options": [
+   "لأن Unity بتستخدم الـ ID الفريد",
+   "لأن الاسم بيتحفظ في الكود",
+   "لأن الـ scene بتتحفظ من جديد",
+   "لأن الـ layer بيتغيّر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "game-dev/5/0/9#q1",
   "lessonKey": "game-dev/5/0/9",
   "phaseKey": "game-dev/5",
@@ -40705,6 +40885,21 @@
    "إعدادات الـ build",
    "إعدادات الـ prefabs",
    "إعدادات الـ input"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/5/0/9#q3",
+  "lessonKey": "game-dev/5/0/9",
+  "phaseKey": "game-dev/5",
+  "kind": "concept",
+  "prompt": "لو شغّلت نفس اللعبة على جهاز أسرع، إيه اللي بيحصل لو الحركة مش معتمدة على الوقت؟",
+  "options": [
+   "الحركة تبقى أسرع",
+   "الحركة تقف",
+   "الكود ما يشتغلش",
+   "الـ scene تتغيّر"
   ],
   "correctIndex": 0,
   "why": "الصفحة المصدر بتقول كده."
