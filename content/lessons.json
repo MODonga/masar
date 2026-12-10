@@ -32707,6 +32707,52 @@
   ]
  },
  {
+  "key": "ui-design/10/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Export Settings",
+  "sourceSlug": "fig-export",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الإعدادات بتتظبط فين",
+    "body": "بعد ما تختار اللي عايز تصدّره، بتعمل إعدادات التصدير من قسم Export في الشريط اليمين.",
+    "quotes": [
+     "After you’ve selected the content you want to export, you can create export configurations using the settings in the Export section."
+    ]
+   },
+   {
+    "heading": "الصلاحية بتغيّر التجربة",
+    "body": "لو دخولك view بس، مالك الملف لازم يسمح بالنسخ و المشاركة قبل ما تصدّر أصول.",
+    "quotes": [
+     "If you have view access, the file owner must allow copying and sharing for you to export assets."
+    ]
+   },
+   {
+    "heading": "الـ slice بتديك تحكم أدق",
+    "body": "الـ slice بتتحكم في المسافة حوالين العنصر اللي بيتصدّر، بدل ما المسافة تتحسب من حدود الشكل و تتغيّر معاه.",
+    "quotes": [
+     "Slices also let you control padding around the exported object."
+    ]
+   },
+   {
+    "heading": "إيه اللي بيتصدّر",
+    "body": "اللي بيتصدّر مش صور بس: طبقات و frames و components و groups، أو جزء بالـ slice، أو صفحة كاملة، أو الملف كله.",
+    "quotes": [
+     "Layers, frames, components, groups, or sections."
+    ]
+   }
+  ],
+  "exercise": "صدّر نفس الـ frame مرتين بإعدادين مختلفين، و اكتب إيه اللي اتغيّر في الملف الناتج و ليه.",
+  "passCheck": [
+   "مكان إعدادات التصدير مذكور",
+   "شرط الصلاحية مذكور"
+  ]
+ },
+ {
   "key": "ui-design/10/0/2",
   "trackSlug": "ui-design",
   "phaseOrder": 10,
@@ -33125,6 +33171,52 @@
   "passCheck": [
    "إن التعليقات على الكانفس مذكورة",
    "منع التعديل في وضع التعليق مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/11/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 11,
+  "topic": "Version Review with FigJam",
+  "sourceSlug": "fig-figjam",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المراجعة على نسخة",
+    "body": "FigJam بتستخدمها في جلسات نقد و فيدباك على التصاميم، و في جمع الملاحظات و تنظيم البحث — يعني المراجعة بتتحصل في مساحة منفصلة عن ملف التصميم.",
+    "quotes": [
+     "Run critiques or feedback sessions on designs Collect ideas, note feedback, and organize research"
+    ]
+   },
+   {
+    "heading": "بيئة بيشارك فيها أي حد",
+    "body": "ملفات FigJam خفيفة و بيشارك فيها أي حد، فالناس اللي مش بتشتغل على أدوات تصميم تقدر تشارك في المراجعة.",
+    "quotes": [
+     "FigJam files are lightweight, inclusive environments where anyone can take part."
+    ]
+   },
+   {
+    "heading": "اجتماعات و جلسات",
+    "body": "الصفحة بتذكر إنك تقدر تخطّط و تدير اجتماعات و جلسات تفاعلية على الوايت بورد نفسه.",
+    "quotes": [
+     "Plan and run meetings, tutorials, or other interactive sessions"
+    ]
+   },
+   {
+    "heading": "متاحة على أي خطة",
+    "body": "زي أي استخدام لـ FigJam، متاحة على أي team أو plan.",
+    "quotes": [
+     "FigJam is available on any team or plan"
+    ]
+   }
+  ],
+  "exercise": "اعمل جلسة مراجعة على نسخة في FigJam: حط الشاشات، و اجمع الملاحظات، و اكتب إيه اللي هيرجع لملف التصميم بعد الجلسة.",
+  "passCheck": [
+   "استخدام FigJam للمراجعة مذكور",
+   "متاحيتها على أي خطة مذكورة"
   ]
  },
  {
@@ -33951,6 +34043,60 @@
   "passCheck": [
    "FigJam كوايت بورد مذكورة",
    "إنها متاحة على أي خطة مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/11",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Plugins",
+  "sourceSlug": "fig-plugins",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "شرط التشغيل",
+    "body": "تطوير البلاجن مش من المتصفح: الصفحة بتقول إنه محتاج تطبيق Figma للديسكتوب على macOS أو Windows.",
+    "quotes": [
+     "Requires the Figma desktop app for macOS or Windows"
+    ]
+   },
+   {
+    "heading": "البلاجن بتتعمل إزاي",
+    "body": "لما تعمل بلاجن، Figma بتولّد مجلد فيه الفولدرات و الملفات الأساسية اللي هتبني عليها.",
+    "quotes": [
+     "When you create a plugin, Figma generates a directory that includes the folders and critical files that you'll need to build your plugin."
+    ]
+   },
+   {
+    "heading": "من قائمة Plugins",
+    "body": "الطريق: تفتح تطبيق الديسكتوب، تفتح ملف، من قائمة Figma تختار Plugins، و تحت Development تختار New Plugin أو Import new plugin from manifest.",
+    "quotes": [
+     "Select New Plugin... to create a plugin using a plugin template."
+    ]
+   },
+   {
+    "heading": "لو عندك كود جاهز",
+    "body": "لو الكود موجود على جهازك، مش بتبدأ من template: بتستورد من manifest.",
+    "quotes": [
+     "Select Import new plugin from manifest... if you already have your source code on your computer."
+    ]
+   },
+   {
+    "heading": "templates",
+    "body": "الصفحة بتعدّ templates: Default لصفحة فاضية، Run once لبلاجن بيشتغل مرة واحدة من غير واجهة، و Custom UI لو عايز واجهة تفاعلية أو APIs المتصفح.",
+    "quotes": [
+     "Default: A blank slate where you can build your plugin from the ground up.",
+     "Custom UI: Use this template if you want to create a plugin with an interactive UI or that uses browser APIs."
+    ]
+   }
+  ],
+  "exercise": "اعمل بلاجن من template الـ Run once، و اكتب إيه اللي بيميّزه عن Custom UI و إمتى تختار كل واحد.",
+  "passCheck": [
+   "شرط تطبيق الديسكتوب مذكور",
+   "الفرق بين الـ templates مذكور"
   ]
  },
  {
@@ -35192,6 +35338,59 @@
   "passCheck": [
    "العشرة أسماء مكتوبين بالترتيب الصح",
    "لكل مبدأ مخالف مكتوب تغيير محدد في الشاشة"
+  ]
+ },
+ {
+  "key": "ui-design/8/0/0",
+  "trackSlug": "ui-design",
+  "phaseOrder": 8,
+  "topic": "Prototyping in Figma",
+  "sourceSlug": "fig-prototype",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ prototype بيعمل إيه",
+    "body": "خصائص الـ prototyping بتخليك تعمل flows تفاعلية تشوف بيها المستخدم بيتعامل إزاي مع التصميم.",
+    "quotes": [
+     "prototyping features allow you to create interactive flows that explore how a user may interact with your designs."
+    ]
+   },
+   {
+    "heading": "بيتفيد في إيه",
+    "body": "الصفحة بتعدّ الفوايد: معاينة التفاعلات و الـ user flows، مشاركة الأفكار و التعديل عليها، و اختبار التفاعلات مع مستخدمين، و عرض التصميم على أصحاب القرار.",
+    "quotes": [
+     "Preview interactions and user flows Share and iterate on ideas Get feedback from collaborators Test interactions with users"
+    ]
+   },
+   {
+    "heading": "الـ flow إيه",
+    "body": "الـ flow هو شبكة الـ frames و الوصلات في صفحة واحدة؛ الـ prototype يقدر يغطي رحلة المستخدم كلها أو جزء معين منها بـ flow لوحده.",
+    "quotes": [
+     "A flow is the network of frames and connections in a single page."
+    ]
+   },
+   {
+    "heading": "نقطة البداية بتتعمل إمتى",
+    "body": "Figma بتعمل flow starting point أول ما تضيف أول وصلة بين frameين، و فيه طرق تانية تضيف بيها نقطة بداية.",
+    "quotes": [
+     "Figma creates a flow starting point when you add your first connection between two frames."
+    ]
+   },
+   {
+    "heading": "مثال من الصفحة",
+    "body": "مثال الصفحة: متجر إلكتروني فيه flows لإنشاء حساب، و إضافة للسلة، و الدفع — كل واحد flow جوه نفس الـ prototype.",
+    "quotes": [
+     "A prototype can map out a user's entire journey through your app or website, or it can focus on a specific segment of it via its own flow."
+    ]
+   }
+  ],
+  "exercise": "اعمل flow من تلات شاشات في صفحة واحدة، و اكتب فين نقطة البداية و إزاي تفرّق بين flow و التاني في نفس الصفحة.",
+  "passCheck": [
+   "تعريف الـ flow مذكور",
+   "إزاي بتتعمل نقطة البداية مذكور"
   ]
  },
  {

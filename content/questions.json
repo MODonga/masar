@@ -67905,6 +67905,51 @@
   "why": "الصفحة بتذكر استعراض الـ variants من غير تعديل الملف."
  },
  {
+  "id": "ui-design/10/0/1#q1",
+  "lessonKey": "ui-design/10/0/1",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "إعدادات التصدير بتتظبط فين؟",
+  "options": [
+   "قسم Export في الشريط اليمين",
+   "في قائمة الملف",
+   "في الإعدادات العامة",
+   "في Dev Mode"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول من قسم Export."
+ },
+ {
+  "id": "ui-design/10/0/1#q2",
+  "lessonKey": "ui-design/10/0/1",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "اللي بيتصدّر إيه؟",
+  "options": [
+   "طبقات و frames و components و groups و غيرها",
+   "الصور بس",
+   "النص بس",
+   "الـ prototypes بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ الأنواع دي."
+ },
+ {
+  "id": "ui-design/10/0/1#q3",
+  "lessonKey": "ui-design/10/0/1",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "الـ slice بتضيف إيه؟",
+  "options": [
+   "تحكم في المسافة حوالين العنصر المصدّر",
+   "صلاحية تعديل",
+   "كود مولّد",
+   "تعليق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتديك تحكم في الـ padding."
+ },
+ {
   "id": "ui-design/10/0/2#q1",
   "lessonKey": "ui-design/10/0/2",
   "phaseKey": "ui-design/10",
@@ -68443,6 +68488,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتقول إنك مش هتقدر تعمل تغييرات في وضع التعليق."
+ },
+ {
+  "id": "ui-design/11/0/4#q1",
+  "lessonKey": "ui-design/11/0/4",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "FigJam بتستخدم في المراجعة إزاي؟",
+  "options": [
+   "جلسات نقد و فيدباك على التصاميم",
+   "تصدير الأصول",
+   "كتابة كود",
+   "إدارة الـ libraries"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر جلسات النقد و الفيدباك."
+ },
+ {
+  "id": "ui-design/11/0/4#q2",
+  "lessonKey": "ui-design/11/0/4",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "ليه FigJam مناسبة للمراجعة مع ناس مش مصممين؟",
+  "options": [
+   "لأنها بيئة خفيفة بيشارك فيها أي حد",
+   "لأنها بتشتغل أوفلاين",
+   "لأنها بتصدّر PDF",
+   "لأنها فيها كود"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بيئة خفيفة و شاملة."
+ },
+ {
+  "id": "ui-design/11/0/4#q3",
+  "lessonKey": "ui-design/11/0/4",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "FigJam متاحة في أنهي خطط؟",
+  "options": [
+   "أي team أو plan",
+   "Enterprise بس",
+   "Professional بس",
+   "Free بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها متاحة على أي team أو plan."
  },
  {
   "id": "ui-design/12/0/0#q1",
@@ -69613,6 +69703,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتقول إنها متاحة على أي team أو plan."
+ },
+ {
+  "id": "ui-design/4/0/11#q1",
+  "lessonKey": "ui-design/4/0/11",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "تطوير البلاجن محتاج إيه؟",
+  "options": [
+   "تطبيق Figma للديسكتوب على macOS أو Windows",
+   "المتصفح بس",
+   "تطبيق الموبايل",
+   "Dev Mode"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه محتاج تطبيق الديسكتوب."
+ },
+ {
+  "id": "ui-design/4/0/11#q2",
+  "lessonKey": "ui-design/4/0/11",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "إمتى تختار Import new plugin from manifest؟",
+  "options": [
+   "لما يكون عندك كود على جهازك",
+   "لما تبدأ من الصفر",
+   "لما تعمل template جديد",
+   "لما تنشر على Community"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول لو الكود موجود على جهازك."
+ },
+ {
+  "id": "ui-design/4/0/11#q3",
+  "lessonKey": "ui-design/4/0/11",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "template الـ Custom UI بتختاره إمتى؟",
+  "options": [
+   "لو عايز واجهة تفاعلية أو APIs المتصفح",
+   "لو البلاجن بيشتغل مرة واحدة",
+   "لو عايز صفحة فاضية",
+   "لو بتصدّر PNG"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه للواجهات التفاعلية و APIs المتصفح."
  },
  {
   "id": "ui-design/4/0/2#q1",
@@ -71008,6 +71143,51 @@
   ],
   "correctIndex": 0,
   "why": "ده نص المبدأ التاني."
+ },
+ {
+  "id": "ui-design/8/0/0#q1",
+  "lessonKey": "ui-design/8/0/0",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "الـ flow إيه؟",
+  "options": [
+   "شبكة frames و وصلات في صفحة واحدة",
+   "ملف منفصل",
+   "نوع من الـ components",
+   "إعداد تصدير"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعرّفه كشبكة من الـ frames و الوصلات."
+ },
+ {
+  "id": "ui-design/8/0/0#q2",
+  "lessonKey": "ui-design/8/0/0",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "إمتى بتتعمل نقطة بداية الـ flow؟",
+  "options": [
+   "لما تضيف أول وصلة بين frameين",
+   "لما تصدّر",
+   "لما تعمل library",
+   "لما تدخل Dev Mode"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن Figma بتعملها مع أول وصلة."
+ },
+ {
+  "id": "ui-design/8/0/0#q3",
+  "lessonKey": "ui-design/8/0/0",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "من فوايد الـ prototypes؟",
+  "options": [
+   "معاينة التفاعلات و اختبارها مع مستخدمين",
+   "تصدير الأصول",
+   "إدارة الـ variables",
+   "عمل بلاجن"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ المعاينة و الاختبار مع المستخدمين."
  },
  {
   "id": "ui-design/8/0/1#q1",
