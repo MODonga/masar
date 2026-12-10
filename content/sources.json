@@ -9878,6 +9878,138 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "slug": "unity-managing-update-order",
+  "name": "Unity Manual: Control when your code updates",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/managing-update-order.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Control when your code updates",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-scenes",
+  "name": "Unity Manual: Scenes",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/working-with-scenes.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Scenes",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-working-with-gameobjects",
+  "name": "Unity Manual: GameObjects",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/working-with-gameobjects.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "GameObjects",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-transforms",
+  "name": "Unity Manual: Transforms",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-Transform.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Transforms",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-monobehaviour",
+  "name": "Unity Manual: MonoBehaviour components",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-MonoBehaviour.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "MonoBehaviour components",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-time-and-frame-rate",
+  "name": "Unity Manual: Manage time and frame rate",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/managing-time-and-frame-rate.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Manage time and frame rate",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-prefabs-introduction",
+  "name": "Unity Manual: Introduction to prefabs",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/prefabs-introduction.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Introduction to prefabs",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-input-manager",
+  "name": "Unity Manual: Input Manager",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-InputManager.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Input Manager",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-asset-metadata",
+  "name": "Unity Manual: Asset metadata",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AssetMetadata.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Asset metadata",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-collision-layers",
+  "name": "Unity Manual: Use the layer collision matrix to reduce overlaps",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/physics-optimization-cpu-collision-layers.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Use the layer collision matrix to reduce overlaps",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-build-profiles",
+  "name": "Unity Manual: Introduction to build profiles",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/build-profiles.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Introduction to build profiles",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-csharp-debugging",
+  "name": "Unity Manual: Set up C# debugging",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/managed-code-debugging.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Set up C# debugging",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-10",
+  "humanUrl": ""
+ },
+ {
   "slug": "rn-hermes",
   "name": "React Native: Using Hermes",
   "url": "https://reactnative.dev/docs/hermes",

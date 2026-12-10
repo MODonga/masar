@@ -18434,6 +18434,525 @@
   "status": "draft"
  },
  {
+  "key": "game-dev/5/0/0",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "What a Game Engine Does",
+  "sourceSlug": "unity-managing-update-order",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المحرك بيلف في حلقة",
+    "body": "أي تطبيق Unity بيشتغل في loop: المحرك بيعيد باستمرار إنه يقرا الإدخال، يحدّث حالة اللعبة، و يرسم الفريم. الحلقة دي اسمها الـ game loop أو الـ Player loop.",
+    "quotes": [
+     "Unity runtime applications run in a loop, where the engine repeatedly processes input, updates game state, and renders frames."
+    ]
+   },
+   {
+    "heading": "انت بتوصل للحلقة إزاي",
+    "body": "الطريقة التقليدية إنك تكتب MonoBehaviour، و المحرك بينده على event functions بتاعتك جوه الحلقة، فبتقدر تحدّث الـ GameObjects كل فريم أو ترد على حدث معين.",
+    "quotes": [
+     "Traditional component-based Unity projects use MonoBehaviour script components to hook into the Player loop through a series of built-in callbacks called event functions, which provide the opportunity to update your GameObjects every frame, or in response to specific events."
+    ]
+   },
+   {
+    "heading": "ليه ترتيب التنفيذ يهمك",
+    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم، أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
+    "quotes": [
+     "For example, you might need to ensure some setup work always happens before the first frame update, or that scripts controlling the engine of a vehicle always run before those that control its steering."
+    ]
+   }
+  ],
+  "exercise": "اكتب في نص صفحة إيه اللي المحرك بيعمله في كل لفة من الـ Player loop، و استخدم مثالين من عندك لترتيب تنفيذ محتاجينه.",
+  "passCheck": [
+   "الـ loop و مكوناتها مذكورة",
+   "الـ event functions كطريقة للوصول للحلقة مذكورة",
+   "مثال ترتيب تنفيذ مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/1",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Scenes & the Editor Workflow",
+  "sourceSlug": "unity-scenes",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ scene بتجمع إيه",
+    "body": "الـ scene هي الوحدة اللي بتجمع و تنظّم كل محتوى المشروع: مستوى واحد، شاشة قائمة، أو عالم لعبة كامل.",
+    "quotes": [
+     "Use scenes to assemble and organize all the content of your project."
+    ]
+   },
+   {
+    "heading": "كل scene لوحدها",
+    "body": "كل scene فيها مجموعة الـ GameObjects بتاعتها، يعني المحتوى مش مشترك بينهم تلقائيًا.",
+    "quotes": [
+     "Each scene contains its own collection of GameObjects."
+    ]
+   },
+   {
+    "heading": "الـ scene بتديك الهيكل",
+    "body": "سواء بتبني مستوى واحد أو شاشة قائمة أو عالم كامل، الـ scenes هي اللي بتديك الهيكل اللي تنظّم و تدير بيه المحتوى.",
+    "quotes": [
+     "Whether you're building a single level, a menu screen, or an entire game world, scenes provide the structure to organize and manage your content effectively."
+    ]
+   }
+  ],
+  "exercise": "اعمل scene فيها كاميرا و ضوء و مكعب، احفظها، و اعمل scene تانية فيها نفس الحاجة — و اكتب إيه اللي بيتكرر و إيه اللي لازم يبقى prefab بدل التكرار.",
+  "passCheck": [
+   "فكرة إن الـ scene بتجمع المحتوى مذكورة",
+   "إن كل scene ليها GameObjects خاصة بيها مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/10",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Tags, Layers & Collision Matrix",
+  "sourceSlug": "unity-collision-layers",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Layer Collision Matrix بتعمل إيه",
+    "body": "المصفوفة بتتحكم في تفاعل الأجسام على layers مختلفة جوه محاكاة الفيزياء: انت بتحط الجسم على layer من الـ Inspector و بعدين تحدد قواعد التفاعل بين الـ layers.",
+    "quotes": [
+     "Use the Layer Collision Matrix to control how objects on different layers interact with each other in the physics simulation.",
+     "You can assign objects to a layer in their Inspector, and then use the Layer Collision Matrix to define the interaction rules between them."
+    ]
+   },
+   {
+    "heading": "بتقلل الشغل",
+    "body": "تحديد التفاعل على مستوى الـ layer بيقلل عدد فحوصات التقاطع و حسابات التصادم اللي بتتحصل كل فريم.",
+    "quotes": [
+     "Defining how objects interact on a layer basis can reduce the number of overlap checks and collision calculations performed each frame."
+    ]
+   },
+   {
+    "heading": "الفايدة على الأداء",
+    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة، و كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
+    "quotes": [
+     "Reduced broad phase workload: The physics system skips entire groups of objects when calculating potential collisions."
+    ]
+   }
+  ],
+  "exercise": "حط الرصاص في layer و الأعداء في layer، اقفل التفاعل بينهم في المصفوفة، و اكتب إزاي تتأكد إنهم بقوا مش بيتصادموا من غير ما تشيل الـ colliders.",
+  "passCheck": [
+   "دور المصفوفة مذكور",
+   "أثر الـ layer-based filtering على الأداء مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/11",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Building & Running a Scene",
+  "sourceSlug": "unity-build-profiles",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ build profile إيه",
+    "body": "الـ build profile مجموعة إعدادات بتستخدمها لبناء التطبيق على منصة معينة؛ و نافذة Build Profiles بتخليك تعمل أكتر من profile لكل منصة، بإعدادات مختلفة للـ release و التطوير.",
+    "quotes": [
+     "A build profile is a set of configuration settings you can use to build your application on a particular platform.",
+     "Use the Build Profiles window to create multiple build profiles for each platform you work on, saving different configurations for release and development builds."
+    ]
+   },
+   {
+    "heading": "توصلها منين",
+    "body": "من قائمة File > Build Profiles.",
+    "quotes": [
+     "Navigate to File > Build Profiles to access the Build Profiles window."
+    ]
+   },
+   {
+    "heading": "ليه أكتر من profile",
+    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل، و بتتقدر تحدد scenes معينة لكل profile، و بتتحفظ كـ asset جاهز للـ version control.",
+    "quotes": [
+     "Build profiles allow you to save multiple independent build configurations."
+    ]
+   }
+  ],
+  "exercise": "اعمل build profile للـ release و profile تاني للتطوير، اكتب الفرق بينهم في الـ scenes و الإعدادات، و اكتب إزاي تعمل build من كل واحد.",
+  "passCheck": [
+   "تعريف الـ build profile مذكور",
+   "مكان النافذة مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/12",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Debugging in the Editor",
+  "sourceSlug": "unity-csharp-debugging",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ debugger بيعمل إيه",
+    "body": "الـ debugger بيخليك تفحص الكود المصدري و التطبيق شغال: بتوقف التنفيذ، تشوف المتغيرات، و تتحرك سطر سطر.",
+    "quotes": [
+     "You can use a debugger to inspect your source code while your application is running.",
+     "Although these code editors vary slightly in the debugging features they support, they all provide basic functionality such as break points, single stepping, and variable inspection."
+    ]
+   },
+   {
+    "heading": "الـ breakpoint",
+    "body": "الـ breakpoint نقطة بتحددها في الكود عشان التنفيذ يقف عندها، و انت واقف تقدر تشوف محتوى المتغيرات خطوة بخطوة.",
+    "quotes": [
+     "Breakpoints allow you to specify points in your code where you want to pause its execution."
+    ]
+   },
+   {
+    "heading": "بيشتغل فين",
+    "body": "الـ debugging للكود بيعمل على كل المنصات ما عدا Web، و بيشتغل مع الـ Mono و الـ IL2CPP scripting backends.",
+    "quotes": [
+     "Managed code debugging in Unity works on all platforms except Web. It works with both the Mono and IL2CPP scripting backends."
+    ]
+   }
+  ],
+  "exercise": "حط breakpoint في Update، شغّل الـ Play Mode، اكتب قيمة متغير قبل و بعد سطر معين، و اكتب إيه اللي بيحصل للمحرر و انت واقف على الـ breakpoint.",
+  "passCheck": [
+   "فايدة الـ debugger مذكورة",
+   "الـ breakpoints مذكورة",
+   "الاستثناء (Web) مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/2",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "GameObjects & Components",
+  "sourceSlug": "unity-working-with-gameobjects",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ GameObject هو الوحدة الأساسية",
+    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject، من الشخصيات و البيئة للكاميرات و الأضواء.",
+    "quotes": [
+     "GameObjects are the essential building blocks of any Unity project.",
+     "Everything you interact with in a Unity scene is a GameObject, from characters and environments, to cameras and lights."
+    ]
+   },
+   {
+    "heading": "الـ GameObject وعاء",
+    "body": "الـ GameObject نفسه بسيط: وعاء بتضيف عليه components عشان تحوّله للعنصر اللي انت عايزه.",
+    "quotes": [
+     "GameObjects are simple containers that you add components to, to transform them into the elements of your application."
+    ]
+   },
+   {
+    "heading": "السلوك جاي من الـ components",
+    "body": "السلوك و الشكل مش جوه الـ GameObject، لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
+    "quotes": [
+     "Add components to GameObjects Add, create, and manage components that define GameObject behavior and functionality."
+    ]
+   }
+  ],
+  "exercise": "اعمل GameObject فاضي و ضيف عليه components لحد ما يبقى شخصية بتتحرك و بتتصادم، و اكتب كل component و إيه اللي جابه.",
+  "passCheck": [
+   "الـ GameObject كبلوك أساسي مذكور",
+   "إن السلوك من الـ components مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/3",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Transforms: Position, Rotation, Scale",
+  "sourceSlug": "unity-transforms",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Transform بيخزّن إيه",
+    "body": "الـ Transform بيخزّن Position و Rotation و Scale و حالة الـ parenting للـ GameObject.",
+    "quotes": [
+     "The Transform stores a GameObject's Position, Rotation, Scale and parenting state."
+    ]
+   },
+   {
+    "heading": "مفيش GameObject من غير Transform",
+    "body": "كل GameObject لازم يكون عليه Transform: مش تقدر تشيله و لا تعمل GameObject من غيره.",
+    "quotes": [
+     "A GameObject always has a Transform component attached: you can't remove a Transform or create a GameObject without a Transform component."
+    ]
+   },
+   {
+    "heading": "الـ Transform بيحدد الإحداثيات",
+    "body": "الـ Transform هو اللي بيحدد Position و Rotation و Scale لكل GameObject في الـ scene.",
+    "quotes": [
+     "The Transform component determines the Position, Rotation, and Scale of each GameObject in the scene."
+    ]
+   }
+  ],
+  "exercise": "حرّك مكعب على المحور X بمعدل ثابت في Update باستخدام Transform، و اكتب إيه اللي بيحصل للـ Scale و الـ Rotation و انت بتغيّر الـ Position.",
+  "passCheck": [
+   "إن الـ Transform بيخزّن Position/Rotation/Scale مذكور",
+   "إن كل GameObject لازم يكون عليه Transform مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/4",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "MonoBehaviour Lifecycle",
+  "sourceSlug": "unity-monobehaviour",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "MonoBehaviour بتعملك إيه",
+    "body": "الكلاس ده هو الإطار اللي بيخليك تربط السكربت بـ GameObject في المحرر، و بيديك hooks على events زي Start و Update.",
+    "quotes": [
+     "The MonoBehaviour class provides the framework that allows you to attach your script to a GameObject in the Unity Editor.",
+     "It also provides hooks into useful Events such as Start and Update."
+    ]
+   },
+   {
+    "heading": "السكربت ملف عادي",
+    "body": "بتعمل سكربت MonoBehaviour من المحرر، و الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
+    "quotes": [
+     "You can create new MonoBehaviour scripts in the Editor as described in Create scripts."
+    ]
+   },
+   {
+    "heading": "المرجع الكامل",
+    "body": "كل عضو في MonoBehaviour و تفاصيله التقنية موجودة في مرجع السكربت، و ده اللي ترجعله لما تحتاج حدث مش متأكد منه.",
+    "quotes": [
+     "For a complete reference of every member of the MonoBehaviour class, and its technical details, refer to the MonoBehaviour script reference."
+    ]
+   }
+  ],
+  "exercise": "اكتب سكربت MonoBehaviour فيه Start و Update و OnDestroy، حط فيه Log في كل واحد، و اكتب ترتيب ظهور اللوجات لما تشغّل و توقف.",
+  "passCheck": [
+   "ربط السكربت بالـ GameObject مذكور",
+   "Start و Update كـ hooks مذكورين"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/5",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Update vs FixedUpdate",
+  "sourceSlug": "unity-time-and-frame-rate",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "فيه نوعين تحديث",
+    "body": "الصفحة بتفرّق بين تحديثات كل فريم، اللي بتحصل مرة كل فريم و ترددها بيعتمد على الـ frame rate، و تحديثات ثابتة بتحصل على فاصل زمني ثابت قابل للضبط.",
+    "quotes": [
+     "Per-frame updates Updates which happen once per frame and whose frequency therefore depends on frame rate.",
+     "Fixed updates Updates which happen at a configurable fixed time interval."
+    ]
+   },
+   {
+    "heading": "لو غلطت في الحلقة",
+    "body": "لو كودك بيغيّر حاجة في حلقة التحديث الغلط، أو مش عامل حساب لتغيّر الوقت، الحركة تطلع سريعة أو بطيئة أو متقطعة بدل ما تكون ناعمة.",
+    "quotes": [
+     "If your code makes changes in the wrong update loop or doesn't allow for variations in time, effects like movement might be too fast, too slow, or jumpy instead of smooth."
+    ]
+   },
+   {
+    "heading": "ليه المحرك بيهتم بالوقت",
+    "body": "المحرك بيعمل تحديثات على فواصل زمنية منتظمة عشان يمسك تغيّرات زي مكان الشخصية و الصحة و النقاط.",
+    "quotes": [
+     "Updates occur at regular time intervals to capture changes to character positions, health status, scores, and so on."
+    ]
+   }
+  ],
+  "exercise": "حرّك جسم بـ Rigidbody في FixedUpdate و حرّك كاميرا في Update، و اكتب إيه اللي بيتغيّر في الحركة لو نقلت حركة الـ Rigidbody لـ Update.",
+  "passCheck": [
+   "الفرق بين per-frame و fixed مذكور",
+   "أثر اختيار الحلقة الغلط مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/6",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Prefabs & Instantiation",
+  "sourceSlug": "unity-prefabs-introduction",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ prefab بيعمل إيه",
+    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset، Unity بتحدّث كل الـ instances.",
+    "quotes": [
+     "You can use prefabs to reuse GameObject configurations in multiple places in a scene or across different scenes in your project.",
+     "The prefab system keeps all copies of a GameObject in sync, so when you make changes to a prefab asset, Unity updates all instances of that prefab automatically."
+    ]
+   },
+   {
+    "heading": "الاستخدامات الشائعة",
+    "body": "الصفحة بتعدّ أمثلة: أصول بيئية زي شجرة متكررة، NPC بيتكرر بين مستويات، مقذوفات زي قذيفة بتتعمل كل ما تطلق، و شخصية اللاعب اللي بتحطها في بداية كل scene.",
+    "quotes": [
+     "Common uses for prefabs include: Environmental assets: For example, a specific type of tree used multiple times in a level.",
+     "Projectiles: For example, a pirate ship's cannon instantiates a cannonball prefab each time it's fired."
+    ]
+   },
+   {
+    "heading": "الـ instantiation وقت التشغيل",
+    "body": "الـ prefabs بتفيد كمان لو عايز تعمل GameObjects وقت التشغيل مش موجودة في الـ scene من الأول، زي عناصر أو مؤثرات أو مقذوفات أو NPCs بتظهر أثناء اللعب.",
+    "quotes": [
+     "Prefabs are also useful when you want to instantiate GameObjects at runtime that don't exist in your scene at the start."
+    ]
+   }
+  ],
+  "exercise": "اعمل prefab لقذيفة، اعمل منه 10 نسخ وقت التشغيل، غيّر لون الـ prefab asset، و اكتب إيه اللي حصل للنسخ العشرة.",
+  "passCheck": [
+   "فكرة التزامن بين النسخ مذكورة",
+   "الـ instantiation وقت التشغيل مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/7",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Input Basics",
+  "sourceSlug": "unity-input-manager",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المدخلات بتتعرف فين",
+    "body": "نافذة Input Manager بتخليك تعرّف محاور الإدخال و الأفعال المرتبطة بيها للمشروع، و بتوصلها من Edit > Project Settings ثم Input Manager.",
+    "quotes": [
+     "The Input Manager window allows you to define input axes and their associated actions for your Project."
+    ]
+   },
+   {
+    "heading": "المحور بيديك رقم",
+    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح، و لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
+    "quotes": [
+     "A virtual axis (plural: axes) is mapped to a control, such as a button or a key. When the user activates the control, the axis receives a value in the range of [-1..1]."
+    ]
+   },
+   {
+    "heading": "التحذير المهم",
+    "body": "الصفحة بتحذّر إن Input Manager ميزة قديمة و مش منصوح بيها للمشاريع الجديدة، و إن المشاريع الجديدة تستخدم Input System Package.",
+    "quotes": [
+     "Important: Input Manager is a legacy feature and not recommended for new projects. For new projects you should use the Input System Package."
+    ]
+   }
+  ],
+  "exercise": "اقرا محور أفقي بحيث تتحرك شخصية يمين و شمال، و اكتب إيه اللي بيحصل لما المستخدم يدوس الشمال — و ليه المشاريع الجديدة بتستخدم Input System Package.",
+  "passCheck": [
+   "Input Manager كتعريف محاور مذكور",
+   "تحذير الـ legacy مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/8",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Assets, Import & GUIDs",
+  "sourceSlug": "unity-asset-metadata",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الاستيراد بيعمل metadata",
+    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع، و بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
+    "quotes": [
+     "As part of the importing process, Unity creates metadata about any assets you import into your project.",
+     "Assigns the asset a unique ID."
+    ]
+   },
+   {
+    "heading": "الـ ID الفريد",
+    "body": "الـ ID معرّف داخلي بتستخدمه Unity عشان تقدر تنقل أو تعيد تسمية الـ asset من غير ما تكسر أي حاجة بتشاور عليه.",
+    "quotes": [
+     "This is an ID that Unity uses internally to reference the asset, so that it can move or rename the asset without breaking anything."
+    ]
+   },
+   {
+    "heading": "ملف الـ .meta",
+    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد، و لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
+    "quotes": [
+     "The.meta files contain the unique ID assigned to the asset, and values for all the asset's import settings."
+    ]
+   }
+  ],
+  "exercise": "غيّر إعداد استيراد صورة، و اكتب إيه اللي بيتغيّر في ملف الـ .meta و إيه اللي مش بيتغيّر — و ليه نقل الـ asset مش بيكسر المراجع.",
+  "passCheck": [
+   "الـ ID الفريد مذكور",
+   "دور ملف الـ .meta مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/5/0/9",
+  "trackSlug": "game-dev",
+  "phaseOrder": 5,
+  "topic": "Time & Delta Time in Unity",
+  "sourceSlug": "unity-time-and-frame-rate",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-10",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "كلاس Time",
+    "body": "كلاس Time فيه خصائص تقرا منها قياسات و إعدادات متعلقة بالوقت، و بعضها تقدر تغيّره.",
+    "quotes": [
+     "The Time class contains properties through which you can get and in some cases set various time-related measurements and settings."
+    ]
+   },
+   {
+    "heading": "الوقت في اللعبة مقابل الوقت الحقيقي",
+    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها، و بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
+    "quotes": [
+     "In-game time and real time The configurable relationship between in-game time and real time and the potential effects."
+    ]
+   },
+   {
+    "heading": "لو مشيت على الفريمات",
+    "body": "لو الكود مش عامل حساب لتغيّر الوقت بين الفريمات، الحركة بتطلع أسرع أو أبطأ حسب الجهاز و الحمل، عشان كده بتضرب في الوقت اللي عدّى مش في عدد فريمات.",
+    "quotes": [
+     "If your code makes changes in the wrong update loop or doesn't allow for variations in time, effects like movement might be too fast, too slow, or jumpy instead of smooth."
+    ]
+   }
+  ],
+  "exercise": "حرّك كائن بسرعة 5 وحدات في الثانية بحيث تكون نفس المسافة على جهاز بطيء و سريع، و اكتب إزاي تعرف إن الحركة بقت مستقلة عن الـ frame rate.",
+  "passCheck": [
+   "كلاس Time مذكور",
+   "العلاقة بين وقت اللعبة و الوقت الحقيقي مذكورة",
+   "أثر تجاهل تغيّر الوقت مذكور"
+  ]
+ },
+ {
   "key": "mobile/1/0/0",
   "trackSlug": "mobile",
   "phaseOrder": 1,
