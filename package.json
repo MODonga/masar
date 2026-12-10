@@ -11,7 +11,8 @@
     "e2e": "playwright test",
     "lint": "eslint app lib scripts tests e2e",
     "generate": "prisma generate",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "lint:beginner": "node scripts/lint-beginner.mjs"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",

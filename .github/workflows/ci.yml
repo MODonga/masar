@@ -26,6 +26,8 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npx tsc --noEmit
+      - name: Beginner lint (ordering and sentence length, ratcheted)
+        run: npm run lint:beginner
       - name: Database schema
         run: npx prisma db push
       - name: Seed content

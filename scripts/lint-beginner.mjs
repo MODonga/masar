@@ -48,6 +48,20 @@ const kept = out.filter((v) => !allowed(v))
 fs.writeFileSync('content-src/beginner-lint.json', JSON.stringify(kept, null, 1))
 out.length = 0
 out.push(...kept)
+
+// Ratchet: the baseline records what the tree already has, so CI only fails on new flags.
+const id = (v) => (v.rule === 'long-sentence' ? `${v.rule}|${v.key}` : `${v.rule}|${v.key}|${v.detail}`)
+const BASE = 'content-src/beginner-baseline.json'
+if (process.argv.includes('--write-baseline')) {
+  fs.writeFileSync(BASE, JSON.stringify(kept.map(id).sort(), null, 1))
+  console.log('baseline written:', kept.length)
+} else if (fs.existsSync(BASE)) {
+  const base = new Set(JSON.parse(fs.readFileSync(BASE, 'utf8')))
+  const fresh = kept.filter((v) => !base.has(id(v)))
+  console.log('new flags since baseline:', fresh.length)
+  for (const v of fresh.slice(0, 20)) console.log('  NEW', v.rule, v.key, v.detail)
+  if (fresh.length) process.exitCode = 1
+}
 const byRule = {}
 for (const v of out) byRule[v.rule] = (byRule[v.rule] || 0) + 1
 console.log('lessons:', L.length, 'flags:', out.length, JSON.stringify(byRule))
