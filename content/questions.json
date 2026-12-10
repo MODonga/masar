@@ -69120,6 +69120,321 @@
   "why": "ده وصف الموديول."
  },
  {
+  "id": "ui-design/4/0/0#q1",
+  "lessonKey": "ui-design/4/0/0",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "Figma Design بتعمل إيه؟",
+  "options": [
+   "بتصمم و تختبر تصميمات لمواقع و تطبيقات",
+   "بتحوّل التصميم لكود بس",
+   "بتعمل وايت بورد للاجتماعات",
+   "بتعمل عروض تقديمية"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفها كأداة إنشاء و مشاركة و اختبار التصميمات."
+ },
+ {
+  "id": "ui-design/4/0/0#q2",
+  "lessonKey": "ui-design/4/0/0",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "Dev Mode بيعمل إيه؟",
+  "options": [
+   "بيضيف خصائص جوه Figma Design بتحوّل التصميم لكود",
+   "بيديلك صلاحية تعديل الملف",
+   "بيصدّر PDF",
+   "بيدير اللايبراري"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه feature set جوه Figma Design لتحويل التصميم لكود."
+ },
+ {
+  "id": "ui-design/4/0/0#q3",
+  "lessonKey": "ui-design/4/0/0",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "FigJam بتستخدم في إيه؟",
+  "options": [
+   "وايت بورد أونلاين للاجتماعات و العصف الذهني",
+   "كتابة كود",
+   "تصدير الأصول",
+   "إدارة الصلاحيات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفها كوايت بورد بيتشارك فيه الكل."
+ },
+ {
+  "id": "ui-design/4/0/1#q1",
+  "lessonKey": "ui-design/4/0/1",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "Frame في Figma إيه؟",
+  "options": [
+   "طبقة بتحتوي طبقات تانية و تنظّمهم",
+   "صورة ثابتة",
+   "نوع من الـ fill",
+   "أداة تعليق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعرّفه كـ container للطبقات."
+ },
+ {
+  "id": "ui-design/4/0/1#q2",
+  "lessonKey": "ui-design/4/0/1",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الـ frame اللي على الكانفس على طول اسمه إيه؟",
+  "options": [
+   "child object",
+   "top-level frame",
+   "parent object",
+   "component"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتسميه top-level frame."
+ },
+ {
+  "id": "ui-design/4/0/1#q3",
+  "lessonKey": "ui-design/4/0/1",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "اختصار أداة الـ Frame؟",
+  "options": [
+   "F أو A",
+   "R أو O",
+   "T أو V",
+   "P أو B"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر F أو A."
+ },
+ {
+  "id": "ui-design/4/0/2#q1",
+  "lessonKey": "ui-design/4/0/2",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الـ auto layout بيرتّب العناصر على أساس إيه؟",
+  "options": [
+   "الاتجاه و المسافات و الـ padding و المحاذاة",
+   "لون العناصر",
+   "ترتيب الأسماء أبجديًا",
+   "حجم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ الخصائص دي."
+ },
+ {
+  "id": "ui-design/4/0/2#q2",
+  "lessonKey": "ui-design/4/0/2",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الاتجاهات المتاحة في الـ auto layout؟",
+  "options": [
+   "Vertical و Horizontal و Grid",
+   "Left و Right بس",
+   "Row و Column بس",
+   "Static و Fluid"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول تلاتة: Vertical، Horizontal، Grid."
+ },
+ {
+  "id": "ui-design/4/0/2#q3",
+  "lessonKey": "ui-design/4/0/2",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "Wrap بيعمل إيه؟",
+  "options": [
+   "بينقل العناصر لسطر أو عمود جديد لما المساحة تخلص",
+   "بيحذف العناصر الزيادة",
+   "بيحوّل الـ frame لصورة",
+   "بيقفل الـ auto layout"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بينقل الأبناء لسطر أو عمود جديد."
+ },
+ {
+  "id": "ui-design/4/0/3#q1",
+  "lessonKey": "ui-design/4/0/3",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "Constraints بتحدد إيه؟",
+  "options": [
+   "الطبقة تتصرف إزاي لما الـ frame يتغيّر حجمه",
+   "لون الطبقة",
+   "ترتيب الطبقات",
+   "سرعة الـ prototype"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتحدد رد فعل الطبقة على تغيير حجم الـ frame."
+ },
+ {
+  "id": "ui-design/4/0/3#q2",
+  "lessonKey": "ui-design/4/0/3",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الـ constraint الافتراضي؟",
+  "options": [
+   "Top و Left",
+   "Bottom و Right",
+   "Center",
+   "Scale"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول Top و Left افتراضيًا."
+ },
+ {
+  "id": "ui-design/4/0/3#q3",
+  "lessonKey": "ui-design/4/0/3",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "constraint Right بيعمل إيه؟",
+  "options": [
+   "بيحافظ على مكان الطبقة بالنسبة للحد اليمين",
+   "بيحافظ على مكانها بالنسبة للحد الشمال",
+   "بيوسّطها",
+   "بيحوّلها لـ component"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بيحافظ على الموضع بالنسبة للحد اليمين."
+ },
+ {
+  "id": "ui-design/4/0/4#q1",
+  "lessonKey": "ui-design/4/0/4",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "خصائص النوع (type properties) بتتحكم في إيه؟",
+  "options": [
+   "ستايل النص و تنسيقه و OpenType و إعدادات variable fonts",
+   "ترتيب الطبقات",
+   "الـ prototype",
+   "صلاحيات الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ دي كخصائص نصية."
+ },
+ {
+  "id": "ui-design/4/0/4#q2",
+  "lessonKey": "ui-design/4/0/4",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "فين تلاقي خصائص النص؟",
+  "options": [
+   "في الشريط اليمين",
+   "في قائمة الملف",
+   "في الـ Layers panel بس",
+   "في الإعدادات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها في الشريط اليمين."
+ },
+ {
+  "id": "ui-design/4/0/4#q3",
+  "lessonKey": "ui-design/4/0/4",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد إزاي تتعامل مع خصائص النص؟",
+  "options": [
+   "صلاحيتك على الملف",
+   "نوع الخطة بس",
+   "حجم الملف",
+   "عدد الصفحات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن الوصول و الصلاحيات هي اللي بتحدد التعامل."
+ },
+ {
+  "id": "ui-design/4/0/5#q1",
+  "lessonKey": "ui-design/4/0/5",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "أنواع الـ fills كام؟",
+  "options": [
+   "خمسة",
+   "تلاتة",
+   "سبعة",
+   "اتنين"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول خمسة أنواع."
+ },
+ {
+  "id": "ui-design/4/0/5#q2",
+  "lessonKey": "ui-design/4/0/5",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "الفرق بين layer fill و stroke fill؟",
+  "options": [
+   "الاول جوه الطبقة و التاني الحد الظاهر",
+   "الاتنين نفس الحاجة",
+   "الاول للصور بس",
+   "التاني للنص بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتفرّق بينهم بالتعريف."
+ },
+ {
+  "id": "ui-design/4/0/5#q3",
+  "lessonKey": "ui-design/4/0/5",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "أنهي نوع fill متاح في الخطط المدفوعة بس؟",
+  "options": [
+   "Video",
+   "Solid",
+   "Gradient",
+   "Image"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول Video على الخطط المدفوعة بس."
+ },
+ {
+  "id": "ui-design/4/0/6#q1",
+  "lessonKey": "ui-design/4/0/6",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "Vector networks مكوّنة من إيه؟",
+  "options": [
+   "مسارات vector",
+   "صور نقطية",
+   "طبقات نص",
+   "مكوّنات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها طبقات شكل من مسارات vector."
+ },
+ {
+  "id": "ui-design/4/0/6#q2",
+  "lessonKey": "ui-design/4/0/6",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميّز vector networks عن أدوات vector تانية؟",
+  "options": [
+   "مش محتاجة اتجاه محدد و المسارات بتتفرّع",
+   "بتشتغل على النص بس",
+   "بتصدّر PDF",
+   "بتشتغل في Dev Mode بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها مش محتاجة اتجاه و المسارات بتتفرّع."
+ },
+ {
+  "id": "ui-design/4/0/6#q3",
+  "lessonKey": "ui-design/4/0/6",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "أنهي أداة تعمل vector network من الصفر؟",
+  "options": [
+   "Pen tool",
+   "Frame tool",
+   "Slice tool",
+   "Comment tool"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر الـ Pen tool."
+ },
+ {
   "id": "ui-design/5/0/10#q1",
   "lessonKey": "ui-design/5/0/10",
   "phaseKey": "ui-design/5",

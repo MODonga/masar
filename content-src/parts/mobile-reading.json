@@ -1970,10 +1970,10 @@
     },
     {
      "heading": "الأدوات",
-     "body": "الصفحة بتذكر Detox كخيار شائع في مجتمع React Native، و Appium أو Maestro كخيارات معروفة لتطبيقات iOS و Android.",
+     "body": "الصفحة بتذكر Detox كخيار شائع في مجتمع React Native، و Appium أو Maestro أو e2e كخيارات معروفة لتطبيقات iOS و Android.",
      "quotes": [
       "There are several E2E testing tools available",
-      "Another popular library in the space of iOS and Android apps is Appium or Maestro ."
+      "Another popular library in the space of iOS and Android apps is Appium, Maestro, or e2e."
      ]
     }
    ],

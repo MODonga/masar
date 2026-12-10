@@ -19226,10 +19226,10 @@
    },
    {
     "heading": "الأدوات",
-    "body": "الصفحة بتذكر Detox كخيار شائع في مجتمع React Native، و Appium أو Maestro كخيارات معروفة لتطبيقات iOS و Android.",
+    "body": "الصفحة بتذكر Detox كخيار شائع في مجتمع React Native، و Appium أو Maestro أو e2e كخيارات معروفة لتطبيقات iOS و Android.",
     "quotes": [
      "There are several E2E testing tools available",
-     "Another popular library in the space of iOS and Android apps is Appium or Maestro ."
+     "Another popular library in the space of iOS and Android apps is Appium, Maestro, or e2e."
     ]
    }
   ],
@@ -33417,6 +33417,351 @@
   "passCheck": [
    "التقسيم ماكرو/مايكرو مكتوب لصفحة حقيقية",
    "كل جزء ليه سبب مبني على وصف الموديولين"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/0",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "What is Figma",
+  "sourceSlug": "fig-intro",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Figma بيعمل إيه",
+    "body": "الصفحة بتبدأ من الفكرة مش من الأدوات: Figma مكان تحوّل فيه فكرة كبيرة لمنتج حقيقي، و تشتغل فيه مع فريقك من الأول للآخر.",
+    "quotes": [
+     "Figma lets you turn big ideas into real products. Brainstorm, design, and build with your team."
+    ]
+   },
+   {
+    "heading": "Figma Design هي الأداة الأساسية",
+    "body": "التصميم نفسه بيتعمل في Figma Design: مواقع و تطبيقات موبايل و منتجات رقمية، و مش للمصممين بس — صفحة المنتج و الكاتب و المطوّر كلهم بيشاركوا في نفس الملف.",
+    "quotes": [
+     "Figma Design is the primary tool for people to create, share, and test designs for websites, mobile apps, and other digital products and experiences. It is a popular tool for designers, product managers, writers, developers, and helps anyone involved in the design process contribute, give feedback, and make better decisions, faster."
+    ]
+   },
+   {
+    "heading": "Dev Mode بيحوّل التصميم لكود",
+    "body": "Dev Mode مش أداة تانية، هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود، و بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
+    "quotes": [
+     "Dev Mode unlocks a feature set within Figma Design that helps transform your designs into code. With Dev Mode, designers and developers can stay on the same page"
+    ]
+   },
+   {
+    "heading": "FigJam للوايت بورد",
+    "body": "FigJam مكان تاني خالص: وايت بورد أونلاين للاجتماعات و العصف الذهني و الرسومات و التخطيط، بأدوات زي النوت اللاصقة و الأشكال و الرسم.",
+    "quotes": [
+     "FigJam lets you create online whiteboards where anyone can take part."
+    ]
+   },
+   {
+    "heading": "فيه أدوات تانية جنبهم",
+    "body": "الصفحة بتعدّد منتجات أكتر زي Figma Slides للعروض، و بتقول إن كل واحدة ليها صفحتها. يعني Figma دلوقتي عيلة منتجات مش ملف تصميم واحد.",
+    "quotes": [
+     "Figma Slides is a slide deck creation tool that lets you and your team create beautiful, interactive presentations."
+    ]
+   }
+  ],
+  "exercise": "اكتب في أربع سطور: إيه اللي بيتعمل في Figma Design، و إيه اللي Dev Mode بيضيفه، و إمتى تفتح FigJam مش ملف تصميم.",
+  "passCheck": [
+   "الفرق بين Figma Design و Dev Mode مذكور",
+   "FigJam كوايت بورد مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Frames",
+  "sourceSlug": "fig-frames",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "Frame هو الـ container",
+    "body": "الـ frame طبقة بتحتوي طبقات تانية — أشكال و صور و نص — و تنظّمهم في تصميم واحد. و ممكن تحط frame جوه frame، و ده اللي بيخليك تبني من أيقونة صغيرة لحد شاشة كاملة.",
+    "quotes": [
+     "Frames are layers that act as containers to organize other layers—such as shapes, images, and text—into cohesive designs."
+    ]
+   },
+   {
+    "heading": "top-level و parent و child",
+    "body": "الصفحة بتسمّي كل حالة باسم: الـ frame اللي على الكانفس على طول top-level، اللي جواه طبقات parent، و اللي جوه الـ parent child.",
+    "quotes": [
+     "Frames that sit directly on the canvas are called top-level frames . Frames that contain other layers are called parent objects. Any layers or nested frames inside a parent frame are called child objects."
+    ]
+   },
+   {
+    "heading": "الـ frame بيفتح لك خصائص",
+    "body": "الـ frame مش بس صندوق: بيوصّلك لـ layout guides و auto layout و constraints و prototyping، و بتقدر تعدّل أبعاده و الـ fill بتاعه زي أي طبقة.",
+    "quotes": [
+     "Frames also give you access to other features including layout guides , auto layout , constraints , and prototyping ."
+    ]
+   },
+   {
+    "heading": "أداة الـ frame و اختصاراتها",
+    "body": "بتشغّل أداة الـ Frame من التولبار أو بالكيبورد، و الصفحة بتحدد الاختصارين: F أو A.",
+    "quotes": [
+     "Enable the Frame tool by selecting it in the toolbar, or by using one of the keyboard shortcuts: F or A ."
+    ]
+   },
+   {
+    "heading": "أول frame و الحجم الافتراضي",
+    "body": "لو ده أول top-level frame في الجلسة، الحجم بيبقى 100 x 100. بعد كده Figma بياخد مقاس آخر top-level frame عملته. و ممكن كمان تعمل frame حوالين طبقات موجودة بالاختصار.",
+    "quotes": [
+     "If this is the first top-level frame you’re creating during your current session in this file, the frame"
+    ]
+   }
+  ],
+  "exercise": "افتح ملف فاضي و اعمل frame بمقاس تليفون من الـ presets، و بعدين frame تاني جواه، و اكتب إيه اللي اتغيّر في الـ Layers panel.",
+  "passCheck": [
+   "الفرق بين top-level و parent و child مذكور",
+   "طريقة إنشاء frame و اختصارها مذكورين"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/2",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Auto Layout",
+  "sourceSlug": "fig-autolayout",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "Auto Layout بيعمل إيه",
+    "body": "في frame فيه auto layout العناصر بتترتب لوحدها على حسب الاتجاه و المسافات و الـ padding و المحاذاة، و لما المحتوى يتغيّر أو عنصر يتضاف أو يتشال التصميم بيتظبط من غير ما تحرّك حاجة بإيدك.",
+    "quotes": [
+     "Elements in an auto layout frame are automatically arranged in a frame based on direction, spacing, padding, alignment, and other auto layout properties. When the content changes or elements are added, removed, or resized, the layout adjusts without requiring manual repositioning."
+    ]
+   },
+   {
+    "heading": "أمثلة بيحلها",
+    "body": "الصفحة بتضرب أمثلة من الشغل الحقيقي: زرار بيكبر و يصغر مع تغيير النص، قايمة بتطول مع العناصر، و صفحة بتتظبط على مقاسات شاشات مختلفة.",
+    "quotes": [
+     "Buttons that grow or shrink as you edit the text label"
+    ]
+   },
+   {
+    "heading": "إزاي تشغّله",
+    "body": "بتختار طبقة أو أكتر و بتضغط الاختصار أو بتدوس Add auto layout من الشريط اليمين، و Figma بيحاول يخمّن الاتجاه، و تقدر تغيّره في أي وقت.",
+    "quotes": [
+     "To start using auto layout on designs, select one or more layers and press ⇧ Shift A or click Add auto layout from the right sidebar."
+    ]
+   },
+   {
+    "heading": "تلات اتجاهات",
+    "body": "بعد ما الـ auto layout يشتغل بتختار من تلاتة: Vertical أو Horizontal أو Grid، و كل واحد بيحدد اتجاه الترتيب.",
+    "quotes": [
+     "Once auto layout is being used on a frame, you can choose from three options to determine the flow and arrangement of objects in the frame:"
+    ]
+   },
+   {
+    "heading": "Wrap",
+    "body": "مع الأفقي و الرأسي فيه Wrap: العناصر بتروح سطر جديد أو عمود جديد لما المساحة تخلص، و ده اللي بيخليك تعمل أعمدة متعددة بارتفاع ثابت.",
+    "quotes": [
+     "Wrap moves child objects to a new row or column when they no longer fit in the frame."
+    ]
+   }
+  ],
+  "exercise": "خد frame فيه تلات أزرار و شغّل عليه auto layout، جرّب Vertical و Horizontal و بعدين Wrap، و اكتب إيه اللي حصل لكل واحد.",
+  "passCheck": [
+   "الخصائص اللي بيترتب عليها الـ auto layout مذكورة",
+   "التلات اتجاهات مذكورين"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Constraints",
+  "sourceSlug": "fig-constraints",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Constraints بتحدد سلوك الطبقة",
+    "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما تكبّر أو تصغّر الـ frame اللي جواها، و ده اللي بيخليك تتحكم في شكل التصميم على مقاسات شاشات مختلفة.",
+    "quotes": [
+     "Constraints tell Figma how layers should respond when you resize their frames. This helps you to control how designs look across different screen sizes and devices."
+    ]
+   },
+   {
+    "heading": "اتجاهين",
+    "body": "بتقدر تحط constraints على المحورين: الأفقي x و الرأسي y، كل واحد لوحده.",
+    "quotes": [
+     "You can apply constraints along both the x (horizontal) and y (vertical) axis."
+    ]
+   },
+   {
+    "heading": "الافتراضي Top و Left",
+    "body": "لو ما اخترتش حاجة، Figma بيحط الطبقة على Top و Left، يعني ماسكة في الركن الأعلى الشمال.",
+    "quotes": [
+     "We set a layer's constraints to Top and Left by default."
+    ]
+   },
+   {
+    "heading": "Left و Right معناهم إيه",
+    "body": "Left بيحافظ على مكان الطبقة بالنسبة للحد الشمال، و Right بيحافظ عليه بالنسبة للحد اليمين. الفرق بينهم هو اللي بيحدد هل الطبقة تتحرك مع التكبير ولا تفضل ثابتة.",
+    "quotes": [
+     "Left maintains the layer’s position, relative to the left side of the frame.",
+     "Right maintains the layer’s position, relative to the right side of the frame."
+    ]
+   }
+  ],
+  "exercise": "اعمل frame بعرض 360 و جواه أيقونة على اليمين، و جرّب constraint اليمين مرة Left و مرة Right و انت بتكبّر الـ frame، و اكتب الفرق.",
+  "passCheck": [
+   "معنى الـ constraints مذكور",
+   "الافتراضي Top و Left مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Text Properties",
+  "sourceSlug": "fig-text",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "خصائص النص",
+    "body": "خصائص النوع (type) هي اللي بتتحكم في ستايل النص و تنسيقه، لحد خصائص OpenType و إعدادات الـ variable fonts.",
+    "quotes": [
+     "Type properties are text-specific properties that allow you to control everything from the style and format of the text, to specific OpenType features and variable font settings."
+    ]
+   },
+   {
+    "heading": "مكانها في الشريط اليمين",
+    "body": "كل خصائص النص موجودة في الشريط اليمين، و اللي تقدر تعمله فيها بيعتمد على صلاحيتك على الملف: تعديل، أو استعراض في Dev Mode، أو مشاهدة كـ viewer.",
+    "quotes": [
+     "You can find text-specific properties in the right sidebar . Your access and permissions will determine how you interact with text properties."
+    ]
+   },
+   {
+    "heading": "مجمّعة حسب مكانها",
+    "body": "بما إن الخصائص كتير، الصفحة بتجمّعها حسب مكانها في Figma، و أشهرها في قسم Typography، و كل خاصية ليها شرح لما تدوس على اسمها.",
+    "quotes": [
+     "As there are a number of typography properties available, we've grouped them by their location in Figma."
+    ]
+   },
+   {
+    "heading": "مش صفحة واحدة",
+    "body": "الصفحة دي عن خصائص النص بس، و بتوريك صفحات تانية للنص نفسه: دليل النص، إضافة خطوط، أبعاد النص و إعادة تحجيمه، و حل مشاكل الخطوط.",
+    "quotes": [
+     "This article covers just one aspect of working with text and type properties."
+    ]
+   }
+  ],
+  "exercise": "افتح نص في ملف Figma و اكتب تلات خصائص من قسم Typography، و لكل واحدة اكتب إيه اللي بتتحكم فيه.",
+  "passCheck": [
+   "مكان الخصائص مذكور",
+   "إن الوصول بيعتمد على الصلاحية مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/5",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Fills",
+  "sourceSlug": "fig-color",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ fill إيه",
+    "body": "الـ fill ممكن يكون لون سادة، أو gradient، أو pattern، أو صورة، أو فيديو.",
+    "quotes": [
+     "Fills can be solid colors, gradients, patterns, images, or videos."
+    ]
+   },
+   {
+    "heading": "layer fill و stroke fill",
+    "body": "فيه فرق بين الاتنين: layer fill بيتحط جوه الطبقة (frame أو شكل أو نص)، و stroke fill هو الحد الظاهر للشكل أو المسار المفتوح. كل واحد ليه قسمه في الشريط اليمين.",
+    "quotes": [
+     "A layer fill is any fill applied to the inside of a layer, such as a frame, shape, or text layer. You can use the color picker in the Fill section of the right sidebar to apply layer fills. A stroke fill is the visible outline of a closed layer or open vector path."
+    ]
+   },
+   {
+    "heading": "أكتر من fill للطبقة",
+    "body": "الطبقة ممكن يكون فيها أكتر من fill أو stroke، و كل واحد ليه خصائصه اللي تتظبط لوحده.",
+    "quotes": [
+     "Objects can have multiple layer or stroke fills. Each fill has its own set of properties that can be adjusted individually."
+    ]
+   },
+   {
+    "heading": "خمس أنواع",
+    "body": "الصفحة بتعدّ الأنواع الخمسة، و منهم Video اللي متاح في الخطط المدفوعة بس.",
+    "quotes": [
+     "There are five types of fills: Solid : A single color. Gradient : A blend of two or more colors or tints of the same color. Learn more about using gradients . Pattern : A fill that references another object on the canvas. Learn more about using patterns . Image : A static image. Learn more about adding images to your designs . Video : A video or animated GIF. Video is only available on paid plans."
+    ]
+   }
+  ],
+  "exercise": "اعمل شكل واحد و حط عليه layer fill و stroke fill بلونين مختلفين، و اكتب إيه اللي شايفه في كل حالة و فين ظهر كل لون.",
+  "passCheck": [
+   "الفرق بين layer fill و stroke fill مذكور",
+   "عدد أنواع الـ fills مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/6",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "Vector Networks",
+  "sourceSlug": "fig-vectors",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "Vector network إيه",
+    "body": "الـ vector networks طبقات شكل مكوّنة من مسارات vector، و المسارات دي هي اللي بتقول لـ Figma ترسم الشكل إزاي و فين تحط الـ stroke و الـ fill.",
+    "quotes": [
+     "Vector networks are shape layers consisting of vector paths. These paths tell Figma how to render that shape on the canvas"
+    ]
+   },
+   {
+    "heading": "إيه اللي بيفرقها",
+    "body": "أدوات كتير بتسمح ترسم مسار في اتجاه واحد بس و ترجع لنقطة البداية. الـ vector networks مش كده: مش محتاجة اتجاه محدد، و تقدر تعمل مسارات بتتفرّع من غير ما تعمل مسارات منفصلة و تجمّعها.",
+    "quotes": [
+     "Vector networks are unique in that they don’t require a specific direction.",
+     "They can have multiple paths that branch out in various directions without the need for creating and combining separate paths."
+    ]
+   },
+   {
+    "heading": "Pen tool",
+    "body": "أداة الـ Pen هي اللي بتعمل vector network من الصفر، و بتحدد مكان كل نقطة على الكانفس بدقة، و بتعمل منحنيات بالسحب.",
+    "quotes": [
+     "The Pen tool allows you to create vector networks with great prevision by placing points exactly where you want them on the canvas."
+    ]
+   },
+   {
+    "heading": "بتستخدمها في إيه",
+    "body": "أشكال من عندك، أيقونات مفصّلة، و حتى رسومات معقّدة — و كمان تقدر تعدّل أي طبقة vector موجودة بالدخول لوضع التعديل.",
+    "quotes": [
+     "Use vector networks to create your own unique shapes, detailed icons , and even intricate illustrations ."
+    ]
+   }
+  ],
+  "exercise": "ارسم أيقونة بسيطة بالـ Pen tool و اكتب عدد النقط و المسارات، و بعدين عدّل نقطة واحدة و اكتب إيه اللي اتغيّر في الشكل.",
+  "passCheck": [
+   "معنى vector network مذكور",
+   "فرقها عن المسار باتجاه واحد مذكور"
   ]
  },
  {

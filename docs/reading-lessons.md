@@ -127,3 +127,7 @@ sentence, or the leg reports a quote that is plainly on the page as missing.
 `content-src/fix_batch14_quotes.mjs` does this mechanically: give it a start anchor and an end anchor
 for each quote and it stores the exact page substring. That is faster and safer than hand-editing a
 quote twice.
+
+The leg now normalises the space before punctuation on both sides, because the same page serves both
+variants: firebase.google.com and reactnative.dev answered `Maestro .` on one fetch and `Maestro.` on
+another. The comparison is still exact for every other character; only that artefact is ignored.

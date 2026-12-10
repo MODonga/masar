@@ -558,7 +558,14 @@ if (readingLessons.length) {
       .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(parseInt(d, 10)))
       .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
-      .replace(/\s+/g, ' ').trim()
+      .replace(/\s+/g, ' ')
+      // An inline element (code, link, emphasis) leaves a space before the punctuation that follows
+      // it, and the same page serves both variants: firebase.google.com and reactnative.dev answered
+      // with "Maestro ." on one fetch and "Maestro." on another. The reader sees the same sentence,
+      // so the space before punctuation is normalised on both sides. Nothing else about the text is
+      // touched: a quote that is not on the page still fails.
+      .replace(/\s+([.,;:!?)\]])/g, '$1')
+      .trim()
     for (const l of readingLessons) {
       const src = registry.get(l.sourceSlug)
       if (!src) { fail('reading ' + l.key, 'sourceSlug ' + l.sourceSlug + ' is not in the registry'); continue }
@@ -602,7 +609,8 @@ if (readingLessons.length) {
       const countQuotes = (page) => {
         const missing = []
         for (const sec of l.sections) for (const q of sec.quotes) {
-          if (!page.includes(String(q).replace(/\s+/g, ' ').trim())) missing.push(String(q).slice(0, 70))
+          const want = String(q).replace(/\s+/g, ' ').replace(/\s+([.,;:!?)\]])/g, '$1').trim()
+          if (!page.includes(want)) missing.push(String(q).slice(0, 70))
         }
         return missing
       }
