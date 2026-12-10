@@ -69300,6 +69300,51 @@
   "why": "ده وصف الموديول."
  },
  {
+  "id": "ui-design/3/0/6#q1",
+  "lessonKey": "ui-design/3/0/6",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "أنواع الـ layout guides إيه؟",
+  "options": [
+   "Uniform grid و column و row",
+   "Row و wrap بس",
+   "Grid و flex",
+   "Fixed و fluid"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول تلاتة: uniform grid و column و row."
+ },
+ {
+  "id": "ui-design/3/0/6#q2",
+  "lessonKey": "ui-design/3/0/6",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "الـ uniform grid بتفيد في إيه؟",
+  "options": [
+   "الدقة زي تصميم الرموز و الأيقونات",
+   "تصدير الصور",
+   "التعليقات",
+   "الـ prototyping"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتفيد في الدقة زي الأيقونات."
+ },
+ {
+  "id": "ui-design/3/0/6#q3",
+  "lessonKey": "ui-design/3/0/6",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "الفرق بين column و row؟",
+  "options": [
+   "الأعمدة رأسية بارتفاع الـ frame و الصفوف أفقية بعرضه",
+   "الاتنين رأسيين",
+   "الاتنين أفقيين",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتفرّق بينهم بالاتجاه."
+ },
+ {
   "id": "ui-design/4/0/0#q1",
   "lessonKey": "ui-design/4/0/0",
   "phaseKey": "ui-design/4",
@@ -69388,6 +69433,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتذكر F أو A."
+ },
+ {
+  "id": "ui-design/4/0/10#q1",
+  "lessonKey": "ui-design/4/0/10",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "FigJam محتاجة خبرة في أدوات التصميم؟",
+  "options": [
+   "لأ",
+   "أيوه",
+   "أيوه بس في الخطط المدفوعة",
+   "أيوه للأدوات المتقدمة بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك مش محتاج معرفة مسبقة بأدوات التصميم."
+ },
+ {
+  "id": "ui-design/4/0/10#q2",
+  "lessonKey": "ui-design/4/0/10",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "FigJam بتتخيّل إيه؟",
+  "options": [
+   "وايت بورد رقمي للفريق",
+   "محرر كود",
+   "أداة تصدير",
+   "مكتبة components"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتشبّهها بوايت بورد رقمي."
+ },
+ {
+  "id": "ui-design/4/0/10#q3",
+  "lessonKey": "ui-design/4/0/10",
+  "phaseKey": "ui-design/4",
+  "kind": "concept",
+  "prompt": "FigJam متاحة في أنهي خطط؟",
+  "options": [
+   "أي team أو plan",
+   "Enterprise بس",
+   "Professional بس",
+   "Free بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها متاحة على أي team أو plan."
  },
  {
   "id": "ui-design/4/0/2#q1",
@@ -70783,6 +70873,96 @@
   ],
   "correctIndex": 0,
   "why": "ده نص المبدأ التاني."
+ },
+ {
+  "id": "ui-design/8/0/2#q1",
+  "lessonKey": "ui-design/8/0/2",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "الـ prototype بيبدأ بإيه؟",
+  "options": [
+   "تفاعل واحد فيه trigger و action",
+   "component",
+   "style",
+   "library"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن كل prototype بيبدأ بتفاعل واحد."
+ },
+ {
+  "id": "ui-design/8/0/2#q2",
+  "lessonKey": "ui-design/8/0/2",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "الـ trigger بيشتغل على إيه؟",
+  "options": [
+   "على الـ hotspot",
+   "على أي حتة في الشاشة",
+   "على الـ frame",
+   "على الـ style"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن التفاعل بيحصل على الـ hotspot."
+ },
+ {
+  "id": "ui-design/8/0/2#q3",
+  "lessonKey": "ui-design/8/0/2",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "أمثلة على الـ triggers؟",
+  "options": [
+   "tap و drag و click",
+   "fill و stroke",
+   "main و instance",
+   "light و dark"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر tap و drag و click."
+ },
+ {
+  "id": "ui-design/8/0/3#q1",
+  "lessonKey": "ui-design/8/0/3",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "Smart animate بتعتمد على إيه؟",
+  "options": [
+   "تطابق الطبقات بين الـ frames",
+   "أسماء الشاشات",
+   "عدد الـ layers",
+   "لون الخلفية"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتدوّر على الطبقات المتطابقة."
+ },
+ {
+  "id": "ui-design/8/0/3#q2",
+  "lessonKey": "ui-design/8/0/3",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "ممكن تتدمج مع transitions تانية؟",
+  "options": [
+   "أيوه، لصنع أنيميشن متصل",
+   "لأ خالص",
+   "أيوه بس في FigJam",
+   "أيوه بس للـ loading"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك تقدر تستخدمها مع transitions تانية."
+ },
+ {
+  "id": "ui-design/8/0/3#q3",
+  "lessonKey": "ui-design/8/0/3",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "أي حالة من اللي الصفحة بتذكرها؟",
+  "options": [
+   "Pull to refresh",
+   "تصدير SVG",
+   "عمل library",
+   "تعليق على التصميم"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ الحالات دي ضمن الأمثلة."
  },
  {
   "id": "ui-design/8/0/4#q1",

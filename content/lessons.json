@@ -33611,6 +33611,59 @@
   ]
  },
  {
+  "key": "ui-design/3/0/6",
+  "trackSlug": "ui-design",
+  "phaseOrder": 3,
+  "topic": "Layout Guides in Figma",
+  "sourceSlug": "fig-layout-grid",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الاسم اتغيّر",
+    "body": "الصفحة بتبدأ بتصحيح: اللي كان اسمه layout grid بقى layout guide من مايو 2025، و هو حاجة مختلفة عن خيار الـ grid في الـ auto layout.",
+    "quotes": [
+     "The Figma feature \"layout grid\" has been renamed to \"layout guide\" as of May 2025, and is a different feature from the grid option in auto layout."
+    ]
+   },
+   {
+    "heading": "الـ layout guide إيه",
+    "body": "الـ layout guides أدوات بصرية بتتحط على الـ frames عشان العناصر تتصفّ بضبط، و عشان التصميم يبقى منطقي و متسق على منصات و أجهزة مختلفة.",
+    "quotes": [
+     "Layout guides are visual aids added to frames to ensure objects are precisely aligned and to help provide structure so we can keep designs logical and consistent across different platforms and devices."
+    ]
+   },
+   {
+    "heading": "تلات أنواع",
+    "body": "فيه تلات أنواع: uniform grid، و column، و row. كل واحد ليه استخدامه.",
+    "quotes": [
+     "There are three types of layout guides: Uniform grid, column, and row."
+    ]
+   },
+   {
+    "heading": "Uniform grid",
+    "body": "الـ uniform grid شبكة مربعات، و بتفيد لما تحتاج دقة زي تصميم الرموز و الأيقونات، و بتقدر تظبط لونها و مقاسها.",
+    "quotes": [
+     "A uniform grid is square grid, useful when you require precision such as designing symbols or icons."
+    ]
+   },
+   {
+    "heading": "Column و Row",
+    "body": "الأعمدة خطوط رأسية بتاخد ارتفاع الـ frame، و الصفوف خطوط أفقية بتاخد عرضه، و الاتنين مناسبين للواجهات المتجاوبة على الويب و الموبايل.",
+    "quotes": [
+     "Columns are vertical guides that span the height of a frame. Rows are horizontal guides that span the width of a frame."
+    ]
+   }
+  ],
+  "exercise": "حط uniform grid بمقاس 10 على frame، و بعدين بدّله لـ columns، و اكتب إيه اللي اتغيّر في محاذاة العناصر.",
+  "passCheck": [
+   "الأنواع التلاتة مذكورة",
+   "فرق العمود و الصف مذكور"
+  ]
+ },
+ {
   "key": "ui-design/4/0/0",
   "trackSlug": "ui-design",
   "phaseOrder": 4,
@@ -33714,6 +33767,52 @@
   "passCheck": [
    "الفرق بين top-level و parent و child مذكور",
    "طريقة إنشاء frame و اختصارها مذكورين"
+  ]
+ },
+ {
+  "key": "ui-design/4/0/10",
+  "trackSlug": "ui-design",
+  "phaseOrder": 4,
+  "topic": "FigJam",
+  "sourceSlug": "fig-figjam",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "FigJam إيه",
+    "body": "FigJam أداة تعاون أونلاين للعصف الذهني و التطوير و تنظيم الأفكار، و مش محتاج خبرة في أدوات التصميم عشان تبدأ.",
+    "quotes": [
+     "FigJam is an online collaboration tool you and your team can use to brainstorm, develop, and organize ideas."
+    ]
+   },
+   {
+    "heading": "وايت بورد رقمي",
+    "body": "ملفات FigJam بيئات خفيفة بيشارك فيها أي حد، و بتتخيّلها وايت بورد رقمي بتكتشف و تستكشف و تنفّذ الأفكار عليه.",
+    "quotes": [
+     "FigJam files are lightweight, inclusive environments where anyone can take part. Think of them as digital whiteboards where you and your team discover, explore, and execute on ideas."
+    ]
+   },
+   {
+    "heading": "بتستخدمها في إيه",
+    "body": "الصفحة بتعدّ: العصف الذهني، و عمل decision trees و diagrams و mind maps، و جلسات مراجعة على التصاميم، و تنظيم البحث، و إدارة الاجتماعات.",
+    "quotes": [
+     "Create decision trees, diagrams, and mind maps"
+    ]
+   },
+   {
+    "heading": "متاحة في كل الخطط",
+    "body": "FigJam مش مربوطة بخطة معينة زي الـ libraries أو Dev Mode: الصفحة بتقول إنها متاحة على أي team أو plan.",
+    "quotes": [
+     "FigJam is available on any team or plan"
+    ]
+   }
+  ],
+  "exercise": "اعمل ملف FigJam و ارسم فيه شجرة قرار بسيطة، و اكتب إيه اللي يفرّقها عن ملف تصميم عادي.",
+  "passCheck": [
+   "FigJam كوايت بورد مذكورة",
+   "إنها متاحة على أي خطة مذكور"
   ]
  },
  {
@@ -34955,6 +35054,98 @@
   "passCheck": [
    "العشرة أسماء مكتوبين بالترتيب الصح",
    "لكل مبدأ مخالف مكتوب تغيير محدد في الشاشة"
+  ]
+ },
+ {
+  "key": "ui-design/8/0/2",
+  "trackSlug": "ui-design",
+  "phaseOrder": 8,
+  "topic": "Prototype Triggers",
+  "sourceSlug": "fig-interactions",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "التفاعل بيتكوّن من إيه",
+    "body": "أي prototype بيبدأ بتفاعل واحد، و كل تفاعل فيه trigger و action. ده التعريف اللي بيبني عليه باقي الصفحة.",
+    "quotes": [
+     "All prototypes start with a single interaction. Each interaction has a trigger and an action."
+    ]
+   },
+   {
+    "heading": "الـ trigger بيحدد إيه",
+    "body": "الـ trigger هو نوع التفاعل اللي بيحصل على الـ hotspot و بيخلي الـ prototype يتقدّم؛ مش أي لمسة في الشاشة، لازم تكون على الـ hotspot.",
+    "quotes": [
+     "The trigger determines what type of interaction with the hotspot will cause the prototype to advance."
+    ]
+   },
+   {
+    "heading": "أنواع من التفاعل",
+    "body": "من التفاعلات اللي بتشتغل كـ trigger: tap، drag، click، و غيرهم — يعني ماوس على الديسكتوب و لمس على الموبايل.",
+    "quotes": [
+     "This could be a mouse or touch interaction like tap, drag, click, and more."
+    ]
+   },
+   {
+    "heading": "الـ hotspots فين",
+    "body": "بتقدر تحط trigger من نوع click أو tap على عناصر كتير في الشاشة، فالتفاعل مش مربوط بعنصر واحد.",
+    "quotes": [
+     "You can add click or tap triggers to lots of different elements in a screen."
+    ]
+   }
+  ],
+  "exercise": "خد شاشة فيها تلات عناصر و حط trigger مختلف لكل واحد، و اكتب إزاي كل trigger بيوصل لشاشة مختلفة.",
+  "passCheck": [
+   "تعريف الـ trigger مذكور",
+   "أنواع التفاعل المذكورة في الصفحة مذكورة"
+  ]
+ },
+ {
+  "key": "ui-design/8/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 8,
+  "topic": "Smart Animate",
+  "sourceSlug": "fig-smart-animate",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "بتعمل إيه",
+    "body": "الـ Smart animate بتلاقي الطبقات المتطابقة و تشوف الفرق و تحرّكها بين الـ frames في الـ prototype.",
+    "quotes": [
+     "Smart animate looks for matching layers, recognizes differences, and animates layers between frames in a prototype."
+    ]
+   },
+   {
+    "heading": "ممكن تتدمج",
+    "body": "بتختارها من لستة الـ transitions، و ممكن تستخدمها مع transitions تانية عشان تعمل أنيميشن متصل.",
+    "quotes": [
+     "You can select Smart animate from the list of transitions, when building a prototype. You can also apply Smart animate with other transitions to create seamless animations."
+    ]
+   },
+   {
+    "heading": "حالات بتتكرر",
+    "body": "الصفحة بتعدّ حالات بتتعمل بيها: loading sequences، parallax، إيماءات اللمس، sliders و toggles، و expanding content، و pull to refresh.",
+    "quotes": [
+     "Use Smart animate to replicate: Loading sequences Parallax scrolling Touch gestures, for example Drag, Swipe, Long-Press Sliders, Toggles and Switches Expanding content (Show more / Show Less) Pull to refresh"
+    ]
+   },
+   {
+    "heading": "شرطها",
+    "body": "كل ده مبني على إن فيه طبقات متطابقة بين الـ frames؛ لو مفيش تطابق مفيش حركة.",
+    "quotes": [
+     "Smart animate looks for matching layers, recognizes differences"
+    ]
+   }
+  ],
+  "exercise": "اعمل شاشتين لنفس الكارت و حرّكه بينهم بـ Smart animate، و اكتب أنهي طبقة اتطابقت و أنهي طبقة ما اتطابقتش.",
+  "passCheck": [
+   "شرط تطابق الطبقات مذكور",
+   "أمثلة الاستخدام مذكورة"
   ]
  },
  {
