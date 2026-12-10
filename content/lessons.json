@@ -32753,6 +32753,52 @@
   ]
  },
  {
+  "key": "ui-design/10/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Comments for Handoff",
+  "sourceSlug": "fig-comments",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الفيدباك في مكانه",
+    "body": "التعليقات بتخلي الفيدباك و التعديل يحصلوا جوه ملف التصميم نفسه، فمفيش نسخ متفرّقة و لا سكرين شوتس بتتبعت.",
+    "quotes": [
+     "Comments takes collaboration to the next level. You can use comments to respond to feedback, tweak your designs, and iterate faster—all from the original design file."
+    ]
+   },
+   {
+    "heading": "التعليق مربوط بالعنصر",
+    "body": "التعليق بيظهر على الكانفس في نفس المكان اللي اتحط فيه، فالمطوّر بيفتح الملف و يشوف الملاحظة على العنصر بالظبط.",
+    "quotes": [
+     "When you and your team add comments to a file, they're displayed on the canvas or board in the regions or locations they were added to."
+    ]
+   },
+   {
+    "heading": "مين بيكتب و من فين",
+    "body": "التعليقات بتتضاف من المتصفح أو تطبيق الديسكتوب أو الموبايل، على ملفات التصميم و FigJam و الـ prototypes.",
+    "quotes": [
+     "You can add comments to design and FigJam files or prototypes from a browser or the Figma mobile and desktop apps."
+    ]
+   },
+   {
+    "heading": "المراجعة مش تعديل",
+    "body": "و انت في وضع التعليق مش هتقدر تعدّل عناصر، و ده بيخلي المراجعة مراجعة: ملاحظات بس، و التعديل في وقته.",
+    "quotes": [
+     "When you're in comment mode, you won't be able to make any changes to objects in the canvas."
+    ]
+   }
+  ],
+  "exercise": "خد ملف و اكتب تلات ملاحظات تسليم على عناصر مختلفة، و بعدين قول إزاي المطوّر هيوصل لكل ملاحظة من غير ما تسأله.",
+  "passCheck": [
+   "إن التعليق بيظهر في مكانه مذكور",
+   "إن وضع التعليق مش للتعديل مذكور"
+  ]
+ },
+ {
   "key": "ui-design/10/0/4",
   "trackSlug": "ui-design",
   "phaseOrder": 10,
@@ -33201,6 +33247,52 @@
   "passCheck": [
    "التعريف مكتوب من المقال",
    "الحكاية بتبدأ من المستخدم و بتبيّن تغيّر التجربة"
+  ]
+ },
+ {
+  "key": "ui-design/12/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 12,
+  "topic": "Exporting Designs for Presentation",
+  "sourceSlug": "fig-export",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "ليه بتصدّر",
+    "body": "بتصدّر عشان تشارك التصميم مع ناس، أو تنقله لأداة تانية، أو تحفظ نسخة بره Figma — و ده اللي بيحصل قبل عرض أو تسليم.",
+    "quotes": [
+     "Export content to share designs with others, move content between tools, or save copies of your work outside of Figma."
+    ]
+   },
+   {
+    "heading": "نسخ سريع بين الأدوات",
+    "body": "بعض العناصر تنفع تتنقل بين أدوات التصميم بالنسخ و اللصق، و الصفحة بتشرح الطريقة من قائمة Copy/Paste as.",
+    "quotes": [
+     "Some objects can be copied and pasted between design tools. Right-click on an object, hover over Copy/Paste as, and select Copy as PNG or Copy as SVG."
+    ]
+   },
+   {
+    "heading": "حدود النسخ",
+    "body": "لو دخولك view بس، لازم مالك الملف يسمح بالنسخ و المشاركة عشان تقدر تصدّر حاجة للعرض.",
+    "quotes": [
+     "If you have view access, the file owner must allow copying and sharing for you to export assets."
+    ]
+   },
+   {
+    "heading": "الجزء اللي بتصدّره",
+    "body": "بتقدر تصدّر جزء محدد من الكانفس بالـ Slice، و الـ slice بتديك تحكم في المسافة حوالين العنصر، فالصورة تطلع نظيفة للعرض.",
+    "quotes": [
+     "Slices also let you control padding around the exported object."
+    ]
+   }
+  ],
+  "exercise": "صدّر شاشة كاملة PNG للعرض، و صدّر نفس الشاشة كـ slice بمسافة 16، و اكتب الفرق بين الصورتين.",
+  "passCheck": [
+   "سبب التصدير مذكور",
+   "حدود الصلاحية للتصدير مذكورة"
   ]
  },
  {
@@ -33661,6 +33753,52 @@
   "passCheck": [
    "الأنواع التلاتة مذكورة",
    "فرق العمود و الصف مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/3/0/7",
+  "trackSlug": "ui-design",
+  "phaseOrder": 3,
+  "topic": "Constraints in Figma",
+  "sourceSlug": "fig-constraints",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ constraints للسكرينات المختلفة",
+    "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما الـ frame يتغيّر حجمه، و ده اللي بيخلي التصميم يفضل صح على مقاسات أجهزة مختلفة.",
+    "quotes": [
+     "Constraints tell Figma how layers should respond when you resize their frames. This helps you to control how designs look across different screen sizes and devices."
+    ]
+   },
+   {
+    "heading": "اتجاهين للـ constraint",
+    "body": "الـ constraint بيتحط على المحور الأفقي و الرأسي، فتقدر تحدد سلوك الطبقة في الاتجاهين.",
+    "quotes": [
+     "You can apply constraints along both the x (horizontal) and y (vertical) axis."
+    ]
+   },
+   {
+    "heading": "الافتراضي",
+    "body": "لو ما حددتش، الطبقة بتاخد Top و Left، يعني ماسكة في الركن الأعلى الشمال.",
+    "quotes": [
+     "We set a layer's constraints to Top and Left by default."
+    ]
+   },
+   {
+    "heading": "Left و Right",
+    "body": "Left بيخلي الطبقة تحافظ على مكانها بالنسبة للحد الشمال، و Right بالنسبة للحد اليمين؛ الفرق بينهم هو اللي يحدد هل الطبقة تتمدد ولا تفضل في مكانها.",
+    "quotes": [
+     "Left maintains the layer’s position, relative to the left side of the frame."
+    ]
+   }
+  ],
+  "exercise": "اعمل frame بعرض 390 و جواه عنصرين، واحد constraint Left و واحد Right، و كبّر الـ frame لـ 768 و اكتب إيه اللي حصل لكل واحد.",
+  "passCheck": [
+   "معنى الـ constraints مذكور",
+   "الافتراضي Top و Left مذكور"
   ]
  },
  {
@@ -35054,6 +35192,52 @@
   "passCheck": [
    "العشرة أسماء مكتوبين بالترتيب الصح",
    "لكل مبدأ مخالف مكتوب تغيير محدد في الشاشة"
+  ]
+ },
+ {
+  "key": "ui-design/8/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 8,
+  "topic": "FigJam for Early Sketches",
+  "sourceSlug": "fig-figjam",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "قبل التصميم",
+    "body": "FigJam بتستخدمها قبل ما تفتح ملف تصميم: عصف ذهني و تنظيم أفكار على وايت بورد، و مش محتاج معرفة بأدوات التصميم عشان تبدأ.",
+    "quotes": [
+     "FigJam is an online collaboration tool you and your team can use to brainstorm, develop, and organize ideas. You don't need to have any prior knowledge of design tools to get jamming."
+    ]
+   },
+   {
+    "heading": "جلسات المراجعة",
+    "body": "من الاستخدامات اللي بتذكرها الصفحة: جلسات نقد و فيدباك على التصاميم، و جمع الأفكار و تنظيم البحث.",
+    "quotes": [
+     "Run critiques or feedback sessions on designs Collect ideas, note feedback, and organize research"
+    ]
+   },
+   {
+    "heading": "ليه قبل الاسكتش",
+    "body": "لأن الملف بيئة خفيفة بيشارك فيها أي حد، فالتفكير الجماعي بيحصل قبل ما الالتزام بالتفاصيل يبدأ في ملف التصميم.",
+    "quotes": [
+     "FigJam files are lightweight, inclusive environments where anyone can take part."
+    ]
+   },
+   {
+    "heading": "متاحة على أي خطة",
+    "body": "FigJam مش محتاجة خطة مدفوعة معينة، الصفحة بتقول إنها متاحة على أي team أو plan.",
+    "quotes": [
+     "FigJam is available on any team or plan"
+    ]
+   }
+  ],
+  "exercise": "قبل ما تبدأ شاشة، اعمل FigJam فيه تلات أفكار و صوّت عليها مع زميل، و اكتب إيه اللي دخلت بيه ملف التصميم بعد كده.",
+  "passCheck": [
+   "FigJam كأداة قبل التصميم مذكورة",
+   "متاحيتها على أي خطة مذكورة"
   ]
  },
  {

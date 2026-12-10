@@ -67950,6 +67950,51 @@
   "why": "الصفحة بتعدّ التلاتة."
  },
  {
+  "id": "ui-design/10/0/3#q1",
+  "lessonKey": "ui-design/10/0/3",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "التعليقات بتخلي الفيدباك يحصل فين؟",
+  "options": [
+   "جوه ملف التصميم الأصلي",
+   "في الإيميل",
+   "في ملف PDF",
+   "في الـ FigJam بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول من ملف التصميم الأصلي."
+ },
+ {
+  "id": "ui-design/10/0/3#q2",
+  "lessonKey": "ui-design/10/0/3",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "التعليق بيظهر فين؟",
+  "options": [
+   "في نفس المكان اللي اتحط فيه على الكانفس",
+   "في قائمة منفصلة",
+   "في الشات",
+   "في الـ prototype بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول في المناطق اللي اتضافوا فيها."
+ },
+ {
+  "id": "ui-design/10/0/3#q3",
+  "lessonKey": "ui-design/10/0/3",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "في وضع التعليق تقدر تعدّل؟",
+  "options": [
+   "لأ",
+   "أيوه",
+   "أيوه للنص بس",
+   "أيوه في FigJam"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك مش هتقدر تغيّر عناصر."
+ },
+ {
   "id": "ui-design/10/0/4#q1",
   "lessonKey": "ui-design/10/0/4",
   "phaseKey": "ui-design/10",
@@ -68533,6 +68578,51 @@
   ],
   "correctIndex": 0,
   "why": "ده اللي بيعدده المقال."
+ },
+ {
+  "id": "ui-design/12/0/3#q1",
+  "lessonKey": "ui-design/12/0/3",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "ليه بتصدّر تصميم؟",
+  "options": [
+   "عشان تشاركه أو تنقله أو تحفظ نسخة بره Figma",
+   "عشان تعمل library",
+   "عشان تنشر variables",
+   "عشان تدخل Dev Mode"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر التلات أسباب."
+ },
+ {
+  "id": "ui-design/12/0/3#q2",
+  "lessonKey": "ui-design/12/0/3",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "إزاي تنقل عنصر لأداة تانية بسرعة؟",
+  "options": [
+   "بالنسخ و اللصق من Copy/Paste as",
+   "بالتصدير PDF",
+   "بعمل library",
+   "بالتعليقات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر Copy/Paste as مع Copy as PNG أو Copy as SVG."
+ },
+ {
+  "id": "ui-design/12/0/3#q3",
+  "lessonKey": "ui-design/12/0/3",
+  "phaseKey": "ui-design/12",
+  "kind": "concept",
+  "prompt": "الـ slice بتفيد في إيه؟",
+  "options": [
+   "تحديد جزء من الكانفس و التحكم في المسافة حواليه",
+   "عمل component",
+   "إضافة تعليق",
+   "تشغيل prototype"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتديك تحكم في الـ padding حوالين العنصر اللي بيتصدّر."
  },
  {
   "id": "ui-design/2/0/0#q1",
@@ -69343,6 +69433,51 @@
   ],
   "correctIndex": 0,
   "why": "الصفحة بتفرّق بينهم بالاتجاه."
+ },
+ {
+  "id": "ui-design/3/0/7#q1",
+  "lessonKey": "ui-design/3/0/7",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "الـ constraints بتتحط على كام محور؟",
+  "options": [
+   "اتنين: أفقي و رأسي",
+   "محور واحد بس",
+   "تلاتة",
+   "مفيش محاور"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول على المحورين x و y."
+ },
+ {
+  "id": "ui-design/3/0/7#q2",
+  "lessonKey": "ui-design/3/0/7",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "الافتراضي إيه؟",
+  "options": [
+   "Top و Left",
+   "Bottom و Right",
+   "Center",
+   "Scale"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول Top و Left افتراضيًا."
+ },
+ {
+  "id": "ui-design/3/0/7#q3",
+  "lessonKey": "ui-design/3/0/7",
+  "phaseKey": "ui-design/3",
+  "kind": "concept",
+  "prompt": "constraint Right بيحافظ على إيه؟",
+  "options": [
+   "مكان الطبقة بالنسبة للحد اليمين",
+   "مكانها بالنسبة للحد الشمال",
+   "لونها",
+   "ترتيبها في الـ layers"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بيحافظ على الموضع بالنسبة للحد اليمين."
  },
  {
   "id": "ui-design/4/0/0#q1",
@@ -70873,6 +71008,51 @@
   ],
   "correctIndex": 0,
   "why": "ده نص المبدأ التاني."
+ },
+ {
+  "id": "ui-design/8/0/1#q1",
+  "lessonKey": "ui-design/8/0/1",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "FigJam بتستخدمها قبل إيه؟",
+  "options": [
+   "قبل التصميم، للعصف و تنظيم الأفكار",
+   "بعد التسليم بس",
+   "بدل الـ library",
+   "بدل الـ comments"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفها كأداة عصف و تنظيم أفكار على وايت بورد."
+ },
+ {
+  "id": "ui-design/8/0/1#q2",
+  "lessonKey": "ui-design/8/0/1",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "محتاجة معرفة سابقة بأدوات التصميم؟",
+  "options": [
+   "لأ",
+   "أيوه",
+   "أيوه في الخطط المدفوعة",
+   "أيوه للـ diagrams بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك مش محتاج معرفة مسبقة."
+ },
+ {
+  "id": "ui-design/8/0/1#q3",
+  "lessonKey": "ui-design/8/0/1",
+  "phaseKey": "ui-design/8",
+  "kind": "concept",
+  "prompt": "من استخداماتها؟",
+  "options": [
+   "جلسات نقد و فيدباك على التصاميم",
+   "تصدير SVG",
+   "إدارة الـ variables",
+   "عمل libraries"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر جلسات النقد و الفيدباك."
  },
  {
   "id": "ui-design/8/0/2#q1",
