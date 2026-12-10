@@ -37587,63 +37587,6 @@
   "key": "web/2/0/10",
   "trackSlug": "web",
   "phaseOrder": 2,
-  "topic": "The this Keyword",
-  "sourceSlug": "mdn-js-this",
-  "lang": "js",
-  "explanation": "قيمة this في method بتتحدد حسب مين نادى عليها مش مكان تعريفها.\nالـ call بتخليك تحدد this يدوياً.",
-  "code": "const o = { n: 'a', f() { return this.n } }\nconst g = o.f\nconsole.log(o.f(), g.call({ n: 'b' }))",
-  "expected": "a b\n",
-  "exercise": "اعمل object تاني و استخدم call عشان تنادي f عليه.",
-  "passCheck": [
-   "الـ output بيرجّع اسم الـ object التاني",
-   "الـ f اتنادت من غير ما تتنسخ"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "web/2/0/11",
-  "trackSlug": "web",
-  "phaseOrder": 2,
-  "topic": "Optional Chaining",
-  "sourceSlug": "mdn-js-optchain",
-  "lang": "js",
-  "explanation": "الـ ?. بتوقف التسلسل و ترجّع undefined لو القيمة قبلها null أو undefined.\nبتمنع TypeError لما بتقرأ property من حاجة ممكن تكون ناقصة.",
-  "code": "const u = { p: { city: 'Cairo' } }\nconsole.log(u.p?.city, u.q?.city, u.q?.city?.length)",
-  "expected": "Cairo undefined undefined\n",
-  "exercise": "اقرأ property من object فيه 3 مستويات و بعض المستويات ناقصة من غير ما يحصل error.",
-  "passCheck": [
-   "مفيش TypeError ظهر",
-   "الـ output فيه undefined للمستوى الناقص"
-  ],
-  "estMinutes": 15,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "web/2/0/12",
-  "trackSlug": "web",
-  "phaseOrder": 2,
-  "topic": "Nullish Coalescing",
-  "sourceSlug": "mdn-js-nullish",
-  "lang": "js",
-  "explanation": "الـ ?? بترجّع القيمة اللي على اليمين بس لو اللي على الشمال null أو undefined.\nبعكس || اللي بتعتبر 0 و \"\" و false قيم فاضية.",
-  "code": "console.log(0 ?? 5, null ?? 5, 0 || 5, false ?? 'x')",
-  "expected": "0 5 5 false\n",
-  "exercise": "اعمل default للـ port من قيمة ممكن تكون 0 من غير ما الصفر يتستبدل.",
-  "passCheck": [
-   "port=0 فضل 0",
-   "قيمة null أخدت الـ default"
-  ],
-  "estMinutes": 15,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "web/2/0/13",
-  "trackSlug": "web",
-  "phaseOrder": 2,
   "topic": "Working with Objects",
   "sourceSlug": "mdn-js-objects",
   "lang": "js",
@@ -37660,7 +37603,26 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "web/2/0/14",
+  "key": "web/2/0/11",
+  "trackSlug": "web",
+  "phaseOrder": 2,
+  "topic": "Prototype Chain",
+  "sourceSlug": "mdn-js-proto",
+  "lang": "js",
+  "explanation": "كل object ليه prototype بيدوّر فيه لما الـ property مش موجودة عليه.\nالـ Object.hasOwn بتفرّق بين property على الـ object نفسه و اللي جاية من الـ prototype.",
+  "code": "function P() {}\nP.prototype.v = 1\nconst i = new P()\nconst same = Object.getPrototypeOf(i) === P.prototype\nconsole.log(i.v, Object.hasOwn(i, 'v'), same)",
+  "expected": "1 false true\n",
+  "exercise": "ضيف method على P.prototype و نادي عليها من instance.",
+  "passCheck": [
+   "الـ method اشتغلت",
+   "hasOwn رجّعت false للـ method"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/2/0/12",
   "trackSlug": "web",
   "phaseOrder": 2,
   "topic": "Classes",
@@ -37679,21 +37641,59 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "web/2/0/13",
+  "trackSlug": "web",
+  "phaseOrder": 2,
+  "topic": "The this Keyword",
+  "sourceSlug": "mdn-js-this",
+  "lang": "js",
+  "explanation": "قيمة this في method بتتحدد حسب مين نادى عليها مش مكان تعريفها.\nالـ call بتخليك تحدد this يدوياً.",
+  "code": "const o = { n: 'a', f() { return this.n } }\nconst g = o.f\nconsole.log(o.f(), g.call({ n: 'b' }))",
+  "expected": "a b\n",
+  "exercise": "اعمل object تاني و استخدم call عشان تنادي f عليه.",
+  "passCheck": [
+   "الـ output بيرجّع اسم الـ object التاني",
+   "الـ f اتنادت من غير ما تتنسخ"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/2/0/14",
+  "trackSlug": "web",
+  "phaseOrder": 2,
+  "topic": "Optional Chaining",
+  "sourceSlug": "mdn-js-optchain",
+  "lang": "js",
+  "explanation": "الـ ?. بتوقف التسلسل و ترجّع undefined لو القيمة قبلها null أو undefined.\nبتمنع TypeError لما بتقرأ property من حاجة ممكن تكون ناقصة.",
+  "code": "const u = { p: { city: 'Cairo' } }\nconsole.log(u.p?.city, u.q?.city, u.q?.city?.length)",
+  "expected": "Cairo undefined undefined\n",
+  "exercise": "اقرأ property من object فيه 3 مستويات و بعض المستويات ناقصة من غير ما يحصل error.",
+  "passCheck": [
+   "مفيش TypeError ظهر",
+   "الـ output فيه undefined للمستوى الناقص"
+  ],
+  "estMinutes": 15,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "key": "web/2/0/15",
   "trackSlug": "web",
   "phaseOrder": 2,
-  "topic": "Prototype Chain",
-  "sourceSlug": "mdn-js-proto",
+  "topic": "Nullish Coalescing",
+  "sourceSlug": "mdn-js-nullish",
   "lang": "js",
-  "explanation": "كل object ليه prototype بيدوّر فيه لما الـ property مش موجودة عليه.\nالـ Object.hasOwn بتفرّق بين property على الـ object نفسه و اللي جاية من الـ prototype.",
-  "code": "function P() {}\nP.prototype.v = 1\nconst i = new P()\nconst same = Object.getPrototypeOf(i) === P.prototype\nconsole.log(i.v, Object.hasOwn(i, 'v'), same)",
-  "expected": "1 false true\n",
-  "exercise": "ضيف method على P.prototype و نادي عليها من instance.",
+  "explanation": "الـ ?? بترجّع القيمة اللي على اليمين بس لو اللي على الشمال null أو undefined.\nبعكس || اللي بتعتبر 0 و \"\" و false قيم فاضية.",
+  "code": "console.log(0 ?? 5, null ?? 5, 0 || 5, false ?? 'x')",
+  "expected": "0 5 5 false\n",
+  "exercise": "اعمل default للـ port من قيمة ممكن تكون 0 من غير ما الصفر يتستبدل.",
   "passCheck": [
-   "الـ method اشتغلت",
-   "hasOwn رجّعت false للـ method"
+   "port=0 فضل 0",
+   "قيمة null أخدت الـ default"
   ],
-  "estMinutes": 25,
+  "estMinutes": 15,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
@@ -37758,16 +37758,16 @@
   "key": "web/2/0/19",
   "trackSlug": "web",
   "phaseOrder": 2,
-  "topic": "Promises",
-  "sourceSlug": "mdn-js-promises",
+  "topic": "Event Loop and Execution Order",
+  "sourceSlug": "mdn-js-eventloop",
   "lang": "js",
-  "explanation": "الـ Promise بتمثل نتيجة هتيجي بعدين، و then و catch بيشتغلوا كـ microtasks بعد الكود العادي.\nلو الـ Promise اترفضت بتروح لأقرب catch.",
-  "code": "Promise.resolve(1)\n  .then(v => v + 1)\n  .then(v => console.log('v', v))\nPromise.reject(new Error('x'))\n  .catch(e => console.log(e.message))\nconsole.log('sync')",
-  "expected": "sync\nx\nv 2\n",
-  "exercise": "اعمل Promise بترفض و catch بتطبع الرسالة بعد سطر sync.",
+  "explanation": "الكود العادي بيتنفذ الأول، بعده الـ microtasks زي then، وبعدها الـ macrotasks زي setTimeout.\nحتى لو الـ timeout بـ 0 هيستنى لحد ما الـ microtasks تخلص.",
+  "code": "console.log(1)\nsetTimeout(() => console.log(2), 0)\nPromise.resolve().then(() => console.log(3))\nconsole.log(4)",
+  "expected": "1\n4\n3\n2\n",
+  "exercise": "ضيف queueMicrotask و setTimeout تاني و توقّع الترتيب قبل ما تشغّل.",
   "passCheck": [
-   "sync اتطبعت قبل رسالة الـ catch",
-   "الرسالة ظهرت مرة واحدة"
+   "توقعك طابق الـ output",
+   "الـ microtask طبعت قبل الـ timeout"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -37796,6 +37796,25 @@
   "key": "web/2/0/20",
   "trackSlug": "web",
   "phaseOrder": 2,
+  "topic": "Promises",
+  "sourceSlug": "mdn-js-promises",
+  "lang": "js",
+  "explanation": "الـ Promise بتمثل نتيجة هتيجي بعدين، و then و catch بيشتغلوا كـ microtasks بعد الكود العادي.\nلو الـ Promise اترفضت بتروح لأقرب catch.",
+  "code": "Promise.resolve(1)\n  .then(v => v + 1)\n  .then(v => console.log('v', v))\nPromise.reject(new Error('x'))\n  .catch(e => console.log(e.message))\nconsole.log('sync')",
+  "expected": "sync\nx\nv 2\n",
+  "exercise": "اعمل Promise بترفض و catch بتطبع الرسالة بعد سطر sync.",
+  "passCheck": [
+   "sync اتطبعت قبل رسالة الـ catch",
+   "الرسالة ظهرت مرة واحدة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "web/2/0/21",
+  "trackSlug": "web",
+  "phaseOrder": 2,
   "topic": "async and await",
   "sourceSlug": "mdn-js-asyncfn",
   "lang": "js",
@@ -37808,25 +37827,6 @@
    "الوقت الكلي أكبر في النسخة المتتابعة"
   ],
   "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "web/2/0/21",
-  "trackSlug": "web",
-  "phaseOrder": 2,
-  "topic": "Event Loop and Execution Order",
-  "sourceSlug": "mdn-js-eventloop",
-  "lang": "js",
-  "explanation": "الكود العادي بيتنفذ الأول، بعده الـ microtasks زي then، وبعدها الـ macrotasks زي setTimeout.\nحتى لو الـ timeout بـ 0 هيستنى لحد ما الـ microtasks تخلص.",
-  "code": "console.log(1)\nsetTimeout(() => console.log(2), 0)\nPromise.resolve().then(() => console.log(3))\nconsole.log(4)",
-  "expected": "1\n4\n3\n2\n",
-  "exercise": "ضيف queueMicrotask و setTimeout تاني و توقّع الترتيب قبل ما تشغّل.",
-  "passCheck": [
-   "توقعك طابق الـ output",
-   "الـ microtask طبعت قبل الـ timeout"
-  ],
-  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06"
  },

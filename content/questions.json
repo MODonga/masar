@@ -74839,141 +74839,6 @@
   "lessonKey": "web/2/0/10",
   "phaseKey": "web/2",
   "kind": "concept",
-  "prompt": "في o.f() قيمة this هي؟",
-  "options": [
-   "global دايماً",
-   "الـ object o",
-   "undefined دايماً",
-   "الـ function نفسها"
-  ],
-  "correctIndex": 1,
-  "why": "this = الـ object قبل النقطة."
- },
- {
-  "id": "web/2/0/10#q2",
-  "lessonKey": "web/2/0/10",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "الـ call بتعمل إيه؟",
-  "options": [
-   "بتنسخ function",
-   "بتأجل التنفيذ",
-   "بتنادي function بـ this محدد",
-   "بتربط this دايماً"
-  ],
-  "correctIndex": 2,
-  "why": "call بتنفذ فوراً بـ this اللي تختاره."
- },
- {
-  "id": "web/2/0/10#q3",
-  "lessonKey": "web/2/0/10",
-  "phaseKey": "web/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "a b (سطر زيادة)",
-   "a b",
-   "خطأ في الـ console",
-   null
-  ],
-  "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "web/2/0/11#q1",
-  "lessonKey": "web/2/0/11",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "u.q?.city لما u.q مش موجودة بترجّع؟",
-  "options": [
-   "null",
-   "undefined",
-   "TypeError",
-   "\"\""
-  ],
-  "correctIndex": 1,
-  "why": "الـ ?. بترجّع undefined."
- },
- {
-  "id": "web/2/0/11#q2",
-  "lessonKey": "web/2/0/11",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "الـ ?. بتتفعّل عند أنهي قيم؟",
-  "options": [
-   "أي falsy",
-   "0 و \"\"",
-   "null و undefined بس",
-   "NaN"
-  ],
-  "correctIndex": 2,
-  "why": "بتفحص nullish بس."
- },
- {
-  "id": "web/2/0/11#q3",
-  "lessonKey": "web/2/0/11",
-  "phaseKey": "web/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "Cairo undefined undefined (سطر زيادة)",
-   "Cairo undefined undefined",
-   "خطأ في الـ console",
-   null
-  ],
-  "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "web/2/0/12#q1",
-  "lessonKey": "web/2/0/12",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "0 ?? 5 بترجّع؟",
-  "options": [
-   "5",
-   "0",
-   "null",
-   "undefined"
-  ],
-  "correctIndex": 1,
-  "why": "الصفر مش nullish."
- },
- {
-  "id": "web/2/0/12#q2",
-  "lessonKey": "web/2/0/12",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "الفرق بين ?? و ||؟",
-  "options": [
-   "مفيش فرق",
-   "?? أسرع بس",
-   "|| بتستبدل أي falsy و ?? بتستبدل nullish بس",
-   "|| للـ strings بس"
-  ],
-  "correctIndex": 2,
-  "why": "ده الفرق في الاستخدام."
- },
- {
-  "id": "web/2/0/12#q3",
-  "lessonKey": "web/2/0/12",
-  "phaseKey": "web/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "0 5 5 false (سطر زيادة)",
-   "0 5 5 false",
-   "خطأ في الـ console",
-   null
-  ],
-  "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "web/2/0/13#q1",
-  "lessonKey": "web/2/0/13",
-  "phaseKey": "web/2",
-  "kind": "concept",
   "prompt": "الـ delete بتعمل إيه؟",
   "options": [
    "بتحذف الـ object",
@@ -74985,8 +74850,8 @@
   "why": "delete بتشيل المفتاح نفسه."
  },
  {
-  "id": "web/2/0/13#q2",
-  "lessonKey": "web/2/0/13",
+  "id": "web/2/0/10#q2",
+  "lessonKey": "web/2/0/10",
   "phaseKey": "web/2",
   "kind": "concept",
   "prompt": "Object.entries بترجّع؟",
@@ -75000,8 +74865,8 @@
   "why": "كل عنصر array من اتنين."
  },
  {
-  "id": "web/2/0/13#q3",
-  "lessonKey": "web/2/0/13",
+  "id": "web/2/0/10#q3",
+  "lessonKey": "web/2/0/10",
   "phaseKey": "web/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -75015,53 +74880,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "web/2/0/14#q1",
-  "lessonKey": "web/2/0/14",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "الـ super.hi() بتنادي على؟",
-  "options": [
-   "method نفس الـ class",
-   "method الـ parent",
-   "constructor بس",
-   "الـ global"
-  ],
-  "correctIndex": 1,
-  "why": "super بيشاور على الـ parent."
- },
- {
-  "id": "web/2/0/14#q2",
-  "lessonKey": "web/2/0/14",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "الـ extends بتعمل إيه؟",
-  "options": [
-   "بتنسخ object",
-   "بتحذف class",
-   "class بتورّث من class تانية",
-   "بتحوّل class لـ function"
-  ],
-  "correctIndex": 2,
-  "why": "ده الوراثة."
- },
- {
-  "id": "web/2/0/14#q3",
-  "lessonKey": "web/2/0/14",
-  "phaseKey": "web/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "hi x! (سطر زيادة)",
-   "hi x!",
-   "خطأ في الـ console",
-   null
-  ],
-  "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "web/2/0/15#q1",
-  "lessonKey": "web/2/0/15",
+  "id": "web/2/0/11#q1",
+  "lessonKey": "web/2/0/11",
   "phaseKey": "web/2",
   "kind": "concept",
   "prompt": "الـ property مش موجودة على الـ object، JS بيعمل إيه؟",
@@ -75075,8 +74895,8 @@
   "why": "البحث بيمشي لفوق في السلسلة."
  },
  {
-  "id": "web/2/0/15#q2",
-  "lessonKey": "web/2/0/15",
+  "id": "web/2/0/11#q2",
+  "lessonKey": "web/2/0/11",
   "phaseKey": "web/2",
   "kind": "concept",
   "prompt": "الـ Object.hasOwn(i, k) بتفحص؟",
@@ -75090,14 +74910,194 @@
   "why": "own property بس."
  },
  {
-  "id": "web/2/0/15#q3",
-  "lessonKey": "web/2/0/15",
+  "id": "web/2/0/11#q3",
+  "lessonKey": "web/2/0/11",
   "phaseKey": "web/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "1 false true (سطر زيادة)",
    "1 false true",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/2/0/12#q1",
+  "lessonKey": "web/2/0/12",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "الـ super.hi() بتنادي على؟",
+  "options": [
+   "method نفس الـ class",
+   "method الـ parent",
+   "constructor بس",
+   "الـ global"
+  ],
+  "correctIndex": 1,
+  "why": "super بيشاور على الـ parent."
+ },
+ {
+  "id": "web/2/0/12#q2",
+  "lessonKey": "web/2/0/12",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "الـ extends بتعمل إيه؟",
+  "options": [
+   "بتنسخ object",
+   "بتحذف class",
+   "class بتورّث من class تانية",
+   "بتحوّل class لـ function"
+  ],
+  "correctIndex": 2,
+  "why": "ده الوراثة."
+ },
+ {
+  "id": "web/2/0/12#q3",
+  "lessonKey": "web/2/0/12",
+  "phaseKey": "web/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "hi x! (سطر زيادة)",
+   "hi x!",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/2/0/13#q1",
+  "lessonKey": "web/2/0/13",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "في o.f() قيمة this هي؟",
+  "options": [
+   "global دايماً",
+   "الـ object o",
+   "undefined دايماً",
+   "الـ function نفسها"
+  ],
+  "correctIndex": 1,
+  "why": "this = الـ object قبل النقطة."
+ },
+ {
+  "id": "web/2/0/13#q2",
+  "lessonKey": "web/2/0/13",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "الـ call بتعمل إيه؟",
+  "options": [
+   "بتنسخ function",
+   "بتأجل التنفيذ",
+   "بتنادي function بـ this محدد",
+   "بتربط this دايماً"
+  ],
+  "correctIndex": 2,
+  "why": "call بتنفذ فوراً بـ this اللي تختاره."
+ },
+ {
+  "id": "web/2/0/13#q3",
+  "lessonKey": "web/2/0/13",
+  "phaseKey": "web/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "a b (سطر زيادة)",
+   "a b",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/2/0/14#q1",
+  "lessonKey": "web/2/0/14",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "u.q?.city لما u.q مش موجودة بترجّع؟",
+  "options": [
+   "null",
+   "undefined",
+   "TypeError",
+   "\"\""
+  ],
+  "correctIndex": 1,
+  "why": "الـ ?. بترجّع undefined."
+ },
+ {
+  "id": "web/2/0/14#q2",
+  "lessonKey": "web/2/0/14",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "الـ ?. بتتفعّل عند أنهي قيم؟",
+  "options": [
+   "أي falsy",
+   "0 و \"\"",
+   "null و undefined بس",
+   "NaN"
+  ],
+  "correctIndex": 2,
+  "why": "بتفحص nullish بس."
+ },
+ {
+  "id": "web/2/0/14#q3",
+  "lessonKey": "web/2/0/14",
+  "phaseKey": "web/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Cairo undefined undefined (سطر زيادة)",
+   "Cairo undefined undefined",
+   "خطأ في الـ console",
+   null
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/2/0/15#q1",
+  "lessonKey": "web/2/0/15",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "0 ?? 5 بترجّع؟",
+  "options": [
+   "5",
+   "0",
+   "null",
+   "undefined"
+  ],
+  "correctIndex": 1,
+  "why": "الصفر مش nullish."
+ },
+ {
+  "id": "web/2/0/15#q2",
+  "lessonKey": "web/2/0/15",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "الفرق بين ?? و ||؟",
+  "options": [
+   "مفيش فرق",
+   "?? أسرع بس",
+   "|| بتستبدل أي falsy و ?? بتستبدل nullish بس",
+   "|| للـ strings بس"
+  ],
+  "correctIndex": 2,
+  "why": "ده الفرق في الاستخدام."
+ },
+ {
+  "id": "web/2/0/15#q3",
+  "lessonKey": "web/2/0/15",
+  "phaseKey": "web/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "0 5 5 false (سطر زيادة)",
+   "0 5 5 false",
    "خطأ في الـ console",
    null
   ],
@@ -75244,30 +75244,30 @@
   "lessonKey": "web/2/0/19",
   "phaseKey": "web/2",
   "kind": "concept",
-  "prompt": "الـ then callback بتتنفذ إمتى؟",
+  "prompt": "أنهي أسبق: microtask ولا setTimeout(0)؟",
   "options": [
-   "فوراً قبل الكود",
-   "بعد ما الكود العادي يخلص (microtask)",
-   "بعد ثانية",
-   "على thread تاني"
+   "الـ setTimeout",
+   "الـ microtask",
+   "بيتنفذوا مع بعض",
+   "عشوائي"
   ],
   "correctIndex": 1,
-  "why": "المايكروتاسك بتنتظر الـ call stack."
+  "why": "المايكروتاسك بتخلص قبل الماكروتاسك."
  },
  {
   "id": "web/2/0/19#q2",
   "lessonKey": "web/2/0/19",
   "phaseKey": "web/2",
   "kind": "concept",
-  "prompt": "لو Promise اترفضت و مفيش catch؟",
+  "prompt": "الـ call stack بيتفضى قبل تنفيذ؟",
   "options": [
-   "بتتحول resolve",
-   "بتختفي",
-   "بيحصل unhandled rejection",
-   "بتتعاد"
+   "الكود العادي بس",
+   "الـ microtasks بس",
+   "أي callback من الـ queue",
+   "لا شيء"
   ],
   "correctIndex": 2,
-  "why": "الرفض من غير catch بيتبلّغ عنه."
+  "why": "الـ callbacks مابتشتغلش والـ stack مش فاضي."
  },
  {
   "id": "web/2/0/19#q3",
@@ -75276,10 +75276,10 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "sync",
-   "sync\nx\nv 2",
-   "sync\nx",
-   "sync\nx\nv 2 (سطر زيادة)"
+   "1",
+   "1\n4\n3\n2",
+   "1\n4",
+   "1\n4\n3\n2 (سطر زيادة)"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -75334,6 +75334,51 @@
   "lessonKey": "web/2/0/20",
   "phaseKey": "web/2",
   "kind": "concept",
+  "prompt": "الـ then callback بتتنفذ إمتى؟",
+  "options": [
+   "فوراً قبل الكود",
+   "بعد ما الكود العادي يخلص (microtask)",
+   "بعد ثانية",
+   "على thread تاني"
+  ],
+  "correctIndex": 1,
+  "why": "المايكروتاسك بتنتظر الـ call stack."
+ },
+ {
+  "id": "web/2/0/20#q2",
+  "lessonKey": "web/2/0/20",
+  "phaseKey": "web/2",
+  "kind": "concept",
+  "prompt": "لو Promise اترفضت و مفيش catch؟",
+  "options": [
+   "بتتحول resolve",
+   "بتختفي",
+   "بيحصل unhandled rejection",
+   "بتتعاد"
+  ],
+  "correctIndex": 2,
+  "why": "الرفض من غير catch بيتبلّغ عنه."
+ },
+ {
+  "id": "web/2/0/20#q3",
+  "lessonKey": "web/2/0/20",
+  "phaseKey": "web/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "sync",
+   "sync\nx\nv 2",
+   "sync\nx",
+   "sync\nx\nv 2 (سطر زيادة)"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "web/2/0/21#q1",
+  "lessonKey": "web/2/0/21",
+  "phaseKey": "web/2",
+  "kind": "concept",
   "prompt": "الـ async function بترجّع دايماً؟",
   "options": [
    "القيمة مباشرة",
@@ -75345,8 +75390,8 @@
   "why": "async بتلف الناتج في Promise."
  },
  {
-  "id": "web/2/0/20#q2",
-  "lessonKey": "web/2/0/20",
+  "id": "web/2/0/21#q2",
+  "lessonKey": "web/2/0/21",
   "phaseKey": "web/2",
   "kind": "concept",
   "prompt": "الـ Promise.all بترجّع نتايجها بأي ترتيب؟",
@@ -75360,8 +75405,8 @@
   "why": "الترتيب ثابت."
  },
  {
-  "id": "web/2/0/20#q3",
-  "lessonKey": "web/2/0/20",
+  "id": "web/2/0/21#q3",
+  "lessonKey": "web/2/0/21",
   "phaseKey": "web/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -75370,51 +75415,6 @@
    "a b",
    "خطأ في الـ console",
    null
-  ],
-  "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "web/2/0/21#q1",
-  "lessonKey": "web/2/0/21",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "أنهي أسبق: microtask ولا setTimeout(0)؟",
-  "options": [
-   "الـ setTimeout",
-   "الـ microtask",
-   "بيتنفذوا مع بعض",
-   "عشوائي"
-  ],
-  "correctIndex": 1,
-  "why": "المايكروتاسك بتخلص قبل الماكروتاسك."
- },
- {
-  "id": "web/2/0/21#q2",
-  "lessonKey": "web/2/0/21",
-  "phaseKey": "web/2",
-  "kind": "concept",
-  "prompt": "الـ call stack بيتفضى قبل تنفيذ؟",
-  "options": [
-   "الكود العادي بس",
-   "الـ microtasks بس",
-   "أي callback من الـ queue",
-   "لا شيء"
-  ],
-  "correctIndex": 2,
-  "why": "الـ callbacks مابتشتغلش والـ stack مش فاضي."
- },
- {
-  "id": "web/2/0/21#q3",
-  "lessonKey": "web/2/0/21",
-  "phaseKey": "web/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "1",
-   "1\n4\n3\n2",
-   "1\n4",
-   "1\n4\n3\n2 (سطر زيادة)"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

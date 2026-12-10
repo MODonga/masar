@@ -2863,6 +2863,18 @@
        "source": "mdn-js-reduce"
       },
       {
+       "name": "Working with Objects",
+       "source": "mdn-js-objects"
+      },
+      {
+       "name": "Prototype Chain",
+       "source": "mdn-js-proto"
+      },
+      {
+       "name": "Classes",
+       "source": "mdn-js-classes"
+      },
+      {
        "name": "The this Keyword",
        "source": "mdn-js-this"
       },
@@ -2873,18 +2885,6 @@
       {
        "name": "Nullish Coalescing",
        "source": "mdn-js-nullish"
-      },
-      {
-       "name": "Working with Objects",
-       "source": "mdn-js-objects"
-      },
-      {
-       "name": "Classes",
-       "source": "mdn-js-classes"
-      },
-      {
-       "name": "Prototype Chain",
-       "source": "mdn-js-proto"
       },
       {
        "name": "Map and Set",
@@ -2899,16 +2899,16 @@
        "source": "mdn-js-modules"
       },
       {
+       "name": "Event Loop and Execution Order",
+       "source": "mdn-js-eventloop"
+      },
+      {
        "name": "Promises",
        "source": "mdn-js-promises"
       },
       {
        "name": "async and await",
        "source": "mdn-js-asyncfn"
-      },
-      {
-       "name": "Event Loop and Execution Order",
-       "source": "mdn-js-eventloop"
       },
       {
        "name": "Error Handling with try...catch",
