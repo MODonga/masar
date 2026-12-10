@@ -67860,6 +67860,96 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "ui-design/10/0/0#q1",
+  "lessonKey": "ui-design/10/0/0",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "Dev Mode مساحة شغل لمين؟",
+  "options": [
+   "للمطوّرين: تفتيش و كود مولّد و تسليم",
+   "للمصممين بس",
+   "للمديرين",
+   "للعملاء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفه كمساحة شغل للمطوّرين."
+ },
+ {
+  "id": "ui-design/10/0/0#q2",
+  "lessonKey": "ui-design/10/0/0",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "اختصار الدخول لـ Dev Mode؟",
+  "options": [
+   "Shift D",
+   "Shift A",
+   "Ctrl K",
+   "Alt G"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول Shift D."
+ },
+ {
+  "id": "ui-design/10/0/0#q3",
+  "lessonKey": "ui-design/10/0/0",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "المطوّر يقدر يستعرض الـ variants من غير صلاحية تعديل؟",
+  "options": [
+   "أيوه",
+   "لأ",
+   "أيوه في FigJam بس",
+   "أيوه لو عنده library"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر استعراض الـ variants من غير تعديل الملف."
+ },
+ {
+  "id": "ui-design/10/0/2#q1",
+  "lessonKey": "ui-design/10/0/2",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "الـ library بتعيش فين؟",
+  "options": [
+   "في ملف واحد بس بتتستخدم في ملفات تانية",
+   "في كل ملف نسخة",
+   "في الـ FigJam بس",
+   "بره Figma"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها في ملف واحد و تتستخدم في ملفات و مجلدات."
+ },
+ {
+  "id": "ui-design/10/0/2#q2",
+  "lessonKey": "ui-design/10/0/2",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "لما الـ library تتغيّر، الملفات التانية تعمل إيه؟",
+  "options": [
+   "تاخد إشعار و تراجع و تقبل التحديث",
+   "تتحدّث غصب عنها",
+   "توقف عن الشغل",
+   "تتحوّل لملف جديد"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنهم بياخدوا إشعار و يقبلوا التحديث لما يبقوا جاهزين."
+ },
+ {
+  "id": "ui-design/10/0/2#q3",
+  "lessonKey": "ui-design/10/0/2",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "الـ library بتضم إيه؟",
+  "options": [
+   "components و styles و variables",
+   "components بس",
+   "styles بس",
+   "ملفات الـ PDF"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ التلاتة."
+ },
+ {
   "id": "ui-design/10/0/4#q1",
   "lessonKey": "ui-design/10/0/4",
   "phaseKey": "ui-design/10",
@@ -67903,6 +67993,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/10/0/5#q1",
+  "lessonKey": "ui-design/10/0/5",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "الـ variables بتفيد التسليم إزاي؟",
+  "options": [
+   "قيم قابلة لإعادة الاستخدام بدل أرقام مكتوبة باليد",
+   "بتزوّد حجم الملف",
+   "بتشيل الحاجة للـ components",
+   "بتمنع التعليقات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتخزّن قيم قابلة لإعادة الاستخدام للخصائص و الـ prototyping."
+ },
+ {
+  "id": "ui-design/10/0/5#q2",
+  "lessonKey": "ui-design/10/0/5",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "الـ modes بتعمل إيه؟",
+  "options": [
+   "تبديل التصميم بين سياقات زي light و dark",
+   "تصدير الأصول",
+   "عمل components",
+   "إضافة تعليقات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر تبديل السياقات بالـ modes."
+ },
+ {
+  "id": "ui-design/10/0/5#q3",
+  "lessonKey": "ui-design/10/0/5",
+  "phaseKey": "ui-design/10",
+  "kind": "concept",
+  "prompt": "نشر الـ variables على team libraries متاح في أنهي خطط؟",
+  "options": [
+   "Professional و Education و Organization و Government و Enterprise",
+   "كل الخطط",
+   "Free بس",
+   "Enterprise بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحدد الخطط دي."
  },
  {
   "id": "ui-design/10/0/6#q1",
@@ -68218,6 +68353,51 @@
   ],
   "correctIndex": 0,
   "why": "ده اللي بيقوله المقال."
+ },
+ {
+  "id": "ui-design/11/0/3#q1",
+  "lessonKey": "ui-design/11/0/3",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "المراجعة بالتعليقات بتحصل فين؟",
+  "options": [
+   "في نفس ملف التصميم",
+   "في الإيميل",
+   "في ملف PDF",
+   "في FigJam بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن كل حاجة بتحصل من ملف التصميم الأصلي."
+ },
+ {
+  "id": "ui-design/11/0/3#q2",
+  "lessonKey": "ui-design/11/0/3",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "التعليق بيظهر فين؟",
+  "options": [
+   "على الكانفس في نفس المكان اللي اتحط فيه",
+   "في قائمة منفصلة",
+   "في الـ Layers panel",
+   "في ملف تاني"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنهم بيظهروا في المناطق اللي اتضافوا فيها."
+ },
+ {
+  "id": "ui-design/11/0/3#q3",
+  "lessonKey": "ui-design/11/0/3",
+  "phaseKey": "ui-design/11",
+  "kind": "concept",
+  "prompt": "و انت في وضع التعليق تقدر تعدّل العناصر؟",
+  "options": [
+   "لأ، لازم تخرج من الوضع",
+   "أيوه",
+   "أيوه بس للنص",
+   "أيوه لو عندك Dev Mode"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك مش هتقدر تعمل تغييرات في وضع التعليق."
  },
  {
   "id": "ui-design/12/0/0#q1",

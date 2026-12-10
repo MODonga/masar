@@ -32654,6 +32654,105 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "ui-design/10/0/0",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Dev Mode",
+  "sourceSlug": "fig-devmode",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "Dev Mode إيه",
+    "body": "Dev Mode مساحة شغل للمطوّرين جوه Figma: تفتيش التصميم، خصائص و كود مولّد، تنزيل الأصول، مقارنة التغييرات، و إدارة التسليم.",
+    "quotes": [
+     "Figma's Dev Mode is a developer-focused workspace for inspecting designs, viewing properties and generated code, downloading assets, comparing changes, and managing design handoff."
+    ]
+   },
+   {
+    "heading": "الدخول و الخروج",
+    "body": "بتدخل Dev Mode من ملف Figma Design بتوجل في التولبار أو بالاختصار Shift D، و بنفس الاختصار بترجع لوضع التصميم.",
+    "quotes": [
+     "Click the Dev Mode toggle in the toolbar or use the keyboard shortcut Shift D."
+    ]
+   },
+   {
+    "heading": "بيستخدمه المطوّر في إيه",
+    "body": "الصفحة بتعدّ استخدامات: تفتيش متقدم و لغات codegen أكتر، و مقارنة نسخ الـ frame عشان يبني على آخر spec، و مراجعة التصميمات الجاهزة بحالات و تعليقات.",
+    "quotes": [
+     "Access advanced inspection capabilities and more codegen languages Make sure they’re building with the latest specs by easily comparing frame versions"
+    ]
+   },
+   {
+    "heading": "الـ variants من غير تعديل",
+    "body": "من غير ما يبقى له صلاحية تعديل، المطوّر يقدر يستعرض كل الـ variants في الـ component set.",
+    "quotes": [
+     "Explore all variants in a component set without editing the file"
+    ]
+   },
+   {
+    "heading": "مين عنده Dev Mode",
+    "body": "زي الـ libraries، Dev Mode مش في كل الخطط؛ الصفحة بتحدد الخطط اللي فيه.",
+    "quotes": [
+     "Professional, Education, Organization, Government, and Enterprise plans"
+    ]
+   }
+  ],
+  "exercise": "افتح ملف تصميم و ادخل Dev Mode، و اكتب تلات حاجات شوفتها فيه مش موجودة في وضع التصميم.",
+  "passCheck": [
+   "الخطط اللي فيها Dev Mode مذكورة",
+   "الاختصار و طريقة الدخول مذكورين"
+  ]
+ },
+ {
+  "key": "ui-design/10/0/2",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Shared Libraries",
+  "sourceSlug": "fig-libraries",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ library بتتشارك إزاي",
+    "body": "الـ library أصولها عايشة في ملف واحد بس بتتستخدم في ملفات و مجلدات تانية، و ده اللي يخليها مشتركة.",
+    "quotes": [
+     "These design assets live in a single file, but can be reused across different files or folders."
+    ]
+   },
+   {
+    "heading": "التحديث بيروح للملفات التانية",
+    "body": "لما الأصول تتغيّر، اللي شغالين في الملفات التانية بياخدوا إشعار إن فيه تحديث، و يراجعوا و يقبلوا لما يبقوا جاهزين.",
+    "quotes": [
+     "When someone changes assets in a library, people can quickly review the changes and automatically update their designs. Example Here’s an example of how a design team working on the fictional app Habitz might use libraries in Figma: In a file, Kai creates components for different parts of the app, like the nav bar, menu, header, and other UI elements. They publish finalized components as a library from within the file. Working in a different file in the same folder, Timothy views the library and adds a few components to the canvas. Some time later, Kai makes an update to one of the components in file where the library was published. In all other files that use the component, people working in the file get notified there's an update available to the component. People can review the component, and accept the update when they’re ready."
+    ]
+   },
+   {
+    "heading": "الـ library بتضم إيه",
+    "body": "الأصول اللي بتتشارك مش components بس: كمان styles و variables.",
+    "quotes": [
+     "In Figma, a library is a collection of design assets, like components, styles, and variables."
+    ]
+   },
+   {
+    "heading": "خطط الـ libraries",
+    "body": "المشاركة عن طريق libraries مرتبطة بخطط معينة، و الصفحة بتسميها.",
+    "quotes": [
+     "Professional, Education, Organization, Government, and Enterprise plans"
+    ]
+   }
+  ],
+  "exercise": "انشر library فيها component و style، و استخدمهم في ملف تاني، و اكتب إزاي تعرف إن فيه تحديث متاح.",
+  "passCheck": [
+   "فكرة الملف الواحد و الاستخدام في ملفات تانية مذكورة",
+   "طريقة استلام التحديث مذكورة"
+  ]
+ },
+ {
   "key": "ui-design/10/0/4",
   "trackSlug": "ui-design",
   "phaseOrder": 10,
@@ -32671,6 +32770,52 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/10/0/5",
+  "trackSlug": "ui-design",
+  "phaseOrder": 10,
+  "topic": "Variables for Handoff",
+  "sourceSlug": "fig-variables",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ variables في التسليم",
+    "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام بتتطبق على خصائص التصميم و على خطوات الـ prototyping، و ده اللي بيخلي التسليم دقيق: القيم اسمها و مكانها مش أرقام مكتوبة باليد.",
+    "quotes": [
+     "Variables in Figma Design store reusable values that can be applied to all kinds of design properties and prototyping actions."
+    ]
+   },
+   {
+    "heading": "design tokens و الـ modes",
+    "body": "مع الـ variables و الـ modes بتعمل design tokens و تبدّل التصميم بين سياقات زي light و dark، و المطوّر بياخد نفس الأسماء.",
+    "quotes": [
+     "Use variables and modes to implement design tokens for your design system, switch designs between different contexts"
+    ]
+   },
+   {
+    "heading": "فين تنشرها",
+    "body": "نشر الـ variables على team libraries متاح في خطط معينة، و الصفحة بتحددها.",
+    "quotes": [
+     "Publishing variables to team libraries is available on Professional, Education, Organization, Government, and Enterprise plans."
+    ]
+   },
+   {
+    "heading": "تلات استخدامات",
+    "body": "الصفحة بتقسّم استخدامات الـ variables: التصميم و الـ design systems، الـ prototyping المتقدم، و Figma APIs.",
+    "quotes": [
+     "There are three main ways to use variables in Figma:"
+    ]
+   }
+  ],
+  "exercise": "اعمل variable لمسافة، استخدمها في frame، و بعدين غيّر قيمتها و اكتب إيه اللي حصل لكل العناصر اللي عليها.",
+  "passCheck": [
+   "معنى الـ variables مذكور",
+   "شرط نشرها على team libraries مذكور"
+  ]
  },
  {
   "key": "ui-design/10/0/6",
@@ -32888,6 +33033,52 @@
   "passCheck": [
    "التلات أهداف مكتوبين زي ما في المقال",
    "هدفك الجديد بيتقاس بنتيجة مش بميزة"
+  ]
+ },
+ {
+  "key": "ui-design/11/0/3",
+  "trackSlug": "ui-design",
+  "phaseOrder": 11,
+  "topic": "Comments in Figma for Review",
+  "sourceSlug": "fig-comments",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "المراجعة بتحصل في الملف",
+    "body": "التعليقات بتخلي الفيدباك و التعديل و التكرار يحصلوا في نفس ملف التصميم، مش في إيميلات أو سكرين شوتس.",
+    "quotes": [
+     "Comments takes collaboration to the next level. You can use comments to respond to feedback, tweak your designs, and iterate faster—all from the original design file."
+    ]
+   },
+   {
+    "heading": "بتعلّق على إيه",
+    "body": "التعليقات بتتضاف على ملفات التصميم و FigJam و الـ prototypes، من المتصفح أو التطبيق.",
+    "quotes": [
+     "You can add comments to design and FigJam files or prototypes from a browser or the Figma mobile and desktop apps."
+    ]
+   },
+   {
+    "heading": "التعليق مربوط بمكانه",
+    "body": "التعليق بيظهر على الكانفس في نفس المنطقة اللي اتحط فيها، فالمعلّق و صاحب الشغل بيتكلموا عن نفس الجزء بالظبط.",
+    "quotes": [
+     "When you and your team add comments to a file, they're displayed on the canvas or board in the regions or locations they were added to."
+    ]
+   },
+   {
+    "heading": "و انت بتعلّق مش بتعدّل",
+    "body": "في وضع التعليق مش هتقدر تغيّر عناصر؛ لازم تخرج منه عشان تكمّل شغل، و ده اللي بيمنع تعديل بالغلط و انت بتراجع.",
+    "quotes": [
+     "When you're in comment mode, you won't be able to make any changes to objects in the canvas."
+    ]
+   }
+  ],
+  "exercise": "خد ملف و علّق على تلات عناصر، و بعدين اكتب إزاي المعلّق يعرف أنهي جزء بالظبط تقصده.",
+  "passCheck": [
+   "إن التعليقات على الكانفس مذكورة",
+   "منع التعديل في وضع التعليق مذكور"
   ]
  },
  {
