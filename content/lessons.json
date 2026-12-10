@@ -34076,6 +34076,166 @@
   ]
  },
  {
+  "key": "ui-design/5/0/7",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Variants in Figma",
+  "sourceSlug": "fig-variants",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "المشكلة اللي بيحلها",
+    "body": "و انت بتبني design system بتلاقي components متشابهة و الفرق بينهم بسيط: حالات و مقاسات و light و dark. الصفحة بتبدأ من الحالة دي.",
+    "quotes": [
+     "As you create components and build out your design system, you'll find the need for components that are similar to each other, with only slight differences."
+    ]
+   },
+   {
+    "heading": "الـ variant إيه",
+    "body": "الـ variants بتجمّع الـ components المتشابهة في container واحد، فمكتبتك تبقى أبسط و أسهل في البحث.",
+    "quotes": [
+     "Variants allow you to group and organize similar components into a single container."
+    ]
+   },
+   {
+    "heading": "properties و values",
+    "body": "لكل variant properties و values: الـ property هو الوجه المتغيّر (زي size أو state أو color)، و الـ value هو الخيار (default، hover، pressed، disabled).",
+    "quotes": [
+     "Variant properties and their values allow you to define the attributes of your variants."
+    ]
+   },
+   {
+    "heading": "نفس الـ properties لكل الـ variants",
+    "body": "كل الـ variants في نفس الـ set لازم تستخدم نفس الـ properties و الـ values، لكن كل variant لازم يكون تركيبة مختلفة. مش لازم تعمل component لكل تركيبة ممكنة.",
+    "quotes": [
+     "All variants within the component set should use the same properties and values, but each variant needs to be a unique combination of them. You don’t need to have a component for every possible combination of properties and values."
+    ]
+   },
+   {
+    "heading": "التسمية بالسلاش",
+    "body": "Figma بتنظّم الـ components بالاسم بالسلاش: كل / في الاسم بتعمل مستوى جديد في الهرم، و بنفس الطريقة تحوّل components قديمة لـ variants.",
+    "quotes": [
+     "Figma uses the slash naming system to organize components in the assets tab and instance menu. Each / in a component's name will create another level of hierarchy."
+    ]
+   },
+   {
+    "heading": "تحذير الأيقونات",
+    "body": "الصفحة بتحذّر إن الـ variants مش المكان المناسب لتجميع أيقونات مختلفة؛ لو نفس الأيقونة بمقاسات مختلفة، ساعتها ينفع.",
+    "quotes": [
+     "We don't recommend using variants to group different icons."
+    ]
+   }
+  ],
+  "exercise": "اعمل component لزرار فيه properties للحالة و المقاس، و اعمل منه أربع variants، و اكتب إزاي الاسم بالسلاش ظهر في قائمة الـ instances.",
+  "passCheck": [
+   "معنى variant properties و values مذكور",
+   "قاعدة التسمية بالسلاش مذكورة"
+  ]
+ },
+ {
+  "key": "ui-design/5/0/8",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Libraries in Figma",
+  "sourceSlug": "fig-libraries",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ library إيه",
+    "body": "الـ library مجموعة أصول تصميم: components و styles و variables، عايشة في ملف واحد بس بتتستخدم في ملفات و مجلدات تانية.",
+    "quotes": [
+     "In Figma, a library is a collection of design assets, like components, styles, and variables. These design assets live in a single file, but can be reused across different files or folders."
+    ]
+   },
+   {
+    "heading": "بتستخدمها في إيه",
+    "body": "أكتر استخدام ليها مشاركة عناصر مشتركة زي الأزرار و الأيقونات و الألوان، عشان الكل يبقى متسق و يبني على الموجود.",
+    "quotes": [
+     "People often use libraries for sharing common design elements, like buttons, icons, pieces of UI, colors, or values for certain properties."
+    ]
+   },
+   {
+    "heading": "التحديث بيوصل إزاي",
+    "body": "لما حد يغيّر حاجة في الـ library، الناس بتشوف التغيير و تقدر تحدّث تصميماتها، و التحديث بيتطبق على الـ instances اللي مستخدمة.",
+    "quotes": [
+     "When someone changes assets in a library, people can quickly review the changes and automatically update their designs.",
+     "People can review the component, and accept the update when they’re ready."
+    ]
+   },
+   {
+    "heading": "مين يقدر يستخدمها",
+    "body": "الـ libraries مش في كل الخطط: الصفحة بتحدد الخطط اللي فيها الخدمة.",
+    "quotes": [
+     "Professional, Education, Organization, Government, and Enterprise plans"
+    ]
+   }
+  ],
+  "exercise": "اعمل ملف فيه component واحد، انشره library، و استخدمه في ملف تاني، و بعدين عدّل الأصل و اكتب إزاي ظهر التحديث في الملف التاني.",
+  "passCheck": [
+   "معنى الـ library مذكور",
+   "الخطط اللي فيها libraries مذكورة"
+  ]
+ },
+ {
+  "key": "ui-design/5/0/9",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Variables in Figma",
+  "sourceSlug": "fig-variables",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ variables إيه",
+    "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام و بتتطبق على خصائص التصميم و على خطوات الـ prototyping، و بتوفر وقت في بناء الأنظمة و الـ flows المعقّدة.",
+    "quotes": [
+     "Variables in Figma Design store reusable values that can be applied to all kinds of design properties and prototyping actions."
+    ]
+   },
+   {
+    "heading": "أمثلة من الصفحة",
+    "body": "الصفحة بتضرب أمثلة: design tokens، و تبديل مقاس الـ frame فالمسافات تتحدّث لوحدها، و معاينة نص بلغات مختلفة، و سلة بتجمع الإجمالي.",
+    "quotes": [
+     "Create design tokens for better efficiency when managing design systems Switch a frame between different device sizes and have spacing immediately update"
+    ]
+   },
+   {
+    "heading": "تلات استخدامات",
+    "body": "الصفحة بتقسّم الاستخدام لتلاتة: التصميم و الـ design systems، و الـ prototyping المتقدم، و Figma APIs.",
+    "quotes": [
+     "There are three main ways to use variables in Figma:"
+    ]
+   },
+   {
+    "heading": "modes و الثيمات",
+    "body": "مع الـ variables و الـ modes تعمل design tokens و تبدّل التصميم بين سياقات مختلفة زي light و dark، و الـ modes هي اللي بتحمل الفرق.",
+    "quotes": [
+     "Use variables and modes to implement design tokens for your design system, switch designs between different contexts"
+    ]
+   },
+   {
+    "heading": "نشر الـ variables",
+    "body": "نشر الـ variables على team libraries متاح في خطط معينة بس، زي الـ libraries نفسها.",
+    "quotes": [
+     "Publishing variables to team libraries is available on Professional, Education, Organization, Government, and Enterprise plans."
+    ]
+   }
+  ],
+  "exercise": "اعمل variable للون، و mode تاني بتبدّل نفس اللون، و اكتب إيه اللي حصل للعناصر لما غيّرت الـ mode.",
+  "passCheck": [
+   "معنى الـ variables مذكور",
+   "الفرق بين الـ variables و الـ modes مذكور"
+  ]
+ },
+ {
   "key": "ui-design/6/0/0",
   "trackSlug": "ui-design",
   "phaseOrder": 6,
@@ -34190,6 +34350,98 @@
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "ui-design/6/0/6",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "Prototype Triggers in Figma",
+  "sourceSlug": "fig-interactions",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "كل prototype بيبدأ بتفاعل واحد",
+    "body": "أي prototype بيبدأ بتفاعل واحد، و كل تفاعل فيه trigger و action. الصفحة بتحط القاعدة دي في أول سطر.",
+    "quotes": [
+     "All prototypes start with a single interaction. Each interaction has a trigger and an action."
+    ]
+   },
+   {
+    "heading": "الـ trigger إيه",
+    "body": "الـ trigger بيحدد نوع التفاعل على الـ hotspot اللي هيخلي الـ prototype يتقدّم: دوس، سحب، كليك، و غيرهم.",
+    "quotes": [
+     "The trigger determines what type of interaction with the hotspot will cause the prototype to advance. This could be a mouse or touch interaction like tap, drag, click, and more."
+    ]
+   },
+   {
+    "heading": "On click و On tap",
+    "body": "أشهر trigger هو الضغط: على الديسكتوب كليك، على الموبايل tap، و بيتحط على عناصر كتير في الشاشة.",
+    "quotes": [
+     "Triggers the action when the user Clicks (desktop) or Taps (mobile) on a hotspot in your prototype."
+    ]
+   },
+   {
+    "heading": "الـ hotspot مش الشاشة كلها",
+    "body": "الـ trigger مربوط بالـ hotspot اللي انت محدده، فالتفاعل بيحصل في المكان ده تحديدًا مش في أي حتة في الشاشة.",
+    "quotes": [
+     "You can add click or tap triggers to lots of different elements in a screen."
+    ]
+   }
+  ],
+  "exercise": "اعمل شاشتين، و اربط بينهم trigger من نوع On tap على زرار واحد، و اكتب إيه اللي بيحصل لما تدوس بره الزرار.",
+  "passCheck": [
+   "تعريف الـ trigger مذكور",
+   "الفرق بين On click و On tap مذكور"
+  ]
+ },
+ {
+  "key": "ui-design/6/0/7",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "Smart Animate in Figma",
+  "sourceSlug": "fig-smart-animate",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-09",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "Smart animate بتعمل إيه",
+    "body": "الـ Smart animate بتدوّر على الطبقات المتطابقة، و تشوف الفرق بينها، و تحرّكها بين الـ frames في الـ prototype.",
+    "quotes": [
+     "Smart animate looks for matching layers, recognizes differences, and animates layers between frames in a prototype."
+    ]
+   },
+   {
+    "heading": "فين تلاقيها",
+    "body": "بتختارها من لستة الـ transitions و انت بتبني الـ prototype، و ممكن تدمجها مع transitions تانية.",
+    "quotes": [
+     "You can select Smart animate from the list of transitions, when building a prototype."
+    ]
+   },
+   {
+    "heading": "بتعمل إيه في الشغل",
+    "body": "بها بتعمل أنيميشن متقدم بسرعة، و الصفحة بتعدّ حالات بتتكرر: loading، parallax، إيماءات اللمس، و sliders و toggles.",
+    "quotes": [
+     "Smart animate allows you to quickly create advanced animations. Use Smart animate to replicate: Loading sequences Parallax scrolling Touch gestures, for example Drag, Swipe, Long-Press"
+    ]
+   },
+   {
+    "heading": "شرطها: طبقات متطابقة",
+    "body": "الشرط اللي بتشتغل عليه هو تطابق الطبقات بين الـ frames؛ لو الطبقة مختلفة أو اسمها اتغيّر، مش هتلاقيها تطابقها.",
+    "quotes": [
+     "Smart animate looks for matching layers, recognizes differences"
+    ]
+   }
+  ],
+  "exercise": "اعمل شاشتين فيهم نفس الطبقات بمقاسات مختلفة، و اعمل transition بـ Smart animate، و اكتب إيه اللي اتحرك و إيه اللي محصلوش حركة.",
+  "passCheck": [
+   "شرط تطابق الطبقات مذكور",
+   "مكان اختيار Smart animate مذكور"
+  ]
  },
  {
   "key": "ui-design/6/0/8",

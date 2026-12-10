@@ -69750,6 +69750,141 @@
   "why": "الصفحة بتذكر team library للمشاركة بين الملفات و المجلدات."
  },
  {
+  "id": "ui-design/5/0/7#q1",
+  "lessonKey": "ui-design/5/0/7",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ variants بتعمل إيه؟",
+  "options": [
+   "بتجمّع components متشابهة في container واحد",
+   "بتصدّر التصميم",
+   "بتعمل library جديدة",
+   "بتحوّل التصميم لكود"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتجمّع و تنظّم الـ components المتشابهة."
+ },
+ {
+  "id": "ui-design/5/0/7#q2",
+  "lessonKey": "ui-design/5/0/7",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ property و الـ value معناهم إيه؟",
+  "options": [
+   "الـ property وجه متغيّر و الـ value خيار من خياراته",
+   "الاتنين نفس الحاجة",
+   "الـ property اسم الملف",
+   "الـ value هو الـ frame"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتفرّق بينهم بمثال size و state و color."
+ },
+ {
+  "id": "ui-design/5/0/7#q3",
+  "lessonKey": "ui-design/5/0/7",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "لازم يكون فيه component لكل تركيبة ممكنة؟",
+  "options": [
+   "لأ، مش لازم",
+   "أيوه لازم",
+   "أيوه بس في الخطط المدفوعة",
+   "لأ، بس للأيقونات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنك مش محتاج component لكل تركيبة."
+ },
+ {
+  "id": "ui-design/5/0/8#q1",
+  "lessonKey": "ui-design/5/0/8",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ library بتضم إيه؟",
+  "options": [
+   "components و styles و variables",
+   "الكود بس",
+   "التعليقات بس",
+   "ملفات الـ PDF"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ الأصول دي."
+ },
+ {
+  "id": "ui-design/5/0/8#q2",
+  "lessonKey": "ui-design/5/0/8",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "التحديث في الـ library بيحصل إزاي؟",
+  "options": [
+   "الناس بتراجع التغيير و تقبل التحديث",
+   "بيتطبق غصب عن الكل",
+   "بيتشال خالص",
+   "بيتحوّل لملف جديد"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن الناس بتراجع و تقبل التحديث."
+ },
+ {
+  "id": "ui-design/5/0/8#q3",
+  "lessonKey": "ui-design/5/0/8",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ libraries متاحة في أنهي خطط؟",
+  "options": [
+   "Professional و Education و Organization و Government و Enterprise",
+   "Free بس",
+   "كل الخطط",
+   "Enterprise بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتحدد الخطط دي."
+ },
+ {
+  "id": "ui-design/5/0/9#q1",
+  "lessonKey": "ui-design/5/0/9",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ variables بتخزّن إيه؟",
+  "options": [
+   "قيم قابلة لإعادة الاستخدام للخصائص و الـ prototyping",
+   "ملفات التصميم",
+   "التعليقات",
+   "الـ plugins"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتخزّن قيم قابلة لإعادة الاستخدام."
+ },
+ {
+  "id": "ui-design/5/0/9#q2",
+  "lessonKey": "ui-design/5/0/9",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "تلات استخدامات للـ variables إيه؟",
+  "options": [
+   "التصميم و design systems، prototyping متقدم، Figma APIs",
+   "التصدير، الطباعة، النشر",
+   "التعليقات، الـ variants، الـ plugins",
+   "الـ frames، الـ slices، الـ grids"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقسّمهم كده."
+ },
+ {
+  "id": "ui-design/5/0/9#q3",
+  "lessonKey": "ui-design/5/0/9",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ modes بتساعد في إيه؟",
+  "options": [
+   "تبديل التصميم بين سياقات زي light و dark",
+   "تصدير الملف",
+   "عمل components",
+   "حذف الطبقات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر تبديل السياقات و الثيمات بالـ modes."
+ },
+ {
   "id": "ui-design/6/0/0#q1",
   "lessonKey": "ui-design/6/0/0",
   "phaseKey": "ui-design/6",
@@ -69973,6 +70108,96 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "ui-design/6/0/6#q1",
+  "lessonKey": "ui-design/6/0/6",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "كل تفاعل في الـ prototype فيه إيه؟",
+  "options": [
+   "trigger و action",
+   "component و instance",
+   "style و variable",
+   "frame و slice"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن كل تفاعل فيه trigger و action."
+ },
+ {
+  "id": "ui-design/6/0/6#q2",
+  "lessonKey": "ui-design/6/0/6",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "الـ trigger بيحدد إيه؟",
+  "options": [
+   "نوع التفاعل على الـ hotspot اللي بيخلي الـ prototype يتقدّم",
+   "لون الـ hotspot",
+   "مقاس الشاشة",
+   "سرعة الإنترنت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بيحدد نوع التفاعل اللي بيقدّم الـ prototype."
+ },
+ {
+  "id": "ui-design/6/0/6#q3",
+  "lessonKey": "ui-design/6/0/6",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "الفرق بين On click و On tap؟",
+  "options": [
+   "كليك للديسكتوب و tap للموبايل",
+   "الاتنين للموبايل",
+   "الاتنين للديسكتوب",
+   "مفيش فرق خالص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول Clicks على الديسكتوب و Taps على الموبايل."
+ },
+ {
+  "id": "ui-design/6/0/7#q1",
+  "lessonKey": "ui-design/6/0/7",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "Smart animate بتشتغل على أساس إيه؟",
+  "options": [
+   "تطابق الطبقات بين الـ frames",
+   "أسماء الشاشات",
+   "الألوان بس",
+   "ترتيب الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتدوّر على الطبقات المتطابقة."
+ },
+ {
+  "id": "ui-design/6/0/7#q2",
+  "lessonKey": "ui-design/6/0/7",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "فين تختار Smart animate؟",
+  "options": [
+   "من لستة الـ transitions و انت بتبني الـ prototype",
+   "من قائمة الملف",
+   "من الإعدادات",
+   "من الـ Layers panel"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول من لستة الـ transitions."
+ },
+ {
+  "id": "ui-design/6/0/7#q3",
+  "lessonKey": "ui-design/6/0/7",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "أي مثال من اللي الصفحة بتقول إنها بتعمله؟",
+  "options": [
+   "Loading sequences و parallax و إيماءات اللمس",
+   "تصدير SVG",
+   "عمل libraries",
+   "كتابة تعليقات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتعدّ الأمثلة دي."
  },
  {
   "id": "ui-design/6/0/8#q1",
