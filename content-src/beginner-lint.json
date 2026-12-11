@@ -98,18 +98,6 @@
  {
   "rule": "term-before-taught",
   "track": "backend",
-  "key": "backend/4/0/0",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/1",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
   "key": "backend/4/0/4",
   "detail": "async/await"
  },
@@ -147,12 +135,6 @@
   "rule": "term-before-taught",
   "track": "backend",
   "key": "backend/4/0/10",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/13",
   "detail": "async/await"
  },
  {

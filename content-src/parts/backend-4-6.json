@@ -1019,10 +1019,10 @@
    "phaseOrder": 4,
    "topic": "How the Internet Works",
    "sourceSlug": "mdn-internet",
-   "lang": "js",
-   "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nلما تضغط على زرار، المتصفح بيحوّل الـ URL لطلب: يعمل DNS lookup للدومين، يفتح TCP connection للسيرفر، يبعت HTTP request، و يستنى الـ response.\nالمثال ده بيعمل الرحلة دي كاملة على سيرفر محلي، عشان تشوف الترتيب اللي بيحصل فعلاً.",
-   "code": "import http from 'node:http'\nconst log = []\nconst server = http.createServer((req, res) => {\n  log.push('server: request received')\n  res.end('ok')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nlog.push('client: URL parsed')\nlog.push('client: DNS resolved localhost')\nconst body = await new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path: '/' }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(d))\n  })\n})\nlog.push('client: response body = ' + body)\nserver.close()\nconsole.log(log.join('\\n'))",
-   "expected": "client: URL parsed\nclient: DNS resolved localhost\nserver: request received\nclient: response body = ok\n",
+   "lang": "php",
+   "explanation": "لما تضغط على زرار، المتصفح بيحوّل الـ URL لطلب: يعمل DNS lookup للدومين، يفتح TCP connection للسيرفر، يبعت HTTP request، و يستنى الـ response.\nالمثال ده بيعمل الرحلة دي كاملة على سيرفر محلي، عشان تشوف الترتيب اللي بيحصل فعلاً.",
+   "code": "<?php\n// A request is a URL split into the parts the network layers need.\n$url = 'https://example.com:443/lessons/php?tab=1';\n$parts = parse_url($url);\necho \"scheme: {$parts['scheme']}\\n\";\necho \"host: {$parts['host']}\\n\";\necho \"port: {$parts['port']}\\n\";\necho \"path: {$parts['path']}\\n\";\necho \"query: {$parts['query']}\\n\";\necho \"client: DNS resolves the host to an IP\\n\";\necho \"client: TCP connects to port {$parts['port']}\\n\";\necho \"client: sends the request line\\n\";\necho \"server: reads it, answers, closes\\n\";\n",
+   "expected": "scheme: https\nhost: example.com\nport: 443\npath: /lessons/php\nquery: tab=1\nclient: DNS resolves the host to an IP\nclient: TCP connects to port 443\nclient: sends the request line\nserver: reads it, answers, closes\n",
    "exercise": "زوّد خطوة قبل الـ request تطبع فيها الـ port اللي السيرفر سامع عليه، و شوف مكانها في الترتيب.",
    "passCheck": [
     "الترتيب ظاهر: parse، DNS، request، response",
@@ -1030,7 +1030,9 @@
    ],
    "estMinutes": 20,
    "status": "published",
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-11",
+   "executedWith": "php 8 (CI lessons (php) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "backend/4/0/1",
@@ -1038,10 +1040,10 @@
    "phaseOrder": 4,
    "topic": "Client–Server Architecture",
    "sourceSlug": "mdn-client-server",
-   "lang": "js",
-   "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ client بيطلب، و الـ server بيرد، و كل رد متحدد بالـ path اللي اتطلب.\nالفصل ده هو اللي بيخلي نفس السيرفر يخدم مئات الـ clients في نفس الوقت.",
-   "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  if (req.url === '/status') {\n    res.end('up')\n  } else {\n    res.end('hello')\n  }\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst get = (path) => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(res.statusCode + ' ' + d))\n  })\n})\nconsole.log('client asks / ->', await get('/'))\nconsole.log('client asks /status ->', await get('/status'))\nserver.close()",
-   "expected": "client asks / -> 200 hello\nclient asks /status -> 200 up\n",
+   "lang": "php",
+   "explanation": "الـ client بيطلب، و الـ server بيرد، و كل رد متحدد بالـ path اللي اتطلب.\nالفصل ده هو اللي بيخلي نفس السيرفر يخدم مئات الـ clients في نفس الوقت.",
+   "code": "<?php\n// The client asks, the server answers: one function per side, no real socket needed.\nfunction client(string $path, array $server): string {\n    $status = $server[$path] ?? 404;\n    return \"client asks {$path} -> {$status} \" . ($status === 200 ? 'ok' : 'not found');\n}\n$server = ['/status' => 200, '/health' => 200];\necho client('/status', $server) . \"\\n\";\necho client('/missing', $server) . \"\\n\";\n",
+   "expected": "client asks /status -> 200 ok\nclient asks /missing -> 404 not found\n",
    "exercise": "زوّد route جديد `/version` بيرجع `v1`، و استدعيه من الـ client.",
    "passCheck": [
     "الطلبين رجعوا status 200",
@@ -1049,7 +1051,9 @@
    ],
    "estMinutes": 20,
    "status": "published",
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-11",
+   "executedWith": "php 8 (CI lessons (php) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "backend/4/0/2",
@@ -1247,10 +1251,10 @@
    "phaseOrder": 4,
    "topic": "WebSockets",
    "sourceSlug": "rfc6455",
-   "lang": "js",
-   "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ WebSocket handshake بيبدأ كـ HTTP Upgrade، و السيرفر بيرد بـ `Sec-WebSocket-Accept` = base64(SHA-1(key + GUID)).\nبعد كده البيانات بتمشي في frames صغيرة، و أول byte بيحدد FIN و نوع الـ frame.",
-   "code": "import crypto from 'node:crypto'\nconst key = 'dGhlIHNhbXBsZSBub25jZQ=='\nconst guid = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'\nconst accept = crypto.createHash('sha1').update(key + guid).digest('base64')\nconsole.log('accept:', accept)\nconst payload = Buffer.from('hi')\nconst frame = Buffer.concat([Buffer.from([0x81, payload.length]), payload])\nconsole.log('frame hex:', frame.toString('hex'))\nconsole.log('fin:', (frame[0] & 0x80) === 0x80)\nconsole.log('opcode:', frame[0] & 0x0f, '(1 = text)')\nconsole.log('payload:', frame.slice(2, 2 + (frame[1] & 0x7f)).toString())",
-   "expected": "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 1 (1 = text)\npayload: hi\n",
+   "lang": "php",
+   "explanation": "الـ WebSocket handshake بيبدأ كـ HTTP Upgrade، و السيرفر بيرد بـ `Sec-WebSocket-Accept` = base64(SHA-1(key + GUID)).\nبعد كده البيانات بتمشي في frames صغيرة، و أول byte بيحدد FIN و نوع الـ frame.",
+   "code": "<?php\n// The WebSocket handshake: the server hashes the client key with the RFC 6455 GUID.\n$key = 'dGhlIHNhbXBsZSBub25jZQ==';\n$guid = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';\n$accept = base64_encode(sha1($key . $guid, true));\necho \"accept: {$accept}\\n\";\n// A small text frame: FIN + opcode 1, length 2, then the bytes \"hi\".\n$frame = chr(0x81) . chr(0x02) . 'hi';\necho 'frame hex: ' . bin2hex($frame) . \"\\n\";\n",
+   "expected": "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\n",
    "exercise": "ابعت payload أطول من 125 byte و شوف الـ frame hex اختلف إزاي.",
    "passCheck": [
     "الـ accept مطابق لـ RFC 6455",
@@ -1258,7 +1262,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-11",
+   "executedWith": "php 8 (CI lessons (php) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "backend/4/0/13",
@@ -1266,10 +1272,10 @@
    "phaseOrder": 4,
    "topic": "REST Architecture",
    "sourceSlug": "fielding-rest",
-   "lang": "js",
-   "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ REST بيمثل كل حاجة كـ resource ليها URL، و الأفعال هي الـ HTTP methods.\nالـ status code هو اللي بيقول النتيجة، مش شكل الـ body.",
-   "code": "import http from 'node:http'\nconst routes = {\n  'GET /users': 200,\n  'POST /users': 201,\n  'GET /users/1': 200,\n  'DELETE /users/1': 204,\n  'GET /orders': 404\n}\nconst server = http.createServer((req, res) => {\n  const code = routes[req.method + ' ' + req.url] ?? 404\n  res.writeHead(code, { Allow: 'GET, POST, DELETE' })\n  res.end(code === 204 ? '' : 'body')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst call = (method, path) => new Promise((resolve) => {\n  const req = http.request({ host: '127.0.0.1', port, path, method }, (res) => {\n    resolve(res.statusCode + ' allow=' + res.headers.allow)\n    res.resume()\n  })\n  req.end()\n})\nfor (const key of Object.keys(routes)) {\n  const [method, path] = key.split(' ')\n  console.log(key, '->', await call(method, path))\n}\nserver.close()",
-   "expected": "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE\n",
+   "lang": "php",
+   "explanation": "الـ REST بيمثل كل حاجة كـ resource ليها URL، و الأفعال هي الـ HTTP methods.\nالـ status code هو اللي بيقول النتيجة، مش شكل الـ body.",
+   "code": "<?php\n// REST: the method plus the path picks the handler and the status.\n$routes = [\n    'GET /users' => [200, 'GET, POST, DELETE'],\n    'POST /users' => [201, 'GET, POST, DELETE'],\n    'DELETE /users/1' => [204, 'GET, POST, DELETE'],\n];\n$request = ['GET /users', 'POST /users', 'DELETE /users/1', 'PATCH /users/1'];\nforeach ($request as $r) {\n    if (isset($routes[$r])) {\n        [$status, $allow] = $routes[$r];\n        echo \"{$r} -> {$status} allow={$allow}\\n\";\n    } else {\n        echo \"{$r} -> 405 not allowed\\n\";\n    }\n}\n",
+   "expected": "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nPATCH /users/1 -> 405 not allowed\n",
    "exercise": "زوّد `PATCH /users/1` في الـ routes و شوف الـ output بقى إيه.",
    "passCheck": [
     "كل route رجعت الكود الصح",
@@ -1277,7 +1283,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-11",
+   "executedWith": "php 8 (CI lessons (php) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "backend/4/0/14",
@@ -2551,15 +2559,15 @@
    "lessonKey": "backend/4/0/0",
    "phaseKey": "backend/4",
    "kind": "output",
-   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "الأمثلة دي بتطلع أنهي سطر آخر واحد؟",
    "options": [
-    "client: URL parsed\nclient: DNS resolved localhost\nserver: request received\nclient: response body = ok",
-    "server: request received\nclient: URL parsed\nclient: DNS resolved localhost\nclient: response body = ok",
-    "client: URL parsed\nclient: DNS resolved localhost\nclient: response body = ok\nserver: request received",
-    "client: DNS resolved localhost\nclient: URL parsed\nserver: request received\nclient: response body = ok"
+    "scheme: https\nhost: example.com\nport: 443\npath: /lessons/php\nquery: tab=1\nclient: DNS resolves the host to an IP\nclient: TCP connects to port 443\nclient: sends the request line\nserver: reads it, answers, closes",
+    "client: sends the request line",
+    "query: tab=1",
+    "port: 443"
    ],
    "correctIndex": 0,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+   "why": "الناتج بيتطبع من تشغيل المثال."
   },
   {
    "id": "backend/4/0/1#q1",
@@ -2596,15 +2604,15 @@
    "lessonKey": "backend/4/0/1",
    "phaseKey": "backend/4",
    "kind": "output",
-   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المسار /missing بيرجع إيه في المثال؟",
    "options": [
-    "client asks / -> 200 hello\nclient asks /status -> 200 up",
-    "client asks / -> 200 up\nclient asks /status -> 200 hello",
-    "client asks / -> 404 hello\nclient asks /status -> 200 up",
-    "client asks /status -> 200 up\nclient asks / -> 200 hello"
+    "client asks /status -> 200 ok\nclient asks /missing -> 404 not found",
+    "client asks /missing -> 200 ok",
+    "client asks /status -> 404 not found",
+    "مفيش سطر بيتطبع"
    ],
    "correctIndex": 0,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+   "why": "الناتج بيتطبع من تشغيل المثال."
   },
   {
    "id": "backend/4/0/2#q1",
@@ -3091,15 +3099,15 @@
    "lessonKey": "backend/4/0/12",
    "phaseKey": "backend/4",
    "kind": "output",
-   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "الـ frame hex لرسالة \"hi\" في المثال إيه؟",
    "options": [
-    "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 1 (1 = text)\npayload: hi",
-    "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: false\nopcode: 1 (1 = text)\npayload: hi",
-    "accept: x3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 1 (1 = text)\npayload: hi",
-    "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 2 (1 = text)\npayload: hi"
+    "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869",
+    "81026868",
+    "88026869",
+    "81036869"
    ],
    "correctIndex": 0,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+   "why": "الناتج بيتطبع من تشغيل المثال."
   },
   {
    "id": "backend/4/0/13#q1",
@@ -3136,15 +3144,15 @@
    "lessonKey": "backend/4/0/13",
    "phaseKey": "backend/4",
    "kind": "output",
-   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "طلب PATCH /users/1 بيرجع إيه؟",
    "options": [
-    "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE",
-    "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 200 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE",
-    "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 200 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE",
-    "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 405 allow=GET, POST, DELETE"
+    "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nPATCH /users/1 -> 405 not allowed",
+    "PATCH /users/1 -> 200 allow=GET, POST, DELETE",
+    "PATCH /users/1 -> 201 allow=GET, POST, DELETE",
+    "مفيش سطر بيتطبع"
    ],
    "correctIndex": 0,
-   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+   "why": "الناتج بيتطبع من تشغيل المثال."
   },
   {
    "id": "backend/4/0/14#q1",

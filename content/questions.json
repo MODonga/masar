@@ -9214,15 +9214,15 @@
   "lessonKey": "backend/4/0/0",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الأمثلة دي بتطلع أنهي سطر آخر واحد؟",
   "options": [
-   "client: URL parsed\nclient: DNS resolved localhost\nserver: request received\nclient: response body = ok",
-   "server: request received\nclient: URL parsed\nclient: DNS resolved localhost\nclient: response body = ok",
-   "client: URL parsed\nclient: DNS resolved localhost\nclient: response body = ok\nserver: request received",
-   "client: DNS resolved localhost\nclient: URL parsed\nserver: request received\nclient: response body = ok"
+   "scheme: https\nhost: example.com\nport: 443\npath: /lessons/php\nquery: tab=1\nclient: DNS resolves the host to an IP\nclient: TCP connects to port 443\nclient: sends the request line\nserver: reads it, answers, closes",
+   "client: sends the request line",
+   "query: tab=1",
+   "port: 443"
   ],
   "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  "why": "الناتج بيتطبع من تشغيل المثال."
  },
  {
   "id": "backend/4/0/1#q1",
@@ -9259,15 +9259,15 @@
   "lessonKey": "backend/4/0/1",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المسار /missing بيرجع إيه في المثال؟",
   "options": [
-   "client asks / -> 200 hello\nclient asks /status -> 200 up",
-   "client asks / -> 200 up\nclient asks /status -> 200 hello",
-   "client asks / -> 404 hello\nclient asks /status -> 200 up",
-   "client asks /status -> 200 up\nclient asks / -> 200 hello"
+   "client asks /status -> 200 ok\nclient asks /missing -> 404 not found",
+   "client asks /missing -> 200 ok",
+   "client asks /status -> 404 not found",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  "why": "الناتج بيتطبع من تشغيل المثال."
  },
  {
   "id": "backend/4/0/10#q1",
@@ -9394,15 +9394,15 @@
   "lessonKey": "backend/4/0/12",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الـ frame hex لرسالة \"hi\" في المثال إيه؟",
   "options": [
-   "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 1 (1 = text)\npayload: hi",
-   "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: false\nopcode: 1 (1 = text)\npayload: hi",
-   "accept: x3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 1 (1 = text)\npayload: hi",
-   "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869\nfin: true\nopcode: 2 (1 = text)\npayload: hi"
+   "accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\nframe hex: 81026869",
+   "81026868",
+   "88026869",
+   "81036869"
   ],
   "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  "why": "الناتج بيتطبع من تشغيل المثال."
  },
  {
   "id": "backend/4/0/13#q1",
@@ -9439,15 +9439,15 @@
   "lessonKey": "backend/4/0/13",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "طلب PATCH /users/1 بيرجع إيه؟",
   "options": [
-   "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE",
-   "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 200 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE",
-   "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 200 allow=GET, POST, DELETE\nGET /orders -> 404 allow=GET, POST, DELETE",
-   "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nGET /users/1 -> 200 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nGET /orders -> 405 allow=GET, POST, DELETE"
+   "GET /users -> 200 allow=GET, POST, DELETE\nPOST /users -> 201 allow=GET, POST, DELETE\nDELETE /users/1 -> 204 allow=GET, POST, DELETE\nPATCH /users/1 -> 405 not allowed",
+   "PATCH /users/1 -> 200 allow=GET, POST, DELETE",
+   "PATCH /users/1 -> 201 allow=GET, POST, DELETE",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  "why": "الناتج بيتطبع من تشغيل المثال."
  },
  {
   "id": "backend/4/0/14#q1",
