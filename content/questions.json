@@ -7879,6 +7879,51 @@
   "lessonKey": "backend/3/0/10",
   "phaseKey": "backend/3",
   "kind": "concept",
+  "prompt": "الـ subquery في `WHERE` بترجّع قيم ليه؟",
+  "options": [
+   "قيمة واحدة أو قائمة أو جدول حسب الاستخدام",
+   "نص واحد بس",
+   "ملف",
+   "index"
+  ],
+  "correctIndex": 0,
+  "why": "بتستخدم مع IN أو EXISTS أو مقارنة مفردة."
+ },
+ {
+  "id": "backend/3/0/10#q2",
+  "lessonKey": "backend/3/0/10",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "`EXISTS` بتوقف البحث إمتى؟",
+  "options": [
+   "أول ما تلاقي صف مطابق",
+   "بعد ما تخلص الجدول كله",
+   "قبل ما تبدأ",
+   "عند أول null"
+  ],
+  "correctIndex": 0,
+  "why": "EXISTS كفاية إنها تلاقي صف واحد."
+ },
+ {
+  "id": "backend/3/0/10#q3",
+  "lessonKey": "backend/3/0/10",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "avg_total\n---------\n150.00\n\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\n\ncustomer\n--------\nMona",
+   "avg_total\n---------\n150.00\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\ncustomer\n--------",
+   "---------\navg_total\n150.00\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\ncustomer\n--------\nMona",
+   "avg_total\n---------\n151.1\n\nid | customer | total\n---+----------+-------\n2  | Mona     | 251.1\n\ncustomer\n--------\nMona"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/3/0/11#q1",
+  "lessonKey": "backend/3/0/11",
+  "phaseKey": "backend/3",
+  "kind": "concept",
   "prompt": "الـ CTE (`WITH`) بتخلي الاستعلام إيه؟",
   "options": [
    "مقروء لأنك بتسمّي كل خطوة",
@@ -7890,8 +7935,8 @@
   "why": "التسمية بتنظّم الاستعلامات الكبيرة."
  },
  {
-  "id": "backend/3/0/10#q2",
-  "lessonKey": "backend/3/0/10",
+  "id": "backend/3/0/11#q2",
+  "lessonKey": "backend/3/0/11",
   "phaseKey": "backend/3",
   "kind": "concept",
   "prompt": "`WITH RECURSIVE` بتستخدم في إيه؟",
@@ -7905,8 +7950,8 @@
   "why": "بترجع لنفسها لحد ما الشرط يخلص."
  },
  {
-  "id": "backend/3/0/10#q3",
-  "lessonKey": "backend/3/0/10",
+  "id": "backend/3/0/11#q3",
+  "lessonKey": "backend/3/0/11",
   "phaseKey": "backend/3",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -7915,51 +7960,6 @@
    "region | total\n-------+-------\ncairo  | 350.00\nn\n-\n1\n2\n3\n4",
    "-------+-------\nregion | total\ncairo  | 350.00\nn\n-\n1\n2\n3\n4\n5",
    "region | total\n-------+-------\ncairo  | 351.1\n\nn\n-\n2\n3\n4\n5\n6"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/3/0/11#q1",
-  "lessonKey": "backend/3/0/11",
-  "phaseKey": "backend/3",
-  "kind": "concept",
-  "prompt": "`COUNT(*)` بتعدّ إيه؟",
-  "options": [
-   "كل الصفوف",
-   "الأعمدة",
-   "الصفوف اللي فيها null بس",
-   "الجداول"
-  ],
-  "correctIndex": 0,
-  "why": "COUNT(*) بتعد الصفوف كلها."
- },
- {
-  "id": "backend/3/0/11#q2",
-  "lessonKey": "backend/3/0/11",
-  "phaseKey": "backend/3",
-  "kind": "concept",
-  "prompt": "`GROUP BY` بتعمل إيه؟",
-  "options": [
-   "بتجمع الصفوف في مجموعات و التجميع بيتحسب لكل مجموعة",
-   "بترتب النتائج",
-   "بتحذف المكرر",
-   "بتعمل نسخة من الجدول"
-  ],
-  "correctIndex": 0,
-  "why": "التجميع بيحصل لكل مجموعة على حدة."
- },
- {
-  "id": "backend/3/0/11#q3",
-  "lessonKey": "backend/3/0/11",
-  "phaseKey": "backend/3",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\n\ncustomer | orders | total\n---------+--------+-------\nMona     | 2      | 370.00",
-   "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\ncustomer | orders | total\n---------+--------+-------",
-   "-------+-----------+-----------+-----------+-----------+----------\norders | customers | sum_total | avg_total | min_total | max_total\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\ncustomer | orders | total\n---------+--------+-------\nMona     | 2      | 370.00",
-   "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n5      | 4         | 491.1    | 123.51    | 41.1     | 251.1\n\ncustomer | orders | total\n---------+--------+-------\nMona     | 3      | 371.1"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -8505,8 +8505,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/3/0/23#q1",
-  "lessonKey": "backend/3/0/23",
+  "id": "backend/3/0/24#q1",
+  "lessonKey": "backend/3/0/24",
   "phaseKey": "backend/3",
   "kind": "concept",
   "prompt": "الـ deadlock بيحصل إمتى؟",
@@ -8520,8 +8520,8 @@
   "why": "الانتظار المتبادل هو أساس المشكلة."
  },
  {
-  "id": "backend/3/0/23#q2",
-  "lessonKey": "backend/3/0/23",
+  "id": "backend/3/0/24#q2",
+  "lessonKey": "backend/3/0/24",
   "phaseKey": "backend/3",
   "kind": "concept",
   "prompt": "PostgreSQL بيكتشف الـ deadlock إزاي؟",
@@ -8535,8 +8535,8 @@
   "why": "الدورة في graph الانتظار هي الإشارة."
  },
  {
-  "id": "backend/3/0/23#q3",
-  "lessonKey": "backend/3/0/23",
+  "id": "backend/3/0/24#q3",
+  "lessonKey": "backend/3/0/24",
   "phaseKey": "backend/3",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -8545,51 +8545,6 @@
    "tx1 locks rowA\ntx2 locks rowB\ntx1 waits for rowB\ntx2 waits for rowA\ntx2 released\ntx1 locks rowB",
    "tx1 locks rowA\ntx2 locks rowB\ntx1 already holds rowB\ndeadlock detected: tx2 -> tx1 -> tx2\ntx2 released\ntx1 locks rowB",
    "tx1 locks rowA\ntx2 locks rowB\ntx1 waits for rowB\ndeadlock detected: tx1 -> tx2 -> tx1\ntx2 released\ntx1 locks rowB"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/3/0/24#q1",
-  "lessonKey": "backend/3/0/24",
-  "phaseKey": "backend/3",
-  "kind": "concept",
-  "prompt": "الـ lock بيمنع إيه؟",
-  "options": [
-   "تعديل متزامن لنفس الصف من اتنين",
-   "القراءة للأبد",
-   "النسخ الاحتياطي",
-   "إنشاء الفهارس"
-  ],
-  "correctIndex": 0,
-  "why": "القفل بيمنع التعارض بين المعاملات."
- },
- {
-  "id": "backend/3/0/24#q2",
-  "lessonKey": "backend/3/0/24",
-  "phaseKey": "backend/3",
-  "kind": "concept",
-  "prompt": "deadlock بيحصل إمتى؟",
-  "options": [
-   "لما معاملتين كل واحدة مستنية قفل التانية",
-   "لما الاستعلام بطيء",
-   "لما الجدول كبير",
-   "لما مفيش index"
-  ],
-  "correctIndex": 0,
-  "why": "القاعدة بتلغي واحدة منهم عشان تكسر الحلقة."
- },
- {
-  "id": "backend/3/0/24#q3",
-  "lessonKey": "backend/3/0/24",
-  "phaseKey": "backend/3",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "id | state\n---+-------\n1  | queued\n\nlocktype      | mode            | granted\n--------------+-----------------+--------\nrelation      | AccessShareLock | t\nrelation      | RowShareLock    | t\nrelation      | RowShareLock    | t\ntransactionid | ExclusiveLock   | t\nvirtualxid    | ExclusiveLock   | t\n\nstill_two\n---------\n2",
-   "id | state\n---+-------\n1  | queued\nlocktype      | mode            | granted\n--------------+-----------------+--------\nrelation      | AccessShareLock | t\nrelation      | RowShareLock    | t\nrelation      | RowShareLock    | t\ntransactionid | ExclusiveLock   | t\nvirtualxid    | ExclusiveLock   | t\nstill_two\n---------",
-   "---+-------\nid | state\n1  | queued\nlocktype      | mode            | granted\n--------------+-----------------+--------\nrelation      | AccessShareLock | t\nrelation      | RowShareLock    | t\nrelation      | RowShareLock    | t\ntransactionid | ExclusiveLock   | t\nvirtualxid    | ExclusiveLock   | t\nstill_two\n---------\n2",
-   "id | state\n---+-------\n2  | queued\n\nlocktype      | mode            | granted\n--------------+-----------------+--------\nrelation      | AccessShareLock | t\nrelation      | RowShareLock    | t\nrelation      | RowShareLock    | t\ntransactionid | ExclusiveLock   | t\nvirtualxid    | ExclusiveLock   | t\n\nstill_two\n---------\n3"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9004,51 +8959,6 @@
   "lessonKey": "backend/3/0/5",
   "phaseKey": "backend/3",
   "kind": "concept",
-  "prompt": "الـ 1NF بتشترط إيه؟",
-  "options": [
-   "كل خلية قيمة واحدة و مفيش مجموعات متكررة جوه العمود",
-   "كل جدول فيه عمود JSON",
-   "كل صف فيه عمود زيادة",
-   "مفيش primary key"
-  ],
-  "correctIndex": 0,
-  "why": "القيمة الواحدة في كل خلية هي أول شرط."
- },
- {
-  "id": "backend/3/0/5#q2",
-  "lessonKey": "backend/3/0/5",
-  "phaseKey": "backend/3",
-  "kind": "concept",
-  "prompt": "الـ 3NF بتمنع إيه؟",
-  "options": [
-   "الاعتماد الانتقالي بين عمود غير مفتاحي و عمود تاني",
-   "الـ foreign keys",
-   "الـ primary keys",
-   "الـ indexes"
-  ],
-  "correctIndex": 0,
-  "why": "الاعتماد الانتقالي هو اللي بيكرر البيانات."
- },
- {
-  "id": "backend/3/0/5#q3",
-  "lessonKey": "backend/3/0/5",
-  "phaseKey": "backend/3",
-  "kind": "output",
-  "prompt": "لو شغّلت الـ SQL بتاع الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230",
-   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nMona     | Pen     | 20\nAli      | Bag     | 230",
-   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 100\nAli      | Bag     | 230",
-   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما الـ SQL اتشغل."
- },
- {
-  "id": "backend/3/0/6#q1",
-  "lessonKey": "backend/3/0/6",
-  "phaseKey": "backend/3",
-  "kind": "concept",
   "prompt": "الـ foreign key بيعمل إيه؟",
   "options": [
    "بيربط صف بصف في جدول تاني و يمنع قيمة مش موجودة",
@@ -9060,8 +8970,8 @@
   "why": "الربط و منع القيم اليتيمة هما وظيفته."
  },
  {
-  "id": "backend/3/0/6#q2",
-  "lessonKey": "backend/3/0/6",
+  "id": "backend/3/0/5#q2",
+  "lessonKey": "backend/3/0/5",
   "phaseKey": "backend/3",
   "kind": "concept",
   "prompt": "الـ check constraint بيمنع إيه؟",
@@ -9075,8 +8985,8 @@
   "why": "الـ check بيحكم على قيمة العمود نفسها."
  },
  {
-  "id": "backend/3/0/6#q3",
-  "lessonKey": "backend/3/0/6",
+  "id": "backend/3/0/5#q3",
+  "lessonKey": "backend/3/0/5",
   "phaseKey": "backend/3",
   "kind": "output",
   "prompt": "لو شغّلت الـ SQL بتاع الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -9085,6 +8995,51 @@
    "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 3      | 405",
    "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 2      | 285",
    "name | orders | spent\n-----+--------+------\nMona | 2      | 405\nAli  | 1      | 230"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما الـ SQL اتشغل."
+ },
+ {
+  "id": "backend/3/0/6#q1",
+  "lessonKey": "backend/3/0/6",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ 1NF بتشترط إيه؟",
+  "options": [
+   "كل خلية قيمة واحدة و مفيش مجموعات متكررة جوه العمود",
+   "كل جدول فيه عمود JSON",
+   "كل صف فيه عمود زيادة",
+   "مفيش primary key"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة الواحدة في كل خلية هي أول شرط."
+ },
+ {
+  "id": "backend/3/0/6#q2",
+  "lessonKey": "backend/3/0/6",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "الـ 3NF بتمنع إيه؟",
+  "options": [
+   "الاعتماد الانتقالي بين عمود غير مفتاحي و عمود تاني",
+   "الـ foreign keys",
+   "الـ primary keys",
+   "الـ indexes"
+  ],
+  "correctIndex": 0,
+  "why": "الاعتماد الانتقالي هو اللي بيكرر البيانات."
+ },
+ {
+  "id": "backend/3/0/6#q3",
+  "lessonKey": "backend/3/0/6",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "لو شغّلت الـ SQL بتاع الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230",
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nMona     | Pen     | 20\nAli      | Bag     | 230",
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 100\nAli      | Bag     | 230",
+   "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما الـ SQL اتشغل."
@@ -9184,30 +9139,30 @@
   "lessonKey": "backend/3/0/9",
   "phaseKey": "backend/3",
   "kind": "concept",
-  "prompt": "الـ subquery في `WHERE` بترجّع قيم ليه؟",
+  "prompt": "`COUNT(*)` بتعدّ إيه؟",
   "options": [
-   "قيمة واحدة أو قائمة أو جدول حسب الاستخدام",
-   "نص واحد بس",
-   "ملف",
-   "index"
+   "كل الصفوف",
+   "الأعمدة",
+   "الصفوف اللي فيها null بس",
+   "الجداول"
   ],
   "correctIndex": 0,
-  "why": "بتستخدم مع IN أو EXISTS أو مقارنة مفردة."
+  "why": "COUNT(*) بتعد الصفوف كلها."
  },
  {
   "id": "backend/3/0/9#q2",
   "lessonKey": "backend/3/0/9",
   "phaseKey": "backend/3",
   "kind": "concept",
-  "prompt": "`EXISTS` بتوقف البحث إمتى؟",
+  "prompt": "`GROUP BY` بتعمل إيه؟",
   "options": [
-   "أول ما تلاقي صف مطابق",
-   "بعد ما تخلص الجدول كله",
-   "قبل ما تبدأ",
-   "عند أول null"
+   "بتجمع الصفوف في مجموعات و التجميع بيتحسب لكل مجموعة",
+   "بترتب النتائج",
+   "بتحذف المكرر",
+   "بتعمل نسخة من الجدول"
   ],
   "correctIndex": 0,
-  "why": "EXISTS كفاية إنها تلاقي صف واحد."
+  "why": "التجميع بيحصل لكل مجموعة على حدة."
  },
  {
   "id": "backend/3/0/9#q3",
@@ -9216,10 +9171,10 @@
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "avg_total\n---------\n150.00\n\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\n\ncustomer\n--------\nMona",
-   "avg_total\n---------\n150.00\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\ncustomer\n--------",
-   "---------\navg_total\n150.00\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\ncustomer\n--------\nMona",
-   "avg_total\n---------\n151.1\n\nid | customer | total\n---+----------+-------\n2  | Mona     | 251.1\n\ncustomer\n--------\nMona"
+   "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\n\ncustomer | orders | total\n---------+--------+-------\nMona     | 2      | 370.00",
+   "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\ncustomer | orders | total\n---------+--------+-------",
+   "-------+-----------+-----------+-----------+-----------+----------\norders | customers | sum_total | avg_total | min_total | max_total\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\ncustomer | orders | total\n---------+--------+-------\nMona     | 2      | 370.00",
+   "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n5      | 4         | 491.1    | 123.51    | 41.1     | 251.1\n\ncustomer | orders | total\n---------+--------+-------\nMona     | 3      | 371.1"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

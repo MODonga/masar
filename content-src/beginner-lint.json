@@ -51,18 +51,18 @@
   "rule": "long-sentence",
   "track": "backend",
   "key": "backend/3/0/5",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/3/0/6",
   "detail": "25 words"
  },
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/3/0/23",
+  "key": "backend/3/0/6",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/3/0/24",
   "detail": "24 words"
  },
  {

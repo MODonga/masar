@@ -294,12 +294,12 @@
       "source": "pg-fk"
      },
      {
-      "name": "Normalization 1NF, 2NF, 3NF",
-      "source": "ms-normalization"
-     },
-     {
       "name": "ERD & Schema Design",
       "source": "pg-ddl"
+     },
+     {
+      "name": "Normalization 1NF, 2NF, 3NF",
+      "source": "ms-normalization"
      },
      {
       "name": "SELECT, INSERT, UPDATE, DELETE",
@@ -310,16 +310,16 @@
       "source": "pg-table-expr"
      },
      {
+      "name": "Aggregate Functions",
+      "source": "pg-aggregate"
+     },
+     {
       "name": "Subqueries",
       "source": "pg-table-expr"
      },
      {
       "name": "CTEs",
       "source": "pg-cte"
-     },
-     {
-      "name": "Aggregate Functions",
-      "source": "pg-aggregate"
      },
      {
       "name": "Window Functions",
@@ -366,11 +366,11 @@
       "source": "pg-isolation"
      },
      {
-      "name": "Deadlocks",
+      "name": "Locks",
       "source": "pg-locking"
      },
      {
-      "name": "Locks",
+      "name": "Deadlocks",
       "source": "pg-locking"
      },
      {

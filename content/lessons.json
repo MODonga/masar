@@ -3332,6 +3332,25 @@
   "key": "backend/3/0/10",
   "trackSlug": "backend",
   "phaseOrder": 3,
+  "topic": "Subqueries",
+  "sourceSlug": "pg-table-expr",
+  "lang": "sql",
+  "explanation": "الـ subquery استعلام جوه استعلام، و بيتحسب قبل أو مع الاستعلام الخارجي حسب مكانه.\nلو رجّع قيمة واحدة بيتقارن بيها مباشرة، و لو رجّع عمود كامل بيتقارن بـ `in` أو `exists`.",
+  "code": "create table orders (id integer primary key, customer text not null, total numeric(10,2) not null);\ninsert into orders values (1, 'Mona', 250.00), (2, 'Ali', 80.00), (3, 'Mona', 120.00);\nselect round(avg(total), 2) as avg_total from orders;\nselect id, customer, total\nfrom orders\nwhere total > (select avg(total) from orders)\norder by total desc;\nselect customer\nfrom orders\ngroup by customer\nhaving sum(total) > (select 100);",
+  "expected": "avg_total\n---------\n150.00\n\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\n\ncustomer\n--------\nMona",
+  "exercise": "استخدم `exists` عشان تجيب الـ customers اللي عندهم طلب أكبر من 200، و قارن النتيجة بـ `in`.",
+  "passCheck": [
+   "الـ `exists` بيرجّع نفس النتيجة الصح",
+   "مفيش صفوف مكررة"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/3/0/11",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
   "topic": "CTEs",
   "sourceSlug": "pg-cte",
   "lang": "sql",
@@ -3344,25 +3363,6 @@
    "الترتيب و العدد صح"
   ],
   "estMinutes": 40,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/3/0/11",
-  "trackSlug": "backend",
-  "phaseOrder": 3,
-  "topic": "Aggregate Functions",
-  "sourceSlug": "pg-aggregate",
-  "lang": "sql",
-  "explanation": "الـ aggregate بتاخد صفوف كتير و ترجّع قيمة واحدة: `count`، `sum`، `avg`، `min`، `max`.\nمع `group by` بتحسب لكل مجموعة لوحدها، و `having` بيفلتر المجموعات بعد الحساب مش الصفوف.",
-  "code": "create table orders (id integer primary key, customer text not null, total numeric(10,2) not null);\ninsert into orders values (1, 'Mona', 250.00), (2, 'Ali', 80.00), (3, 'Mona', 120.00), (4, 'Sara', 40.00);\nselect count(*) as orders,\n       count(distinct customer) as customers,\n       sum(total) as sum_total,\n       round(avg(total), 2) as avg_total,\n       min(total) as min_total,\n       max(total) as max_total\nfrom orders;\nselect customer, count(*) as orders, sum(total) as total\nfrom orders\ngroup by customer\nhaving count(*) > 1\norder by total desc;",
-  "expected": "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\n\ncustomer | orders | total\n---------+--------+-------\nMona     | 2      | 370.00",
-  "exercise": "احسب متوسط قيمة الطلب لكل customer، و اطبع الـ customers اللي متوسطهم أعلى من متوسط كل الطلبات.",
-  "passCheck": [
-   "`group by` مع `having` شغالين",
-   "المتوسطات مطابقة للحساب اليدوي"
-  ],
-  "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
@@ -3595,7 +3595,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/3/0/23",
+  "key": "backend/3/0/24",
   "trackSlug": "backend",
   "phaseOrder": 3,
   "topic": "Deadlocks",
@@ -3612,25 +3612,6 @@
   "estMinutes": 40,
   "status": "published",
   "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/3/0/24",
-  "trackSlug": "backend",
-  "phaseOrder": 3,
-  "topic": "Locks",
-  "sourceSlug": "pg-locking",
-  "lang": "sql",
-  "explanation": "الـ lock بيمنع تعديل نفس الصف من اتنين في نفس الوقت، و `select ... for update` بيقفل الصف لحد نهاية الـ transaction.\nبعد القفل تقدر تقرا و تعدل بأمان، و أي جلسة تانية تستنى أو ترفض حسب `nowait` و `skip locked`.",
-  "code": "create table jobs (id int primary key, state text not null);\ninsert into jobs values (1, 'queued'), (2, 'queued');\nbegin;\nselect id, state from jobs where id = 1 for update;\nselect locktype, mode, granted\nfrom pg_locks\nwhere pid = pg_backend_pid()\norder by locktype, mode;\ncommit;\nselect count(*) as still_two from jobs;",
-  "expected": "id | state\n---+-------\n1  | queued\n\nlocktype      | mode            | granted\n--------------+-----------------+--------\nrelation      | AccessShareLock | t\nrelation      | RowShareLock    | t\nrelation      | RowShareLock    | t\ntransactionid | ExclusiveLock   | t\nvirtualxid    | ExclusiveLock   | t\n\nstill_two\n---------\n2",
-  "exercise": "اكتب استعلام بيقفل صف واحد بـ `for update skip locked` و يشرح إزاي ده بيخلي عاملين ياخدوا صفوف مختلفة.",
-  "passCheck": [
-   "القفل ظاهر في `pg_locks` جوه الـ transaction",
-   "الكود بيوضح إن القفل بيخلص بالـ commit"
-  ],
-  "estMinutes": 40,
-  "status": "published",
-  "checkedAt": "2026-12-06"
  },
  {
   "key": "backend/3/0/25",
@@ -3811,25 +3792,6 @@
   "key": "backend/3/0/5",
   "trackSlug": "backend",
   "phaseOrder": 3,
-  "topic": "Normalization 1NF, 2NF, 3NF",
-  "sourceSlug": "ms-normalization",
-  "lang": "sql",
-  "code": "create table raw_orders (\n  order_id int,\n  customer text,\n  city text,\n  product text,\n  price int\n);\ninsert into raw_orders values\n  (1, 'Mona', 'Cairo', 'Pen', 20),\n  (1, 'Mona', 'Cairo', 'Book', 80),\n  (2, 'Ali', 'Giza', 'Bag', 230);\nselect * from raw_orders;\ncreate table customers (\n  id int primary key,\n  name text not null,\n  city text not null\n);\ncreate table products (\n  id int primary key,\n  name text not null,\n  price int not null\n);\ncreate table orders (\n  id int primary key,\n  customer_id int not null references customers(id)\n);\ncreate table order_items (\n  order_id int not null references orders(id),\n  product_id int not null references products(id),\n  qty int not null,\n  primary key (order_id, product_id)\n);\ninsert into customers values (1, 'Mona', 'Cairo'), (2, 'Ali', 'Giza');\ninsert into products values (1, 'Pen', 20), (2, 'Book', 80), (3, 'Bag', 230);\ninsert into orders values (1, 1), (2, 2);\ninsert into order_items values (1, 1, 1), (1, 2, 1), (2, 3, 1);\nselect c.name as customer, p.name as product, p.price\nfrom orders o\njoin customers c on c.id = o.customer_id\njoin order_items i on i.order_id = o.id\njoin products p on p.id = i.product_id\norder by o.id, p.id;",
-  "expected": "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230",
-  "explanation": "الـ Normalization بتفصل البيانات المتكررة في جداول و تربطها بـ keys، عشان تعديل واحد ما يتكررش في كذا صف.\nالمثال بيبدأ بجدول واحد فيه تكرار، بعدها يفصله لـ customers و products و orders و order_items، و الاستعلام بيرجع نفس المعلومات من غير تكرار.",
-  "exercise": "ضيف order تالت فيه منتجين، و شوف الاستعلام بيرجع كام صف.",
-  "passCheck": [
-   "الجدول الأول فيه تكرار للعميل و المدينة",
-   "النسخة المطبّعة بترجع نفس المعلومات من غير تكرار"
-  ],
-  "estMinutes": 45,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/3/0/6",
-  "trackSlug": "backend",
-  "phaseOrder": 3,
   "topic": "ERD & Schema Design",
   "sourceSlug": "pg-ddl",
   "lang": "sql",
@@ -3842,6 +3804,25 @@
    "الاستعلام رجع عدد الطلبات و المجموع لكل عميل"
   ],
   "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/3/0/6",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "Normalization 1NF, 2NF, 3NF",
+  "sourceSlug": "ms-normalization",
+  "lang": "sql",
+  "code": "create table raw_orders (\n  order_id int,\n  customer text,\n  city text,\n  product text,\n  price int\n);\ninsert into raw_orders values\n  (1, 'Mona', 'Cairo', 'Pen', 20),\n  (1, 'Mona', 'Cairo', 'Book', 80),\n  (2, 'Ali', 'Giza', 'Bag', 230);\nselect * from raw_orders;\ncreate table customers (\n  id int primary key,\n  name text not null,\n  city text not null\n);\ncreate table products (\n  id int primary key,\n  name text not null,\n  price int not null\n);\ncreate table orders (\n  id int primary key,\n  customer_id int not null references customers(id)\n);\ncreate table order_items (\n  order_id int not null references orders(id),\n  product_id int not null references products(id),\n  qty int not null,\n  primary key (order_id, product_id)\n);\ninsert into customers values (1, 'Mona', 'Cairo'), (2, 'Ali', 'Giza');\ninsert into products values (1, 'Pen', 20), (2, 'Book', 80), (3, 'Bag', 230);\ninsert into orders values (1, 1), (2, 2);\ninsert into order_items values (1, 1, 1), (1, 2, 1), (2, 3, 1);\nselect c.name as customer, p.name as product, p.price\nfrom orders o\njoin customers c on c.id = o.customer_id\njoin order_items i on i.order_id = o.id\njoin products p on p.id = i.product_id\norder by o.id, p.id;",
+  "expected": "order_id | customer | city  | product | price\n---------+----------+-------+---------+------\n1        | Mona     | Cairo | Pen     | 20\n1        | Mona     | Cairo | Book    | 80\n2        | Ali      | Giza  | Bag     | 230\n\ncustomer | product | price\n---------+---------+------\nMona     | Pen     | 20\nMona     | Book    | 80\nAli      | Bag     | 230",
+  "explanation": "الـ Normalization بتفصل البيانات المتكررة في جداول و تربطها بـ keys، عشان تعديل واحد ما يتكررش في كذا صف.\nالمثال بيبدأ بجدول واحد فيه تكرار، بعدها يفصله لـ customers و products و orders و order_items، و الاستعلام بيرجع نفس المعلومات من غير تكرار.",
+  "exercise": "ضيف order تالت فيه منتجين، و شوف الاستعلام بيرجع كام صف.",
+  "passCheck": [
+   "الجدول الأول فيه تكرار للعميل و المدينة",
+   "النسخة المطبّعة بترجع نفس المعلومات من غير تكرار"
+  ],
+  "estMinutes": 45,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
@@ -3887,18 +3868,18 @@
   "key": "backend/3/0/9",
   "trackSlug": "backend",
   "phaseOrder": 3,
-  "topic": "Subqueries",
-  "sourceSlug": "pg-table-expr",
+  "topic": "Aggregate Functions",
+  "sourceSlug": "pg-aggregate",
   "lang": "sql",
-  "explanation": "الـ subquery استعلام جوه استعلام، و بيتحسب قبل أو مع الاستعلام الخارجي حسب مكانه.\nلو رجّع قيمة واحدة بيتقارن بيها مباشرة، و لو رجّع عمود كامل بيتقارن بـ `in` أو `exists`.",
-  "code": "create table orders (id integer primary key, customer text not null, total numeric(10,2) not null);\ninsert into orders values (1, 'Mona', 250.00), (2, 'Ali', 80.00), (3, 'Mona', 120.00);\nselect round(avg(total), 2) as avg_total from orders;\nselect id, customer, total\nfrom orders\nwhere total > (select avg(total) from orders)\norder by total desc;\nselect customer\nfrom orders\ngroup by customer\nhaving sum(total) > (select 100);",
-  "expected": "avg_total\n---------\n150.00\n\nid | customer | total\n---+----------+-------\n1  | Mona     | 250.00\n\ncustomer\n--------\nMona",
-  "exercise": "استخدم `exists` عشان تجيب الـ customers اللي عندهم طلب أكبر من 200، و قارن النتيجة بـ `in`.",
+  "explanation": "الـ aggregate بتاخد صفوف كتير و ترجّع قيمة واحدة: `count`، `sum`، `avg`، `min`، `max`.\nمع `group by` بتحسب لكل مجموعة لوحدها، و `having` بيفلتر المجموعات بعد الحساب مش الصفوف.",
+  "code": "create table orders (id integer primary key, customer text not null, total numeric(10,2) not null);\ninsert into orders values (1, 'Mona', 250.00), (2, 'Ali', 80.00), (3, 'Mona', 120.00), (4, 'Sara', 40.00);\nselect count(*) as orders,\n       count(distinct customer) as customers,\n       sum(total) as sum_total,\n       round(avg(total), 2) as avg_total,\n       min(total) as min_total,\n       max(total) as max_total\nfrom orders;\nselect customer, count(*) as orders, sum(total) as total\nfrom orders\ngroup by customer\nhaving count(*) > 1\norder by total desc;",
+  "expected": "orders | customers | sum_total | avg_total | min_total | max_total\n-------+-----------+-----------+-----------+-----------+----------\n4      | 3         | 490.00    | 122.50    | 40.00     | 250.00\n\ncustomer | orders | total\n---------+--------+-------\nMona     | 2      | 370.00",
+  "exercise": "احسب متوسط قيمة الطلب لكل customer، و اطبع الـ customers اللي متوسطهم أعلى من متوسط كل الطلبات.",
   "passCheck": [
-   "الـ `exists` بيرجّع نفس النتيجة الصح",
-   "مفيش صفوف مكررة"
+   "`group by` مع `having` شغالين",
+   "المتوسطات مطابقة للحساب اليدوي"
   ],
-  "estMinutes": 40,
+  "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
