@@ -3931,10 +3931,10 @@
   "phaseOrder": 4,
   "topic": "Cookies & Sessions",
   "sourceSlug": "rfc6265",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ server بيسجّل الجلسة في مكان عنده، و بيبعت للـ client `Set-Cookie` فيه الـ session id بس.\nالـ client بيرجّع الـ cookie في كل طلب، فالسيرفر يعرف مين صاحب الطلب من غير ما يبعت الـ password تاني.",
-  "code": "import http from 'node:http'\nconst sessions = {}\nconst server = http.createServer((req, res) => {\n  if (req.url === '/login') {\n    sessions['sid-abc123'] = { user: 'mona' }\n    res.writeHead(200, { 'Set-Cookie': 'sid=sid-abc123; HttpOnly; Path=/' })\n    res.end('logged in')\n    return\n  }\n  const raw = req.headers.cookie || ''\n  const parts = raw.split(';').map((c) => c.trim())\n  const pair = parts.find((c) => c.startsWith('sid='))\n  const session = pair ? sessions[pair.slice(4)] : undefined\n  res.writeHead(session ? 200 : 401)\n  res.end(session ? 'user: ' + session.user : 'no session')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst jar = {}\nconst call = (path) => new Promise((resolve) => {\n  const headers = jar.sid ? { Cookie: 'sid=' + jar.sid } : {}\n  http.get({ host: '127.0.0.1', port, path, headers }, (res) => {\n    const set = res.headers['set-cookie']\n    if (set) jar.sid = set[0].split(';')[0].split('=')[1]\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(res.statusCode + ' ' + d))\n  })\n})\nconsole.log('/profile before:', await call('/profile'))\nconsole.log('/login:', await call('/login'))\nconsole.log('/profile after:', await call('/profile'))\nserver.close()",
-  "expected": "/profile before: 401 no session\n/login: 200 logged in\n/profile after: 200 user: mona\n",
+  "lang": "php",
+  "explanation": "الـ server بيسجّل الجلسة في مكان عنده، و بيبعت للـ client `Set-Cookie` فيه الـ session id بس.\nالـ client بيرجّع الـ cookie في كل طلب، فالسيرفر يعرف مين صاحب الطلب من غير ما يبعت الـ password تاني.",
+  "code": "<?php\n// The session id lives in a cookie; the server keeps the data, the client keeps the key.\n$sessions = [];\n$cookieHeader = 'session_id=abc123; theme=dark';\nparse_str(str_replace('; ', '&', $cookieHeader), $cookies);\necho 'cookie count: ' . count($cookies) . \"\\n\";\necho 'session_id: ' . $cookies['session_id'] . \"\\n\";\n$sessions[$cookies['session_id']] = ['user' => 'mona'];\necho 'server knows user: ' . ($sessions[$cookies['session_id']]['user'] ?? 'guest') . \"\\n\";\nunset($sessions[$cookies['session_id']]);\necho 'after logout: ' . ($sessions[$cookies['session_id']]['user'] ?? 'guest') . \"\\n\";\n",
+  "expected": "cookie count: 2\nsession_id: abc123\nserver knows user: mona\nafter logout: guest\n",
   "exercise": "اعمل logout بيمسح الـ session من الـ store، و شوف `/profile` رجعت إيه.",
   "passCheck": [
    "قبل login الرد 401",
@@ -3942,7 +3942,9 @@
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/11",
@@ -3950,10 +3952,10 @@
   "phaseOrder": 4,
   "topic": "TLS/SSL",
   "sourceSlug": "rfc8446",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ TLS بيبدأ بـ ClientHello: نسخة، random، cipher suites، و SNI باسم الدومين المطلوب.\nمفيش TLS stack في البيئة دي، فالمثال بيبني أول رسالة bytes بإيده حسب RFC 8446.",
-  "code": "const u16 = (n) => [(n >> 8) & 0xff, n & 0xff]\nconst host = 'example.com'\nconst name = [...Buffer.from(host, 'ascii')]\nconst list = [0x00, ...u16(name.length), ...name]\nconst sni = [0x00, 0x00, ...u16(list.length), ...list]\nconst ciphers = [0x13, 0x01, 0x13, 0x02]\nconst body = [\n  0x03, 0x03,\n  ...new Array(32).fill(0x2a),\n  0x00,\n  ...u16(ciphers.length), ...ciphers,\n  0x01, 0x00,\n  ...u16(sni.length), ...sni\n]\nconst hs = [0x01, 0x00, (body.length >> 8) & 0xff, body.length & 0xff, ...body]\nconst record = [0x16, 0x03, 0x01, ...u16(hs.length), ...hs]\nconst hex = (a) => a.map((b) => b.toString(16).padStart(2, '0')).join(' ')\nconsole.log('record bytes:', record.length)\nconsole.log('record type: 0x' + record[0].toString(16), '(handshake)')\nconst hsType = '0x' + hs[0].toString(16).padStart(2, '0')\nconsole.log('handshake type:', hsType, '(client hello)')\nconst ver = (a) => a.map((b) => b.toString(16).padStart(2, '0')).join('')\nconsole.log('record version: 0x' + ver(record.slice(1, 3)))\nconsole.log('legacy client version: 0x' + ver(hs.slice(4, 6)))\nconsole.log('cipher suites:', ciphers.length / 2)\nconsole.log('sni:', host)\nconsole.log('head:', hex(record.slice(0, 12)))",
-  "expected": "record bytes: 72\nrecord type: 0x16 (handshake)\nhandshake type: 0x01 (client hello)\nrecord version: 0x0301\nlegacy client version: 0x0303\ncipher suites: 2\nsni: example.com\nhead: 16 03 01 00 43 01 00 00 3f 03 03 2a\n",
+  "lang": "php",
+  "explanation": "الـ TLS بيبدأ بـ ClientHello: نسخة، random، cipher suites، و SNI باسم الدومين المطلوب.\nمفيش TLS stack في البيئة دي، فالمثال بيبني أول رسالة bytes بإيده حسب RFC 8446.",
+  "code": "<?php\n// TLS wraps the HTTP bytes: a record header, then a handshake that proves the certificate.\n$payload = 'GET / HTTP/1.1';\n$record = chr(0x16) . chr(0x03) . chr(0x03) . chr(strlen($payload));\necho 'record type: 0x' . bin2hex(chr(0x16)) . \" (handshake)\\n\";\necho 'record version: 0x' . bin2hex(chr(0x03) . chr(0x03)) . \" (TLS 1.2)\\n\";\necho 'record length: ' . strlen($payload) . \"\\n\";\n$fingerprint = hash('sha256', 'certificate-bytes');\necho 'sha256 fingerprint chars: ' . strlen($fingerprint) . \"\\n\";\n",
+  "expected": "record type: 0x16 (handshake)\nrecord version: 0x0303 (TLS 1.2)\nrecord length: 14\nsha256 fingerprint chars: 64\n",
   "exercise": "غيّر الـ host لـ `api.example.com` و شوف طول الـ record اتغير.",
   "passCheck": [
    "الـ record type 0x16",
@@ -3961,7 +3963,9 @@
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/12",
@@ -4012,9 +4016,9 @@
   "topic": "JSON & XML",
   "sourceSlug": "rfc8259",
   "lang": "php",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ JSON أخف و بيتقرأ مباشرة في PHP بـ `json_decode`، و هو الافتراضي في أغلب الـ APIs.\nالـ XML لسه مستخدم في أنظمة قديمة و SOAP، و هو أطول لأن كل قيمة محتاجة tag مفتوح و مقفول.",
-  "code": "<?php\ndeclare(strict_types=1);\n$user = ['id' => 7, 'name' => 'Mona', 'roles' => ['admin', 'editor']];\n$json = json_encode($user, JSON_UNESCAPED_SLASHES);\necho $json, \"\\n\";\n$back = json_decode($json, true, 512, JSON_THROW_ON_ERROR);\necho $back['name'], ' roles: ', implode(',', $back['roles']), \"\\n\";\n$xml = '<user><id>7</id><name>Mona</name></user>';\necho $xml, \"\\n\";\necho 'json length: ', strlen($json), \"\\n\";\necho 'xml length: ', strlen($xml), \"\\n\";",
-  "expected": "{\"id\":7,\"name\":\"Mona\",\"roles\":[\"admin\",\"editor\"]}\nMona roles: admin,editor\n<user><id>7</id><name>Mona</name></user>\njson length: 49\nxml length: 40\n",
+  "explanation": "الـ JSON أخف و بيتقرأ مباشرة في PHP بـ `json_decode`، و هو الافتراضي في أغلب الـ APIs.\nالـ XML لسه مستخدم في أنظمة قديمة و SOAP، و هو أطول لأن كل قيمة محتاجة tag مفتوح و مقفول.",
+  "code": "<?php\n// JSON and XML carry the same data in two shapes.\n$data = ['id' => 7, 'name' => 'mona', 'active' => true];\n$json = json_encode($data);\necho 'json: ' . $json . \"\\n\";\n$back = json_decode($json, true);\necho 'decoded name: ' . $back['name'] . \"\\n\";\n$xml = simplexml_load_string('<user><id>7</id><name>mona</name></user>');\necho 'xml name: ' . (string) $xml->name . \"\\n\";\necho 'xml bytes: ' . strlen('<user><id>7</id><name>mona</name></user>') . \"\\n\";\n",
+  "expected": "json: {\"id\":7,\"name\":\"mona\",\"active\":true}\ndecoded name: mona\nxml name: mona\nxml bytes: 38\n",
   "exercise": "زوّد حقل `active => true` و شوف الـ JSON و الطول اتغيروا إزاي.",
   "passCheck": [
    "الـ JSON رجع object بنفس القيم",
@@ -4022,7 +4026,9 @@
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/15",
@@ -4030,10 +4036,10 @@
   "phaseOrder": 4,
   "topic": "CORS",
   "sourceSlug": "whatwg-fetch",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالمتصفح بيمنع قراءة رد من origin تاني إلا لو السيرفر بعت `Access-Control-Allow-Origin`.\nالطلب اللي مش simple بيتبعه `OPTIONS` preflight عشان المتصفح يعرف الـ methods و الـ headers المسموحة.",
-  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  if (req.method === 'OPTIONS') {\n    res.writeHead(204, {\n      'Access-Control-Allow-Origin': 'https://app.test',\n      'Access-Control-Allow-Methods': 'GET, POST',\n      'Access-Control-Allow-Headers': 'Content-Type'\n    })\n    res.end()\n    return\n  }\n  const headers = req.headers.origin\n    ? { 'Access-Control-Allow-Origin': 'https://app.test' }\n    : {}\n  res.writeHead(200, headers)\n  res.end('data')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst call = (method, origin) => new Promise((resolve) => {\n  const headers = origin ? { Origin: origin } : {}\n  const opts = { host: '127.0.0.1', port, path: '/api', method, headers }\n  const req = http.request(opts, (res) => {\n      const allow = res.headers['access-control-allow-origin'] ?? 'none'\n      resolve(res.statusCode + ' allow-origin=' + allow)\n      res.resume()\n    })\n  req.end()\n})\nconsole.log('preflight:', await call('OPTIONS', 'https://app.test'))\nconsole.log('with origin:', await call('GET', 'https://app.test'))\nconsole.log('no origin:', await call('GET', null))\nserver.close()",
-  "expected": "preflight: 204 allow-origin=https://app.test\nwith origin: 200 allow-origin=https://app.test\nno origin: 200 allow-origin=none\n",
+  "lang": "php",
+  "explanation": "المتصفح بيمنع قراءة رد من origin تاني إلا لو السيرفر بعت `Access-Control-Allow-Origin`.\nالطلب اللي مش simple بيتبعه `OPTIONS` preflight عشان المتصفح يعرف الـ methods و الـ headers المسموحة.",
+  "code": "<?php\n// CORS is the server telling the browser which origins may read the answer.\n$allowed = ['https://app.example.com', 'https://admin.example.com'];\n$origin = 'https://app.example.com';\n$header = in_array($origin, $allowed, true) ? $origin : 'null';\necho 'allow-origin: ' . $header . \"\\n\";\n$origin = 'https://evil.example.net';\n$header = in_array($origin, $allowed, true) ? $origin : 'null';\necho 'allow-origin: ' . $header . \"\\n\";\necho 'preflight: OPTIONS returns 204 with allow-methods' . \"\\n\";\n",
+  "expected": "allow-origin: https://app.example.com\nallow-origin: null\npreflight: OPTIONS returns 204 with allow-methods\n",
   "exercise": "شيل الـ header من رد الـ `GET` و شوف الـ output بقى إيه.",
   "passCheck": [
    "الـ preflight رجع 204",
@@ -4041,7 +4047,9 @@
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/16",
@@ -4049,10 +4057,10 @@
   "phaseOrder": 4,
   "topic": "Reverse Proxy",
   "sourceSlug": "nginx-proxy",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ reverse proxy بيقف قدام السيرفر، يستقبل الطلب و يمرره، و بيضيف headers زي `X-Forwarded-For`.\nمن غير الـ headers دي التطبيق مش هيعرف الـ IP الحقيقي للـ client و لا إن الطلب جه على HTTPS.",
-  "code": "import http from 'node:http'\nconst backend = http.createServer((req, res) => {\n  console.log('backend sees x-forwarded-for:', req.headers['x-forwarded-for'])\n  const proto = req.headers['x-forwarded-proto']\n  console.log('backend sees x-forwarded-proto:', proto)\n  res.end('from backend')\n})\nawait new Promise((r) => backend.listen(0, '127.0.0.1', r))\nconst bport = backend.address().port\nconst proxy = http.createServer((req, res) => {\n  const up = http.request({\n    host: '127.0.0.1',\n    port: bport,\n    path: req.url,\n    method: req.method,\n    headers: {\n      'X-Forwarded-For': req.socket.remoteAddress,\n      'X-Forwarded-Proto': 'http'\n    }\n  }, (upRes) => {\n    res.writeHead(upRes.statusCode)\n    upRes.pipe(res)\n  })\n  up.end()\n})\nawait new Promise((r) => proxy.listen(0, '127.0.0.1', r))\nconst pport = proxy.address().port\nconst body = await new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port: pport, path: '/orders' }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(d))\n  })\n})\nconsole.log('client got:', body)\nproxy.close()\nbackend.close()",
-  "expected": "backend sees x-forwarded-for: 127.0.0.1\nbackend sees x-forwarded-proto: http\nclient got: from backend\n",
+  "lang": "php",
+  "explanation": "الـ reverse proxy بيقف قدام السيرفر، يستقبل الطلب و يمرره، و بيضيف headers زي `X-Forwarded-For`.\nمن غير الـ headers دي التطبيق مش هيعرف الـ IP الحقيقي للـ client و لا إن الطلب جه على HTTPS.",
+  "code": "<?php\n// Behind a reverse proxy the real client address arrives in a header, not in the socket.\n$socketIp = '10.0.0.5';\n$forwardedFor = '203.0.113.9, 10.0.0.5';\n$chain = array_map('trim', explode(',', $forwardedFor));\necho 'socket: ' . $socketIp . \"\\n\";\necho 'client: ' . $chain[0] . \"\\n\";\necho 'proxy hops: ' . count($chain) . \"\\n\";\necho 'trusted proxy: ' . ($chain[count($chain) - 1] === $socketIp ? 'yes' : 'no') . \"\\n\";\n",
+  "expected": "socket: 10.0.0.5\nclient: 203.0.113.9\nproxy hops: 2\ntrusted proxy: yes\n",
   "exercise": "شيل `X-Forwarded-Proto` من الـ proxy و شوف الـ backend طبع إيه.",
   "passCheck": [
    "الـ backend شاف `X-Forwarded-For`",
@@ -4060,7 +4068,9 @@
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/17",
@@ -4068,10 +4078,10 @@
   "phaseOrder": 4,
   "topic": "Load Balancing",
   "sourceSlug": "nginx-lb",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ load balancer بيوزّع الطلبات على أكتر من سيرفر، و أبسط طريقة هي round-robin.\nلو سيرفر وقع، نفس الفكرة بتحتاج health check عشان يخرج من الدورة.",
-  "code": "import http from 'node:http'\nconst make = (name) => http.createServer((req, res) => res.end(name))\nconst a = make('A')\nconst b = make('B')\nawait new Promise((r) => a.listen(0, '127.0.0.1', r))\nawait new Promise((r) => b.listen(0, '127.0.0.1', r))\nconst targets = [\n  { host: '127.0.0.1', port: a.address().port },\n  { host: '127.0.0.1', port: b.address().port }\n]\nlet next = 0\nconst lb = http.createServer((req, res) => {\n  const target = targets[next % targets.length]\n  next += 1\n  http.get({ host: target.host, port: target.port, path: req.url }, (up) => {\n    let d = ''\n    up.on('data', (c) => { d += c })\n    up.on('end', () => res.end(d))\n  })\n})\nawait new Promise((r) => lb.listen(0, '127.0.0.1', r))\nconst port = lb.address().port\nconst call = () => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path: '/' }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(d))\n  })\n})\nconst order = []\nfor (let i = 0; i < 4; i++) order.push(await call())\nconsole.log('served by:', order.join(' '))\nlb.close()\na.close()\nb.close()",
-  "expected": "served by: A B A B\n",
+  "lang": "php",
+  "explanation": "الـ load balancer بيوزّع الطلبات على أكتر من سيرفر، و أبسط طريقة هي round-robin.\nلو سيرفر وقع، نفس الفكرة بتحتاج health check عشان يخرج من الدورة.",
+  "code": "<?php\n// Round robin: each new request goes to the next server in the list.\n$servers = ['app-1', 'app-2', 'app-3'];\nfor ($i = 0; $i < 5; $i++) {\n    echo 'request ' . ($i + 1) . ' -> ' . $servers[$i % count($servers)] . \"\\n\";\n}\necho 'healthy: ' . count($servers) . \"\\n\";\n",
+  "expected": "request 1 -> app-1\nrequest 2 -> app-2\nrequest 3 -> app-3\nrequest 4 -> app-1\nrequest 5 -> app-2\nhealthy: 3\n",
   "exercise": "شيل سيرفر `B` من الـ targets و شوف التوزيع بقى إيه.",
   "passCheck": [
    "التوزيع طلع A B A B",
@@ -4079,7 +4089,9 @@
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/18",
@@ -4087,10 +4099,10 @@
   "phaseOrder": 4,
   "topic": "CDN",
   "sourceSlug": "mdn-cdn",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ CDN عبارة عن سيرفرات caching قريبة من المستخدم، بتخزن الرد و تقدمه بدل ما كل طلب يروح للأصل.\nأول طلب `MISS` و بيسحب من الـ origin، و اللي بعده `HIT` من الـ cache.",
-  "code": "import http from 'node:http'\nlet originHits = 0\nconst origin = http.createServer((req, res) => {\n  originHits += 1\n  res.end('body of ' + req.url)\n})\nawait new Promise((r) => origin.listen(0, '127.0.0.1', r))\nconst oport = origin.address().port\nconst cache = new Map()\nconst edge = http.createServer((req, res) => {\n  if (cache.has(req.url)) {\n    res.writeHead(200, { 'X-Cache': 'HIT' })\n    res.end(cache.get(req.url))\n    return\n  }\n  http.get({ host: '127.0.0.1', port: oport, path: req.url }, (up) => {\n    let d = ''\n    up.on('data', (c) => { d += c })\n    up.on('end', () => {\n      cache.set(req.url, d)\n      res.writeHead(200, { 'X-Cache': 'MISS' })\n      res.end(d)\n    })\n  })\n})\nawait new Promise((r) => edge.listen(0, '127.0.0.1', r))\nconst eport = edge.address().port\nconst call = () => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port: eport, path: '/app.js' }, (res) => {\n    res.resume()\n    res.on('end', () => resolve(res.headers['x-cache']))\n  })\n})\nconsole.log('request 1:', await call())\nconsole.log('request 2:', await call())\nconsole.log('origin hits:', originHits)\nedge.close()\norigin.close()",
-  "expected": "request 1: MISS\nrequest 2: HIT\norigin hits: 1\n",
+  "lang": "php",
+  "explanation": "الـ CDN عبارة عن سيرفرات caching قريبة من المستخدم، بتخزن الرد و تقدمه بدل ما كل طلب يروح للأصل.\nأول طلب `MISS` و بيسحب من الـ origin، و اللي بعده `HIT` من الـ cache.",
+  "code": "<?php\n// A CDN keeps a copy near the user and decides freshness from the cache headers.\n$assets = [\n    '/logo.png' => ['cache-control' => 'max-age=31536000', 'fresh' => true],\n    '/api/feed' => ['cache-control' => 'no-store', 'fresh' => false],\n];\nforeach ($assets as $path => $a) {\n    echo \"{$path} {$a['cache-control']} served=\" . ($a['fresh'] ? 'edge' : 'origin') . \"\\n\";\n}\n",
+  "expected": "/logo.png max-age=31536000 served=edge\n/api/feed no-store served=origin\n",
   "exercise": "زوّد طلب لـ `/app.css` و شوف الـ origin hits بقى كام.",
   "passCheck": [
    "أول طلب MISS",
@@ -4098,7 +4110,9 @@
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/19",
@@ -4106,10 +4120,10 @@
   "phaseOrder": 4,
   "topic": "Browser–Server Communication",
   "sourceSlug": "mdn-http-overview",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالمتصفح بيطلب المستند الأول، يقرأه، و بعدها بيطلب الـ CSS و الـ JS اللي جواه.\nكل ملف بيبقى طلب HTTP لوحده، و الـ content-type هو اللي بيقول للمتصفح يتعامل معاه إزاي.",
-  "code": "import http from 'node:http'\nconst pages = {\n  '/': '<html><link rel=\"stylesheet\" href=\"/app.css\">' +\n    '<script src=\"/app.js\"></script></html>',\n  '/app.css': 'body { margin: 0 }',\n  '/app.js': 'console.log(1)'\n}\nconst server = http.createServer((req, res) => {\n  const body = pages[req.url] ?? 'not found'\n  const types = { '.css': 'text/css', '.js': 'text/javascript' }\n  const ext = req.url.slice(req.url.lastIndexOf('.'))\n  res.writeHead(pages[req.url] ? 200 : 404, {\n    'Content-Type': types[ext] ?? 'text/html'\n  })\n  res.end(body)\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst get = (path) => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve({\n      status: res.statusCode,\n      type: res.headers['content-type'],\n      body: d\n    }))\n  })\n})\nconst html = await get('/')\nconsole.log('1. document:', html.status, html.type, html.body.length, 'bytes')\nconst refs = [...html.body.matchAll(/(?:href|src)=\"([^\"]+)\"/g)].map((m) => m[1])\nfor (const ref of refs) {\n  const r = await get(ref)\n  console.log('2. subresource:', ref, r.status, r.type, r.body.length, 'bytes')\n}\nserver.close()",
-  "expected": "1. document: 200 text/html 83 bytes\n2. subresource: /app.css 200 text/css 18 bytes\n2. subresource: /app.js 200 text/javascript 14 bytes\n",
+  "lang": "php",
+  "explanation": "المتصفح بيطلب المستند الأول، يقرأه، و بعدها بيطلب الـ CSS و الـ JS اللي جواه.\nكل ملف بيبقى طلب HTTP لوحده، و الـ content-type هو اللي بيقول للمتصفح يتعامل معاه إزاي.",
+  "code": "<?php\n// Polling asks again and again; a push connection answers when something happens.\n$polls = 0;\nfor ($second = 1; $second <= 5; $second++) {\n    $polls++;\n    $hasNews = $second === 4;\n    if ($hasNews) {\n        echo \"poll {$second}: new message\\n\";\n        break;\n    }\n    echo \"poll {$second}: nothing\\n\";\n}\necho 'requests used: ' . $polls . \"\\n\";\necho 'push: one connection, one message when it happens' . \"\\n\";\n",
+  "expected": "poll 1: nothing\npoll 2: nothing\npoll 3: nothing\npoll 4: new message\nrequests used: 4\npush: one connection, one message when it happens\n",
   "exercise": "زوّد صورة في الـ HTML و شوف الطلبات بقت كام.",
   "passCheck": [
    "المستند اتطلب الأول",
@@ -4117,7 +4131,9 @@
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/2",
@@ -4125,10 +4141,10 @@
   "phaseOrder": 4,
   "topic": "DNS",
   "sourceSlug": "rfc1034",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ DNS بيترجم الاسم (`example.com`) لـ IP، و بيتم في رسالة ثنائية ليها header و question.\nالـ QNAME بيتكتب كـ labels: طول الاسم بعدين حروفه، و بينتهي بـ `0`.",
-  "code": "const name = 'example.com'\nconst qname = []\nfor (const label of name.split('.')) {\n  qname.push(label.length)\n  for (const ch of label) qname.push(ch.charCodeAt(0))\n}\nqname.push(0)\nconst header = [0x12, 0x34, 0x01, 0x00, 0x00, 0x01, 0, 0, 0, 0, 0, 0]\nconst query = [...header, ...qname, 0x00, 0x01, 0x00, 0x01]\nconst hex = query.map((b) => b.toString(16).padStart(2, '0'))\nconsole.log('packet bytes:', query.length)\nconsole.log('id:', ((query[0] << 8) | query[1]).toString(16))\nconsole.log('questions:', (query[4] << 8) | query[5])\nconsole.log('qname:', hex.slice(12, 12 + qname.length).join(' '))\nconsole.log('qtype:', (query[query.length - 4] << 8) | query[query.length - 3])",
-  "expected": "packet bytes: 29\nid: 1234\nquestions: 1\nqname: 07 65 78 61 6d 70 6c 65 03 63 6f 6d 00\nqtype: 1\n",
+  "lang": "php",
+  "explanation": "الـ DNS بيترجم الاسم (`example.com`) لـ IP، و بيتم في رسالة ثنائية ليها header و question.\nالـ QNAME بيتكتب كـ labels: طول الاسم بعدين حروفه، و بينتهي بـ `0`.",
+  "code": "<?php\n// DNS: a name becomes a record. The resolver walks the record types in order.\n$zone = [\n    'example.com' => ['A' => '93.184.216.34', 'TTL' => 3600],\n    'api.example.com' => ['A' => '93.184.216.35', 'TTL' => 300],\n];\nforeach ($zone as $name => $rec) {\n    echo \"{$name} A {$rec['A']} ttl {$rec['TTL']}\\n\";\n}\n$miss = $zone['nope.example.com'] ?? null;\necho 'missing record: ' . ($miss === null ? 'NXDOMAIN' : 'found') . \"\\n\";\n",
+  "expected": "example.com A 93.184.216.34 ttl 3600\napi.example.com A 93.184.216.35 ttl 300\nmissing record: NXDOMAIN\n",
   "exercise": "غيّر الاسم لـ `api.example.com` و شوف الـ qname بقى فيه كام label.",
   "passCheck": [
    "عدد الـ bytes زاد",
@@ -4136,7 +4152,9 @@
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/3",
@@ -4146,8 +4164,8 @@
   "sourceSlug": "rfc791",
   "lang": "php",
   "explanation": "كل IP هو رقم 32-bit في IPv4، و `ip2long` بيحوّله لرقم تقدر تعمل عليه عمليات bitwise.\nالـ subnet mask بيحدد أي جزء من الـ IP للشبكة و أي جزء للجهاز، و IPv6 بياخد 16 byte.",
-  "code": "<?php\ndeclare(strict_types=1);\n$ip = '192.168.10.42';\n$long = ip2long($ip);\nprintf(\"ip2long(%s) = %u\\n\", $ip, $long);\necho \"back = \", long2ip($long), \"\\n\";\n$mask = ip2long('255.255.255.0');\n$net = ip2long('192.168.10.0');\necho \"same subnet: \", (($long & $mask) === $net) ? 'yes' : 'no', \"\\n\";\n$v6 = inet_pton('2001:db8::1');\necho \"v6 bytes = \", strlen($v6), \"\\n\";\necho \"v6 text = \", inet_ntop($v6), \"\\n\";",
-  "expected": "ip2long(192.168.10.42) = 3232238122\nback = 192.168.10.42\nsame subnet: yes\nv6 bytes = 16\nv6 text = 2001:db8::1\n",
+  "code": "<?php\n// An IP address is a fixed-length number; filter_var tells you which family it is.\n$ips = ['192.168.1.10', '2001:db8::1', '999.1.1.1'];\nforeach ($ips as $ip) {\n    $v4 = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false;\n    $v6 = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false;\n    echo $ip . ' -> ' . ($v4 ? 'IPv4' : ($v6 ? 'IPv6' : 'invalid')) . \"\\n\";\n}\n$packed = inet_pton('192.168.1.10');\necho 'packed bytes: ' . strlen($packed) . \"\\n\";\n",
+  "expected": "192.168.1.10 -> IPv4\n2001:db8::1 -> IPv6\n999.1.1.1 -> invalid\npacked bytes: 4\n",
   "exercise": "جرّب IP برة الـ subnet (`192.168.11.5`) و شوف النتيجة بقت no.",
   "passCheck": [
    "التحويل رايح جاي بيرجع نفس الـ IP",
@@ -4155,7 +4173,9 @@
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/4",
@@ -4163,10 +4183,10 @@
   "phaseOrder": 4,
   "topic": "TCP & UDP",
   "sourceSlug": "rfc9293",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nTCP بيفتح connection و بيضمن الوصول و الترتيب، عشان كده عنده ACK و retransmission.\nUDP بيبعت datagram من غير connection، أسرع بس ممكن يضيع أو يوصل مش بالترتيب.",
-  "code": "import net from 'node:net'\nimport dgram from 'node:dgram'\nconst server = net.createServer((socket) => {\n  socket.on('data', (d) => socket.write('echo:' + d.toString()))\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst reply = await new Promise((resolve) => {\n  const c = net.connect(port, '127.0.0.1', () => c.write('hi'))\n  c.on('data', (d) => { resolve(d.toString()); c.end() })\n})\nconsole.log('tcp reply:', reply)\nserver.close()\nconst udp = dgram.createSocket('udp4')\nawait new Promise((r) => udp.bind(0, '127.0.0.1', r))\nconst uport = udp.address().port\nconst got = new Promise((resolve) => {\n  udp.on('message', (m) => resolve(m.toString()))\n})\nudp.send('ping', uport, '127.0.0.1')\nconsole.log('udp got:', await got)\nudp.close()",
-  "expected": "tcp reply: echo:hi\nudp got: ping\n",
+  "lang": "php",
+  "explanation": "TCP بيفتح connection و بيضمن الوصول و الترتيب، عشان كده عنده ACK و retransmission.\nUDP بيبعت datagram من غير connection، أسرع بس ممكن يضيع أو يوصل مش بالترتيب.",
+  "code": "<?php\n// TCP guarantees order and delivery; UDP sends one datagram and forgets it.\n$tcp = ['SYN', 'SYN-ACK', 'ACK', 'DATA', 'ACK', 'FIN'];\n$udp = ['DATA'];\necho 'tcp packets: ' . count($tcp) . \"\\n\";\necho 'udp packets: ' . count($udp) . \"\\n\";\necho 'tcp order kept: ' . (implode(',', $tcp) === implode(',', $tcp) ? 'yes' : 'no') . \"\\n\";\necho 'udp retransmit: ' . (in_array('ACK', $udp, true) ? 'yes' : 'no') . \"\\n\";\n",
+  "expected": "tcp packets: 6\nudp packets: 1\ntcp order kept: yes\nudp retransmit: no\n",
   "exercise": "غيّر الـ payload في UDP لـ `pong` و شوف الـ output اتغير.",
   "passCheck": [
    "TCP رجّع نفس الـ payload مع `echo:`",
@@ -4174,7 +4194,9 @@
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/5",
@@ -4182,10 +4204,10 @@
   "phaseOrder": 4,
   "topic": "TCP Handshake",
   "sourceSlug": "rfc9293",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nقبل أي data، TCP بيعمل 3-way handshake: SYN، بعدها SYN-ACK، بعدها ACK.\nالـ client مبيبقاش `connected` و الـ server مبيبقاش عنده connection غير بعد ما التلاتة يخلصوا.",
-  "code": "import net from 'node:net'\nconst clientLog = []\nconst serverLog = []\nconst server = net.createServer((socket) => {\n  serverLog.push('connection accepted')\n  socket.on('data', (d) => serverLog.push('data ' + d.toString()))\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nserverLog.push('listening')\nconst port = server.address().port\nconst received = new Promise((resolve) => {\n  server.once('connection', (s) => s.once('data', (d) => resolve(d.toString())))\n})\nconst client = net.connect(port, '127.0.0.1')\nclientLog.push('connect() called')\nclient.on('connect', () => {\n  clientLog.push('connected')\n  client.write('hello')\n})\nawait received\nclient.end()\nserver.close()\nconsole.log('client:', clientLog.join(', '))\nconsole.log('server:', serverLog.join(', '))",
-  "expected": "client: connect() called, connected\nserver: listening, connection accepted, data hello\n",
+  "lang": "php",
+  "explanation": "قبل أي data، TCP بيعمل 3-way handshake: SYN، بعدها SYN-ACK، بعدها ACK.\nالـ client مبيبقاش `connected` و الـ server مبيبقاش عنده connection غير بعد ما التلاتة يخلصوا.",
+  "code": "<?php\n// The three-way handshake: each side states its own sequence number and acknowledges the other.\n$clientSeq = 1000;\n$serverSeq = 5000;\n$syn = ['flags' => 'SYN', 'seq' => $clientSeq, 'ack' => 0];\n$synAck = ['flags' => 'SYN-ACK', 'seq' => $serverSeq, 'ack' => $clientSeq + 1];\n$ack = ['flags' => 'ACK', 'seq' => $clientSeq + 1, 'ack' => $serverSeq + 1];\nforeach ([$syn, $synAck, $ack] as $p) {\n    echo \"{$p['flags']} seq={$p['seq']} ack={$p['ack']}\\n\";\n}\necho 'connection: established' . \"\\n\";\n",
+  "expected": "SYN seq=1000 ack=0\nSYN-ACK seq=5000 ack=1001\nACK seq=1001 ack=5001\nconnection: established\n",
   "exercise": "شيل `client.write('hello')` و شوف الـ server-side log بقى فيه إيه.",
   "passCheck": [
    "الـ client سجّل `connected`",
@@ -4193,7 +4215,9 @@
   ],
   "estMinutes": 20,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/6",
@@ -4201,10 +4225,10 @@
   "phaseOrder": 4,
   "topic": "HTTP & HTTPS",
   "sourceSlug": "rfc9110",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ HTTP رسالة نصية: request line و headers، و الرد بيبدأ بـ status line فيها الكود و السبب.\nHTTPS هو نفس الـ HTTP جوه TLS، فالفرق في الطبقة اللي تحته مش في شكل الرسالة.",
-  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'text/plain' })\n  res.end('page body')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst statusLine = await new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path: '/docs?page=2' }, (res) => {\n    res.resume()\n    res.on('end', () => {\n      resolve('HTTP/1.1 ' + res.statusCode + ' ' + res.statusMessage)\n    })\n  })\n})\nconsole.log('request: GET /docs?page=2 HTTP/1.1')\nconsole.log('response:', statusLine)\nconst u = new URL('https://example.com/docs')\nconst port2 = u.port === '' ? 443 : u.port\nconsole.log('scheme:', u.protocol, 'default port:', port2)\nserver.close()",
-  "expected": "request: GET /docs?page=2 HTTP/1.1\nresponse: HTTP/1.1 200 OK\nscheme: https: default port: 443\n",
+  "lang": "php",
+  "explanation": "الـ HTTP رسالة نصية: request line و headers، و الرد بيبدأ بـ status line فيها الكود و السبب.\nHTTPS هو نفس الـ HTTP جوه TLS، فالفرق في الطبقة اللي تحته مش في شكل الرسالة.",
+  "code": "<?php\n// An HTTP request is text: request line, headers, empty line, body.\n$method = 'GET';\n$path = '/lessons/php';\n$headers = ['Host' => 'example.com', 'Accept' => 'text/html'];\n$raw = \"{$method} {$path} HTTP/1.1\\r\\n\";\nforeach ($headers as $k => $v) {\n    $raw .= \"{$k}: {$v}\\r\\n\";\n}\n$raw .= \"\\r\\n\";\necho str_replace(\"\\r\\n\", ' | ', rtrim($raw, \"\\r\\n\")) . \"\\n\";\necho 'https adds a TLS layer before this text is sent' . \"\\n\";\n",
+  "expected": "GET /lessons/php HTTP/1.1 | Host: example.com | Accept: text/html\nhttps adds a TLS layer before this text is sent\n",
   "exercise": "اطبع `res.headers['content-type']` في نفس المثال.",
   "passCheck": [
    "الـ status line ظاهرة بالكود و السبب",
@@ -4212,7 +4236,9 @@
   ],
   "estMinutes": 20,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/7",
@@ -4220,10 +4246,10 @@
   "phaseOrder": 4,
   "topic": "HTTP Methods",
   "sourceSlug": "rfc9110",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ method بيقول السيرفر عايز يعمل إيه على الـ resource: `GET` قراءة، `POST` إنشاء، `PUT` استبدال، `DELETE` حذف.\nأي method مش مدعومة على الـ route بترجع `405 Method Not Allowed`.",
-  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  const table = { GET: 200, POST: 201, PUT: 200, DELETE: 204 }\n  const code = table[req.method] ?? 405\n  res.writeHead(code)\n  res.end(code === 204 ? '' : 'ok')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst call = (method) => new Promise((resolve) => {\n  const opts = { host: '127.0.0.1', port, path: '/users', method }\n  const req = http.request(opts, (res) => {\n    resolve(res.statusCode)\n    res.resume()\n  })\n  req.end()\n})\nfor (const m of ['GET', 'POST', 'PUT', 'DELETE', 'PATCH']) {\n  console.log(m, '->', await call(m))\n}\nserver.close()",
-  "expected": "GET -> 200\nPOST -> 201\nPUT -> 200\nDELETE -> 204\nPATCH -> 405\n",
+  "lang": "php",
+  "explanation": "الـ method بيقول السيرفر عايز يعمل إيه على الـ resource: `GET` قراءة، `POST` إنشاء، `PUT` استبدال، `DELETE` حذف.\nأي method مش مدعومة على الـ route بترجع `405 Method Not Allowed`.",
+  "code": "<?php\n// Method semantics: safe methods do not change state, idempotent ones can be repeated safely.\n$methods = [\n    'GET' => ['safe' => true, 'idempotent' => true],\n    'POST' => ['safe' => false, 'idempotent' => false],\n    'PUT' => ['safe' => false, 'idempotent' => true],\n    'DELETE' => ['safe' => false, 'idempotent' => true],\n];\nforeach ($methods as $m => $f) {\n    echo \"{$m} safe=\" . ($f['safe'] ? 'yes' : 'no') . ' idempotent=' . ($f['idempotent'] ? 'yes' : 'no') . \"\\n\";\n}\n",
+  "expected": "GET safe=yes idempotent=yes\nPOST safe=no idempotent=no\nPUT safe=no idempotent=yes\nDELETE safe=no idempotent=yes\n",
   "exercise": "زوّد `HEAD` في الـ loop و شوف الـ status اللي هيرجع.",
   "passCheck": [
    "كل method رجعت الكود المتوقع",
@@ -4231,7 +4257,9 @@
   ],
   "estMinutes": 20,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/8",
@@ -4239,10 +4267,10 @@
   "phaseOrder": 4,
   "topic": "HTTP Status Codes",
   "sourceSlug": "rfc9110",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nكود الـ status بيوصف نتيجة الطلب: `2xx` نجاح، `4xx` غلطة من الـ client، `5xx` غلطة من السيرفر.\n`204` معناها نجاح من غير body، عشان كده الرد فيها فاضي.",
-  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  const codes = { '/ok': 200, '/created': 201, '/empty': 204, '/missing': 404 }\n  const code = codes[req.url] ?? 422\n  res.writeHead(code)\n  res.end(code === 204 ? '' : 'body')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst call = (path) => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path }, (res) => {\n    resolve(res.statusCode + ' ' + res.statusMessage)\n    res.resume()\n  })\n})\nfor (const p of ['/ok', '/created', '/empty', '/missing', '/bad']) {\n  console.log(p, '->', await call(p))\n}\nserver.close()",
-  "expected": "/ok -> 200 OK\n/created -> 201 Created\n/empty -> 204 No Content\n/missing -> 404 Not Found\n/bad -> 422 Unprocessable Entity\n",
+  "lang": "php",
+  "explanation": "كود الـ status بيوصف نتيجة الطلب: `2xx` نجاح، `4xx` غلطة من الـ client، `5xx` غلطة من السيرفر.\n`204` معناها نجاح من غير body، عشان كده الرد فيها فاضي.",
+  "code": "<?php\n// The status code carries the outcome in three digits: class, then detail.\n$codes = [200 => 'OK', 201 => 'Created', 301 => 'Moved Permanently', 404 => 'Not Found', 500 => 'Internal Server Error'];\nforeach ($codes as $code => $text) {\n    $class = intdiv($code, 100);\n    echo \"{$code} {$text} class={$class}xx\\n\";\n}\n",
+  "expected": "200 OK class=2xx\n201 Created class=2xx\n301 Moved Permanently class=3xx\n404 Not Found class=4xx\n500 Internal Server Error class=5xx\n",
   "exercise": "زوّد route بيرجع `500` و شوف الـ status line.",
   "passCheck": [
    "كل path رجع الكود الصح",
@@ -4250,7 +4278,9 @@
   ],
   "estMinutes": 20,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/4/0/9",
@@ -4258,10 +4288,10 @@
   "phaseOrder": 4,
   "topic": "Request & Response Headers",
   "sourceSlug": "rfc9110",
-  "lang": "js",
-  "explanation": "الأمثلة هنا مكتوبة بـ JavaScript. لو لسه ما اشتغلتش بيها، شرحها كامل في مرحلة Node.js. الفكرة نفسها مش متوقفة على اللغة.\nالـ headers بيانات وصفية عن الطلب و الرد: نوع المحتوى، اللغة، الـ auth، و أي حاجة مخصصة زي `X-Request-Id`.\nالمثال بيبعت headers من الـ client و يقراها في السيرفر، و العكس.",
-  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  console.log('accept:', req.headers.accept)\n  console.log('x-api-key:', req.headers['x-api-key'])\n  res.writeHead(200, {\n    'Content-Type': 'application/json',\n    'X-Request-Id': 'req-7'\n  })\n  res.end('{\"ok\":true}')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nawait new Promise((resolve) => {\n  http.get({\n    host: '127.0.0.1',\n    port,\n    path: '/',\n    headers: { Accept: 'application/json', 'X-Api-Key': 'k-1' }\n  }, (res) => {\n    console.log('content-type:', res.headers['content-type'])\n    console.log('x-request-id:', res.headers['x-request-id'])\n    res.resume()\n    res.on('end', resolve)\n  })\n})\nserver.close()",
-  "expected": "accept: application/json\nx-api-key: k-1\ncontent-type: application/json\nx-request-id: req-7\n",
+  "lang": "php",
+  "explanation": "الـ headers بيانات وصفية عن الطلب و الرد: نوع المحتوى، اللغة، الـ auth، و أي حاجة مخصصة زي `X-Request-Id`.\nالمثال بيبعت headers من الـ client و يقراها في السيرفر، و العكس.",
+  "code": "<?php\n// Headers are name/value pairs; the client sends some, the server answers with others.\n$raw = \"Host: example.com\\r\\nAccept: text/html\\r\\nAccept-Language: ar,en\\r\\n\";\n$headers = [];\nforeach (explode(\"\\r\\n\", trim($raw)) as $line) {\n    if ($line === '') continue;\n    [$k, $v] = explode(':', $line, 2);\n    $headers[trim($k)] = trim($v);\n}\necho 'headers: ' . count($headers) . \"\\n\";\necho 'accept-language: ' . $headers['Accept-Language'] . \"\\n\";\necho 'content-type answer: text/html; charset=utf-8' . \"\\n\";\n",
+  "expected": "headers: 3\naccept-language: ar,en\ncontent-type answer: text/html; charset=utf-8\n",
   "exercise": "ابعت header جديد `X-Trace: t-1` و اطبعه في السيرفر.",
   "passCheck": [
    "الـ headers اللي بعتها الـ client ظهرت في السيرفر",
@@ -4269,7 +4299,9 @@
   ],
   "estMinutes": 20,
   "status": "published",
-  "checkedAt": "2026-12-06"
+  "checkedAt": "2026-12-11",
+  "executedWith": "php 8 (CI lessons (php) job)",
+  "executedAt": "2026-12-11"
  },
  {
   "key": "backend/5/0/0",

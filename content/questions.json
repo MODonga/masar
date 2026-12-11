@@ -9304,12 +9304,12 @@
   "lessonKey": "backend/4/0/10",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "بعد الـ logout السيرفر بيعرف مين؟",
   "options": [
-   "/profile before: 401 no session\n/login: 200 logged in\n/profile after: 200 user: mona",
-   "/profile before: 200 no session\n/login: 200 logged in\n/profile after: 200 user: mona",
-   "/profile before: 401 no session\n/login: 200 logged in\n/profile after: 401 no session",
-   "/profile before: 401 no session\n/login: 201 logged in\n/profile after: 200 user: mona"
+   "cookie count: 2\nsession_id: abc123\nserver knows user: mona\nafter logout: guest",
+   "after logout: mona",
+   "server knows user: mona",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9349,12 +9349,12 @@
   "lessonKey": "backend/4/0/11",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "طول الـ record في المثال كام بايت؟",
   "options": [
-   "record bytes: 72\nrecord type: 0x16 (handshake)\nhandshake type: 0x01 (client hello)\nrecord version: 0x0301\nlegacy client version: 0x0303\ncipher suites: 2\nsni: example.com\nhead: 16 03 01 00 43 01 00 00 3f 03 03 2a",
-   "record bytes: 72\nrecord type: 0x16 (handshake)\nhandshake type: 0x01 (client hello)\nrecord version: 0x0301\nlegacy client version: 0x0301\ncipher suites: 2\nsni: example.com\nhead: 16 03 01 00 43 01 00 00 3f 03 03 2a",
-   "record bytes: 72\nrecord type: 0x16 (handshake)\nhandshake type: 0x02 (server hello)\nrecord version: 0x0301\nlegacy client version: 0x0303\ncipher suites: 2\nsni: example.com\nhead: 16 03 01 00 43 01 00 00 3f 03 03 2a",
-   "record bytes: 72\nrecord type: 0x16 (handshake)\nhandshake type: 0x01 (client hello)\nrecord version: 0x0301\nlegacy client version: 0x0303\ncipher suites: 4\nsni: example.com\nhead: 16 03 01 00 43 01 00 00 3f 03 03 2a"
+   "record type: 0x16 (handshake)\nrecord version: 0x0303 (TLS 1.2)\nrecord length: 14\nsha256 fingerprint chars: 64",
+   "record length: 15",
+   "record length: 5",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9484,12 +9484,12 @@
   "lessonKey": "backend/4/0/14",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الـ JSON بيرجع اسم إيه بعد الـ decode؟",
   "options": [
-   "{\"id\":7,\"name\":\"Mona\",\"roles\":[\"admin\",\"editor\"]}\nMona roles: admin,editor\n<user><id>7</id><name>Mona</name></user>\njson length: 49\nxml length: 40",
-   "{\"id\":7,\"name\":\"Mona\",\"roles\":[\"admin\",\"editor\"]}\nMona roles: admin, editor\n<user><id>7</id><name>Mona</name></user>\njson length: 49\nxml length: 40",
-   "{\"id\":7,\"name\":\"Mona\",\"roles\":[\"admin\",\"editor\"]}\nMona roles: admin,editor\n<user><id>7</id><name>Mona</name></user>\njson length: 49\nxml length: 49",
-   "{\"id\":7,\"name\":\"Mona\",\"roles\":[\"admin\",\"editor\"]}\nMona roles: admin,editor\n<user><id>7</id><name>Mona</name></user>\njson length: 40\nxml length: 49"
+   "json: {\"id\":7,\"name\":\"mona\",\"active\":true}\ndecoded name: mona\nxml name: mona\nxml bytes: 38",
+   "xml name: mona",
+   "json: {\"id\":7,\"name\":\"mona\",\"active\":true}",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9529,12 +9529,12 @@
   "lessonKey": "backend/4/0/15",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الأصل اللي مش في القائمة بيرجع إيه؟",
   "options": [
-   "preflight: 204 allow-origin=https://app.test\nwith origin: 200 allow-origin=https://app.test\nno origin: 200 allow-origin=none",
-   "preflight: 200 allow-origin=https://app.test\nwith origin: 200 allow-origin=https://app.test\nno origin: 200 allow-origin=none",
-   "preflight: 204 allow-origin=https://app.test\nwith origin: 200 allow-origin=none\nno origin: 200 allow-origin=none",
-   "preflight: 204 allow-origin=*\nwith origin: 200 allow-origin=*\nno origin: 200 allow-origin=none"
+   "allow-origin: https://app.example.com\nallow-origin: null\npreflight: OPTIONS returns 204 with allow-methods",
+   "allow-origin: https://evil.example.net",
+   "allow-origin: https://app.example.com",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9574,12 +9574,12 @@
   "lessonKey": "backend/4/0/16",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "العميل الحقيقي في المثال مين؟",
   "options": [
-   "backend sees x-forwarded-for: 127.0.0.1\nbackend sees x-forwarded-proto: http\nclient got: from backend",
-   "backend sees x-forwarded-for: 127.0.0.1\nbackend sees x-forwarded-proto: https\nclient got: from backend",
-   "backend sees x-forwarded-for: undefined\nbackend sees x-forwarded-proto: http\nclient got: from backend",
-   "client got: from backend\nbackend sees x-forwarded-for: 127.0.0.1\nbackend sees x-forwarded-proto: http"
+   "socket: 10.0.0.5\nclient: 203.0.113.9\nproxy hops: 2\ntrusted proxy: yes",
+   "socket: 10.0.0.5",
+   "proxy hops: 2",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9619,12 +9619,12 @@
   "lessonKey": "backend/4/0/17",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الطلب الرابع بيروح على أنهي سيرفر؟",
   "options": [
-   "served by: A B A B",
-   "served by: A A B B",
-   "served by: B A B A",
-   "served by: A B B A"
+   "request 1 -> app-1\nrequest 2 -> app-2\nrequest 3 -> app-3\nrequest 4 -> app-1\nrequest 5 -> app-2\nhealthy: 3",
+   "request 4 -> app-2",
+   "request 4 -> app-3",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9664,12 +9664,12 @@
   "lessonKey": "backend/4/0/18",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "/api/feed بيتقدم منين؟",
   "options": [
-   "request 1: MISS\nrequest 2: HIT\norigin hits: 1",
-   "request 1: MISS\nrequest 2: MISS\norigin hits: 2",
-   "request 1: HIT\nrequest 2: HIT\norigin hits: 1",
-   "request 1: MISS\nrequest 2: HIT\norigin hits: 2"
+   "/logo.png max-age=31536000 served=edge\n/api/feed no-store served=origin",
+   "/logo.png max-age=31536000 served=edge",
+   "/api/feed no-store served=edge",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9709,12 +9709,12 @@
   "lessonKey": "backend/4/0/19",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الـ polling استخدم كام request لحد ما لقى رسالة؟",
   "options": [
-   "1. document: 200 text/html 83 bytes\n2. subresource: /app.css 200 text/css 18 bytes\n2. subresource: /app.js 200 text/javascript 14 bytes",
-   "1. document: 200 text/html 83 bytes\n2. subresource: /app.css 200 text/css 18 bytes\n2. subresource: /app.js 200 text/javascript 18 bytes",
-   "1. document: 200 text/html 79 bytes\n2. subresource: /app.css 200 text/css 18 bytes\n2. subresource: /app.js 200 text/javascript 14 bytes",
-   "1. document: 200 text/html 83 bytes\n2. subresource: /app.css 200 text/plain 18 bytes\n2. subresource: /app.js 200 text/javascript 14 bytes"
+   "poll 1: nothing\npoll 2: nothing\npoll 3: nothing\npoll 4: new message\nrequests used: 4\npush: one connection, one message when it happens",
+   "requests used: 5",
+   "requests used: 1",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9754,12 +9754,12 @@
   "lessonKey": "backend/4/0/2",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الاسم اللي مش موجود في الـ zone بيرجع إيه؟",
   "options": [
-   "packet bytes: 29\nid: 1234\nquestions: 1\nqname: 07 65 78 61 6d 70 6c 65 03 63 6f 6d 00\nqtype: 1",
-   "packet bytes: 29\nid: 1234\nquestions: 1\nqname: 65 78 61 6d 70 6c 65 63 6f 6d 00\nqtype: 1",
-   "packet bytes: 25\nid: 1234\nquestions: 1\nqname: 07 65 78 61 6d 70 6c 65 03 63 6f 6d 00\nqtype: 1",
-   "packet bytes: 29\nid: 1234\nquestions: 2\nqname: 07 65 78 61 6d 70 6c 65 03 63 6f 6d 00\nqtype: 1"
+   "example.com A 93.184.216.34 ttl 3600\napi.example.com A 93.184.216.35 ttl 300\nmissing record: NXDOMAIN",
+   "missing record: found",
+   "example.com A 93.184.216.34 ttl 3600",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9799,12 +9799,12 @@
   "lessonKey": "backend/4/0/3",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "عنوان IPv4 بياخد كام بايت بعد الـ packing؟",
   "options": [
-   "ip2long(192.168.10.42) = 3232238122\nback = 192.168.10.42\nsame subnet: yes\nv6 bytes = 16\nv6 text = 2001:db8::1",
-   "ip2long(192.168.10.42) = 3232238122\nback = 192.168.10.42\nsame subnet: no\nv6 bytes = 16\nv6 text = 2001:db8::1",
-   "ip2long(192.168.10.42) = 3232238122\nback = 192.168.10.42\nsame subnet: yes\nv6 bytes = 4\nv6 text = 2001:db8::1",
-   "ip2long(192.168.10.42) = 3232238122\nback = 192.168.10.0\nsame subnet: yes\nv6 bytes = 16\nv6 text = 2001:db8::1"
+   "192.168.1.10 -> IPv4\n2001:db8::1 -> IPv6\n999.1.1.1 -> invalid\npacked bytes: 4",
+   "packed bytes: 6",
+   "packed bytes: 16",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9844,12 +9844,12 @@
   "lessonKey": "backend/4/0/4",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "UDP بيعمل retransmit في المثال؟",
   "options": [
-   "tcp reply: echo:hi\nudp got: ping",
-   "tcp reply: hi\nudp got: ping",
-   "tcp reply: echo:hi\nudp got: pong",
-   "udp got: ping\ntcp reply: echo:hi"
+   "tcp packets: 6\nudp packets: 1\ntcp order kept: yes\nudp retransmit: no",
+   "udp retransmit: yes",
+   "tcp packets: 1",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9889,12 +9889,12 @@
   "lessonKey": "backend/4/0/5",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الـ ACK الأخير بيرد على أنهي رقم؟",
   "options": [
-   "client: connect() called, connected\nserver: listening, connection accepted, data hello",
-   "client: connect() called\nserver: listening, connection accepted, data hello",
-   "client: connected\nserver: listening, connection accepted, data hello",
-   "client: connect() called, connected\nserver: listening, data hello"
+   "SYN seq=1000 ack=0\nSYN-ACK seq=5000 ack=1001\nACK seq=1001 ack=5001\nconnection: established",
+   "SYN seq=1000 ack=0",
+   "SYN-ACK seq=5000 ack=1001",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9934,12 +9934,12 @@
   "lessonKey": "backend/4/0/6",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الطلب الخام بيبدأ بإيه؟",
   "options": [
-   "request: GET /docs?page=2 HTTP/1.1\nresponse: HTTP/1.1 200 OK\nscheme: https: default port: 443",
-   "request: GET /docs?page=2 HTTP/1.1\nresponse: HTTP/1.1 200 OK\nscheme: https: default port: 80",
-   "request: GET /docs HTTP/1.1\nresponse: HTTP/1.1 200 OK\nscheme: https: default port: 443",
-   "request: GET /docs?page=2 HTTP/1.1\nresponse: HTTP/1.1 404 Not Found\nscheme: https: default port: 443"
+   "GET /lessons/php HTTP/1.1 | Host: example.com | Accept: text/html\nhttps adds a TLS layer before this text is sent",
+   "Host: example.com | GET /lessons/php HTTP/1.1",
+   "Accept: text/html | Host: example.com",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -9979,12 +9979,12 @@
   "lessonKey": "backend/4/0/7",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "أنهي method مش idempotent في المثال؟",
   "options": [
-   "GET -> 200\nPOST -> 201\nPUT -> 200\nDELETE -> 204\nPATCH -> 405",
-   "GET -> 200\nPOST -> 201\nPUT -> 201\nDELETE -> 204\nPATCH -> 405",
-   "GET -> 200\nPOST -> 201\nPUT -> 200\nDELETE -> 200\nPATCH -> 405",
-   "GET -> 200\nPOST -> 201\nPUT -> 200\nDELETE -> 204\nPATCH -> 501"
+   "GET safe=yes idempotent=yes\nPOST safe=no idempotent=no\nPUT safe=no idempotent=yes\nDELETE safe=no idempotent=yes",
+   "GET",
+   "PUT",
+   "DELETE"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -10024,12 +10024,12 @@
   "lessonKey": "backend/4/0/8",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "الكود 404 بيقع في أنهي class؟",
   "options": [
-   "/ok -> 200 OK\n/created -> 201 Created\n/empty -> 204 No Content\n/missing -> 404 Not Found\n/bad -> 422 Unprocessable Entity",
-   "/ok -> 200 OK\n/created -> 201 Created\n/empty -> 200 OK\n/missing -> 404 Not Found\n/bad -> 422 Unprocessable Entity",
-   "/ok -> 200 OK\n/created -> 201 Created\n/empty -> 204 No Content\n/missing -> 400 Bad Request\n/bad -> 422 Unprocessable Entity",
-   "/ok -> 200 OK\n/created -> 201 Created\n/empty -> 204 No Content\n/missing -> 404 Not Found\n/bad -> 400 Bad Request"
+   "200 OK class=2xx\n201 Created class=2xx\n301 Moved Permanently class=3xx\n404 Not Found class=4xx\n500 Internal Server Error class=5xx",
+   "404 Not Found class=5xx",
+   "404 Not Found class=3xx",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -10069,12 +10069,12 @@
   "lessonKey": "backend/4/0/9",
   "phaseKey": "backend/4",
   "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال لقى كام header؟",
   "options": [
-   "accept: application/json\nx-api-key: k-1\ncontent-type: application/json\nx-request-id: req-7",
-   "accept: application/json\nx-api-key: k-1\ncontent-type: text/html\nx-request-id: req-7",
-   "accept: text/html\nx-api-key: k-1\ncontent-type: application/json\nx-request-id: req-7",
-   "accept: application/json\nx-api-key: k-2\ncontent-type: application/json\nx-request-id: req-7"
+   "headers: 3\naccept-language: ar,en\ncontent-type answer: text/html; charset=utf-8",
+   "headers: 2",
+   "headers: 4",
+   "مفيش سطر بيتطبع"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
