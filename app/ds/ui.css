@@ -146,7 +146,7 @@ p { max-width: 70ch }
 
 /* ============================================================ form ===== */
 .m-field { display: flex; flex-direction: column; gap: var(--sp-2) }
-.m-label { font-family: var(--font-ar); font-size: var(--fs-body-sm); font-weight: 600; color: var(--text) }
+.m-label { font-family: var(--font-ar); font-size: var(--fs-body); font-weight: 700; color: var(--text) }
 .m-input {
   width: 100%; font-family: var(--font-body); font-size: var(--fs-body); color: var(--text);
   background: var(--surface); border: 1px solid var(--line-control); border-radius: var(--r-input);

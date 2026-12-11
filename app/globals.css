@@ -747,6 +747,9 @@ h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover { color: var(--forest); text-deco
   font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .pill--done { background: var(--success); color: var(--success-ink) }
+/* in the dark theme the success ink is mint, which disappears on the mint pill; the pill keeps the
+   light theme's pairing of a dark ink on the success fill. */
+html[data-theme="dark"] .pill--done { color: var(--on-success) }
 .pill--accent { background: var(--accent-tint); color: var(--accent-ink) }
 .pill--quiet { background: transparent; border: 1px solid var(--line-strong); color: var(--ink-2) }
 
@@ -1100,6 +1103,14 @@ pre.code, pre.out { max-width: 100% }
 /* the whole profile reads as one centred column: the heading, the cards and the way back line up on
    the same edge instead of hugging the right of a wide screen. */
 .p-wrap { max-width: 760px; margin-inline: auto }
+.profile-back { margin: var(--sp-5) 0 0 }
+.profile-back a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface);
+  color: var(--text); font-size: var(--fs-body-sm); font-weight: 600; text-decoration: none;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.profile-back a:hover { border-color: var(--accent); color: var(--accent-ink) }
 .p-cards { display: grid; gap: var(--sp-3) }
 .p-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);

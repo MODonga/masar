@@ -23,7 +23,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
       </div>
       {verified === '1' && <p className="m-note m-note--success" role="status">الإيميل اتأكد. شكراً.</p>}
       <ProfilePanels name={u.name} email={u.email} verified={!!u.emailVerifiedAt} />
-      <p className="m-fine profile-back"><Link href="/">رجوع لطريقي</Link></p>
+      <p className="profile-back"><Link href="/">ارجع لطريقي</Link></p>
     </div>
   )
 }
