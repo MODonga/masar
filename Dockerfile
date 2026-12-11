@@ -7,7 +7,7 @@ COPY . .
 # At run time DATABASE_URL points at the volume instead (see CMD); nothing from this file is
 # ever copied over the volume.
 ENV DATABASE_URL=file:./prisma/dev.db
-RUN npm ci --no-audit --no-fund && npx prisma generate && npx prisma db push --skip-generate \
+RUN npm ci --no-audit --no-fund && npx prisma generate && npx prisma db push \
  && npx tsx scripts/seed.ts && npm run build \
  && sha256sum content/*.json | sha256sum | cut -d' ' -f1 > /app/.content-hash
 ENV NODE_ENV=production
@@ -21,4 +21,4 @@ EXPOSE 3000
 #      changed, so a code-only deploy skips it and a content deploy refreshes lessons in place.
 # This replaces the older "copy the freshly seeded dev.db over the volume" step, which reset
 # every account and every quiz attempt on each content update.
-CMD ["sh","-c","mkdir -p /data; export DATABASE_URL=file:/data/masar.db; npx prisma db push --skip-generate; H=$(cat /app/.content-hash 2>/dev/null || echo none); if [ \"$(cat /data/.content-hash 2>/dev/null)\" != \"$H\" ]; then npx tsx scripts/seed.ts && echo \"$H\" > /data/.content-hash; fi; exec npm start"]
+CMD ["sh","-c","mkdir -p /data; export DATABASE_URL=file:/data/masar.db; npx prisma db push; H=$(cat /app/.content-hash 2>/dev/null || echo none); if [ \"$(cat /data/.content-hash 2>/dev/null)\" != \"$H\" ]; then npx tsx scripts/seed.ts && echo \"$H\" > /data/.content-hash; fi; exec npm start"]
