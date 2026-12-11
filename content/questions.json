@@ -64665,32 +64665,32 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
-  "lessonKey": "qa-automation/4/0/1",
   "kind": "concept",
-  "prompt": "ليه الاختبار async؟",
+  "prompt": "إيه اللي بتعمله describe؟",
   "options": [
-   "عشان ننتظر الوعود قبل الحكم",
-   "عشان أسرع",
-   "عشان الحجم",
-   "عشان الألوان"
+   "بتجمع الحالات تحت اسم مجموعة",
+   "بتشغل الاختبار مرتين",
+   "بتقفل الملف",
+   "بتحدد المهلة"
   ],
   "correctIndex": 0,
-  "why": "من غير انتظار النتيجة بتبقى غلط.",
+  "why": "التجميع بيوضح الاسم الكامل.",
+  "lessonKey": "qa-automation/4/0/1",
   "phaseKey": "qa-automation/4",
   "id": "qa-automation/4/0/1#q1"
  },
  {
-  "lessonKey": "qa-automation/4/0/1",
   "kind": "concept",
-  "prompt": "إيه اللي بيعمله await جوه الاختبار؟",
+  "prompt": "ليه الاسم الكامل مفيد في التقرير؟",
   "options": [
-   "بيوقف لحد ما الوعد يخلص",
-   "بيشغل الاختبار مرتين",
-   "بيحذف النتيجة",
-   "بيقفل الملف"
+   "بيوضح المجموعة و الحالة مع بعض",
+   "بيقلل الحجم",
+   "بيسرع التنفيذ",
+   "بيمنع الأخطاء"
   ],
   "correctIndex": 0,
-  "why": "الانتظار هو الهدف.",
+  "why": "الفشل بيبقى مفهوم من غير فتح الملف.",
+  "lessonKey": "qa-automation/4/0/1",
   "phaseKey": "qa-automation/4",
   "id": "qa-automation/4/0/1#q2"
  },
@@ -64701,12 +64701,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "adds:pass|fails:pass",
-   "adds:pass|fails:fail",
-   "fails:fail|adds:pass",
-   "adds:fail|fails:pass"
+   "cart > adds|cart > removes|checkout > pays\n2",
+   "adds|removes|pays\n3",
+   "cart > adds|cart > removes|checkout > pays\n3",
+   "cart.adds|cart.removes|checkout.pays\n3"
   ],
-  "correctIndex": 1,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -64890,52 +64890,7 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
-  "kind": "concept",
-  "prompt": "إيه اللي بتعمله describe؟",
-  "options": [
-   "بتجمع الحالات تحت اسم مجموعة",
-   "بتشغل الاختبار مرتين",
-   "بتقفل الملف",
-   "بتحدد المهلة"
-  ],
-  "correctIndex": 0,
-  "why": "التجميع بيوضح الاسم الكامل.",
   "lessonKey": "qa-automation/4/0/3",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/3#q1"
- },
- {
-  "kind": "concept",
-  "prompt": "ليه الاسم الكامل مفيد في التقرير؟",
-  "options": [
-   "بيوضح المجموعة و الحالة مع بعض",
-   "بيقلل الحجم",
-   "بيسرع التنفيذ",
-   "بيمنع الأخطاء"
-  ],
-  "correctIndex": 0,
-  "why": "الفشل بيبقى مفهوم من غير فتح الملف.",
-  "lessonKey": "qa-automation/4/0/3",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/3#q2"
- },
- {
-  "id": "qa-automation/4/0/3#q3",
-  "lessonKey": "qa-automation/4/0/3",
-  "phaseKey": "qa-automation/4",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "cart > adds|cart > removes|checkout > pays\n2",
-   "adds|removes|pays\n3",
-   "cart > adds|cart > removes|checkout > pays\n3",
-   "cart.adds|cart.removes|checkout.pays\n3"
-  ],
-  "correctIndex": 2,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
- },
- {
-  "lessonKey": "qa-automation/4/0/4",
   "kind": "concept",
   "prompt": "إيه اللي بيتنفذ مرة واحدة بس؟",
   "options": [
@@ -64947,10 +64902,10 @@
   "correctIndex": 0,
   "why": "الدورة الكلية مرة واحدة.",
   "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/4#q1"
+  "id": "qa-automation/4/0/3#q1"
  },
  {
-  "lessonKey": "qa-automation/4/0/4",
+  "lessonKey": "qa-automation/4/0/3",
   "kind": "concept",
   "prompt": "إيه فايدة beforeEach؟",
   "options": [
@@ -64962,11 +64917,11 @@
   "correctIndex": 0,
   "why": "منع تسريب الحالة.",
   "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/4#q2"
+  "id": "qa-automation/4/0/3#q2"
  },
  {
-  "id": "qa-automation/4/0/4#q3",
-  "lessonKey": "qa-automation/4/0/4",
+  "id": "qa-automation/4/0/3#q3",
+  "lessonKey": "qa-automation/4/0/3",
   "phaseKey": "qa-automation/4",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -64980,138 +64935,48 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "lessonKey": "qa-automation/4/0/4",
   "kind": "concept",
-  "prompt": "إيه خطر الحالة المشتركة؟",
+  "prompt": "ليه الاختبار async؟",
   "options": [
-   "النتيجة بتعتمد على ترتيب التشغيل",
-   "بطء في التنفيذ",
-   "حجم أكبر",
-   "نقص في التغطية"
-  ],
-  "correctIndex": 0,
-  "why": "الاختبارات مش مستقلة.",
-  "lessonKey": "qa-automation/4/0/5",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/5#q1"
- },
- {
-  "kind": "concept",
-  "prompt": "إيه الحل؟",
-  "options": [
-   "تجهيز و تصفير الحالة لكل اختبار",
-   "تشغيل الاختبارات بالترتيب",
-   "زيادة المهل",
-   "تعطيل الاختبار التاني"
-  ],
-  "correctIndex": 0,
-  "why": "كل اختبار يبدأ من نفس النقطة.",
-  "lessonKey": "qa-automation/4/0/5",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/5#q2"
- },
- {
-  "id": "qa-automation/4/0/5#q3",
-  "lessonKey": "qa-automation/4/0/5",
-  "phaseKey": "qa-automation/4",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "1\n2\n0",
-   "0\n1\n0",
-   "1\n1\n0",
-   "1\n1\n1"
-  ],
-  "correctIndex": 2,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
- },
- {
-  "lessonKey": "qa-automation/4/0/6",
-  "kind": "concept",
-  "prompt": "إيه فايدة الـ factory؟",
-  "options": [
-   "كائن كامل بقيم افتراضية و تغيير المهم بس",
-   "تقليل الملفات",
-   "زيادة السرعة",
-   "فحص الأمان"
-  ],
-  "correctIndex": 0,
-  "why": "الاختبار يوضح الفرق المهم.",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/6#q1"
- },
- {
-  "lessonKey": "qa-automation/4/0/6",
-  "kind": "concept",
-  "prompt": "إيه اللي بيغلب عند التعارض؟",
-  "options": [
-   "القيمة اللي بتبعتها للـ factory",
-   "القيمة الافتراضية",
-   "أول قيمة",
-   "آخر قيمة في الملف"
-  ],
-  "correctIndex": 0,
-  "why": "الـ overrides بتغلب الافتراضي.",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/6#q2"
- },
- {
-  "id": "qa-automation/4/0/6#q3",
-  "lessonKey": "qa-automation/4/0/6",
-  "phaseKey": "qa-automation/4",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"viewer\",\"active\":true}\ntrue",
-   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"role\":\"admin\",\"active\":false}\nfalse",
-   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\nfalse",
-   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\ntrue"
-  ],
-  "correctIndex": 3,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
- },
- {
-  "lessonKey": "qa-automation/4/0/7",
-  "kind": "concept",
-  "prompt": "إمتى الـ retry مفيد؟",
-  "options": [
-   "مع الفشل المؤقت",
-   "مع كل فشل",
-   "مع الاختبارات السريعة",
-   "مع الأخطاء المنطقية"
-  ],
-  "correctIndex": 0,
-  "why": "الإعادة بتخفي العيب لو سببه ثابت.",
-  "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/7#q1"
- },
- {
-  "lessonKey": "qa-automation/4/0/7",
-  "kind": "concept",
-  "prompt": "ليه عدد المحاولات لازم يكون محدد؟",
-  "options": [
-   "عشان ما يفضلش يلف للأبد",
-   "عشان التقرير",
+   "عشان ننتظر الوعود قبل الحكم",
+   "عشان أسرع",
    "عشان الحجم",
-   "عشان الترتيب"
+   "عشان الألوان"
   ],
   "correctIndex": 0,
-  "why": "حد واضح للانتظار.",
+  "why": "من غير انتظار النتيجة بتبقى غلط.",
   "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/7#q2"
+  "id": "qa-automation/4/0/4#q1"
  },
  {
-  "id": "qa-automation/4/0/7#q3",
-  "lessonKey": "qa-automation/4/0/7",
+  "lessonKey": "qa-automation/4/0/4",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله await جوه الاختبار؟",
+  "options": [
+   "بيوقف لحد ما الوعد يخلص",
+   "بيشغل الاختبار مرتين",
+   "بيحذف النتيجة",
+   "بيقفل الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الانتظار هو الهدف.",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/4#q2"
+ },
+ {
+  "id": "qa-automation/4/0/4#q3",
+  "lessonKey": "qa-automation/4/0/4",
   "phaseKey": "qa-automation/4",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "passed on attempt 3\nfailed after 2",
-   "passed on attempt 1\nfailed after 2",
-   "passed on attempt 3\nfailed after 3",
-   "failed after 3\nfailed after 2"
+   "adds:pass|fails:pass",
+   "adds:pass|fails:fail",
+   "fails:fail|adds:pass",
+   "adds:fail|fails:pass"
   ],
-  "correctIndex": 0,
+  "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -65125,9 +64990,9 @@
   ],
   "correctIndex": 0,
   "why": "الرفض جزء من السلوك.",
-  "lessonKey": "qa-automation/4/0/8",
+  "lessonKey": "qa-automation/4/0/5",
   "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/8#q1"
+  "id": "qa-automation/4/0/5#q1"
  },
  {
   "kind": "concept",
@@ -65140,13 +65005,13 @@
   ],
   "correctIndex": 0,
   "why": "القيمة النصية مالهاش message.",
-  "lessonKey": "qa-automation/4/0/8",
+  "lessonKey": "qa-automation/4/0/5",
   "phaseKey": "qa-automation/4",
-  "id": "qa-automation/4/0/8#q2"
+  "id": "qa-automation/4/0/5#q2"
  },
  {
-  "id": "qa-automation/4/0/8#q3",
-  "lessonKey": "qa-automation/4/0/8",
+  "id": "qa-automation/4/0/5#q3",
+  "lessonKey": "qa-automation/4/0/5",
   "phaseKey": "qa-automation/4",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -65157,6 +65022,141 @@
    "resolved:ok\nresolved:boom\nrejected:undefined"
   ],
   "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه خطر الحالة المشتركة؟",
+  "options": [
+   "النتيجة بتعتمد على ترتيب التشغيل",
+   "بطء في التنفيذ",
+   "حجم أكبر",
+   "نقص في التغطية"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبارات مش مستقلة.",
+  "lessonKey": "qa-automation/4/0/6",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/6#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه الحل؟",
+  "options": [
+   "تجهيز و تصفير الحالة لكل اختبار",
+   "تشغيل الاختبارات بالترتيب",
+   "زيادة المهل",
+   "تعطيل الاختبار التاني"
+  ],
+  "correctIndex": 0,
+  "why": "كل اختبار يبدأ من نفس النقطة.",
+  "lessonKey": "qa-automation/4/0/6",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/6#q2"
+ },
+ {
+  "id": "qa-automation/4/0/6#q3",
+  "lessonKey": "qa-automation/4/0/6",
+  "phaseKey": "qa-automation/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "1\n2\n0",
+   "0\n1\n0",
+   "1\n1\n0",
+   "1\n1\n1"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "qa-automation/4/0/7",
+  "kind": "concept",
+  "prompt": "إيه فايدة الـ factory؟",
+  "options": [
+   "كائن كامل بقيم افتراضية و تغيير المهم بس",
+   "تقليل الملفات",
+   "زيادة السرعة",
+   "فحص الأمان"
+  ],
+  "correctIndex": 0,
+  "why": "الاختبار يوضح الفرق المهم.",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/7#q1"
+ },
+ {
+  "lessonKey": "qa-automation/4/0/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيغلب عند التعارض؟",
+  "options": [
+   "القيمة اللي بتبعتها للـ factory",
+   "القيمة الافتراضية",
+   "أول قيمة",
+   "آخر قيمة في الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الـ overrides بتغلب الافتراضي.",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/7#q2"
+ },
+ {
+  "id": "qa-automation/4/0/7#q3",
+  "lessonKey": "qa-automation/4/0/7",
+  "phaseKey": "qa-automation/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"viewer\",\"active\":true}\ntrue",
+   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"role\":\"admin\",\"active\":false}\nfalse",
+   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\nfalse",
+   "{\"id\":1,\"role\":\"viewer\",\"active\":true}\n{\"id\":1,\"role\":\"admin\",\"active\":false}\ntrue"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "qa-automation/4/0/8",
+  "kind": "concept",
+  "prompt": "إمتى الـ retry مفيد؟",
+  "options": [
+   "مع الفشل المؤقت",
+   "مع كل فشل",
+   "مع الاختبارات السريعة",
+   "مع الأخطاء المنطقية"
+  ],
+  "correctIndex": 0,
+  "why": "الإعادة بتخفي العيب لو سببه ثابت.",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/8#q1"
+ },
+ {
+  "lessonKey": "qa-automation/4/0/8",
+  "kind": "concept",
+  "prompt": "ليه عدد المحاولات لازم يكون محدد؟",
+  "options": [
+   "عشان ما يفضلش يلف للأبد",
+   "عشان التقرير",
+   "عشان الحجم",
+   "عشان الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "حد واضح للانتظار.",
+  "phaseKey": "qa-automation/4",
+  "id": "qa-automation/4/0/8#q2"
+ },
+ {
+  "id": "qa-automation/4/0/8#q3",
+  "lessonKey": "qa-automation/4/0/8",
+  "phaseKey": "qa-automation/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "passed on attempt 3\nfailed after 2",
+   "passed on attempt 1\nfailed after 2",
+   "passed on attempt 3\nfailed after 3",
+   "failed after 3\nfailed after 2"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {

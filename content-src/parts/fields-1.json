@@ -4201,7 +4201,7 @@
        "source": "node-test"
       },
       {
-       "name": "Async/Await in Tests",
+       "name": "Test Structure with node:test",
        "source": "node-test"
       },
       {
@@ -4209,11 +4209,15 @@
        "source": "node-test"
       },
       {
-       "name": "Test Structure with node:test",
+       "name": "Setup & Teardown Hooks",
        "source": "node-test"
       },
       {
-       "name": "Setup & Teardown Hooks",
+       "name": "Async/Await in Tests",
+       "source": "node-test"
+      },
+      {
+       "name": "Promise Rejection Cases",
        "source": "node-test"
       },
       {
@@ -4226,10 +4230,6 @@
       },
       {
        "name": "Error Handling & Retries",
-       "source": "node-test"
-      },
-      {
-       "name": "Promise Rejection Cases",
        "source": "node-test"
       },
       {
@@ -13873,7 +13873,7 @@
    "expected": "ok\nno throw\nassertions ok\n"
   },
   {
-   "key": "qa-automation/4/0/1",
+   "key": "qa-automation/4/0/4",
    "topic": "Async/Await in Tests",
    "sourceSlug": "node-test",
    "explanation": "الاختبارات اللي بتستنى وعود لازم تتكتب async و تنتظر كل خطوة، و إلا النتيجة بتتحسب قبل ما تخلص.\nالـ runner بيجمع النتائج بعد انتظار كل اختبار بالترتيب.",
@@ -13897,7 +13897,7 @@
    "expected": "adds:pass|fails:fail\n"
   },
   {
-   "key": "qa-automation/4/0/4",
+   "key": "qa-automation/4/0/3",
    "topic": "Setup & Teardown Hooks",
    "sourceSlug": "node-test",
    "explanation": "الـ hook اللي بيتنفذ مرة قبل الكل و مرة بعد الكل بيفتح و يقفل المورد مرة واحدة.\nالـ beforeEach بيتنفذ لكل اختبار، فالحالة بتبدأ نظيفة كل مرة.",
@@ -13922,7 +13922,7 @@
    "expected": "before,each 1,each 2,after\n2\n"
   },
   {
-   "key": "qa-automation/4/0/7",
+   "key": "qa-automation/4/0/8",
    "topic": "Error Handling & Retries",
    "sourceSlug": "node-test",
    "explanation": "إعادة المحاولة بتشتغل مع الفشل المؤقت بس، و لازم يكون عدد المحاولات محدد.\nالرسالة بتقول نجحت في أي محاولة أو فشلت بعد كل المحاولات، فالتقرير واضح.",
@@ -13946,7 +13946,7 @@
    "expected": "passed on attempt 3\nfailed after 2\n"
   },
   {
-   "key": "qa-automation/4/0/6",
+   "key": "qa-automation/4/0/7",
    "topic": "Fixtures & Factories",
    "sourceSlug": "node-test",
    "explanation": "الـ factory بتبني كائن كامل بقيم افتراضية، و بتسمح بتغيير الحقول اللي الاختبار محتاجها بس.\nكده الاختبار بيوضح الفرق المهم بدل ما يكتب كل الحقول كل مرة.",
@@ -14009,7 +14009,7 @@
     "adds|removes|pays\n3",
     "cart.adds|cart.removes|checkout.pays\n3"
    ],
-   "key": "qa-automation/4/0/3",
+   "key": "qa-automation/4/0/1",
    "topic": "Test Structure with node:test",
    "lang": "js",
    "trackSlug": "qa-automation",
@@ -14033,7 +14033,7 @@
     "0\n1\n0",
     "1\n1\n1"
    ],
-   "key": "qa-automation/4/0/5",
+   "key": "qa-automation/4/0/6",
    "topic": "Test Isolation & Shared State",
    "lang": "js",
    "trackSlug": "qa-automation",
@@ -14058,7 +14058,7 @@
     "resolved:ok\nrejected:Error: boom\nrejected:undefined",
     "resolved:ok\nresolved:boom\nrejected:undefined"
    ],
-   "key": "qa-automation/4/0/8",
+   "key": "qa-automation/4/0/5",
    "topic": "Promise Rejection Cases",
    "lang": "js",
    "trackSlug": "qa-automation",
@@ -27866,7 +27866,7 @@
    "id": "qa-automation/4/0/2#q2"
   },
   {
-   "lessonKey": "qa-automation/4/0/1",
+   "lessonKey": "qa-automation/4/0/4",
    "kind": "concept",
    "prompt": "ليه الاختبار async؟",
    "options": [
@@ -27878,10 +27878,10 @@
    "correctIndex": 0,
    "why": "من غير انتظار النتيجة بتبقى غلط.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/1#q1"
+   "id": "qa-automation/4/0/4#q1"
   },
   {
-   "lessonKey": "qa-automation/4/0/1",
+   "lessonKey": "qa-automation/4/0/4",
    "kind": "concept",
    "prompt": "إيه اللي بيعمله await جوه الاختبار؟",
    "options": [
@@ -27893,10 +27893,10 @@
    "correctIndex": 0,
    "why": "الانتظار هو الهدف.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/1#q2"
+   "id": "qa-automation/4/0/4#q2"
   },
   {
-   "lessonKey": "qa-automation/4/0/4",
+   "lessonKey": "qa-automation/4/0/3",
    "kind": "concept",
    "prompt": "إيه اللي بيتنفذ مرة واحدة بس؟",
    "options": [
@@ -27908,10 +27908,10 @@
    "correctIndex": 0,
    "why": "الدورة الكلية مرة واحدة.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/4#q1"
+   "id": "qa-automation/4/0/3#q1"
   },
   {
-   "lessonKey": "qa-automation/4/0/4",
+   "lessonKey": "qa-automation/4/0/3",
    "kind": "concept",
    "prompt": "إيه فايدة beforeEach؟",
    "options": [
@@ -27923,10 +27923,10 @@
    "correctIndex": 0,
    "why": "منع تسريب الحالة.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/4#q2"
+   "id": "qa-automation/4/0/3#q2"
   },
   {
-   "lessonKey": "qa-automation/4/0/7",
+   "lessonKey": "qa-automation/4/0/8",
    "kind": "concept",
    "prompt": "إمتى الـ retry مفيد؟",
    "options": [
@@ -27938,10 +27938,10 @@
    "correctIndex": 0,
    "why": "الإعادة بتخفي العيب لو سببه ثابت.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/7#q1"
+   "id": "qa-automation/4/0/8#q1"
   },
   {
-   "lessonKey": "qa-automation/4/0/7",
+   "lessonKey": "qa-automation/4/0/8",
    "kind": "concept",
    "prompt": "ليه عدد المحاولات لازم يكون محدد؟",
    "options": [
@@ -27953,10 +27953,10 @@
    "correctIndex": 0,
    "why": "حد واضح للانتظار.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/7#q2"
+   "id": "qa-automation/4/0/8#q2"
   },
   {
-   "lessonKey": "qa-automation/4/0/6",
+   "lessonKey": "qa-automation/4/0/7",
    "kind": "concept",
    "prompt": "إيه فايدة الـ factory؟",
    "options": [
@@ -27968,10 +27968,10 @@
    "correctIndex": 0,
    "why": "الاختبار يوضح الفرق المهم.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/6#q1"
+   "id": "qa-automation/4/0/7#q1"
   },
   {
-   "lessonKey": "qa-automation/4/0/6",
+   "lessonKey": "qa-automation/4/0/7",
    "kind": "concept",
    "prompt": "إيه اللي بيغلب عند التعارض؟",
    "options": [
@@ -27983,7 +27983,7 @@
    "correctIndex": 0,
    "why": "الـ overrides بتغلب الافتراضي.",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/6#q2"
+   "id": "qa-automation/4/0/7#q2"
   },
   {
    "kind": "concept",
@@ -28026,9 +28026,9 @@
    ],
    "correctIndex": 0,
    "why": "التجميع بيوضح الاسم الكامل.",
-   "lessonKey": "qa-automation/4/0/3",
+   "lessonKey": "qa-automation/4/0/1",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/3#q1"
+   "id": "qa-automation/4/0/1#q1"
   },
   {
    "kind": "concept",
@@ -28041,9 +28041,9 @@
    ],
    "correctIndex": 0,
    "why": "الفشل بيبقى مفهوم من غير فتح الملف.",
-   "lessonKey": "qa-automation/4/0/3",
+   "lessonKey": "qa-automation/4/0/1",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/3#q2"
+   "id": "qa-automation/4/0/1#q2"
   },
   {
    "kind": "concept",
@@ -28056,9 +28056,9 @@
    ],
    "correctIndex": 0,
    "why": "الاختبارات مش مستقلة.",
-   "lessonKey": "qa-automation/4/0/5",
+   "lessonKey": "qa-automation/4/0/6",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/5#q1"
+   "id": "qa-automation/4/0/6#q1"
   },
   {
    "kind": "concept",
@@ -28071,9 +28071,9 @@
    ],
    "correctIndex": 0,
    "why": "كل اختبار يبدأ من نفس النقطة.",
-   "lessonKey": "qa-automation/4/0/5",
+   "lessonKey": "qa-automation/4/0/6",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/5#q2"
+   "id": "qa-automation/4/0/6#q2"
   },
   {
    "kind": "concept",
@@ -28086,9 +28086,9 @@
    ],
    "correctIndex": 0,
    "why": "الرفض جزء من السلوك.",
-   "lessonKey": "qa-automation/4/0/8",
+   "lessonKey": "qa-automation/4/0/5",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/8#q1"
+   "id": "qa-automation/4/0/5#q1"
   },
   {
    "kind": "concept",
@@ -28101,9 +28101,9 @@
    ],
    "correctIndex": 0,
    "why": "القيمة النصية مالهاش message.",
-   "lessonKey": "qa-automation/4/0/8",
+   "lessonKey": "qa-automation/4/0/5",
    "phaseKey": "qa-automation/4",
-   "id": "qa-automation/4/0/8#q2"
+   "id": "qa-automation/4/0/5#q2"
   },
   {
    "kind": "concept",
@@ -36851,8 +36851,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/1#q3",
-   "lessonKey": "qa-automation/4/0/1",
+   "id": "qa-automation/4/0/4#q3",
+   "lessonKey": "qa-automation/4/0/4",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -36866,8 +36866,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/4#q3",
-   "lessonKey": "qa-automation/4/0/4",
+   "id": "qa-automation/4/0/3#q3",
+   "lessonKey": "qa-automation/4/0/3",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -36881,8 +36881,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/7#q3",
-   "lessonKey": "qa-automation/4/0/7",
+   "id": "qa-automation/4/0/8#q3",
+   "lessonKey": "qa-automation/4/0/8",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -36896,8 +36896,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/6#q3",
-   "lessonKey": "qa-automation/4/0/6",
+   "id": "qa-automation/4/0/7#q3",
+   "lessonKey": "qa-automation/4/0/7",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -36926,8 +36926,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/3#q3",
-   "lessonKey": "qa-automation/4/0/3",
+   "id": "qa-automation/4/0/1#q3",
+   "lessonKey": "qa-automation/4/0/1",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -36941,8 +36941,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/5#q3",
-   "lessonKey": "qa-automation/4/0/5",
+   "id": "qa-automation/4/0/6#q3",
+   "lessonKey": "qa-automation/4/0/6",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -36956,8 +36956,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "qa-automation/4/0/8#q3",
-   "lessonKey": "qa-automation/4/0/8",
+   "id": "qa-automation/4/0/5#q3",
+   "lessonKey": "qa-automation/4/0/5",
    "phaseKey": "qa-automation/4",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",

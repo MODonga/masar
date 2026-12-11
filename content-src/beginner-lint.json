@@ -732,6 +732,12 @@
   "detail": "try/catch"
  },
  {
+  "rule": "term-before-taught",
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/5",
+  "detail": "try/catch"
+ },
+ {
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/1/0/0",

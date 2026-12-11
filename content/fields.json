@@ -3544,7 +3544,7 @@
         "source": "node-test"
        },
        {
-        "name": "Async/Await in Tests",
+        "name": "Test Structure with node:test",
         "source": "node-test"
        },
        {
@@ -3552,11 +3552,15 @@
         "source": "node-test"
        },
        {
-        "name": "Test Structure with node:test",
+        "name": "Setup & Teardown Hooks",
         "source": "node-test"
        },
        {
-        "name": "Setup & Teardown Hooks",
+        "name": "Async/Await in Tests",
+        "source": "node-test"
+       },
+       {
+        "name": "Promise Rejection Cases",
         "source": "node-test"
        },
        {
@@ -3569,10 +3573,6 @@
        },
        {
         "name": "Error Handling & Retries",
-        "source": "node-test"
-       },
-       {
-        "name": "Promise Rejection Cases",
         "source": "node-test"
        },
        {
