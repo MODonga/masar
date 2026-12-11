@@ -6,8 +6,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const [track, phaseArg] = process.argv.slice(2)
+const [track, phaseArg, topicArgRaw] = process.argv.slice(2)
 const phase = String(phaseArg)
+const topicArg = topicArgRaw === undefined ? null : Number(topicArgRaw)
 const fields = JSON.parse(fs.readFileSync('content/fields.json', 'utf8'))
 const backend = JSON.parse(fs.readFileSync('content/backend.json', 'utf8'))
 const SLUG = {
@@ -17,16 +18,22 @@ const SLUG = {
   'Game Development Engineering': 'game-dev', 'Odoo ERP Development & Business Systems': 'odoo',
   'Web Frontend Engineering': 'web', 'UI Design': 'ui-design',
 }
-let items = []
-if (track === 'backend') {
-  items = (backend.find((p) => String(p.order) === phase)?.topics || []).flatMap((t) => t.items)
-} else {
+const topicsOf = (() => {
+  if (track === 'backend') return backend.find((p) => String(p.order) === phase)?.topics || []
   const f = fields.find((x) => SLUG[x.title] === track)
-  items = (f?.phaseTopics?.find((p) => String(p.order) === phase)?.topics || []).flatMap((t) => t.items)
+  return f?.phaseTopics?.find((p) => String(p.order) === phase)?.topics || []
+})()
+const items = topicsOf.flatMap((t) => t.items)
+// A phase can hold several topics; keys carry the topic index, so an alignment pass is scoped to one.
+const inScope = (key) => {
+  if (!String(key).startsWith(`${track}/${phase}/`)) return false
+  if (topicArg === null) return true
+  return Number(String(key).slice(`${track}/${phase}/`.length).split('/')[0]) === topicArg
 }
+const scopeItems = topicArg === null ? items : (topicsOf[topicArg]?.items || [])
 if (!items.length) { console.error(`no items for ${track}/${phase}`); process.exit(1) }
 const indexByName = new Map()
-items.forEach((it, i) => { if (!indexByName.has(it.name)) indexByName.set(it.name, i) })
+scopeItems.forEach((it, i) => { if (!indexByName.has(it.name)) indexByName.set(it.name, i) })
 
 const partsDir = 'content-src/parts'
 const files = fs.readdirSync(partsDir).filter((f) => f.endsWith('.json'))
@@ -38,12 +45,12 @@ for (const f of files) {
   const d = JSON.parse(fs.readFileSync(p, 'utf8'))
   let dirty = false
   for (const l of d.lessons || []) {
-    if (!String(l.key).startsWith(prefix)) continue
+    if (!inScope(l.key)) continue
     const target = indexByName.get(l.topic)
     if (target === undefined) continue
     const parts = l.key.slice(prefix.length).split('/')
     const nk = `${prefix}${parts[0]}/${target}`
-    const item = items[target]
+    const item = scopeItems[target]
     if (nk !== l.key || l.sourceSlug !== item.source) {
       keyMap.set(l.key, nk)
       l.key = nk
@@ -70,12 +77,12 @@ const baseQuestions = JSON.parse(fs.readFileSync(QP, 'utf8'))
 const baseMap = new Map()
 let baseMoved = 0
 for (const l of baseLessons) {
-  if (!String(l.key).startsWith(prefix)) continue
+  if (!inScope(l.key)) continue
   const target = indexByName.get(l.topic)
   if (target === undefined) continue
   const parts = l.key.slice(prefix.length).split('/')
   const nk = `${prefix}${parts[0]}/${target}`
-  const item = items[target]
+  const item = scopeItems[target]
   if (nk !== l.key || l.sourceSlug !== item.source) {
     baseMap.set(l.key, nk)
     l.key = nk

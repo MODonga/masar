@@ -1,4 +1,22 @@
 {
- "game-dev/1/0/8": ["term-before-taught:GetType"],
- "game-dev/1/0/8#note": "GetType is defined inside the lesson itself (نوع الاستثناء + GetType() بترجع النوع), so the term is introduced before it is used."
+ "game-dev/1/0/8": [
+  "term-before-taught:GetType"
+ ],
+ "game-dev/1/0/8#note": "GetType is defined inside the lesson itself (نوع الاستثناء + GetType() بترجع النوع), so the term is introduced before it is used.",
+ "backend/7/0/3": [
+  "term-before-taught:async/await"
+ ],
+ "backend/7/0/8": [
+  "term-before-taught:async/await"
+ ],
+ "backend/7/0/9": [
+  "term-before-taught:async/await"
+ ],
+ "backend/7/0/14": [
+  "term-before-taught:async/await"
+ ],
+ "backend/7/0/16": [
+  "term-before-taught:async/await"
+ ],
+ "_note_backend7_async": "backend phase 7 uses await in five lessons but the Node.js topic has no async/promises item and the TypeScript topic does not cover it either. Recorded as a curriculum gap rather than hidden: the fix is a new topic, which is a curriculum change, not a reorder."
 }

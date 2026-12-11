@@ -7,7 +7,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const [track, phaseArg, orderArg] = process.argv.slice(2)
+const raw = process.argv.slice(2)
+// usage: <track> <phase> <order,...>  or  <track> <phase> <topicIndex> <order,...>
+const topicArg = raw.length > 3 ? Number(raw[2]) : null
+const [track, phaseArg] = raw
+const orderArg = raw.length > 3 ? raw[3] : raw[2]
 const phase = String(phaseArg)
 const newOrder = String(orderArg || '').split(',').map(Number)
 if (!track || !phase || !newOrder.length) {
@@ -35,8 +39,9 @@ for (const f of files) {
   let dirty = false
   for (const ph of d.phases || []) {
     if (String(ph.track) !== track || String(ph.order) !== phase) continue
-    for (const tp of ph.topics || []) {
-      tp.items = reorderItems(tp.items || [], `${f} ${track}/${phase}`)
+    for (const [ti, tp] of (ph.topics || []).entries()) {
+      if (topicArg !== null && ti !== topicArg) continue
+      tp.items = reorderItems(tp.items || [], `${f} ${track}/${phase}/${ti}`)
       movedItems = tp.items.length
       inPart = true
       dirty = true
@@ -50,8 +55,9 @@ if (!inPart && track === 'backend') {
   const backend = JSON.parse(fs.readFileSync(bp, 'utf8'))
   const ph = backend.find((p) => String(p.order) === phase)
   if (!ph) { console.error(`phase backend/${phase} not in backend.json`); process.exit(1) }
-  for (const tp of ph.topics || []) {
-    tp.items = reorderItems(tp.items || [], `content/backend.json ${track}/${phase}`)
+  for (const [ti, tp] of (ph.topics || []).entries()) {
+    if (topicArg !== null && ti !== topicArg) continue
+    tp.items = reorderItems(tp.items || [], `content/backend.json ${track}/${phase}/${ti}`)
     movedItems = tp.items.length
   }
   fs.writeFileSync(bp, JSON.stringify(backend, null, 1) + '\n')
@@ -62,6 +68,7 @@ const remap = (key) => {
   if (!key || !key.startsWith(prefix)) return key
   const rest = key.slice(prefix.length).split('/')
   if (rest.length !== 2) return key
+  if (topicArg !== null && Number(rest[0]) !== topicArg) return key
   const old = Number(rest[1])
   if (!(old in newIndexAt)) return key
   return `${prefix}${rest[0]}/${newIndexAt[old]}`

@@ -12784,30 +12784,30 @@
   "lessonKey": "backend/7/0/1",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "إيه شغل path.join؟",
+  "prompt": "مين بيشتغل الأول بعد الكود المتزامن؟",
   "options": [
-   "بيقرا الملف",
-   "بيدمج أجزاء المسار و بيحل .. و .",
-   "بيتأكد إن الملف موجود",
-   "بيعمل فولدر جديد"
+   "setTimeout",
+   "process.nextTick",
+   "Promise.then",
+   "setImmediate"
   ],
   "correctIndex": 1,
-  "why": "join بيدمج و بيعمل normalize للمسار بدون لمس القرص."
+  "why": "طابور nextTick بيتفرّغ قبل الـ promises."
  },
  {
   "id": "backend/7/0/1#q2",
   "lessonKey": "backend/7/0/1",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "ليه نستخدم path بدل دمج النصوص بـ +؟",
+  "prompt": "setTimeout بـ 10 معناها إيه بالظبط؟",
   "options": [
-   "عشان أسرع في الأداء",
-   "عشان بيشفّر المسار",
-   "عشان بيتحقق من الصلاحيات",
-   "عشان الفاصل بيتغير بين Windows و POSIX"
+   "هينفذ بعد 10ms بالظبط",
+   "هينفذ فورا",
+   "هيتجاهل لو الـ loop مشغول",
+   "أقل وقت قبل ما الـ callback يتجدول، مش ضمان"
   ],
   "correctIndex": 3,
-  "why": "path بيتعامل مع فواصل المسارات حسب النظام."
+  "why": "الـ delay حد أدنى."
  },
  {
   "id": "backend/7/0/1#q3",
@@ -12816,10 +12816,10 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "/app/src/data/a.json\n.json\na\n/app/src/data",
-   "/app/data/a.json\njson\na.json\n/app",
-   "/app/data/a.json\n.json\na\n/app/data",
-   "/app/data\na\n.json\n/app/data/a.json"
+   "sync 1\ntick\npromise\nsync 2\ntimeout",
+   "sync 1\nsync 2\ntimeout\ntick\npromise",
+   "sync 1\nsync 2\npromise\ntick\ntimeout",
+   "timeout\ntick\npromise\nsync 2\nsync 1"
   ],
   "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
@@ -12827,6 +12827,51 @@
  {
   "id": "backend/7/0/10#q1",
   "lessonKey": "backend/7/0/10",
+  "phaseKey": "backend/7",
+  "kind": "concept",
+  "prompt": "process.argv فيه إيه؟",
+  "options": [
+   "مسار node و مسار السكربت ثم باقي الـ arguments",
+   "متغيرات البيئة",
+   "الـ modules المحمّلة",
+   "الـ ports المفتوحة"
+  ],
+  "correctIndex": 0,
+  "why": "أول عنصرين هما node والسكربت."
+ },
+ {
+  "id": "backend/7/0/10#q2",
+  "lessonKey": "backend/7/0/10",
+  "phaseKey": "backend/7",
+  "kind": "concept",
+  "prompt": "ليه exitCode أحسن من process.exit()؟",
+  "options": [
+   "بيطلع أسرع",
+   "بيمسح الـ env",
+   "بيسيب الشغل المعلّق يخلص قبل الخروج",
+   "بيمنع الـ errors"
+  ],
+  "correctIndex": 2,
+  "why": "process.exit بيقطع كل حاجة فورا."
+ },
+ {
+  "id": "backend/7/0/10#q3",
+  "lessonKey": "backend/7/0/10",
+  "phaseKey": "backend/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "dev\n3\nnumber\nunset",
+   "dev\n2\nnumber\nunset",
+   "dev\n2\nstring\nunset",
+   "unset\nnumber\n2\ndev"
+  ],
+  "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/7/0/11#q1",
+  "lessonKey": "backend/7/0/11",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "sha256 hex طوله كام؟",
@@ -12840,8 +12885,8 @@
   "why": "256 bit = 32 bytes = 64 hex."
  },
  {
-  "id": "backend/7/0/10#q2",
-  "lessonKey": "backend/7/0/10",
+  "id": "backend/7/0/11#q2",
+  "lessonKey": "backend/7/0/11",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "ليه timingSafeEqual؟",
@@ -12855,8 +12900,8 @@
   "why": "المقارنة العادية بتخرج بدري عند أول اختلاف."
  },
  {
-  "id": "backend/7/0/10#q3",
-  "lessonKey": "backend/7/0/10",
+  "id": "backend/7/0/11#q3",
+  "lessonKey": "backend/7/0/11",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -12870,8 +12915,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/11#q1",
-  "lessonKey": "backend/7/0/11",
+  "id": "backend/7/0/12#q1",
+  "lessonKey": "backend/7/0/12",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "امتى نستخدم Worker threads؟",
@@ -12885,8 +12930,8 @@
   "why": "الـ I/O أصلا async، الـ CPU هو اللي بيعلق الـ loop."
  },
  {
-  "id": "backend/7/0/11#q2",
-  "lessonKey": "backend/7/0/11",
+  "id": "backend/7/0/12#q2",
+  "lessonKey": "backend/7/0/12",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "الـ threads بتتبادل الداتا إزاي؟",
@@ -12900,8 +12945,8 @@
   "why": "الرسائل بتتنسخ بين الـ threads."
  },
  {
-  "id": "backend/7/0/11#q3",
-  "lessonKey": "backend/7/0/11",
+  "id": "backend/7/0/12#q3",
+  "lessonKey": "backend/7/0/12",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -12915,8 +12960,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/12#q1",
-  "lessonKey": "backend/7/0/12",
+  "id": "backend/7/0/13#q1",
+  "lessonKey": "backend/7/0/13",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "ليه execFile أأمن من exec مع input من المستخدم؟",
@@ -12930,8 +12975,8 @@
   "why": "من غير shell الـ metacharacters مش بتتفسر."
  },
  {
-  "id": "backend/7/0/12#q2",
-  "lessonKey": "backend/7/0/12",
+  "id": "backend/7/0/13#q2",
+  "lessonKey": "backend/7/0/13",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "process.execPath بيرجّع إيه؟",
@@ -12945,8 +12990,8 @@
   "why": "ده الـ binary اللي شغّل العملية."
  },
  {
-  "id": "backend/7/0/12#q3",
-  "lessonKey": "backend/7/0/12",
+  "id": "backend/7/0/13#q3",
+  "lessonKey": "backend/7/0/13",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -12960,8 +13005,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/13#q1",
-  "lessonKey": "backend/7/0/13",
+  "id": "backend/7/0/14#q1",
+  "lessonKey": "backend/7/0/14",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "الـ test في node:test بيفشل امتى؟",
@@ -12975,8 +13020,8 @@
   "why": "أي throw غير معالج بيفشّل الـ test."
  },
  {
-  "id": "backend/7/0/13#q2",
-  "lessonKey": "backend/7/0/13",
+  "id": "backend/7/0/14#q2",
+  "lessonKey": "backend/7/0/14",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "إيه فايدة run()؟",
@@ -12990,8 +13035,8 @@
   "why": "run بيرجّع stream من الأحداث."
  },
  {
-  "id": "backend/7/0/13#q3",
-  "lessonKey": "backend/7/0/13",
+  "id": "backend/7/0/14#q3",
+  "lessonKey": "backend/7/0/14",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13005,8 +13050,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/14#q1",
-  "lessonKey": "backend/7/0/14",
+  "id": "backend/7/0/15#q1",
+  "lessonKey": "backend/7/0/15",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "الفرق بين assert.equal في strict mode و loose؟",
@@ -13020,8 +13065,8 @@
   "why": "في strict 1 و \"1\" مش متساويين."
  },
  {
-  "id": "backend/7/0/14#q2",
-  "lessonKey": "backend/7/0/14",
+  "id": "backend/7/0/15#q2",
+  "lessonKey": "backend/7/0/15",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "deepStrictEqual بيقارن إيه؟",
@@ -13035,8 +13080,8 @@
   "why": "بيقارن العناصر داخليا."
  },
  {
-  "id": "backend/7/0/14#q3",
-  "lessonKey": "backend/7/0/14",
+  "id": "backend/7/0/15#q3",
+  "lessonKey": "backend/7/0/15",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13050,8 +13095,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/15#q1",
-  "lessonKey": "backend/7/0/15",
+  "id": "backend/7/0/16#q1",
+  "lessonKey": "backend/7/0/16",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "promisify بيشتغل على أي function؟",
@@ -13065,8 +13110,8 @@
   "why": "لازم تتبع error-first callback."
  },
  {
-  "id": "backend/7/0/15#q2",
-  "lessonKey": "backend/7/0/15",
+  "id": "backend/7/0/16#q2",
+  "lessonKey": "backend/7/0/16",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "depth في inspect بتحدد إيه؟",
@@ -13080,8 +13125,8 @@
   "why": "بعد الحد بيظهر [Object]."
  },
  {
-  "id": "backend/7/0/15#q3",
-  "lessonKey": "backend/7/0/15",
+  "id": "backend/7/0/16#q3",
+  "lessonKey": "backend/7/0/16",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13095,8 +13140,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/16#q1",
-  "lessonKey": "backend/7/0/16",
+  "id": "backend/7/0/17#q1",
+  "lessonKey": "backend/7/0/17",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "os.EOL على Linux؟",
@@ -13110,8 +13155,8 @@
   "why": "Windows بس بيستخدم \\r\\n."
  },
  {
-  "id": "backend/7/0/16#q2",
-  "lessonKey": "backend/7/0/16",
+  "id": "backend/7/0/17#q2",
+  "lessonKey": "backend/7/0/17",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "ليه os.cpus().length مفيد؟",
@@ -13125,8 +13170,8 @@
   "why": "بتعرف عدد الـ cores المتاحة."
  },
  {
-  "id": "backend/7/0/16#q3",
-  "lessonKey": "backend/7/0/16",
+  "id": "backend/7/0/17#q3",
+  "lessonKey": "backend/7/0/17",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13140,8 +13185,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/17#q1",
-  "lessonKey": "backend/7/0/17",
+  "id": "backend/7/0/18#q1",
+  "lessonKey": "backend/7/0/18",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "AsyncLocalStorage بتحل مشكلة إيه؟",
@@ -13155,8 +13200,8 @@
   "why": "الـ store بيتتبع الـ async context."
  },
  {
-  "id": "backend/7/0/17#q2",
-  "lessonKey": "backend/7/0/17",
+  "id": "backend/7/0/18#q2",
+  "lessonKey": "backend/7/0/18",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "برّه als.run، getStore() بترجّع إيه؟",
@@ -13170,8 +13215,8 @@
   "why": "مفيش context نشط."
  },
  {
-  "id": "backend/7/0/17#q3",
-  "lessonKey": "backend/7/0/17",
+  "id": "backend/7/0/18#q3",
+  "lessonKey": "backend/7/0/18",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13185,8 +13230,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/18#q1",
-  "lessonKey": "backend/7/0/18",
+  "id": "backend/7/0/19#q1",
+  "lessonKey": "backend/7/0/19",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "gzip بيشتغل أحسن على إيه؟",
@@ -13200,8 +13245,8 @@
   "why": "الضغط بيستغل التكرار."
  },
  {
-  "id": "backend/7/0/18#q2",
-  "lessonKey": "backend/7/0/18",
+  "id": "backend/7/0/19#q2",
+  "lessonKey": "backend/7/0/19",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "Content-Encoding: gzip معناها إيه؟",
@@ -13215,8 +13260,8 @@
   "why": "العميل لازم يفك الضغط."
  },
  {
-  "id": "backend/7/0/18#q3",
-  "lessonKey": "backend/7/0/18",
+  "id": "backend/7/0/19#q3",
+  "lessonKey": "backend/7/0/19",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13230,79 +13275,34 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/19#q1",
-  "lessonKey": "backend/7/0/19",
-  "phaseKey": "backend/7",
-  "kind": "concept",
-  "prompt": "ENOENT معناها؟",
-  "options": [
-   "مفيش صلاحية",
-   "القرص مليان",
-   "الملف مقفول",
-   "الملف أو الفولدر مش موجود"
-  ],
-  "correctIndex": 3,
-  "why": "Error NO ENTry."
- },
- {
-  "id": "backend/7/0/19#q2",
-  "lessonKey": "backend/7/0/19",
-  "phaseKey": "backend/7",
-  "kind": "concept",
-  "prompt": "ليه نتحقق من error.code؟",
-  "options": [
-   "لأنه أقصر",
-   "لأنه ثابت بينما الرسالة ممكن تتغير",
-   "لأنه أسرع",
-   "لأنه بيعمل retry"
-  ],
-  "correctIndex": 1,
-  "why": "الرسائل مش جزء من الـ API."
- },
- {
-  "id": "backend/7/0/19#q3",
-  "lessonKey": "backend/7/0/19",
-  "phaseKey": "backend/7",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "ENOENT\nENOENT",
-   "ENOENT\nundefined",
-   "ENOTFOUND\nENOTFOUND",
-   "ENOENT"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
- },
- {
   "id": "backend/7/0/2#q1",
   "lessonKey": "backend/7/0/2",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "إيه فايدة fs/promises؟",
+  "prompt": "إيه شغل path.join؟",
   "options": [
-   "بتشغّل الملفات في thread منفصل بالعافية",
-   "بتشفّر الملف",
-   "عمليات ملفات بترجع Promise وتتستخدم مع await",
-   "بتمنع أي error"
+   "بيقرا الملف",
+   "بيدمج أجزاء المسار و بيحل .. و .",
+   "بيتأكد إن الملف موجود",
+   "بيعمل فولدر جديد"
   ],
-  "correctIndex": 2,
-  "why": "نسخة الـ promises بترجع Promise لكل عملية."
+  "correctIndex": 1,
+  "why": "join بيدمج و بيعمل normalize للمسار بدون لمس القرص."
  },
  {
   "id": "backend/7/0/2#q2",
   "lessonKey": "backend/7/0/2",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "stat.size بيرجّع الحجم بإيه؟",
+  "prompt": "ليه نستخدم path بدل دمج النصوص بـ +؟",
   "options": [
-   "bytes",
-   "characters",
-   "KB",
-   "lines"
+   "عشان أسرع في الأداء",
+   "عشان بيشفّر المسار",
+   "عشان بيتحقق من الصلاحيات",
+   "عشان الفاصل بيتغير بين Windows و POSIX"
   ],
-  "correctIndex": 0,
-  "why": "الحجم بالـ bytes مش عدد الحروف."
+  "correctIndex": 3,
+  "why": "path بيتعامل مع فواصل المسارات حسب النظام."
  },
  {
   "id": "backend/7/0/2#q3",
@@ -13311,12 +13311,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "مسار\n4",
-   "مسار\n16",
-   "8\nمسار",
-   "مسار\n8"
+   "/app/src/data/a.json\n.json\na\n/app/src/data",
+   "/app/data/a.json\njson\na.json\n/app",
+   "/app/data/a.json\n.json\na\n/app/data",
+   "/app/data\na\n.json\n/app/data/a.json"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -13459,6 +13459,51 @@
   "lessonKey": "backend/7/0/3",
   "phaseKey": "backend/7",
   "kind": "concept",
+  "prompt": "إيه فايدة fs/promises؟",
+  "options": [
+   "بتشغّل الملفات في thread منفصل بالعافية",
+   "بتشفّر الملف",
+   "عمليات ملفات بترجع Promise وتتستخدم مع await",
+   "بتمنع أي error"
+  ],
+  "correctIndex": 2,
+  "why": "نسخة الـ promises بترجع Promise لكل عملية."
+ },
+ {
+  "id": "backend/7/0/3#q2",
+  "lessonKey": "backend/7/0/3",
+  "phaseKey": "backend/7",
+  "kind": "concept",
+  "prompt": "stat.size بيرجّع الحجم بإيه؟",
+  "options": [
+   "bytes",
+   "characters",
+   "KB",
+   "lines"
+  ],
+  "correctIndex": 0,
+  "why": "الحجم بالـ bytes مش عدد الحروف."
+ },
+ {
+  "id": "backend/7/0/3#q3",
+  "lessonKey": "backend/7/0/3",
+  "phaseKey": "backend/7",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "مسار\n4",
+   "مسار\n16",
+   "8\nمسار",
+   "مسار\n8"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+ },
+ {
+  "id": "backend/7/0/4#q1",
+  "lessonKey": "backend/7/0/4",
+  "phaseKey": "backend/7",
+  "kind": "concept",
   "prompt": "listener اتسجل بـ once، بيشتغل كام مرة؟",
   "options": [
    "مرتين",
@@ -13470,8 +13515,8 @@
   "why": "once بيشيل الـ listener بعد أول استدعاء."
  },
  {
-  "id": "backend/7/0/3#q2",
-  "lessonKey": "backend/7/0/3",
+  "id": "backend/7/0/4#q2",
+  "lessonKey": "backend/7/0/4",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "emit بيرجّع إيه؟",
@@ -13485,8 +13530,8 @@
   "why": "emit بيرجّع boolean حسب وجود listeners."
  },
  {
-  "id": "backend/7/0/3#q3",
-  "lessonKey": "backend/7/0/3",
+  "id": "backend/7/0/4#q3",
+  "lessonKey": "backend/7/0/4",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13500,8 +13545,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/4#q1",
-  "lessonKey": "backend/7/0/4",
+  "id": "backend/7/0/5#q1",
+  "lessonKey": "backend/7/0/5",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "ليه الحرف العربي بياخد byte أكتر من واحد في UTF-8؟",
@@ -13515,8 +13560,8 @@
   "why": "UTF-8 بيكتب الحروف غير ASCII بأكتر من byte."
  },
  {
-  "id": "backend/7/0/4#q2",
-  "lessonKey": "backend/7/0/4",
+  "id": "backend/7/0/5#q2",
+  "lessonKey": "backend/7/0/5",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "base64 بيستخدم لإيه؟",
@@ -13530,8 +13575,8 @@
   "why": "base64 ترميز مش تشفير و لا ضغط."
  },
  {
-  "id": "backend/7/0/4#q3",
-  "lessonKey": "backend/7/0/4",
+  "id": "backend/7/0/5#q3",
+  "lessonKey": "backend/7/0/5",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13545,8 +13590,8 @@
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
-  "id": "backend/7/0/5#q1",
-  "lessonKey": "backend/7/0/5",
+  "id": "backend/7/0/6#q1",
+  "lessonKey": "backend/7/0/6",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "ليه نستخدم stream لملف كبير؟",
@@ -13560,8 +13605,8 @@
   "why": "الـ stream بيقلل استهلاك الميموري."
  },
  {
-  "id": "backend/7/0/5#q2",
-  "lessonKey": "backend/7/0/5",
+  "id": "backend/7/0/6#q2",
+  "lessonKey": "backend/7/0/6",
   "phaseKey": "backend/7",
   "kind": "concept",
   "prompt": "فايدة pipeline عن pipe؟",
@@ -13575,8 +13620,8 @@
   "why": "pipeline بيقفل الـ streams و بيرجّع الخطأ."
  },
  {
-  "id": "backend/7/0/5#q3",
-  "lessonKey": "backend/7/0/5",
+  "id": "backend/7/0/6#q3",
+  "lessonKey": "backend/7/0/6",
   "phaseKey": "backend/7",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -13587,51 +13632,6 @@
    "A-B-C"
   ],
   "correctIndex": 2,
-  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
- },
- {
-  "id": "backend/7/0/6#q1",
-  "lessonKey": "backend/7/0/6",
-  "phaseKey": "backend/7",
-  "kind": "concept",
-  "prompt": "إيه معنى listen(0)؟",
-  "options": [
-   "السيرفر مش هيستقبل حاجة",
-   "port رقم صفر ثابت",
-   "النظام يختار port فاضي",
-   "السيرفر على كل الـ IPs"
-  ],
-  "correctIndex": 2,
-  "why": "port 0 بيطلب port عشوائي متاح."
- },
- {
-  "id": "backend/7/0/6#q2",
-  "lessonKey": "backend/7/0/6",
-  "phaseKey": "backend/7",
-  "kind": "concept",
-  "prompt": "res.end بيعمل إيه؟",
-  "options": [
-   "بيبعت الـ body و بينهي الـ response",
-   "بيقفل السيرفر",
-   "بيقرا الـ request",
-   "بيعمل redirect"
-  ],
-  "correctIndex": 0,
-  "why": "end بينهي الـ response."
- },
- {
-  "id": "backend/7/0/6#q3",
-  "lessonKey": "backend/7/0/6",
-  "phaseKey": "backend/7",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "200 {\"method\":\"GET\",\"path\":\"/ping\"}",
-   "404 {\"path\":\"/ping\",\"method\":\"GET\"}",
-   "201 {\"path\":\"/ping\",\"method\":\"GET\"}",
-   "200 {\"path\":\"/ping\",\"method\":\"GET\"}"
-  ],
-  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -13684,30 +13684,30 @@
   "lessonKey": "backend/7/0/8",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "process.argv فيه إيه؟",
+  "prompt": "إيه معنى listen(0)؟",
   "options": [
-   "مسار node و مسار السكربت ثم باقي الـ arguments",
-   "متغيرات البيئة",
-   "الـ modules المحمّلة",
-   "الـ ports المفتوحة"
+   "السيرفر مش هيستقبل حاجة",
+   "port رقم صفر ثابت",
+   "النظام يختار port فاضي",
+   "السيرفر على كل الـ IPs"
   ],
-  "correctIndex": 0,
-  "why": "أول عنصرين هما node والسكربت."
+  "correctIndex": 2,
+  "why": "port 0 بيطلب port عشوائي متاح."
  },
  {
   "id": "backend/7/0/8#q2",
   "lessonKey": "backend/7/0/8",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "ليه exitCode أحسن من process.exit()؟",
+  "prompt": "res.end بيعمل إيه؟",
   "options": [
-   "بيطلع أسرع",
-   "بيمسح الـ env",
-   "بيسيب الشغل المعلّق يخلص قبل الخروج",
-   "بيمنع الـ errors"
+   "بيبعت الـ body و بينهي الـ response",
+   "بيقفل السيرفر",
+   "بيقرا الـ request",
+   "بيعمل redirect"
   ],
-  "correctIndex": 2,
-  "why": "process.exit بيقطع كل حاجة فورا."
+  "correctIndex": 0,
+  "why": "end بينهي الـ response."
  },
  {
   "id": "backend/7/0/8#q3",
@@ -13716,12 +13716,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "dev\n3\nnumber\nunset",
-   "dev\n2\nnumber\nunset",
-   "dev\n2\nstring\nunset",
-   "unset\nnumber\n2\ndev"
+   "200 {\"method\":\"GET\",\"path\":\"/ping\"}",
+   "404 {\"path\":\"/ping\",\"method\":\"GET\"}",
+   "201 {\"path\":\"/ping\",\"method\":\"GET\"}",
+   "200 {\"path\":\"/ping\",\"method\":\"GET\"}"
   ],
-  "correctIndex": 1,
+  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
@@ -13729,30 +13729,30 @@
   "lessonKey": "backend/7/0/9",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "مين بيشتغل الأول بعد الكود المتزامن؟",
+  "prompt": "ENOENT معناها؟",
   "options": [
-   "setTimeout",
-   "process.nextTick",
-   "Promise.then",
-   "setImmediate"
+   "مفيش صلاحية",
+   "القرص مليان",
+   "الملف مقفول",
+   "الملف أو الفولدر مش موجود"
   ],
-  "correctIndex": 1,
-  "why": "طابور nextTick بيتفرّغ قبل الـ promises."
+  "correctIndex": 3,
+  "why": "Error NO ENTry."
  },
  {
   "id": "backend/7/0/9#q2",
   "lessonKey": "backend/7/0/9",
   "phaseKey": "backend/7",
   "kind": "concept",
-  "prompt": "setTimeout بـ 10 معناها إيه بالظبط؟",
+  "prompt": "ليه نتحقق من error.code؟",
   "options": [
-   "هينفذ بعد 10ms بالظبط",
-   "هينفذ فورا",
-   "هيتجاهل لو الـ loop مشغول",
-   "أقل وقت قبل ما الـ callback يتجدول، مش ضمان"
+   "لأنه أقصر",
+   "لأنه ثابت بينما الرسالة ممكن تتغير",
+   "لأنه أسرع",
+   "لأنه بيعمل retry"
   ],
-  "correctIndex": 3,
-  "why": "الـ delay حد أدنى."
+  "correctIndex": 1,
+  "why": "الرسائل مش جزء من الـ API."
  },
  {
   "id": "backend/7/0/9#q3",
@@ -13761,12 +13761,12 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "sync 1\ntick\npromise\nsync 2\ntimeout",
-   "sync 1\nsync 2\ntimeout\ntick\npromise",
-   "sync 1\nsync 2\npromise\ntick\ntimeout",
-   "timeout\ntick\npromise\nsync 2\nsync 1"
+   "ENOENT\nENOENT",
+   "ENOENT\nundefined",
+   "ENOTFOUND\nENOTFOUND",
+   "ENOENT"
   ],
-  "correctIndex": 2,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
  },
  {
