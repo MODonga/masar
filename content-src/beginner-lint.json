@@ -62,12 +62,6 @@
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/3/0/24",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
   "key": "backend/3/0/25",
   "detail": "23 words"
  },
@@ -94,78 +88,6 @@
   "track": "backend",
   "key": "backend/4/0/0",
   "detail": "24 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/4",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/5",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/6",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/7",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/8",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/9",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/10",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/15",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/16",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/17",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/18",
-  "detail": "async/await"
- },
- {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/4/0/19",
-  "detail": "async/await"
  },
  {
   "rule": "long-sentence",
