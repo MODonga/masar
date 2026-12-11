@@ -71,7 +71,11 @@ jobs:
           node-version: 22
 
       - name: Install mongosh on the runner
-        run: npm install -g mongosh
+        # mongosh's snippet manager requires 'tar' at runtime, and its global install does not
+        # ship it; without this the mongo lesson dies with "Cannot find module 'tar'".
+        run: |
+          npm install -g mongosh
+          npm install -g tar
 
       - name: Create the Odoo database, set the admin password, wait for the web server
         run: |
