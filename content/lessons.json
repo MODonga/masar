@@ -4383,63 +4383,6 @@
   "key": "backend/5/0/12",
   "trackSlug": "backend",
   "phaseOrder": 5,
-  "topic": "Rate Limiting",
-  "sourceSlug": "rfc6585",
-  "lang": "php",
-  "explanation": "الـ rate limiting بيحدد عدد الطلبات في نافذة وقت، و لما تتعدى بيرجع 429 مع `Retry-After`.\nالمثال بيمشي على نافذة ثابتة بساعة مزروعة (clock ثابت) عشان النتيجة تبقى قابلة للتكرار.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class RateLimiter\n{\n    private array $hits = [];\n    public function __construct(\n        private int $limit,\n        private int $window,\n        private int $now\n    ) {}\n    public function attempt(string $key): array\n    {\n        $start = $this->now - $this->window;\n        $this->hits[$key] = array_values(array_filter(\n            $this->hits[$key] ?? [],\n            fn (int $t) => $t > $start\n        ));\n        if (count($this->hits[$key]) >= $this->limit) {\n            $retry = $this->hits[$key][0] + $this->window - $this->now;\n            return [\n                'allowed' => false,\n                'retry_after' => $retry,\n                'status' => 429\n            ];\n        }\n        $this->hits[$key][] = $this->now;\n        $left = $this->limit - count($this->hits[$key]);\n        return ['allowed' => true, 'remaining' => $left];\n    }\n}\n$limiter = new RateLimiter(2, 60, 1000);\nforeach ([1, 2, 3] as $i) {\n    echo 'request ', $i, ': ', json_encode($limiter->attempt('user-1')), \"\\n\";\n}",
-  "expected": "request 1: {\"allowed\":true,\"remaining\":1}\nrequest 2: {\"allowed\":true,\"remaining\":0}\nrequest 3: {\"allowed\":false,\"retry_after\":60,\"status\":429}\n",
-  "exercise": "غيّر الـ limit لـ 1 و شوف الطلب التاني.",
-  "passCheck": [
-   "الطلب الزيادة رجع 429",
-   "`retry_after` محسوب من النافذة"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/13",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Idempotency",
-  "sourceSlug": "rfc9110",
-  "lang": "php",
-  "explanation": "الـ idempotency معناها إن نفس الطلب لو اتبعت مرتين النتيجة تبقى نفسها، و ده مهم في الدفع و الإنشاء.\nالمثال بيحفظ نتيجة كل `Idempotency-Key` و بيرجع نفس الرد لو المفتاح اتكرر.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class IdempotencyStore\n{\n    private array $done = [];\n    public function handle(string $key, callable $work): array\n    {\n        if (isset($this->done[$key])) {\n            return ['replayed' => true, 'body' => $this->done[$key]];\n        }\n        $this->done[$key] = $work();\n        return ['replayed' => false, 'body' => $this->done[$key]];\n    }\n}\n$store = new IdempotencyStore();\n$charge = fn () => 'charged-77';\nforeach (['key-a', 'key-a', 'key-b'] as $key) {\n    $r = $store->handle($key, $charge);\n    $flag = var_export($r['replayed'], true);\n    echo $key, ' replayed=', $flag, ' body=', $r['body'], \"\\n\";\n}",
-  "expected": "key-a replayed=false body=charged-77\nkey-a replayed=true body=charged-77\nkey-b replayed=false body=charged-77\n",
-  "exercise": "امسح المخزن بين الطلبين و شوف الـ replay بقى إيه.",
-  "passCheck": [
-   "نفس المفتاح رجع `replayed=true`",
-   "مفتاح جديد رجع `replayed=false`"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/14",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Webhooks",
-  "sourceSlug": "github-webhooks",
-  "lang": "php",
-  "explanation": "الـ webhook طلب بيتبعت لك من خدمة تانية، و لازم تتأكد إنه جاي منها عن طريق توقيع HMAC في header.\nالمثال بيحسب التوقيع بنفس الطريقة (`sha256` على الـ body) و بيقارن بـ `hash_equals` عشان يمنع timing attacks.",
-  "code": "<?php\ndeclare(strict_types=1);\n$secret = 'whsec_test';\n$body = '{\"event\":\"push\"}';\n$good = 'sha256=' . hash_hmac('sha256', $body, $secret);\n$bad = 'sha256=' . hash_hmac('sha256', $body . 'x', $secret);\nforeach (['good' => $good, 'bad' => $bad] as $label => $sig) {\n    $ok = hash_equals($good, $sig);\n    echo $label, ' signature valid: ', var_export($ok, true), \"\\n\";\n}\necho 'header: X-Hub-Signature-256=', substr($good, 0, 20), \"...\\n\";",
-  "expected": "good signature valid: true\nbad signature valid: false\nheader: X-Hub-Signature-256=sha256=b6bf2aefa4e5e...\n",
-  "exercise": "غيّر الـ body بعد حساب التوقيع و شوف التحقق.",
-  "passCheck": [
-   "التوقيع الصح عدّى",
-   "التوقيع الغلط اترفض"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/15",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
   "topic": "Authentication",
   "sourceSlug": "owasp-authn",
   "lang": "php",
@@ -4456,45 +4399,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/5/0/16",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Authorization",
-  "sourceSlug": "owasp-authz",
-  "lang": "php",
-  "explanation": "الـ authentication بتقول مين انت، و الـ authorization بتقول مسموحلك تعمل إيه على الـ resource ده.\nالمثال بيوري policy على عملية `update` و `delete` بترجع allowed أو 403 حسب المستخدم.",
-  "code": "<?php\ndeclare(strict_types=1);\n$post = ['owner_id' => 5];\n$policy = [\n    'update' => fn (array $u) => $u['id'] === $post['owner_id']\n        || $u['role'] === 'admin',\n    'delete' => fn (array $u) => $u['role'] === 'admin'\n];\n$checks = [\n    ['owner', ['id' => 5, 'role' => 'user']],\n    ['other', ['id' => 9, 'role' => 'user']],\n    ['admin', ['id' => 9, 'role' => 'admin']]\n];\nforeach ($checks as [$label, $user]) {\n    foreach (['update', 'delete'] as $ability) {\n        $ok = $policy[$ability]($user);\n        echo $label, ' ', $ability, ': ', $ok ? 'allowed' : '403', \"\\n\";\n    }\n}",
-  "expected": "owner update: allowed\nowner delete: 403\nother update: 403\nother delete: 403\nadmin update: allowed\nadmin delete: allowed\n",
-  "exercise": "خلي `delete` مسموحة لصاحب البوست كمان و شوف النتيجة.",
-  "passCheck": [
-   "صاحب البوست قدر يعدّل",
-   "غير صاحب البوست أخد 403"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/17",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "RBAC & Permissions",
-  "sourceSlug": "nist-rbac",
-  "lang": "php",
-  "explanation": "في RBAC المستخدم بياخد roles، و كل role ليها permissions، و الكود بيسأل عن الـ permission مش عن الـ role.\nالمثال بيجمع permissions من الأدوار و بيمنع اللي مش موجود.",
-  "code": "<?php\ndeclare(strict_types=1);\n$roles = [\n    'admin' => ['users.read', 'users.write', 'orders.write'],\n    'editor' => ['users.read', 'orders.write'],\n    'viewer' => ['users.read']\n];\n$permissions = [];\nforeach (['editor'] as $role) {\n    $permissions = array_merge($permissions, $roles[$role]);\n}\n$permissions = array_values(array_unique($permissions));\nsort($permissions);\necho 'permissions: ', implode(',', $permissions), \"\\n\";\nforeach (['users.read', 'users.write'] as $need) {\n    $ok = in_array($need, $permissions, true);\n    echo $need, ': ', $ok ? 'allowed' : 'denied', \"\\n\";\n}",
-  "expected": "permissions: orders.write,users.read\nusers.read: allowed\nusers.write: denied\n",
-  "exercise": "ضيف role `viewer` للمستخدم و شوف الـ permissions.",
-  "passCheck": [
-   "الـ permissions متجمعة من الأدوار",
-   "الـ permission الغلط اترفض"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/18",
+  "key": "backend/5/0/13",
   "trackSlug": "backend",
   "phaseOrder": 5,
   "topic": "Session-Based Authentication",
@@ -4513,7 +4418,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/5/0/19",
+  "key": "backend/5/0/14",
   "trackSlug": "backend",
   "phaseOrder": 5,
   "topic": "JWT",
@@ -4528,6 +4433,101 @@
    "الـ token المعدّل اترفض"
   ],
   "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/5/0/15",
+  "trackSlug": "backend",
+  "phaseOrder": 5,
+  "topic": "OAuth 2.0",
+  "sourceSlug": "rfc6749",
+  "lang": "php",
+  "explanation": "في authorization code flow الـ client بياخد code و بيحوله لـ token، و PKCE بيضيف challenge عشان الكود مايتسرقش.\nالمثال بيوري التحقق من الـ `code_verifier` قبل إصدار الـ token.",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction b64url(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');\n}\n$verifier = 'verifier-abc';\n$challenge = b64url(hash('sha256', $verifier, true));\necho 'challenge prefix: ', substr($challenge, 0, 12), \"...\\n\";\n$store = ['auth-code-1' => ['client' => 'app', 'challenge' => $challenge]];\n$req = [\n    'grant_type' => 'authorization_code',\n    'code' => 'auth-code-1',\n    'code_verifier' => $verifier\n];\n$entry = $store[$req['code']] ?? null;\necho 'code found: ', var_export($entry !== null, true), \"\\n\";\n$calc = b64url(hash('sha256', $req['code_verifier'], true));\necho 'pkce ok: ', var_export($calc === $entry['challenge'], true), \"\\n\";\necho 'token: access-', substr(hash('sha256', $req['code']), 0, 8), \"\\n\";",
+  "expected": "challenge prefix: K5x6-41mFxTv...\ncode found: true\npkce ok: true\ntoken: access-34972770\n",
+  "exercise": "غيّر الـ verifier و شوف الـ pkce ok بقيت إيه.",
+  "passCheck": [
+   "الـ challenge اتحسب من الـ verifier",
+   "الـ verifier الغلط اترفض"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/5/0/16",
+  "trackSlug": "backend",
+  "phaseOrder": 5,
+  "topic": "OpenID Connect",
+  "sourceSlug": "oidc-core",
+  "lang": "php",
+  "explanation": "الـ OIDC بيضيف طبقة هوية فوق OAuth، و الـ ID token فيه claims زي `iss` و `aud` و `exp` لازم تتأكد منهم.\nالمثال بيفحص التلاتة بساعة ثابتة، و بيرفض أي token منتهي أو جمهور مختلف.",
+  "code": "<?php\ndeclare(strict_types=1);\n$claims = [\n    'iss' => 'https://auth.example.com',\n    'aud' => 'app-1',\n    'exp' => 1765000000,\n    'sub' => '7'\n];\n$now = 1764000000;\n$checks = [\n    'iss' => $claims['iss'] === 'https://auth.example.com',\n    'aud' => $claims['aud'] === 'app-1',\n    'exp' => $claims['exp'] > $now\n];\nforeach ($checks as $name => $ok) {\n    echo $name, ': ', $ok ? 'ok' : 'reject', \"\\n\";\n}\necho 'all valid: ', var_export(!in_array(false, $checks, true), true), \"\\n\";\n$expired = ['exp' => 1763000000];\necho 'expired ok: ', var_export($expired['exp'] > $now, true), \"\\n\";",
+  "expected": "iss: ok\naud: ok\nexp: ok\nall valid: true\nexpired ok: false\n",
+  "exercise": "غيّر `aud` لـ `app-2` و شوف الفحص.",
+  "passCheck": [
+   "الـ token الصح عدّى",
+   "الـ token المنتهي اترفض"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/5/0/17",
+  "trackSlug": "backend",
+  "phaseOrder": 5,
+  "topic": "Authorization",
+  "sourceSlug": "owasp-authz",
+  "lang": "php",
+  "explanation": "الـ authentication بتقول مين انت، و الـ authorization بتقول مسموحلك تعمل إيه على الـ resource ده.\nالمثال بيوري policy على عملية `update` و `delete` بترجع allowed أو 403 حسب المستخدم.",
+  "code": "<?php\ndeclare(strict_types=1);\n$post = ['owner_id' => 5];\n$policy = [\n    'update' => fn (array $u) => $u['id'] === $post['owner_id']\n        || $u['role'] === 'admin',\n    'delete' => fn (array $u) => $u['role'] === 'admin'\n];\n$checks = [\n    ['owner', ['id' => 5, 'role' => 'user']],\n    ['other', ['id' => 9, 'role' => 'user']],\n    ['admin', ['id' => 9, 'role' => 'admin']]\n];\nforeach ($checks as [$label, $user]) {\n    foreach (['update', 'delete'] as $ability) {\n        $ok = $policy[$ability]($user);\n        echo $label, ' ', $ability, ': ', $ok ? 'allowed' : '403', \"\\n\";\n    }\n}",
+  "expected": "owner update: allowed\nowner delete: 403\nother update: 403\nother delete: 403\nadmin update: allowed\nadmin delete: allowed\n",
+  "exercise": "خلي `delete` مسموحة لصاحب البوست كمان و شوف النتيجة.",
+  "passCheck": [
+   "صاحب البوست قدر يعدّل",
+   "غير صاحب البوست أخد 403"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/5/0/18",
+  "trackSlug": "backend",
+  "phaseOrder": 5,
+  "topic": "RBAC & Permissions",
+  "sourceSlug": "nist-rbac",
+  "lang": "php",
+  "explanation": "في RBAC المستخدم بياخد roles، و كل role ليها permissions، و الكود بيسأل عن الـ permission مش عن الـ role.\nالمثال بيجمع permissions من الأدوار و بيمنع اللي مش موجود.",
+  "code": "<?php\ndeclare(strict_types=1);\n$roles = [\n    'admin' => ['users.read', 'users.write', 'orders.write'],\n    'editor' => ['users.read', 'orders.write'],\n    'viewer' => ['users.read']\n];\n$permissions = [];\nforeach (['editor'] as $role) {\n    $permissions = array_merge($permissions, $roles[$role]);\n}\n$permissions = array_values(array_unique($permissions));\nsort($permissions);\necho 'permissions: ', implode(',', $permissions), \"\\n\";\nforeach (['users.read', 'users.write'] as $need) {\n    $ok = in_array($need, $permissions, true);\n    echo $need, ': ', $ok ? 'allowed' : 'denied', \"\\n\";\n}",
+  "expected": "permissions: orders.write,users.read\nusers.read: allowed\nusers.write: denied\n",
+  "exercise": "ضيف role `viewer` للمستخدم و شوف الـ permissions.",
+  "passCheck": [
+   "الـ permissions متجمعة من الأدوار",
+   "الـ permission الغلط اترفض"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/5/0/19",
+  "trackSlug": "backend",
+  "phaseOrder": 5,
+  "topic": "Rate Limiting",
+  "sourceSlug": "rfc6585",
+  "lang": "php",
+  "explanation": "الـ rate limiting بيحدد عدد الطلبات في نافذة وقت، و لما تتعدى بيرجع 429 مع `Retry-After`.\nالمثال بيمشي على نافذة ثابتة بساعة مزروعة (clock ثابت) عشان النتيجة تبقى قابلة للتكرار.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class RateLimiter\n{\n    private array $hits = [];\n    public function __construct(\n        private int $limit,\n        private int $window,\n        private int $now\n    ) {}\n    public function attempt(string $key): array\n    {\n        $start = $this->now - $this->window;\n        $this->hits[$key] = array_values(array_filter(\n            $this->hits[$key] ?? [],\n            fn (int $t) => $t > $start\n        ));\n        if (count($this->hits[$key]) >= $this->limit) {\n            $retry = $this->hits[$key][0] + $this->window - $this->now;\n            return [\n                'allowed' => false,\n                'retry_after' => $retry,\n                'status' => 429\n            ];\n        }\n        $this->hits[$key][] = $this->now;\n        $left = $this->limit - count($this->hits[$key]);\n        return ['allowed' => true, 'remaining' => $left];\n    }\n}\n$limiter = new RateLimiter(2, 60, 1000);\nforeach ([1, 2, 3] as $i) {\n    echo 'request ', $i, ': ', json_encode($limiter->attempt('user-1')), \"\\n\";\n}",
+  "expected": "request 1: {\"allowed\":true,\"remaining\":1}\nrequest 2: {\"allowed\":true,\"remaining\":0}\nrequest 3: {\"allowed\":false,\"retry_after\":60,\"status\":429}\n",
+  "exercise": "غيّر الـ limit لـ 1 و شوف الطلب التاني.",
+  "passCheck": [
+   "الطلب الزيادة رجع 429",
+   "`retry_after` محسوب من النافذة"
+  ],
+  "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
@@ -4554,18 +4554,18 @@
   "key": "backend/5/0/20",
   "trackSlug": "backend",
   "phaseOrder": 5,
-  "topic": "OAuth 2.0",
-  "sourceSlug": "rfc6749",
+  "topic": "Idempotency",
+  "sourceSlug": "rfc9110",
   "lang": "php",
-  "explanation": "في authorization code flow الـ client بياخد code و بيحوله لـ token، و PKCE بيضيف challenge عشان الكود مايتسرقش.\nالمثال بيوري التحقق من الـ `code_verifier` قبل إصدار الـ token.",
-  "code": "<?php\ndeclare(strict_types=1);\nfunction b64url(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');\n}\n$verifier = 'verifier-abc';\n$challenge = b64url(hash('sha256', $verifier, true));\necho 'challenge prefix: ', substr($challenge, 0, 12), \"...\\n\";\n$store = ['auth-code-1' => ['client' => 'app', 'challenge' => $challenge]];\n$req = [\n    'grant_type' => 'authorization_code',\n    'code' => 'auth-code-1',\n    'code_verifier' => $verifier\n];\n$entry = $store[$req['code']] ?? null;\necho 'code found: ', var_export($entry !== null, true), \"\\n\";\n$calc = b64url(hash('sha256', $req['code_verifier'], true));\necho 'pkce ok: ', var_export($calc === $entry['challenge'], true), \"\\n\";\necho 'token: access-', substr(hash('sha256', $req['code']), 0, 8), \"\\n\";",
-  "expected": "challenge prefix: K5x6-41mFxTv...\ncode found: true\npkce ok: true\ntoken: access-34972770\n",
-  "exercise": "غيّر الـ verifier و شوف الـ pkce ok بقيت إيه.",
+  "explanation": "الـ idempotency معناها إن نفس الطلب لو اتبعت مرتين النتيجة تبقى نفسها، و ده مهم في الدفع و الإنشاء.\nالمثال بيحفظ نتيجة كل `Idempotency-Key` و بيرجع نفس الرد لو المفتاح اتكرر.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class IdempotencyStore\n{\n    private array $done = [];\n    public function handle(string $key, callable $work): array\n    {\n        if (isset($this->done[$key])) {\n            return ['replayed' => true, 'body' => $this->done[$key]];\n        }\n        $this->done[$key] = $work();\n        return ['replayed' => false, 'body' => $this->done[$key]];\n    }\n}\n$store = new IdempotencyStore();\n$charge = fn () => 'charged-77';\nforeach (['key-a', 'key-a', 'key-b'] as $key) {\n    $r = $store->handle($key, $charge);\n    $flag = var_export($r['replayed'], true);\n    echo $key, ' replayed=', $flag, ' body=', $r['body'], \"\\n\";\n}",
+  "expected": "key-a replayed=false body=charged-77\nkey-a replayed=true body=charged-77\nkey-b replayed=false body=charged-77\n",
+  "exercise": "امسح المخزن بين الطلبين و شوف الـ replay بقى إيه.",
   "passCheck": [
-   "الـ challenge اتحسب من الـ verifier",
-   "الـ verifier الغلط اترفض"
+   "نفس المفتاح رجع `replayed=true`",
+   "مفتاح جديد رجع `replayed=false`"
   ],
-  "estMinutes": 40,
+  "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
@@ -4573,16 +4573,16 @@
   "key": "backend/5/0/21",
   "trackSlug": "backend",
   "phaseOrder": 5,
-  "topic": "OpenID Connect",
-  "sourceSlug": "oidc-core",
+  "topic": "Webhooks",
+  "sourceSlug": "github-webhooks",
   "lang": "php",
-  "explanation": "الـ OIDC بيضيف طبقة هوية فوق OAuth، و الـ ID token فيه claims زي `iss` و `aud` و `exp` لازم تتأكد منهم.\nالمثال بيفحص التلاتة بساعة ثابتة، و بيرفض أي token منتهي أو جمهور مختلف.",
-  "code": "<?php\ndeclare(strict_types=1);\n$claims = [\n    'iss' => 'https://auth.example.com',\n    'aud' => 'app-1',\n    'exp' => 1765000000,\n    'sub' => '7'\n];\n$now = 1764000000;\n$checks = [\n    'iss' => $claims['iss'] === 'https://auth.example.com',\n    'aud' => $claims['aud'] === 'app-1',\n    'exp' => $claims['exp'] > $now\n];\nforeach ($checks as $name => $ok) {\n    echo $name, ': ', $ok ? 'ok' : 'reject', \"\\n\";\n}\necho 'all valid: ', var_export(!in_array(false, $checks, true), true), \"\\n\";\n$expired = ['exp' => 1763000000];\necho 'expired ok: ', var_export($expired['exp'] > $now, true), \"\\n\";",
-  "expected": "iss: ok\naud: ok\nexp: ok\nall valid: true\nexpired ok: false\n",
-  "exercise": "غيّر `aud` لـ `app-2` و شوف الفحص.",
+  "explanation": "الـ webhook طلب بيتبعت لك من خدمة تانية، و لازم تتأكد إنه جاي منها عن طريق توقيع HMAC في header.\nالمثال بيحسب التوقيع بنفس الطريقة (`sha256` على الـ body) و بيقارن بـ `hash_equals` عشان يمنع timing attacks.",
+  "code": "<?php\ndeclare(strict_types=1);\n$secret = 'whsec_test';\n$body = '{\"event\":\"push\"}';\n$good = 'sha256=' . hash_hmac('sha256', $body, $secret);\n$bad = 'sha256=' . hash_hmac('sha256', $body . 'x', $secret);\nforeach (['good' => $good, 'bad' => $bad] as $label => $sig) {\n    $ok = hash_equals($good, $sig);\n    echo $label, ' signature valid: ', var_export($ok, true), \"\\n\";\n}\necho 'header: X-Hub-Signature-256=', substr($good, 0, 20), \"...\\n\";",
+  "expected": "good signature valid: true\nbad signature valid: false\nheader: X-Hub-Signature-256=sha256=b6bf2aefa4e5e...\n",
+  "exercise": "غيّر الـ body بعد حساب التوقيع و شوف التحقق.",
   "passCheck": [
-   "الـ token الصح عدّى",
-   "الـ token المنتهي اترفض"
+   "التوقيع الصح عدّى",
+   "التوقيع الغلط اترفض"
   ],
   "estMinutes": 35,
   "status": "published",
@@ -4801,25 +4801,6 @@
   "key": "backend/6/0/12",
   "trackSlug": "backend",
   "phaseOrder": 6,
-  "topic": "Policies & Gates",
-  "sourceSlug": "laravel-authorization",
-  "lang": "php",
-  "explanation": "الـ Gate تعريف بسيط لصلاحية، و الـ Policy بتنظم صلاحيات موديل كامل في class.\nالمثال محاكاة مصغّرة لـ `Gate::define` و `$this->authorize`: الحقيقي في Laravel بيستخدم `Gate` و `Policy` و بيرمي 403.",
-  "code": "<?php\ndeclare(strict_types=1);\n// محاكاة مصغّرة لـ Policies & Gates\nfinal class Gate\n{\n    private array $abilities = [];\n    public function define(string $ability, callable $check): void\n    {\n        $this->abilities[$ability] = $check;\n    }\n    public function allows(\n        string $ability,\n        mixed $user,\n        mixed $subject = null\n    ): bool\n    {\n        $check = $this->abilities[$ability] ?? null;\n        if ($check === null) {\n            return false;\n        }\n        return (bool) $check($user, $subject);\n    }\n}\n$gate = new Gate();\n$isOwner = fn (array $user, array $post) => $user['id'] === $post['user_id'];\n$gate->define('update-post', $isOwner);\n$gate->define('delete-post', fn (array $user) => $user['role'] === 'admin');\n$post = ['id' => 5, 'user_id' => 7];\n$cases = [\n    'owner' => ['id' => 7, 'role' => 'user'],\n    'admin' => ['id' => 9, 'role' => 'admin']\n];\nforeach ($cases as $label => $user) {\n    $update = $gate->allows('update-post', $user, $post) ? 'yes' : 'no';\n    $delete = $gate->allows('delete-post', $user, $post) ? 'yes' : 'no';\n    echo $label, ' update=', $update, ' delete=', $delete, \"\\n\";\n}\n$unknown = $gate->allows('publish', ['id' => 1]) ? 'yes' : 'no';\necho 'unknown ability: ', $unknown, \"\\n\";",
-  "expected": "owner update=yes delete=no\nadmin update=no delete=yes\nunknown ability: no\n",
-  "exercise": "ضيف ability اسمها `publish` مسموحة للأدمن بس، و شوف النتيجة.",
-  "passCheck": [
-   "صاحب البوست بس يقدر يعدّل",
-   "الـ ability المجهولة اترفضت"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/6/0/13",
-  "trackSlug": "backend",
-  "phaseOrder": 6,
   "topic": "Authentication",
   "sourceSlug": "laravel-authentication",
   "lang": "php",
@@ -4836,7 +4817,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/14",
+  "key": "backend/6/0/13",
   "trackSlug": "backend",
   "phaseOrder": 6,
   "topic": "Authorization",
@@ -4851,6 +4832,25 @@
    "غير صاحب البوست أخد 403"
   ],
   "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/14",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Policies & Gates",
+  "sourceSlug": "laravel-authorization",
+  "lang": "php",
+  "explanation": "الـ Gate تعريف بسيط لصلاحية، و الـ Policy بتنظم صلاحيات موديل كامل في class.\nالمثال محاكاة مصغّرة لـ `Gate::define` و `$this->authorize`: الحقيقي في Laravel بيستخدم `Gate` و `Policy` و بيرمي 403.",
+  "code": "<?php\ndeclare(strict_types=1);\n// محاكاة مصغّرة لـ Policies & Gates\nfinal class Gate\n{\n    private array $abilities = [];\n    public function define(string $ability, callable $check): void\n    {\n        $this->abilities[$ability] = $check;\n    }\n    public function allows(\n        string $ability,\n        mixed $user,\n        mixed $subject = null\n    ): bool\n    {\n        $check = $this->abilities[$ability] ?? null;\n        if ($check === null) {\n            return false;\n        }\n        return (bool) $check($user, $subject);\n    }\n}\n$gate = new Gate();\n$isOwner = fn (array $user, array $post) => $user['id'] === $post['user_id'];\n$gate->define('update-post', $isOwner);\n$gate->define('delete-post', fn (array $user) => $user['role'] === 'admin');\n$post = ['id' => 5, 'user_id' => 7];\n$cases = [\n    'owner' => ['id' => 7, 'role' => 'user'],\n    'admin' => ['id' => 9, 'role' => 'admin']\n];\nforeach ($cases as $label => $user) {\n    $update = $gate->allows('update-post', $user, $post) ? 'yes' : 'no';\n    $delete = $gate->allows('delete-post', $user, $post) ? 'yes' : 'no';\n    echo $label, ' update=', $update, ' delete=', $delete, \"\\n\";\n}\n$unknown = $gate->allows('publish', ['id' => 1]) ? 'yes' : 'no';\necho 'unknown ability: ', $unknown, \"\\n\";",
+  "expected": "owner update=yes delete=no\nadmin update=no delete=yes\nunknown ability: no\n",
+  "exercise": "ضيف ability اسمها `publish` مسموحة للأدمن بس، و شوف النتيجة.",
+  "passCheck": [
+   "صاحب البوست بس يقدر يعدّل",
+   "الـ ability المجهولة اترفضت"
+  ],
+  "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
  },

@@ -566,28 +566,8 @@
       "source": "openapi"
      },
      {
-      "name": "Rate Limiting",
-      "source": "rfc6585"
-     },
-     {
-      "name": "Idempotency",
-      "source": "rfc9110"
-     },
-     {
-      "name": "Webhooks",
-      "source": "github-webhooks"
-     },
-     {
       "name": "Authentication",
       "source": "owasp-authn"
-     },
-     {
-      "name": "Authorization",
-      "source": "owasp-authz"
-     },
-     {
-      "name": "RBAC & Permissions",
-      "source": "nist-rbac"
      },
      {
       "name": "Session-Based Authentication",
@@ -604,6 +584,26 @@
      {
       "name": "OpenID Connect",
       "source": "oidc-core"
+     },
+     {
+      "name": "Authorization",
+      "source": "owasp-authz"
+     },
+     {
+      "name": "RBAC & Permissions",
+      "source": "nist-rbac"
+     },
+     {
+      "name": "Rate Limiting",
+      "source": "rfc6585"
+     },
+     {
+      "name": "Idempotency",
+      "source": "rfc9110"
+     },
+     {
+      "name": "Webhooks",
+      "source": "github-webhooks"
      }
     ]
    }
@@ -672,15 +672,15 @@
       "source": "laravel-eloquent-resources"
      },
      {
-      "name": "Policies & Gates",
-      "source": "laravel-authorization"
-     },
-     {
       "name": "Authentication",
       "source": "laravel-authentication"
      },
      {
       "name": "Authorization",
+      "source": "laravel-authorization"
+     },
+     {
+      "name": "Policies & Gates",
       "source": "laravel-authorization"
      },
      {

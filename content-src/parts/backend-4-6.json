@@ -809,28 +809,8 @@
        "source": "openapi"
       },
       {
-       "name": "Rate Limiting",
-       "source": "rfc6585"
-      },
-      {
-       "name": "Idempotency",
-       "source": "rfc9110"
-      },
-      {
-       "name": "Webhooks",
-       "source": "github-webhooks"
-      },
-      {
        "name": "Authentication",
        "source": "owasp-authn"
-      },
-      {
-       "name": "Authorization",
-       "source": "owasp-authz"
-      },
-      {
-       "name": "RBAC & Permissions",
-       "source": "nist-rbac"
       },
       {
        "name": "Session-Based Authentication",
@@ -847,6 +827,26 @@
       {
        "name": "OpenID Connect",
        "source": "oidc-core"
+      },
+      {
+       "name": "Authorization",
+       "source": "owasp-authz"
+      },
+      {
+       "name": "RBAC & Permissions",
+       "source": "nist-rbac"
+      },
+      {
+       "name": "Rate Limiting",
+       "source": "rfc6585"
+      },
+      {
+       "name": "Idempotency",
+       "source": "rfc9110"
+      },
+      {
+       "name": "Webhooks",
+       "source": "github-webhooks"
       }
      ]
     }
@@ -908,15 +908,15 @@
        "source": "laravel-eloquent-resources"
       },
       {
-       "name": "Policies & Gates",
-       "source": "laravel-authorization"
-      },
-      {
        "name": "Authentication",
        "source": "laravel-authentication"
       },
       {
        "name": "Authorization",
+       "source": "laravel-authorization"
+      },
+      {
+       "name": "Policies & Gates",
        "source": "laravel-authorization"
       },
       {
@@ -1662,7 +1662,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/12",
+   "key": "backend/5/0/19",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "Rate Limiting",
@@ -1681,7 +1681,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/13",
+   "key": "backend/5/0/20",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "Idempotency",
@@ -1700,7 +1700,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/14",
+   "key": "backend/5/0/21",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "Webhooks",
@@ -1719,7 +1719,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/15",
+   "key": "backend/5/0/12",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "Authentication",
@@ -1738,7 +1738,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/16",
+   "key": "backend/5/0/17",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "Authorization",
@@ -1757,7 +1757,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/17",
+   "key": "backend/5/0/18",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "RBAC & Permissions",
@@ -1776,7 +1776,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/18",
+   "key": "backend/5/0/13",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "Session-Based Authentication",
@@ -1795,7 +1795,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/19",
+   "key": "backend/5/0/14",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "JWT",
@@ -1814,7 +1814,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/20",
+   "key": "backend/5/0/15",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "OAuth 2.0",
@@ -1833,7 +1833,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/21",
+   "key": "backend/5/0/16",
    "trackSlug": "backend",
    "phaseOrder": 5,
    "topic": "OpenID Connect",
@@ -2080,7 +2080,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/12",
+   "key": "backend/6/0/14",
    "trackSlug": "backend",
    "phaseOrder": 6,
    "topic": "Policies & Gates",
@@ -2099,7 +2099,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/13",
+   "key": "backend/6/0/12",
    "trackSlug": "backend",
    "phaseOrder": 6,
    "topic": "Authentication",
@@ -2118,7 +2118,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/14",
+   "key": "backend/6/0/13",
    "trackSlug": "backend",
    "phaseOrder": 6,
    "topic": "Authorization",
@@ -3997,8 +3997,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/12#q1",
-   "lessonKey": "backend/5/0/12",
+   "id": "backend/5/0/19#q1",
+   "lessonKey": "backend/5/0/19",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ rate limiting بيرجع إيه لما تتعدى الحد؟",
@@ -4012,8 +4012,8 @@
    "why": "429 معناها الطلبات كتير، و ده اللي RFC 6585 بتعرّفه."
   },
   {
-   "id": "backend/5/0/12#q2",
-   "lessonKey": "backend/5/0/12",
+   "id": "backend/5/0/19#q2",
+   "lessonKey": "backend/5/0/19",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه المثال بياخد الوقت كـ parameter؟",
@@ -4027,8 +4027,8 @@
    "why": "ساعة ثابتة بتخلي الاختبار محدد و مش معتمد على الوقت الحقيقي."
   },
   {
-   "id": "backend/5/0/12#q3",
-   "lessonKey": "backend/5/0/12",
+   "id": "backend/5/0/19#q3",
+   "lessonKey": "backend/5/0/19",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4042,8 +4042,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/13#q1",
-   "lessonKey": "backend/5/0/13",
+   "id": "backend/5/0/20#q1",
+   "lessonKey": "backend/5/0/20",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ idempotency معناها إيه؟",
@@ -4057,8 +4057,8 @@
    "why": "التكرار مابيعملش عملية جديدة، بيرجع نفس الرد."
   },
   {
-   "id": "backend/5/0/13#q2",
-   "lessonKey": "backend/5/0/13",
+   "id": "backend/5/0/20#q2",
+   "lessonKey": "backend/5/0/20",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ client بيعرّف الطلب المتكرر إزاي؟",
@@ -4072,8 +4072,8 @@
    "why": "المفتاح هو اللي بيربط المحاولتين بنفس العملية."
   },
   {
-   "id": "backend/5/0/13#q3",
-   "lessonKey": "backend/5/0/13",
+   "id": "backend/5/0/20#q3",
+   "lessonKey": "backend/5/0/20",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4087,8 +4087,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/14#q1",
-   "lessonKey": "backend/5/0/14",
+   "id": "backend/5/0/21#q1",
+   "lessonKey": "backend/5/0/21",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنتحقق من توقيع الـ webhook؟",
@@ -4102,8 +4102,8 @@
    "why": "من غير التوقيع أي حد يقدر يبعت طلب مزيّف."
   },
   {
-   "id": "backend/5/0/14#q2",
-   "lessonKey": "backend/5/0/14",
+   "id": "backend/5/0/21#q2",
+   "lessonKey": "backend/5/0/21",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنقارن التوقيع بـ `hash_equals` مش `===`؟",
@@ -4117,8 +4117,8 @@
    "why": "المقارنة العادية بتفصل بسرعة عند أول اختلاف، و ده بيلمّح للتوقيع."
   },
   {
-   "id": "backend/5/0/14#q3",
-   "lessonKey": "backend/5/0/14",
+   "id": "backend/5/0/21#q3",
+   "lessonKey": "backend/5/0/21",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4132,8 +4132,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/15#q1",
-   "lessonKey": "backend/5/0/15",
+   "id": "backend/5/0/12#q1",
+   "lessonKey": "backend/5/0/12",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ password بيتخزن إزاي؟",
@@ -4147,8 +4147,8 @@
    "why": "الـ hash مش رجوعي، و bcrypt بيبقى بطيء عن قصد."
   },
   {
-   "id": "backend/5/0/15#q2",
-   "lessonKey": "backend/5/0/15",
+   "id": "backend/5/0/12#q2",
+   "lessonKey": "backend/5/0/12",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إيه اللي بيحصل لو شغّلت `password_hash` مرتين لنفس الكلمة؟",
@@ -4162,8 +4162,8 @@
    "why": "كل hash فيه salt عشوائي، و `password_verify` بتتعامل مع ده."
   },
   {
-   "id": "backend/5/0/15#q3",
-   "lessonKey": "backend/5/0/15",
+   "id": "backend/5/0/12#q3",
+   "lessonKey": "backend/5/0/12",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4177,8 +4177,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/16#q1",
-   "lessonKey": "backend/5/0/16",
+   "id": "backend/5/0/17#q1",
+   "lessonKey": "backend/5/0/17",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الفرق بين authentication و authorization؟",
@@ -4192,8 +4192,8 @@
    "why": "الهوية الأول، بعدها الصلاحية على الـ resource."
   },
   {
-   "id": "backend/5/0/16#q2",
-   "lessonKey": "backend/5/0/16",
+   "id": "backend/5/0/17#q2",
+   "lessonKey": "backend/5/0/17",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ policy بتقرر على أساس إيه؟",
@@ -4207,8 +4207,8 @@
    "why": "الصلاحية بتتحدد لكل resource، مش بشكل عام."
   },
   {
-   "id": "backend/5/0/16#q3",
-   "lessonKey": "backend/5/0/16",
+   "id": "backend/5/0/17#q3",
+   "lessonKey": "backend/5/0/17",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4222,8 +4222,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/17#q1",
-   "lessonKey": "backend/5/0/17",
+   "id": "backend/5/0/18#q1",
+   "lessonKey": "backend/5/0/18",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "في RBAC، الكود بيسأل عن إيه؟",
@@ -4237,8 +4237,8 @@
    "why": "لو سألت عن الـ role هتتكسر أول ما الأدوار تتغير."
   },
   {
-   "id": "backend/5/0/17#q2",
-   "lessonKey": "backend/5/0/17",
+   "id": "backend/5/0/18#q2",
+   "lessonKey": "backend/5/0/18",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "المستخدم اللي عنده أكتر من role بيتعامل إزاي؟",
@@ -4252,8 +4252,8 @@
    "why": "الاتحاد (union) هو السلوك المتوقع، و `array_unique` بيمنع التكرار."
   },
   {
-   "id": "backend/5/0/17#q3",
-   "lessonKey": "backend/5/0/17",
+   "id": "backend/5/0/18#q3",
+   "lessonKey": "backend/5/0/18",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4267,8 +4267,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/18#q1",
-   "lessonKey": "backend/5/0/18",
+   "id": "backend/5/0/13#q1",
+   "lessonKey": "backend/5/0/13",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ session cookie لازم تكون فيها إيه؟",
@@ -4282,8 +4282,8 @@
    "why": "التلاتة بيمنعوا سرقة الـ cookie و استخدامها من موقع تاني."
   },
   {
-   "id": "backend/5/0/18#q2",
-   "lessonKey": "backend/5/0/18",
+   "id": "backend/5/0/13#q2",
+   "lessonKey": "backend/5/0/13",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إمتى الـ session id بيتولّد؟",
@@ -4297,8 +4297,8 @@
    "why": "الجلسة بتتبرد و تتولد من جديد بعد الـ login."
   },
   {
-   "id": "backend/5/0/18#q3",
-   "lessonKey": "backend/5/0/18",
+   "id": "backend/5/0/13#q3",
+   "lessonKey": "backend/5/0/13",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4312,8 +4312,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/19#q1",
-   "lessonKey": "backend/5/0/19",
+   "id": "backend/5/0/14#q1",
+   "lessonKey": "backend/5/0/14",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ JWT بيتكون من كام جزء؟",
@@ -4327,8 +4327,8 @@
    "why": "التلاتة مفصولين بنقطة، و التوقيع على أول جزئين."
   },
   {
-   "id": "backend/5/0/19#q2",
-   "lessonKey": "backend/5/0/19",
+   "id": "backend/5/0/14#q2",
+   "lessonKey": "backend/5/0/14",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "لو غيّرت في الـ payload بعد التوقيع، بيحصل إيه؟",
@@ -4342,8 +4342,8 @@
    "why": "التوقيع محسوب على المحتوى، فأي تغيير بيكسره."
   },
   {
-   "id": "backend/5/0/19#q3",
-   "lessonKey": "backend/5/0/19",
+   "id": "backend/5/0/14#q3",
+   "lessonKey": "backend/5/0/14",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4357,8 +4357,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/20#q1",
-   "lessonKey": "backend/5/0/20",
+   "id": "backend/5/0/15#q1",
+   "lessonKey": "backend/5/0/15",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "في authorization code flow، الـ client بياخد إيه الأول؟",
@@ -4372,8 +4372,8 @@
    "why": "الكود بيتبدل بـ token على الـ token endpoint."
   },
   {
-   "id": "backend/5/0/20#q2",
-   "lessonKey": "backend/5/0/20",
+   "id": "backend/5/0/15#q2",
+   "lessonKey": "backend/5/0/15",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "PKCE بيحمي من إيه؟",
@@ -4387,8 +4387,8 @@
    "why": "الـ verifier لازم يطابق الـ challenge، فالكود المسروق مابيفيدش."
   },
   {
-   "id": "backend/5/0/20#q3",
-   "lessonKey": "backend/5/0/20",
+   "id": "backend/5/0/15#q3",
+   "lessonKey": "backend/5/0/15",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4402,8 +4402,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/21#q1",
-   "lessonKey": "backend/5/0/21",
+   "id": "backend/5/0/16#q1",
+   "lessonKey": "backend/5/0/16",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ ID token بيفرق عن access token في إيه؟",
@@ -4417,8 +4417,8 @@
    "why": "الـ ID token بيوصف المستخدم نفسه، و هو اللي OIDC بيضيفه."
   },
   {
-   "id": "backend/5/0/21#q2",
-   "lessonKey": "backend/5/0/21",
+   "id": "backend/5/0/16#q2",
+   "lessonKey": "backend/5/0/16",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنفحص `aud` في الـ token؟",
@@ -4432,8 +4432,8 @@
    "why": "token معمول لتطبيق تاني مينفعش يشتغل عندنا."
   },
   {
-   "id": "backend/5/0/21#q3",
-   "lessonKey": "backend/5/0/21",
+   "id": "backend/5/0/16#q3",
+   "lessonKey": "backend/5/0/16",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4987,8 +4987,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/12#q1",
-   "lessonKey": "backend/6/0/12",
+   "id": "backend/6/0/14#q1",
+   "lessonKey": "backend/6/0/14",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Policy بتنظم إيه؟",
@@ -5002,8 +5002,8 @@
    "why": "الـ Gate تعريف بسيط، الـ Policy بتنظم مجموعة صلاحيات لموديل."
   },
   {
-   "id": "backend/6/0/12#q2",
-   "lessonKey": "backend/6/0/12",
+   "id": "backend/6/0/14#q2",
+   "lessonKey": "backend/6/0/14",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ ability المجهولة بترجع إيه؟",
@@ -5017,8 +5017,8 @@
    "why": "مفيش تعريف معناها مفيش صلاحية."
   },
   {
-   "id": "backend/6/0/12#q3",
-   "lessonKey": "backend/6/0/12",
+   "id": "backend/6/0/14#q3",
+   "lessonKey": "backend/6/0/14",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5032,8 +5032,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/13#q1",
-   "lessonKey": "backend/6/0/13",
+   "id": "backend/6/0/12#q1",
+   "lessonKey": "backend/6/0/12",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ guard بيتأكد من الـ password إزاي؟",
@@ -5047,8 +5047,8 @@
    "why": "الـ hash مش رجوعي، فالمقارنة بتتم بالـ verify."
   },
   {
-   "id": "backend/6/0/13#q2",
-   "lessonKey": "backend/6/0/13",
+   "id": "backend/6/0/12#q2",
+   "lessonKey": "backend/6/0/12",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ logout بيعمل إيه في الـ guard؟",
@@ -5062,8 +5062,8 @@
    "why": "الجلسة بترجع guest بعد الـ logout."
   },
   {
-   "id": "backend/6/0/13#q3",
-   "lessonKey": "backend/6/0/13",
+   "id": "backend/6/0/12#q3",
+   "lessonKey": "backend/6/0/12",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5077,8 +5077,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/14#q1",
-   "lessonKey": "backend/6/0/14",
+   "id": "backend/6/0/13#q1",
+   "lessonKey": "backend/6/0/13",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ authorization middleware بترجع إيه لو ممنوع؟",
@@ -5092,8 +5092,8 @@
    "why": "403 Forbidden معناها معروف بس مش مسموح."
   },
   {
-   "id": "backend/6/0/14#q2",
-   "lessonKey": "backend/6/0/14",
+   "id": "backend/6/0/13#q2",
+   "lessonKey": "backend/6/0/13",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الفحص بيحصل إمتى بالنسبة للـ controller؟",
@@ -5107,8 +5107,8 @@
    "why": "الـ middleware بتحمي الـ controller من التنفيذ."
   },
   {
-   "id": "backend/6/0/14#q3",
-   "lessonKey": "backend/6/0/14",
+   "id": "backend/6/0/13#q3",
+   "lessonKey": "backend/6/0/13",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
