@@ -3,6 +3,7 @@ import { useActionState, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { submitTest } from '../../../../actions'
 import { mixed } from '@/lib/bidi'
+import { Code, isCode } from '@/app/ds/Code'
 import { Icon } from '@/app/ds/icons'
 
 type Q = { id: string; prompt: string; options: string[] }
@@ -47,7 +48,7 @@ export default function TestForm({ phaseId, slug, order, questions }: { phaseId:
           {q.options.map((o, oi) => (<label key={oi} className="m-opt">
             <input type="radio" name={`a${i}`} value={oi} required />
             <span className="m-opt__dot" aria-hidden="true" />
-            <span className="m-opt__text">{mixed(o)}</span>
+            {isCode(o) ? <Code text={o} /> : <span className="m-opt__text">{mixed(o)}</span>}
           </label>))}
         </div>
       </li>))}

@@ -6,7 +6,7 @@ import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 import { trackState, drawnQuestions } from '@/lib/progress'
 import { PASS_PERCENT } from '@/lib/grading'
-import { Badge, Icon } from '@/app/ds'
+import { Badge, ButtonLink, Card, CardHead, Icon, Railway, type RailStop } from '@/app/ds'
 import TestForm from './test-form'
 export const dynamic = 'force-dynamic'
 
@@ -16,17 +16,39 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
   const p = await db.phase.findUnique({ where: { trackId_order: { trackId: t.id, order: Number(order) } } }); if (!p) notFound()
   const st = await trackState(db, u.id, t.id)
 
-  if (!st.open.includes(p.order)) return (<div className="m-page m-stack" data-track={slug}>
-    <nav className="m-fine" aria-label="مسار التنقل">
-      <Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة <span className="m-num">{p.order}</span>
-    </nav>
-    <p className="m-eyebrow">اختبار المحطة</p>
-    <h1 className="m-page-title"><bdi>{p.title}</bdi></h1>
-    <div className="m-note m-note--warn">
-      <Icon name="lock" size={18} />
-      <span><b>المحطة دي لسه مقفولة.</b> الاختبار بيفتح لما تجتاز المحطة اللي قبلها. <Link href={`/tracks/${slug}`}>ارجع لخريطة المحطات</Link></span>
-    </div>
-  </div>)
+  if (!st.open.includes(p.order)) {
+    const prev = await db.phase.findFirst({ where: { trackId: t.id, order: { lt: p.order } }, orderBy: { order: 'desc' } })
+    const orders = await db.phase.findMany({ where: { trackId: t.id }, orderBy: { order: 'asc' }, select: { order: true } })
+    const stops = orders.map(ph => (st.passedOrders.includes(ph.order) ? 'done' : ph.order === st.current ? 'current' : 'locked') as RailStop)
+    return (<div className="m-page m-stack" data-track={slug}>
+      <nav className="m-fine" aria-label="مسار التنقل">
+        <Link href={`/tracks/${slug}`}>{t.title}</Link> / المحطة <span className="m-num">{p.order}</span>
+      </nav>
+      <p className="m-eyebrow">اختبار المحطة</p>
+      <h1 className="m-page-title"><bdi>{p.title}</bdi></h1>
+      <div className="m-note m-note--warn">
+        <Icon name="lock" size={18} />
+        <span><b>المحطة دي لسه مقفولة.</b> الاختبار بيفتح لما تجتاز المحطة اللي قبلها.</span>
+      </div>
+
+      {prev && <Card>
+        <CardHead title="المحطة اللي قبلها" hint={<span>المحطة <span className="m-num">{prev.order}</span></span>} />
+        <p className="m-muted"><bdi>{prev.title}</bdi></p>
+        <div className="m-row m-mt-4">
+          <ButtonLink href={`/tracks/${slug}/${prev.order}`} variant="primary" icon={<Icon name="train" size={17} />}>
+            افتح المحطة <span className="m-num">{prev.order}</span>
+          </ButtonLink>
+          <ButtonLink href={`/tracks/${slug}`} variant="secondary">خريطة المحطات</ButtonLink>
+        </div>
+      </Card>}
+
+      <Card>
+        <CardHead title="الرحلة كلها" hint={<span><span className="m-num">{orders.length}</span> محطة</span>} />
+        <Railway stops={stops} label={`القطار واقف في المحطة ${st.current} من ${orders.length}`} />
+        <p className="m-fine m-mt-4">المحطات اللي عديتها بتفضل مفتوحة، واللي جاية بتتفتح محطة ورا محطة.</p>
+      </Card>
+    </div>)
+  }
 
   const total = await db.phase.count({ where: { trackId: t.id } })
   const { drawn } = await drawnQuestions(db, u.id, p.id)

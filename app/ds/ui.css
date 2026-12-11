@@ -403,9 +403,12 @@ a.m-st__body:hover { background: var(--surface-2) }
   background: var(--surface-3); color: var(--text); border: 1px solid var(--line);
   border-radius: var(--r-card); padding: var(--sp-4); overflow-x: auto; direction: ltr; text-align: start;
   line-height: 1.7; margin: 0; max-width: 100%;
+  /* the element itself owns the direction and the bidi isolation, not its parent */
+  unicode-bidi: plaintext; white-space: pre;
 }
 .m-out { max-width: 100%; background: var(--surface-2); color: var(--text-2); border: 1px dashed var(--line-strong);
-  border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4); overflow-x: auto; direction: ltr; text-align: start; margin: 0 }
+  border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4); overflow-x: auto; direction: ltr; text-align: start; margin: 0;
+  unicode-bidi: plaintext; white-space: pre }
 
 /* a lesson folds open; the first one opens by default so the page has a body to read */
 .m-fold { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); margin-block-start: var(--sp-2); min-width: 0 }
@@ -549,18 +552,15 @@ a.m-st__body:hover { background: var(--surface-2) }
 }
 
 /* ============================================================ field cards ===== */
-/* Eleven journeys, not one card eleven times: each field carries its own colour on the edge, on the
-   mark and on its progress, and keeps the shared type, spacing and states. */
+/* Eleven journeys, not one card eleven times: each field carries its own colour on its mark and, for
+   the journeys the learner is in, on the progress bar. There is deliberately no coloured strip down
+   the edge of the card: it read as a progress bar on the cards that have none. */
 .m-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) }
 .m-field {
   position: relative; display: flex; flex-direction: column; gap: var(--sp-3);
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
   padding: var(--sp-5); box-shadow: var(--shadow-card);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
-}
-.m-field::before {
-  content: ''; position: absolute; inset-block: var(--sp-4); inset-inline-start: 0; width: 4px;
-  border-radius: 0 var(--r-pill) var(--r-pill) 0; background: var(--track);
 }
 .m-field:hover { border-color: var(--track); box-shadow: var(--shadow-lift); transform: translateY(-2px) }
 .m-field__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) }
@@ -666,4 +666,13 @@ a.m-st__body:hover { background: var(--surface-2) }
   /* the submit is the one thing a thumb reaches for at the end of a long form */
   .m-quizbar .m-btn { flex: 1 }
   .m-q { padding: var(--sp-3) }
+}
+
+/* a line of code inside a question option: same rules as a code block, at option size */
+.m-codebox {
+  display: block; max-width: 100%; overflow-x: auto;
+  font-family: var(--font-code); font-size: 13px; line-height: 1.65;
+  direction: ltr; unicode-bidi: plaintext; text-align: left; white-space: pre;
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm);
+  background: var(--surface-3); color: var(--text);
 }
