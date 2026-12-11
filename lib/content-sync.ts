@@ -8,15 +8,17 @@
 //   npx tsx scripts/sync-content.ts      # same, on a database that already has learners
 import fs from 'node:fs'
 import path from 'node:path'
-import type { PrismaClient } from '@prisma/client'
+import type { createPrisma } from './prisma'
 import { SLUGS } from './slugs'
+
+type Db = ReturnType<typeof createPrisma>
 
 const read = (root: string, f: string) => JSON.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'))
 
 export type Remap = { track: string; phase: number; newIndexAt: Record<number, number> }
 
 export async function syncContent(
-  db: PrismaClient,
+  db: Db,
   opts: { root?: string; remap?: Remap | null } = {},
 ) {
   const root = opts.root ?? process.cwd()
