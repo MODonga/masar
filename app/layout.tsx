@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { currentUser } from '@/lib/session'
+import { firstName } from '@/lib/name'
 import { logout } from './actions'
 import { Alexandria, Inter } from 'next/font/google'
 // Arabic is Alexandria, Latin and every digit is Inter, and the two share a line: --font-body puts
@@ -22,7 +23,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
     <a className="skip" href="#main">روح للمحتوى</a>
     <header className="top"><Link className="logo" href="/">مسار</Link>
       <nav aria-label="القائمة الرئيسية">{u ? (<><Link href="/">طريقي</Link><Link href="/tracks">المجالات</Link><Link href="/resources">مصادر من الفيديوهات</Link>
-        <form action={logout}><button type="submit">خروج <span className="who">({u.name})</span></button></form></>) : (<><Link href="/login">دخول</Link><Link href="/register">حساب جديد</Link></>)}</nav></header>
+        <form action={logout}><button type="submit">خروج <span className="who">({firstName(u.name)})</span></button></form></>) : (<><Link href="/login">دخول</Link><Link href="/register">حساب جديد</Link></>)}</nav></header>
     <main id="main">{children}</main>
     <footer className="foot"><div className="foot-in">
       <span className="foot-name">مسار</span>
