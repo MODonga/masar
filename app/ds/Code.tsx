@@ -4,11 +4,12 @@
 const CODEISH = /\b(GET|POST|PUT|PATCH|DELETE|HEAD)\s|HTTP\/\d|\bHost:|\bAccept:|curl |npm |npx |git |php |SELECT |\$ |=>|<\/?[a-z][a-z0-9]*>|^\s*[{}();]/i
 
 export function isCode(text: string) {
-  return text.includes(' | ') || text.includes('\n') || CODEISH.test(text)
+  return text.includes('\n') || CODEISH.test(text)
 }
 
 export function Code({ text }: { text: string }) {
-  // The station banks separate the lines of a header block with " | "; a real newline is a line too.
-  const lines = text.split(/\s\|\s|\n/).map(l => l.trim()).filter(Boolean)
+  // One line of the bank is one line here: a newline is the only separator. " | " is a column
+  // separator in a lot of this product's recorded output ("pen | book | bag"), so it stays put.
+  const lines = text.split('\n').map(l => l.replace(/\s+$/, ''))
   return <code className="m-codebox" dir="ltr">{lines.join('\n')}</code>
 }
