@@ -1066,3 +1066,51 @@ pre.code, pre.out { max-width: 100% }
   border-radius: var(--r-control); background: var(--accent-tint);
   font-size: var(--text-caption); font-weight: 500; line-height: 1.75; color: var(--ink);
 }
+
+/* ==========================================================================
+   DARK — the same identity with the ground and the surfaces turned down. It
+   follows the system setting; there is no in-page switch yet. Only tokens
+   change, plus the three places where a token doubles as a background (the
+   footer and the dark band were --ink, which is text in this theme). Every
+   pair below is measured by scripts/contrast.mjs.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bone: #0E1020;        /* the page ground */
+    --paper: #171A2E;       /* card, panel, summary surface */
+    --band: #1E2238;        /* the tint band and every quiet fill */
+    --ink: #EDEFF9;         /* text, full-strength rules */
+
+    --ink-2: #C2C7E0;
+    --ink-3: #9AA0BE;
+
+    --forest: #9AA2FF;      /* links, the primary button, focus */
+    --forest-deep: #B4BAFF;
+    --on-forest: #14162B;
+
+    --line: rgba(237, 239, 249, .14);
+    --line-strong: rgba(237, 239, 249, .26);
+    --line-control: rgba(237, 239, 249, .40);
+    --line-on-dark: rgba(247, 248, 252, .55);
+
+    --accent: #8F82FF;      /* fills and indicators */
+    --accent-deep: #A79BFF;
+    --accent-ink: #C7BFFF;  /* violet that carries small text */
+    --accent-tint: #272253;
+
+    --success: #34C79B;
+    --success-ink: #05201A;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 26px -14px rgba(0, 0, 0, .8);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, .55), 0 20px 40px -16px rgba(0, 0, 0, .85);
+  }
+  /* the two surfaces that were the ink colour, and are now their own near-black */
+  footer.foot, .ui-band--dark { background: #090B16 }
+  header.top { background: rgba(14, 16, 32, .9) }
+  /* a code block sits a step below the card it is on */
+  pre.code { background: #0F1120 }
+  /* the light button on the dark band */
+  .ui-btn--light { background: var(--on-dark); border-color: var(--on-dark); color: #14162B }
+  .ui-btn--light:hover { background: #E4E8F6; border-color: #E4E8F6; color: #14162B }
+  .skip { background: var(--on-dark); color: #14162B }
+}
