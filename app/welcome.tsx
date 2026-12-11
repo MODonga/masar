@@ -87,13 +87,13 @@ export default async function Welcome() {
         <div className="field-grid">
           {tracks.map(t => (
             <article key={t.id} className="fieldcard">
-              <h2>{t.title}</h2>
+              <p className="fieldcard-name"><bdi>{t.title}</bdi></p>
+              <p className="fieldcard-goal">{mixed(t.goal)}</p>
               <p className="meta">
                 <span className="pill num">{t.phases.length} محطة</span>
-                <span className="pill pill--quiet">المدة: {t.duration}</span>
+                <span className="pill pill--quiet num">المدة: {t.duration}</span>
               </p>
-              <p className="goal">{mixed(t.goal)}</p>
-              <div className="foot"><span className="pill pill--accent">الدروس و الاختبار بعد التسجيل</span></div>
+              <div className="foot"><span className="pill pill--quiet">الدروس و الاختبار بعد التسجيل</span></div>
             </article>
           ))}
         </div>

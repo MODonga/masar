@@ -6,7 +6,6 @@ import { trackState } from '@/lib/progress'
 import { firstName } from '@/lib/name'
 import ProgressRing from './progress-ring'
 import Welcome from './welcome'
-import { enroll } from './actions'
 export const dynamic = 'force-dynamic'
 
 // Two pages share the root route: the public one for a visitor with no session, and the learner's own
@@ -38,9 +37,14 @@ export default async function Home() {
       </ol>
       <section className="start-tracks" aria-labelledby="pick">
         <div className="page-head"><h2 id="pick">اختار مجال تبدأ بيه</h2><p className="muted num">{tracks.length} مجال، {tracks.reduce((n, t) => n + t.phases.length, 0)} محطة</p></div>
+        {/* One action per row, and the row is it: eleven copies of the same button is what the
+            field grid was told off for, and the same rule applies here. The enrol button itself
+            lives on the track page, next to the stations it opens. */}
         <ul className="track-pick">{tracks.map(t => (<li key={t.id}>
-          <span className="t"><b>{t.title}</b><span className="num">{t.phases.length} محطة · المدة {t.duration}</span></span>
-          <form action={enroll}><input type="hidden" name="slug" value={t.slug} /><button className="btn quiet">ابدأ المجال ده</button></form>
+          <Link className="pick" href={`/tracks/${t.slug}`}>
+            <span className="t"><b>{t.title}</b><span className="num">{t.phases.length} محطة · المدة {t.duration}</span></span>
+            <span className="cardlink">شوف المحطات <span className="ui-chevron" aria-hidden="true" /></span>
+          </Link>
         </li>))}</ul>
         <p className="muted">التفاصيل الكاملة لكل مجال (الهدف، الأدوات، المشاريع) في <Link href="/tracks">صفحة المجالات</Link>.</p>
       </section>
@@ -51,10 +55,14 @@ export default async function Home() {
     <div className="page-head"><h1>طريقي</h1><p className="lede">المحطة الجاية و نسبة إتمام كل مجال مشترك فيه.</p></div>
     <div className="home-list">{items.map(({ e, st }) => { const cur = e.track.phases.find(p => p.order === st.current)!; return (
     <section key={e.id} className="trk" aria-labelledby={`t-${e.track.slug}`}>
-      <div className="trk-top"><h2 id={`t-${e.track.slug}`}>{e.track.title}</h2>
-        <div className="ring-wrap"><ProgressRing percent={st.percent} size={64} /><span className="pct">{st.percent}%</span></div>
+      <div className="trk-top">
+        <div className="trk-head-text">
+          <p className="eyebrow"><bdi>{e.track.title}</bdi></p>
+          <h2 id={`t-${e.track.slug}`}>المحطة {cur.order}: <bdi>{cur.title}</bdi></h2>
+        </div>
+        <div className="ring-wrap"><ProgressRing percent={st.percent} size={56} /><span className="pct">{st.percent}%</span></div>
       </div>
       <p className="of num">اجتزت {st.passedOrders.length} من {e.track.phases.length} محطة</p>
-      <div className="cur-box"><b>المحطة {cur.order}:</b> {cur.title}<br /><Link className="btn" href={`/tracks/${e.track.slug}/${cur.order}`}>كمّل</Link>{' '}<Link href={`/tracks/${e.track.slug}`}>شوف الخط كله</Link></div>
-    </section>) })}</div></>)
+      <div className="trk-actions"><Link className="btn" href={`/tracks/${e.track.slug}/${cur.order}`}>كمّل المحطة</Link>{' '}<Link className="linkish" href={`/tracks/${e.track.slug}`}>شوف الخط كله</Link></div>
+    </section>) })}</div></>) 
 }

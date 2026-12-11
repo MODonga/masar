@@ -51,11 +51,11 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* ---- type steps: display carries its own line-height ---- */
-  --text-display-1: clamp(46px, 7.6vw, 108px);
-  --text-display-2: clamp(34px, 4.4vw, 60px);
-  --text-display-3: clamp(28px, 3.3vw, 44px);
-  --text-display-4: clamp(22px, 2.1vw, 30px);
-  --text-display-5: clamp(19px, 1.8vw, 24px);
+  --text-display-1: clamp(36px, 5.2vw, 64px);
+  --text-display-2: clamp(28px, 3.2vw, 42px);
+  --text-display-3: clamp(23px, 2.4vw, 32px);
+  --text-display-4: clamp(19px, 1.7vw, 24px);
+  --text-display-5: clamp(17px, 1.5vw, 21px);
   --text-lede: clamp(15px, 1.15vw, 17px);
   --text-body: 16px;
   --text-body-sm: 14.5px;
@@ -68,8 +68,8 @@
   /* ---- the ten spacing steps: every gap on a page is one of these ---- */
   --space-pad: clamp(20px, 3.4vw, 44px);
   --space-gutter: clamp(20px, 2.4vw, 32px);
-  --space-section: clamp(40px, 5vw, 68px);
-  --space-block: clamp(22px, 2.6vw, 34px);
+  --space-section: clamp(32px, 4vw, 56px);
+  --space-block: clamp(20px, 2.2vw, 30px);
   --space-roomy: 30px;
   --space-panel: 22px;
   --space-card: 18px;
@@ -829,3 +829,196 @@ ol.quiz > li:before { background: var(--accent-tint); color: var(--accent-ink) }
 .readsec { display: grid; gap: var(--space-snug); margin-block: var(--space-snug) }
 .readsec .lbl { margin: 0 }
 .quote { margin: 0; padding-inline-start: var(--space-snug); border-inline-start: 3px solid var(--line-strong); color: var(--ink-2); font-size: .95em }
+
+/* ==========================================================================
+   REVIEW PASS — the public front door, the auth screens, the first-run
+   dashboard, and the two list surfaces the learner meets first (the field
+   grid and the track card). Same tokens and primitives as the rest of the
+   app; these classes only arrange them. Everything here is written against
+   the token scale above, so a change there moves every page with it.
+   ========================================================================== */
+
+/* ---- the page head: a heading, its line, and the facts under it. They used to be pushed to
+   opposite ends of the row, which left the line stranded on the far side of the page. ---- */
+.page-head { display: grid; gap: var(--space-snug); justify-items: start; align-items: start; margin-block-end: var(--space-panel) }
+.page-head h1, .page-head h2 { margin: 0 }
+.page-head .lede { margin: 0; max-width: 62ch }
+.page-head .meta-pills { margin-block-start: var(--space-tight) }
+
+.linkish { font-size: var(--text-body-sm); font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 4px }
+.linkish:hover { color: var(--forest-deep) }
+
+/* ---- FieldCard, second pass: the field's Latin name is the label above the line, the Arabic goal
+   is the card's own line, the facts are pills, and the whole card is one link. ---- */
+a.fieldcard { color: var(--ink); text-decoration: none }
+a.fieldcard:hover { color: var(--ink) }
+.fieldcard { gap: var(--space-inner) }
+.fieldcard-name { margin: 0; font-family: var(--font-body); font-size: var(--text-caption); font-weight: 600; line-height: 1.6; color: var(--ink-3); unicode-bidi: isolate }
+.fieldcard-goal { margin: 0; max-width: 100%; font-size: var(--text-body-sm); font-weight: 500; line-height: 1.85; color: var(--ink) }
+.fieldcard .meta { margin-block-start: auto; padding-block-start: var(--space-tight) }
+.fieldcard .foot { margin-block-start: 0; padding-block-start: 0; border-block-start: 0 }
+.cardlink { display: inline-flex; align-items: center; gap: var(--space-snug); font-size: var(--text-caption); font-weight: 600; color: var(--forest) }
+a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset: 4px }
+
+/* ---- the track card on the dashboard: the station is the headline, the field is the label ---- */
+.trk { gap: var(--space-inner) }
+.trk-head-text { display: grid; gap: var(--space-tight); min-width: 0 }
+.trk-head-text h2 { margin: 0; font-size: var(--text-display-5); line-height: 1.45 }
+.trk .of { margin: 0 }
+.trk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-snug); margin-block-start: var(--space-tight) }
+.trk-actions .btn { min-height: 44px; padding-inline: var(--space-panel); font-size: var(--text-body-sm) }
+
+/* ---- the landing: a heading, one line, two actions, then the numbers ---- */
+.land-hero { display: grid; gap: var(--space-inner); margin-block: var(--space-block) var(--space-section) }
+.land-hero h1 { margin: 0; max-width: 26ch }
+.land-hero .lede { margin: 0; max-width: 64ch }
+.land-actions { display: flex; flex-wrap: wrap; gap: var(--space-snug); align-items: center; margin-block-start: var(--space-inner) }
+.land-note { margin: var(--space-snug) 0 0; font-size: var(--text-small); line-height: 1.75; color: var(--ink-3); max-width: 62ch }
+
+.land-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-inner) }
+@media (min-width: 900px) { .land-facts { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.land-fact {
+  display: grid; gap: var(--space-tight); align-content: start;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-card); box-shadow: var(--shadow-card);
+}
+.land-fact .n { margin: 0; font-family: var(--font-display); font-size: var(--text-display-3); font-weight: 700; line-height: 1.1; color: var(--ink) }
+.land-fact .k { margin: 0; font-size: var(--text-caption); line-height: 1.6; color: var(--ink-2) }
+
+.land-sec { margin-block-start: var(--space-section) }
+.land-sec .ui-section-head h2 { margin-block-start: 0 }
+
+.land-feats { display: grid; gap: var(--space-card); margin: 0 }
+@media (min-width: 768px) { .land-feats { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.land-feat {
+  display: grid; gap: var(--space-snug); align-content: start;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card);
+}
+.land-feat h3 { margin: 0; font-size: var(--text-display-5) }
+.land-feat p { margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
+
+/* the sample lesson: the same parts the phase page shows, in one card */
+.land-lesson {
+  display: grid; gap: var(--space-snug); margin: 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card);
+}
+.land-lesson > .muted { margin: 0 }
+.land-lesson h3 { margin: 0 }
+.land-lesson .exp { margin: 0 }
+.land-lesson .lbl { margin-block: var(--space-inner) 0 }
+.land-lesson .src { padding-block: 0 }
+.land-lesson .fineprint { margin-block-start: var(--space-snug) }
+
+.land-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-card) }
+@media (min-width: 768px) { .land-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.land-step {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-inner); align-items: start;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card); margin: 0;
+}
+.land-step .no {
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 30px; block-size: 30px; border-radius: var(--r-pill);
+  background: var(--accent-tint); color: var(--accent-ink);
+  font-family: var(--font-display); font-size: var(--text-caption); font-weight: 700; line-height: 1;
+}
+.land-step h3 { margin: 0; font-size: var(--text-body); font-weight: 700; line-height: 1.6 }
+.land-step p { margin: var(--space-tight) 0 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
+
+/* the closing band: a light button on the dark strip, so the action still reads */
+.land-band { margin-block-start: var(--space-section) }
+.land-band .ui-container { display: grid; gap: var(--space-inner); justify-items: start }
+.land-band h2 { margin: 0 }
+.land-band p { margin: 0; max-width: 56ch }
+.land-band .land-actions { margin-block-start: var(--space-card) }
+.ui-btn--light { background: var(--paper); border-color: var(--paper); color: var(--ink) }
+.ui-btn--light:hover { background: var(--band); border-color: var(--band); color: var(--ink) }
+.land-band .ui-btn--secondary { border-color: var(--line-on-dark); color: var(--on-dark) }
+.land-band .ui-btn--secondary:hover { background: var(--forest); border-color: var(--forest); color: var(--on-forest) }
+
+/* ---- the two auth screens: the form on the reading side, the short story beside it ---- */
+.auth { display: grid; gap: var(--space-section); align-items: start; margin-block: var(--space-block) var(--space-section) }
+@media (min-width: 1024px) {
+  .auth { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: var(--space-section); align-items: center }
+}
+.auth-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  box-shadow: var(--shadow-card); padding: var(--space-roomy);
+}
+@media (min-width: 640px) { .auth-card { padding: var(--space-pad) } }
+.auth-card .eyebrow { margin: 0 0 var(--space-snug) }
+.auth-card h1 { font-size: var(--text-display-3); margin: 0 0 var(--space-tight) }
+.auth-card .lede { margin: 0 0 var(--space-panel); max-width: 40ch }
+.auth-card form.stack { max-width: none; margin: 0; gap: var(--space-card) }
+.auth-card label { font-size: var(--text-caption); font-weight: 600; color: var(--ink) }
+.auth-card .fineprint { font-weight: 400 }
+/* an error is structure, not a hue: a rule on the reading side of the box */
+.auth-card .err {
+  margin: 0; padding: var(--space-snug) var(--space-inner);
+  border: 1px solid var(--line-strong); border-inline-start: 3px solid var(--ink);
+  border-radius: var(--r-control); background: var(--band);
+  font-size: var(--text-caption); font-weight: 500; line-height: 1.75; color: var(--ink);
+}
+.auth-foot {
+  margin: var(--space-block) 0 0; padding-block-start: var(--space-inner);
+  border-block-start: 1px solid var(--line);
+  font-size: var(--text-body-sm); line-height: 1.8; color: var(--ink-2);
+}
+.auth-aside { display: grid; gap: var(--space-card); align-content: start; max-width: 46ch }
+.auth-aside h2 { margin: 0; font-size: var(--text-display-4) }
+.auth-aside p { margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
+.auth-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-snug) }
+.auth-list li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-snug); align-items: start;
+  margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2);
+}
+.auth-list .tick { color: var(--accent-ink); font-weight: 700; line-height: 1.7 }
+
+/* ---- the first-run dashboard: a greeting, the three steps, and the fields to pick from ---- */
+.home-start { display: grid; gap: var(--space-section) }
+.home-start .hero { margin-block-end: 0 }
+.start-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-inner) }
+@media (min-width: 900px) { .start-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.start-step {
+  display: grid; gap: var(--space-tight); align-content: start; margin: 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card);
+}
+.start-step b { font-size: var(--text-body-sm); font-weight: 700; color: var(--ink) }
+.start-step p { margin: 0; font-size: var(--text-caption); line-height: 1.85; color: var(--ink-2); max-width: 100% }
+.start-tracks .page-head { margin-block-end: var(--space-inner) }
+.start-tracks .page-head h2 { margin: 0; font-size: var(--text-display-4) }
+.start-tracks > .muted { margin-block-start: var(--space-panel) }
+.track-pick { list-style: none; padding: 0; margin: 0; display: grid }
+@media (min-width: 900px) { .track-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-section) } }
+.track-pick li {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-inner);
+  margin: 0; padding-block: var(--space-inner); border-block-end: 1px solid var(--line);
+}
+.track-pick .t { display: grid; gap: var(--space-tight); min-width: 0 }
+.track-pick .t b { font-size: var(--text-body-sm); font-weight: 600; line-height: 1.5; color: var(--ink) }
+.track-pick .t span { font-size: var(--text-small); line-height: 1.6; color: var(--ink-2) }
+.track-pick form { margin: 0; flex: none }
+
+/* the joined dashboard: two columns when there is room, so one track does not sit in a wide empty page */
+@media (min-width: 900px) { .home-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; align-items: start } }
+
+.land { display: block }
+
+/* ---- a code block never widens the page: the topic list is the grid track that used to grow with
+   the longest line, so its tracks are bounded and the pre keeps its own scroll. ---- */
+.topics { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 768px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.topics > li, .lesson, .lesson > *, .readsec, .topics-panel, .lesson-main, .lesson-layout { min-width: 0 }
+pre.code, pre.out { max-width: 100% }
+
+/* One joined track should fill the row instead of sitting in half of it: auto-fit collapses the
+   empty column, so the same rule lays out one card full width and two cards side by side. */
+@media (min-width: 900px) { .home-list { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) } }
+
+/* a pick row is a link: the whole row is the target, so a phone tap does not have to find a button */
+.track-pick .pick { display: flex; align-items: center; justify-content: space-between; gap: var(--space-inner); inline-size: 100%; color: var(--ink); text-decoration: none }
+.track-pick .pick:hover { color: var(--forest) }
+.track-pick .pick:hover .cardlink { text-decoration: underline; text-underline-offset: 4px }

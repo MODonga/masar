@@ -15,10 +15,13 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
   const st = await trackState(db, u.id, t.id)
   const detailed = t.phases.some(p => p.topics !== '[]')
   const tools: string[] = JSON.parse(t.tools); const projects: string[] = JSON.parse(t.projects)
+  // The field's Latin name is the label above the line, not part of it: a heading that starts with
+  // "Backend Engineering:" and continues in Arabic breaks in the middle of a sentence under bidi.
   return (<><div className="page-head">
-    <div><h1>{t.title}: {enrolled ? `انت عند المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة`}</h1>
-      <p className="lede">المحطة اللي بعدها بتتفتح لما تعدي معيار الاجتياز.</p></div>
-    <p className="meta-pills"><span className="pill">{t.phases.length} محطة</span><span className="pill pill--quiet">المدة: {t.duration} (تقدير)</span></p></div>
+    <p className="eyebrow"><bdi>{t.title}</bdi></p>
+    <h1>{enrolled ? `انت عند المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة على الخط`}</h1>
+    <p className="lede">المحطة اللي بعدها بتتفتح لما تعدي معيار الاجتياز.</p>
+    <p className="meta-pills"><span className="pill num">{t.phases.length} محطة</span><span className="pill pill--quiet num">المدة: {t.duration} (تقدير)</span></p></div>
     {!detailed && <p className="flag" role="note"><b>المجال ده عناوين مراحل بس.</b> المنهج الأصلي كتب عنوان كل مرحلة و مشاريعه و معيار الإتقان، بس مفيش بنود مواضيع و لا شرح جواه. اللي هتعمله هنا: تتعلم من برة و تسجل تقدمك و درجاتك.</p>}
     {!enrolled && <form action={enroll}><input type="hidden" name="slug" value={t.slug} /><button className="btn">ابدأ المجال ده</button></form>}
     <div className="route-wrap">
