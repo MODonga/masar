@@ -1706,12 +1706,12 @@
         "source": "node-packages"
        },
        {
-        "name": "Using TypeScript in React Native",
-        "source": "rn-typescript"
-       },
-       {
         "name": "TypeScript: Everyday Types",
         "source": "ts-everyday"
+       },
+       {
+        "name": "Using TypeScript in React Native",
+        "source": "rn-typescript"
        },
        {
         "name": "Setting Up the Development Environment",

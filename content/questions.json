@@ -41357,51 +41357,6 @@
  {
   "lessonKey": "mobile/1/0/5",
   "kind": "concept",
-  "prompt": "في React Native، إيه معنى count?: number في نوع الـ props؟",
-  "options": [
-   "خاصية اختيارية ممكن تيجي undefined",
-   "خاصية لازم تتبعت دايمًا",
-   "خاصية بترجع number دايمًا",
-   "خاصية مش هتتبعت للـ native"
-  ],
-  "correctIndex": 0,
-  "why": "علامة ? بتخلي الخاصية اختيارية.",
-  "phaseKey": "mobile/1",
-  "id": "mobile/1/0/5#q1"
- },
- {
-  "lessonKey": "mobile/1/0/5",
-  "kind": "concept",
-  "prompt": "إيه اللي بيحصل لما تحط default value في destructuring الـ props؟",
-  "options": [
-   "بتتستخدم القيمة الافتراضية لو الخاصية مش مبعوتة",
-   "بتتجاهل القيمة المبعوتة",
-   "بتمنع تمرير الخاصية",
-   "بتخلي الخاصية مطلوبة"
-  ],
-  "correctIndex": 0,
-  "why": "الـ default بيتطبق بس لما القيمة undefined.",
-  "phaseKey": "mobile/1",
-  "id": "mobile/1/0/5#q2"
- },
- {
-  "id": "mobile/1/0/5#q3",
-  "lessonKey": "mobile/1/0/5",
-  "phaseKey": "mobile/1",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "Cart (0)\nCart (3)",
-   "Cart (undefined)\nCart (3)",
-   "Cart ()\nCart (3)",
-   "Cart (0)\nCart (03)"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
- },
- {
-  "lessonKey": "mobile/1/0/6",
-  "kind": "concept",
   "prompt": "إيه فايدة تحديد نوع الـ parameter في دالة TypeScript؟",
   "options": [
    "الـ type checker بيمسك القيم الغلط قبل التشغيل",
@@ -41412,10 +41367,10 @@
   "correctIndex": 0,
   "why": "الأنواع بتتفحص وقت البناء و مش بتأثر على سرعة التشغيل.",
   "phaseKey": "mobile/1",
-  "id": "mobile/1/0/6#q1"
+  "id": "mobile/1/0/5#q1"
  },
  {
-  "lessonKey": "mobile/1/0/6",
+  "lessonKey": "mobile/1/0/5",
   "kind": "concept",
   "prompt": "لو عايز object من غير ما تغير الأصل، تعمل إيه؟",
   "options": [
@@ -41427,11 +41382,11 @@
   "correctIndex": 0,
   "why": "الـ spread بيعمل object جديد و بيسيب الأصل زي ما هو.",
   "phaseKey": "mobile/1",
-  "id": "mobile/1/0/6#q2"
+  "id": "mobile/1/0/5#q2"
  },
  {
-  "id": "mobile/1/0/6#q3",
-  "lessonKey": "mobile/1/0/6",
+  "id": "mobile/1/0/5#q3",
+  "lessonKey": "mobile/1/0/5",
   "phaseKey": "mobile/1",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -41442,6 +41397,51 @@
    "{ id: 1, total: 229 }\n200"
   ],
   "correctIndex": 1,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "lessonKey": "mobile/1/0/6",
+  "kind": "concept",
+  "prompt": "في React Native، إيه معنى count?: number في نوع الـ props؟",
+  "options": [
+   "خاصية اختيارية ممكن تيجي undefined",
+   "خاصية لازم تتبعت دايمًا",
+   "خاصية بترجع number دايمًا",
+   "خاصية مش هتتبعت للـ native"
+  ],
+  "correctIndex": 0,
+  "why": "علامة ? بتخلي الخاصية اختيارية.",
+  "phaseKey": "mobile/1",
+  "id": "mobile/1/0/6#q1"
+ },
+ {
+  "lessonKey": "mobile/1/0/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لما تحط default value في destructuring الـ props؟",
+  "options": [
+   "بتتستخدم القيمة الافتراضية لو الخاصية مش مبعوتة",
+   "بتتجاهل القيمة المبعوتة",
+   "بتمنع تمرير الخاصية",
+   "بتخلي الخاصية مطلوبة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ default بيتطبق بس لما القيمة undefined.",
+  "phaseKey": "mobile/1",
+  "id": "mobile/1/0/6#q2"
+ },
+ {
+  "id": "mobile/1/0/6#q3",
+  "lessonKey": "mobile/1/0/6",
+  "phaseKey": "mobile/1",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "Cart (0)\nCart (3)",
+   "Cart (undefined)\nCart (3)",
+   "Cart ()\nCart (3)",
+   "Cart (0)\nCart (03)"
+  ],
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {

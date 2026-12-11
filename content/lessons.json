@@ -19353,30 +19353,6 @@
  },
  {
   "key": "mobile/1/0/5",
-  "topic": "Using TypeScript in React Native",
-  "sourceSlug": "rn-typescript",
-  "lang": "ts",
-  "explanation": "الـ props في React Native بتتكتب كـ type، و الـ default value بتتحط في الـ destructuring.\nده بيخلي الـ component يقول بوضوح إيه اللي محتاجه و إيه اللي اختياري.",
-  "code": "type Props = { title: string; count?: number }\nfunction label({ title, count = 0 }: Props): string {\n  return `${title} (${count})`\n}\nconsole.log(label({ title: 'Cart' }))\nconsole.log(label({ title: 'Cart', count: 3 }))",
-  "exercise": "غيّر الـ type عشان title يبقى اختياري كمان، و حدد default ليه، و اطبع الـ label لما مفيش title خالص.",
-  "passCheck": [
-   "الـ output أول سطر Cart (0)",
-   "الـ output تاني سطر Cart (3)"
-  ],
-  "estMinutes": 20,
-  "wrong": [
-   "Cart (undefined)\nCart (3)",
-   "Cart ()\nCart (3)",
-   "Cart (0)\nCart (03)"
-  ],
-  "trackSlug": "mobile",
-  "phaseOrder": 1,
-  "status": "published",
-  "checkedAt": "2026-12-06",
-  "expected": "Cart (0)\nCart (3)\n"
- },
- {
-  "key": "mobile/1/0/6",
   "topic": "TypeScript: Everyday Types",
   "sourceSlug": "ts-everyday",
   "lang": "ts",
@@ -19398,6 +19374,30 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "{ id: 1, total: 228 }\n200\n"
+ },
+ {
+  "key": "mobile/1/0/6",
+  "topic": "Using TypeScript in React Native",
+  "sourceSlug": "rn-typescript",
+  "lang": "ts",
+  "explanation": "الـ props في React Native بتتكتب كـ type، و الـ default value بتتحط في الـ destructuring.\nده بيخلي الـ component يقول بوضوح إيه اللي محتاجه و إيه اللي اختياري.",
+  "code": "type Props = { title: string; count?: number }\nfunction label({ title, count = 0 }: Props): string {\n  return `${title} (${count})`\n}\nconsole.log(label({ title: 'Cart' }))\nconsole.log(label({ title: 'Cart', count: 3 }))",
+  "exercise": "غيّر الـ type عشان title يبقى اختياري كمان، و حدد default ليه، و اطبع الـ label لما مفيش title خالص.",
+  "passCheck": [
+   "الـ output أول سطر Cart (0)",
+   "الـ output تاني سطر Cart (3)"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "Cart (undefined)\nCart (3)",
+   "Cart ()\nCart (3)",
+   "Cart (0)\nCart (03)"
+  ],
+  "trackSlug": "mobile",
+  "phaseOrder": 1,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "expected": "Cart (0)\nCart (3)\n"
  },
  {
   "key": "mobile/1/0/7",
