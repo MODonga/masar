@@ -973,9 +973,10 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
 .auth-aside { display: grid; gap: var(--space-card); align-content: start; max-width: 46ch }
 .auth-aside h2 { margin: 0; font-size: var(--text-display-4) }
 .auth-aside p { margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
-.auth-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-snug) }
+.auth-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-snug); direction: rtl }
 .auth-list li {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-snug); align-items: start;
+  direction: rtl;
   margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2);
 }
 .auth-list .tick { color: var(--accent-ink); font-weight: 700; line-height: 1.7 }
@@ -1096,7 +1097,10 @@ pre.code, pre.out { max-width: 100% }
 .auth-card .m-field:hover, .profile-card .m-field:hover { border: 0; box-shadow: none; transform: none }
 
 /* ---- the profile: one card per unit, and a small dialog for the password ---- */
-.p-cards { display: grid; gap: var(--sp-3); max-width: 720px }
+/* the whole profile reads as one centred column: the heading, the cards and the way back line up on
+   the same edge instead of hugging the right of a wide screen. */
+.p-wrap { max-width: 760px; margin-inline: auto }
+.p-cards { display: grid; gap: var(--sp-3) }
 .p-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
   box-shadow: var(--shadow-card); overflow: hidden;
@@ -1116,7 +1120,9 @@ pre.code, pre.out { max-width: 100% }
 .p-card--danger .p-card__icon { background: var(--danger-soft); color: var(--danger-ink) }
 .p-card__text { display: grid; gap: 2px; min-inline-size: 0; flex: 1 }
 .p-card__title { font-family: var(--font-ar); font-size: var(--fs-card); font-weight: 700; line-height: 1.4 }
-.p-card__summary { font-size: var(--fs-cap); color: var(--text-2) }
+/* one step up from the caption size: at 12px the hamza in "الإيميل" all but disappears in
+   Alexandria, and the card then reads as if the word were spelled without it. */
+.p-card__summary { font-size: var(--fs-body-sm); font-weight: 600; color: var(--text-2) }
 /* the icon is a right-pointing chevron; a quarter turn down means "closed" and a quarter turn up
    means "open", the reading everyone already knows from the accordions in the app. */
 .p-card__chev { display: inline-flex; color: var(--text-3); transition: transform 180ms ease; transform: rotate(-90deg) }
