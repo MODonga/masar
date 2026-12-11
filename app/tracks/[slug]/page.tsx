@@ -7,8 +7,8 @@ import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
 import { PASS_PERCENT, passed } from '@/lib/grading'
 import { mixed } from '@/lib/bidi'
-import { ButtonLink, Card, CardHead, Badge, Ring, Bar, Station, Icon, StateBadge } from '@/app/ds'
-import type { StationState } from '@/app/ds'
+import { ButtonLink, Card, CardHead, Badge, Ring, Station, Icon, StateBadge, Railway } from '@/app/ds'
+import type { StationState, RailStop } from '@/app/ds'
 import { enroll } from '../../actions'
 export const dynamic = 'force-dynamic'
 
@@ -44,8 +44,8 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
     </div>}
 
     <Card tone="featured">
-      <div className="m-spread">
-        <div className="m-stack" style={{ gap: 'var(--sp-2)' }}>
+      <div className="m-journey">
+        <div className="m-journey__text">
           <p className="m-eyebrow">التقدم في الرحلة</p>
           <p style={{ fontFamily: 'var(--font-ar)', fontSize: 26, fontWeight: 700, margin: 0 }}>
             <span className="m-num">{st.passedOrders.length}</span> من <span className="m-num">{t.phases.length}</span> محطة
@@ -54,16 +54,25 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
             ? <><p className="m-muted" style={{ margin: 0 }}>القطار واقف في المحطة <span className="m-num">{current.order}</span></p>
               <h3 style={{ margin: 0 }}><bdi>{current.title}</bdi></h3></>
             : <p className="m-muted">أول محطة مفتوحة، و الباقي بيتفتح محطة ورا محطة.</p>}
-          <div className="m-row">
-            {enrolled
-              ? <ButtonLink variant="primary" href={`/tracks/${slug}/${current.order}`} icon={<Icon name="train" size={17} />}>كمّل من المحطة {current.order}</ButtonLink>
-              : <ButtonLink variant="primary" href="#start" icon={<Icon name="flag" size={17} />}>ابدأ الرحلة</ButtonLink>}
-            <ButtonLink variant="secondary" href="/">رجوع للوحة</ButtonLink>
-          </div>
         </div>
-        <Ring percent={st.percent} size={104} />
+        <Ring percent={st.percent} size={96} />
       </div>
-      <div style={{ marginBlockStart: 'var(--sp-4)' }}><Bar percent={st.percent} track tall /></div>
+
+      <Railway
+        stops={t.phases.map((ph): RailStop =>
+          st.passedOrders.includes(ph.order) ? 'done'
+            : enrolled && ph.order === st.current ? 'current'
+              : st.open.includes(ph.order) ? 'ahead' : 'locked')}
+        label={enrolled ? `القطار واقف في المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة، أول واحدة مفتوحة`}
+        style={{ marginBlock: 'var(--sp-6) var(--sp-5)' }}
+      />
+
+      <div className="m-journey__actions">
+        {enrolled
+          ? <ButtonLink variant="primary" href={`/tracks/${slug}/${current.order}`} icon={<Icon name="train" size={17} />}>كمّل من المحطة {current.order}</ButtonLink>
+          : <ButtonLink variant="primary" href="#start" icon={<Icon name="flag" size={17} />}>ابدأ الرحلة</ButtonLink>}
+        <ButtonLink variant="secondary" href="/">رجوع للوحة</ButtonLink>
+      </div>
     </Card>
 
     <div className="m-split">

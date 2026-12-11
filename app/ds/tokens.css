@@ -45,6 +45,10 @@
   --danger-ink: #9E1030;    /* 7.00:1 on --danger-soft */
   --info-ink: #1F4FA8;      /* 6.62:1 on --info-soft */
 
+  /* the railway: rails ahead of the train, and the sleepers under both rails */
+  --rail-ahead: rgba(32, 36, 58, .20);
+  --sleeper: rgba(32, 36, 58, .16);
+
   --line: rgba(32, 36, 58, .10);
   --line-strong: rgba(32, 36, 58, .20);
   --line-control: rgba(32, 36, 58, .30);
@@ -243,6 +247,9 @@ html[data-theme="dark"] {
   --reward-ink: #FFD489;    /* 10.36:1 on --reward-soft */
   --danger-ink: #FFA9B8;    /* 8.59:1 on --danger-soft */
   --info-ink: #9CC2FF;      /* 7.88:1 on --info-soft */
+  --rail-ahead: rgba(243, 241, 255, .22);
+  --sleeper: rgba(243, 241, 255, .18);
+
   --line: rgba(243, 241, 255, .12);
   --line-strong: rgba(243, 241, 255, .22);
   --line-control: rgba(243, 241, 255, .28);

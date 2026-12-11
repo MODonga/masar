@@ -296,7 +296,16 @@ p { max-width: 70ch }
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2);
   transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
-.m-st__line { flex: 1 1 auto; width: 2px; min-height: 22px; background: var(--line-strong); border-radius: 2px }
+.m-st__line {
+  flex: 1 1 auto; width: 12px; min-height: 26px; border-radius: 2px;
+  background-image:
+    linear-gradient(var(--vseg, var(--line-strong)), var(--vseg, var(--line-strong))),
+    linear-gradient(var(--vseg, var(--line-strong)), var(--vseg, var(--line-strong))),
+    repeating-linear-gradient(180deg, var(--sleeper) 0 3px, transparent 3px 12px);
+  background-size: 2px 100%, 2px 100%, 100% auto;
+  background-position: left center, right center, center;
+  background-repeat: no-repeat, no-repeat, repeat-y;
+}
 .m-st:last-child .m-st__line { visibility: hidden }
 .m-st__body {
   display: flex; flex-direction: column; gap: 2px; min-width: 0;
@@ -310,9 +319,9 @@ a.m-st__body:hover { background: var(--surface-2) }
 .m-st__meta { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; margin-block-start: 4px }
 
 /* completed: a done fill and a check, and the connector below it is done too */
-.m-st--done .m-st__dot { background: var(--success); border-color: transparent; color: var(--on-success) }
-.m-st--done .m-st__line { background: var(--success) }
-.m-st--done .m-st__title { color: var(--text-2); font-weight: 600 }
+.m-st--completed .m-st__dot { background: var(--success); border-color: transparent; color: var(--on-success) }
+.m-st--completed .m-st__line { --vseg: var(--success) }
+.m-st--completed .m-st__title { color: var(--text-2); font-weight: 600 }
 
 /* current: the one station that glows, and the train is parked on it */
 .m-st--current .m-st__dot { background: var(--primary); border-color: transparent; color: var(--on-primary); box-shadow: var(--shadow-current) }
@@ -493,3 +502,48 @@ a.m-st__body:hover { background: var(--surface-2) }
 [data-track="odoo"] { --track: var(--track-odoo) }
 [data-track="web"] { --track: var(--track-web) }
 [data-track="ui-design"] { --track: var(--track-ui-design) }
+
+/* ============================================================ railway ===== */
+/* The horizontal railway: rails, sleepers and a station per stop, with the train parked on the one
+   the learner is standing at. Every piece is a background layer, so a page passes only states. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+.m-rwy {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  list-style: none; margin: 0; padding: 0;
+}
+.m-rwy__stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-block-start: 34px }
+.m-rwy__stop::before {
+  content: ''; position: absolute; inset-inline-start: 50%; width: 100%; top: 32px; height: 16px;
+  background-image:
+    linear-gradient(var(--seg, var(--rail-ahead)), var(--seg, var(--rail-ahead))),
+    linear-gradient(var(--seg, var(--rail-ahead)), var(--seg, var(--rail-ahead))),
+    repeating-linear-gradient(90deg, var(--sleeper) 0 2px, transparent 2px 14px);
+  background-size: 100% 2px, 100% 2px, auto 12px;
+  background-position: top, bottom, center;
+  background-repeat: no-repeat, no-repeat, repeat-x;
+}
+.m-rwy__stop:last-child::before { display: none }
+.m-rwy__stop--done::before { --seg: var(--success) }
+.m-rwy__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); position: relative; z-index: 1 }
+.m-rwy__stop--done .m-rwy__dot { background: var(--success); border-color: transparent }
+.m-rwy__stop--current .m-rwy__dot { background: var(--primary); border-color: transparent; box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent) }
+.m-rwy__stop--locked .m-rwy__dot { background: var(--surface-2); border-color: var(--line-strong) }
+.m-rwy__n { font-family: var(--font-ar); font-size: 10.5px; color: var(--text-3); font-variant-numeric: tabular-nums }
+.m-rwy__stop--current .m-rwy__n { color: var(--primary-ink); font-weight: 700 }
+.m-rwy__train { position: absolute; top: 34px; left: 50%; transform: translateX(-50%) translateY(-100%); display: flex; align-items: flex-end; z-index: 2; animation: m-train-roll 2.8s var(--ease) infinite }
+@keyframes m-train-roll { 0%, 100% { transform: translateX(-50%) translateY(-100%) } 50% { transform: translateX(-50%) translateY(calc(-100% - 2px)) } }
+@media (max-width: 520px) {
+  .m-rwy__n { font-size: 9.5px }
+  .m-rwy__stop--locked .m-rwy__n { visibility: hidden }
+  .m-rwy__train svg { width: 30px; height: 18px }
+}
+
+/* the dashboard's journey card: text and ring, then the railway, then the actions */
+.m-journey { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) }
+.m-journey__text { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0 }
+.m-journey__rail { margin-block: var(--sp-6) var(--sp-5) }
+.m-journey__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3) }
+@media (max-width: 620px) {
+  .m-journey { flex-direction: column-reverse; align-items: stretch }
+  .m-journey .m-ring { align-self: flex-start }
+}

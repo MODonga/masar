@@ -5,7 +5,8 @@ import { currentUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
 import { firstName } from '@/lib/name'
 import Welcome from './welcome'
-import { ButtonLink, Card, CardHead, Badge, Ring, Bar, Stat, Icon } from './ds'
+import { ButtonLink, Card, CardHead, Badge, Ring, Bar, Stat, Icon, Railway } from './ds'
+import type { RailStop } from './ds'
 export const dynamic = 'force-dynamic'
 
 // Two pages share the root route: the public one for a visitor with no session, and the learner's own
@@ -100,29 +101,35 @@ export default async function Home() {
     </div>
 
     <Card tone="featured">
-      <div className="m-spread" style={{ alignItems: 'center' }}>
-        <div className="m-stack" style={{ gap: 'var(--sp-3)' }}>
+      <div className="m-journey">
+        <div className="m-journey__text">
           <p className="m-eyebrow">رحلتك النشطة</p>
           <h2 style={{ margin: 0 }}>{active.e.track.title}</h2>
           <p className="m-muted" style={{ margin: 0 }}>
             المحطة <span className="m-num">{current.order}</span> من <span className="m-num">{active.e.track.phases.length}</span>
           </p>
           <h3 style={{ margin: 0 }}><bdi>{current.title}</bdi></h3>
-          <div className="m-row">
-            <ButtonLink href={`/tracks/${active.e.track.slug}/${current.order}`} variant="primary" icon={<Icon name="train" size={17} />}>
-              استكمل الرحلة
-            </ButtonLink>
-            <ButtonLink href={`/tracks/${active.e.track.slug}`} variant="secondary">خريطة المحطات</ButtonLink>
-          </div>
         </div>
-        <Ring percent={active.st.percent} size={116} label={`${active.st.percent}% من رحلة ${active.e.track.title}`} />
+        <Ring percent={active.st.percent} size={104} label={`${active.st.percent}% من رحلة ${active.e.track.title}`} />
       </div>
-      <div style={{ marginBlockStart: 'var(--sp-5)' }}>
-        <Bar percent={active.st.percent} tall />
-        <p className="m-fine m-num" style={{ marginBlockStart: 'var(--sp-2)' }}>
-          {active.st.passedOrders.length} محطة مكتملة من {active.e.track.phases.length}، و القطار واقف في المحطة {current.order}.
-        </p>
+
+      <Railway
+        stops={active.e.track.phases.map((ph): RailStop =>
+          active.st.passedOrders.includes(ph.order) ? 'done' : ph.order === active.st.current ? 'current' : 'locked')}
+        label={`القطار واقف في المحطة ${active.st.current} من ${active.e.track.phases.length}`}
+        style={{ marginBlock: 'var(--sp-6) var(--sp-5)' }}
+      />
+
+      <div className="m-journey__actions">
+        <ButtonLink href={`/tracks/${active.e.track.slug}/${current.order}`} variant="primary" icon={<Icon name="train" size={17} />}>
+          استكمل الرحلة
+        </ButtonLink>
+        <ButtonLink href={`/tracks/${active.e.track.slug}`} variant="secondary">خريطة المحطات</ButtonLink>
       </div>
+      <p className="m-fine" style={{ marginBlockStart: 'var(--sp-4)' }}>
+        <span className="m-num">{active.st.passedOrders.length}</span> محطة مكتملة من <span className="m-num">{active.e.track.phases.length}</span>،
+        و القطار واقف في المحطة <span className="m-num">{active.st.current}</span>.
+      </p>
     </Card>
 
     <div className="m-grid-3">
