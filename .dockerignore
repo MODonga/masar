@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+tests
+e2e
+content-src
+handoff
+prisma/dev.db
+prisma/dev.db-journal
+.env
