@@ -1,4 +1,5 @@
 'use server'
+import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
@@ -10,6 +11,7 @@ import { loginBuckets, checkLogin, noteFailure, noteSuccess, ACTION_LIMIT, REGIS
 import { prismaAttemptStore } from '@/lib/ratelimit-db'
 import { clientIp } from '@/lib/client-ip'
 import { logSecurityEvent, ref } from '@/lib/security-log'
+import { THEME_COOKIE } from '@/lib/theme'
 import { issueToken, consumeToken, markEmailVerified, startPasswordReset, completePasswordReset, changePassword, changeEmail, deleteAccount } from '@/lib/account'
 import { sendMail, verificationEmail, resetEmail } from '@/lib/mail'
 import { verifyLink, resetLink } from '@/lib/links'
@@ -282,4 +284,16 @@ export async function deleteMyAccount(_: unknown, fd: FormData): Promise<{ error
   await deleteAccount(db, u.id)
   await clearSession()
   redirect('/login')
+}
+
+// The theme is a cookie, not a client-side guess: the server renders <html data-theme> on the first
+// byte, so a dark-mode reader never sees a white flash before the stylesheet lands.
+export async function setTheme(fd: FormData) {
+  const theme = String(fd.get('theme')) === 'dark' ? 'dark' : 'light'
+  const back = String(fd.get('next') || '/')
+  ;(await cookies()).set(THEME_COOKIE, theme, {
+    httpOnly: false, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 365,
+    secure: process.env.NODE_ENV === 'production',
+  })
+  redirect(back.startsWith('/') && !back.startsWith('//') ? back : '/')
 }

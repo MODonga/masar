@@ -12,7 +12,7 @@ export function AccountForm({ name, email }: { name: string; email: string }) {
     <label>الباسورد الحالي (مطلوب لو غيّرت الإيميل)<input name="password" type="password" autoComplete="current-password" /></label>
     {s?.error && <p className="err" role="alert">{s.error}</p>}
     {s?.ok && <p className="ok" role="status">{s.ok}</p>}
-    <button className="btn quiet" disabled={pending}>{pending ? 'بنحفظ…' : 'احفظ البيانات'}</button>
+    <button className="btn" disabled={pending}>{pending ? 'بنحفظ…' : 'احفظ البيانات'}</button>
   </form>)
 }
 
@@ -33,7 +33,7 @@ export function PasswordForm() {
     <label>الباسورد الجديد تاني<input name="confirm" type="password" autoComplete="new-password" minLength={10} required /></label>
     {s?.error && <p className="err" role="alert">{s.error}</p>}
     {s?.ok && <p className="ok" role="status">{s.ok}</p>}
-    <button className="btn quiet" disabled={pending}>{pending ? 'بنحفظ…' : 'غيّر الباسورد'}</button>
+    <button className="btn" disabled={pending}>{pending ? 'بنحفظ…' : 'غيّر الباسورد'}</button>
   </form>)
 }
 
@@ -43,6 +43,6 @@ export function DeleteAccount() {
     <label>الباسورد<input name="password" type="password" autoComplete="current-password" required /></label>
     <label className="check"><input type="checkbox" required /> فاهم إن الحساب و تقدمي في المجالات هيتمسحوا و مفيش رجوع</label>
     {s?.error && <p className="err" role="alert">{s.error}</p>}
-    <button className="btn quiet" disabled={pending}>{pending ? 'بنمسح…' : 'احذف الحساب'}</button>
+    <button className="btn danger" disabled={pending}>{pending ? 'بنمسح…' : 'احذف الحساب نهائي'}</button>
   </form>)
 }

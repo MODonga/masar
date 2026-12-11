@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { db } from '@/lib/db'
-import { mixed } from '@/lib/bidi'
+import { mixed, duration } from '@/lib/bidi'
 import { PASS_PERCENT, TEST_SIZE } from '@/lib/grading'
 import { Band } from './ui/Band'
 import { Container } from './ui/Container'
@@ -91,7 +91,7 @@ export default async function Welcome() {
               <p className="fieldcard-goal">{mixed(t.goal)}</p>
               <p className="meta">
                 <span className="pill num">{t.phases.length} محطة</span>
-                <span className="pill pill--quiet num">المدة: {t.duration}</span>
+                <span className="pill pill--quiet num">المدة: {duration(t.duration)}</span>
               </p>
               <div className="foot"><span className="pill pill--quiet">الدروس و الاختبار بعد التسجيل</span></div>
             </article>
