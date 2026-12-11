@@ -547,3 +547,38 @@ a.m-st__body:hover { background: var(--surface-2) }
   .m-journey { flex-direction: column-reverse; align-items: stretch }
   .m-journey .m-ring { align-self: flex-start }
 }
+
+/* ============================================================ field cards ===== */
+/* Eleven journeys, not one card eleven times: each field carries its own colour on the edge, on the
+   mark and on its progress, and keeps the shared type, spacing and states. */
+.m-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) }
+.m-field {
+  position: relative; display: flex; flex-direction: column; gap: var(--sp-3);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--sp-5); box-shadow: var(--shadow-card);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.m-field::before {
+  content: ''; position: absolute; inset-block: var(--sp-4); inset-inline-start: 0; width: 4px;
+  border-radius: 0 var(--r-pill) var(--r-pill) 0; background: var(--track);
+}
+.m-field:hover { border-color: var(--track); box-shadow: var(--shadow-lift); transform: translateY(-2px) }
+.m-field__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) }
+.m-field__icon {
+  width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center;
+  background: var(--track); color: #0B1220;
+}
+.m-field__pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end }
+.m-field__title { font-family: var(--font-ar); font-size: var(--fs-card); font-weight: 700; margin: 0; line-height: 1.35 }
+.m-field__link { color: var(--text); text-decoration: none }
+.m-field__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-card) }
+.m-field:hover .m-field__link { color: var(--primary-ink) }
+.m-field__goal { color: var(--text-2); font-size: var(--fs-body-sm); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.m-field__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-cap); color: var(--text-3) }
+.m-field__progress { display: flex; flex-direction: column; gap: var(--sp-2); margin-block-start: auto }
+.m-field__foot {
+  display: inline-flex; align-items: center; gap: var(--sp-2); margin-block-start: auto;
+  font-family: var(--font-ar); font-size: var(--fs-body-sm); font-weight: 600; color: var(--primary-ink);
+}
+@media (max-width: 1000px) { .m-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 640px) { .m-fields { grid-template-columns: minmax(0, 1fr) } }

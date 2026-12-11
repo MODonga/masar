@@ -117,10 +117,10 @@
   --track-mobile: #5B9BFF;
   --track-devops: #E6AC45;
   --track-data-engineering: #30B9C8;
-  --track-qa-automation: #30B9C8;
-  --track-desktop: #5B9BFF;
-  --track-game-dev: #FF9D65;
-  --track-odoo: #E6AC45;
+  --track-qa-automation: #A17AF6;
+  --track-desktop: #7C8DA6;
+  --track-game-dev: #FF718B;
+  --track-odoo: #C08457;
   --track: var(--brand);
 
   /* ==========================================================================
@@ -264,10 +264,10 @@ html[data-theme="dark"] {
   --track-mobile: #7CB0FF;
   --track-devops: #F0BC5E;
   --track-data-engineering: #45CBD9;
-  --track-qa-automation: #45CBD9;
-  --track-desktop: #7CB0FF;
-  --track-game-dev: #FFAE7C;
-  --track-odoo: #F0BC5E;
+  --track-qa-automation: #BFA2FF;
+  --track-desktop: #9AA9BF;
+  --track-game-dev: #FF8FA1;
+  --track-odoo: #D89A6E;
   --on-forest: #111426;
   --on-dark: var(--text);
   --on-dark-muted: var(--text-2);

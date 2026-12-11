@@ -33,7 +33,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
       </div>
       <div className="m-row">
         <Badge tone="neutral">{t.phases.length} محطة</Badge>
-        <Badge tone="outline">المدة: {t.duration}</Badge>
+        <Badge tone="outline">المدة: <bdi dir="ltr">{t.duration}</bdi></Badge>
         {enrolled && <Badge tone="primary" icon={<Icon name="train" size={12} />}>المحطة {st.current}</Badge>}
       </div>
     </div>
