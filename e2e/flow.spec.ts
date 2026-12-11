@@ -68,11 +68,23 @@ async function takeTest(page: Page, slug: string, order: number, wrong = 0) {
   expect(page.url()).toMatch(new RegExp(`/tracks/${slug}/${order}$`))
 }
 
-test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phase 2 unlocks', async ({ page }) => {
+test('a visitor sees the public page, and the app itself stays behind the login', async ({ page }) => {
+  // The front door answers without a session: nobody is asked for an account before seeing what the
+  // platform offers. Everything else still redirects a visitor to the login form.
   await page.goto('/')
-  await expect(page).toHaveURL(/login/)
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('مسار')
+  await expect(page.getByRole('link', { name: 'اعمل حساب و ابدأ' })).toBeVisible()
+  await expect(page.getByText('درس من جوه المنصة')).toBeVisible()
+  for (const path of ['/tracks', '/tracks/backend', '/tracks/backend/1', '/resources']) {
+    await page.goto(path)
+    await expect(page, `${path} must ask a visitor to sign in`).toHaveURL(/login/)
+  }
+})
+
+test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phase 2 unlocks', async ({ page }) => {
   await newUser(page)
-  await expect(page.getByRole('heading', { name: /ابدأ بمجال/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /أهلاً يا/ })).toBeVisible()
   await page.screenshot({ path: 'shots/01-home-empty.png', fullPage: true })
   await page.goto('/tracks')
   await page.screenshot({ path: 'shots/02-tracks.png', fullPage: true })
@@ -289,7 +301,7 @@ test('layout holds at 320, 390, 768 and 1280 without horizontal overflow', async
   await newUser(page)
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 })
-    for (const path of ['/', '/tracks', '/tracks/backend']) {
+    for (const path of ['/', '/tracks', '/tracks/backend', '/tracks/backend/1']) {
       await page.goto(path)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       expect(overflow, `${path} overflows at ${width}`).toBeLessThanOrEqual(1)

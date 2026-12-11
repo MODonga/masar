@@ -1022,3 +1022,10 @@ pre.code, pre.out { max-width: 100% }
 .track-pick .pick { display: flex; align-items: center; justify-content: space-between; gap: var(--space-inner); inline-size: 100%; color: var(--ink); text-decoration: none }
 .track-pick .pick:hover { color: var(--forest) }
 .track-pick .pick:hover .cardlink { text-decoration: underline; text-underline-offset: 4px }
+
+/* A station row is two columns: the title, and the state word on its own. */
+.st { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-inner) }
+.st-link { min-width: 0 }
+.st-state { font-size: var(--text-small); line-height: 1.6; color: var(--ink-3); white-space: nowrap }
+.st.done .st-state { color: var(--ink-2) }
+.st.cur .st-state { color: var(--forest); font-weight: 600 }

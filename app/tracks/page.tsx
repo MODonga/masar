@@ -22,9 +22,10 @@ export default async function Tracks() {
         <p className="meta">
           <span className="pill num">{t.phases.length} محطة</span>
           <span className="pill pill--quiet num">المدة: {t.duration}</span>
+          {joined && <span className="pill pill--accent">مشترك</span>}
           {!hasTopics && <span className="pill pill--quiet">عناوين بس</span>}
         </p>
-        <div className="foot"><span className="cardlink">{joined ? 'مشترك. كمّل' : 'شوف المحطات'} <span className="ui-chevron" aria-hidden="true" /></span></div>
+        <div className="foot"><span className="cardlink">شوف المحطات <span className="ui-chevron" aria-hidden="true" /></span></div>
       </Link>) })}</div>
   </>)
 }
