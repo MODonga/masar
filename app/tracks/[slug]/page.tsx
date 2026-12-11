@@ -1,38 +1,149 @@
 import type { Metadata } from 'next'
-export const metadata: Metadata = { title: 'مسار التعلّم — المحطات', description: 'محطات المسار بالترتيب، اللي اتفتح و اللي لسه مقفول، و معيار الاجتياز بتاع كل محطة.' }
+export const metadata: Metadata = { title: 'خريطة المحطات — رحلة التعلّم', description: 'محطات المسار على خط واحد: اللي عديتها، المحطة اللي انت فيها، و اللي لسه مقفولة.' }
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
+import { PASS_PERCENT, passed } from '@/lib/grading'
 import { mixed } from '@/lib/bidi'
+import { ButtonLink, Card, CardHead, Badge, Ring, Bar, Station, Icon, StateBadge } from '@/app/ds'
+import type { StationState } from '@/app/ds'
 import { enroll } from '../../actions'
 export const dynamic = 'force-dynamic'
+
 export default async function TrackPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params; const u = await requireUser()
-  const t = await db.track.findUnique({ where: { slug }, include: { phases: { orderBy: { order: 'asc' } } } }); if (!t) notFound()
+  const { slug } = await params
+  const u = await requireUser()
+  const t = await db.track.findUnique({ where: { slug }, include: { phases: { orderBy: { order: 'asc' } } } })
+  if (!t) notFound()
   const enrolled = await db.enrollment.findUnique({ where: { userId_trackId: { userId: u.id, trackId: t.id } } })
   const st = await trackState(db, u.id, t.id)
   const detailed = t.phases.some(p => p.topics !== '[]')
-  const tools: string[] = JSON.parse(t.tools); const projects: string[] = JSON.parse(t.projects)
-  // The field's Latin name is the label above the line, not part of it: a heading that starts with
-  // "Backend Engineering:" and continues in Arabic breaks in the middle of a sentence under bidi.
-  return (<><div className="page-head">
-    <p className="eyebrow"><bdi>{t.title}</bdi></p>
-    <h1>{enrolled ? `انت عند المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة على الخط`}</h1>
-    <p className="lede">المحطة اللي بعدها بتتفتح لما تعدي معيار الاجتياز.</p>
-    <p className="meta-pills"><span className="pill num">{t.phases.length} محطة</span><span className="pill pill--quiet num">المدة: {t.duration} (تقدير)</span></p></div>
-    {!detailed && <p className="flag" role="note"><b>المجال ده عناوين مراحل بس.</b> المنهج الأصلي كتب عنوان كل مرحلة و مشاريعه و معيار الإتقان، بس مفيش بنود مواضيع و لا شرح جواه. اللي هتعمله هنا: تتعلم من برة و تسجل تقدمك و درجاتك.</p>}
-    {!enrolled && <form action={enroll}><input type="hidden" name="slug" value={t.slug} /><button className="btn">ابدأ المجال ده</button></form>}
-    <div className="route-wrap">
-    <ol className="route" aria-label="محطات المجال">{t.phases.map(p => { const done = st.passedOrders.includes(p.order), open = st.open.includes(p.order), cur = enrolled && p.order === st.current
-      const hasTopics = p.topics !== '[]'
-      // The state is its own column, not a word glued to the end of the station title: a Latin title
-      // followed by an Arabic state on the same line reads in the wrong order under bidi.
-      const state = [done ? 'اجتزتها' : '', !open ? 'مقفولة' : '', cur ? 'انت هنا' : '', hasTopics ? '' : 'عنوان بس'].filter(Boolean).join(' · ')
-      return (<li key={p.id} className={`st ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${!open ? 'lock' : ''}`} aria-current={cur ? 'step' : undefined}>
-        {open ? <Link className="st-link" href={`/tracks/${slug}/${p.order}`}><bdi className="n">{p.order}.</bdi> <bdi>{p.title}</bdi></Link> : <span className="st-link"><bdi className="n">{p.order}.</bdi> <bdi>{p.title}</bdi></span>}
-        {state && <span className="st-state">{state}</span>}</li>) })}</ol>
-    <div className="side"><p><b>الهدف:</b> {mixed(t.goal)}</p>{!!tools.length && <p><b>الأدوات:</b> {tools.join('، ')}</p>}{!!projects.length && <><b>المشاريع:</b><ul>{projects.map(p => <li key={p}>{p}</li>)}</ul></>}{t.mastery && <p><b>معيار الإتقان:</b> {mixed(t.mastery)}</p>}</div>
-    </div></>)
+  const tools: string[] = JSON.parse(t.tools)
+  const projects: string[] = JSON.parse(t.projects)
+  const current = t.phases.find(p => p.order === st.current) ?? t.phases[0]
+
+  return (<div className="m-page m-stack" data-track={t.slug}>
+    <div className="m-spread">
+      <div>
+        <p className="m-eyebrow">رحلتك التعليمية</p>
+        <h1 style={{ margin: '4px 0 8px' }}>{t.title}</h1>
+        <p className="m-lede">{mixed(t.goal)}</p>
+      </div>
+      <div className="m-row">
+        <Badge tone="neutral">{t.phases.length} محطة</Badge>
+        <Badge tone="outline">المدة: {t.duration}</Badge>
+        {enrolled && <Badge tone="primary" icon={<Icon name="train" size={12} />}>المحطة {st.current}</Badge>}
+      </div>
+    </div>
+
+    {!enrolled && <div className="m-note m-note--info">
+      <Icon name="flag" size={18} />
+      <span>انت لسه مسجلتش في الرحلة دي. المحطات بتتقرا، بس التقدم و الاختبار بيتحسبوا بعد ما تبدأ. <Link href={`#start`}>ابدأ الرحلة</Link></span>
+    </div>}
+
+    <Card tone="featured">
+      <div className="m-spread">
+        <div className="m-stack" style={{ gap: 'var(--sp-2)' }}>
+          <p className="m-eyebrow">التقدم في الرحلة</p>
+          <p style={{ fontFamily: 'var(--font-ar)', fontSize: 26, fontWeight: 700, margin: 0 }}>
+            <span className="m-num">{st.passedOrders.length}</span> من <span className="m-num">{t.phases.length}</span> محطة
+          </p>
+          {enrolled
+            ? <><p className="m-muted" style={{ margin: 0 }}>القطار واقف في المحطة <span className="m-num">{current.order}</span></p>
+              <h3 style={{ margin: 0 }}><bdi>{current.title}</bdi></h3></>
+            : <p className="m-muted">أول محطة مفتوحة، و الباقي بيتفتح محطة ورا محطة.</p>}
+          <div className="m-row">
+            {enrolled
+              ? <ButtonLink variant="primary" href={`/tracks/${slug}/${current.order}`} icon={<Icon name="train" size={17} />}>كمّل من المحطة {current.order}</ButtonLink>
+              : <ButtonLink variant="primary" href="#start" icon={<Icon name="flag" size={17} />}>ابدأ الرحلة</ButtonLink>}
+            <ButtonLink variant="secondary" href="/">رجوع للوحة</ButtonLink>
+          </div>
+        </div>
+        <Ring percent={st.percent} size={104} />
+      </div>
+      <div style={{ marginBlockStart: 'var(--sp-4)' }}><Bar percent={st.percent} track tall /></div>
+    </Card>
+
+    <div className="m-split">
+      <section aria-labelledby="rail-title" className="m-stack">
+        <div className="m-spread">
+          <h2 id="rail-title" style={{ margin: 0 }}>المحطات</h2>
+          <ul className="m-legend">
+            <li><i style={{ background: 'var(--success)' }} /> اجتزتها</li>
+            <li><i style={{ background: 'var(--primary)' }} /> أنت هنا</li>
+            <li><i style={{ background: 'var(--surface-3)', border: '1px solid var(--line-strong)' }} /> مقفولة</li>
+          </ul>
+        </div>
+        <ol className="m-rail" aria-label="محطات الرحلة">
+          {t.phases.map(p => {
+            const open = st.open.includes(p.order)
+            const done = st.passedOrders.includes(p.order)
+            const score = st.best.get(p.id) ?? null
+            const state: StationState = done ? 'completed'
+              : enrolled && p.order === st.current ? 'current'
+                : score != null && !passed(score) ? 'failed'
+                  : open ? 'open' : 'locked'
+            const href = open ? `/tracks/${slug}/${p.order}` : undefined
+            return (<Station key={p.id} n={p.order} title={<bdi>{p.title}</bdi>} state={state} href={href}
+              sub={state === 'current' ? 'أنت هنا، كمّل متطلبات المحطة عشان القطار يتحرك' : p.month || undefined}
+              meta={<>
+                {score != null && <span className="m-fine m-num">أحسن محاولة {score}%</span>}
+                {!open && <span className="m-fine">بتفتح بعد المحطة {p.order - 1}</span>}
+                {state === 'current' && <span className="m-train"><span className="m-train__icon"><Icon name="train" size={12} /></span>القطار هنا</span>}
+              </>}>
+              {!detailed && p.topics === '[]' && <span className="m-fine">(عنوان بس)</span>}
+            </Station>)
+          })}
+        </ol>
+        {!detailed && <p className="m-note">
+          <Icon name="book" size={18} />
+          <span><b>المجال ده عناوين مراحل بس.</b> المنهج الأصلي كتب عنوان كل مرحلة و مشاريعه و معيار الإتقان، من غير بنود مواضيع و لا شرح. اللي هتعمله هنا: تتعلم من برة و تسجل تقدمك و درجاتك.</span>
+        </p>}
+      </section>
+
+      <aside className="m-stack">
+        <Card id="start">
+          <CardHead title="عن الرحلة" hint={`${t.phases.length} محطة · ${t.duration}`} />
+          <div className="m-stack" style={{ gap: 'var(--sp-4)' }}>
+            <div>
+              <p className="m-eyebrow">الهدف</p>
+              <p className="m-muted">{mixed(t.goal)}</p>
+            </div>
+            {!!tools.length && <div>
+              <p className="m-eyebrow">الأدوات</p>
+              <div className="m-row" style={{ gap: 'var(--sp-2)' }}>
+                {tools.map(x => <Badge key={x} tone="neutral">{x}</Badge>)}
+              </div>
+            </div>}
+            {!!projects.length && <div>
+              <p className="m-eyebrow">المشاريع</p>
+              <ul style={{ margin: 0, paddingInlineStart: '1.1em' }} className="m-muted">
+                {projects.map(p => <li key={p} style={{ marginBlock: 2 }}>{p}</li>)}
+              </ul>
+            </div>}
+            {t.mastery && <div>
+              <p className="m-eyebrow">معيار الإتقان</p>
+              <p className="m-muted">{mixed(t.mastery)}</p>
+            </div>}
+            <div className="m-note">
+              <Icon name="check" size={18} />
+              <span>المحطة بتتفتح لما تعدي اختبار اللي قبلها بدرجة <b className="m-num">{PASS_PERCENT}%</b> أو أكتر، و الاختبار بيتصحح على السيرفر.</span>
+            </div>
+            {!enrolled && <form action={enroll}>
+              <input type="hidden" name="slug" value={t.slug} />
+              <button className="m-btn m-btn--primary m-btn--block">ابدأ المجال ده</button>
+            </form>}
+          </div>
+        </Card>
+        <Card tone="quiet">
+          <p className="m-eyebrow">حالة المحطات</p>
+          <div className="m-row" style={{ gap: 'var(--sp-2)', marginBlockStart: 'var(--sp-2)' }}>
+            <StateBadge state="completed" /><StateBadge state="current" /><StateBadge state="locked" />
+          </div>
+        </Card>
+      </aside>
+    </div>
+  </div>)
 }
