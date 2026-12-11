@@ -284,7 +284,8 @@ html[data-theme="dark"] {
   --bone: var(--bg);
   --paper: var(--surface);
   --paper-soft: var(--surface-2);
-  --surface: var(--surface);
+  /* --surface keeps the design system's own value: aliasing it to itself is a cycle, which CSS
+     treats as invalid and paints as transparent. */
   --band: var(--surface-2);
   --ink: var(--text);
   --ink-2: var(--text-2);

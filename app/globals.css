@@ -1094,3 +1094,55 @@ pre.code, pre.out { max-width: 100% }
 }
 .auth-card .m-field::before, .profile-card .m-field::before { content: none }
 .auth-card .m-field:hover, .profile-card .m-field:hover { border: 0; box-shadow: none; transform: none }
+
+/* ---- the profile: one card per unit, and a small dialog for the password ---- */
+.p-cards { display: grid; gap: var(--sp-3); max-width: 720px }
+.p-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+  box-shadow: var(--shadow-card); overflow: hidden;
+}
+.p-card__head {
+  display: flex; align-items: center; gap: var(--sp-3); inline-size: 100%;
+  padding: var(--sp-4); background: none; border: 0; cursor: pointer;
+  text-align: start; color: var(--text); font: inherit;
+  transition: background var(--dur-state, 180ms) ease;
+}
+.p-card__head:hover { background: var(--surface-2) }
+.p-card__icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: 40px; block-size: 40px; border-radius: var(--r-btn);
+  background: var(--primary-soft); color: var(--primary-ink);
+}
+.p-card--danger .p-card__icon { background: var(--danger-soft); color: var(--danger-ink) }
+.p-card__text { display: grid; gap: 2px; min-inline-size: 0; flex: 1 }
+.p-card__title { font-family: var(--font-ar); font-size: var(--fs-card); font-weight: 700; line-height: 1.4 }
+.p-card__summary { font-size: var(--fs-cap); color: var(--text-2) }
+/* the icon is a right-pointing chevron; a quarter turn down means "closed" and a quarter turn up
+   means "open", the reading everyone already knows from the accordions in the app. */
+.p-card__chev { display: inline-flex; color: var(--text-3); transition: transform 180ms ease; transform: rotate(-90deg) }
+.p-card__chev--open { transform: rotate(90deg) }
+.p-card__body { padding: 0 var(--sp-4) var(--sp-4); border-block-start: 1px solid var(--line); padding-block-start: var(--sp-4) }
+.p-card__body > form:first-child { margin-block-start: 0 }
+.profile-back { margin-block-start: var(--sp-5) }
+
+/* the password dialog: one field, one confirm, one cancel */
+.p-modal {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  padding: var(--sp-4); background: rgba(12, 14, 26, .55);
+}
+.p-modal__box {
+  inline-size: min(420px, 100%); display: grid; gap: var(--sp-3);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-modal); box-shadow: var(--shadow-lift); padding: var(--sp-5);
+}
+.p-modal__box h2 { margin: 0; font-size: var(--fs-h3) }
+.p-modal__box .m-field { margin: 0 }
+.p-modal__actions { display: flex; gap: var(--sp-2) }
+.p-modal__actions > * { flex: 1 }
+
+/* the same field-name collision reaches the profile cards and the password dialog */
+.p-card__body .m-field, .p-modal__box .m-field {
+  background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; transform: none;
+}
+.p-card__body .m-field::before, .p-modal__box .m-field::before { content: none }
+.p-card__body .m-field:hover, .p-modal__box .m-field:hover { border: 0; box-shadow: none; transform: none }

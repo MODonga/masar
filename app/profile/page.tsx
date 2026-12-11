@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = { title: 'بروفايلي', description: 'بيانات حسابك في مسار: الاسم، الإيميل، تأكيد الإيميل، تغيير الباسورد، و حذف الحساب.' }
 import Link from 'next/link'
 import { requireUser } from '@/lib/session'
-import { AccountForm, PasswordForm, ResendVerification, DeleteAccount } from './profile-forms'
+import { ProfilePanels } from './profile-panels'
 export const dynamic = 'force-dynamic'
 
 export default async function Profile({ searchParams }: { searchParams: Promise<{ verified?: string }> }) {
@@ -12,7 +12,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
   return (<>
     <div className="page-head">
       <h1>بروفايلي</h1>
-      <p className="lede">بيانات حسابك، و حالة تأكيد الإيميل، و الباسورد. الحساب شغال بالكامل سواء الإيميل متأكد أو لسه.</p>
+      <p className="m-lede">كل وحدة في كارت لوحده: افتح اللي انت عايزه بس، و الباسورد بيتطلب في نافذة صغيرة وقت أي إجراء حساس.</p>
       <p className="meta-pills">
         {u.emailVerifiedAt
           ? <span className="pill pill--done">الإيميل متأكد</span>
@@ -21,31 +21,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
       </p>
     </div>
     {verified === '1' && <p className="m-note m-note--success" role="status">الإيميل اتأكد. شكراً.</p>}
-    <div className="profile-grid">
-      <section className="profile-card" aria-labelledby="acc">
-        <h2 id="acc">بيانات الحساب</h2>
-        <AccountForm name={u.name} email={u.email} />
-      </section>
-      <section className="profile-card" aria-labelledby="mail">
-        <h2 id="mail">تأكيد الإيميل</h2>
-        {u.emailVerifiedAt
-          ? <p className="m-fine">العنوان <bdi>{u.email}</bdi> متأكد. مش محتاج حاجة تانية.</p>
-          : (<>
-            <p className="m-fine">العنوان <bdi>{u.email}</bdi> لسه مش متأكد. التأكيد مش شرط للاستخدام، بس بيخليك تقدر تستعيد الباسورد لو نسيت.</p>
-            <ResendVerification />
-          </>)}
-      </section>
-      <section className="profile-card" aria-labelledby="pw">
-        <h2 id="pw">الباسورد</h2>
-        <PasswordForm />
-        <p className="m-fine">نسيت الباسورد الحالي؟ <Link href="/forgot">اطلب لينك تغيير على إيميلك</Link>.</p>
-      </section>
-      <section className="profile-card profile-card--quiet" aria-labelledby="del">
-        <h2 id="del">حذف الحساب</h2>
-        <p className="m-fine">بيمسح الحساب و كل تقدمك في المجالات و الاختبارات. مفيش رجوع.</p>
-        <DeleteAccount />
-      </section>
-    </div>
-    <p className="m-fine"><Link href="/">رجوع لطريقي</Link></p>
+    <ProfilePanels name={u.name} email={u.email} verified={!!u.emailVerifiedAt} />
+    <p className="m-fine profile-back"><Link href="/">رجوع لطريقي</Link></p>
   </>)
 }
