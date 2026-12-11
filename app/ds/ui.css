@@ -613,3 +613,57 @@ a.m-st__body:hover { background: var(--surface-2) }
 .m-ring--s104 { width: 104px; height: 104px }
 /* the journey card's column spaces itself with gap, so its own headings carry no margin */
 .m-journey__text > h2, .m-journey__text > h3, .m-journey__text > p { margin: 0 }
+
+/* ============================================================ station test ===== */
+/* The exam is one long form: a numbered card per question, every option a full-width target a thumb
+   can hit, and a submit bar that stays in reach at the bottom of the screen. */
+.m-quiz { display: flex; flex-direction: column; gap: var(--sp-5) }
+.m-quiz__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-4) }
+.m-q {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--sp-4); box-shadow: var(--shadow-card);
+  /* the legacy sheet caps every li inside main at 68ch; a question card spans the column */
+  max-width: none;
+}
+.m-q__head { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3) }
+.m-q__n {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; flex: none;
+  background: var(--primary-soft); color: var(--primary-ink);
+  font-family: var(--font-ar); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.m-q__prompt { font-family: var(--font-ar); font-size: var(--fs-body); font-weight: 600; color: var(--text); line-height: 1.7; margin: 0 0 var(--sp-3); max-width: 100% }
+.m-opts { display: flex; flex-direction: column; gap: var(--sp-2) }
+.m-opt {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; column-gap: var(--sp-3);
+  min-height: 48px; padding: var(--sp-3) var(--sp-4); cursor: pointer;
+  border: 1.5px solid var(--line-control); border-radius: var(--r-input); background: var(--surface);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.m-opt:hover { border-color: var(--text-3) }
+.m-opt input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.m-opt__dot {
+  width: 20px; height: 20px; margin-block-start: 2px; border-radius: 50%;
+  border: 1.5px solid var(--line-control); background: var(--surface); display: grid; place-items: center;
+}
+.m-opt__dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: transparent }
+.m-opt__text { font-size: var(--fs-body-sm); color: var(--text-2); line-height: 1.7 }
+.m-opt:has(input:checked) { border-color: var(--primary); background: var(--primary-soft) }
+.m-opt:has(input:checked) .m-opt__dot { border-color: var(--primary) }
+.m-opt:has(input:checked) .m-opt__dot::after { background: var(--primary) }
+.m-opt:has(input:checked) .m-opt__text { color: var(--text); font-weight: 600 }
+.m-opt:has(input:focus-visible) { box-shadow: var(--shadow-focus) }
+/* the submit bar: sticky, and above the phone's bottom nav when that nav is showing */
+.m-quizbar {
+  position: sticky; bottom: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap;
+  padding: var(--sp-3) 0; border-block-start: 1px solid var(--line);
+  /* opaque on purpose: the questions scroll underneath, and a translucent bar put the card text
+     behind the count and the button */
+  background: var(--surface);
+}
+@media (max-width: 620px) {
+  .m-quizbar { bottom: calc(58px + env(safe-area-inset-bottom)) }
+  /* the submit is the one thing a thumb reaches for at the end of a long form */
+  .m-quizbar .m-btn { flex: 1 }
+  .m-q { padding: var(--sp-3) }
+}
