@@ -14,7 +14,7 @@ async function newUser(page: Page) {
   await page.fill('input[name=email]', email)
   await page.fill('input[name=password]', password)
   await hydrated(page, 'form:has(input[name=email])')
-  await page.click('button.btn')
+  await page.click('button.m-btn--primary')
   await page.waitForURL('**/', { timeout: 30000 })
   return email
 }
@@ -198,7 +198,7 @@ test('wrong password is rejected', async ({ page }) => {
   await page.waitForLoadState('networkidle')
   await page.fill('input[name=email]', email)
   await page.fill('input[name=password]', 'nope-nope-nope')
-  await page.click('button.btn')
+  await page.click('button.m-btn--primary')
   await expect(page.locator('p.err')).toContainText('غلط')
 })
 
@@ -210,14 +210,14 @@ test('too many failed sign-ins lock the account, even with the right password', 
     await page.waitForLoadState('networkidle')
     await page.fill('input[name=email]', email)
     await page.fill('input[name=password]', 'wrong-password-xx')
-    await page.click('button.btn')
+    await page.click('button.m-btn--primary')
     await expect(page.locator('p.err')).toContainText('غلط')
   }
   await page.goto('/login')
   await page.waitForLoadState('networkidle')
   await page.fill('input[name=email]', email)
   await page.fill('input[name=password]', password)
-  await page.click('button.btn')
+  await page.click('button.m-btn--primary')
   await expect(page.locator('p.err')).toContainText('محاولات دخول كتير')
   await page.screenshot({ path: 'shots/16-login-throttled.png', fullPage: true })
 })
@@ -277,7 +277,7 @@ test('registering an existing address does not confirm that the account exists',
   await page.fill('input[name=name]', 'تاني')
   await page.fill('input[name=email]', email)
   await page.fill('input[name=password]', password)
-  await page.click('button.btn')
+  await page.click('button.m-btn--primary')
   const msg = await page.locator('.err').innerText()
   expect(msg).not.toContain('مسجل')
   expect(msg).toContain('مش عرفنا نعمل الحساب')

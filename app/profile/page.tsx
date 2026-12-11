@@ -20,7 +20,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
         <span className="pill pill--quiet">عضو من {since}</span>
       </p>
     </div>
-    {verified === '1' && <p className="ok-note" role="status">الإيميل اتأكد. شكراً.</p>}
+    {verified === '1' && <p className="m-note m-note--success" role="status">الإيميل اتأكد. شكراً.</p>}
     <div className="profile-grid">
       <section className="profile-card" aria-labelledby="acc">
         <h2 id="acc">بيانات الحساب</h2>
@@ -29,23 +29,23 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
       <section className="profile-card" aria-labelledby="mail">
         <h2 id="mail">تأكيد الإيميل</h2>
         {u.emailVerifiedAt
-          ? <p className="fineprint">العنوان <bdi>{u.email}</bdi> متأكد. مش محتاج حاجة تانية.</p>
+          ? <p className="m-fine">العنوان <bdi>{u.email}</bdi> متأكد. مش محتاج حاجة تانية.</p>
           : (<>
-            <p className="fineprint">العنوان <bdi>{u.email}</bdi> لسه مش متأكد. التأكيد مش شرط للاستخدام، بس بيخليك تقدر تستعيد الباسورد لو نسيت.</p>
+            <p className="m-fine">العنوان <bdi>{u.email}</bdi> لسه مش متأكد. التأكيد مش شرط للاستخدام، بس بيخليك تقدر تستعيد الباسورد لو نسيت.</p>
             <ResendVerification />
           </>)}
       </section>
       <section className="profile-card" aria-labelledby="pw">
         <h2 id="pw">الباسورد</h2>
         <PasswordForm />
-        <p className="fineprint">نسيت الباسورد الحالي؟ <Link href="/forgot">اطلب لينك تغيير على إيميلك</Link>.</p>
+        <p className="m-fine">نسيت الباسورد الحالي؟ <Link href="/forgot">اطلب لينك تغيير على إيميلك</Link>.</p>
       </section>
       <section className="profile-card profile-card--quiet" aria-labelledby="del">
         <h2 id="del">حذف الحساب</h2>
-        <p className="fineprint">بيمسح الحساب و كل تقدمك في المجالات و الاختبارات. مفيش رجوع.</p>
+        <p className="m-fine">بيمسح الحساب و كل تقدمك في المجالات و الاختبارات. مفيش رجوع.</p>
         <DeleteAccount />
       </section>
     </div>
-    <p className="fineprint"><Link href="/">رجوع لطريقي</Link></p>
+    <p className="m-fine"><Link href="/">رجوع لطريقي</Link></p>
   </>)
 }

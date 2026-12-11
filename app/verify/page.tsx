@@ -28,15 +28,15 @@ export default async function Verify({ searchParams }: { searchParams: Promise<{
     >
       {done === '1'
         ? (<>
-          <p className="ok-note" role="status">الإيميل اتأكد. الحساب بقى عليه علامة إن الإيميل ده بتاعك فعلاً.</p>
-          <p className="fineprint">لو انت داخل على الجهاز ده، البروفايل هيفتح على طول. لو لأ، ادخل بحسابك.</p>
-          <p><Link className="btn" href="/profile">بروفايلي</Link></p>
+          <p className="m-note m-note--success" role="status">الإيميل اتأكد. الحساب بقى عليه علامة إن الإيميل ده بتاعك فعلاً.</p>
+          <p className="m-fine">لو انت داخل على الجهاز ده، البروفايل هيفتح على طول. لو لأ، ادخل بحسابك.</p>
+          <p><Link className="m-btn m-btn--primary" href="/profile">بروفايلي</Link></p>
         </>)
         : reason
           ? (<>
-            <p className="err" role="alert">{reason}</p>
-            <p className="fineprint">{u ? 'تقدر تبعت لينك جديد من صفحة البروفايل.' : 'ادخل بحسابك و ابعت لينك جديد من صفحة البروفايل.'}</p>
-            <p>{u ? <Link className="btn" href="/profile">بروفايلي</Link> : <Link className="btn" href="/login">دخول</Link>}</p>
+            <p className="m-err" role="alert">{reason}</p>
+            <p className="m-fine">{u ? 'تقدر تبعت لينك جديد من صفحة البروفايل.' : 'ادخل بحسابك و ابعت لينك جديد من صفحة البروفايل.'}</p>
+            <p>{u ? <Link className="m-btn m-btn--primary" href="/profile">بروفايلي</Link> : <Link className="m-btn m-btn--primary" href="/login">دخول</Link>}</p>
           </>)
           : <VerifyForm token={raw} />}
     </AuthShell>

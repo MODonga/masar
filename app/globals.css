@@ -1076,3 +1076,21 @@ pre.code, pre.out { max-width: 100% }
 }
 .btn.danger:hover { background: var(--danger-soft); border-color: var(--danger-ink); color: var(--danger-ink) }
 .btn.danger:disabled { background: transparent; color: var(--text-3); border-color: var(--line) }
+
+/* ---- the auth card on the design system: same heading, same lede, same field labels ---- */
+.auth-card h1 { margin: 0 0 var(--space-tight) }
+.auth-lede { margin: 0 0 var(--space-panel) }
+.auth-form { margin: 0; gap: var(--space-card) }
+.auth-card .m-err, .auth-card .m-note { margin: 0 }
+.auth-card .m-fine { margin: 0 }
+/* the profile cards take the design system's heading size instead of a local one */
+.profile-card h2 { font-size: var(--fs-h2) }
+
+/* `.m-field` is both a form-field wrapper (app/ds/Field) and the track card (app/tracks), and the
+   card rule wins on order, so every design-system field was drawing a card and a colour bar around
+   itself. Scoped back to a plain field here; the two names belong apart in the design system. */
+.auth-card .m-field, .profile-card .m-field {
+  background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; transform: none;
+}
+.auth-card .m-field::before, .profile-card .m-field::before { content: none }
+.auth-card .m-field:hover, .profile-card .m-field:hover { border: 0; box-shadow: none; transform: none }

@@ -26,8 +26,8 @@ export default async function Reset({ searchParams }: { searchParams: Promise<{ 
     >
       {reason
         ? (<>
-          <p className="err" role="alert">{reason}</p>
-          <p><Link className="btn" href="/forgot">اطلب لينك جديد</Link></p>
+          <p className="m-err" role="alert">{reason}</p>
+          <p><Link className="m-btn m-btn--primary" href="/forgot">اطلب لينك جديد</Link></p>
         </>)
         : <ResetForm token={raw} />}
     </AuthShell>

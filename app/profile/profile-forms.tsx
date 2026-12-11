@@ -1,48 +1,63 @@
 'use client'
 import { useActionState } from 'react'
-import { updateProfile, updatePassword, deleteMyAccount, resendVerification } from '../actions'
+import { deleteMyAccount, resendVerification, updatePassword, updateProfile } from '../actions'
+import { Button, Field, Input } from '../ds'
 
 type State = { error?: string; ok?: string } | null
 
 export function AccountForm({ name, email }: { name: string; email: string }) {
   const [s, a, pending] = useActionState(updateProfile, null as State)
-  return (<form action={a} className="stack">
-    <label>الاسم<input name="name" type="text" autoComplete="name" defaultValue={name} maxLength={80} required /></label>
-    <label>الإيميل<input name="email" type="email" autoComplete="email" defaultValue={email} spellCheck={false} required /></label>
-    <label>الباسورد الحالي (مطلوب لو غيّرت الإيميل)<input name="password" type="password" autoComplete="current-password" /></label>
-    {s?.error && <p className="err" role="alert">{s.error}</p>}
-    {s?.ok && <p className="ok" role="status">{s.ok}</p>}
-    <button className="btn" disabled={pending}>{pending ? 'بنحفظ…' : 'احفظ البيانات'}</button>
+  return (<form action={a} className="m-stack auth-form">
+    <Field id="acc-name" label="الاسم">
+      <Input id="acc-name" name="name" type="text" autoComplete="name" defaultValue={name} maxLength={80} required />
+    </Field>
+    <Field id="acc-email" label="الإيميل">
+      <Input id="acc-email" name="email" type="email" autoComplete="email" defaultValue={email} spellCheck={false} required />
+    </Field>
+    <Field id="acc-pass" label="الباسورد الحالي" hint="مطلوب بس لو غيّرت الإيميل.">
+      <Input id="acc-pass" name="password" type="password" autoComplete="current-password" />
+    </Field>
+    {s?.error && <p className="m-err" role="alert">{s.error}</p>}
+    {s?.ok && <p className="m-note m-note--success" role="status">{s.ok}</p>}
+    <Button type="submit" variant="primary" block disabled={pending}>{pending ? 'بنحفظ…' : 'احفظ البيانات'}</Button>
   </form>)
 }
 
 export function ResendVerification() {
   const [s, a, pending] = useActionState(resendVerification, null as State)
-  return (<form action={a}>
-    {s?.error && <p className="err" role="alert">{s.error}</p>}
-    {s?.ok && <p className="ok" role="status">{s.ok}</p>}
-    <button className="btn quiet" disabled={pending}>{pending ? 'بنبعت…' : 'ابعت لينك تأكيد'}</button>
+  return (<form action={a} className="m-stack auth-form">
+    {s?.error && <p className="m-err" role="alert">{s.error}</p>}
+    {s?.ok && <p className="m-note m-note--success" role="status">{s.ok}</p>}
+    <Button type="submit" variant="secondary" block disabled={pending}>{pending ? 'بنبعت…' : 'ابعت لينك تأكيد'}</Button>
   </form>)
 }
 
 export function PasswordForm() {
   const [s, a, pending] = useActionState(updatePassword, null as State)
-  return (<form action={a} className="stack">
-    <label>الباسورد الحالي<input name="current" type="password" autoComplete="current-password" required /></label>
-    <label>الباسورد الجديد (10 حروف على الأقل)<input name="password" type="password" autoComplete="new-password" minLength={10} required /></label>
-    <label>الباسورد الجديد تاني<input name="confirm" type="password" autoComplete="new-password" minLength={10} required /></label>
-    {s?.error && <p className="err" role="alert">{s.error}</p>}
-    {s?.ok && <p className="ok" role="status">{s.ok}</p>}
-    <button className="btn" disabled={pending}>{pending ? 'بنحفظ…' : 'غيّر الباسورد'}</button>
+  return (<form action={a} className="m-stack auth-form">
+    <Field id="pw-current" label="الباسورد الحالي">
+      <Input id="pw-current" name="current" type="password" autoComplete="current-password" required />
+    </Field>
+    <Field id="pw-new" label="الباسورد الجديد" hint="10 حروف على الأقل.">
+      <Input id="pw-new" name="password" type="password" autoComplete="new-password" minLength={10} required />
+    </Field>
+    <Field id="pw-confirm" label="الباسورد الجديد تاني">
+      <Input id="pw-confirm" name="confirm" type="password" autoComplete="new-password" minLength={10} required />
+    </Field>
+    {s?.error && <p className="m-err" role="alert">{s.error}</p>}
+    {s?.ok && <p className="m-note m-note--success" role="status">{s.ok}</p>}
+    <Button type="submit" variant="primary" block disabled={pending}>{pending ? 'بنحفظ…' : 'غيّر الباسورد'}</Button>
   </form>)
 }
 
 export function DeleteAccount() {
   const [s, a, pending] = useActionState(deleteMyAccount, null as State)
-  return (<form action={a} className="stack">
-    <label>الباسورد<input name="password" type="password" autoComplete="current-password" required /></label>
+  return (<form action={a} className="m-stack auth-form">
+    <Field id="del-pass" label="الباسورد">
+      <Input id="del-pass" name="password" type="password" autoComplete="current-password" required />
+    </Field>
     <label className="check"><input type="checkbox" required /> فاهم إن الحساب و تقدمي في المجالات هيتمسحوا و مفيش رجوع</label>
-    {s?.error && <p className="err" role="alert">{s.error}</p>}
-    <button className="btn danger" disabled={pending}>{pending ? 'بنمسح…' : 'احذف الحساب نهائي'}</button>
+    {s?.error && <p className="m-err" role="alert">{s.error}</p>}
+    <Button type="submit" variant="danger" block disabled={pending}>{pending ? 'بنمسح…' : 'احذف الحساب نهائي'}</Button>
   </form>)
 }
