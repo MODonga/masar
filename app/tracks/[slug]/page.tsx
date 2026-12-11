@@ -6,7 +6,7 @@ import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
 import { PASS_PERCENT, passed } from '@/lib/grading'
-import { mixed } from '@/lib/bidi'
+import { mixed, duration } from '@/lib/bidi'
 import { ButtonLink, Card, CardHead, Badge, Ring, Station, Icon, StateBadge, Railway } from '@/app/ds'
 import type { StationState, RailStop } from '@/app/ds'
 import { enroll } from '../../actions'
@@ -33,7 +33,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
       </div>
       <div className="m-row">
         <Badge tone="neutral">{t.phases.length} محطة</Badge>
-        <Badge tone="outline">المدة: <bdi dir="ltr">{t.duration}</bdi></Badge>
+        <Badge tone="outline">المدة: {duration(t.duration)}</Badge>
         {enrolled && <Badge tone="primary" icon={<Icon name="train" size={12} />}>المحطة {st.current}</Badge>}
       </div>
     </div>
@@ -114,7 +114,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
 
       <aside className="m-stack">
         <Card id="start">
-          <CardHead title="عن الرحلة" hint={`${t.phases.length} محطة · ${t.duration}`} />
+          <CardHead title="عن الرحلة" hint={`${t.phases.length} محطة · ${duration(t.duration)}`} />
           <div className="m-stack" style={{ gap: 'var(--sp-4)' }}>
             <div>
               <p className="m-eyebrow">الهدف</p>

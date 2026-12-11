@@ -3,7 +3,7 @@ export const metadata: Metadata = { title: 'المجالات المتاحة', de
 import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
-import { mixed } from '@/lib/bidi'
+import { mixed, duration } from '@/lib/bidi'
 import { Badge, Bar, Icon, type IconName } from '@/app/ds'
 export const dynamic = 'force-dynamic'
 
@@ -66,7 +66,7 @@ export default async function Tracks() {
           <div className="m-field__meta">
             <span><span className="m-num">{t.phases.length}</span> محطة</span>
             <span aria-hidden="true">·</span>
-            <span>المدة <bdi dir="ltr">{t.duration}</bdi></span>
+            <span>المدة {duration(t.duration)}</span>
             <span aria-hidden="true">·</span>
             <span>من الصفر للاحتراف</span>
           </div>

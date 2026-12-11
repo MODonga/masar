@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { db } from '@/lib/db'
 import { currentUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
+import { duration } from '@/lib/bidi'
 import { firstName } from '@/lib/name'
 import Welcome from './welcome'
 import { ButtonLink, Card, CardHead, Badge, Ring, Bar, Stat, Icon, Railway } from './ds'
@@ -52,7 +53,7 @@ export default async function Home() {
               <span className="m-jrow__dot" data-track={t.slug} />
               <span>
                 <span className="m-jrow__title">{t.title}</span>
-                <span className="m-jrow__sub m-num">{t.phases.length} محطة · {t.duration}</span>
+                <span className="m-jrow__sub m-num">{t.phases.length} محطة · {duration(t.duration)}</span>
               </span>
               <span className="m-jrow__end"><span className="m-chev"><Icon name="chevron" size={18} /></span></span>
             </Link>
