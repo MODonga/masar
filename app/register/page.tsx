@@ -9,5 +9,6 @@ export default function Register() {
     <label>الإيميل<input name="email" type="email" autoComplete="email" spellCheck={false} required /></label>
     <label>الباسورد (10 حروف على الأقل)<input name="password" type="password" autoComplete="new-password" minLength={10} required /></label>
     {s?.error && <p className="err" role="alert">{s.error}</p>}
-    <button className="btn" disabled={pending}>{pending ? 'بنعمل الحساب…' : 'اعمل الحساب'}</button></form></div></>)
+    <button className="btn" disabled={pending}>{pending ? 'بنعمل الحساب…' : 'اعمل الحساب'}</button>
+    <p className="fineprint">هنبعتلك لينك تأكيد على الإيميل. التأكيد مش شرط للاستخدام، بس بيخليك تقدر تستعيد الباسورد لو نسيت.</p></form></div></>)
 }

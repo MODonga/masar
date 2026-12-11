@@ -5,6 +5,12 @@ export const IP_LIMIT = { max: 50, windowMs: 15 * 60_000 }
 // Every server action is an endpoint. One shared budget per IP, and a tighter one for sign-up.
 export const ACTION_LIMIT = { max: 60, windowMs: 15 * 60_000 }
 export const REGISTER_LIMIT = { max: 30, windowMs: 60 * 60_000 }
+// A mailed link costs money and lands in someone's inbox. Five an hour is more than a person needs
+// and far less than a script would like.
+export const FORGOT_LIMIT = { max: 5, windowMs: 60 * 60_000 }
+export const RESEND_LIMIT = { max: 5, windowMs: 60 * 60_000 }
+export const RESET_LIMIT = { max: 10, windowMs: 60 * 60_000 }
+export const PROFILE_LIMIT = { max: 20, windowMs: 60 * 60_000 }
 
 export type Bucket = { key: string; max: number; windowMs: number }
 
