@@ -1,20 +1,44 @@
 import type { Metadata } from 'next'
-export const metadata: Metadata = { title: 'تأكيد الإيميل', description: 'أكد إن الإيميل اللي سجّلت بيه في مسار بتاعك فعلاً.' }
+export const metadata: Metadata = { title: 'تأكيد الإيميل', description: 'تأكيد عنوان الإيميل لحسابك في مسار.' }
 import Link from 'next/link'
-import { ConfirmForm } from '../reset/form'
+import { db } from '@/lib/db'
+import { peekToken } from '@/lib/account'
+import { currentUser } from '@/lib/session'
 import { AuthShell } from '../auth-shell'
+import VerifyForm from './verify-form'
+export const dynamic = 'force-dynamic'
 
-export default async function Verify({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
-  const { token } = await searchParams
+// The link only opens this page. The button is what spends the token, so a mail client that fetches
+// every URL in a message cannot confirm an address on the learner's behalf.
+export default async function Verify({ searchParams }: { searchParams: Promise<{ token?: string; done?: string }> }) {
+  const { token, done } = await searchParams
+  const raw = typeof token === 'string' ? token : ''
+  const { state } = raw ? await peekToken(db, raw, 'verify-email') : { state: 'wrong-purpose' as const }
+  const u = await currentUser()
+  const reason = !raw ? 'اللينك ناقص.'
+    : state === 'unknown' || state === 'wrong-purpose' ? 'اللينك مش صالح. يمكن اللينك اتقطع و هو بيتنقل.'
+    : state === 'used' ? 'اللينك ده اتستخدم قبل كده. لو الإيميل اتأكد، مفيش حاجة تتعمل.'
+      : state === 'expired' ? 'اللينك انتهت صلاحيته. اللينك صالح 24 ساعة.'
+        : ''
   return (
     <AuthShell
       title="تأكيد الإيميل"
-      lede="دوس على الزرار و إيميلك يبقى متأكد. الحساب شغال قبل كده و بعده، دي مجرد شارة."
-      footer={<><Link href="/profile">بروفايلي</Link> · <Link href="/">الرئيسية</Link></>}
+      lede="خطوة واحدة بتأكد إن الإيميل ده بتاعك. الحساب شغال سواء أكدته أو لسه."
+      footer={<>{u ? <Link href="/profile">بروفايلي</Link> : <Link href="/login">دخول</Link>} · <Link href="/">الرئيسية</Link></>}
     >
-      {token
-        ? <ConfirmForm token={token} />
-        : <p className="err" role="alert">اللينك ناقص توكن. اطلب لينك جديد من <Link href="/profile">البروفايل</Link>.</p>}
+      {done === '1'
+        ? (<>
+          <p className="ok-note" role="status">الإيميل اتأكد. الحساب بقى عليه علامة إن الإيميل ده بتاعك فعلاً.</p>
+          <p className="fineprint">لو انت داخل على الجهاز ده، البروفايل هيفتح على طول. لو لأ، ادخل بحسابك.</p>
+          <p><Link className="btn" href="/profile">بروفايلي</Link></p>
+        </>)
+        : reason
+          ? (<>
+            <p className="err" role="alert">{reason}</p>
+            <p className="fineprint">{u ? 'تقدر تبعت لينك جديد من صفحة البروفايل.' : 'ادخل بحسابك و ابعت لينك جديد من صفحة البروفايل.'}</p>
+            <p>{u ? <Link className="btn" href="/profile">بروفايلي</Link> : <Link className="btn" href="/login">دخول</Link>}</p>
+          </>)
+          : <VerifyForm token={raw} />}
     </AuthShell>
   )
 }

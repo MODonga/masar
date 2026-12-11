@@ -31,6 +31,11 @@ from `content/*.json` or read from a real run, not estimated.
 
 ## What is not done
 
+- **Mail delivery needs a key and, for anyone but the account owner, a domain.** Confirmation and
+  password-reset links are generated and stored without one (the send is logged as
+  `mail: not configured`), so the flows are testable end to end offline, but no message leaves the
+  machine until `RESEND_API_KEY` is set, and Resend only delivers beyond the account owner's own
+  address from a verified domain.
 - **Coverage.** 134 phases hold 1926 topic items. 611 of them (32%) have a lesson; **1315
   (68%) have a name and, where one exists, a source link, and no lesson.** The biggest
   blocks are the field phases whose tools have no runner here (Docker, Unity, Kali, Figma,

@@ -530,6 +530,10 @@ body {
 main p, main li, main dd, main blockquote { line-height: 1.98; max-width: 68ch }
 .lede { font-size: var(--text-lede); line-height: 1.85; color: var(--ink-2); max-width: 62ch }
 .fineprint { font-size: var(--text-small); line-height: 1.7; color: var(--ink-3) }
+/* A checkbox that carries a sentence: one row, the box at the start and the words beside it, instead
+   of the stacked label the rest of the forms use. */
+.check { display: flex; align-items: flex-start; gap: var(--space-snug); font-size: var(--text-small); line-height: 1.7; color: var(--ink-2); font-weight: 400 }
+.check input { flex: none; inline-size: 18px; block-size: 18px; margin: 2px 0 0 }
 
 /* ---- type: Amiri carries the largest line on the page, Plex everything else ---- */
 h1 {
@@ -1054,3 +1058,11 @@ pre.code, pre.out { max-width: 100% }
   font-size: var(--text-caption); font-weight: 500; line-height: 1.75; color: var(--ink);
 }
 .auth-card .ok-note { margin: 0 }
+
+/* A success answer reads as a note: the same box as an error, with the accent rule on it. */
+.ok {
+  margin: 0; padding: var(--space-snug) var(--space-inner);
+  border: 1px solid var(--line); border-inline-start: 3px solid var(--accent);
+  border-radius: var(--r-control); background: var(--accent-tint);
+  font-size: var(--text-caption); font-weight: 500; line-height: 1.75; color: var(--ink);
+}

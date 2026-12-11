@@ -25,6 +25,7 @@ export default function Register() {
         </label>
         {s?.error && <p className="err" role="alert">{s.error}</p>}
         <button className="btn" disabled={pending}>{pending ? 'بنعمل الحساب…' : 'اعمل الحساب'}</button>
+        <p className="fineprint">هنبعتلك لينك تأكيد على الإيميل. التأكيد مش شرط للاستخدام، بس بيخليك تقدر تستعيد الباسورد لو نسيت.</p>
       </form>
     </AuthShell>
   )

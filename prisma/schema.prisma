@@ -11,34 +11,35 @@ datasource db {
 }
 
 model User {
-  id              String    @id @default(cuid())
-  email           String    @unique
-  name            String
-  passwordHash    String
-  role            String    @default("learner")
-  // Confirming an address never blocks the account: it is a badge on the profile and a way to
-  // recover the account, not a gate in front of the lessons.
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("learner")
+  createdAt    DateTime @default(now())
+  // null until the address is confirmed through the link that was mailed to it. It never blocks a
+  // sign-in: the profile shows a badge, and the learner keeps working either way.
   emailVerifiedAt DateTime?
-  createdAt       DateTime  @default(now())
-  enrollments     Enrollment[]
-  progress        PhaseProgress[]
-  applications    Application[]
-  sessions        Session[]
-  emailTokens     EmailToken[]
+  enrollments  Enrollment[]
+  progress     PhaseProgress[]
+  applications Application[]
+  sessions     Session[]
+  tokens       AuthToken[]
 }
 
-// A one-time link. Only the hash is stored, so a copy of the database cannot be turned into working
-// links; a token is spent the moment it is used, and a new one for the same purpose retires the old.
-model EmailToken {
+// One row per mailed link. The link carries a random token; this table keeps only its SHA-256, so a
+// copy of the database cannot be turned back into a working link. A row is spent once (usedAt) and
+// dies at expiresAt whatever happens: 24 hours to confirm an address, one hour to reset a password.
+model AuthToken {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  kind      String
+  purpose   String // verify-email | reset-password
   tokenHash String    @unique
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
-  @@index([userId, kind])
+  @@index([userId, purpose])
 }
 
 // One row per signed-in browser. The cookie carries this row's id, so deleting the row ends the

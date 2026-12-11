@@ -4,14 +4,15 @@ import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { db } from '@/lib/db'
 import { hashPassword, verifyPassword, validPassword } from '@/lib/auth'
-import { setSession, clearSession, requireUser } from '@/lib/session'
+import { setSession, clearSession, requireUser, currentSid } from '@/lib/session'
 import { saveRepoUrl, gradePhaseTest, setTopicDone } from '@/lib/progress'
-import { loginBuckets, checkLogin, noteFailure, noteSuccess, ACTION_LIMIT, REGISTER_LIMIT } from '@/lib/ratelimit'
+import { loginBuckets, checkLogin, noteFailure, noteSuccess, ACTION_LIMIT, REGISTER_LIMIT, FORGOT_LIMIT, RESEND_LIMIT, RESET_LIMIT, PROFILE_LIMIT } from '@/lib/ratelimit'
 import { prismaAttemptStore } from '@/lib/ratelimit-db'
 import { clientIp } from '@/lib/client-ip'
 import { logSecurityEvent, ref } from '@/lib/security-log'
-import { issueToken, consumeToken } from '@/lib/email-tokens'
-import { sendMail, verificationMail, resetMail, appUrl } from '@/lib/mailer'
+import { issueToken, consumeToken, markEmailVerified, startPasswordReset, completePasswordReset, changePassword, changeEmail, deleteAccount } from '@/lib/account'
+import { sendMail, verificationEmail, resetEmail } from '@/lib/mail'
+import { verifyLink, resetLink } from '@/lib/links'
 
 const creds = z.object({ email: z.string().email(), password: z.string() })
 const attempts = () => prismaAttemptStore(db)
@@ -54,11 +55,7 @@ export async function register(_: unknown, fd: FormData) {
     await logSecurityEvent(db, 'register_refused', 'duplicate-or-failed:' + ref(email), ip)
     return { error: 'مش عرفنا نعمل الحساب. لو عندك حساب جرّب تدخل.' }
   }
-  // The verification mail is best effort: the account is usable whether or not it goes out, and a
-  // missing mail key is a log line, not a failed sign-up.
-  const token = await issueToken(db, userId, 'verify')
-  const sent = await sendMail({ to: email, ...verificationMail(p.data.name, `${appUrl()}/verify?token=${token}`) })
-  if (!sent.ok) await logSecurityEvent(db, 'verify_mail_skipped', sent.reason, ip)
+  await mailVerification(userId, email, p.data.name)
   await setSession(userId, ip)
   redirect('/')
 }
@@ -153,92 +150,136 @@ export async function submitTest(_: unknown, fd: FormData) {
   return { ok: 'اتصحح' }
 }
 
-// ---- account: verification, recovery, profile ------------------------------------------------
-// Every one of these answers the same way whether or not the address exists, so a form cannot be
-// used to learn which emails have accounts.
+// ---------------------------------------------------------------------------------------------
+// Mailed links: confirm an address, or set a new password. The token is always stored before the
+// mail is attempted, so a machine with no mail provider still has a working link in the database,
+// and a provider that fails never fails the request that asked for the mail.
+// ---------------------------------------------------------------------------------------------
 
-export async function requestReset(_: unknown, fd: FormData) {
-  if (await hit('reset', REGISTER_LIMIT)) return { error: TOO_MANY }
-  const parsed = z.object({ email: z.string().email() }).safeParse(Object.fromEntries(fd))
+async function mailVerification(userId: string, email: string, name: string) {
+  try {
+    const token = await issueToken(db, userId, 'verify-email')
+    const res = await sendMail({ to: email, ...verificationEmail(name, verifyLink(token)) })
+    if (!res.sent) await logSecurityEvent(db, 'mail_skipped', 'verify-email:' + res.reason, '')
+    return res
+  } catch {
+    await logSecurityEvent(db, 'mail_skipped', 'verify-email:error', '')
+    return { sent: false as const, reason: 'unreachable' as const }
+  }
+}
+
+// A budget per account as well as per address: the per-IP budget alone lets a rotating address send
+// a mailbox as much mail as it likes.
+async function overAccountLimit(key: string, limit: { max: number; windowMs: number }) {
+  const store = attempts(); const now = new Date()
+  await store.add(key, now)
+  const n = await store.count(key, new Date(now.getTime() - limit.windowMs))
+  await store.prune(new Date(now.getTime() - 24 * 60 * 60_000))
+  return n > limit.max
+}
+
+// The same answer for an address with an account and one without, so the form cannot be used to
+// learn who is registered here.
+const RESET_ANSWER = 'لو الإيميل ده مسجل عندنا، بعتنا عليه لينك لإعادة تعيين الباسورد. اللينك صالح لمدة ساعة و بيشتغل مرة واحدة.'
+
+export async function requestPasswordReset(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const email = String(fd.get('email') ?? '').trim().toLowerCase()
+  if (await hit('forgot', FORGOT_LIMIT)) return { error: TOO_MANY }
+  if (!z.string().email().safeParse(email).success) return { ok: RESET_ANSWER }
+  if (await overAccountLimit('forgot:' + ref(email), FORGOT_LIMIT)) return { ok: RESET_ANSWER }
   const ip = await clientIp()
-  const email = parsed.success ? parsed.data.email.toLowerCase().trim() : ''
-  if (parsed.success) {
-    const u = await db.user.findUnique({ where: { email } })
-    if (u) {
-      const token = await issueToken(db, u.id, 'reset')
-      const sent = await sendMail({ to: u.email, ...resetMail(u.name, `${appUrl()}/reset?token=${token}`) })
-      await logSecurityEvent(db, 'reset_requested', sent.ok ? 'sent' : sent.reason, ip)
-    } else {
-      await logSecurityEvent(db, 'reset_requested', 'unknown', ip)
-    }
+  await logSecurityEvent(db, 'reset_requested', 'acct:' + ref(email), ip)
+  const started = await startPasswordReset(db, email)
+  if (started) {
+    const res = await sendMail({ to: started.email, ...resetEmail(started.name, resetLink(started.token)) })
+    if (!res.sent) await logSecurityEvent(db, 'mail_skipped', 'reset-password:' + res.reason, ip)
   }
-  return { ok: 'لو الإيميل ده مسجّل عندنا، بعتنالك لينك تغيير الباسورد. اللينك صالح ساعة واحدة.' }
+  return { ok: RESET_ANSWER }
 }
 
-export async function resetPassword(_: unknown, fd: FormData) {
-  if (await hit('reset2', ACTION_LIMIT)) return { error: TOO_MANY }
-  const token = String(fd.get('token') ?? ''), password = String(fd.get('password') ?? '')
-  if (!validPassword(password)) return { error: 'الباسورد لازم يكون 10 حروف على الأقل' }
-  const row = await consumeToken(db, token, 'reset')
-  if (!row) return { error: 'اللينك انتهى أو اتستخدم قبل كده. اطلب لينك جديد.' }
-  await db.user.update({ where: { id: row.userId }, data: { passwordHash: await hashPassword(password) } })
-  // A new password ends every old session: that is the point of resetting one.
-  await db.session.deleteMany({ where: { userId: row.userId } })
-  await logSecurityEvent(db, 'password_reset', '', await clientIp())
-  return { ok: 'الباسورد اتغيّر. ادخل بالباسورد الجديد.' }
-}
-
-export async function confirmEmail(_: unknown, fd: FormData) {
-  if (await hit('confirm', ACTION_LIMIT)) return { error: TOO_MANY }
-  const row = await consumeToken(db, String(fd.get('token') ?? ''), 'verify')
-  if (!row) return { error: 'اللينك انتهى أو اتستخدم قبل كده. اطلب لينك جديد من البروفايل.' }
-  await db.user.update({ where: { id: row.userId }, data: { emailVerifiedAt: new Date() } })
-  revalidatePath('/', 'layout')
-  return { ok: 'إيميلك اتأكد.' }
-}
-
-export async function resendVerification() {
-  const u = await requireUser()
-  if (u.emailVerifiedAt) return { ok: 'إيميلك متأكد بالفعل.' }
-  if (await hit('resend', REGISTER_LIMIT)) return { error: TOO_MANY }
-  const token = await issueToken(db, u.id, 'verify')
-  const sent = await sendMail({ to: u.email, ...verificationMail(u.name, `${appUrl()}/verify?token=${token}`) })
-  if (!sent.ok) await logSecurityEvent(db, 'verify_mail_skipped', sent.reason, await clientIp())
-  return { ok: sent.ok ? 'بعتنا لينك تأكيد على إيميلك.' : 'اللينك اتجدد و اتسجل، بس إرسال الإيميل مش متظبط عندنا لسه.' }
-}
-
-export async function updateName(_: unknown, fd: FormData) {
-  const u = await requireUser()
-  if (await hit('profile', ACTION_LIMIT)) return { error: TOO_MANY }
-  const parsed = z.object({ name: z.string().trim().min(1).max(80) }).safeParse(Object.fromEntries(fd))
-  if (!parsed.success) return { error: 'الاسم لازم يكون بين حرف و 80 حرف' }
-  await db.user.update({ where: { id: u.id }, data: { name: parsed.data.name } })
-  revalidatePath('/', 'layout')
-  return { ok: 'الاسم اتحدث.' }
-}
-
-export async function changePassword(_: unknown, fd: FormData) {
-  const u = await requireUser()
-  if (await hit('chpass', ACTION_LIMIT)) return { error: TOO_MANY }
-  const current = String(fd.get('current') ?? ''), next = String(fd.get('password') ?? '')
-  if (!validPassword(next)) return { error: 'الباسورد الجديد لازم يكون 10 حروف على الأقل' }
-  if (!(await verifyPassword(current, u.passwordHash))) {
-    await logSecurityEvent(db, 'password_change_refused', '', await clientIp())
-    return { error: 'الباسورد الحالي غلط' }
-  }
-  await db.user.update({ where: { id: u.id }, data: { passwordHash: await hashPassword(next) } })
-  await db.session.deleteMany({ where: { userId: u.id } })
-  await logSecurityEvent(db, 'password_changed', '', await clientIp())
-  return { ok: 'الباسورد اتغيّر. سجّل دخول تاني بالباسورد الجديد.' }
-}
-
-export async function deleteAccount(_: unknown, fd: FormData) {
-  const u = await requireUser()
-  if (await hit('deleteacct', ACTION_LIMIT)) return { error: TOO_MANY }
-  if (String(fd.get('confirm') ?? '').trim() !== 'حذف') return { error: 'اكتب كلمة حذف في خانة التأكيد' }
-  if (!(await verifyPassword(String(fd.get('password') ?? ''), u.passwordHash))) return { error: 'الباسورد غلط' }
-  await db.user.delete({ where: { id: u.id } })
-  await logSecurityEvent(db, 'account_deleted', '', await clientIp())
-  await clearSession()
+export async function resetPassword(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const p = z.object({ token: z.string().min(10), password: z.string(), confirm: z.string() }).safeParse(Object.fromEntries(fd))
+  if (!p.success) return { error: 'البيانات ناقصة' }
+  if (!validPassword(p.data.password)) return { error: 'الباسورد لازم يكون 10 حروف على الأقل' }
+  if (p.data.password !== p.data.confirm) return { error: 'الباسوردين مش زي بعض' }
+  if (await hit('reset', RESET_LIMIT)) return { error: TOO_MANY }
+  const ip = await clientIp()
+  const userId = await completePasswordReset(db, p.data.token, await hashPassword(p.data.password))
+  if (!userId) return { error: 'اللينك مش صالح أو انتهت صلاحيته. اطلب لينك جديد.' }
+  await logSecurityEvent(db, 'password_reset', 'user:' + ref(userId), ip)
+  // The reset ended every session, this browser included; a fresh one is opened for the person who
+  // just proved they hold the address.
+  await setSession(userId, ip)
   redirect('/')
+}
+
+export async function confirmEmail(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const token = String(fd.get('token') ?? '')
+  if (await hit('verify', RESET_LIMIT)) return { error: TOO_MANY }
+  const userId = await consumeToken(db, token, 'verify-email')
+  if (!userId) return { error: 'اللينك مش صالح أو انتهت صلاحيته. اطلب لينك جديد من البروفايل.' }
+  await markEmailVerified(db, userId)
+  await logSecurityEvent(db, 'email_verified', 'user:' + ref(userId), await clientIp())
+  // The success panel is public: a confirmation often happens on a phone that has no session here.
+  redirect('/verify?done=1')
+}
+
+export async function resendVerification(): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser()
+  if (await hit('resend', RESEND_LIMIT)) return { error: TOO_MANY }
+  if (u.emailVerifiedAt) return { ok: 'الإيميل متأكد أصلاً.' }
+  if (await overAccountLimit('resend:' + u.id, RESEND_LIMIT)) return { error: 'بعتنا كتير على الإيميل ده. استنى ساعة و جرّب تاني.' }
+  const res = await mailVerification(u.id, u.email, u.name)
+  if (res.sent) return { ok: 'بعتنا لينك تأكيد جديد على ' + u.email }
+  return { ok: 'اللينك اتولد و اتخزن، بس إرسال الإيميل مش متظبط على السيرفر ده. اتسجل في اللوج كـ mail: not configured.' }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Profile: name, address, password, and the account itself.
+// ---------------------------------------------------------------------------------------------
+
+export async function updateProfile(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser()
+  if (await hit('profile', PROFILE_LIMIT)) return { error: TOO_MANY }
+  const p = z.object({ name: z.string().trim().min(1).max(80), email: z.string().email(), password: z.string() }).safeParse(Object.fromEntries(fd))
+  if (!p.success) return { error: 'الاسم أو الإيميل مش مظبوط' }
+  const email = p.data.email.trim().toLowerCase()
+  if (email !== u.email) {
+    // Changing the address is how an account is taken over, so it asks for the current password.
+    if (!(await verifyPassword(p.data.password, u.passwordHash))) return { error: 'عشان تغيّر الإيميل، اكتب الباسورد الحالي.' }
+    try { await changeEmail(db, u.id, email) }
+    catch { return { error: 'الإيميل ده مستخدم بالفعل' } }
+    await db.user.update({ where: { id: u.id }, data: { name: p.data.name } })
+    await logSecurityEvent(db, 'email_changed', 'user:' + ref(u.id), await clientIp())
+    const res = await mailVerification(u.id, email, p.data.name)
+    revalidatePath('/profile'); revalidatePath('/', 'layout')
+    return { ok: res.sent ? 'الإيميل اتغير. بعتنا لينك تأكيد على العنوان الجديد.' : 'الإيميل اتغير. اللينك اتولد بس الإرسال مش متظبط على السيرفر ده.' }
+  }
+  await db.user.update({ where: { id: u.id }, data: { name: p.data.name } })
+  revalidatePath('/profile'); revalidatePath('/', 'layout')
+  return { ok: 'اتحفظ' }
+}
+
+export async function updatePassword(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser()
+  if (await hit('password', PROFILE_LIMIT)) return { error: TOO_MANY }
+  const p = z.object({ current: z.string(), password: z.string(), confirm: z.string() }).safeParse(Object.fromEntries(fd))
+  if (!p.success) return { error: 'البيانات ناقصة' }
+  if (!(await verifyPassword(p.data.current, u.passwordHash))) return { error: 'الباسورد الحالي غلط' }
+  if (!validPassword(p.data.password)) return { error: 'الباسورد الجديد لازم يكون 10 حروف على الأقل' }
+  if (p.data.password !== p.data.confirm) return { error: 'الباسوردين مش زي بعض' }
+  const sid = await currentSid()
+  await changePassword(db, u.id, await hashPassword(p.data.password), sid ?? '')
+  await logSecurityEvent(db, 'password_changed', 'user:' + ref(u.id), await clientIp())
+  return { ok: sid ? 'الباسورد اتغير. أي جهاز تاني كان داخل بحسابك خرج.' : 'الباسورد اتغير. سجّل دخول تاني.' }
+}
+
+export async function deleteMyAccount(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser()
+  if (await hit('delete', PROFILE_LIMIT)) return { error: TOO_MANY }
+  if (!(await verifyPassword(String(fd.get('password') ?? ''), u.passwordHash))) return { error: 'الباسورد غلط' }
+  await logSecurityEvent(db, 'account_deleted', 'user:' + ref(u.id), await clientIp())
+  await deleteAccount(db, u.id)
+  await clearSession()
+  redirect('/login')
 }
