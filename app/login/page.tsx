@@ -19,6 +19,7 @@ export default function Login() {
         <label>الباسورد
           <input name="password" type="password" autoComplete="current-password" required />
         </label>
+        <p className="fineprint"><Link href="/forgot">نسيت الباسورد؟</Link></p>
         {s?.error && <p className="err" role="alert">{s.error}</p>}
         <button className="btn" disabled={pending}>{pending ? 'بندخلك…' : 'ادخل'}</button>
       </form>

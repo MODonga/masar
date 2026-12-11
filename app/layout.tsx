@@ -22,7 +22,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   return (<html lang="ar" dir="rtl" className={`${alex.variable} ${inter.variable}`}><body>
     <a className="skip" href="#main">روح للمحتوى</a>
     <header className="top"><Link className="logo" href="/">مسار</Link>
-      <nav aria-label="القائمة الرئيسية">{u ? (<><Link href="/">طريقي</Link><Link href="/tracks">المجالات</Link><Link href="/resources">مصادر من الفيديوهات</Link>
+      <nav aria-label="القائمة الرئيسية">{u ? (<><Link href="/">طريقي</Link><Link href="/tracks">المجالات</Link><Link href="/resources">مصادر من الفيديوهات</Link><Link href="/profile">بروفايلي</Link>
         <form action={logout}><button type="submit">خروج <span className="who">({firstName(u.name)})</span></button></form></>) : (<><Link href="/login">دخول</Link><Link href="/register">حساب جديد</Link></>)}</nav></header>
     <main id="main">{children}</main>
     <footer className="foot"><div className="foot-in">

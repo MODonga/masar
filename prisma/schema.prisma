@@ -11,16 +11,34 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  name         String
-  passwordHash String
-  role         String   @default("learner")
-  createdAt    DateTime @default(now())
-  enrollments  Enrollment[]
-  progress     PhaseProgress[]
-  applications Application[]
-  sessions     Session[]
+  id              String    @id @default(cuid())
+  email           String    @unique
+  name            String
+  passwordHash    String
+  role            String    @default("learner")
+  // Confirming an address never blocks the account: it is a badge on the profile and a way to
+  // recover the account, not a gate in front of the lessons.
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  enrollments     Enrollment[]
+  progress        PhaseProgress[]
+  applications    Application[]
+  sessions        Session[]
+  emailTokens     EmailToken[]
+}
+
+// A one-time link. Only the hash is stored, so a copy of the database cannot be turned into working
+// links; a token is spent the moment it is used, and a new one for the same purpose retires the old.
+model EmailToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  @@index([userId, kind])
 }
 
 // One row per signed-in browser. The cookie carries this row's id, so deleting the row ends the

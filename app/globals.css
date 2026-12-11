@@ -1029,3 +1029,28 @@ pre.code, pre.out { max-width: 100% }
 .st-state { font-size: var(--text-small); line-height: 1.6; color: var(--ink-3); white-space: nowrap }
 .st.done .st-state { color: var(--ink-2) }
 .st.cur .st-state { color: var(--forest); font-weight: 600 }
+
+/* ---- profile: three cards, one column on a phone ---- */
+.profile-grid { display: grid; gap: var(--space-card); align-items: start }
+@media (min-width: 900px) { .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-panel) } }
+.profile-card {
+  display: grid; gap: var(--space-inner); align-content: start; min-width: 0;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: var(--space-panel); box-shadow: var(--shadow-card);
+}
+.profile-card h2 { margin: 0; font-size: var(--text-display-5) }
+.profile-card form.stack { margin: 0; max-width: none; gap: var(--space-inner) }
+.profile-card--quiet { box-shadow: none; background: transparent; border-style: dashed }
+.profile-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-inner); flex-wrap: wrap; padding-block: var(--space-snug); border-block: 1px solid var(--line) }
+.profile-row p { margin: 0 }
+.profile-email { font-size: var(--text-body-sm); color: var(--ink) }
+.stack-inline { display: grid; gap: var(--space-snug); margin: 0 }
+
+/* a positive answer is a note, not a colour: the same box as an error, with the accent rule */
+.ok-note {
+  margin: 0; padding: var(--space-snug) var(--space-inner);
+  border: 1px solid var(--line); border-inline-start: 3px solid var(--accent);
+  border-radius: var(--r-control); background: var(--accent-tint);
+  font-size: var(--text-caption); font-weight: 500; line-height: 1.75; color: var(--ink);
+}
+.auth-card .ok-note { margin: 0 }
