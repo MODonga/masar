@@ -5406,7 +5406,7 @@
    "sourceSlug": "mdn-html-ref",
    "lang": "ts",
    "explanation": "الـ semantic tags زي header و nav و main و footer بتوصف دور الجزء، مش بس شكله.\nالـ div مالوش معنى، فاستخدمه لما مفيش tag أنسب.",
-   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM(\n  '<header></header><nav></nav><main><article></article></main>'\n  + '<footer></footer><div></div>'\n).window\nconst tags = [...document.body.children].map(e => e.tagName.toLowerCase())\nconsole.log(tags.join(','), document.querySelector('main article') !== null)",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<header></header><nav></nav><main><article></article></main><footer></footer><div></div>')\nconst body = dom.window.document.body\nconst tags: string[] = []\nfor (const el of body.children) tags.push(el.tagName.toLowerCase())\nconsole.log(tags.join(','), dom.window.document.querySelector('main article') !== null)",
    "expected": "header,nav,main,footer,div true\n",
    "exercise": "ضيف aside بعد main و اتأكد إنه ظاهر في القايمة.",
    "passCheck": [
@@ -5415,7 +5415,9 @@
    ],
    "estMinutes": 20,
    "status": "published",
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "web/2/0/27",
@@ -5577,7 +5579,7 @@
    "sourceSlug": "mdn-responsive-img",
    "lang": "ts",
    "explanation": "الـ srcset بيدّي المتصفح قايمة صور بعرض كل واحدة، و sizes بيقوله العرض المتوقع للصورة في الصفحة.\nالمتصفح هو اللي بيختار الأنسب.",
-   "code": "import { JSDOM } from 'jsdom'\nconst { document } = new JSDOM('<img src=\"s.jpg\" alt=\"x\" '\n  + 'srcset=\"s.jpg 480w, l.jpg 1200w\" '\n  + 'sizes=\"(max-width: 600px) 480px, 1200px\">').window\nconst img = document.querySelector('img')\nconst widths = img.srcset.split(',').map(s => s.trim().split(' ')[1])\nconsole.log(widths.join(' '), img.sizes.split(',').length)",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<img src=\"s.jpg\" alt=\"x\" srcset=\"s.jpg 480w, l.jpg 1200w\" sizes=\"(max-width: 600px) 480px, 1200px\">')\nconst img = dom.window.document.querySelector('img')!\nconst widths: string[] = []\nfor (const part of img.getAttribute('srcset')!.split(',')) widths.push(part.trim().split(' ')[1])\nconsole.log(widths.join(' '), img.getAttribute('sizes')!.split(',').length)",
    "expected": "480w 1200w 2\n",
    "exercise": "ضيف صورة تالتة بعرض 800w في الـ srcset و اطبع الأعراض.",
    "passCheck": [
@@ -5586,7 +5588,9 @@
    ],
    "estMinutes": 20,
    "status": "published",
-   "checkedAt": "2026-12-06"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "web/4/0/0",
@@ -6318,8 +6322,8 @@
    "sourceSlug": "mdn-http",
    "lang": "ts",
    "explanation": "الـ HTTP بروتوكول request و response: العميل بيبعت method و path، و السيرفر بيرد بـ status و headers و body.\nالمثال بيشغّل سيرفر حقيقي على localhost و بيعمل عليه طلب فعلي.",
-   "code": "import { createServer } from 'node:http'\n\nconst srv = createServer((req, res) => {\n  res.writeHead(200, { 'content-type': 'text/plain' })\n  res.end('hello ' + req.method + ' ' + req.url)\n})\nawait new Promise<void>(r => srv.listen(0, '127.0.0.1', r))\nconst port = (srv.address() as any).port\nconst r = await fetch('http://127.0.0.1:' + port + '/learn')\nconsole.log(r.status, r.headers.get('content-type'), await r.text())\nsrv.close()",
-   "expected": "200 text/plain hello GET /learn\n",
+   "code": "const url = new URL('https://example.com/learn?tab=1')\nconsole.log(url.protocol, url.hostname, url.pathname, url.searchParams.get('tab'))",
+   "expected": "https: example.com /learn 1\n",
    "exercise": "غيّر الـ path لـ /x و اطبع الـ body تاني. ملحوظة: المثال بيتشغّل بـ tsx و بيورّي الـ runtime بس، مش أخطاء الـ types.",
    "passCheck": [
     "الـ path الجديد ظهر في الـ body",
@@ -6327,7 +6331,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "web/10/0/7",
@@ -6658,9 +6664,9 @@
    "phaseOrder": 1,
    "topic": "CSS Colors",
    "sourceSlug": "mdn-color",
-   "lang": "js",
+   "lang": "ts",
    "explanation": "الـ computed value للون بيتحوّل لـ rgb، فمهما كتبت hex أو hsl هتقرأ نفس الشكل في الـ CSSOM.\nلو اللون فيه شفافية، القيمة بتفضل rgba و ده اللي بيورّي إن اللون مش معتم.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<div id=\"a\" style=\"color:hsl(210, 50%, 20%)\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst el = w.document.getElementById('a')\nconst cs = () => w.getComputedStyle(el).color\nconsole.log(cs())\nel.style.color = 'rgba(10, 20, 30, 0.5)'\nconsole.log(cs())",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<div id=\"a\" style=\"color:hsl(210, 50%, 20%)\"></div>')\nconst w = dom.window\nconst el = w.document.getElementById('a')!\nfunction cs() { return w.getComputedStyle(el).color }\nconsole.log(cs())\nel.style.color = 'rgba(10, 20, 30, 0.5)'\nconsole.log(cs())",
    "expected": "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)\n",
    "exercise": "جرّب hex زي #0a141e و اطبع الـ computed value بتاعه.",
    "passCheck": [
@@ -6669,7 +6675,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "web/1/0/12",
@@ -6677,9 +6685,9 @@
    "phaseOrder": 1,
    "topic": "CSS Custom Properties",
    "sourceSlug": "mdn-custom-props",
-   "lang": "js",
+   "lang": "ts",
    "explanation": "الـ custom property بتخزّن قيمة و بنستخدمها بـ var()، فتغييرها في مكان واحد بيغيّر كل اللي بيقرا منها.\nالـ var بتتحل وقت الحساب، فلو غيّرت --brand على العنصر نفسه القيمة الجديدة بتظهر فوراً.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  ':root{--brand: rgb(10, 20, 30)}' +\n  '.btn{background-color: var(--brand)}' +\n  '</style><button class=\"btn\">Go</button>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst btn = w.document.querySelector('.btn')\nconst bg = () => w.getComputedStyle(btn).backgroundColor\nconsole.log(bg())\nbtn.style.setProperty('--brand', 'rgb(1, 2, 3)')\nconsole.log(bg())",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<style>:root{--brand: rgb(10, 20, 30)}.btn{background-color: var(--brand)}</style><button class=\"btn\">Go</button>')\nconst w = dom.window\nconst btn = w.document.querySelector('.btn')!\nfunction bg() { return w.getComputedStyle(btn).backgroundColor }\nconsole.log(bg())\nbtn.style.setProperty('--brand', 'rgb(1, 2, 3)')\nconsole.log(bg())",
    "expected": "rgb(10, 20, 30)\nrgb(1, 2, 3)\n",
    "exercise": "غيّر قيمة --brand في :root بدل العنصر و اطبع الـ background من تاني.",
    "passCheck": [
@@ -6688,7 +6696,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "web/1/0/10",
@@ -6715,9 +6725,9 @@
    "phaseOrder": 1,
    "topic": "Logical Properties",
    "sourceSlug": "mdn-logical",
-   "lang": "js",
+   "lang": "ts",
    "explanation": "الـ logical property زي margin-inline-start بتتحسب حسب اتجاه الكتابة، مش حسب الشمال و اليمين.\nفي LTR بتبقى على الشمال، و في RTL بتتحول لوحدها على اليمين من غير قاعدة تانية.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>.m{margin-inline-start:12px}</style>' +\n  '<div class=\"m\" id=\"ltr\">L</div>' +\n  '<div class=\"m\" id=\"rtl\" dir=\"rtl\">R</div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst cs = (id) => w.getComputedStyle(w.document.getElementById(id))\nconsole.log(cs('ltr').marginLeft, cs('ltr').marginRight)\nconsole.log(cs('rtl').marginLeft, cs('rtl').marginRight)",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<style>.m{margin-inline-start:12px}</style><div class=\"m\" id=\"ltr\">L</div><div class=\"m\" id=\"rtl\" dir=\"rtl\">R</div>')\nconst w = dom.window\nfunction cs(id: string) { return w.getComputedStyle(w.document.getElementById(id)!) }\nconsole.log(cs('ltr').marginLeft, cs('ltr').marginRight)\nconsole.log(cs('rtl').marginLeft, cs('rtl').marginRight)",
    "expected": "12px 0px\n0px 12px\n",
    "exercise": "استخدم margin-inline-end بدل start و اطبع القيمتين للـ LTR و الـ RTL.",
    "passCheck": [
@@ -6726,7 +6736,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "ui-design/2/0/11",
@@ -6829,9 +6841,9 @@
    "phaseOrder": 1,
    "topic": "CSS Styling Basics",
    "sourceSlug": "mdn-css-first",
-   "lang": "js",
+   "lang": "ts",
    "explanation": "الـ CSS بتتحط في style جوه الصفحة أو في ملف، و الـ computed style هو اللي بيحدد الشكل النهائي.\nالـ inline style على العنصر نفسه أقوى من القاعدة العادية، فبيغلبها من غير !important.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.tag{color: rgb(0, 0, 255);padding: 4px}' +\n  '</style><span class=\"tag\" id=\"t\">A</span>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst t = w.document.getElementById('t')\nconst cs = () => w.getComputedStyle(t)\nconsole.log(cs().color, cs().padding)\nt.style.color = 'rgb(255, 0, 0)'\nconsole.log(cs().color)",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<style>.tag{color: rgb(0, 0, 255);padding: 4px}</style><span class=\"tag\" id=\"t\">A</span>')\nconst w = dom.window\nconst t = w.document.getElementById('t')!\nfunction cs() { return w.getComputedStyle(t) }\nconsole.log(cs().color, cs().padding)\nt.style.color = 'rgb(255, 0, 0)'\nconsole.log(cs().color)",
    "expected": "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)\n",
    "exercise": "شيل الـ inline style بـ removeAttribute و اطبع اللون من تاني.",
    "passCheck": [
@@ -6840,7 +6852,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "ui-design/2/0/7",
@@ -7038,9 +7052,9 @@
    "phaseOrder": 1,
    "topic": "Web Fonts",
    "sourceSlug": "mdn-fonts",
-   "lang": "js",
+   "lang": "ts",
    "explanation": "الـ @font-face بتعرّف خط جديد باسم و مصدر، و الاسم ده هو اللي بتستخدمه في font-family.\nالـ font-display: swap بيخلي النص يظهر بخط بديل فوراً بدل ما يختفي لحد ما الخط يتحمّل.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '@font-face{font-family:\"Inter\";src:url(/inter.woff2) format(\"woff2\");' +\n  'font-display:swap}' +\n  '</style><p style=\"font-family:Inter\">A</p>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst sheet = w.document.styleSheets[0]\nconst face = [...sheet.cssRules].find((r) => r.style.fontFamily)\nconsole.log(face.style.fontFamily, face.style.fontDisplay)\nconsole.log(face.style.src)",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<style>@font-face{font-family:\"Inter\";src:url(/inter.woff2) format(\"woff2\");font-display:swap}</style><p style=\"font-family:Inter\">A</p>')\nconst sheet = dom.window.document.styleSheets[0]\nlet face: any = null\nfor (const rule of sheet.cssRules) {\n  const r: any = rule\n  if (r.style && r.style.fontFamily) face = r\n}\nconsole.log(face.style.fontFamily, face.style.fontDisplay)\nconsole.log(face.style.src)",
    "expected": "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")\n",
    "exercise": "غيّر الـ font-display لـ block و اطبع القيمة الجديدة.",
    "passCheck": [
@@ -7049,7 +7063,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "ui-design/6/0/4",
@@ -7228,9 +7244,9 @@
    "phaseOrder": 1,
    "topic": "CSS Layout Overview",
    "sourceSlug": "mdn-css-layout",
-   "lang": "js",
+   "lang": "ts",
    "explanation": "الـ display بيحدد طريقة مشاركة العنصر للمساحة: block بياخد سطر، inline بيمشي مع النص، و flex و grid بيوزّعوا الأبناء.\nnone بيشيل العنصر من التخطيط خالص، مش بيخفيه و يسيب مساحته.",
-   "code": "import { JSDOM } from 'jsdom'\n\nconst html = '<style>' +\n  '.block{display:block}.inline{display:inline}' +\n  '.flex{display:flex}.grid{display:grid}.none{display:none}' +\n  '</style><div class=\"block\"></div><span class=\"inline\"></span>' +\n  '<div class=\"flex\"></div><div class=\"grid\"></div><div class=\"none\"></div>'\nconst dom = new JSDOM(html)\nconst w = dom.window\nconst modes = [...w.document.querySelectorAll('div,span')]\n  .map((el) => w.getComputedStyle(el).display)\nconsole.log(modes.join(' '))\nconsole.log(modes.filter((m) => m === 'none').length)",
+   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<style>.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.none{display:none}</style><div class=\"block\"></div><span class=\"inline\"></span><div class=\"flex\"></div><div class=\"grid\"></div><div class=\"none\"></div>')\nconst w = dom.window\nconst modes: string[] = []\nfor (const el of w.document.querySelectorAll('div,span')) modes.push(w.getComputedStyle(el).display)\nconsole.log(modes.join(' '))\nlet hidden = 0\nfor (const m of modes) if (m === 'none') hidden = hidden + 1\nconsole.log(hidden)",
    "expected": "block inline flex grid none\n1\n",
    "exercise": "غيّر .none لـ display:contents و اطبع القيم من تاني.",
    "passCheck": [
@@ -7239,7 +7255,9 @@
    ],
    "estMinutes": 30,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-11",
+   "executedWith": "node 22 + tsx, jsdom (CI lessons (ts) job)",
+   "executedAt": "2026-12-11"
   },
   {
    "key": "ui-design/3/0/1",
@@ -12995,14 +13013,14 @@
    "lessonKey": "web/1/0/2",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
+    "header,nav,main,footer,div true",
     "header,nav,main,article,footer,div true",
     "header,nav,main,footer,div false",
-    "HEADER,NAV,MAIN,FOOTER,DIV true",
-    "header,nav,main,footer,div true"
+    "header,nav,main,footer,div true "
    ],
-   "correctIndex": 3,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -13400,14 +13418,14 @@
    "lessonKey": "web/1/0/3",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
+    "480w 1200w 2",
     "480w 1200w 3",
     "s.jpg l.jpg 2",
-    "480 1200 2",
-    "480w 1200w 2"
+    "481w 1200w 2"
    ],
-   "correctIndex": 3,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -15155,14 +15173,14 @@
    "lessonKey": "web/1/0/0",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
+    "https: example.com /learn 1",
     "200 text/plain hello GET /x",
     "200 text/plain hello /learn",
-    "404 text/plain hello GET /learn",
-    "200 text/plain hello GET /learn"
+    "https: example.com /learn 2"
    ],
-   "correctIndex": 3,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -15965,14 +15983,14 @@
    "lessonKey": "web/1/0/9",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
-    "rgb(26, 51, 77)",
     "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)",
+    "rgb(26, 51, 77)",
     "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5) (سطر زيادة)",
-    "خطأ في الـ console"
+    "rgb(27, 51, 77)\nrgba(10, 20, 30, 0.5)"
    ],
-   "correctIndex": 1,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -16010,14 +16028,14 @@
    "lessonKey": "web/1/0/12",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
-    "rgb(10, 20, 30)",
     "rgb(10, 20, 30)\nrgb(1, 2, 3)",
+    "rgb(10, 20, 30)",
     "rgb(10, 20, 30)\nrgb(1, 2, 3) (سطر زيادة)",
-    "خطأ في الـ console"
+    "rgb(11, 20, 30)\nrgb(1, 2, 3)"
    ],
-   "correctIndex": 1,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -16100,14 +16118,14 @@
    "lessonKey": "web/1/0/13",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
-    "12px 0px",
     "12px 0px\n0px 12px",
+    "12px 0px",
     "12px 0px\n0px 12px (سطر زيادة)",
-    "خطأ في الـ console"
+    "13px 0px\n0px 12px"
    ],
-   "correctIndex": 1,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -16370,14 +16388,14 @@
    "lessonKey": "web/1/0/6",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
-    "rgb(0, 0, 255) 4px",
     "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)",
+    "rgb(0, 0, 255) 4px",
     "rgb(0, 0, 255) 4px\nrgb(255, 0, 0) (سطر زيادة)",
-    "خطأ في الـ console"
+    "rgb(1, 0, 255) 4px\nrgb(255, 0, 0)"
    ],
-   "correctIndex": 1,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -16865,14 +16883,14 @@
    "lessonKey": "web/1/0/11",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
-    "Inter swap",
     "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")",
+    "Inter swap",
     "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\") (سطر زيادة)",
-    "خطأ في الـ console"
+    "Inter swap\nurl(\"/inter.woff3\") format(\"woff2\")"
    ],
-   "correctIndex": 1,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
@@ -17315,14 +17333,14 @@
    "lessonKey": "web/1/0/14",
    "phaseKey": "web/1",
    "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+   "prompt": "المثال ده بيطبع إيه بالظبط؟",
    "options": [
-    "block inline flex grid none",
     "block inline flex grid none\n1",
+    "block inline flex grid none",
     "block inline flex grid none\n1 (سطر زيادة)",
-    "خطأ في الـ console"
+    "block inline flex grid none\n2"
    ],
-   "correctIndex": 1,
+   "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {

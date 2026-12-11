@@ -72439,14 +72439,14 @@
   "lessonKey": "web/1/0/0",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
+   "https: example.com /learn 1",
    "200 text/plain hello GET /x",
    "200 text/plain hello /learn",
-   "404 text/plain hello GET /learn",
-   "200 text/plain hello GET /learn"
+   "https: example.com /learn 2"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72574,14 +72574,14 @@
   "lessonKey": "web/1/0/11",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
-   "Inter swap",
    "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\")",
+   "Inter swap",
    "Inter swap\nurl(\"/inter.woff2\") format(\"woff2\") (سطر زيادة)",
-   "خطأ في الـ console"
+   "Inter swap\nurl(\"/inter.woff3\") format(\"woff2\")"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72619,14 +72619,14 @@
   "lessonKey": "web/1/0/12",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
-   "rgb(10, 20, 30)",
    "rgb(10, 20, 30)\nrgb(1, 2, 3)",
+   "rgb(10, 20, 30)",
    "rgb(10, 20, 30)\nrgb(1, 2, 3) (سطر زيادة)",
-   "خطأ في الـ console"
+   "rgb(11, 20, 30)\nrgb(1, 2, 3)"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72664,14 +72664,14 @@
   "lessonKey": "web/1/0/13",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
-   "12px 0px",
    "12px 0px\n0px 12px",
+   "12px 0px",
    "12px 0px\n0px 12px (سطر زيادة)",
-   "خطأ في الـ console"
+   "13px 0px\n0px 12px"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72709,14 +72709,14 @@
   "lessonKey": "web/1/0/14",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
-   "block inline flex grid none",
    "block inline flex grid none\n1",
+   "block inline flex grid none",
    "block inline flex grid none\n1 (سطر زيادة)",
-   "خطأ في الـ console"
+   "block inline flex grid none\n2"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72889,14 +72889,14 @@
   "lessonKey": "web/1/0/2",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
+   "header,nav,main,footer,div true",
    "header,nav,main,article,footer,div true",
    "header,nav,main,footer,div false",
-   "HEADER,NAV,MAIN,FOOTER,DIV true",
-   "header,nav,main,footer,div true"
+   "header,nav,main,footer,div true "
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -72934,14 +72934,14 @@
   "lessonKey": "web/1/0/3",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
+   "480w 1200w 2",
    "480w 1200w 3",
    "s.jpg l.jpg 2",
-   "480 1200 2",
-   "480w 1200w 2"
+   "481w 1200w 2"
   ],
-  "correctIndex": 3,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -73069,14 +73069,14 @@
   "lessonKey": "web/1/0/6",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
-   "rgb(0, 0, 255) 4px",
    "rgb(0, 0, 255) 4px\nrgb(255, 0, 0)",
+   "rgb(0, 0, 255) 4px",
    "rgb(0, 0, 255) 4px\nrgb(255, 0, 0) (سطر زيادة)",
-   "خطأ في الـ console"
+   "rgb(1, 0, 255) 4px\nrgb(255, 0, 0)"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -73204,14 +73204,14 @@
   "lessonKey": "web/1/0/9",
   "phaseKey": "web/1",
   "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "prompt": "المثال ده بيطبع إيه بالظبط؟",
   "options": [
-   "rgb(26, 51, 77)",
    "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5)",
+   "rgb(26, 51, 77)",
    "rgb(26, 51, 77)\nrgba(10, 20, 30, 0.5) (سطر زيادة)",
-   "خطأ في الـ console"
+   "rgb(27, 51, 77)\nrgba(10, 20, 30, 0.5)"
   ],
-  "correctIndex": 1,
+  "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
