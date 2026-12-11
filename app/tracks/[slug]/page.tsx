@@ -28,7 +28,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
     <div className="m-spread">
       <div>
         <p className="m-eyebrow">رحلتك التعليمية</p>
-        <h1 style={{ margin: '4px 0 8px' }}>{t.title}</h1>
+        <h1 className="m-page-title">{t.title}</h1>
         <p className="m-lede">{mixed(t.goal)}</p>
       </div>
       <div className="m-row">
@@ -47,12 +47,12 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
       <div className="m-journey">
         <div className="m-journey__text">
           <p className="m-eyebrow">التقدم في الرحلة</p>
-          <p style={{ fontFamily: 'var(--font-ar)', fontSize: 26, fontWeight: 700, margin: 0 }}>
+          <p className="m-figure m-figure--md">
             <span className="m-num">{st.passedOrders.length}</span> من <span className="m-num">{t.phases.length}</span> محطة
           </p>
           {enrolled
-            ? <><p className="m-muted" style={{ margin: 0 }}>القطار واقف في المحطة <span className="m-num">{current.order}</span></p>
-              <h3 style={{ margin: 0 }}><bdi>{current.title}</bdi></h3></>
+            ? <><p className="m-muted">القطار واقف في المحطة <span className="m-num">{current.order}</span></p>
+              <h3><bdi>{current.title}</bdi></h3></>
             : <p className="m-muted">أول محطة مفتوحة، و الباقي بيتفتح محطة ورا محطة.</p>}
         </div>
         <Ring percent={st.percent} size={96} />
@@ -64,7 +64,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
             : enrolled && ph.order === st.current ? 'current'
               : st.open.includes(ph.order) ? 'ahead' : 'locked')}
         label={enrolled ? `القطار واقف في المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة، أول واحدة مفتوحة`}
-        style={{ marginBlock: 'var(--sp-6) var(--sp-5)' }}
+        className="m-journey__rail"
       />
 
       <div className="m-journey__actions">
@@ -78,11 +78,11 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
     <div className="m-split">
       <section aria-labelledby="rail-title" className="m-stack">
         <div className="m-spread">
-          <h2 id="rail-title" style={{ margin: 0 }}>المحطات</h2>
+          <h2 id="rail-title" className="m-m0">المحطات</h2>
           <ul className="m-legend">
-            <li><i style={{ background: 'var(--success)' }} /> اجتزتها</li>
-            <li><i style={{ background: 'var(--primary)' }} /> أنت هنا</li>
-            <li><i style={{ background: 'var(--surface-3)', border: '1px solid var(--line-strong)' }} /> مقفولة</li>
+            <li><i className="m-legend__dot--done" /> اجتزتها</li>
+            <li><i className="m-legend__dot--here" /> أنت هنا</li>
+            <li><i className="m-legend__dot--locked" /> مقفولة</li>
           </ul>
         </div>
         <ol className="m-rail" aria-label="محطات الرحلة">
@@ -115,21 +115,21 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
       <aside className="m-stack">
         <Card id="start">
           <CardHead title="عن الرحلة" hint={`${t.phases.length} محطة · ${duration(t.duration)}`} />
-          <div className="m-stack" style={{ gap: 'var(--sp-4)' }}>
+          <div className="m-stack m-gap-4">
             <div>
               <p className="m-eyebrow">الهدف</p>
               <p className="m-muted">{mixed(t.goal)}</p>
             </div>
             {!!tools.length && <div>
               <p className="m-eyebrow">الأدوات</p>
-              <div className="m-row" style={{ gap: 'var(--sp-2)' }}>
+              <div className="m-row m-gap-2">
                 {tools.map(x => <Badge key={x} tone="neutral">{x}</Badge>)}
               </div>
             </div>}
             {!!projects.length && <div>
               <p className="m-eyebrow">المشاريع</p>
-              <ul style={{ margin: 0, paddingInlineStart: '1.1em' }} className="m-muted">
-                {projects.map(p => <li key={p} style={{ marginBlock: 2 }}>{p}</li>)}
+              <ul className="m-muted m-bullets">
+                {projects.map(p => <li key={p}>{p}</li>)}
               </ul>
             </div>}
             {t.mastery && <div>
@@ -148,7 +148,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
         </Card>
         <Card tone="quiet">
           <p className="m-eyebrow">حالة المحطات</p>
-          <div className="m-row" style={{ gap: 'var(--sp-2)', marginBlockStart: 'var(--sp-2)' }}>
+          <div className="m-row m-gap-2 m-mt-2">
             <StateBadge state="completed" /><StateBadge state="current" /><StateBadge state="locked" />
           </div>
         </Card>

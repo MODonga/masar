@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-
 /** The railway the whole identity rests on: two rails, sleepers, a station for every stop and the
     train parked on the one the learner is standing at. It is drawn with background layers, so the
     only thing a page passes in is a list of states, and nothing depends on an inline width the
@@ -22,9 +20,9 @@ function TrainGlyph() {
   )
 }
 
-export function Railway({ stops, label, style }: { stops: RailStop[]; label: string; style?: CSSProperties }) {
+export function Railway({ stops, label, className }: { stops: RailStop[]; label: string; className?: string }) {
   return (
-    <ol className="m-rwy" role="img" aria-label={label} style={style}>
+    <ol className={`m-rwy${className ? ` ${className}` : ''}`} role="img" aria-label={label}>
       {stops.map((s, i) => (
         <li key={i} className={`m-rwy__stop m-rwy__stop--${s}`}>
           <span className="m-rwy__train">{s === 'current' ? <TrainGlyph /> : null}</span>

@@ -36,7 +36,7 @@ export default async function Tracks() {
     <div className="m-spread">
       <div>
         <p className="m-eyebrow">المجالات</p>
-        <h1 style={{ margin: '4px 0 8px' }}>اختار طريقك</h1>
+        <h1 className="m-page-title">اختار طريقك</h1>
         <p className="m-lede">كل مجال رحلة لوحده: محطات بالترتيب، كل محطة ليها دروسها و اختبارها، و المحطة اللي بعدها بتتفتح لما تعدي اللي قبلها.</p>
       </div>
       <div className="m-row">
@@ -71,7 +71,7 @@ export default async function Tracks() {
             <span>من الصفر للاحتراف</span>
           </div>
           {joined && st && (<div className="m-field__progress">
-            <div className="m-spread" style={{ gap: 'var(--sp-2)' }}>
+            <div className="m-spread m-gap-2">
               <span className="m-fine m-num">{st.passedOrders.length} من {t.phases.length} محطة</span>
               <span className="m-fine m-num">{st.percent}%</span>
             </div>

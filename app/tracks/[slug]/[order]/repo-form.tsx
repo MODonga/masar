@@ -6,7 +6,7 @@ import { Button, Field, Input } from '@/app/ds'
 export default function RepoForm({ phaseId, repoUrl, locked }: { phaseId: string; repoUrl: string; locked: boolean }) {
   const [s, a, pending] = useActionState(saveRepo, null as { error?: string; ok?: string } | null)
   const id = `repo-${phaseId}`
-  return (<form action={a} className="m-stack" style={{ gap: 'var(--sp-3)' }}>
+  return (<form action={a} className="m-stack m-gap-3">
     <input type="hidden" name="phaseId" value={phaseId} />
     <Field id={id} label="لينك الـ repo" hint="بيتحفظ زي ما هو، مفيش فحص آلي">
       <Input id={id} name="repoUrl" type="url" defaultValue={repoUrl} placeholder="https://github.com/…"

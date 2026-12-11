@@ -582,3 +582,34 @@ a.m-st__body:hover { background: var(--surface-2) }
 }
 @media (max-width: 1000px) { .m-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 640px) { .m-fields { grid-template-columns: minmax(0, 1fr) } }
+
+/* ============================================================ helpers ===== */
+/* One- and two-property layout the pages used to spell as an inline style. This app's CSP allows no
+   inline styles at all, so an inline attribute never reaches the browser: anything that has to hold
+   on the first paint has to be a class here. */
+.m-m0 { margin: 0 }
+.m-mt-2 { margin-block-start: var(--sp-2) }
+.m-mt-3 { margin-block-start: var(--sp-3) }
+.m-mt-4 { margin-block-start: var(--sp-4) }
+.m-mb-2 { margin-block-end: var(--sp-2) }
+.m-mb-3 { margin-block-end: var(--sp-3) }
+.m-gap-2 { gap: var(--sp-2) }
+.m-gap-3 { gap: var(--sp-3) }
+.m-gap-4 { gap: var(--sp-4) }
+.m-page-title { margin: 4px 0 8px }
+.m-figure { font-family: var(--font-ar); font-size: 28px; font-weight: 700; line-height: var(--lh-heading); margin: 4px 0 }
+.m-figure--md { font-size: 26px }
+.m-figure--sm { font-size: 24px }
+.m-bullets { margin: 0; padding-inline-start: 1.1em }
+.m-bullets li { margin-block: 2px }
+.m-list--top { border-block-start: 1px solid var(--line) }
+.m-fold__chev { margin-inline-start: auto; color: var(--text-3); display: inline-flex; transform: rotate(-90deg) }
+.m-legend__dot--done { background: var(--success) }
+.m-legend__dot--here { background: var(--primary) }
+.m-legend__dot--locked { background: var(--surface-3); border: 1px solid var(--line-strong) }
+.m-ring--s72 { width: 72px; height: 72px }
+.m-ring--s88 { width: 88px; height: 88px }
+.m-ring--s96 { width: 96px; height: 96px }
+.m-ring--s104 { width: 104px; height: 104px }
+/* the journey card's column spaces itself with gap, so its own headings carry no margin */
+.m-journey__text > h2, .m-journey__text > h3, .m-journey__text > p { margin: 0 }

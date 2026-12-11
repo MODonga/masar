@@ -1,5 +1,9 @@
 import { Icon } from './icons'
 
+// The ring's box is a class, not a width attribute: an inline style never reaches the browser under
+// this app's CSP, so the size is one of the four the stylesheet knows.
+const RING_SIZE: Record<number, string> = { 72: 'm-ring--s72', 88: 'm-ring--s88', 96: 'm-ring--s96', 104: 'm-ring--s104' }
+
 // A ring for the one number that matters on a screen, a bar for the same number in a row.
 // The value is written as text inside the ring, so the number is readable without colour.
 export function Ring({ percent, size = 88, stroke = 8, label }: { percent: number; size?: number; stroke?: number; label?: string }) {
@@ -7,7 +11,7 @@ export function Ring({ percent, size = 88, stroke = 8, label }: { percent: numbe
   const c = 2 * Math.PI * r
   const pct = Math.max(0, Math.min(100, Math.round(percent)))
   return (
-    <span className={`m-ring${size >= 100 ? ' m-ring--lg' : ''}`} style={{ width: size, height: size }}
+    <span className={`m-ring${size >= 100 ? ' m-ring--lg' : ''} ${RING_SIZE[size] ?? RING_SIZE[88]}`}
       role="img" aria-label={label ?? `${pct}% مكتمل`}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-2)" strokeWidth={stroke} />

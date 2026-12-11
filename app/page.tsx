@@ -105,11 +105,11 @@ export default async function Home() {
       <div className="m-journey">
         <div className="m-journey__text">
           <p className="m-eyebrow">رحلتك النشطة</p>
-          <h2 style={{ margin: 0 }}>{active.e.track.title}</h2>
-          <p className="m-muted" style={{ margin: 0 }}>
+          <h2>{active.e.track.title}</h2>
+          <p className="m-muted">
             المحطة <span className="m-num">{current.order}</span> من <span className="m-num">{active.e.track.phases.length}</span>
           </p>
-          <h3 style={{ margin: 0 }}><bdi>{current.title}</bdi></h3>
+          <h3><bdi>{current.title}</bdi></h3>
         </div>
         <Ring percent={active.st.percent} size={104} label={`${active.st.percent}% من رحلة ${active.e.track.title}`} />
       </div>
@@ -118,7 +118,7 @@ export default async function Home() {
         stops={active.e.track.phases.map((ph): RailStop =>
           active.st.passedOrders.includes(ph.order) ? 'done' : ph.order === active.st.current ? 'current' : 'locked')}
         label={`القطار واقف في المحطة ${active.st.current} من ${active.e.track.phases.length}`}
-        style={{ marginBlock: 'var(--sp-6) var(--sp-5)' }}
+        className="m-journey__rail"
       />
 
       <div className="m-journey__actions">
@@ -127,7 +127,7 @@ export default async function Home() {
         </ButtonLink>
         <ButtonLink href={`/tracks/${active.e.track.slug}`} variant="secondary">خريطة المحطات</ButtonLink>
       </div>
-      <p className="m-fine" style={{ marginBlockStart: 'var(--sp-4)' }}>
+      <p className="m-fine m-mt-4">
         <span className="m-num">{active.st.passedOrders.length}</span> محطة مكتملة من <span className="m-num">{active.e.track.phases.length}</span>،
         و القطار واقف في المحطة <span className="m-num">{active.st.current}</span>.
       </p>
@@ -169,7 +169,7 @@ export default async function Home() {
       <aside className="m-stack">
         <Card>
           <CardHead title="إنجازاتك" hint="اللي فتحته من أول رحلتك" />
-          <div className="m-stack" style={{ gap: 'var(--sp-3)' }}>
+          <div className="m-stack m-gap-3">
             {achievements.map(a => (
               <div key={a.key} className={`m-ach${a.on ? '' : ' m-ach--locked'}`}>
                 <span className="m-ach__icon"><Icon name={a.on ? a.icon : 'lock'} size={20} /></span>
@@ -183,7 +183,7 @@ export default async function Home() {
         </Card>
         <Card tone="quiet">
           <p className="m-eyebrow">هدفك اليومي</p>
-          <p style={{ fontFamily: 'var(--font-ar)', fontSize: 28, fontWeight: 700, margin: '4px 0' }} className="m-num">
+          <p className="m-figure m-num">
             {enr[0].dailyHours} ساعات
           </p>
           <p className="m-fine">التقدّم بيتحسب على المحطات اللي عديتها، مش على الوقت. الهدف ده تذكير لنفسك.</p>

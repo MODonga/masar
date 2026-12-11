@@ -74,7 +74,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
     <div className="m-spread">
       <div>
         <p className="m-eyebrow">المحطة <span className="m-num">{p.order}</span> من <span className="m-num">{phaseCount}</span>{p.month && ` · ${p.month}`}</p>
-        <h1 style={{ margin: '4px 0 8px' }}><bdi>{p.title}</bdi></h1>
+        <h1 className="m-page-title"><bdi>{p.title}</bdi></h1>
         {p.intro && <p className="m-lede">{mixed(p.intro)}</p>}
       </div>
       <div className="m-row"><StateBadge state={state} />{bestScore != null && <Badge tone="neutral">أحسن محاولة <span className="m-num">{bestScore}%</span></Badge>}</div>
@@ -94,15 +94,15 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
       <div className="m-stack">
         {groups.length > 0 ? (<Card>
           <CardHead title="مواضيع المحطة" hint={`${items.length} موضوع، ${withSource} منهم بمصدر رسمي متأكد منه`} action={<Badge tone="primary"><span className="m-num">{doneCount}/{all.length}</span> خلصتهم</Badge>} />
-          {noLesson > 0 && <p className="m-fine" style={{ marginBlockEnd: 'var(--sp-2)' }}>
+          {noLesson > 0 && <p className="m-fine m-mb-2">
             <span className="m-num">{noLesson}</span> من <span className="m-num">{items.length}</span> موضوع لسه من غير درس. الدرس بيتنشر لما يتجرب على محرك حقيقي، و مش بنكتب شرح من غير مصدر رسمي.
           </p>}
-          {draftLessons > 0 && <p className="m-fine" style={{ marginBlockEnd: 'var(--sp-2)' }}>
+          {draftLessons > 0 && <p className="m-fine m-mb-2">
             <span className="m-num">{draftLessons}</span> درس لسه مسودة: اتنفذ على جهاز المؤلف و اتسجل ناتجه، بس المنصة لسه ما أعادتش تنفيذه.
           </p>}
-          {groups.map((g, gi) => (<section key={gi} aria-label={g.title} style={{ marginBlockStart: 'var(--sp-4)' }}>
-            {g.title !== p.title && <h3 style={{ marginBlockEnd: 'var(--sp-2)' }}>{g.title}</h3>}
-            <ul className="m-list" style={{ borderBlockStart: '1px solid var(--line)' }}>
+          {groups.map((g, gi) => (<section key={gi} aria-label={g.title} className="m-mt-4">
+            {g.title !== p.title && <h3 className="m-mb-2">{g.title}</h3>}
+            <ul className="m-list m-list--top">
               {g.items.map((it, ii) => {
                 const key = `${gi}:${ii}`
                 const d = done.has(key)
@@ -123,7 +123,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
                       <span>{l.topic}</span>
                       <span className="m-fine m-num">({l.estMinutes} دقيقة)</span>
                       {l.status === 'draft' && <Badge tone="reward">مسودة</Badge>}
-                      <span style={{ marginInlineStart: 'auto', color: 'var(--text-3)', transform: 'rotate(-90deg)', display: 'inline-flex' }}><Icon name="chevron" size={16} /></span>
+                      <span className="m-fold__chev"><Icon name="chevron" size={16} /></span>
                     </summary>
                     <div className="m-fold__body">
                       {l.lang === 'reading' ? (<>
@@ -145,7 +145,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
                       <p className="m-eyebrow">التمرين</p>
                       <p className="m-muted">{l.exercise}</p>
                       <p className="m-eyebrow">تعرف إنك فهمت لما</p>
-                      <ul className="m-muted" style={{ margin: 0, paddingInlineStart: '1.1em' }}>{pc.map((x, i) => <li key={i} style={{ marginBlock: 2 }}>{x}</li>)}</ul>
+                      <ul className="m-muted m-bullets">{pc.map((x, i) => <li key={i}>{x}</li>)}</ul>
                     </div>
                   </details>}
                   </div>
@@ -172,17 +172,17 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
       <aside className="m-stack">
         <Card>
           <CardHead title="ملخص المحطة" hint={`المحطة ${p.order} من ${phaseCount}`} />
-          <div className="m-spread" style={{ marginBlockEnd: 'var(--sp-3)' }}>
+          <div className="m-spread m-mb-3">
             <div>
               <p className="m-eyebrow">مواضيع خلصتها</p>
-              <p style={{ fontFamily: 'var(--font-ar)', fontSize: 24, fontWeight: 700, margin: 0 }}>
+              <p className="m-figure m-figure--sm">
                 <span className="m-num">{doneCount}</span> من <span className="m-num">{all.length}</span>
               </p>
             </div>
             <Ring percent={pctTopics} size={72} />
           </div>
           <Bar percent={pctTopics} />
-          <div className="m-stack" style={{ gap: 'var(--sp-2)', marginBlockStart: 'var(--sp-4)' }}>
+          <div className="m-stack m-gap-2 m-mt-4">
             <p className="m-muted">دروس متحققة: <b className="m-num">{verifiedLessons}</b></p>
             {draftLessons > 0 && <p className="m-muted">دروس مسودة: <b className="m-num">{draftLessons}</b></p>}
             {noLesson > 0 && <p className="m-muted">مواضيع من غير درس: <b className="m-num">{noLesson}</b></p>}
@@ -190,14 +190,14 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
             {totalMinutes > 0 && <p className="m-muted">مدة الدروس: <b className="m-num">{totalMinutes}</b> دقيقة</p>}
             <p className="m-muted">أحسن محاولة: <b className="m-num">{bestScore == null ? 'مفيش' : `${bestScore}%`}</b></p>
           </div>
-          <div className="m-stack" style={{ gap: 'var(--sp-2)', marginBlockStart: 'var(--sp-4)' }}>
+          <div className="m-stack m-gap-2 m-mt-4">
             {qCount > 0 && open && <ButtonLink variant="primary" block href={`/tracks/${slug}/${p.order}/test`} icon={<Icon name="flag" size={17} />}>
               {bestScore == null ? 'ابدأ اختبار المحطة' : 'أعد الاختبار'}
             </ButtonLink>}
             {!open && <span className="m-btn m-btn--disabled">الاختبار بيفتح بعد المحطة السابقة</span>}
             {!enrolled && <ButtonLink variant="secondary" block href={`/tracks/${slug}`}>سجّل في المجال</ButtonLink>}
           </div>
-          <p className="m-fine" style={{ marginBlockStart: 'var(--sp-3)' }}>
+          <p className="m-fine m-mt-3">
             الاختبار <span className="m-num">{TEST_SIZE}</span> سؤال بيتسحبوا من بنك المحطة، لازم <span className="m-num">{PASS_PERCENT}%</span> عشان تعدي، و مفيش وقت محدد.
           </p>
         </Card>
