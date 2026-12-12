@@ -39,5 +39,18 @@
  "game-dev/6/0/9": "unity-rigidbody-2d",
  "game-dev/6/0/10": "unity-ontrigger",
  "game-dev/6/0/11": "unity-ugui",
- "game-dev/6/0/12": "unity-tilemaps-landing"
+ "game-dev/6/0/12": "unity-tilemaps-landing",
+ "game-dev/7/0/0": "unity-materials-shaders",
+ "game-dev/7/0/1": "unity-cameras-3d",
+ "game-dev/7/0/2": "unity-lighting-intro",
+ "game-dev/7/0/3": "unity-rigidbody-3d",
+ "game-dev/7/0/4": "unity-character-controller",
+ "game-dev/7/0/5": "unity-terrain",
+ "game-dev/7/0/6": "unity-skybox",
+ "game-dev/7/0/7": "unity-audio-overview",
+ "game-dev/7/0/8": "unity-camera-control",
+ "game-dev/7/0/9": "unity-animator-controller",
+ "game-dev/7/0/10": "unity-occlusion-culling",
+ "game-dev/7/0/11": "unity-world-building",
+ "game-dev/7/0/12": "unity-draw-calls"
 }

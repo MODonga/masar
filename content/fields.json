@@ -5361,55 +5361,55 @@
       "items": [
        {
         "name": "Meshes, Materials & Shaders",
-        "source": "unity-lighting"
+        "source": "unity-materials-shaders"
        },
        {
         "name": "Cameras: Perspective vs Orthographic",
-        "source": "unity-manual"
+        "source": "unity-cameras-3d"
        },
        {
         "name": "Lighting & Shadows",
-        "source": "unity-lighting"
+        "source": "unity-lighting-intro"
        },
        {
         "name": "3D Physics Bodies",
-        "source": "unity-physics"
+        "source": "unity-rigidbody-3d"
        },
        {
         "name": "Character Controller vs Rigidbody",
-        "source": "unity-physics"
+        "source": "unity-character-controller"
        },
        {
         "name": "Terrain & Environment Building",
-        "source": "unity-manual"
+        "source": "unity-terrain"
        },
        {
         "name": "Skyboxes & Fog",
-        "source": "unity-lighting"
+        "source": "unity-skybox"
        },
        {
         "name": "3D Audio & Spatial Sound",
-        "source": "unity-manual"
+        "source": "unity-audio-overview"
        },
        {
         "name": "First-Person vs Third-Person Camera",
-        "source": "unity-manual"
+        "source": "unity-camera-control"
        },
        {
         "name": "3D Animation with Animator",
-        "source": "unity-animation"
+        "source": "unity-animator-controller"
        },
        {
         "name": "Occlusion & Culling",
-        "source": "unity-performance"
+        "source": "unity-occlusion-culling"
        },
        {
         "name": "Level Blockout Workflow",
-        "source": "unity-manual"
+        "source": "unity-world-building"
        },
        {
         "name": "3D Performance Considerations",
-        "source": "unity-performance"
+        "source": "unity-draw-calls"
        }
       ]
      }

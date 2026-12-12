@@ -9401,28 +9401,6 @@
   "humanUrl": ""
  },
  {
-  "slug": "unity-lighting",
-  "name": "Unity Manual: Types of Light component",
-  "url": "https://docs.unity3d.com/Manual/Lighting.html",
-  "version": "6000.6",
-  "kind": "official-docs",
-  "pageTitle": "Unity - Manual: Types of Light component",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
-  "slug": "unity-manual",
-  "name": "Unity 6.6 User Manual",
-  "url": "https://docs.unity3d.com/Manual/index.html",
-  "version": "6000.6",
-  "kind": "official-docs",
-  "pageTitle": "Unity 6.6 User Manual • 6000.6 • Unity Editor",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
   "slug": "unity-multiplayer",
   "name": "Unity Manual: Multiplayer",
   "url": "https://docs.unity3d.com/Manual/Multiplayer.html",
@@ -10126,6 +10104,149 @@
   "version": "Unity 6.0 (6000.0)",
   "kind": "official-docs",
   "pageTitle": "Tilemaps",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-materials-shaders",
+  "name": "Unity Manual: Materials and shaders",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/materials-and-shaders.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Materials and shaders",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-cameras-3d",
+  "name": "Unity Manual: Cameras",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Cameras.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Cameras",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-lighting-intro",
+  "name": "Unity Manual: Introduction to lighting",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/LightingInUnity.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Introduction to lighting",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-rigidbody-3d",
+  "name": "Unity Manual: Rigidbody physics",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/rigidbody-physics-section.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Rigidbody physics",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-character-controller",
+  "name": "Unity Manual: Character Controller component reference",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Character Controller component reference",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-terrain",
+  "name": "Unity Manual: Terrain Using Terrains",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-UsingTerrains.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Terrain Using Terrains",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-skybox",
+  "name": "Unity Manual: Create a skybox",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/skyboxes-using.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Create a skybox",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-audio-overview",
+  "name": "Unity Manual: Audio overview",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioOverview.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Audio overview",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-camera-control",
+  "name": "Unity Manual: Control a camera in first person",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/control-camera.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Control a camera in first person",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-animator-controller",
+  "name": "Unity Manual: Animator Controller",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/animation-animator-controller.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Animator Controller",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-occlusion-culling",
+  "name": "Unity Manual: Occlusion culling",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Occlusion culling",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-world-building",
+  "name": "Unity Manual: World building",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingEnvironments.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "World building",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-draw-calls",
+  "name": "Unity Manual: Optimize rendering lots of objects",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/reduce-draw-calls-landing.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Optimize rendering lots of objects",
   "httpStatus": 200,
   "checkedAt": "2026-12-12",
   "humanUrl": ""

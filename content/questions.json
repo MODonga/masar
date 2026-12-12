@@ -41400,6 +41400,591 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/7/0/0#q1",
+  "lessonKey": "game-dev/7/0/0",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ material و الـ shader بيتحكموا في إيه؟",
+  "options": [
+   "شكل الـ GameObjects",
+   "سرعة الفيزياء",
+   "عدد الـ scenes",
+   "حجم الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/0#q2",
+  "lessonKey": "game-dev/7/0/0",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ material بيعمل إيه في الـ scene؟",
+  "options": [
+   "بيوصف الشكل",
+   "بيحدد الحركة",
+   "بيظبط الـ layer",
+   "بيعمل prefab"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/0#q3",
+  "lessonKey": "game-dev/7/0/0",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ shader إيه؟",
+  "options": [
+   "برنامج بيحدد إزاي الشكل يترسم",
+   "نوع texture",
+   "ملف scene",
+   "إعداد فيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/1#q1",
+  "lessonKey": "game-dev/7/0/1",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الفرق بين perspective و orthographic في إيه؟",
+  "options": [
+   "طريقة عرض العمق",
+   "عدد الألوان",
+   "سرعة الرندر",
+   "حجم الـ mesh"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/1#q2",
+  "lessonKey": "game-dev/7/0/1",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "ينفع تستخدم أكتر من كاميرا في الـ scene؟",
+  "options": [
+   "أيوة، فيه موارد لده",
+   "لأ",
+   "أيوة بس في 2D",
+   "أيوة بس في الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/1#q3",
+  "lessonKey": "game-dev/7/0/1",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الكاميرا بتعمل إيه؟",
+  "options": [
+   "بتعرض و ترندر الـ scene",
+   "بتحفظ الـ scene",
+   "بتعمل prefabs",
+   "بتظبط الـ layers"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/10#q1",
+  "lessonKey": "game-dev/7/0/10",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ occlusion culling بيمنع إيه؟",
+  "options": [
+   "حسابات رندر لأجسام مخفية بالكامل",
+   "حركة الأجسام",
+   "الأصوات",
+   "الـ animation"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/10#q2",
+  "lessonKey": "game-dev/7/0/10",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ culling بيحصل إمتى؟",
+  "options": [
+   "كل فريم على الكاميرات",
+   "مرة عند الحفظ",
+   "وقت الـ build",
+   "وقت التشغيل الأول"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/10#q3",
+  "lessonKey": "game-dev/7/0/10",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ frustum culling بيعمل إيه؟",
+  "options": [
+   "بيستبعد Renderers بره مجال الرؤية",
+   "بيستبعد الأصوات",
+   "بيستبعد الـ layers",
+   "بيستبعد الـ prefabs"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/11#q1",
+  "lessonKey": "game-dev/7/0/11",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "أدوات بناء العالم بتعمل إيه؟",
+  "options": [
+   "تضاريس و نباتات",
+   "أصوات",
+   "واجهات",
+   "اختبارات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/11#q2",
+  "lessonKey": "game-dev/7/0/11",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "قسم بناء العالم فيه إيه؟",
+  "options": [
+   "السما و الـ Terrain",
+   "الـ UI",
+   "الـ networking",
+   "الـ IAP"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/11#q3",
+  "lessonKey": "game-dev/7/0/11",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ blockout بيبدأ بإيه؟",
+  "options": [
+   "أشكال بسيطة",
+   "أصول نهائية",
+   "شيدرز",
+   "سكربتات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/12#q1",
+  "lessonKey": "game-dev/7/0/12",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "تحسين الـ draw calls بيعمل إيه؟",
+  "options": [
+   "بيقلل عدد مرات إرسال معلومات للـ GPU",
+   "بيزود عدد الـ meshes",
+   "بيبطّئ الـ CPU",
+   "بيغيّر الألوان"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/12#q2",
+  "lessonKey": "game-dev/7/0/12",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ draw calls بتخص مين؟",
+  "options": [
+   "الـ CPU اللي بيبعت للـ GPU",
+   "الـ GPU بس",
+   "الشاشة",
+   "الصوت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/12#q3",
+  "lessonKey": "game-dev/7/0/12",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "ليه تقلل أوامر الرسم؟",
+  "options": [
+   "عشان الرندر يبقى أسرع",
+   "عشان الشكل يبقى أحسن",
+   "عشان الصوت يشتغل",
+   "عشان الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/2#q1",
+  "lessonKey": "game-dev/7/0/2",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الإضاءة في Unity بتشتغل إزاي؟",
+  "options": [
+   "بتقريب سلوك الضوء في الواقع",
+   "بحساب بسيط بدون ظل",
+   "بصور جاهزة",
+   "بـ shader ثابت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/2#q2",
+  "lessonKey": "game-dev/7/0/2",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدد واقعية الإضاءة؟",
+  "options": [
+   "نوع الموديل: مفصل أو مبسط",
+   "عدد الـ scenes",
+   "حجم الـ mesh",
+   "عدد الـ layers"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/2#q3",
+  "lessonKey": "game-dev/7/0/2",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "خطوات إعداد الإضاءة بتبدأ بإيه؟",
+  "options": [
+   "اختيار render pipeline",
+   "إضافة prefab",
+   "عمل build",
+   "حفظ الـ scene"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/3#q1",
+  "lessonKey": "game-dev/7/0/3",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ rigid body بيديك سلوك زي إيه؟",
+  "options": [
+   "الحركة و الجاذبية و التصادم",
+   "الألوان",
+   "الـ UI",
+   "الـ animation"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/3#q2",
+  "lessonKey": "game-dev/7/0/3",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "بتظبط الـ rigid body بإيه؟",
+  "options": [
+   "كلاس Rigidbody أو الـ component",
+   "الـ Canvas",
+   "الـ Sprite Renderer",
+   "الـ Tilemap"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/3#q3",
+  "lessonKey": "game-dev/7/0/3",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "ليه لازم تضبط الـ colliders؟",
+  "options": [
+   "عشان النظام يكتشف التصادم بدقة",
+   "عشان الشكل يبان",
+   "عشان الصوت يشتغل",
+   "عشان الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/4#q1",
+  "lessonKey": "game-dev/7/0/4",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Character Controller بيستخدم Rigidbody؟",
+  "options": [
+   "لأ، مش بيستخدم فيزياء الـ Rigidbody",
+   "أيوة دايمًا",
+   "أيوة في 2D",
+   "أيوة في الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/4#q2",
+  "lessonKey": "game-dev/7/0/4",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Slope Limit بيحدد إيه؟",
+  "options": [
+   "أقصى زاوية منحدر تطلعها الشخصية",
+   "سرعة الشخصية",
+   "وزن الشخصية",
+   "ارتفاع القفزة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/4#q3",
+  "lessonKey": "game-dev/7/0/4",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Step Offset بيحدد إيه؟",
+  "options": [
+   "ارتفاع السلمة اللي تتطلع",
+   "سرعة المشي",
+   "حجم الـ collider",
+   "زاوية الكاميرا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/5#q1",
+  "lessonKey": "game-dev/7/0/5",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "إزاي تضيف Terrain؟",
+  "options": [
+   "GameObject > 3D Object > Terrain",
+   "Assets > Create",
+   "Window > Terrain",
+   "Edit > Terrain"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/5#q2",
+  "lessonKey": "game-dev/7/0/5",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Terrain بيبدأ إزاي؟",
+  "options": [
+   "مسطح كبير مستوي",
+   "جبل جاهز",
+   "نهر",
+   "غابة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/5#q3",
+  "lessonKey": "game-dev/7/0/5",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "أدوات تشكيل التضاريس فين؟",
+  "options": [
+   "في Inspector بتاع الـ Terrain",
+   "في الكاميرا",
+   "في الـ Canvas",
+   "في الـ build settings"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/6#q1",
+  "lessonKey": "game-dev/7/0/6",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "أول خطوة لإنشاء skybox؟",
+  "options": [
+   "Assets > Create > Material",
+   "GameObject > Sky",
+   "Window > Skybox",
+   "Edit > Sky"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/6#q2",
+  "lessonKey": "game-dev/7/0/6",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "بتختار نوع الـ skybox منين؟",
+  "options": [
+   "قائمة الـ Shader في الـ Inspector",
+   "قائمة الـ File",
+   "إعدادات الـ build",
+   "الـ Canvas"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/6#q3",
+  "lessonKey": "game-dev/7/0/6",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "كل skybox shader ليه إيه؟",
+  "options": [
+   "متطلبات textures مختلفة",
+   "نفس الـ texture دايمًا",
+   "مفيش textures",
+   "كاميرا خاصة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/7#q1",
+  "lessonKey": "game-dev/7/0/7",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "نظام الصوت في Unity بيعمل إيه؟",
+  "options": [
+   "بيستورد صيغ الصوت و يشغّلها في 3D",
+   "بيرندر الـ meshes",
+   "بيظبط الإضاءة",
+   "بيحفظ الـ scene"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/7#q2",
+  "lessonKey": "game-dev/7/0/7",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الأصوات بتتطبق عليها مؤثرات زي إيه؟",
+  "options": [
+   "الإيكو و الفلترة",
+   "الظل",
+   "الانعكاس",
+   "الضباب"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/7#q3",
+  "lessonKey": "game-dev/7/0/7",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "إدراك الصوت بيعتمد على إيه؟",
+  "options": [
+   "عوامل كتير",
+   "المسافة بس",
+   "السرعة بس",
+   "حجم الـ mesh"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/8#q1",
+  "lessonKey": "game-dev/7/0/8",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Cameras overlay بتخليك تعمل إيه؟",
+  "options": [
+   "تاخد تحكم منظور أول على كاميرا",
+   "تغير الـ render pipeline",
+   "تعمل build",
+   "تحفظ الـ scene"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/8#q2",
+  "lessonKey": "game-dev/7/0/8",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "و انت متحكم في الكاميرا، أدوات المحرر شغالة؟",
+  "options": [
+   "أيوة زي Scene Camera",
+   "لأ خالص",
+   "أيوة بس في 2D",
+   "أيوة بس في الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/8#q3",
+  "lessonKey": "game-dev/7/0/8",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "تحكم المنظور الأول معناه إيه؟",
+  "options": [
+   "تشوف من عدسة الكاميرا",
+   "تشوف من فوق",
+   "تشوف من تحت",
+   "تشوف من الجنب"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/9#q1",
+  "lessonKey": "game-dev/7/0/9",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Animator Controller بيرتب إيه؟",
+  "options": [
+   "Animation Clips و الـ Transitions",
+   "الـ scenes",
+   "الـ layers",
+   "الـ build settings"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/9#q2",
+  "lessonKey": "game-dev/7/0/9",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "الـ Animator Controller بيبني إيه؟",
+  "options": [
+   "state machines",
+   "prefabs",
+   "scenes",
+   "shaders"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/7/0/9#q3",
+  "lessonKey": "game-dev/7/0/9",
+  "phaseKey": "game-dev/7",
+  "kind": "concept",
+  "prompt": "بتعمل Animator Controller منين؟",
+  "options": [
+   "من نافذة المشروع أو قائمة Assets",
+   "من الكاميرا",
+   "من الـ Canvas",
+   "من الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "mobile/1/0/0#q1",
   "lessonKey": "mobile/1/0/0",
   "phaseKey": "mobile/1",

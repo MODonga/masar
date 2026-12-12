@@ -263,6 +263,149 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-12",
    "humanUrl": ""
+  },
+  {
+   "slug": "unity-materials-shaders",
+   "name": "Unity Manual: Materials and shaders",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/materials-and-shaders.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Materials and shaders",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-cameras-3d",
+   "name": "Unity Manual: Cameras",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Cameras.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Cameras",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-lighting-intro",
+   "name": "Unity Manual: Introduction to lighting",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/LightingInUnity.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Introduction to lighting",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-rigidbody-3d",
+   "name": "Unity Manual: Rigidbody physics",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/rigidbody-physics-section.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Rigidbody physics",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-character-controller",
+   "name": "Unity Manual: Character Controller component reference",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Character Controller component reference",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-terrain",
+   "name": "Unity Manual: Terrain Using Terrains",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/terrain-UsingTerrains.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Terrain Using Terrains",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-skybox",
+   "name": "Unity Manual: Create a skybox",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/skyboxes-using.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Create a skybox",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-audio-overview",
+   "name": "Unity Manual: Audio overview",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioOverview.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Audio overview",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-camera-control",
+   "name": "Unity Manual: Control a camera in first person",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/control-camera.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Control a camera in first person",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-animator-controller",
+   "name": "Unity Manual: Animator Controller",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/animation-animator-controller.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Animator Controller",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-occlusion-culling",
+   "name": "Unity Manual: Occlusion culling",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Occlusion culling",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-world-building",
+   "name": "Unity Manual: World building",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingEnvironments.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "World building",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-draw-calls",
+   "name": "Unity Manual: Optimize rendering lots of objects",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/reduce-draw-calls-landing.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Optimize rendering lots of objects",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -1254,6 +1397,513 @@
    "passCheck": [
     "استخدام الـ Tilemap للمستويات مذكور",
     "الرسم على الـ scene مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/0",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Meshes, Materials & Shaders",
+   "sourceSlug": "unity-materials-shaders",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "التلاتة مع بعض",
+     "body": "بتستخدم الـ materials و الـ shaders عشان تتحكم في شكل الـ GameObjects في تطبيقك.",
+     "quotes": [
+      "Use materials and shaders to control the appearance of GameObjects in your application."
+     ]
+    },
+    {
+     "heading": "الصفحة بتغطي إيه",
+     "body": "الصفحة بتدي نظرة عامة على استخدام الـ textures و الـ shaders و الـ materials و الـ graphics APIs في Unity.",
+     "quotes": [
+      "The following topics give an overview on how to use textures, shaders, materials, and graphics APIs in Unity."
+     ]
+    },
+    {
+     "heading": "الـ material بيوصف الشكل",
+     "body": "الـ material هو اللي بيوصف شكل الـ scene، و الـ shader هو البرنامج اللي بيحدد إزاي الشكل ده يترسم.",
+     "quotes": [
+      "Resources for using materials to define the appearance of a scene."
+     ]
+    }
+   ],
+   "exercise": "اعمل material جديد على مكعب، غيّر لونه، و اكتب إيه اللي اتغيّر في الـ shader المستخدم.",
+   "passCheck": [
+    "دور الـ materials و الـ shaders مذكور",
+    "الـ textures كجزء من الشكل مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/1",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Cameras: Perspective vs Orthographic",
+   "sourceSlug": "unity-cameras-3d",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "نوعين كاميرا",
+     "body": "لازم تعرف الفرق بين الكاميرا الـ perspective و الـ orthographic.",
+     "quotes": [
+      "Learn about how cameras work, and the difference between perspective and orthographic cameras."
+     ]
+    },
+    {
+     "heading": "الكاميرا بترندر",
+     "body": "الصفحة بتجمع الموارد لاستخدام الكاميرا لعرض و رندر الـ scene.",
+     "quotes": [
+      "Resources and approaches for using cameras to view and render a scene in Unity."
+     ]
+    },
+    {
+     "heading": "أكتر من كاميرا",
+     "body": "فيه موارد لاستخدام أكتر من كاميرا في نفس الـ scene.",
+     "quotes": [
+      "Using multiple cameras Resources and approaches for using more than one camera in a scene."
+     ]
+    }
+   ],
+   "exercise": "بدّل الكاميرا بين perspective و orthographic على نفس المشهد، و اكتب الفرق اللي شوفته في العمق.",
+   "passCheck": [
+    "الفرق بين النوعين مذكور",
+    "الرندر بالكاميرا مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/2",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Lighting & Shadows",
+   "sourceSlug": "unity-lighting-intro",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الإضاءة بتقلّد الواقع",
+     "body": "الإضاءة في Unity بتشتغل بتقريب سلوك الضوء في الواقع.",
+     "quotes": [
+      "Lighting in Unity works by approximating how light behaves in the real world."
+     ]
+    },
+    {
+     "heading": "دقة أو ستايل",
+     "body": "Unity بتستخدم موديلات مفصلة لنتيجة واقعية، أو موديلات مبسطة لنتيجة أكتر ستايل.",
+     "quotes": [
+      "Unity uses detailed models of how light works for a more realistic result, or simplified models for a more stylized result."
+     ]
+    },
+    {
+     "heading": "خطوات الإعداد",
+     "body": "عشان تظبط الإضاءة: تختار render pipeline، تظبط الإضاءة العامة، و تضيف lights و أسطح مضيئة و probes و volumes.",
+     "quotes": [
+      "To set up lighting, choose a render pipeline, configure global lighting, and add elements like lights, emissive surfaces, probes, and volumes."
+     ]
+    }
+   ],
+   "exercise": "حط ضوء directional و ضوء point، و اكتب إيه اللي بيتغيّر في الظل لما تقلل شدة الضوء.",
+   "passCheck": [
+    "تقليد الضوء الواقعي مذكور",
+    "خطوات الإعداد مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/3",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "3D Physics Bodies",
+   "sourceSlug": "unity-rigidbody-3d",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ rigid body بيعمل إيه",
+     "body": "في محاكاة الفيزياء، الأجسام الصلبة بتديك سلوك مبني على الفيزياء زي الحركة و الجاذبية و التصادم.",
+     "quotes": [
+      "In physics simulation, rigid bodies enable physics-based behaviour such as movement, gravity, and collision."
+     ]
+    },
+    {
+     "heading": "إزاي تظبطه",
+     "body": "في Unity بتظبط الأجسام دي بـ كلاس Rigidbody أو الـ component المقابل له.",
+     "quotes": [
+      "In Unity, you can configure rigid bodies with the Rigidbody class, or the corresponding Rigidbody component."
+     ]
+    },
+    {
+     "heading": "الـ colliders",
+     "body": "لازم تظبط الـ colliders على الـ Rigidbody عشان النظام يقدر يكتشف التصادم بدقة.",
+     "quotes": [
+      "Configure Rigidbody colliders How to configure Colliders on a Rigidbody so that the physics system can accurately detect collisions."
+     ]
+    }
+   ],
+   "exercise": "حط Rigidbody على جسم، خليه يقع على أرض، و اكتب إيه اللي بيحصل لو شلت الـ collider.",
+   "passCheck": [
+    "سلوك الـ rigid body مذكور",
+    "ضبط الـ colliders مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/4",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Character Controller vs Rigidbody",
+   "sourceSlug": "unity-character-controller",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ Character Controller لمين",
+     "body": "الـ Character Controller أساسًا للتحكم في منظور الشخص الأول أو التالت، من غير ما يستخدم فيزياء الـ Rigidbody.",
+     "quotes": [
+      "The Character Controller is mainly used for third-person or first-person player control that does not make use of Rigidbody physics."
+     ]
+    },
+    {
+     "heading": "Slope Limit",
+     "body": "الـ Slope Limit بيحدد إن الشخصية تطلع بس المنحدرات اللي أقل من الزاوية دي بالدرجات.",
+     "quotes": [
+      "Slope Limit Limits the collider to only climb slopes that are less steep (in degrees) than the indicated value."
+     ]
+    },
+    {
+     "heading": "Step Offset",
+     "body": "الـ Step Offset بيحدد ارتفاع السلمة اللي الشخصية تقدر تطلعها.",
+     "quotes": [
+      "Step Offset The character will step up a stair only if it is closer to the ground than the indicated value."
+     ]
+    }
+   ],
+   "exercise": "اعمل لاعب بـ Character Controller و لاعب بـ Rigidbody، و اكتب الفرق في السلوك على منحدر.",
+   "passCheck": [
+    "إنه مش بيستخدم Rigidbody مذكور",
+    "Slope Limit مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/5",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Terrain & Environment Building",
+   "sourceSlug": "unity-terrain",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "إضافة الـ Terrain",
+     "body": "عشان تضيف Terrain: من القائمة GameObject > 3D Object > Terrain، و ده بيضيف كمان Terrain Asset للمشروع.",
+     "quotes": [
+      "To add a Terrain GameObject to your Scene, select GameObject > 3D Object > Terrain from the menu."
+     ]
+    },
+    {
+     "heading": "بيبدأ مسطح",
+     "body": "لما تعمل كده، الأرض بتبدأ كمسطح كبير مستوي.",
+     "quotes": [
+      "When you do this, the landscape is initially a large, flat plane."
+     ]
+    },
+    {
+     "heading": "أدوات التشكيل",
+     "body": "الـ Inspector بتاع الـ Terrain فيه أدوات لإنشاء تفاصيل التضاريس.",
+     "quotes": [
+      "The Terrain’s Inspector window provides a number of tools to create detailed landscape features."
+     ]
+    }
+   ],
+   "exercise": "اعمل Terrain، ارفع تلة، ارسم texture، و اكتب كل خطوة عملتها.",
+   "passCheck": [
+    "خطوات إضافة الـ Terrain مذكورة",
+    "أدوات التشكيل مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/6",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Skyboxes & Fog",
+   "sourceSlug": "unity-skybox",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "إنشاء مادة السما",
+     "body": "عشان تعمل skybox material: من القائمة Assets > Create > Material.",
+     "quotes": [
+      "To create a new skybox material: From the main menu, select Assets > Create > Material."
+     ]
+    },
+    {
+     "heading": "اختيار الـ shader",
+     "body": "في الـ Inspector بتاع المادة، دوّر على skybox في قائمة الـ Shader و اختار نوع الـ skybox shader.",
+     "quotes": [
+      "In the new material's Inspector window, search for skybox in the Shader dropdown, then select a type of skybox shader."
+     ]
+    },
+    {
+     "heading": "متطلبات الـ textures",
+     "body": "كل skybox shader ليه متطلبات textures مختلفة في النوع و العدد و الصيغة.",
+     "quotes": [
+      "Each skybox shader has unique prerequisite textures that differ in type, number, and format."
+     ]
+    }
+   ],
+   "exercise": "اعمل skybox material، ظبطه، و اكتب إيه اللي بيتغيّر في خلفية المشهد.",
+   "passCheck": [
+    "خطوات إنشاء المادة مذكورة",
+    "متطلبات الـ textures مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/7",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "3D Audio & Spatial Sound",
+   "sourceSlug": "unity-audio-overview",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الصوت جزء من اللعبة",
+     "body": "اللعبة بتبقى ناقصة من غير صوت، سواء موسيقى خلفية أو مؤثرات.",
+     "quotes": [
+      "A game would be incomplete without some kind of audio, be it background music or sound effects."
+     ]
+    },
+    {
+     "heading": "الصوت في الفضاء",
+     "body": "نظام الصوت في Unity بيستورد معظم صيغ الصوت، و بيشغّل الأصوات في فضاء 3D، و بيطبق مؤثرات زي الإيكو و الفلترة.",
+     "quotes": [
+      "Unity's audio system can import most standard audio file formats, play sounds in 3D space, and apply optional effects such as echo and filtering."
+     ]
+    },
+    {
+     "heading": "السمع بيعتمد على إيه",
+     "body": "إدراك الصوت بيعتمد على عوامل كتير، و المستمع بيقدر يحدد مصدر الصوت تقريبًا.",
+     "quotes": [
+      "The way a sound is perceived depends on many factors."
+     ]
+    }
+   ],
+   "exercise": "حط AudioSource على جسم بعيد، شغّل الصوت، و اكتب إيه اللي بيتغيّر في الإحساس بالمسافة.",
+   "passCheck": [
+    "تشغيل الصوت في 3D مذكور",
+    "استيراد الصيغ مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/8",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "First-Person vs Third-Person Camera",
+   "sourceSlug": "unity-camera-control",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الكاميرا في المنظور الأول",
+     "body": "تقدر تشتغل من عدسة الكاميرا نفسها و تتحكم فيها كأنك جوّه المشهد.",
+     "quotes": [
+      "Navigate through the Scene view while you look through a camera."
+     ]
+    },
+    {
+     "heading": "Cameras overlay",
+     "body": "من الـ Cameras overlay تقدر تختار GameObject عليه Camera أو Cinemachine و تاخد تحكم منظور أول.",
+     "quotes": [
+      "You can use the Cameras overlay to select and take first-person control of a GameObject that has a Camera or Cinemachine camera component attached to it."
+     ]
+    },
+    {
+     "heading": "أدوات المحرر شغالة",
+     "body": "و انت بتتحكم في الكاميرا، أدوات المحرر شغالة زي ما بتستخدم Scene Camera.",
+     "quotes": [
+      "While you control a camera, you can use Editor tools as you do when you use the Scene Camera."
+     ]
+    }
+   ],
+   "exercise": "جرّب منظور أول و منظور تالت على نفس الشخصية، و اكتب الفرق في التحكم.",
+   "passCheck": [
+    "تحكم المنظور الأول مذكور",
+    "الـ Cameras overlay مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/9",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "3D Animation with Animator",
+   "sourceSlug": "unity-animator-controller",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ Animator Controller بيعمل إيه",
+     "body": "بتستخدمه ترتّب و تحافظ على مجموعة Animation Clips و الـ Transitions المرتبطة بيها لشخصية أو GameObject متحرك.",
+     "quotes": [
+      "Use an Animator Controller to arrange and maintain a set of Animation Clips and associated Animation Transitions for a character or an animated GameObject."
+     ]
+    },
+    {
+     "heading": "State machines",
+     "body": "الـ Animator Controller بيبني state machines بتدير الـ clips و الانتقالات و تدفق حركة الشخصية.",
+     "quotes": [
+      "Build state machines that drive clips, transitions, and character animation flow."
+     ]
+    },
+    {
+     "heading": "إنشاء الـ controller",
+     "body": "بتعمل Animator Controller asset من نافذة المشروع أو من قائمة Assets.",
+     "quotes": [
+      "Create an Animator Controller Build an Animator Controller asset from the Project window or Assets menu."
+     ]
+    }
+   ],
+   "exercise": "اعمل Animator Controller فيه حالتين idle و walk، و اكتب إزاي تنتقل بينهم.",
+   "passCheck": [
+    "دور الـ controller مذكور",
+    "الـ state machines مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/10",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Occlusion & Culling",
+   "sourceSlug": "unity-occlusion-culling",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ occlusion culling إيه",
+     "body": "عملية بتمنع Unity من عمل حسابات رندر لـ GameObjects مخفية بالكامل ورا GameObjects تانية.",
+     "quotes": [
+      "Occlusion culling is a process which prevents Unity from performing rendering calculations for GameObjects that are completely hidden from view (occluded) by other GameObjects."
+     ]
+    },
+    {
+     "heading": "كل فريم فيه culling",
+     "body": "كل فريم الكاميرات بتعمل عمليات culling تفحص الـ Renderers. اللي مش محتاج رسم بيتستبعد.",
+     "quotes": [
+      "Every frame, Cameras perform culling operations that examine the Renderers in the Scene and exclude (cull) those that do not need to be drawn."
+     ]
+    },
+    {
+     "heading": "الافتراضي frustum",
+     "body": "بشكل افتراضي الكاميرا بتعمل frustum culling، و ده بيستبعد أي Renderer بره مجال رؤية الكاميرا.",
+     "quotes": [
+      "By default, Cameras perform frustum culling, which excludes all Renderers that do not fall within the Camera's view frustum."
+     ]
+    }
+   ],
+   "exercise": "حط جسم كبير قدام مجموعة أجسام، شغّل occlusion culling، و اكتب إيه اللي بيتغيّر في عدد الـ Renderers المرسومة.",
+   "passCheck": [
+    "تعريف الـ occlusion culling مذكور",
+    "الـ frustum culling كافتراضي مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/11",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "Level Blockout Workflow",
+   "sourceSlug": "unity-world-building",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "أدوات بناء العالم",
+     "body": "Unity بتدي مجموعة أدوات تعمل بيها عناصر البيئة زي التضاريس و النباتات.",
+     "quotes": [
+      "Unity provides a selection of tools that let you create environmental features such as landforms and vegetation."
+     ]
+    },
+    {
+     "heading": "السما و الـ Terrain",
+     "body": "القسم ده فيه شرح للسما (skyboxes) و الـ Terrain و أدواته.",
+     "quotes": [
+      "Sky Use skyboxes in your project."
+     ]
+    },
+    {
+     "heading": "الـ blockout ببساطة",
+     "body": "الـ blockout بيبدأ بأشكال بسيطة على الـ Terrain، بعدها تتبدل بأصول نهائية.",
+     "quotes": [
+      "Unity provides a selection of tools that let you create environmental features such as landforms and vegetation."
+     ]
+    }
+   ],
+   "exercise": "اعمل blockout لمستوى صغير بأشكال بسيطة، و اكتب إيه اللي هيتحول لأصول نهائية بعدين.",
+   "passCheck": [
+    "أدوات بناء العالم مذكورة",
+    "الـ Terrain و السما مذكورين"
+   ]
+  },
+  {
+   "key": "game-dev/7/0/12",
+   "trackSlug": "game-dev",
+   "phaseOrder": 7,
+   "topic": "3D Performance Considerations",
+   "sourceSlug": "unity-draw-calls",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ draw calls",
+     "body": "أسرع طريقة لرندر أجسام كتير متشابهة هي تحسين الـ draw calls. ده بيقلل عدد المرات اللي الـ CPU بيبعت فيها معلومات للـ GPU.",
+     "quotes": [
+      "Speed up rendering lots of similar objects by optimizing draw calls, which reduces how often the CPU sends information to the GPU."
+     ]
+    },
+    {
+     "heading": "ليه يهم",
+     "body": "تقليل عدد أوامر الرسم هو اللي بيخلي الـ CPU يبعت معلومات أقل للـ GPU، فالرندر بيبقى أسرع.",
+     "quotes": [
+      "Techniques for speeding up rendering by reducing the number of drawing commands the CPU sends to the GPU."
+     ]
+    },
+    {
+     "heading": "فيه طرق مختلفة",
+     "body": "الصفحة بتقارن الطرق المختلفة لتحسين الـ draw calls عشان تختار المناسب.",
+     "quotes": [
+      "Choose a method for optimizing draw calls Compare the different methods"
+     ]
+    }
+   ],
+   "exercise": "قيس عدد الـ draw calls قبل و بعد دمج أجسام متشابهة، و اكتب الفرق.",
+   "passCheck": [
+    "دور الـ draw calls مذكور",
+    "المقارنة بين الطرق مذكورة"
    ]
   }
  ],
@@ -2379,6 +3029,591 @@
     "بكتابة كود بس",
     "بتحميل scene جاهزة",
     "بتغيير الـ layer"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/0#q1",
+   "lessonKey": "game-dev/7/0/0",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ material و الـ shader بيتحكموا في إيه؟",
+   "options": [
+    "شكل الـ GameObjects",
+    "سرعة الفيزياء",
+    "عدد الـ scenes",
+    "حجم الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/0#q2",
+   "lessonKey": "game-dev/7/0/0",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ material بيعمل إيه في الـ scene؟",
+   "options": [
+    "بيوصف الشكل",
+    "بيحدد الحركة",
+    "بيظبط الـ layer",
+    "بيعمل prefab"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/0#q3",
+   "lessonKey": "game-dev/7/0/0",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ shader إيه؟",
+   "options": [
+    "برنامج بيحدد إزاي الشكل يترسم",
+    "نوع texture",
+    "ملف scene",
+    "إعداد فيزياء"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/1#q1",
+   "lessonKey": "game-dev/7/0/1",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الفرق بين perspective و orthographic في إيه؟",
+   "options": [
+    "طريقة عرض العمق",
+    "عدد الألوان",
+    "سرعة الرندر",
+    "حجم الـ mesh"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/1#q2",
+   "lessonKey": "game-dev/7/0/1",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "ينفع تستخدم أكتر من كاميرا في الـ scene؟",
+   "options": [
+    "أيوة، فيه موارد لده",
+    "لأ",
+    "أيوة بس في 2D",
+    "أيوة بس في الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/1#q3",
+   "lessonKey": "game-dev/7/0/1",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الكاميرا بتعمل إيه؟",
+   "options": [
+    "بتعرض و ترندر الـ scene",
+    "بتحفظ الـ scene",
+    "بتعمل prefabs",
+    "بتظبط الـ layers"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/2#q1",
+   "lessonKey": "game-dev/7/0/2",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الإضاءة في Unity بتشتغل إزاي؟",
+   "options": [
+    "بتقريب سلوك الضوء في الواقع",
+    "بحساب بسيط بدون ظل",
+    "بصور جاهزة",
+    "بـ shader ثابت"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/2#q2",
+   "lessonKey": "game-dev/7/0/2",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "إيه اللي بيحدد واقعية الإضاءة؟",
+   "options": [
+    "نوع الموديل: مفصل أو مبسط",
+    "عدد الـ scenes",
+    "حجم الـ mesh",
+    "عدد الـ layers"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/2#q3",
+   "lessonKey": "game-dev/7/0/2",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "خطوات إعداد الإضاءة بتبدأ بإيه؟",
+   "options": [
+    "اختيار render pipeline",
+    "إضافة prefab",
+    "عمل build",
+    "حفظ الـ scene"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/3#q1",
+   "lessonKey": "game-dev/7/0/3",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ rigid body بيديك سلوك زي إيه؟",
+   "options": [
+    "الحركة و الجاذبية و التصادم",
+    "الألوان",
+    "الـ UI",
+    "الـ animation"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/3#q2",
+   "lessonKey": "game-dev/7/0/3",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "بتظبط الـ rigid body بإيه؟",
+   "options": [
+    "كلاس Rigidbody أو الـ component",
+    "الـ Canvas",
+    "الـ Sprite Renderer",
+    "الـ Tilemap"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/3#q3",
+   "lessonKey": "game-dev/7/0/3",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "ليه لازم تضبط الـ colliders؟",
+   "options": [
+    "عشان النظام يكتشف التصادم بدقة",
+    "عشان الشكل يبان",
+    "عشان الصوت يشتغل",
+    "عشان الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/4#q1",
+   "lessonKey": "game-dev/7/0/4",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Character Controller بيستخدم Rigidbody؟",
+   "options": [
+    "لأ، مش بيستخدم فيزياء الـ Rigidbody",
+    "أيوة دايمًا",
+    "أيوة في 2D",
+    "أيوة في الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/4#q2",
+   "lessonKey": "game-dev/7/0/4",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Slope Limit بيحدد إيه؟",
+   "options": [
+    "أقصى زاوية منحدر تطلعها الشخصية",
+    "سرعة الشخصية",
+    "وزن الشخصية",
+    "ارتفاع القفزة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/4#q3",
+   "lessonKey": "game-dev/7/0/4",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Step Offset بيحدد إيه؟",
+   "options": [
+    "ارتفاع السلمة اللي تتطلع",
+    "سرعة المشي",
+    "حجم الـ collider",
+    "زاوية الكاميرا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/5#q1",
+   "lessonKey": "game-dev/7/0/5",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "إزاي تضيف Terrain؟",
+   "options": [
+    "GameObject > 3D Object > Terrain",
+    "Assets > Create",
+    "Window > Terrain",
+    "Edit > Terrain"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/5#q2",
+   "lessonKey": "game-dev/7/0/5",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Terrain بيبدأ إزاي؟",
+   "options": [
+    "مسطح كبير مستوي",
+    "جبل جاهز",
+    "نهر",
+    "غابة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/5#q3",
+   "lessonKey": "game-dev/7/0/5",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "أدوات تشكيل التضاريس فين؟",
+   "options": [
+    "في Inspector بتاع الـ Terrain",
+    "في الكاميرا",
+    "في الـ Canvas",
+    "في الـ build settings"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/6#q1",
+   "lessonKey": "game-dev/7/0/6",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "أول خطوة لإنشاء skybox؟",
+   "options": [
+    "Assets > Create > Material",
+    "GameObject > Sky",
+    "Window > Skybox",
+    "Edit > Sky"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/6#q2",
+   "lessonKey": "game-dev/7/0/6",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "بتختار نوع الـ skybox منين؟",
+   "options": [
+    "قائمة الـ Shader في الـ Inspector",
+    "قائمة الـ File",
+    "إعدادات الـ build",
+    "الـ Canvas"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/6#q3",
+   "lessonKey": "game-dev/7/0/6",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "كل skybox shader ليه إيه؟",
+   "options": [
+    "متطلبات textures مختلفة",
+    "نفس الـ texture دايمًا",
+    "مفيش textures",
+    "كاميرا خاصة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/7#q1",
+   "lessonKey": "game-dev/7/0/7",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "نظام الصوت في Unity بيعمل إيه؟",
+   "options": [
+    "بيستورد صيغ الصوت و يشغّلها في 3D",
+    "بيرندر الـ meshes",
+    "بيظبط الإضاءة",
+    "بيحفظ الـ scene"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/7#q2",
+   "lessonKey": "game-dev/7/0/7",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الأصوات بتتطبق عليها مؤثرات زي إيه؟",
+   "options": [
+    "الإيكو و الفلترة",
+    "الظل",
+    "الانعكاس",
+    "الضباب"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/7#q3",
+   "lessonKey": "game-dev/7/0/7",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "إدراك الصوت بيعتمد على إيه؟",
+   "options": [
+    "عوامل كتير",
+    "المسافة بس",
+    "السرعة بس",
+    "حجم الـ mesh"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/8#q1",
+   "lessonKey": "game-dev/7/0/8",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Cameras overlay بتخليك تعمل إيه؟",
+   "options": [
+    "تاخد تحكم منظور أول على كاميرا",
+    "تغير الـ render pipeline",
+    "تعمل build",
+    "تحفظ الـ scene"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/8#q2",
+   "lessonKey": "game-dev/7/0/8",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "و انت متحكم في الكاميرا، أدوات المحرر شغالة؟",
+   "options": [
+    "أيوة زي Scene Camera",
+    "لأ خالص",
+    "أيوة بس في 2D",
+    "أيوة بس في الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/8#q3",
+   "lessonKey": "game-dev/7/0/8",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "تحكم المنظور الأول معناه إيه؟",
+   "options": [
+    "تشوف من عدسة الكاميرا",
+    "تشوف من فوق",
+    "تشوف من تحت",
+    "تشوف من الجنب"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/9#q1",
+   "lessonKey": "game-dev/7/0/9",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Animator Controller بيرتب إيه؟",
+   "options": [
+    "Animation Clips و الـ Transitions",
+    "الـ scenes",
+    "الـ layers",
+    "الـ build settings"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/9#q2",
+   "lessonKey": "game-dev/7/0/9",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ Animator Controller بيبني إيه؟",
+   "options": [
+    "state machines",
+    "prefabs",
+    "scenes",
+    "shaders"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/9#q3",
+   "lessonKey": "game-dev/7/0/9",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "بتعمل Animator Controller منين؟",
+   "options": [
+    "من نافذة المشروع أو قائمة Assets",
+    "من الكاميرا",
+    "من الـ Canvas",
+    "من الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/10#q1",
+   "lessonKey": "game-dev/7/0/10",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ occlusion culling بيمنع إيه؟",
+   "options": [
+    "حسابات رندر لأجسام مخفية بالكامل",
+    "حركة الأجسام",
+    "الأصوات",
+    "الـ animation"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/10#q2",
+   "lessonKey": "game-dev/7/0/10",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ culling بيحصل إمتى؟",
+   "options": [
+    "كل فريم على الكاميرات",
+    "مرة عند الحفظ",
+    "وقت الـ build",
+    "وقت التشغيل الأول"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/10#q3",
+   "lessonKey": "game-dev/7/0/10",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ frustum culling بيعمل إيه؟",
+   "options": [
+    "بيستبعد Renderers بره مجال الرؤية",
+    "بيستبعد الأصوات",
+    "بيستبعد الـ layers",
+    "بيستبعد الـ prefabs"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/11#q1",
+   "lessonKey": "game-dev/7/0/11",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "أدوات بناء العالم بتعمل إيه؟",
+   "options": [
+    "تضاريس و نباتات",
+    "أصوات",
+    "واجهات",
+    "اختبارات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/11#q2",
+   "lessonKey": "game-dev/7/0/11",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "قسم بناء العالم فيه إيه؟",
+   "options": [
+    "السما و الـ Terrain",
+    "الـ UI",
+    "الـ networking",
+    "الـ IAP"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/11#q3",
+   "lessonKey": "game-dev/7/0/11",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ blockout بيبدأ بإيه؟",
+   "options": [
+    "أشكال بسيطة",
+    "أصول نهائية",
+    "شيدرز",
+    "سكربتات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/12#q1",
+   "lessonKey": "game-dev/7/0/12",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "تحسين الـ draw calls بيعمل إيه؟",
+   "options": [
+    "بيقلل عدد مرات إرسال معلومات للـ GPU",
+    "بيزود عدد الـ meshes",
+    "بيبطّئ الـ CPU",
+    "بيغيّر الألوان"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/12#q2",
+   "lessonKey": "game-dev/7/0/12",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "الـ draw calls بتخص مين؟",
+   "options": [
+    "الـ CPU اللي بيبعت للـ GPU",
+    "الـ GPU بس",
+    "الشاشة",
+    "الصوت"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/7/0/12#q3",
+   "lessonKey": "game-dev/7/0/12",
+   "phaseKey": "game-dev/7",
+   "kind": "concept",
+   "prompt": "ليه تقلل أوامر الرسم؟",
+   "options": [
+    "عشان الرندر يبقى أسرع",
+    "عشان الشكل يبقى أحسن",
+    "عشان الصوت يشتغل",
+    "عشان الـ build"
    ],
    "correctIndex": 0,
    "why": "الصفحة المصدر بتقول كده."
