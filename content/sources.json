@@ -3014,7 +3014,7 @@
  {
   "slug": "m3-buttons",
   "name": "Buttons – Material Design 3",
-  "url": "https://m3.material.io/components/buttons/overview",
+  "url": "https://developer.android.com/develop/ui/compose/components/button",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Buttons – Material Design 3",
@@ -3025,7 +3025,7 @@
  {
   "slug": "m3-components",
   "name": "Components – Material Design 3",
-  "url": "https://m3.material.io/components",
+  "url": "https://developer.android.com/develop/ui/compose/components",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Components – Material Design 3",
@@ -3058,7 +3058,7 @@
  {
   "slug": "m3-foundations",
   "name": "Foundations - Material Design 3 - Learn the basics of Material",
-  "url": "https://m3.material.io/foundations",
+  "url": "https://developer.android.com/develop/ui/compose/designsystems/material3",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Foundations - Material Design 3 - Learn the basics of Material",
@@ -3069,7 +3069,7 @@
  {
   "slug": "m3-icons",
   "name": "Icons – Material Design 3",
-  "url": "https://m3.material.io/styles/icons/overview",
+  "url": "https://developer.android.com/develop/ui/compose/graphics/images/material",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Icons – Material Design 3",
@@ -3102,7 +3102,7 @@
  {
   "slug": "m3-textfields",
   "name": "Text fields – Material Design 3",
-  "url": "https://m3.material.io/components/text-fields/overview",
+  "url": "https://developer.android.com/develop/ui/compose/text/user-input",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Text fields – Material Design 3",
@@ -3113,7 +3113,7 @@
  {
   "slug": "m3-typography",
   "name": "Typography – Material Design 3",
-  "url": "https://m3.material.io/styles/typography/overview",
+  "url": "https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Typography – Material Design 3",

@@ -59,6 +59,66 @@
    "pageTitle": "How to configure Continuous Integration (CI) build caching",
    "httpStatus": 200,
    "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-foundations",
+   "name": "Material Design 3 in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/designsystems/material3",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Material Design 3 in Compose | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-typography",
+   "name": "Typography reference (Compose Material 3)",
+   "url": "https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Typography | API reference | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-components",
+   "name": "Material Components in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/components",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Material Components | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-buttons",
+   "name": "Button in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/components/button",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Button | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-textfields",
+   "name": "Configure text fields in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/text/user-input",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Configure text fields | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-icons",
+   "name": "Icons in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/graphics/images/material",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Icons | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
   }
  ],
  "lessons": [
@@ -295,6 +355,254 @@
    "passCheck": [
     "المسار .next/cache مكتوب صح",
     "اسم رسالة الخطأ مكتوب صح"
+   ]
+  },
+  {
+   "key": "ui-design/1/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 1,
+   "topic": "Material Design Foundations",
+   "sourceSlug": "m3-foundations",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "M3 Expressive و Material You",
+     "body": "M3 Expressive بيكمل ستايل Android 16 و الـ system UI، و النظام بيدعم تخصيص Material You زي الـ dynamic color.",
+     "quotes": [
+      "M3 Expressive complements the Android 16 visual style and system UI.",
+      "It also supports Material You personalization features like dynamic color."
+     ]
+    },
+    {
+     "heading": "التوسع مبني على إيه",
+     "body": "التوسع ده بيغطي الـ theming و الـ components و الـ motion و الـ typography، و كل تحديث فيه مبني على بحث عشان يساعدك تعمل منتج الناس تحبه.",
+     "quotes": [
+      "M3 Expressive is an expansion of Material Design 3, including research-backed updates to theming, components, motion, typography, and more — all designed to help you make engaging and desirable products that users love."
+     ]
+    },
+    {
+     "heading": "الأسماء و أثر التخصيص",
+     "body": "التلات أسماء بتشير لنفس النظام، و أي تخصيص في قيم الـ theme بينعكس تلقائي على الـ components اللي بتبني بيها.",
+     "quotes": [
+      "Note: The terms “Material Design 3”, “Material 3”, and “M3” are interchangeable.",
+      "When you customize these values, your changes are automatically reflected in the M3 components you use to build your app."
+     ]
+    }
+   ],
+   "exercise": "افتح الصفحة و اكتب التلات أسماء اللي بتشير لنفس النظام، و بعدين الـ subsystems اللي الـ MaterialTheme بيجمعها.",
+   "passCheck": [
+    "التلات أسماء مكتوبين زي الصفحة",
+    "الـ subsystems مذكورة: color و typography و shapes"
+   ]
+  },
+  {
+   "key": "ui-design/2/0/6",
+   "trackSlug": "ui-design",
+   "phaseOrder": 2,
+   "topic": "Typography in Material Design",
+   "sourceSlug": "m3-typography",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "الـ type scale الافتراضي",
+     "body": "الـ type scale الافتراضي فيه أنماط متباينة و مرنة عشان يغطي استخدامات كتير.",
+     "quotes": [
+      "Material's default type scale includes contrasting and flexible styles to support a wide range of use cases."
+     ]
+    },
+    {
+     "heading": "كام ستايل",
+     "body": "الـ type scale مكوّنة من ١٣ ستايل بيدعمها نظام الخطوط.",
+     "quotes": [
+      "The type scale is a combination of thirteen styles that are supported by the type system."
+     ]
+    },
+    {
+     "heading": "اختيار الـ typeface",
+     "body": "للنصوص الطويلة الأفضل serif أو sans serif، و نفس العيلتين بيشتغلوا كويس في الـ subtitles.",
+     "quotes": [
+      "For longer sections of text, a serif or sans serif typeface is recommended.",
+      "Serif or sans serif typefaces work well for subtitles."
+     ]
+    }
+   ],
+   "exercise": "اكتب عدد الستايلات في الـ type scale و نوعين typeface موصى بيهم للنصوص الطويلة.",
+   "passCheck": [
+    "العدد 13 مكتوب صح",
+    "النوعين serif و sans serif"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/0",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Components Overview in Material",
+   "sourceSlug": "m3-components",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "الـ components في Compose",
+     "body": "Compose بيطبق Material Design كنظام تصميم كامل، و بتنفذ الـ components بـ composable functions.",
+     "quotes": [
+      "Jetpack Compose offers an implementation of Material Design, a comprehensive design system for creating digital interfaces.",
+      "You can use composable functions to implement Material components."
+     ]
+    },
+    {
+     "heading": "أمثلة من الفئات",
+     "body": "الـ FAB بيساعد المستخدم في الفعل الأساسي، و الكارت بيعرض محتوى و أفعال لموضوع واحد.",
+     "quotes": [
+      "Floating actions buttons (FABs) help users take primary actions.",
+      "Cards display content and actions about a single subject."
+     ]
+    },
+    {
+     "heading": "تحديث قصير و محتوى ثانوي",
+     "body": "الـ snackbar بيعرض تحديث قصير أسفل الشاشة، و الـ bottom sheet بيعرض محتوى ثانوي ملتصق بالأسفل.",
+     "quotes": [
+      "Snackbars show short updates about app processes at the bottom of the screen.",
+      "Bottom sheets show secondary content anchored to the bottom of the screen."
+     ]
+    }
+   ],
+   "exercise": "اختار أربع components من الصفحة و اكتب وظيفة كل واحد في سطر.",
+   "passCheck": [
+    "الأربعة مذكورين في الصفحة",
+    "كل وصف مطابق للصفحة"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Buttons in Material",
+   "sourceSlug": "m3-buttons",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الزر و أنواعه",
+     "body": "الزر مكوّن أساسي بيخلي المستخدم ينفذ فعل محدد، و الصفحة بتوصف خمسة أنواع و استخدام كل نوع.",
+     "quotes": [
+      "Buttons are fundamental components that allow the user to trigger a defined action.",
+      "This table describes the appearance of each of the five button types, as well as where you should use them:"
+     ]
+    },
+    {
+     "heading": "التأكيد المتوسط",
+     "body": "أزرار التأكيد المتوسط لأفعال مهمة بس مش أساسية، و بتتجمع مع أزرار تانية عشان تشير لأفعال بديلة زي Cancel أو Back.",
+     "quotes": [
+      "Medium-emphasis buttons, containing actions that are important but not primary.",
+      "They pair well with other buttons to indicate alternative, secondary actions like \"Cancel\" or \"Back.\""
+     ]
+    },
+    {
+     "heading": "الـ tonal و الـ elevated",
+     "body": "الـ tonal بياخد وزن بصري أكبر و مناسب لأفعال زي add to cart و Sign in، و الـ elevated بيبرز بالظل عشان يوضح أهمية الزر.",
+     "quotes": [
+      "Filled tonal buttons provide more visual weight and suit functions such as \"add to cart\" and \"Sign in.\"",
+      "These are for primary actions in an application, such as \"submit\" and \"save.\" The shadow effect highlights the button's importance."
+     ]
+    }
+   ],
+   "exercise": "اكتب الخمس أنواع من الجدول و مستوى التأكيد بتاع كل نوع.",
+   "passCheck": [
+    "الخمس أنواع مذكورين",
+    "مستوى التأكيد لكل نوع مطابق للجدول"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/3",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Text Fields in Material",
+   "sourceSlug": "m3-textfields",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "مستويين للتنفيذ",
+     "body": "في مستويين: TextField بتنفيذ Material، و BasicTextField لما التصميم مش محتاج ديكورات Material.",
+     "quotes": [
+      "There are two levels of TextField implementation: TextField is the Material Design implementation.",
+      "However, BasicTextField should be used when building designs that don't need the decorations from the Material spec."
+     ]
+    },
+    {
+     "heading": "السطر الواحد و المتعدد",
+     "body": "الحقل بيسكرول على محور واحد بس، و السلوك بيتحدد بالـ lineLimits، و إعداد SingleLine معناه إن النص ما بيلتفش و ما بيسمحش بسطور جديدة.",
+     "quotes": [
+      "TextField composables support scrolling along a single axis.",
+      "The scrolling behavior is determined by the lineLimits parameter.",
+      "The SingleLine configuration has the following characteristics: The text never wraps, and doesn't allow for new lines."
+     ]
+    },
+    {
+     "heading": "النمو مع النص",
+     "body": "لو النص محتاج سطور أكتر، الحقل بيكبر لحد maxHeightInLines بعدين بيسكرول رأسي.",
+     "quotes": [
+      "If the text requires more lines, the field grows until it is maxHeightInLines tall, and scrolls vertically."
+     ]
+    }
+   ],
+   "exercise": "اكتب إمتى تختار TextField و إمتى BasicTextField.",
+   "passCheck": [
+    "الاختيار مبني على ديكورات Material",
+    "الفرق في السكرول مذكور صح"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/12",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Icons in Material Design",
+   "sourceSlug": "m3-icons",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "الـ Icon composable",
+     "body": "افتراضيًا الـ Icon composable بيتلوّن بـ LocalContentColor.current و حجمه 24.dp، و هو مخصص لعناصر أيقونات صغيرة.",
+     "quotes": [
+      "By default, the Icon composable is tinted with LocalContentColor.current and is 24.dp in size.",
+      "The Icon composable is intended for use for small icon elements."
+     ]
+    },
+    {
+     "heading": "إمتى تستخدم Image",
+     "body": "لو محتاج تخصيص أكتر استخدم الـ Image composable، و مكتبة Material Icon فيها أيقونات جاهزة تستخدمها في Compose من غير ما تستورد SVG بإيدك.",
+     "quotes": [
+      "You should use the Image composable for more customization options.",
+      "The Material Icon library includes a set of predefined Icons that can be used in Compose without needing to import an SVG manually."
+     ]
+    },
+    {
+     "heading": "البديل الموصى بيه",
+     "body": "بدل مكتبة الأيقونات القديمة، الصفحة بتوصي تجيب الأيقونة من Google Font Icons و تحمّل ملف XML من تاب Android عشان تطلع ستايل Material Symbols محدث.",
+     "quotes": [
+      "Instead, we recommend using Google Font Icons and download the XML file from the Android Tab to create an up-to-date Material Symbols style Icon."
+     ]
+    }
+   ],
+   "exercise": "اكتب الحجم الافتراضي للأيقونة و البديل اللي الصفحة بتوصي بيه لمكتبة الأيقونات القديمة.",
+   "passCheck": [
+    "الحجم 24.dp مكتوب صح",
+    "البديل مذكور من الصفحة"
    ]
   }
  ],
@@ -568,6 +876,276 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتذكر خطأ No Cache Detected."
+  },
+  {
+   "id": "ui-design/1/0/1#q1",
+   "lessonKey": "ui-design/1/0/1",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "الـ M3 Expressive بالنسبة لـ Material Design 3 إيه؟",
+   "options": [
+    "توسع فيه تحديثات مبنية على بحث للـ theming و الـ components و الـ motion و الـ typography",
+    "بديل بيحذف الـ theming",
+    "نسخة للويب بس",
+    "إضافة للألوان بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصفه كتوسع لـ Material Design 3 بتحديثات مدعومة ببحث."
+  },
+  {
+   "id": "ui-design/1/0/1#q2",
+   "lessonKey": "ui-design/1/0/1",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "Material Design 3 و Material 3 و M3؟",
+   "options": [
+    "أسماء مترادفة لنفس النظام",
+    "تلات أنظمة مختلفة",
+    "تلات إصدارات مختلفة",
+    "أسماء شركات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن المصطلحات التلاتة interchangeable."
+  },
+  {
+   "id": "ui-design/1/0/1#q3",
+   "lessonKey": "ui-design/1/0/1",
+   "phaseKey": "ui-design/1",
+   "kind": "concept",
+   "prompt": "لما تخصص قيم الـ theme؟",
+   "options": [
+    "التغيير بينعكس تلقائي على الـ M3 components",
+    "لازم تعيد بناء كل component",
+    "مفيش تأثير على الـ components",
+    "بيأثر على الألوان بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن التخصيص بينعكس تلقائي في الـ components."
+  },
+  {
+   "id": "ui-design/2/0/6#q1",
+   "lessonKey": "ui-design/2/0/6",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "كام ستايل في الـ type scale؟",
+   "options": [
+    "13",
+    "15",
+    "30",
+    "12"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن الـ type scale 13 ستايل."
+  },
+  {
+   "id": "ui-design/2/0/6#q2",
+   "lessonKey": "ui-design/2/0/6",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "الـ type scale الافتراضي بيغطي إيه؟",
+   "options": [
+    "أنماط متباينة و مرنة لاستخدامات مختلفة",
+    "نمط واحد بس",
+    "ألوان بس",
+    "مسافات بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن فيها contrasting و flexible styles."
+  },
+  {
+   "id": "ui-design/2/0/6#q3",
+   "lessonKey": "ui-design/2/0/6",
+   "phaseKey": "ui-design/2",
+   "kind": "concept",
+   "prompt": "للنصوص الطويلة الأفضل إيه؟",
+   "options": [
+    "serif أو sans serif",
+    "monospace بس",
+    "display بس",
+    "script"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصي بـ serif أو sans serif للنصوص الطويلة."
+  },
+  {
+   "id": "ui-design/5/0/0#q1",
+   "lessonKey": "ui-design/5/0/0",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ components بتتنفذ في Compose بإيه؟",
+   "options": [
+    "composable functions",
+    "XML layouts",
+    "drawables",
+    "fragments"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن الـ composable functions بتنفذ الـ components."
+  },
+  {
+   "id": "ui-design/5/0/0#q2",
+   "lessonKey": "ui-design/5/0/0",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ FAB بيعمل إيه؟",
+   "options": [
+    "بيساعد المستخدم في الـ primary action",
+    "بينقل بين الشاشات",
+    "بيعرض إشعارات",
+    "بيختار تاريخ"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنه للـ primary actions."
+  },
+  {
+   "id": "ui-design/5/0/0#q3",
+   "lessonKey": "ui-design/5/0/0",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ snackbar بيظهر فين؟",
+   "options": [
+    "أسفل الشاشة لتحديث قصير",
+    "أعلى الشاشة",
+    "في الـ drawer",
+    "في الـ dialog"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنه بيظهر في أسفل الشاشة."
+  },
+  {
+   "id": "ui-design/5/0/1#q1",
+   "lessonKey": "ui-design/5/0/1",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "كام نوع زر في الصفحة؟",
+   "options": [
+    "خمسة",
+    "تلاتة",
+    "أربعة",
+    "ستة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصف خمسة أنواع من الأزرار."
+  },
+  {
+   "id": "ui-design/5/0/1#q2",
+   "lessonKey": "ui-design/5/0/1",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "أزرار التأكيد المتوسط بتستخدم في إيه؟",
+   "options": [
+    "أفعال مهمة بس مش أساسية زي Cancel أو Back",
+    "الأفعال الأساسية زي save",
+    "الإشعارات",
+    "الملاحة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصفها كأفعال مهمة لكن مش أساسية."
+  },
+  {
+   "id": "ui-design/5/0/1#q3",
+   "lessonKey": "ui-design/5/0/1",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ filled tonal مناسب لإيه؟",
+   "options": [
+    "أفعال زي add to cart و Sign in",
+    "أفعال ثانوية بس",
+    "الروابط الخارجية",
+    "الإشعارات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر add to cart و Sign in كأمثلة."
+  },
+  {
+   "id": "ui-design/5/0/3#q1",
+   "lessonKey": "ui-design/5/0/3",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "إيه الفرق بين TextField و BasicTextField؟",
+   "options": [
+    "TextField بتنفيذ Material، و BasicTextField من غير ديكورات Material",
+    "BasicTextField هي تنفيذ Material",
+    "الاتنين نفس الحاجة",
+    "TextField للويب بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوضح إن TextField هي تنفيذ Material و BasicTextField للتقاليد اللي مش محتاجة الديكورات."
+  },
+  {
+   "id": "ui-design/5/0/3#q2",
+   "lessonKey": "ui-design/5/0/3",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الحقل بسطر واحد بيسكرول إزاي؟",
+   "options": [
+    "أفقياً",
+    "رأسياً",
+    "مش بيسكرول",
+    "بيقص النص"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنه بيسكرول أفقي."
+  },
+  {
+   "id": "ui-design/5/0/3#q3",
+   "lessonKey": "ui-design/5/0/3",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "لو النص محتاج سطور أكتر؟",
+   "options": [
+    "الحقل بيكبر لحد maxHeightInLines بعدين بيسكرول رأسي",
+    "الحقل بيقص النص",
+    "الحقل بيسكرول أفقي",
+    "الحقل بيفضل ثابت"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصف النمو لحد maxHeightInLines ثم سكرول رأسي."
+  },
+  {
+   "id": "ui-design/5/0/12#q1",
+   "lessonKey": "ui-design/5/0/12",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الحجم الافتراضي للـ Icon composable؟",
+   "options": [
+    "24.dp",
+    "16.dp",
+    "32.dp",
+    "48.dp"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنه افتراضيًا 24.dp."
+  },
+  {
+   "id": "ui-design/5/0/12#q2",
+   "lessonKey": "ui-design/5/0/12",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ Icon composable معمول لمين؟",
+   "options": [
+    "عناصر أيقونات صغيرة",
+    "الصور الكبيرة",
+    "الخلفيات",
+    "النصوص الطويلة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنه intended for small icon elements."
+  },
+  {
+   "id": "ui-design/5/0/12#q3",
+   "lessonKey": "ui-design/5/0/12",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "البديل اللي الصفحة بتوصي بيه؟",
+   "options": [
+    "Google Font Icons و تحميل XML من تاب Android",
+    "SVG مكتوب بإيدك",
+    "صور PNG",
+    "خط أيقونات مدفوع"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصي بـ Google Font Icons و تحميل ملف XML لستايل Material Symbols."
   }
  ]
 }

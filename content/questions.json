@@ -71775,6 +71775,51 @@
   "why": "ده نص المرجع."
  },
  {
+  "id": "ui-design/1/0/1#q1",
+  "lessonKey": "ui-design/1/0/1",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "الـ M3 Expressive بالنسبة لـ Material Design 3 إيه؟",
+  "options": [
+   "توسع فيه تحديثات مبنية على بحث للـ theming و الـ components و الـ motion و الـ typography",
+   "بديل بيحذف الـ theming",
+   "نسخة للويب بس",
+   "إضافة للألوان بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفه كتوسع لـ Material Design 3 بتحديثات مدعومة ببحث."
+ },
+ {
+  "id": "ui-design/1/0/1#q2",
+  "lessonKey": "ui-design/1/0/1",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "Material Design 3 و Material 3 و M3؟",
+  "options": [
+   "أسماء مترادفة لنفس النظام",
+   "تلات أنظمة مختلفة",
+   "تلات إصدارات مختلفة",
+   "أسماء شركات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن المصطلحات التلاتة interchangeable."
+ },
+ {
+  "id": "ui-design/1/0/1#q3",
+  "lessonKey": "ui-design/1/0/1",
+  "phaseKey": "ui-design/1",
+  "kind": "concept",
+  "prompt": "لما تخصص قيم الـ theme؟",
+  "options": [
+   "التغيير بينعكس تلقائي على الـ M3 components",
+   "لازم تعيد بناء كل component",
+   "مفيش تأثير على الـ components",
+   "بيأثر على الألوان بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن التخصيص بينعكس تلقائي في الـ components."
+ },
+ {
   "id": "ui-design/1/0/2#q1",
   "lessonKey": "ui-design/1/0/2",
   "phaseKey": "ui-design/1",
@@ -73215,6 +73260,51 @@
   "why": "ده نص الإرشاد."
  },
  {
+  "id": "ui-design/2/0/6#q1",
+  "lessonKey": "ui-design/2/0/6",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "كام ستايل في الـ type scale؟",
+  "options": [
+   "13",
+   "15",
+   "30",
+   "12"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن الـ type scale 13 ستايل."
+ },
+ {
+  "id": "ui-design/2/0/6#q2",
+  "lessonKey": "ui-design/2/0/6",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "الـ type scale الافتراضي بيغطي إيه؟",
+  "options": [
+   "أنماط متباينة و مرنة لاستخدامات مختلفة",
+   "نمط واحد بس",
+   "ألوان بس",
+   "مسافات بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن فيها contrasting و flexible styles."
+ },
+ {
+  "id": "ui-design/2/0/6#q3",
+  "lessonKey": "ui-design/2/0/6",
+  "phaseKey": "ui-design/2",
+  "kind": "concept",
+  "prompt": "للنصوص الطويلة الأفضل إيه؟",
+  "options": [
+   "serif أو sans serif",
+   "monospace بس",
+   "display بس",
+   "script"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصي بـ serif أو sans serif للنصوص الطويلة."
+ },
+ {
   "id": "ui-design/2/0/7#q1",
   "lessonKey": "ui-design/2/0/7",
   "phaseKey": "ui-design/2",
@@ -74250,6 +74340,96 @@
   "why": "الصفحة بتذكر الملفات و FigJam و الـ prototypes."
  },
  {
+  "id": "ui-design/5/0/0#q1",
+  "lessonKey": "ui-design/5/0/0",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ components بتتنفذ في Compose بإيه؟",
+  "options": [
+   "composable functions",
+   "XML layouts",
+   "drawables",
+   "fragments"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن الـ composable functions بتنفذ الـ components."
+ },
+ {
+  "id": "ui-design/5/0/0#q2",
+  "lessonKey": "ui-design/5/0/0",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ FAB بيعمل إيه؟",
+  "options": [
+   "بيساعد المستخدم في الـ primary action",
+   "بينقل بين الشاشات",
+   "بيعرض إشعارات",
+   "بيختار تاريخ"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه للـ primary actions."
+ },
+ {
+  "id": "ui-design/5/0/0#q3",
+  "lessonKey": "ui-design/5/0/0",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ snackbar بيظهر فين؟",
+  "options": [
+   "أسفل الشاشة لتحديث قصير",
+   "أعلى الشاشة",
+   "في الـ drawer",
+   "في الـ dialog"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بيظهر في أسفل الشاشة."
+ },
+ {
+  "id": "ui-design/5/0/1#q1",
+  "lessonKey": "ui-design/5/0/1",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "كام نوع زر في الصفحة؟",
+  "options": [
+   "خمسة",
+   "تلاتة",
+   "أربعة",
+   "ستة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصف خمسة أنواع من الأزرار."
+ },
+ {
+  "id": "ui-design/5/0/1#q2",
+  "lessonKey": "ui-design/5/0/1",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "أزرار التأكيد المتوسط بتستخدم في إيه؟",
+  "options": [
+   "أفعال مهمة بس مش أساسية زي Cancel أو Back",
+   "الأفعال الأساسية زي save",
+   "الإشعارات",
+   "الملاحة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفها كأفعال مهمة لكن مش أساسية."
+ },
+ {
+  "id": "ui-design/5/0/1#q3",
+  "lessonKey": "ui-design/5/0/1",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ filled tonal مناسب لإيه؟",
+  "options": [
+   "أفعال زي add to cart و Sign in",
+   "أفعال ثانوية بس",
+   "الروابط الخارجية",
+   "الإشعارات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر add to cart و Sign in كأمثلة."
+ },
+ {
   "id": "ui-design/5/0/10#q1",
   "lessonKey": "ui-design/5/0/10",
   "phaseKey": "ui-design/5",
@@ -74340,6 +74520,51 @@
   "why": "ده نص الإرشاد."
  },
  {
+  "id": "ui-design/5/0/12#q1",
+  "lessonKey": "ui-design/5/0/12",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الحجم الافتراضي للـ Icon composable؟",
+  "options": [
+   "24.dp",
+   "16.dp",
+   "32.dp",
+   "48.dp"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه افتراضيًا 24.dp."
+ },
+ {
+  "id": "ui-design/5/0/12#q2",
+  "lessonKey": "ui-design/5/0/12",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ Icon composable معمول لمين؟",
+  "options": [
+   "عناصر أيقونات صغيرة",
+   "الصور الكبيرة",
+   "الخلفيات",
+   "النصوص الطويلة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه intended for small icon elements."
+ },
+ {
+  "id": "ui-design/5/0/12#q3",
+  "lessonKey": "ui-design/5/0/12",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "البديل اللي الصفحة بتوصي بيه؟",
+  "options": [
+   "Google Font Icons و تحميل XML من تاب Android",
+   "SVG مكتوب بإيدك",
+   "صور PNG",
+   "خط أيقونات مدفوع"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصي بـ Google Font Icons و تحميل ملف XML لستايل Material Symbols."
+ },
+ {
   "id": "ui-design/5/0/2#q1",
   "lessonKey": "ui-design/5/0/2",
   "phaseKey": "ui-design/5",
@@ -74383,6 +74608,51 @@
   ],
   "correctIndex": 0,
   "why": "ده نص الصفحة."
+ },
+ {
+  "id": "ui-design/5/0/3#q1",
+  "lessonKey": "ui-design/5/0/3",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين TextField و BasicTextField؟",
+  "options": [
+   "TextField بتنفيذ Material، و BasicTextField من غير ديكورات Material",
+   "BasicTextField هي تنفيذ Material",
+   "الاتنين نفس الحاجة",
+   "TextField للويب بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوضح إن TextField هي تنفيذ Material و BasicTextField للتقاليد اللي مش محتاجة الديكورات."
+ },
+ {
+  "id": "ui-design/5/0/3#q2",
+  "lessonKey": "ui-design/5/0/3",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الحقل بسطر واحد بيسكرول إزاي؟",
+  "options": [
+   "أفقياً",
+   "رأسياً",
+   "مش بيسكرول",
+   "بيقص النص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بيسكرول أفقي."
+ },
+ {
+  "id": "ui-design/5/0/3#q3",
+  "lessonKey": "ui-design/5/0/3",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "لو النص محتاج سطور أكتر؟",
+  "options": [
+   "الحقل بيكبر لحد maxHeightInLines بعدين بيسكرول رأسي",
+   "الحقل بيقص النص",
+   "الحقل بيسكرول أفقي",
+   "الحقل بيفضل ثابت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصف النمو لحد maxHeightInLines ثم سكرول رأسي."
  },
  {
   "id": "ui-design/5/0/6#q1",
