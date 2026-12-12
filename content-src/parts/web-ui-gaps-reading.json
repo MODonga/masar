@@ -261,7 +261,7 @@
     },
     {
      "heading": "الـ async Server Components",
-     "body": "الـ async Server Components جديدة على React، و Vitest مش بيدعمها حاليًا؛ الاختبارات الشغالة للـ synchronous Server و Client Components، و الـ async بيتغطى بـ E2E.",
+     "body": "الـ async Server Components جديدة على React. Vitest مش بيدعمها حاليًا؛ الاختبارات الشغالة للـ synchronous Server و Client Components. الـ async بيتغطى بـ E2E.",
      "quotes": [
       "Since `async` Server Components are new to the React ecosystem, Vitest currently does not support them. While you can still run unit tests for synchronous Server and Client Components, we recommend using E2E tests for `async` components."
      ]
@@ -293,7 +293,7 @@
    "sections": [
     {
      "heading": "Jest مع Next.js",
-     "body": "Jest و React Testing Library بيتستخدموا في الـ unit testing و الـ snapshot testing، و الصفحة بتمشي معاك في الإعداد و أول اختبار.",
+     "body": "Jest و React Testing Library بيتستخدموا في الـ unit testing و الـ snapshot testing. الصفحة بتمشي معاك في الإعداد و أول اختبار.",
      "quotes": [
       "Jest and React Testing Library are frequently used together for Unit Testing and Snapshot Testing. This guide will show you how to set up Jest with Next.js and write your first tests."
      ]
@@ -418,7 +418,7 @@
     },
     {
      "heading": "التوسع مبني على إيه",
-     "body": "التوسع ده بيغطي الـ theming و الـ components و الـ motion و الـ typography، و كل تحديث فيه مبني على بحث عشان يساعدك تعمل منتج الناس تحبه.",
+     "body": "التوسع ده بيغطي الـ theming و الـ components و الـ motion و الـ typography. كل تحديث فيه مبني على بحث عشان يساعدك تعمل منتج الناس تحبه.",
      "quotes": [
       "M3 Expressive is an expansion of Material Design 3, including research-backed updates to theming, components, motion, typography, and more — all designed to help you make engaging and desirable products that users love."
      ]
@@ -549,7 +549,7 @@
     },
     {
      "heading": "الـ tonal و الـ elevated",
-     "body": "الـ tonal بياخد وزن بصري أكبر و مناسب لأفعال زي add to cart و Sign in، و الـ elevated بيبرز بالظل عشان يوضح أهمية الزر.",
+     "body": "الـ tonal بياخد وزن بصري أكبر و مناسب لأفعال زي add to cart و Sign in. الـ elevated بيبرز بالظل عشان يوضح أهمية الزر.",
      "quotes": [
       "Filled tonal buttons provide more visual weight and suit functions such as \"add to cart\" and \"Sign in.\"",
       "These are for primary actions in an application, such as \"submit\" and \"save.\" The shadow effect highlights the button's importance."
@@ -583,7 +583,7 @@
     },
     {
      "heading": "السطر الواحد و المتعدد",
-     "body": "الحقل بيسكرول على محور واحد بس، و السلوك بيتحدد بالـ lineLimits، و إعداد SingleLine معناه إن النص ما بيلتفش و ما بيسمحش بسطور جديدة.",
+     "body": "الحقل بيسكرول على محور واحد بس. السلوك بيتحدد بالـ lineLimits. إعداد SingleLine معناه إن النص ما بيلتفش و ما بيسمحش بسطور جديدة.",
      "quotes": [
       "TextField composables support scrolling along a single axis.",
       "The scrolling behavior is determined by the lineLimits parameter.",
@@ -625,7 +625,7 @@
     },
     {
      "heading": "إمتى تستخدم Image",
-     "body": "لو محتاج تخصيص أكتر استخدم الـ Image composable، و مكتبة Material Icon فيها أيقونات جاهزة تستخدمها في Compose من غير ما تستورد SVG بإيدك.",
+     "body": "لو محتاج تخصيص أكتر استخدم الـ Image composable. مكتبة Material Icon فيها أيقونات جاهزة تستخدمها في Compose من غير ما تستورد SVG بإيدك.",
      "quotes": [
       "You should use the Image composable for more customization options.",
       "The Material Icon library includes a set of predefined Icons that can be used in Compose without needing to import an SVG manually."

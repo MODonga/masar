@@ -409,7 +409,7 @@
     },
     {
      "heading": "List Views بتفرق في الأداء",
-     "body": "لو هتعرض ليست طويلة. الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي، و ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
+     "body": "لو هتعرض ليست طويلة. الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي. ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
      "quotes": [
       "This makes them a performant choice for displaying long lists of data."
      ]
@@ -606,7 +606,7 @@
     },
     {
      "heading": "onRequestClose مش اختياري على Android",
-     "body": "الصفحة بتقول إن onRequestClose بيتنادى لما المستخدم يدوس زرار الرجوع في Android، و عشان كده الـ BackHandler events مش هتطلع طول ما الـ modal مفتوح.",
+     "body": "الصفحة بتقول إن onRequestClose بيتنادى لما المستخدم يدوس زرار الرجوع في Android. عشان كده الـ BackHandler events مش هتطلع طول ما الـ modal مفتوح.",
      "quotes": [
       "The onRequestClose callback is called when the user taps the hardware back button on Android or the menu button on Apple TV.",
       "Because of this required prop, be aware that BackHandler events will not be emitted as long as the modal is open."
@@ -770,7 +770,7 @@
     },
     {
      "heading": "behavior إلزامي تقريبًا",
-     "body": "الـ behavior بيحدد طريقة التفاعل مع الكيبورد، و الصفحة بتقول إن iOS و Android بيتعاملوا معاه بشكل مختلف، و بتنصح بتحديده في الحالتين.",
+     "body": "الـ behavior بيحدد طريقة التفاعل مع الكيبورد. الصفحة بتقول إن iOS و Android بيتعاملوا معاه بشكل مختلف، و بتنصح بتحديده في الحالتين.",
      "quotes": [
       "Specify how to react to the presence of the keyboard.",
       "Android and iOS both interact with this prop differently.",
@@ -804,7 +804,7 @@
    "sections": [
     {
      "heading": "الاتجاه العرضي (cross axis)",
-     "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده، و لو الـ children بتمشي رأسي. فده بيحاذيهم أفقيًا.",
+     "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده. لو الـ children بتمشي رأسي. فده بيحاذيهم أفقيًا.",
      "quotes": [
       "alignItems aligns children in the cross direction.",
       "For example, if children are flowing vertically, alignItems controls how they align horizontally."
@@ -968,7 +968,7 @@
     },
     {
      "heading": "إعداد على Android مش اختياري",
-     "body": "الصفحة بتقول إن تعديل MainActivity مطلوب، و إن الهدف منه منع crashes مرتبطة بحالة الـ View اللي مش بتتحفظ بين إعادة تشغيل الـ Activity.",
+     "body": "الصفحة بتقول إن تعديل MainActivity مطلوب. إن الهدف منه منع crashes مرتبطة بحالة الـ View اللي مش بتتحفظ بين إعادة تشغيل الـ Activity.",
      "quotes": [
       "This avoids crashes related to View state not being persisted across Activity restarts."
      ]
@@ -1000,7 +1000,7 @@
     },
     {
      "heading": "configureStore بيجمع لك الحاجات",
-     "body": "configureStore بيلف createStore و يديك إعدادات جاهزة: بيجمع الـ slice reducers، و بيضيف أي middleware تديه، و redux-thunk جوه بشكل افتراضي، و بيفتح Redux DevTools.",
+     "body": "configureStore بيلف createStore و يديك إعدادات جاهزة: بيجمع الـ slice reducers. بيضيف أي middleware تديه. redux-thunk جوه بشكل افتراضي. بيفتح Redux DevTools.",
      "quotes": [
       "It can automatically combine your slice reducers, adds whatever Redux middleware you supply, includes redux-thunk by default, and enables use of the Redux DevTools Extension."
      ]
@@ -1393,7 +1393,7 @@
    "sections": [
     {
      "heading": "الـ API لازم SSL",
-     "body": "قسم Network Security في الصفحة بيبدأ بقاعدة واحدة واضحة: أي API بتكلمه لازم يكون مشفّر بـ SSL، و الصفحة بتشرح إيه اللي الحماية دي بتمنعه.",
+     "body": "قسم Network Security في الصفحة بيبدأ بقاعدة واحدة واضحة: أي API بتكلمه لازم يكون مشفّر بـ SSL. الصفحة بتشرح إيه اللي الحماية دي بتمنعه.",
      "quotes": [
       "Your APIs should always use SSL encryption",
       "SSL encryption protects against the requested data being read in plain text between when it leaves the server and before it reaches the client."
@@ -1529,7 +1529,7 @@
     },
     {
      "heading": "الأمر بيبدأ بـ eas",
-     "body": "أوامر Expo Build بتبدأ بـ eas و محتاجة EAS CLI، و الأمر بيبعت المشروع و يطلع binaries قابلة للتركيب على Android و iOS.",
+     "body": "أوامر Expo Build بتبدأ بـ eas و محتاجة EAS CLI. الأمر بيبعت المشروع و يطلع binaries قابلة للتركيب على Android و iOS.",
      "quotes": [
       "The commands for Expo Build start with eas and require EAS CLI.",
       "This command sends your project to Expo Build and produces installable binaries for Android and iOS."
@@ -1650,7 +1650,7 @@
     },
     {
      "heading": "قدرات مكانتش ممكنة قبل كده",
-     "body": "الصفحة بتقول إن المعمارية الجديدة بتفتح قدرات و تحسينات مكانتش ممكنة في المعمارية القديمة، و أهم مثال بتديه: قراءة الـ layout بشكل متزامن عشان المستخدم ميشوفش قفزات بين الرندر و القياس.",
+     "body": "الصفحة بتقول إن المعمارية الجديدة بتفتح قدرات و تحسينات مكانتش ممكنة في المعمارية القديمة. أهم مثال بتديه: قراءة الـ layout بشكل متزامن عشان المستخدم ميشوفش قفزات بين الرندر و القياس.",
      "quotes": [
       "The New Architecture unlocks capabilities and improvements that were impossible in the legacy architecture.",
       "With the New Architecture, we can avoid this issue entirely with synchronous access to layout information and properly scheduled updates such that no intermediate state is visible to users."
@@ -1692,7 +1692,7 @@
     },
     {
      "heading": "Native Modules مقابل Native Components",
-     "body": "الصفحة بتفرق بين الاتنين: الـ Native Module مكتبة native من غير واجهة للمستخدم، و الـ Native Component هو view أو widget بيتعرض للتطبيق من خلال React Component.",
+     "body": "الصفحة بتفرق بين الاتنين: الـ Native Module مكتبة native من غير واجهة للمستخدم. الـ Native Component هو view أو widget بيتعرض للتطبيق من خلال React Component.",
      "quotes": [
       "Native Modules: native libraries that have no User Interface (UI) for the user.",
       "Native Component: native platform views, widgets and controllers that are available to your application's JavaScript code through React Components."
@@ -1725,7 +1725,7 @@
    "sections": [
     {
      "heading": "إمتى تحتاج native API",
-     "body": "ساعات التطبيق محتاج API من المنصة مش موجود في الـ JavaScript افتراضيًا، و الصفحة بتدّي مثال: APIs الدفع زي Apple Pay أو Google Pay.",
+     "body": "ساعات التطبيق محتاج API من المنصة مش موجود في الـ JavaScript افتراضيًا. الصفحة بتدّي مثال: APIs الدفع زي Apple Pay أو Google Pay.",
      "quotes": [
       "Sometimes a React Native app needs to access a native platform API that is not available by default in JavaScript, for example the native APIs to access Apple or Google Pay."
      ]
@@ -1739,7 +1739,7 @@
     },
     {
      "heading": "القديم و الجديد",
-     "body": "الصفحة بتقول إن الوحدات القديمة هتتشال لما المعمارية الجديدة تستقر، و إن الجديد بيستخدم Turbo Native Modules و Fabric Native Components لتحقيق نفس النتيجة.",
+     "body": "الصفحة بتقول إن الوحدات القديمة هتتشال لما المعمارية الجديدة تستقر. إن الجديد بيستخدم Turbo Native Modules و Fabric Native Components لتحقيق نفس النتيجة.",
      "quotes": [
       "They will be deprecated in the future when the New Architecture will be stable.",
       "The New Architecture uses Turbo Native Module and Fabric Native Components to achieve similar results."
@@ -2114,7 +2114,7 @@
    "sections": [
     {
      "heading": "وقت الإقلاع",
-     "body": "الصفحة بتربط Hermes بوقت الإقلاع: تحسين في الـ start-up، و السبب إن الكود بيتجمّع لـ bytecode وقت الـ build فالشغل بيبقى اتعمل قبل ما التطبيق يفتح على الجهاز.",
+     "body": "الصفحة بتربط Hermes بوقت الإقلاع: تحسين في الـ start-up. السبب إن الكود بيتجمّع لـ bytecode وقت الـ build فالشغل بيبقى اتعمل قبل ما التطبيق يفتح على الجهاز.",
      "quotes": [
       "For many apps, using Hermes will result in improved start-up time, decreased memory usage, and smaller app size when compared to JavaScriptCore.",
       "This will compile JavaScript to Hermes Bytecode during build time which will improve your app"

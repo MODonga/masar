@@ -997,7 +997,7 @@
     },
     {
      "heading": "ليه ترتيب التنفيذ يهمك",
-     "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم، أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
+     "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم. أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
      "quotes": [
       "For example, you might need to ensure some setup work always happens before the first frame update, or that scripts controlling the engine of a vehicle always run before those that control its steering."
      ]
@@ -1062,7 +1062,7 @@
    "sections": [
     {
      "heading": "الـ GameObject هو الوحدة الأساسية",
-     "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject، من الشخصيات و البيئة للكاميرات و الأضواء.",
+     "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject. من الشخصيات و البيئة للكاميرات و الأضواء.",
      "quotes": [
       "GameObjects are the essential building blocks of any Unity project.",
       "Everything you interact with in a Unity scene is a GameObject, from characters and environments, to cameras and lights."
@@ -1077,7 +1077,7 @@
     },
     {
      "heading": "السلوك جاي من الـ components",
-     "body": "السلوك و الشكل مش جوه الـ GameObject، لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
+     "body": "السلوك و الشكل مش جوه الـ GameObject. لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
      "quotes": [
       "Add components to GameObjects Add, create, and manage components that define GameObject behavior and functionality."
      ]
@@ -1149,7 +1149,7 @@
     },
     {
      "heading": "السكربت ملف عادي",
-     "body": "بتعمل سكربت MonoBehaviour من المحرر، و الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
+     "body": "بتعمل سكربت MonoBehaviour من المحرر. الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
      "quotes": [
       "You can create new MonoBehaviour scripts in the Editor as described in Create scripts."
      ]
@@ -1221,7 +1221,7 @@
    "sections": [
     {
      "heading": "الـ prefab بيعمل إيه",
-     "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
+     "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة. النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
      "quotes": [
       "You can use prefabs to reuse GameObject configurations in multiple places in a scene or across different scenes in your project.",
       "The prefab system keeps all copies of a GameObject in sync, so when you make changes to a prefab asset, Unity updates all instances of that prefab automatically."
@@ -1269,7 +1269,7 @@
     },
     {
      "heading": "المحور بيديك رقم",
-     "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح، و لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
+     "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح. لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
      "quotes": [
       "A virtual axis (plural: axes) is mapped to a control, such as a button or a key. When the user activates the control, the axis receives a value in the range of [-1..1]."
      ]
@@ -1301,7 +1301,7 @@
    "sections": [
     {
      "heading": "الاستيراد بيعمل metadata",
-     "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع، و بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
+     "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع. بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
      "quotes": [
       "As part of the importing process, Unity creates metadata about any assets you import into your project.",
       "Assigns the asset a unique ID."
@@ -1316,7 +1316,7 @@
     },
     {
      "heading": "ملف الـ .meta",
-     "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد، و لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
+     "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد. لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
      "quotes": [
       "The.meta files contain the unique ID assigned to the asset, and values for all the asset's import settings."
      ]
@@ -1348,7 +1348,7 @@
     },
     {
      "heading": "الوقت في اللعبة مقابل الوقت الحقيقي",
-     "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها، و بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
+     "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها. بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
      "quotes": [
       "In-game time and real time The configurable relationship between in-game time and real time and the potential effects."
      ]
@@ -1396,7 +1396,7 @@
     },
     {
      "heading": "الفايدة على الأداء",
-     "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة، و كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
+     "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة. كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
      "quotes": [
       "Reduced broad phase workload: The physics system skips entire groups of objects when calculating potential collisions."
      ]
@@ -1436,7 +1436,7 @@
     },
     {
      "heading": "ليه أكتر من profile",
-     "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل، و بتتقدر تحدد scenes معينة لكل profile، و بتتحفظ كـ asset جاهز للـ version control.",
+     "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل. بتتقدر تحدد scenes معينة لكل profile. بتتحفظ كـ asset جاهز للـ version control.",
      "quotes": [
       "Build profiles allow you to save multiple independent build configurations."
      ]
@@ -3505,7 +3505,7 @@
     },
     {
      "heading": "ليه JSON بالذات",
-     "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+     "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب. تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
      "quotes": [
       "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
      ]
@@ -3530,14 +3530,14 @@
    "sections": [
     {
      "heading": "الـ assembly ملف JSON",
-     "body": "في Unity تقدر تقسّم الكود لـ assemblies، و ملف الـ Assembly Definition نفسه ملف JSON، و فيه الـ references اللي بتحدد مين يشوف مين.",
+     "body": "في Unity تقدر تقسّم الكود لـ assemblies. ملف الـ Assembly Definition نفسه ملف JSON. فيه الـ references اللي بتحدد مين يشوف مين.",
      "quotes": [
       "Assembly Definition and Assembly Definition Reference assets are JSON files."
      ]
     },
     {
      "heading": "تعدله من بره المحرر",
-     "body": "تقدر تعدل الملف من الـ Inspector، و تقدر كمان تعدل الـ JSON نفسه بأداة خارجية، و ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
+     "body": "تقدر تعدل الملف من الـ Inspector. تقدر كمان تعدل الـ JSON نفسه بأداة خارجية. ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
      "quotes": [
       "You can edit the asset files inside the Unity Editor using the Inspector window, but you can also modify the JSON content directly with an external tool."
      ]
@@ -3562,7 +3562,7 @@
    "sections": [
     {
      "heading": "الملف النصي بيتحول asset",
-     "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+     "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset. الصيغ المدعومة بتشمل json و csv و xml و yaml. ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
      "quotes": [
       "Text assets are a format for imported text files.",
       "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
@@ -3662,7 +3662,7 @@
    "sections": [
     {
      "heading": "البول بيقلل تكلفة الإنشاء",
-     "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني، و الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر، و ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
+     "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني. الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر. ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
      "quotes": [
       "A stack-based pool of object instances of type T, which implements the IObjectPool interface.",
       "Use this class to create a pool of object instances that can be reused to reduce the overhead of instantiating and destroying objects frequently."
@@ -3670,7 +3670,7 @@
     },
     {
      "heading": "الـ Get و الـ Release",
-     "body": "الـ Get بتجيب نسخة من البول، و لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor، و الـ Release بترجع النسخة للبول تاني.",
+     "body": "الـ Get بتجيب نسخة من البول. لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor. الـ Release بترجع النسخة للبول تاني.",
      "quotes": [
       "If the pool is empty then a new instance is created using the method passed as the createFunc parameter to the constructor."
      ]
@@ -3768,7 +3768,7 @@
     },
     {
      "heading": "أساس لكل حاجة",
-     "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي، و الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
+     "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي. الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
      "quotes": [
       "NetworkObjects are session-mode agnostic and used in both client-server and distributed authority contexts."
      ]
@@ -3793,7 +3793,7 @@
    "sections": [
     {
      "heading": "تزامن مستمر مش رسالة",
-     "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر، و ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
+     "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر. ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
      "quotes": [
       "are a way of synchronizing properties between servers and clients in a persistent manner",
       "New clients joining the game (also referred to as late-joining clients)"
@@ -3891,7 +3891,7 @@
    "sections": [
     {
      "heading": "المشكلة",
-     "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب، و من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال، و يستقبل الحالة و يرسمها.",
+     "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب. من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال. يستقبل الحالة و يرسمها.",
      "quotes": [
       "latency and jitter can negatively affect gameplay experience for users",
       "Without any kind of compensation for latency, the client performs two simple operations: Sends inputs from the client to the server Receives states from the server and renders them"
@@ -3992,7 +3992,7 @@
    "sections": [
     {
      "heading": "التحدي",
-     "body": "اختبار لعبة multiplayer مختلف: محتاج تشغّل أكتر من نسخة في نفس الوقت، و في نفس الوقت تفضل تعدل في الكود بسرعة و تتأكد إن التعديل شغال في سيناريو شبكة.",
+     "body": "اختبار لعبة multiplayer مختلف: محتاج تشغّل أكتر من نسخة في نفس الوقت. في نفس الوقت تفضل تعدل في الكود بسرعة و تتأكد إن التعديل شغال في سيناريو شبكة.",
      "quotes": [
       "Testing a multiplayer game presents unique challenges: You need to run multiple instances of the game to test multiplayer scenarios.",
       "You also need to iterate quickly on custom code and asset changes and validate work in a multiplayer scenario."
@@ -4132,7 +4132,7 @@
     },
     {
      "heading": "الاختيار حسب المنصة",
-     "body": "الاختيار مش واحد لكل المنصات: في صيغ مناسبة لديسكتوب، و غيرها لـ iOS و Android، و لازم تختار على أساس المنصة اللي بتنشر عليها.",
+     "body": "الاختيار مش واحد لكل المنصات: في صيغ مناسبة لديسكتوب. غيرها لـ iOS و Android. لازم تختار على أساس المنصة اللي بتنشر عليها.",
      "quotes": [
       "Choose suitable GPU texture formats for desktop, iOS and Android platforms."
      ]
@@ -4198,7 +4198,7 @@
     },
     {
      "heading": "قبل ما تضيف إعلان",
-     "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة. فالاعتبار مش الدخل لوحده.",
+     "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد. الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة. فالاعتبار مش الدخل لوحده.",
      "quotes": [
       "It streamlines ads, in-app purchasing, and analytics, using cutting-edge machine learning to maximize your revenue while maintaining a great player experience."
      ]
@@ -4231,7 +4231,7 @@
     },
     {
      "heading": "إيه اللي بتقدر تعمله",
-     "body": "بتستخدم التحليلات عشان تاخد قرارات مبنية على معلومات، و فيه ميزات تفاعل و تجميع لبيانات السلوك على الميزات التجريبية زي تحليل المؤشرات الأساسية و الـ A/B testing.",
+     "body": "بتستخدم التحليلات عشان تاخد قرارات مبنية على معلومات. فيه ميزات تفاعل و تجميع لبيانات السلوك على الميزات التجريبية زي تحليل المؤشرات الأساسية و الـ A/B testing.",
      "quotes": [
       "Use Analytics to make informed decisions",
       "gather user behavior data on your experimental features, including core metrics analysis, A/B testing"
@@ -4257,7 +4257,7 @@
    "sections": [
     {
      "heading": "نظام شراء واحد لكل المتاجر",
-     "body": "Unity IAP بيديك نظام موحّد لتنفيذ و إدارة المشتريات داخل التطبيق على أكتر من متجر، و API واحد بيتعامل مع المعاملات على منصات توزيع مختلفة.",
+     "body": "Unity IAP بيديك نظام موحّد لتنفيذ و إدارة المشتريات داخل التطبيق على أكتر من متجر. API واحد بيتعامل مع المعاملات على منصات توزيع مختلفة.",
      "quotes": [
       "Unity In-App Purchasing (IAP) provides a unified system for you to implement and manage in-app purchases across multiple stores.",
       "Unity IAP provides a unified API to manage transactions across multiple digital distribution platforms, simplifying purchase implementation and management across different stores."
@@ -4290,7 +4290,7 @@
    "sections": [
     {
      "heading": "تلات خدمات تحت API واحد",
-     "body": "الـ Multiplayer Services SDK بيجمع Lobby و Matchmaker و Relay تحت API واحد بدل تلات SDKs منفصلين، و ده بيقلل التعقيد مع الاحتفاظ بقدرات البنية التحتية.",
+     "body": "الـ Multiplayer Services SDK بيجمع Lobby و Matchmaker و Relay تحت API واحد بدل تلات SDKs منفصلين. ده بيقلل التعقيد مع الاحتفاظ بقدرات البنية التحتية.",
      "quotes": [
       "The Multiplayer Services (MPS) SDK unifies Lobby, Matchmaker, and Relay under a single, cohesive API, replacing their individual SDKs."
      ]
@@ -4330,7 +4330,7 @@
    "sections": [
     {
      "heading": "قبل النشر فيه تصريحات إجبارية",
-     "body": "صفحة App content في Play Console هي المكان اللي بتقدّم فيه التصريحات الأمنية و السياسية و القانونية الإجبارية قبل النشر، و هي اللي بتعرف جوجل محتوى تطبيقك.",
+     "body": "صفحة App content في Play Console هي المكان اللي بتقدّم فيه التصريحات الأمنية و السياسية و القانونية الإجبارية قبل النشر. هي اللي بتعرف جوجل محتوى تطبيقك.",
      "quotes": [
       "to submit mandatory safety, policy, and legal declarations before publishing",
       "The App content page lets us know about the content of your app."
@@ -4347,7 +4347,7 @@
     },
     {
      "heading": "ليه ده جزء من الشيك ليست",
-     "body": "الهدف المعلن إن التطبيق يبقى آمن لمستخدميه و متوافق مع سياسات Google Play و مستوفي المتطلبات القانونية، و ده شرط قبل المراجعة مش بعدها.",
+     "body": "الهدف المعلن إن التطبيق يبقى آمن لمستخدميه و متوافق مع سياسات Google Play و مستوفي المتطلبات القانونية. ده شرط قبل المراجعة مش بعدها.",
      "quotes": [
       "you provide and manage the information we need to ensure that your app is safe for its intended users"
      ]

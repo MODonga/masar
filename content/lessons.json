@@ -17449,7 +17449,7 @@
    },
    {
     "heading": "ليه JSON بالذات",
-    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب. تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
     "quotes": [
      "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
     ]
@@ -17474,7 +17474,7 @@
   "sections": [
    {
     "heading": "الملف النصي بيتحول asset",
-    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset. الصيغ المدعومة بتشمل json و csv و xml و yaml. ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
     "quotes": [
      "Text assets are a format for imported text files.",
      "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
@@ -17595,7 +17595,7 @@
   "sections": [
    {
     "heading": "البول بيقلل تكلفة الإنشاء",
-    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني، و الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر، و ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
+    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني. الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر. ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
     "quotes": [
      "A stack-based pool of object instances of type T, which implements the IObjectPool interface.",
      "Use this class to create a pool of object instances that can be reused to reduce the overhead of instantiating and destroying objects frequently."
@@ -17603,7 +17603,7 @@
    },
    {
     "heading": "الـ Get و الـ Release",
-    "body": "الـ Get بتجيب نسخة من البول، و لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor، و الـ Release بترجع النسخة للبول تاني.",
+    "body": "الـ Get بتجيب نسخة من البول. لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor. الـ Release بترجع النسخة للبول تاني.",
     "quotes": [
      "If the pool is empty then a new instance is created using the method passed as the createFunc parameter to the constructor."
     ]
@@ -17736,14 +17736,14 @@
   "sections": [
    {
     "heading": "الـ assembly ملف JSON",
-    "body": "في Unity تقدر تقسّم الكود لـ assemblies، و ملف الـ Assembly Definition نفسه ملف JSON، و فيه الـ references اللي بتحدد مين يشوف مين.",
+    "body": "في Unity تقدر تقسّم الكود لـ assemblies. ملف الـ Assembly Definition نفسه ملف JSON. فيه الـ references اللي بتحدد مين يشوف مين.",
     "quotes": [
      "Assembly Definition and Assembly Definition Reference assets are JSON files."
     ]
    },
    {
     "heading": "تعدله من بره المحرر",
-    "body": "تقدر تعدل الملف من الـ Inspector، و تقدر كمان تعدل الـ JSON نفسه بأداة خارجية، و ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
+    "body": "تقدر تعدل الملف من الـ Inspector. تقدر كمان تعدل الـ JSON نفسه بأداة خارجية. ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
     "quotes": [
      "You can edit the asset files inside the Unity Editor using the Inspector window, but you can also modify the JSON content directly with an external tool."
     ]
@@ -17835,7 +17835,7 @@
   "sections": [
    {
     "heading": "التحدي",
-    "body": "اختبار لعبة multiplayer مختلف: محتاج تشغّل أكتر من نسخة في نفس الوقت، و في نفس الوقت تفضل تعدل في الكود بسرعة و تتأكد إن التعديل شغال في سيناريو شبكة.",
+    "body": "اختبار لعبة multiplayer مختلف: محتاج تشغّل أكتر من نسخة في نفس الوقت. في نفس الوقت تفضل تعدل في الكود بسرعة و تتأكد إن التعديل شغال في سيناريو شبكة.",
     "quotes": [
      "Testing a multiplayer game presents unique challenges: You need to run multiple instances of the game to test multiplayer scenarios.",
      "You also need to iterate quickly on custom code and asset changes and validate work in a multiplayer scenario."
@@ -17942,7 +17942,7 @@
    },
    {
     "heading": "أساس لكل حاجة",
-    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي، و الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
+    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي. الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
     "quotes": [
      "NetworkObjects are session-mode agnostic and used in both client-server and distributed authority contexts."
     ]
@@ -17967,7 +17967,7 @@
   "sections": [
    {
     "heading": "تزامن مستمر مش رسالة",
-    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر، و ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
+    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر. ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
     "quotes": [
      "are a way of synchronizing properties between servers and clients in a persistent manner",
      "New clients joining the game (also referred to as late-joining clients)"
@@ -18065,7 +18065,7 @@
   "sections": [
    {
     "heading": "المشكلة",
-    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب، و من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال، و يستقبل الحالة و يرسمها.",
+    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب. من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال. يستقبل الحالة و يرسمها.",
     "quotes": [
      "latency and jitter can negatively affect gameplay experience for users",
      "Without any kind of compensation for latency, the client performs two simple operations: Sends inputs from the client to the server Receives states from the server and renders them"
@@ -18099,7 +18099,7 @@
   "sections": [
    {
     "heading": "تلات خدمات تحت API واحد",
-    "body": "الـ Multiplayer Services SDK بيجمع Lobby و Matchmaker و Relay تحت API واحد بدل تلات SDKs منفصلين، و ده بيقلل التعقيد مع الاحتفاظ بقدرات البنية التحتية.",
+    "body": "الـ Multiplayer Services SDK بيجمع Lobby و Matchmaker و Relay تحت API واحد بدل تلات SDKs منفصلين. ده بيقلل التعقيد مع الاحتفاظ بقدرات البنية التحتية.",
     "quotes": [
      "The Multiplayer Services (MPS) SDK unifies Lobby, Matchmaker, and Relay under a single, cohesive API, replacing their individual SDKs."
     ]
@@ -18204,7 +18204,7 @@
   "sections": [
    {
     "heading": "قبل النشر فيه تصريحات إجبارية",
-    "body": "صفحة App content في Play Console هي المكان اللي بتقدّم فيه التصريحات الأمنية و السياسية و القانونية الإجبارية قبل النشر، و هي اللي بتعرف جوجل محتوى تطبيقك.",
+    "body": "صفحة App content في Play Console هي المكان اللي بتقدّم فيه التصريحات الأمنية و السياسية و القانونية الإجبارية قبل النشر. هي اللي بتعرف جوجل محتوى تطبيقك.",
     "quotes": [
      "to submit mandatory safety, policy, and legal declarations before publishing",
      "The App content page lets us know about the content of your app."
@@ -18221,7 +18221,7 @@
    },
    {
     "heading": "ليه ده جزء من الشيك ليست",
-    "body": "الهدف المعلن إن التطبيق يبقى آمن لمستخدميه و متوافق مع سياسات Google Play و مستوفي المتطلبات القانونية، و ده شرط قبل المراجعة مش بعدها.",
+    "body": "الهدف المعلن إن التطبيق يبقى آمن لمستخدميه و متوافق مع سياسات Google Play و مستوفي المتطلبات القانونية. ده شرط قبل المراجعة مش بعدها.",
     "quotes": [
      "you provide and manage the information we need to ensure that your app is safe for its intended users"
     ]
@@ -18287,7 +18287,7 @@
    },
    {
     "heading": "الاختيار حسب المنصة",
-    "body": "الاختيار مش واحد لكل المنصات: في صيغ مناسبة لديسكتوب، و غيرها لـ iOS و Android، و لازم تختار على أساس المنصة اللي بتنشر عليها.",
+    "body": "الاختيار مش واحد لكل المنصات: في صيغ مناسبة لديسكتوب. غيرها لـ iOS و Android. لازم تختار على أساس المنصة اللي بتنشر عليها.",
     "quotes": [
      "Choose suitable GPU texture formats for desktop, iOS and Android platforms."
     ]
@@ -18345,7 +18345,7 @@
   "sections": [
    {
     "heading": "نظام شراء واحد لكل المتاجر",
-    "body": "Unity IAP بيديك نظام موحّد لتنفيذ و إدارة المشتريات داخل التطبيق على أكتر من متجر، و API واحد بيتعامل مع المعاملات على منصات توزيع مختلفة.",
+    "body": "Unity IAP بيديك نظام موحّد لتنفيذ و إدارة المشتريات داخل التطبيق على أكتر من متجر. API واحد بيتعامل مع المعاملات على منصات توزيع مختلفة.",
     "quotes": [
      "Unity In-App Purchasing (IAP) provides a unified system for you to implement and manage in-app purchases across multiple stores.",
      "Unity IAP provides a unified API to manage transactions across multiple digital distribution platforms, simplifying purchase implementation and management across different stores."
@@ -18386,7 +18386,7 @@
    },
    {
     "heading": "قبل ما تضيف إعلان",
-    "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة. فالاعتبار مش الدخل لوحده.",
+    "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد. الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة. فالاعتبار مش الدخل لوحده.",
     "quotes": [
      "It streamlines ads, in-app purchasing, and analytics, using cutting-edge machine learning to maximize your revenue while maintaining a great player experience."
     ]
@@ -18419,7 +18419,7 @@
    },
    {
     "heading": "إيه اللي بتقدر تعمله",
-    "body": "بتستخدم التحليلات عشان تاخد قرارات مبنية على معلومات، و فيه ميزات تفاعل و تجميع لبيانات السلوك على الميزات التجريبية زي تحليل المؤشرات الأساسية و الـ A/B testing.",
+    "body": "بتستخدم التحليلات عشان تاخد قرارات مبنية على معلومات. فيه ميزات تفاعل و تجميع لبيانات السلوك على الميزات التجريبية زي تحليل المؤشرات الأساسية و الـ A/B testing.",
     "quotes": [
      "Use Analytics to make informed decisions",
      "gather user behavior data on your experimental features, including core metrics analysis, A/B testing"
@@ -19497,7 +19497,7 @@
    },
    {
     "heading": "ليه ترتيب التنفيذ يهمك",
-    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم، أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
+    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم. أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
     "quotes": [
      "For example, you might need to ensure some setup work always happens before the first frame update, or that scripts controlling the engine of a vehicle always run before those that control its steering."
     ]
@@ -19577,7 +19577,7 @@
    },
    {
     "heading": "الفايدة على الأداء",
-    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة، و كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
+    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة. كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
     "quotes": [
      "Reduced broad phase workload: The physics system skips entire groups of objects when calculating potential collisions."
     ]
@@ -19617,7 +19617,7 @@
    },
    {
     "heading": "ليه أكتر من profile",
-    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل، و بتتقدر تحدد scenes معينة لكل profile، و بتتحفظ كـ asset جاهز للـ version control.",
+    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل. بتتقدر تحدد scenes معينة لكل profile. بتتحفظ كـ asset جاهز للـ version control.",
     "quotes": [
      "Build profiles allow you to save multiple independent build configurations."
     ]
@@ -19683,7 +19683,7 @@
   "sections": [
    {
     "heading": "الـ GameObject هو الوحدة الأساسية",
-    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject، من الشخصيات و البيئة للكاميرات و الأضواء.",
+    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject. من الشخصيات و البيئة للكاميرات و الأضواء.",
     "quotes": [
      "GameObjects are the essential building blocks of any Unity project.",
      "Everything you interact with in a Unity scene is a GameObject, from characters and environments, to cameras and lights."
@@ -19698,7 +19698,7 @@
    },
    {
     "heading": "السلوك جاي من الـ components",
-    "body": "السلوك و الشكل مش جوه الـ GameObject، لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
+    "body": "السلوك و الشكل مش جوه الـ GameObject. لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
     "quotes": [
      "Add components to GameObjects Add, create, and manage components that define GameObject behavior and functionality."
     ]
@@ -19770,7 +19770,7 @@
    },
    {
     "heading": "السكربت ملف عادي",
-    "body": "بتعمل سكربت MonoBehaviour من المحرر، و الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
+    "body": "بتعمل سكربت MonoBehaviour من المحرر. الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
     "quotes": [
      "You can create new MonoBehaviour scripts in the Editor as described in Create scripts."
     ]
@@ -19842,7 +19842,7 @@
   "sections": [
    {
     "heading": "الـ prefab بيعمل إيه",
-    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
+    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة. النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
     "quotes": [
      "You can use prefabs to reuse GameObject configurations in multiple places in a scene or across different scenes in your project.",
      "The prefab system keeps all copies of a GameObject in sync, so when you make changes to a prefab asset, Unity updates all instances of that prefab automatically."
@@ -19890,7 +19890,7 @@
    },
    {
     "heading": "المحور بيديك رقم",
-    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح، و لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
+    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح. لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
     "quotes": [
      "A virtual axis (plural: axes) is mapped to a control, such as a button or a key. When the user activates the control, the axis receives a value in the range of [-1..1]."
     ]
@@ -19922,7 +19922,7 @@
   "sections": [
    {
     "heading": "الاستيراد بيعمل metadata",
-    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع، و بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
+    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع. بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
     "quotes": [
      "As part of the importing process, Unity creates metadata about any assets you import into your project.",
      "Assigns the asset a unique ID."
@@ -19937,7 +19937,7 @@
    },
    {
     "heading": "ملف الـ .meta",
-    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد، و لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
+    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد. لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
     "quotes": [
      "The.meta files contain the unique ID assigned to the asset, and values for all the asset's import settings."
     ]
@@ -19969,7 +19969,7 @@
    },
    {
     "heading": "الوقت في اللعبة مقابل الوقت الحقيقي",
-    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها، و بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
+    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها. بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
     "quotes": [
      "In-game time and real time The configurable relationship between in-game time and real time and the potential effects."
     ]
@@ -22279,7 +22279,7 @@
    },
    {
     "heading": "List Views بتفرق في الأداء",
-    "body": "لو هتعرض ليست طويلة. الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي، و ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
+    "body": "لو هتعرض ليست طويلة. الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي. ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
     "quotes": [
      "This makes them a performant choice for displaying long lists of data."
     ]
@@ -22629,7 +22629,7 @@
   "sections": [
    {
     "heading": "وقت الإقلاع",
-    "body": "الصفحة بتربط Hermes بوقت الإقلاع: تحسين في الـ start-up، و السبب إن الكود بيتجمّع لـ bytecode وقت الـ build فالشغل بيبقى اتعمل قبل ما التطبيق يفتح على الجهاز.",
+    "body": "الصفحة بتربط Hermes بوقت الإقلاع: تحسين في الـ start-up. السبب إن الكود بيتجمّع لـ bytecode وقت الـ build فالشغل بيبقى اتعمل قبل ما التطبيق يفتح على الجهاز.",
     "quotes": [
      "For many apps, using Hermes will result in improved start-up time, decreased memory usage, and smaller app size when compared to JavaScriptCore.",
      "This will compile JavaScript to Hermes Bytecode during build time which will improve your app"
@@ -23311,7 +23311,7 @@
    },
    {
     "heading": "الأمر بيبدأ بـ eas",
-    "body": "أوامر Expo Build بتبدأ بـ eas و محتاجة EAS CLI، و الأمر بيبعت المشروع و يطلع binaries قابلة للتركيب على Android و iOS.",
+    "body": "أوامر Expo Build بتبدأ بـ eas و محتاجة EAS CLI. الأمر بيبعت المشروع و يطلع binaries قابلة للتركيب على Android و iOS.",
     "quotes": [
      "The commands for Expo Build start with eas and require EAS CLI.",
      "This command sends your project to Expo Build and produces installable binaries for Android and iOS."
@@ -24318,7 +24318,7 @@
   "sections": [
    {
     "heading": "الاتجاه العرضي (cross axis)",
-    "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده، و لو الـ children بتمشي رأسي. فده بيحاذيهم أفقيًا.",
+    "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده. لو الـ children بتمشي رأسي. فده بيحاذيهم أفقيًا.",
     "quotes": [
      "alignItems aligns children in the cross direction.",
      "For example, if children are flowing vertically, alignItems controls how they align horizontally."
@@ -24480,7 +24480,7 @@
    },
    {
     "heading": "onRequestClose مش اختياري على Android",
-    "body": "الصفحة بتقول إن onRequestClose بيتنادى لما المستخدم يدوس زرار الرجوع في Android، و عشان كده الـ BackHandler events مش هتطلع طول ما الـ modal مفتوح.",
+    "body": "الصفحة بتقول إن onRequestClose بيتنادى لما المستخدم يدوس زرار الرجوع في Android. عشان كده الـ BackHandler events مش هتطلع طول ما الـ modal مفتوح.",
     "quotes": [
      "The onRequestClose callback is called when the user taps the hardware back button on Android or the menu button on Apple TV.",
      "Because of this required prop, be aware that BackHandler events will not be emitted as long as the modal is open."
@@ -24520,7 +24520,7 @@
    },
    {
     "heading": "behavior إلزامي تقريبًا",
-    "body": "الـ behavior بيحدد طريقة التفاعل مع الكيبورد، و الصفحة بتقول إن iOS و Android بيتعاملوا معاه بشكل مختلف، و بتنصح بتحديده في الحالتين.",
+    "body": "الـ behavior بيحدد طريقة التفاعل مع الكيبورد. الصفحة بتقول إن iOS و Android بيتعاملوا معاه بشكل مختلف، و بتنصح بتحديده في الحالتين.",
     "quotes": [
      "Specify how to react to the presence of the keyboard.",
      "Android and iOS both interact with this prop differently.",
@@ -24570,7 +24570,7 @@
    },
    {
     "heading": "إعداد على Android مش اختياري",
-    "body": "الصفحة بتقول إن تعديل MainActivity مطلوب، و إن الهدف منه منع crashes مرتبطة بحالة الـ View اللي مش بتتحفظ بين إعادة تشغيل الـ Activity.",
+    "body": "الصفحة بتقول إن تعديل MainActivity مطلوب. إن الهدف منه منع crashes مرتبطة بحالة الـ View اللي مش بتتحفظ بين إعادة تشغيل الـ Activity.",
     "quotes": [
      "This avoids crashes related to View state not being persisted across Activity restarts."
     ]
@@ -24626,7 +24626,7 @@
    },
    {
     "heading": "configureStore بيجمع لك الحاجات",
-    "body": "configureStore بيلف createStore و يديك إعدادات جاهزة: بيجمع الـ slice reducers، و بيضيف أي middleware تديه، و redux-thunk جوه بشكل افتراضي، و بيفتح Redux DevTools.",
+    "body": "configureStore بيلف createStore و يديك إعدادات جاهزة: بيجمع الـ slice reducers. بيضيف أي middleware تديه. redux-thunk جوه بشكل افتراضي. بيفتح Redux DevTools.",
     "quotes": [
      "It can automatically combine your slice reducers, adds whatever Redux middleware you supply, includes redux-thunk by default, and enables use of the Redux DevTools Extension."
     ]
@@ -25820,7 +25820,7 @@
   "sections": [
    {
     "heading": "الـ API لازم SSL",
-    "body": "قسم Network Security في الصفحة بيبدأ بقاعدة واحدة واضحة: أي API بتكلمه لازم يكون مشفّر بـ SSL، و الصفحة بتشرح إيه اللي الحماية دي بتمنعه.",
+    "body": "قسم Network Security في الصفحة بيبدأ بقاعدة واحدة واضحة: أي API بتكلمه لازم يكون مشفّر بـ SSL. الصفحة بتشرح إيه اللي الحماية دي بتمنعه.",
     "quotes": [
      "Your APIs should always use SSL encryption",
      "SSL encryption protects against the requested data being read in plain text between when it leaves the server and before it reaches the client."
@@ -25998,7 +25998,7 @@
    },
    {
     "heading": "قدرات مكانتش ممكنة قبل كده",
-    "body": "الصفحة بتقول إن المعمارية الجديدة بتفتح قدرات و تحسينات مكانتش ممكنة في المعمارية القديمة، و أهم مثال بتديه: قراءة الـ layout بشكل متزامن عشان المستخدم ميشوفش قفزات بين الرندر و القياس.",
+    "body": "الصفحة بتقول إن المعمارية الجديدة بتفتح قدرات و تحسينات مكانتش ممكنة في المعمارية القديمة. أهم مثال بتديه: قراءة الـ layout بشكل متزامن عشان المستخدم ميشوفش قفزات بين الرندر و القياس.",
     "quotes": [
      "The New Architecture unlocks capabilities and improvements that were impossible in the legacy architecture.",
      "With the New Architecture, we can avoid this issue entirely with synchronous access to layout information and properly scheduled updates such that no intermediate state is visible to users."
@@ -26032,7 +26032,7 @@
   "sections": [
    {
     "heading": "إمتى تحتاج native API",
-    "body": "ساعات التطبيق محتاج API من المنصة مش موجود في الـ JavaScript افتراضيًا، و الصفحة بتدّي مثال: APIs الدفع زي Apple Pay أو Google Pay.",
+    "body": "ساعات التطبيق محتاج API من المنصة مش موجود في الـ JavaScript افتراضيًا. الصفحة بتدّي مثال: APIs الدفع زي Apple Pay أو Google Pay.",
     "quotes": [
      "Sometimes a React Native app needs to access a native platform API that is not available by default in JavaScript, for example the native APIs to access Apple or Google Pay."
     ]
@@ -26046,7 +26046,7 @@
    },
    {
     "heading": "القديم و الجديد",
-    "body": "الصفحة بتقول إن الوحدات القديمة هتتشال لما المعمارية الجديدة تستقر، و إن الجديد بيستخدم Turbo Native Modules و Fabric Native Components لتحقيق نفس النتيجة.",
+    "body": "الصفحة بتقول إن الوحدات القديمة هتتشال لما المعمارية الجديدة تستقر. إن الجديد بيستخدم Turbo Native Modules و Fabric Native Components لتحقيق نفس النتيجة.",
     "quotes": [
      "They will be deprecated in the future when the New Architecture will be stable.",
      "The New Architecture uses Turbo Native Module and Fabric Native Components to achieve similar results."
@@ -26548,7 +26548,7 @@
    },
    {
     "heading": "Native Modules مقابل Native Components",
-    "body": "الصفحة بتفرق بين الاتنين: الـ Native Module مكتبة native من غير واجهة للمستخدم، و الـ Native Component هو view أو widget بيتعرض للتطبيق من خلال React Component.",
+    "body": "الصفحة بتفرق بين الاتنين: الـ Native Module مكتبة native من غير واجهة للمستخدم. الـ Native Component هو view أو widget بيتعرض للتطبيق من خلال React Component.",
     "quotes": [
      "Native Modules: native libraries that have no User Interface (UI) for the user.",
      "Native Component: native platform views, widgets and controllers that are available to your application's JavaScript code through React Components."
@@ -36049,7 +36049,7 @@
    },
    {
     "heading": "إزاي المرجع متقسم",
-    "body": "صفحة البداية بتقسّمه لأساسيات التصميم زي المبادئ و التصميم لكل منصة، و بعدها أسس التصميم زي الـ accessibility و الأيقونات و اللون و التخطيط.",
+    "body": "صفحة البداية بتقسّمه لأساسيات التصميم زي المبادئ و التصميم لكل منصة. بعدها أسس التصميم زي الـ accessibility و الأيقونات و اللون و التخطيط.",
     "quotes": [
      "Explore the principles that guide design across Apple platforms.",
      "Explore fundamental principles that guide design across Apple platforms."
@@ -36090,7 +36090,7 @@
    },
    {
     "heading": "التوسع مبني على إيه",
-    "body": "التوسع ده بيغطي الـ theming و الـ components و الـ motion و الـ typography، و كل تحديث فيه مبني على بحث عشان يساعدك تعمل منتج الناس تحبه.",
+    "body": "التوسع ده بيغطي الـ theming و الـ components و الـ motion و الـ typography. كل تحديث فيه مبني على بحث عشان يساعدك تعمل منتج الناس تحبه.",
     "quotes": [
      "M3 Expressive is an expansion of Material Design 3, including research-backed updates to theming, components, motion, typography, and more — all designed to help you make engaging and desirable products that users love."
     ]
@@ -36205,7 +36205,7 @@
   "sections": [
    {
     "heading": "الفيدباك بيعمل إيه",
-    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/feedback — الفيدباك بيخلي المستخدم يعرف إيه اللي بيحصل، و إيه اللي يقدر يعمله بعد كده، و نتيجة اللي عمله، و إزاي يتجنب الغلط.",
+    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/feedback — الفيدباك بيخلي المستخدم يعرف إيه اللي بيحصل. إيه اللي يقدر يعمله بعد كده. نتيجة اللي عمله. إزاي يتجنب الغلط.",
     "quotes": [
      "Feedback helps people know what’s happening, discover what they can do next, understand the results of actions, and avoid mistakes."
     ]
@@ -36312,7 +36312,7 @@
    },
    {
     "heading": "بيستخدمه المطوّر في إيه",
-    "body": "الصفحة بتعدّ استخدامات: تفتيش متقدم و لغات codegen أكتر، و مقارنة نسخ الـ frame عشان يبني على آخر spec، و مراجعة التصميمات الجاهزة بحالات و تعليقات.",
+    "body": "الصفحة بتعدّ استخدامات: تفتيش متقدم و لغات codegen أكتر. مقارنة نسخ الـ frame عشان يبني على آخر spec. مراجعة التصميمات الجاهزة بحالات و تعليقات.",
     "quotes": [
      "Access advanced inspection capabilities and more codegen languages Make sure they’re building with the latest specs by easily comparing frame versions"
     ]
@@ -36508,14 +36508,14 @@
   "sections": [
    {
     "heading": "الـ variables في التسليم",
-    "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام بتتطبق على خصائص التصميم و على خطوات الـ prototyping، و ده اللي بيخلي التسليم دقيق: القيم اسمها و مكانها مش أرقام مكتوبة باليد.",
+    "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام بتتطبق على خصائص التصميم و على خطوات الـ prototyping. ده اللي بيخلي التسليم دقيق: القيم اسمها و مكانها مش أرقام مكتوبة باليد.",
     "quotes": [
      "Variables in Figma Design store reusable values that can be applied to all kinds of design properties and prototyping actions."
     ]
    },
    {
     "heading": "design tokens و الـ modes",
-    "body": "مع الـ variables و الـ modes بتعمل design tokens و تبدّل التصميم بين سياقات زي light و dark، و المطوّر بياخد نفس الأسماء.",
+    "body": "مع الـ variables و الـ modes بتعمل design tokens و تبدّل التصميم بين سياقات زي light و dark. المطوّر بياخد نفس الأسماء.",
     "quotes": [
      "Use variables and modes to implement design tokens for your design system, switch designs between different contexts"
     ]
@@ -36698,7 +36698,7 @@
    },
    {
     "heading": "تلات حاجات بتخرج الجلسة عن المسار",
-    "body": "المقال بيسمّي تلات مصادر للانحراف: سيناريوهات مش مدعومة ببيانات، و فيدباك شخصي عن حاجة برّه سيطرة المصمم، و أسئلة برّه الموضوع أو بدري أوي على المرحلة.",
+    "body": "المقال بيسمّي تلات مصادر للانحراف: سيناريوهات مش مدعومة ببيانات. فيدباك شخصي عن حاجة برّه سيطرة المصمم. أسئلة برّه الموضوع أو بدري أوي على المرحلة.",
     "quotes": [
      "Hypothetical scenarios: Situations which are not supported by data or arguments presented for the sake of arguing",
      "Unhelpful and unactionable feedback: Personal opinions about the design or about elements outside the designer’s control",
@@ -36732,7 +36732,7 @@
   "sections": [
    {
     "heading": "إعادة تصميم اتبنت على اختبار متكرر",
-    "body": "المقال حالة حقيقية: إعادة تصميم صفحة NN/g نفسها، و اللي اتوازن فيه أهداف تصميم متعددة عن طريق prototyping سريع متكرر و usability testing. مش عن طريق الرأي.",
+    "body": "المقال حالة حقيقية: إعادة تصميم صفحة NN/g نفسها. اللي اتوازن فيه أهداف تصميم متعددة عن طريق prototyping سريع متكرر و usability testing. مش عن طريق الرأي.",
     "quotes": [
      "The NN/g homepage redesign relied on rapid iterative prototyping, and usability testing, to balance multiple design objectives."
     ]
@@ -36818,7 +36818,7 @@
   "sections": [
    {
     "heading": "المراجعة على نسخة",
-    "body": "FigJam بتستخدمها في جلسات نقد و فيدباك على التصاميم، و في جمع الملاحظات و تنظيم البحث — يعني المراجعة بتتحصل في مساحة منفصلة عن ملف التصميم.",
+    "body": "FigJam بتستخدمها في جلسات نقد و فيدباك على التصاميم. في جمع الملاحظات و تنظيم البحث — يعني المراجعة بتتحصل في مساحة منفصلة عن ملف التصميم.",
     "quotes": [
      "Run critiques or feedback sessions on designs Collect ideas, note feedback, and organize research"
     ]
@@ -36879,7 +36879,7 @@
    },
    {
     "heading": "اللي بيوظّف بيدوّر على إيه",
-    "body": "المقال جمع رأي 204 من اللي بيوظّفوا في UX، و اللي بيتكرر إنهم عايزين يشوفوا المشكلة و دورك و القيود، و العملية اللي ورا التصميم النهائي.",
+    "body": "المقال جمع رأي 204 من اللي بيوظّفوا في UX. اللي بيتكرر إنهم عايزين يشوفوا المشكلة و دورك و القيود. العملية اللي ورا التصميم النهائي.",
     "quotes": [
      "Show me how you started with an opportunity and produced real value for a user and the organization.",
      "Don’t just show me the finished product. I want to see the messy process and all the work and research that was put in to land on that shiny polished design."
@@ -36913,7 +36913,7 @@
    },
    {
     "heading": "اختار اللي يشبه الشغل اللي بتدوّر عليه",
-    "body": "قبل ما تختار. اعمل جرد لكل مشاريعك، و بعدين رتّبهم حسب الشغل اللي عايزه، و ابعد عن الشغل اللي مش بتحبه لأنك مش عايز تتعيّن فيه.",
+    "body": "قبل ما تختار. اعمل جرد لكل مشاريعك، و بعدين رتّبهم حسب الشغل اللي عايزه. ابعد عن الشغل اللي مش بتحبه لأنك مش عايز تتعيّن فيه.",
     "quotes": [
      "Prioritize projects that align to the work you’re looking for.",
      "You don’t want to promote work that you don’t like doing, so be sure to avoid adding in projects that don’t align with your future career goals."
@@ -36921,7 +36921,7 @@
    },
    {
     "heading": "أسئلة الجرد",
-    "body": "المقال بيبدأ الجرد بأسئلة عنك انت: إيه اللي انت شاطر فيه فعلًا، و إيه اللي بيميزك عن المصممين التانيين، و إيه المشاريع اللي جاب فيها أكبر قيمة.",
+    "body": "المقال بيبدأ الجرد بأسئلة عنك انت: إيه اللي انت شاطر فيه فعلًا. إيه اللي بيميزك عن المصممين التانيين. إيه المشاريع اللي جاب فيها أكبر قيمة.",
     "quotes": [
      "What am I really good at?",
      "What differentiates me from other designers?"
@@ -36986,7 +36986,7 @@
   "sections": [
    {
     "heading": "ليه بتصدّر",
-    "body": "بتصدّر عشان تشارك التصميم مع ناس، أو تنقله لأداة تانية، أو تحفظ نسخة بره Figma — و ده اللي بيحصل قبل عرض أو تسليم.",
+    "body": "بتصدّر عشان تشارك التصميم مع ناس. أو تنقله لأداة تانية. أو تحفظ نسخة بره Figma — و ده اللي بيحصل قبل عرض أو تسليم.",
     "quotes": [
      "Export content to share designs with others, move content between tools, or save copies of your work outside of Figma."
     ]
@@ -37039,7 +37039,7 @@
    },
    {
     "heading": "قاعدة الاستخدام الثابت",
-    "body": "أهم قاعدة إن اللون الواحد يبقى ليه معنى واحد في كل الواجهة، و إلا المستخدم مش هيعرف يفرّق بين حاجة تفاعلية و نص عادي.",
+    "body": "أهم قاعدة إن اللون الواحد يبقى ليه معنى واحد في كل الواجهة. إلا المستخدم مش هيعرف يفرّق بين حاجة تفاعلية و نص عادي.",
     "quotes": [
      "Avoid using the same color to mean different things.",
      "Use color consistently throughout your interface, especially when you use it to help communicate information like status or interactivity."
@@ -37446,7 +37446,7 @@
   "sections": [
    {
     "heading": "ماكرو و مايكرو",
-    "body": "الكورس بيفصل بين نوعين من التخطيط: تخطيط الصفحة الكبير اللي بيتعمل بتقنية من تقنيات CSS، و تخطيط المكونات الصغيرة اللي لازم تبقى مرنة تتحط في أي مكان.",
+    "body": "الكورس بيفصل بين نوعين من التخطيط: تخطيط الصفحة الكبير اللي بيتعمل بتقنية من تقنيات CSS. تخطيط المكونات الصغيرة اللي لازم تبقى مرنة تتحط في أي مكان.",
     "quotes": [
      "Design page layouts using a choice of CSS techniques.",
      "Build flexible components that can be placed anywhere."
@@ -37479,14 +37479,14 @@
   "sections": [
    {
     "heading": "الاسم اتغيّر",
-    "body": "الصفحة بتبدأ بتصحيح: اللي كان اسمه layout grid بقى layout guide من مايو 2025، و هو حاجة مختلفة عن خيار الـ grid في الـ auto layout.",
+    "body": "الصفحة بتبدأ بتصحيح: اللي كان اسمه layout grid بقى layout guide من مايو 2025. هو حاجة مختلفة عن خيار الـ grid في الـ auto layout.",
     "quotes": [
      "The Figma feature \"layout grid\" has been renamed to \"layout guide\" as of May 2025, and is a different feature from the grid option in auto layout."
     ]
    },
    {
     "heading": "الـ layout guide إيه",
-    "body": "الـ layout guides أدوات بصرية بتتحط على الـ frames عشان العناصر تتصفّ بضبط، و عشان التصميم يبقى منطقي و متسق على منصات و أجهزة مختلفة.",
+    "body": "الـ layout guides أدوات بصرية بتتحط على الـ frames عشان العناصر تتصفّ بضبط. عشان التصميم يبقى منطقي و متسق على منصات و أجهزة مختلفة.",
     "quotes": [
      "Layout guides are visual aids added to frames to ensure objects are precisely aligned and to help provide structure so we can keep designs logical and consistent across different platforms and devices."
     ]
@@ -37532,7 +37532,7 @@
   "sections": [
    {
     "heading": "الـ constraints للسكرينات المختلفة",
-    "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما الـ frame يتغيّر حجمه، و ده اللي بيخلي التصميم يفضل صح على مقاسات أجهزة مختلفة.",
+    "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما الـ frame يتغيّر حجمه. ده اللي بيخلي التصميم يفضل صح على مقاسات أجهزة مختلفة.",
     "quotes": [
      "Constraints tell Figma how layers should respond when you resize their frames. This helps you to control how designs look across different screen sizes and devices."
     ]
@@ -37553,7 +37553,7 @@
    },
    {
     "heading": "Left و Right",
-    "body": "Left بيخلي الطبقة تحافظ على مكانها بالنسبة للحد الشمال، و Right بالنسبة للحد اليمين؛ الفرق بينهم هو اللي يحدد هل الطبقة تتمدد ولا تفضل في مكانها.",
+    "body": "Left بيخلي الطبقة تحافظ على مكانها بالنسبة للحد الشمال. Right بالنسبة للحد اليمين؛ الفرق بينهم هو اللي يحدد هل الطبقة تتمدد ولا تفضل في مكانها.",
     "quotes": [
      "Left maintains the layer’s position, relative to the left side of the frame."
     ]
@@ -37578,21 +37578,21 @@
   "sections": [
    {
     "heading": "Figma بيعمل إيه",
-    "body": "الصفحة بتبدأ من الفكرة مش من الأدوات: Figma مكان تحوّل فيه فكرة كبيرة لمنتج حقيقي، و تشتغل فيه مع فريقك من الأول للآخر.",
+    "body": "الصفحة بتبدأ من الفكرة مش من الأدوات: Figma مكان تحوّل فيه فكرة كبيرة لمنتج حقيقي. تشتغل فيه مع فريقك من الأول للآخر.",
     "quotes": [
      "Figma lets you turn big ideas into real products. Brainstorm, design, and build with your team."
     ]
    },
    {
     "heading": "Figma Design هي الأداة الأساسية",
-    "body": "التصميم نفسه بيتعمل في Figma Design: مواقع و تطبيقات موبايل و منتجات رقمية، و مش للمصممين بس — صفحة المنتج و الكاتب و المطوّر كلهم بيشاركوا في نفس الملف.",
+    "body": "التصميم نفسه بيتعمل في Figma Design: مواقع و تطبيقات موبايل و منتجات رقمية. مش للمصممين بس — صفحة المنتج و الكاتب و المطوّر كلهم بيشاركوا في نفس الملف.",
     "quotes": [
      "Figma Design is the primary tool for people to create, share, and test designs for websites, mobile apps, and other digital products and experiences. It is a popular tool for designers, product managers, writers, developers, and helps anyone involved in the design process contribute, give feedback, and make better decisions, faster."
     ]
    },
    {
     "heading": "Dev Mode بيحوّل التصميم لكود",
-    "body": "Dev Mode مش أداة تانية. هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود، و بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
+    "body": "Dev Mode مش أداة تانية. هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود. بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
     "quotes": [
      "Dev Mode unlocks a feature set within Figma Design that helps transform your designs into code. With Dev Mode, designers and developers can stay on the same page"
     ]
@@ -37645,7 +37645,7 @@
    },
    {
     "heading": "الـ frame بيفتح لك خصائص",
-    "body": "الـ frame مش بس صندوق: بيوصّلك لـ layout guides و auto layout و constraints و prototyping، و بتقدر تعدّل أبعاده و الـ fill بتاعه زي أي طبقة.",
+    "body": "الـ frame مش بس صندوق: بيوصّلك لـ layout guides و auto layout و constraints و prototyping. بتقدر تعدّل أبعاده و الـ fill بتاعه زي أي طبقة.",
     "quotes": [
      "Frames also give you access to other features including layout guides , auto layout , constraints , and prototyping ."
     ]
@@ -37698,7 +37698,7 @@
    },
    {
     "heading": "بتستخدمها في إيه",
-    "body": "الصفحة بتعدّ: العصف الذهني، و عمل decision trees و diagrams و mind maps، و جلسات مراجعة على التصاميم، و تنظيم البحث، و إدارة الاجتماعات.",
+    "body": "الصفحة بتعدّ: العصف الذهني، و عمل decision trees و diagrams و mind maps. جلسات مراجعة على التصاميم. تنظيم البحث، و إدارة الاجتماعات.",
     "quotes": [
      "Create decision trees, diagrams, and mind maps"
     ]
@@ -37784,7 +37784,7 @@
   "sections": [
    {
     "heading": "Auto Layout بيعمل إيه",
-    "body": "في frame فيه auto layout العناصر بتترتب لوحدها على حسب الاتجاه و المسافات و الـ padding و المحاذاة، و لما المحتوى يتغيّر أو عنصر يتضاف أو يتشال التصميم بيتظبط من غير ما تحرّك حاجة بإيدك.",
+    "body": "في frame فيه auto layout العناصر بتترتب لوحدها على حسب الاتجاه و المسافات و الـ padding و المحاذاة. لما المحتوى يتغيّر أو عنصر يتضاف أو يتشال التصميم بيتظبط من غير ما تحرّك حاجة بإيدك.",
     "quotes": [
      "Elements in an auto layout frame are automatically arranged in a frame based on direction, spacing, padding, alignment, and other auto layout properties. When the content changes or elements are added, removed, or resized, the layout adjusts without requiring manual repositioning."
     ]
@@ -37798,7 +37798,7 @@
    },
    {
     "heading": "إزاي تشغّله",
-    "body": "بتختار طبقة أو أكتر و بتضغط الاختصار أو بتدوس Add auto layout من الشريط اليمين، و Figma بيحاول يخمّن الاتجاه، و تقدر تغيّره في أي وقت.",
+    "body": "بتختار طبقة أو أكتر و بتضغط الاختصار أو بتدوس Add auto layout من الشريط اليمين. Figma بيحاول يخمّن الاتجاه. تقدر تغيّره في أي وقت.",
     "quotes": [
      "To start using auto layout on designs, select one or more layers and press ⇧ Shift A or click Add auto layout from the right sidebar."
     ]
@@ -37812,7 +37812,7 @@
    },
    {
     "heading": "Wrap",
-    "body": "مع الأفقي و الرأسي فيه Wrap: العناصر بتروح سطر جديد أو عمود جديد لما المساحة تخلص، و ده اللي بيخليك تعمل أعمدة متعددة بارتفاع ثابت.",
+    "body": "مع الأفقي و الرأسي فيه Wrap: العناصر بتروح سطر جديد أو عمود جديد لما المساحة تخلص. ده اللي بيخليك تعمل أعمدة متعددة بارتفاع ثابت.",
     "quotes": [
      "Wrap moves child objects to a new row or column when they no longer fit in the frame."
     ]
@@ -37837,7 +37837,7 @@
   "sections": [
    {
     "heading": "Constraints بتحدد سلوك الطبقة",
-    "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما تكبّر أو تصغّر الـ frame اللي جواها، و ده اللي بيخليك تتحكم في شكل التصميم على مقاسات شاشات مختلفة.",
+    "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما تكبّر أو تصغّر الـ frame اللي جواها. ده اللي بيخليك تتحكم في شكل التصميم على مقاسات شاشات مختلفة.",
     "quotes": [
      "Constraints tell Figma how layers should respond when you resize their frames. This helps you to control how designs look across different screen sizes and devices."
     ]
@@ -37891,7 +37891,7 @@
    },
    {
     "heading": "مكانها في الشريط اليمين",
-    "body": "كل خصائص النص موجودة في الشريط اليمين، و اللي تقدر تعمله فيها بيعتمد على صلاحيتك على الملف: تعديل، أو استعراض في Dev Mode، أو مشاهدة كـ viewer.",
+    "body": "كل خصائص النص موجودة في الشريط اليمين. اللي تقدر تعمله فيها بيعتمد على صلاحيتك على الملف: تعديل. أو استعراض في Dev Mode. أو مشاهدة كـ viewer.",
     "quotes": [
      "You can find text-specific properties in the right sidebar . Your access and permissions will determine how you interact with text properties."
     ]
@@ -37937,7 +37937,7 @@
    },
    {
     "heading": "layer fill و stroke fill",
-    "body": "فيه فرق بين الاتنين: layer fill بيتحط جوه الطبقة (frame أو شكل أو نص)، و stroke fill هو الحد الظاهر للشكل أو المسار المفتوح. كل واحد ليه قسمه في الشريط اليمين.",
+    "body": "فيه فرق بين الاتنين: layer fill بيتحط جوه الطبقة (frame أو شكل أو نص). stroke fill هو الحد الظاهر للشكل أو المسار المفتوح. كل واحد ليه قسمه في الشريط اليمين.",
     "quotes": [
      "A layer fill is any fill applied to the inside of a layer, such as a frame, shape, or text layer. You can use the color picker in the Fill section of the right sidebar to apply layer fills. A stroke fill is the visible outline of a closed layer or open vector path."
     ]
@@ -37976,7 +37976,7 @@
   "sections": [
    {
     "heading": "Vector network إيه",
-    "body": "الـ vector networks طبقات شكل مكوّنة من مسارات vector، و المسارات دي هي اللي بتقول لـ Figma ترسم الشكل إزاي و فين تحط الـ stroke و الـ fill.",
+    "body": "الـ vector networks طبقات شكل مكوّنة من مسارات vector. المسارات دي هي اللي بتقول لـ Figma ترسم الشكل إزاي و فين تحط الـ stroke و الـ fill.",
     "quotes": [
      "Vector networks are shape layers consisting of vector paths. These paths tell Figma how to render that shape on the canvas"
     ]
@@ -38030,14 +38030,14 @@
    },
    {
     "heading": "بتعمل style لأنواع إيه",
-    "body": "الصفحة بتعدّ الأنواع: ألوان (fill و stroke و صورة و gradient و pattern)، و نص (خط و حجم و ارتفاع السطر)، و تأثيرات (ظل و blur)، و layout guides، و أنيميشن.",
+    "body": "الصفحة بتعدّ الأنواع: ألوان (fill و stroke و صورة و gradient و pattern). نص (خط و حجم و ارتفاع السطر). تأثيرات (ظل و blur). layout guides. أنيميشن.",
     "quotes": [
      "You can create styles for: Colors: Fill, stroke, image, gradient, pattern, shader fill Text: Font family, size, line height, spacing Effects: Drop shadow, inner shadow, layer blur, background blur, texture, noise, shader effect Layout guides: Row, column, grid Animations: Position, scale, rotation, size, opacity, path"
     ]
    },
    {
     "heading": "Local styles",
-    "body": "الـ local styles معرّفة جوه الملف نفسه، و بتوصلها من الشريط اليمين لما مفيش حاجة محددة، أو من الـ style picker لما تكون محدد عنصر.",
+    "body": "الـ local styles معرّفة جوه الملف نفسه. بتوصلها من الشريط اليمين لما مفيش حاجة محددة. أو من الـ style picker لما تكون محدد عنصر.",
     "quotes": [
      "Local styles are style definitions that exist in the current file. You can access local styles from the right sidebar when nothing is selected, or from the style picker when an object is selected."
     ]
@@ -38090,7 +38090,7 @@
    },
    {
     "heading": "بتصدّر إيه",
-    "body": "الصفحة بتعدّ اللي ينفع يطلع: طبقات و frames و components و groups، أو جزء من الكانفس بأداة Slice، أو صفحة كاملة، أو الملف كله بصيغة .fig.",
+    "body": "الصفحة بتعدّ اللي ينفع يطلع: طبقات و frames و components و groups. أو جزء من الكانفس بأداة Slice. أو صفحة كاملة. أو الملف كله بصيغة .fig.",
     "quotes": [
      "Layers, frames, components, groups, or sections. Learn more about selecting objects in Figma. A portion of the canvas using the Slice tool. The entire canvas of a page. The entire file as a.fig file."
     ]
@@ -38150,7 +38150,7 @@
    },
    {
     "heading": "التعليقات بتظهر فين",
-    "body": "التعليقات بتظهر على الكانفس في نفس المكان اللي اتحطت فيه، و تقدر ترد عليها من هناك، أو تديرها من الشريط اليمين، و تقدر تخفيها من العرض في أي وقت.",
+    "body": "التعليقات بتظهر على الكانفس في نفس المكان اللي اتحطت فيه. تقدر ترد عليها من هناك. أو تديرها من الشريط اليمين. تقدر تخفيها من العرض في أي وقت.",
     "quotes": [
      "When you and your team add comments to a file, they're displayed on the canvas or board in the regions or locations they were added to."
     ]
@@ -38240,7 +38240,7 @@
    },
    {
     "heading": "الـ tonal و الـ elevated",
-    "body": "الـ tonal بياخد وزن بصري أكبر و مناسب لأفعال زي add to cart و Sign in، و الـ elevated بيبرز بالظل عشان يوضح أهمية الزر.",
+    "body": "الـ tonal بياخد وزن بصري أكبر و مناسب لأفعال زي add to cart و Sign in. الـ elevated بيبرز بالظل عشان يوضح أهمية الزر.",
     "quotes": [
      "Filled tonal buttons provide more visual weight and suit functions such as \"add to cart\" and \"Sign in.\"",
      "These are for primary actions in an application, such as \"submit\" and \"save.\" The shadow effect highlights the button's importance."
@@ -38285,7 +38285,7 @@
   "sections": [
    {
     "heading": "الأيقونة الفعّالة",
-    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/icons — الأيقونة الفعّالة بتعبّر عن مفهوم واحد بطريقة الناس تفهمها على طول، و ده اللي بيفرقها عن أيقونة التطبيق اللي بتستخدم تفاصيل كتير.",
+    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/icons — الأيقونة الفعّالة بتعبّر عن مفهوم واحد بطريقة الناس تفهمها على طول. ده اللي بيفرقها عن أيقونة التطبيق اللي بتستخدم تفاصيل كتير.",
     "quotes": [
      "An effective icon is a graphic asset that expresses a single concept in ways people instantly understand."
     ]
@@ -38300,7 +38300,7 @@
    },
    {
     "heading": "الاتساق بين الأيقونات",
-    "body": "كل أيقونات الواجهة لازم تشترك في نفس الحجم و مستوى التفاصيل و سمك الخط و المنظور، و ممكن تحتاج تعدّل أبعاد أيقونة عشان تحس إنها متساوية بصريًا مع غيرها.",
+    "body": "كل أيقونات الواجهة لازم تشترك في نفس الحجم و مستوى التفاصيل و سمك الخط و المنظور. ممكن تحتاج تعدّل أبعاد أيقونة عشان تحس إنها متساوية بصريًا مع غيرها.",
     "quotes": [
      "Maintain visual consistency across all interface icons in your app."
     ]
@@ -38333,7 +38333,7 @@
    },
    {
     "heading": "إمتى تستخدم Image",
-    "body": "لو محتاج تخصيص أكتر استخدم الـ Image composable، و مكتبة Material Icon فيها أيقونات جاهزة تستخدمها في Compose من غير ما تستورد SVG بإيدك.",
+    "body": "لو محتاج تخصيص أكتر استخدم الـ Image composable. مكتبة Material Icon فيها أيقونات جاهزة تستخدمها في Compose من غير ما تستورد SVG بإيدك.",
     "quotes": [
      "You should use the Image composable for more customization options.",
      "The Material Icon library includes a set of predefined Icons that can be used in Compose without needing to import an SVG manually."
@@ -38366,7 +38366,7 @@
   "sections": [
    {
     "heading": "الزرار بيعمل إيه",
-    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/buttons — الزرار بيبدأ فعل فوري، و هو من أكتر المكونات مرونة و تخصيص، و لسه بيفضل أبسط طريقة مألوفة للمستخدم عشان يعمل مهمة.",
+    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/buttons — الزرار بيبدأ فعل فوري. هو من أكتر المكونات مرونة و تخصيص. لسه بيفضل أبسط طريقة مألوفة للمستخدم عشان يعمل مهمة.",
     "quotes": [
      "A button initiates an instantaneous action.",
      "Versatile and highly customizable, buttons give people simple, familiar ways to do tasks in your app."
@@ -38374,7 +38374,7 @@
    },
    {
     "heading": "تلات حاجات بتوصل وظيفة الزرار",
-    "body": "الزرار بيوصل وظيفته بثلاث حاجات: الشكل (حجم و لون و شكل الحواف)، و المحتوى (رمز أو نص أو الاتنين)، و الدور اللي النظام بيحدده و بيأثر على الشكل.",
+    "body": "الزرار بيوصل وظيفته بثلاث حاجات: الشكل (حجم و لون و شكل الحواف). المحتوى (رمز أو نص أو الاتنين). الدور اللي النظام بيحدده و بيأثر على الشكل.",
     "quotes": [
      "A visual style based on size, color, and shape."
     ]
@@ -38414,7 +38414,7 @@
    },
    {
     "heading": "السطر الواحد و المتعدد",
-    "body": "الحقل بيسكرول على محور واحد بس، و السلوك بيتحدد بالـ lineLimits، و إعداد SingleLine معناه إن النص ما بيلتفش و ما بيسمحش بسطور جديدة.",
+    "body": "الحقل بيسكرول على محور واحد بس. السلوك بيتحدد بالـ lineLimits. إعداد SingleLine معناه إن النص ما بيلتفش و ما بيسمحش بسطور جديدة.",
     "quotes": [
      "TextField composables support scrolling along a single axis.",
      "The scrolling behavior is determined by the lineLimits parameter.",
@@ -38544,7 +38544,7 @@
    },
    {
     "heading": "main component و instance",
-    "body": "فيه ناحية main بتحدد خصائص الـ component، و ناحية instance هي نسخة تعيد استخدامها، و بتفضل مربوطة بالـ main و بتاخد أي تحديث بيتعمل عليه.",
+    "body": "فيه ناحية main بتحدد خصائص الـ component. ناحية instance هي نسخة تعيد استخدامها. بتفضل مربوطة بالـ main و بتاخد أي تحديث بيتعمل عليه.",
     "quotes": [
      "A main component defines the properties of the component. An instance is a copy of the component you can reuse in your designs. Instances are linked to the main component and receive any updates made to the component."
     ]
@@ -38611,7 +38611,7 @@
    },
    {
     "heading": "التسمية بالسلاش",
-    "body": "Figma بتنظّم الـ components بالاسم بالسلاش: كل / في الاسم بتعمل مستوى جديد في الهرم، و بنفس الطريقة تحوّل components قديمة لـ variants.",
+    "body": "Figma بتنظّم الـ components بالاسم بالسلاش: كل / في الاسم بتعمل مستوى جديد في الهرم. بنفس الطريقة تحوّل components قديمة لـ variants.",
     "quotes": [
      "Figma uses the slash naming system to organize components in the assets tab and instance menu. Each / in a component's name will create another level of hierarchy."
     ]
@@ -38690,7 +38690,7 @@
   "sections": [
    {
     "heading": "الـ variables إيه",
-    "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام و بتتطبق على خصائص التصميم و على خطوات الـ prototyping، و بتوفر وقت في بناء الأنظمة و الـ flows المعقّدة.",
+    "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام و بتتطبق على خصائص التصميم و على خطوات الـ prototyping. بتوفر وقت في بناء الأنظمة و الـ flows المعقّدة.",
     "quotes": [
      "Variables in Figma Design store reusable values that can be applied to all kinds of design properties and prototyping actions."
     ]
@@ -38711,7 +38711,7 @@
    },
    {
     "heading": "modes و الثيمات",
-    "body": "مع الـ variables و الـ modes تعمل design tokens و تبدّل التصميم بين سياقات مختلفة زي light و dark، و الـ modes هي اللي بتحمل الفرق.",
+    "body": "مع الـ variables و الـ modes تعمل design tokens و تبدّل التصميم بين سياقات مختلفة زي light و dark. الـ modes هي اللي بتحمل الفرق.",
     "quotes": [
      "Use variables and modes to implement design tokens for your design system, switch designs between different contexts"
     ]
@@ -39173,7 +39173,7 @@
    },
    {
     "heading": "حضوري و لا عن بعد",
-    "body": "الطريقة واحدة في الحالتين. اللي بيتغير هو الأداة: كروت ورقية في الحضوري، و كروت رقمية في اللي عن بعد، و الأخيرة بقت أشهر لأن الأداة بتحلل المجموعات و الأسماء المشتركة بدل الشغل اليدوي.",
+    "body": "الطريقة واحدة في الحالتين. اللي بيتغير هو الأداة: كروت ورقية في الحضوري. كروت رقمية في اللي عن بعد. الأخيرة بقت أشهر لأن الأداة بتحلل المجموعات و الأسماء المشتركة بدل الشغل اليدوي.",
     "quotes": [
      "In-person participants use physical index cards, while remote participants use digital cards via web-based tools like Optimal Sort."
     ]
@@ -39198,7 +39198,7 @@
   "sections": [
    {
     "heading": "الاتنين بيخدموا نفس الهدف",
-    "body": "الـ user journey و الـ user flow أدوات بتصوّر إزاي الناس بتحقق أهدافها بمنتج أو خدمة، و الاتنين مبنيين على هدف المستخدم و بيتشافوا من وجهة نظره مش من وجهة نظر الشركة.",
+    "body": "الـ user journey و الـ user flow أدوات بتصوّر إزاي الناس بتحقق أهدافها بمنتج أو خدمة. الاتنين مبنيين على هدف المستخدم و بيتشافوا من وجهة نظره مش من وجهة نظر الشركة.",
     "quotes": [
      "User journeys and user flows are both UX tools that capture how people accomplish goals with certain products or services."
     ]
@@ -39368,7 +39368,7 @@
   "sections": [
    {
     "heading": "قبل التصميم",
-    "body": "FigJam بتستخدمها قبل ما تفتح ملف تصميم: عصف ذهني و تنظيم أفكار على وايت بورد، و مش محتاج معرفة بأدوات التصميم عشان تبدأ.",
+    "body": "FigJam بتستخدمها قبل ما تفتح ملف تصميم: عصف ذهني و تنظيم أفكار على وايت بورد. مش محتاج معرفة بأدوات التصميم عشان تبدأ.",
     "quotes": [
      "FigJam is an online collaboration tool you and your team can use to brainstorm, develop, and organize ideas. You don't need to have any prior knowledge of design tools to get jamming."
     ]
@@ -39553,7 +39553,7 @@
    },
    {
     "heading": "بتقلل إيه بالظبط",
-    "body": "الفايدة مش جمالية: بتشيل الغموض في طريقة عمل التصميم و بتقلل تكلفة التواصل، و بتخلي الفريق مش مضطر يفتكر قرارات التصميم الأصلية بعد شهور.",
+    "body": "الفايدة مش جمالية: بتشيل الغموض في طريقة عمل التصميم و بتقلل تكلفة التواصل. بتخلي الفريق مش مضطر يفتكر قرارات التصميم الأصلية بعد شهور.",
     "quotes": [
      "It removes uncertainty about how the design works and improves communication efficiency.",
      "Team members don’t have to remember the original design ideas."
@@ -39731,7 +39731,7 @@
   "sections": [
    {
     "heading": "الـ accessibility بتوسّع الجمهور",
-    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/accessibility — لما تصمم للـ accessibility بتوصل لجمهور أكبر و بتعمل تجربة أشمل، و الواجهة بتخلي الناس تعيش التطبيق مهما كانت قدراتهم أو طريقة استخدامهم للجهاز.",
+    "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/accessibility — لما تصمم للـ accessibility بتوصل لجمهور أكبر و بتعمل تجربة أشمل. الواجهة بتخلي الناس تعيش التطبيق مهما كانت قدراتهم أو طريقة استخدامهم للجهاز.",
     "quotes": [
      "When you design for accessibility, you reach a larger audience and create a more inclusive experience.",
      "Accessibility makes information and interactions available to everyone."
@@ -39739,7 +39739,7 @@
    },
    {
     "heading": "تلات صفات للواجهة المتاحة",
-    "body": "الصفحة بتوصف الواجهة المتاحة بتلات صفات: بديهية بتفاعلات مألوفة، و قابلة للإدراك من غير الاعتماد على وسيلة واحدة، و قابلة للتكيّف مع إعدادات المستخدم.",
+    "body": "الصفحة بتوصف الواجهة المتاحة بتلات صفات: بديهية بتفاعلات مألوفة. قابلة للإدراك من غير الاعتماد على وسيلة واحدة. قابلة للتكيّف مع إعدادات المستخدم.",
     "quotes": [
      "Your interface uses familiar and consistent interactions that make tasks straightforward to perform.",
      "Your interface doesn’t rely on any single method to convey information. People can access and interact with your content, whether they use sight, hearing, speech, or touch.",
@@ -40489,7 +40489,7 @@
    },
    {
     "heading": "ميزانية أداء و تحميل عند الحاجة",
-    "body": "الـ performance budget حد بتحطه عشان تمنع إن الأداء يسوء مع الوقت، و الـ lazy loading استراتيجية إن الموارد غير الحرجة تتحمّل وقت ما تحتاجها بس.",
+    "body": "الـ performance budget حد بتحطه عشان تمنع إن الأداء يسوء مع الوقت. الـ lazy loading استراتيجية إن الموارد غير الحرجة تتحمّل وقت ما تحتاجها بس.",
     "quotes": [
      "A performance budget is a limit to prevent regressions.",
      "Lazy loading is a strategy to identify resources as non-blocking (non-critical) and load these only when needed."
@@ -40723,7 +40723,7 @@
    },
    {
     "heading": "الـ async Server Components",
-    "body": "الـ async Server Components جديدة على React، و Vitest مش بيدعمها حاليًا؛ الاختبارات الشغالة للـ synchronous Server و Client Components، و الـ async بيتغطى بـ E2E.",
+    "body": "الـ async Server Components جديدة على React. Vitest مش بيدعمها حاليًا؛ الاختبارات الشغالة للـ synchronous Server و Client Components. الـ async بيتغطى بـ E2E.",
     "quotes": [
      "Since `async` Server Components are new to the React ecosystem, Vitest currently does not support them. While you can still run unit tests for synchronous Server and Client Components, we recommend using E2E tests for `async` components."
     ]
@@ -40755,7 +40755,7 @@
   "sections": [
    {
     "heading": "Jest مع Next.js",
-    "body": "Jest و React Testing Library بيتستخدموا في الـ unit testing و الـ snapshot testing، و الصفحة بتمشي معاك في الإعداد و أول اختبار.",
+    "body": "Jest و React Testing Library بيتستخدموا في الـ unit testing و الـ snapshot testing. الصفحة بتمشي معاك في الإعداد و أول اختبار.",
     "quotes": [
      "Jest and React Testing Library are frequently used together for Unit Testing and Snapshot Testing. This guide will show you how to set up Jest with Next.js and write your first tests."
     ]

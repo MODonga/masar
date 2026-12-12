@@ -248,21 +248,21 @@
    "sections": [
     {
      "heading": "Figma بيعمل إيه",
-     "body": "الصفحة بتبدأ من الفكرة مش من الأدوات: Figma مكان تحوّل فيه فكرة كبيرة لمنتج حقيقي، و تشتغل فيه مع فريقك من الأول للآخر.",
+     "body": "الصفحة بتبدأ من الفكرة مش من الأدوات: Figma مكان تحوّل فيه فكرة كبيرة لمنتج حقيقي. تشتغل فيه مع فريقك من الأول للآخر.",
      "quotes": [
       "Figma lets you turn big ideas into real products. Brainstorm, design, and build with your team."
      ]
     },
     {
      "heading": "Figma Design هي الأداة الأساسية",
-     "body": "التصميم نفسه بيتعمل في Figma Design: مواقع و تطبيقات موبايل و منتجات رقمية، و مش للمصممين بس — صفحة المنتج و الكاتب و المطوّر كلهم بيشاركوا في نفس الملف.",
+     "body": "التصميم نفسه بيتعمل في Figma Design: مواقع و تطبيقات موبايل و منتجات رقمية. مش للمصممين بس — صفحة المنتج و الكاتب و المطوّر كلهم بيشاركوا في نفس الملف.",
      "quotes": [
       "Figma Design is the primary tool for people to create, share, and test designs for websites, mobile apps, and other digital products and experiences. It is a popular tool for designers, product managers, writers, developers, and helps anyone involved in the design process contribute, give feedback, and make better decisions, faster."
      ]
     },
     {
      "heading": "Dev Mode بيحوّل التصميم لكود",
-     "body": "Dev Mode مش أداة تانية. هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود، و بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
+     "body": "Dev Mode مش أداة تانية. هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود. بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
      "quotes": [
       "Dev Mode unlocks a feature set within Figma Design that helps transform your designs into code. With Dev Mode, designers and developers can stay on the same page"
      ]
@@ -315,7 +315,7 @@
     },
     {
      "heading": "الـ frame بيفتح لك خصائص",
-     "body": "الـ frame مش بس صندوق: بيوصّلك لـ layout guides و auto layout و constraints و prototyping، و بتقدر تعدّل أبعاده و الـ fill بتاعه زي أي طبقة.",
+     "body": "الـ frame مش بس صندوق: بيوصّلك لـ layout guides و auto layout و constraints و prototyping. بتقدر تعدّل أبعاده و الـ fill بتاعه زي أي طبقة.",
      "quotes": [
       "Frames also give you access to other features including layout guides , auto layout , constraints , and prototyping ."
      ]
@@ -354,7 +354,7 @@
    "sections": [
     {
      "heading": "Auto Layout بيعمل إيه",
-     "body": "في frame فيه auto layout العناصر بتترتب لوحدها على حسب الاتجاه و المسافات و الـ padding و المحاذاة، و لما المحتوى يتغيّر أو عنصر يتضاف أو يتشال التصميم بيتظبط من غير ما تحرّك حاجة بإيدك.",
+     "body": "في frame فيه auto layout العناصر بتترتب لوحدها على حسب الاتجاه و المسافات و الـ padding و المحاذاة. لما المحتوى يتغيّر أو عنصر يتضاف أو يتشال التصميم بيتظبط من غير ما تحرّك حاجة بإيدك.",
      "quotes": [
       "Elements in an auto layout frame are automatically arranged in a frame based on direction, spacing, padding, alignment, and other auto layout properties. When the content changes or elements are added, removed, or resized, the layout adjusts without requiring manual repositioning."
      ]
@@ -368,7 +368,7 @@
     },
     {
      "heading": "إزاي تشغّله",
-     "body": "بتختار طبقة أو أكتر و بتضغط الاختصار أو بتدوس Add auto layout من الشريط اليمين، و Figma بيحاول يخمّن الاتجاه، و تقدر تغيّره في أي وقت.",
+     "body": "بتختار طبقة أو أكتر و بتضغط الاختصار أو بتدوس Add auto layout من الشريط اليمين. Figma بيحاول يخمّن الاتجاه. تقدر تغيّره في أي وقت.",
      "quotes": [
       "To start using auto layout on designs, select one or more layers and press ⇧ Shift A or click Add auto layout from the right sidebar."
      ]
@@ -382,7 +382,7 @@
     },
     {
      "heading": "Wrap",
-     "body": "مع الأفقي و الرأسي فيه Wrap: العناصر بتروح سطر جديد أو عمود جديد لما المساحة تخلص، و ده اللي بيخليك تعمل أعمدة متعددة بارتفاع ثابت.",
+     "body": "مع الأفقي و الرأسي فيه Wrap: العناصر بتروح سطر جديد أو عمود جديد لما المساحة تخلص. ده اللي بيخليك تعمل أعمدة متعددة بارتفاع ثابت.",
      "quotes": [
       "Wrap moves child objects to a new row or column when they no longer fit in the frame."
      ]
@@ -407,7 +407,7 @@
    "sections": [
     {
      "heading": "Constraints بتحدد سلوك الطبقة",
-     "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما تكبّر أو تصغّر الـ frame اللي جواها، و ده اللي بيخليك تتحكم في شكل التصميم على مقاسات شاشات مختلفة.",
+     "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما تكبّر أو تصغّر الـ frame اللي جواها. ده اللي بيخليك تتحكم في شكل التصميم على مقاسات شاشات مختلفة.",
      "quotes": [
       "Constraints tell Figma how layers should respond when you resize their frames. This helps you to control how designs look across different screen sizes and devices."
      ]
@@ -461,7 +461,7 @@
     },
     {
      "heading": "مكانها في الشريط اليمين",
-     "body": "كل خصائص النص موجودة في الشريط اليمين، و اللي تقدر تعمله فيها بيعتمد على صلاحيتك على الملف: تعديل، أو استعراض في Dev Mode، أو مشاهدة كـ viewer.",
+     "body": "كل خصائص النص موجودة في الشريط اليمين. اللي تقدر تعمله فيها بيعتمد على صلاحيتك على الملف: تعديل. أو استعراض في Dev Mode. أو مشاهدة كـ viewer.",
      "quotes": [
       "You can find text-specific properties in the right sidebar . Your access and permissions will determine how you interact with text properties."
      ]
@@ -507,7 +507,7 @@
     },
     {
      "heading": "layer fill و stroke fill",
-     "body": "فيه فرق بين الاتنين: layer fill بيتحط جوه الطبقة (frame أو شكل أو نص)، و stroke fill هو الحد الظاهر للشكل أو المسار المفتوح. كل واحد ليه قسمه في الشريط اليمين.",
+     "body": "فيه فرق بين الاتنين: layer fill بيتحط جوه الطبقة (frame أو شكل أو نص). stroke fill هو الحد الظاهر للشكل أو المسار المفتوح. كل واحد ليه قسمه في الشريط اليمين.",
      "quotes": [
       "A layer fill is any fill applied to the inside of a layer, such as a frame, shape, or text layer. You can use the color picker in the Fill section of the right sidebar to apply layer fills. A stroke fill is the visible outline of a closed layer or open vector path."
      ]
@@ -546,7 +546,7 @@
    "sections": [
     {
      "heading": "Vector network إيه",
-     "body": "الـ vector networks طبقات شكل مكوّنة من مسارات vector، و المسارات دي هي اللي بتقول لـ Figma ترسم الشكل إزاي و فين تحط الـ stroke و الـ fill.",
+     "body": "الـ vector networks طبقات شكل مكوّنة من مسارات vector. المسارات دي هي اللي بتقول لـ Figma ترسم الشكل إزاي و فين تحط الـ stroke و الـ fill.",
      "quotes": [
       "Vector networks are shape layers consisting of vector paths. These paths tell Figma how to render that shape on the canvas"
      ]
@@ -600,14 +600,14 @@
     },
     {
      "heading": "بتعمل style لأنواع إيه",
-     "body": "الصفحة بتعدّ الأنواع: ألوان (fill و stroke و صورة و gradient و pattern)، و نص (خط و حجم و ارتفاع السطر)، و تأثيرات (ظل و blur)، و layout guides، و أنيميشن.",
+     "body": "الصفحة بتعدّ الأنواع: ألوان (fill و stroke و صورة و gradient و pattern). نص (خط و حجم و ارتفاع السطر). تأثيرات (ظل و blur). layout guides. أنيميشن.",
      "quotes": [
       "You can create styles for: Colors: Fill, stroke, image, gradient, pattern, shader fill Text: Font family, size, line height, spacing Effects: Drop shadow, inner shadow, layer blur, background blur, texture, noise, shader effect Layout guides: Row, column, grid Animations: Position, scale, rotation, size, opacity, path"
      ]
     },
     {
      "heading": "Local styles",
-     "body": "الـ local styles معرّفة جوه الملف نفسه، و بتوصلها من الشريط اليمين لما مفيش حاجة محددة، أو من الـ style picker لما تكون محدد عنصر.",
+     "body": "الـ local styles معرّفة جوه الملف نفسه. بتوصلها من الشريط اليمين لما مفيش حاجة محددة. أو من الـ style picker لما تكون محدد عنصر.",
      "quotes": [
       "Local styles are style definitions that exist in the current file. You can access local styles from the right sidebar when nothing is selected, or from the style picker when an object is selected."
      ]
@@ -660,7 +660,7 @@
     },
     {
      "heading": "بتصدّر إيه",
-     "body": "الصفحة بتعدّ اللي ينفع يطلع: طبقات و frames و components و groups، أو جزء من الكانفس بأداة Slice، أو صفحة كاملة، أو الملف كله بصيغة .fig.",
+     "body": "الصفحة بتعدّ اللي ينفع يطلع: طبقات و frames و components و groups. أو جزء من الكانفس بأداة Slice. أو صفحة كاملة. أو الملف كله بصيغة .fig.",
      "quotes": [
       "Layers, frames, components, groups, or sections. Learn more about selecting objects in Figma. A portion of the canvas using the Slice tool. The entire canvas of a page. The entire file as a.fig file."
      ]
@@ -720,7 +720,7 @@
     },
     {
      "heading": "التعليقات بتظهر فين",
-     "body": "التعليقات بتظهر على الكانفس في نفس المكان اللي اتحطت فيه، و تقدر ترد عليها من هناك، أو تديرها من الشريط اليمين، و تقدر تخفيها من العرض في أي وقت.",
+     "body": "التعليقات بتظهر على الكانفس في نفس المكان اللي اتحطت فيه. تقدر ترد عليها من هناك. أو تديرها من الشريط اليمين. تقدر تخفيها من العرض في أي وقت.",
      "quotes": [
       "When you and your team add comments to a file, they're displayed on the canvas or board in the regions or locations they were added to."
      ]
@@ -766,7 +766,7 @@
     },
     {
      "heading": "main component و instance",
-     "body": "فيه ناحية main بتحدد خصائص الـ component، و ناحية instance هي نسخة تعيد استخدامها، و بتفضل مربوطة بالـ main و بتاخد أي تحديث بيتعمل عليه.",
+     "body": "فيه ناحية main بتحدد خصائص الـ component. ناحية instance هي نسخة تعيد استخدامها. بتفضل مربوطة بالـ main و بتاخد أي تحديث بيتعمل عليه.",
      "quotes": [
       "A main component defines the properties of the component. An instance is a copy of the component you can reuse in your designs. Instances are linked to the main component and receive any updates made to the component."
      ]
@@ -833,7 +833,7 @@
     },
     {
      "heading": "التسمية بالسلاش",
-     "body": "Figma بتنظّم الـ components بالاسم بالسلاش: كل / في الاسم بتعمل مستوى جديد في الهرم، و بنفس الطريقة تحوّل components قديمة لـ variants.",
+     "body": "Figma بتنظّم الـ components بالاسم بالسلاش: كل / في الاسم بتعمل مستوى جديد في الهرم. بنفس الطريقة تحوّل components قديمة لـ variants.",
      "quotes": [
       "Figma uses the slash naming system to organize components in the assets tab and instance menu. Each / in a component's name will create another level of hierarchy."
      ]
@@ -912,7 +912,7 @@
    "sections": [
     {
      "heading": "الـ variables إيه",
-     "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام و بتتطبق على خصائص التصميم و على خطوات الـ prototyping، و بتوفر وقت في بناء الأنظمة و الـ flows المعقّدة.",
+     "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام و بتتطبق على خصائص التصميم و على خطوات الـ prototyping. بتوفر وقت في بناء الأنظمة و الـ flows المعقّدة.",
      "quotes": [
       "Variables in Figma Design store reusable values that can be applied to all kinds of design properties and prototyping actions."
      ]
@@ -933,7 +933,7 @@
     },
     {
      "heading": "modes و الثيمات",
-     "body": "مع الـ variables و الـ modes تعمل design tokens و تبدّل التصميم بين سياقات مختلفة زي light و dark، و الـ modes هي اللي بتحمل الفرق.",
+     "body": "مع الـ variables و الـ modes تعمل design tokens و تبدّل التصميم بين سياقات مختلفة زي light و dark. الـ modes هي اللي بتحمل الفرق.",
      "quotes": [
       "Use variables and modes to implement design tokens for your design system, switch designs between different contexts"
      ]
@@ -1071,7 +1071,7 @@
     },
     {
      "heading": "بيستخدمه المطوّر في إيه",
-     "body": "الصفحة بتعدّ استخدامات: تفتيش متقدم و لغات codegen أكتر، و مقارنة نسخ الـ frame عشان يبني على آخر spec، و مراجعة التصميمات الجاهزة بحالات و تعليقات.",
+     "body": "الصفحة بتعدّ استخدامات: تفتيش متقدم و لغات codegen أكتر. مقارنة نسخ الـ frame عشان يبني على آخر spec. مراجعة التصميمات الجاهزة بحالات و تعليقات.",
      "quotes": [
       "Access advanced inspection capabilities and more codegen languages Make sure they’re building with the latest specs by easily comparing frame versions"
      ]
@@ -1156,14 +1156,14 @@
    "sections": [
     {
      "heading": "الـ variables في التسليم",
-     "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام بتتطبق على خصائص التصميم و على خطوات الـ prototyping، و ده اللي بيخلي التسليم دقيق: القيم اسمها و مكانها مش أرقام مكتوبة باليد.",
+     "body": "الـ variables بتخزّن قيم قابلة لإعادة الاستخدام بتتطبق على خصائص التصميم و على خطوات الـ prototyping. ده اللي بيخلي التسليم دقيق: القيم اسمها و مكانها مش أرقام مكتوبة باليد.",
      "quotes": [
       "Variables in Figma Design store reusable values that can be applied to all kinds of design properties and prototyping actions."
      ]
     },
     {
      "heading": "design tokens و الـ modes",
-     "body": "مع الـ variables و الـ modes بتعمل design tokens و تبدّل التصميم بين سياقات زي light و dark، و المطوّر بياخد نفس الأسماء.",
+     "body": "مع الـ variables و الـ modes بتعمل design tokens و تبدّل التصميم بين سياقات زي light و dark. المطوّر بياخد نفس الأسماء.",
      "quotes": [
       "Use variables and modes to implement design tokens for your design system, switch designs between different contexts"
      ]
@@ -1248,14 +1248,14 @@
    "sections": [
     {
      "heading": "الاسم اتغيّر",
-     "body": "الصفحة بتبدأ بتصحيح: اللي كان اسمه layout grid بقى layout guide من مايو 2025، و هو حاجة مختلفة عن خيار الـ grid في الـ auto layout.",
+     "body": "الصفحة بتبدأ بتصحيح: اللي كان اسمه layout grid بقى layout guide من مايو 2025. هو حاجة مختلفة عن خيار الـ grid في الـ auto layout.",
      "quotes": [
       "The Figma feature \"layout grid\" has been renamed to \"layout guide\" as of May 2025, and is a different feature from the grid option in auto layout."
      ]
     },
     {
      "heading": "الـ layout guide إيه",
-     "body": "الـ layout guides أدوات بصرية بتتحط على الـ frames عشان العناصر تتصفّ بضبط، و عشان التصميم يبقى منطقي و متسق على منصات و أجهزة مختلفة.",
+     "body": "الـ layout guides أدوات بصرية بتتحط على الـ frames عشان العناصر تتصفّ بضبط. عشان التصميم يبقى منطقي و متسق على منصات و أجهزة مختلفة.",
      "quotes": [
       "Layout guides are visual aids added to frames to ensure objects are precisely aligned and to help provide structure so we can keep designs logical and consistent across different platforms and devices."
      ]
@@ -1315,7 +1315,7 @@
     },
     {
      "heading": "بتستخدمها في إيه",
-     "body": "الصفحة بتعدّ: العصف الذهني، و عمل decision trees و diagrams و mind maps، و جلسات مراجعة على التصاميم، و تنظيم البحث، و إدارة الاجتماعات.",
+     "body": "الصفحة بتعدّ: العصف الذهني، و عمل decision trees و diagrams و mind maps. جلسات مراجعة على التصاميم. تنظيم البحث، و إدارة الاجتماعات.",
      "quotes": [
       "Create decision trees, diagrams, and mind maps"
      ]
@@ -1439,7 +1439,7 @@
    "sections": [
     {
      "heading": "الـ constraints للسكرينات المختلفة",
-     "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما الـ frame يتغيّر حجمه، و ده اللي بيخلي التصميم يفضل صح على مقاسات أجهزة مختلفة.",
+     "body": "الـ constraints بتقول لـ Figma الطبقة تتصرف إزاي لما الـ frame يتغيّر حجمه. ده اللي بيخلي التصميم يفضل صح على مقاسات أجهزة مختلفة.",
      "quotes": [
       "Constraints tell Figma how layers should respond when you resize their frames. This helps you to control how designs look across different screen sizes and devices."
      ]
@@ -1460,7 +1460,7 @@
     },
     {
      "heading": "Left و Right",
-     "body": "Left بيخلي الطبقة تحافظ على مكانها بالنسبة للحد الشمال، و Right بالنسبة للحد اليمين؛ الفرق بينهم هو اللي يحدد هل الطبقة تتمدد ولا تفضل في مكانها.",
+     "body": "Left بيخلي الطبقة تحافظ على مكانها بالنسبة للحد الشمال. Right بالنسبة للحد اليمين؛ الفرق بينهم هو اللي يحدد هل الطبقة تتمدد ولا تفضل في مكانها.",
      "quotes": [
       "Left maintains the layer’s position, relative to the left side of the frame."
      ]
@@ -1485,7 +1485,7 @@
    "sections": [
     {
      "heading": "قبل التصميم",
-     "body": "FigJam بتستخدمها قبل ما تفتح ملف تصميم: عصف ذهني و تنظيم أفكار على وايت بورد، و مش محتاج معرفة بأدوات التصميم عشان تبدأ.",
+     "body": "FigJam بتستخدمها قبل ما تفتح ملف تصميم: عصف ذهني و تنظيم أفكار على وايت بورد. مش محتاج معرفة بأدوات التصميم عشان تبدأ.",
      "quotes": [
       "FigJam is an online collaboration tool you and your team can use to brainstorm, develop, and organize ideas. You don't need to have any prior knowledge of design tools to get jamming."
      ]
@@ -1577,7 +1577,7 @@
    "sections": [
     {
      "heading": "ليه بتصدّر",
-     "body": "بتصدّر عشان تشارك التصميم مع ناس، أو تنقله لأداة تانية، أو تحفظ نسخة بره Figma — و ده اللي بيحصل قبل عرض أو تسليم.",
+     "body": "بتصدّر عشان تشارك التصميم مع ناس. أو تنقله لأداة تانية. أو تحفظ نسخة بره Figma — و ده اللي بيحصل قبل عرض أو تسليم.",
      "quotes": [
       "Export content to share designs with others, move content between tools, or save copies of your work outside of Figma."
      ]
@@ -1776,7 +1776,7 @@
    "sections": [
     {
      "heading": "المراجعة على نسخة",
-     "body": "FigJam بتستخدمها في جلسات نقد و فيدباك على التصاميم، و في جمع الملاحظات و تنظيم البحث — يعني المراجعة بتتحصل في مساحة منفصلة عن ملف التصميم.",
+     "body": "FigJam بتستخدمها في جلسات نقد و فيدباك على التصاميم. في جمع الملاحظات و تنظيم البحث — يعني المراجعة بتتحصل في مساحة منفصلة عن ملف التصميم.",
      "quotes": [
       "Run critiques or feedback sessions on designs Collect ideas, note feedback, and organize research"
      ]

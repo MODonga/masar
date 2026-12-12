@@ -9073,7 +9073,7 @@
     },
     {
      "heading": "ميزانية أداء و تحميل عند الحاجة",
-     "body": "الـ performance budget حد بتحطه عشان تمنع إن الأداء يسوء مع الوقت، و الـ lazy loading استراتيجية إن الموارد غير الحرجة تتحمّل وقت ما تحتاجها بس.",
+     "body": "الـ performance budget حد بتحطه عشان تمنع إن الأداء يسوء مع الوقت. الـ lazy loading استراتيجية إن الموارد غير الحرجة تتحمّل وقت ما تحتاجها بس.",
      "quotes": [
       "A performance budget is a limit to prevent regressions.",
       "Lazy loading is a strategy to identify resources as non-blocking (non-critical) and load these only when needed."
@@ -9155,7 +9155,7 @@
     },
     {
      "heading": "اللي بيوظّف بيدوّر على إيه",
-     "body": "المقال جمع رأي 204 من اللي بيوظّفوا في UX، و اللي بيتكرر إنهم عايزين يشوفوا المشكلة و دورك و القيود، و العملية اللي ورا التصميم النهائي.",
+     "body": "المقال جمع رأي 204 من اللي بيوظّفوا في UX. اللي بيتكرر إنهم عايزين يشوفوا المشكلة و دورك و القيود. العملية اللي ورا التصميم النهائي.",
      "quotes": [
       "Show me how you started with an opportunity and produced real value for a user and the organization.",
       "Don’t just show me the finished product. I want to see the messy process and all the work and research that was put in to land on that shiny polished design."
@@ -9188,7 +9188,7 @@
     },
     {
      "heading": "تلات حاجات بتخرج الجلسة عن المسار",
-     "body": "المقال بيسمّي تلات مصادر للانحراف: سيناريوهات مش مدعومة ببيانات، و فيدباك شخصي عن حاجة برّه سيطرة المصمم، و أسئلة برّه الموضوع أو بدري أوي على المرحلة.",
+     "body": "المقال بيسمّي تلات مصادر للانحراف: سيناريوهات مش مدعومة ببيانات. فيدباك شخصي عن حاجة برّه سيطرة المصمم. أسئلة برّه الموضوع أو بدري أوي على المرحلة.",
      "quotes": [
       "Hypothetical scenarios: Situations which are not supported by data or arguments presented for the sake of arguing",
       "Unhelpful and unactionable feedback: Personal opinions about the design or about elements outside the designer’s control",
@@ -9222,7 +9222,7 @@
    "sections": [
     {
      "heading": "إعادة تصميم اتبنت على اختبار متكرر",
-     "body": "المقال حالة حقيقية: إعادة تصميم صفحة NN/g نفسها، و اللي اتوازن فيه أهداف تصميم متعددة عن طريق prototyping سريع متكرر و usability testing. مش عن طريق الرأي.",
+     "body": "المقال حالة حقيقية: إعادة تصميم صفحة NN/g نفسها. اللي اتوازن فيه أهداف تصميم متعددة عن طريق prototyping سريع متكرر و usability testing. مش عن طريق الرأي.",
      "quotes": [
       "The NN/g homepage redesign relied on rapid iterative prototyping, and usability testing, to balance multiple design objectives."
      ]
@@ -9395,7 +9395,7 @@
     },
     {
      "heading": "حضوري و لا عن بعد",
-     "body": "الطريقة واحدة في الحالتين. اللي بيتغير هو الأداة: كروت ورقية في الحضوري، و كروت رقمية في اللي عن بعد، و الأخيرة بقت أشهر لأن الأداة بتحلل المجموعات و الأسماء المشتركة بدل الشغل اليدوي.",
+     "body": "الطريقة واحدة في الحالتين. اللي بيتغير هو الأداة: كروت ورقية في الحضوري. كروت رقمية في اللي عن بعد. الأخيرة بقت أشهر لأن الأداة بتحلل المجموعات و الأسماء المشتركة بدل الشغل اليدوي.",
      "quotes": [
       "In-person participants use physical index cards, while remote participants use digital cards via web-based tools like Optimal Sort."
      ]
@@ -9460,7 +9460,7 @@
    "sections": [
     {
      "heading": "الاتنين بيخدموا نفس الهدف",
-     "body": "الـ user journey و الـ user flow أدوات بتصوّر إزاي الناس بتحقق أهدافها بمنتج أو خدمة، و الاتنين مبنيين على هدف المستخدم و بيتشافوا من وجهة نظره مش من وجهة نظر الشركة.",
+     "body": "الـ user journey و الـ user flow أدوات بتصوّر إزاي الناس بتحقق أهدافها بمنتج أو خدمة. الاتنين مبنيين على هدف المستخدم و بيتشافوا من وجهة نظره مش من وجهة نظر الشركة.",
      "quotes": [
       "User journeys and user flows are both UX tools that capture how people accomplish goals with certain products or services."
      ]
@@ -9506,7 +9506,7 @@
     },
     {
      "heading": "بتقلل إيه بالظبط",
-     "body": "الفايدة مش جمالية: بتشيل الغموض في طريقة عمل التصميم و بتقلل تكلفة التواصل، و بتخلي الفريق مش مضطر يفتكر قرارات التصميم الأصلية بعد شهور.",
+     "body": "الفايدة مش جمالية: بتشيل الغموض في طريقة عمل التصميم و بتقلل تكلفة التواصل. بتخلي الفريق مش مضطر يفتكر قرارات التصميم الأصلية بعد شهور.",
      "quotes": [
       "It removes uncertainty about how the design works and improves communication efficiency.",
       "Team members don’t have to remember the original design ideas."
@@ -9618,7 +9618,7 @@
     },
     {
      "heading": "اختار اللي يشبه الشغل اللي بتدوّر عليه",
-     "body": "قبل ما تختار. اعمل جرد لكل مشاريعك، و بعدين رتّبهم حسب الشغل اللي عايزه، و ابعد عن الشغل اللي مش بتحبه لأنك مش عايز تتعيّن فيه.",
+     "body": "قبل ما تختار. اعمل جرد لكل مشاريعك، و بعدين رتّبهم حسب الشغل اللي عايزه. ابعد عن الشغل اللي مش بتحبه لأنك مش عايز تتعيّن فيه.",
      "quotes": [
       "Prioritize projects that align to the work you’re looking for.",
       "You don’t want to promote work that you don’t like doing, so be sure to avoid adding in projects that don’t align with your future career goals."
@@ -9626,7 +9626,7 @@
     },
     {
      "heading": "أسئلة الجرد",
-     "body": "المقال بيبدأ الجرد بأسئلة عنك انت: إيه اللي انت شاطر فيه فعلًا، و إيه اللي بيميزك عن المصممين التانيين، و إيه المشاريع اللي جاب فيها أكبر قيمة.",
+     "body": "المقال بيبدأ الجرد بأسئلة عنك انت: إيه اللي انت شاطر فيه فعلًا. إيه اللي بيميزك عن المصممين التانيين. إيه المشاريع اللي جاب فيها أكبر قيمة.",
      "quotes": [
       "What am I really good at?",
       "What differentiates me from other designers?"
@@ -9659,7 +9659,7 @@
     },
     {
      "heading": "إزاي المرجع متقسم",
-     "body": "صفحة البداية بتقسّمه لأساسيات التصميم زي المبادئ و التصميم لكل منصة، و بعدها أسس التصميم زي الـ accessibility و الأيقونات و اللون و التخطيط.",
+     "body": "صفحة البداية بتقسّمه لأساسيات التصميم زي المبادئ و التصميم لكل منصة. بعدها أسس التصميم زي الـ accessibility و الأيقونات و اللون و التخطيط.",
      "quotes": [
       "Explore the principles that guide design across Apple platforms.",
       "Explore fundamental principles that guide design across Apple platforms."
@@ -9699,7 +9699,7 @@
     },
     {
      "heading": "قاعدة الاستخدام الثابت",
-     "body": "أهم قاعدة إن اللون الواحد يبقى ليه معنى واحد في كل الواجهة، و إلا المستخدم مش هيعرف يفرّق بين حاجة تفاعلية و نص عادي.",
+     "body": "أهم قاعدة إن اللون الواحد يبقى ليه معنى واحد في كل الواجهة. إلا المستخدم مش هيعرف يفرّق بين حاجة تفاعلية و نص عادي.",
      "quotes": [
       "Avoid using the same color to mean different things.",
       "Use color consistently throughout your interface, especially when you use it to help communicate information like status or interactivity."
@@ -9879,7 +9879,7 @@
    "sections": [
     {
      "heading": "الفيدباك بيعمل إيه",
-     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/feedback — الفيدباك بيخلي المستخدم يعرف إيه اللي بيحصل، و إيه اللي يقدر يعمله بعد كده، و نتيجة اللي عمله، و إزاي يتجنب الغلط.",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/feedback — الفيدباك بيخلي المستخدم يعرف إيه اللي بيحصل. إيه اللي يقدر يعمله بعد كده. نتيجة اللي عمله. إزاي يتجنب الغلط.",
      "quotes": [
       "Feedback helps people know what’s happening, discover what they can do next, understand the results of actions, and avoid mistakes."
      ]
@@ -10061,7 +10061,7 @@
    "sections": [
     {
      "heading": "الزرار بيعمل إيه",
-     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/buttons — الزرار بيبدأ فعل فوري، و هو من أكتر المكونات مرونة و تخصيص، و لسه بيفضل أبسط طريقة مألوفة للمستخدم عشان يعمل مهمة.",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/buttons — الزرار بيبدأ فعل فوري. هو من أكتر المكونات مرونة و تخصيص. لسه بيفضل أبسط طريقة مألوفة للمستخدم عشان يعمل مهمة.",
      "quotes": [
       "A button initiates an instantaneous action.",
       "Versatile and highly customizable, buttons give people simple, familiar ways to do tasks in your app."
@@ -10069,7 +10069,7 @@
     },
     {
      "heading": "تلات حاجات بتوصل وظيفة الزرار",
-     "body": "الزرار بيوصل وظيفته بثلاث حاجات: الشكل (حجم و لون و شكل الحواف)، و المحتوى (رمز أو نص أو الاتنين)، و الدور اللي النظام بيحدده و بيأثر على الشكل.",
+     "body": "الزرار بيوصل وظيفته بثلاث حاجات: الشكل (حجم و لون و شكل الحواف). المحتوى (رمز أو نص أو الاتنين). الدور اللي النظام بيحدده و بيأثر على الشكل.",
      "quotes": [
       "A visual style based on size, color, and shape."
      ]
@@ -10101,7 +10101,7 @@
    "sections": [
     {
      "heading": "الأيقونة الفعّالة",
-     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/icons — الأيقونة الفعّالة بتعبّر عن مفهوم واحد بطريقة الناس تفهمها على طول، و ده اللي بيفرقها عن أيقونة التطبيق اللي بتستخدم تفاصيل كتير.",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/icons — الأيقونة الفعّالة بتعبّر عن مفهوم واحد بطريقة الناس تفهمها على طول. ده اللي بيفرقها عن أيقونة التطبيق اللي بتستخدم تفاصيل كتير.",
      "quotes": [
       "An effective icon is a graphic asset that expresses a single concept in ways people instantly understand."
      ]
@@ -10116,7 +10116,7 @@
     },
     {
      "heading": "الاتساق بين الأيقونات",
-     "body": "كل أيقونات الواجهة لازم تشترك في نفس الحجم و مستوى التفاصيل و سمك الخط و المنظور، و ممكن تحتاج تعدّل أبعاد أيقونة عشان تحس إنها متساوية بصريًا مع غيرها.",
+     "body": "كل أيقونات الواجهة لازم تشترك في نفس الحجم و مستوى التفاصيل و سمك الخط و المنظور. ممكن تحتاج تعدّل أبعاد أيقونة عشان تحس إنها متساوية بصريًا مع غيرها.",
      "quotes": [
       "Maintain visual consistency across all interface icons in your app."
      ]
@@ -10141,7 +10141,7 @@
    "sections": [
     {
      "heading": "الـ accessibility بتوسّع الجمهور",
-     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/accessibility — لما تصمم للـ accessibility بتوصل لجمهور أكبر و بتعمل تجربة أشمل، و الواجهة بتخلي الناس تعيش التطبيق مهما كانت قدراتهم أو طريقة استخدامهم للجهاز.",
+     "body": "الصفحة الأصلية: https://developer.apple.com/design/human-interface-guidelines/accessibility — لما تصمم للـ accessibility بتوصل لجمهور أكبر و بتعمل تجربة أشمل. الواجهة بتخلي الناس تعيش التطبيق مهما كانت قدراتهم أو طريقة استخدامهم للجهاز.",
      "quotes": [
       "When you design for accessibility, you reach a larger audience and create a more inclusive experience.",
       "Accessibility makes information and interactions available to everyone."
@@ -10149,7 +10149,7 @@
     },
     {
      "heading": "تلات صفات للواجهة المتاحة",
-     "body": "الصفحة بتوصف الواجهة المتاحة بتلات صفات: بديهية بتفاعلات مألوفة، و قابلة للإدراك من غير الاعتماد على وسيلة واحدة، و قابلة للتكيّف مع إعدادات المستخدم.",
+     "body": "الصفحة بتوصف الواجهة المتاحة بتلات صفات: بديهية بتفاعلات مألوفة. قابلة للإدراك من غير الاعتماد على وسيلة واحدة. قابلة للتكيّف مع إعدادات المستخدم.",
      "quotes": [
       "Your interface uses familiar and consistent interactions that make tasks straightforward to perform.",
       "Your interface doesn’t rely on any single method to convey information. People can access and interact with your content, whether they use sight, hearing, speech, or touch.",
@@ -10256,7 +10256,7 @@
    "sections": [
     {
      "heading": "ماكرو و مايكرو",
-     "body": "الكورس بيفصل بين نوعين من التخطيط: تخطيط الصفحة الكبير اللي بيتعمل بتقنية من تقنيات CSS، و تخطيط المكونات الصغيرة اللي لازم تبقى مرنة تتحط في أي مكان.",
+     "body": "الكورس بيفصل بين نوعين من التخطيط: تخطيط الصفحة الكبير اللي بيتعمل بتقنية من تقنيات CSS. تخطيط المكونات الصغيرة اللي لازم تبقى مرنة تتحط في أي مكان.",
      "quotes": [
       "Design page layouts using a choice of CSS techniques.",
       "Build flexible components that can be placed anywhere."
