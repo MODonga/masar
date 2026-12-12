@@ -4262,7 +4262,7 @@
    "key": "web/8/0/7",
    "topic": "useActionState",
    "lang": "react",
-   "explanation": "الـ useActionState بيربط نتيجة الأكشن بالحالة، فالقيمة اللي بترجع من الأكشن هي الحالة الجديدة.\nفي الرسم على السيرفر الحالة بتبدأ من القيمة الابتدائية و pending بيبان false.",
+   "explanation": "الـ useActionState بيربط نتيجة الأكشن بالحالة، فالقيمة اللي بترجع من الأكشن هي الحالة الجديدة. في الرسم على السيرفر الحالة بتبدأ من القيمة الابتدائية و pending بيبان false.",
    "code": "import { useActionState } from 'react'\nimport { renderToString } from 'react-dom/server'\n\nasync function action(prev: number, form: FormData): Promise<number> {\n  return prev + Number(form.get('step') ?? 0)\n}\n\nfunction Counter() {\n  const [count, submit, pending] = useActionState(action, 0)\n  return <p>{`count=${count} pending=${pending}`}</p>\n}\n\nconsole.log(renderToString(<Counter />))\nconsole.log(typeof useActionState)",
    "exercise": "غيّر القيمة الابتدائية لـ 5 و اطبع الناتج.",
    "passCheck": [
@@ -4287,7 +4287,7 @@
    "key": "web/7/0/17",
    "topic": "Streaming",
    "lang": "react",
-   "explanation": "الـ streaming بيبعت أجزاء الصفحة أول ما تجهز بدل ما يستنى الصفحة كلها.\nالأنبوب بيستقبل الأجزاء بالترتيب، و النهاية بتوصل بعد آخر جزء.",
+   "explanation": "الـ streaming بيبعت أجزاء الصفحة أول ما تجهز بدل ما يستنى الصفحة كلها. الأنبوب بيستقبل الأجزاء بالترتيب، و النهاية بتوصل بعد آخر جزء.",
    "code": "import { renderToPipeableStream } from 'react-dom/server'\nimport { Writable } from 'node:stream'\n\nfunction Page() {\n  return <main><h1>Shop</h1><p>ready</p></main>\n}\n\nconst chunks: string[] = []\nconst sink = new Writable({\n  write(chunk, _enc, cb) {\n    chunks.push(String(chunk))\n    cb()\n  }\n})\nconst stream = renderToPipeableStream(<Page />, {\n  onAllReady() {\n    stream.pipe(sink)\n  }\n})\nsink.on('finish', () => {\n  const html = chunks.join('')\n  console.log(html.includes('<h1>Shop</h1>'))\n  console.log(chunks.length > 0)\n  console.log(html.slice(0, 15))\n})",
    "exercise": "شيل onAllReady و ابعت مباشرة، و قارن عدد الأجزاء.",
    "passCheck": [
@@ -4317,7 +4317,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ dynamic() بتحمّل الـ component في ملف منفصل، فالكود بتاعه مش بيتبعت مع الحزمة الأساسية.\nالـ import بيحصل وقت الحاجة، و الـ Next.js بيعمل code splitting للملف.",
+   "explanation": "الـ dynamic() بتحمّل الـ component في ملف منفصل، فالكود بتاعه مش بيتبعت مع الحزمة الأساسية. الـ import بيحصل وقت الحاجة، و الـ Next.js بيعمل code splitting للملف.",
    "code": "import dynamic from 'next/dynamic'\n\nconst Heavy = dynamic(() => import('./heavy'))\n\nexport default function Page() {\n  const out = 'dynamic loaded'\n  return <div><Heavy /><p id=\"out\">{out}</p></div>\n}",
    "expected": "dynamic loaded\n",
    "nextFiles": {
@@ -4344,7 +4344,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ next/script بتحمّل سكربت خارجي باستراتيجية محددة، و afterInteractive بتخلّيه يشتغل بعد ما الصفحة تبقى تفاعلية.\nالـ id مطلوب عشان الـ Next.js يتابع السكربت و مش بيحمّله مرتين.",
+   "explanation": "الـ next/script بتحمّل سكربت خارجي باستراتيجية محددة، و afterInteractive بتخلّيه يشتغل بعد ما الصفحة تبقى تفاعلية. الـ id مطلوب عشان الـ Next.js يتابع السكربت و مش بيحمّله مرتين.",
    "code": "import Script from 'next/script'\n\nexport default function Page() {\n  const strategy = 'afterInteractive'\n  const out = 'strategy=' + strategy\n  return (\n    <div>\n      <Script id=\"analytics\" strategy={strategy} src=\"/a.js\" />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}",
    "expected": "strategy=afterInteractive\n",
    "nextFiles": {
@@ -4370,7 +4370,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ Image من next/image بتحجز مساحة الصورة بـ width و height فمافيش layout shift، و بتعمل تحسين و تحميل كسول تلقائي.\nالـ src ممكن يكون ملف في public، و alt مطلوب للـ accessibility.",
+   "explanation": "الـ Image من next/image بتحجز مساحة الصورة بـ width و height فمافيش layout shift، و بتعمل تحسين و تحميل كسول تلقائي. الـ src ممكن يكون ملف في public، و alt مطلوب للـ accessibility.",
    "code": "import Image from 'next/image'\n\nexport default function Page() {\n  const out = 'image rendered'\n  return (\n    <div>\n      <Image src=\"/a.png\" alt=\"a\" width={120} height={80} />\n      <p id=\"out\">{out}</p>\n    </div>\n  )\n}",
    "expected": "image rendered\n",
    "nextFiles": {
@@ -4397,7 +4397,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ Route Handler دالة عادية بتاخد Request و بترجّع Response، فممكن تستوردها في test و تناديها من غير سيرفر.\nالفحص بيتأكد من الـ status و من الـ body، و ده أسرع من تشغيل السيرفر كامل.",
+   "explanation": "الـ Route Handler دالة عادية بتاخد Request و بترجّع Response، فممكن تستوردها في test و تناديها من غير سيرفر. الفحص بيتأكد من الـ status و من الـ body، و ده أسرع من تشغيل السيرفر كامل.",
    "code": "import { GET } from './api/ping/route'\n\nexport default async function Page() {\n  const res = await GET()\n  const body = await res.json()\n  const out = 'status ' + res.status + ' ok ' + body.ok\n  return <p id=\"out\">{out}</p>\n}",
    "expected": "status 200 ok true\n",
    "nextFiles": {
@@ -4424,7 +4424,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ next build بيجهّز نسخة إنتاج، و الـ next start بيشغّلها، فـ NODE_ENV بيبقى production.\nالصفحة بتقرا القيمة على السيرفر وقت الرسم، مش من المتصفح.",
+   "explanation": "الـ next build بيجهّز نسخة إنتاج، و الـ next start بيشغّلها، فـ NODE_ENV بيبقى production. الصفحة بتقرا القيمة على السيرفر وقت الرسم، مش من المتصفح.",
    "code": "export default function Page() {\n  const out = 'env=' + process.env.NODE_ENV\n  return <p id=\"out\">{out}</p>\n}",
    "expected": "env=production\n",
    "nextFiles": {
@@ -4450,7 +4450,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "لما تستضيف بنفسك، بتحتاج endpoint صحة بيرجّع 200 عشان الـ load balancer يعرف إن السيرفر شغال.\nالـ Route Handler بيرد بـ JSON، و الـ status بيتحدد في الـ Response نفسه.",
+   "explanation": "لما تستضيف بنفسك، بتحتاج endpoint صحة بيرجّع 200 عشان الـ load balancer يعرف إن السيرفر شغال. الـ Route Handler بيرد بـ JSON، و الـ status بيتحدد في الـ Response نفسه.",
    "code": "import { NextResponse } from 'next/server'\n\nexport function GET() {\n  return NextResponse.json({ status: 'ok' })\n}\n",
    "expected": "200\n",
    "nextFiles": {
@@ -4477,7 +4477,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ Draft Mode بتخلي الصفحة تعرض محتوى غير منشور لما الـ cookie بتاعتها موجودة.\nمن غير التفعيل isEnabled بتبقى false، فالصفحة بترجع للمحتوى العادي.",
+   "explanation": "الـ Draft Mode بتخلي الصفحة تعرض محتوى غير منشور لما الـ cookie بتاعتها موجودة. من غير التفعيل isEnabled بتبقى false، فالصفحة بترجع للمحتوى العادي.",
    "code": "import { draftMode } from 'next/headers'\n\nexport default async function Page() {\n  const { isEnabled } = await draftMode()\n  const out = isEnabled ? 'draft on' : 'draft off'\n  return <p id=\"out\">{out}</p>\n}",
    "expected": "draft off\n",
    "nextFiles": {
@@ -4503,7 +4503,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ static export بيطلع ملفات HTML ثابتة، فكل صفحة لازم تترسم وقت الـ build مش لكل request.\nالـ dynamic = force-static بتقول للـ Next.js يجمّد الصفحة و يمنع أي رسم ديناميكي.",
+   "explanation": "الـ static export بيطلع ملفات HTML ثابتة، فكل صفحة لازم تترسم وقت الـ build مش لكل request. الـ dynamic = force-static بتقول للـ Next.js يجمّد الصفحة و يمنع أي رسم ديناميكي.",
    "code": "export const dynamic = 'force-static'\n\nexport default function Page() {\n  const out = 'rendered at build time'\n  return <p id=\"out\">{out}</p>\n}",
    "expected": "rendered at build time\n",
    "nextFiles": {
@@ -4529,7 +4529,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ cookies() في Server Component بترجّع الـ cookie store، فالصفحة بتقرا الجلسة على السيرفر قبل الرسم.\nغياب الـ cookie حالة عادية، فالصفحة بتعرض guest بدل ما تفشل.",
+   "explanation": "الـ cookies() في Server Component بترجّع الـ cookie store، فالصفحة بتقرا الجلسة على السيرفر قبل الرسم. غياب الـ cookie حالة عادية، فالصفحة بتعرض guest بدل ما تفشل.",
    "code": "import { cookies } from 'next/headers'\n\nexport default async function Page() {\n  const jar = await cookies()\n  const label = jar.get('session') ? 'signed in' : 'guest'\n  return <p id=\"out\">{label}</p>\n}",
    "expected": "guest\n",
    "nextFiles": {
@@ -4555,7 +4555,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "السيرفر مش بيثق في الـ client، فأي input بيتفحص على السيرفر قبل الاستخدام.\nلو الحقل ناقص، الـ Response بيرجع status 400 و رسالة واضحة.",
+   "explanation": "السيرفر مش بيثق في الـ client، فأي input بيتفحص على السيرفر قبل الاستخدام. لو الحقل ناقص، الـ Response بيرجع status 400 و رسالة واضحة.",
    "code": "import { NextResponse } from 'next/server'\n\nexport function GET(req: Request) {\n  const name = new URL(req.url).searchParams.get('name')\n  if (!name) {\n    return NextResponse.json({ error: 'name required' }, { status: 400 })\n  }\n  return NextResponse.json({ name })\n}\n",
    "expected": "400\n",
    "nextFiles": {
@@ -4582,7 +4582,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ useReportWebVitals بيديك قياسات الأداء الحقيقية من المتصفح، فبتبعتهم لخدمة تحليلات.\nالهوك بيتنفذ في client component، و الصفحة نفسها بتترسم على السيرفر برضه.",
+   "explanation": "الـ useReportWebVitals بيديك قياسات الأداء الحقيقية من المتصفح، فبتبعتهم لخدمة تحليلات. الهوك بيتنفذ في client component، و الصفحة نفسها بتترسم على السيرفر برضه.",
    "code": "'use client'\n\nimport { useReportWebVitals } from 'next/web-vitals'\n\nexport default function Vitals() {\n  useReportWebVitals((m) => console.log(m.name))\n  return <p id=\"out\">vitals hook ready</p>\n}",
    "expected": "vitals hook ready\n",
    "nextFiles": {
@@ -4608,7 +4608,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ dynamic segment زي [lang] بيحوّل الجزء من الـ URL لـ param، فالصفحة تعرف اللغة المطلوبة.\nالـ params بترجّع promise، فبتنتظرها و تختار النص من قاموس.",
+   "explanation": "الـ dynamic segment زي [lang] بيحوّل الجزء من الـ URL لـ param، فالصفحة تعرف اللغة المطلوبة. الـ params بترجّع promise، فبتنتظرها و تختار النص من قاموس.",
    "code": "const dict: Record<string, string> = { en: 'Hello', ar: 'Ahlan' }\n\nexport default async function Page(\n  { params }: { params: Promise<{ lang: string }> }\n) {\n  const { lang } = await params\n  return <p id=\"out\">{dict[lang] ?? 'unknown'}</p>\n}",
    "expected": "Hello\n",
    "nextFiles": {
@@ -4635,7 +4635,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ Server Component بيجيب الداتا بـ await قبل ما يبعت الـ HTML، فالـ user بيستقبل صفحة مليانة.\nالجلب بيحصل على السيرفر جوه الـ component، مش في المتصفح بعد الرسم.",
+   "explanation": "الـ Server Component بيجيب الداتا بـ await قبل ما يبعت الـ HTML، فالـ user بيستقبل صفحة مليانة. الجلب بيحصل على السيرفر جوه الـ component، مش في المتصفح بعد الرسم.",
    "code": "export default async function Page() {\n  const rows = await load()\n  return <p id=\"out\">{rows.join(',')}</p>\n}\n\nasync function load() {\n  return ['alpha', 'beta']\n}",
    "expected": "alpha,beta\n",
    "nextFiles": {
@@ -4661,7 +4661,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ Server Action دالة async عليها use server، فبتتنفذ على السيرفر و المتصفح بيبعت طلب بس.\nالتعديل بيحصل على السيرفر، و الصفحة بترسم بالداتا بعد التعديل.",
+   "explanation": "الـ Server Action دالة async عليها use server، فبتتنفذ على السيرفر و المتصفح بيبعت طلب بس. التعديل بيحصل على السيرفر، و الصفحة بترسم بالداتا بعد التعديل.",
    "code": "const items: string[] = ['cap']\n\nasync function addItem(name: string) {\n  items.push(name)\n}\n\nexport default async function Page() {\n  await addItem('boots')\n  const out = items.length + ' items'\n  return <p id=\"out\">{out}</p>\n}",
    "expected": "2 items\n",
    "nextFiles": {
@@ -4687,7 +4687,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ revalidate بتحدد كل قد إيه الصفحة تتجدد بالثواني، فالداتا بتتخزن مؤقتًا بدل ما تتجاب مع كل request.\nالقيمة export ثابت من الملف، فالصفحة بتقراها زي أي متغير.",
+   "explanation": "الـ revalidate بتحدد كل قد إيه الصفحة تتجدد بالثواني، فالداتا بتتخزن مؤقتًا بدل ما تتجاب مع كل request. القيمة export ثابت من الملف، فالصفحة بتقراها زي أي متغير.",
    "code": "export const revalidate = 60\n\nexport default function Page() {\n  const out = 'revalidate=' + revalidate\n  return <p id=\"out\">{out}</p>\n}",
    "expected": "revalidate=60\n",
    "nextFiles": {
@@ -4713,7 +4713,7 @@
    "lang": "next",
    "status": "published",
    "checkedAt": "2026-12-09",
-   "explanation": "الـ form action بياخد Server Action، فالـ submit بيروح للسيرفر بـ FormData من غير fetch مكتوب بإيدك.\nالصفحة Server Component، فالفورم بيترسم على السيرفر و الـ action بتستقبل الحقول.",
+   "explanation": "الـ form action بياخد Server Action، فالـ submit بيروح للسيرفر بـ FormData من غير fetch مكتوب بإيدك. الصفحة Server Component، فالفورم بيترسم على السيرفر و الـ action بتستقبل الحقول.",
    "code": "async function save(formData: FormData) {\n  'use server'\n  formData.get('name')\n}\n\nexport default function Page() {\n  const out = 'form ready'\n  return (\n    <form action={save}>\n      <input name=\"name\" defaultValue=\"boots\" />\n      <button type=\"submit\">Save</button>\n      <p id=\"out\">{out}</p>\n    </form>\n  )\n}",
    "expected": "form ready\n",
    "nextFiles": {

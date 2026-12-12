@@ -262,14 +262,14 @@
     },
     {
      "heading": "Dev Mode بيحوّل التصميم لكود",
-     "body": "Dev Mode مش أداة تانية، هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود، و بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
+     "body": "Dev Mode مش أداة تانية. هو مجموعة خصائص جوه Figma Design هدفها تحويل التصميم لكود، و بتخلي المصمم و المطوّر على نفس الصفحة عشان التفاصيل متضيعش في التسليم.",
      "quotes": [
       "Dev Mode unlocks a feature set within Figma Design that helps transform your designs into code. With Dev Mode, designers and developers can stay on the same page"
      ]
     },
     {
      "heading": "FigJam للوايت بورد",
-     "body": "FigJam مكان تاني خالص: وايت بورد أونلاين للاجتماعات و العصف الذهني و الرسومات و التخطيط، بأدوات زي النوت اللاصقة و الأشكال و الرسم.",
+     "body": "FigJam مكان تاني خالص: وايت بورد أونلاين للاجتماعات و العصف الذهني و الرسومات و التخطيط. بأدوات زي النوت اللاصقة و الأشكال و الرسم.",
      "quotes": [
       "FigJam lets you create online whiteboards where anyone can take part."
      ]
@@ -308,7 +308,7 @@
     },
     {
      "heading": "top-level و parent و child",
-     "body": "الصفحة بتسمّي كل حالة باسم: الـ frame اللي على الكانفس على طول top-level، اللي جواه طبقات parent، و اللي جوه الـ parent child.",
+     "body": "الصفحة بتسمّي كل حالة باسم: الـ frame اللي على الكانفس على طول top-level. اللي جواه طبقات parent، و اللي جوه الـ parent child.",
      "quotes": [
       "Frames that sit directly on the canvas are called top-level frames . Frames that contain other layers are called parent objects. Any layers or nested frames inside a parent frame are called child objects."
      ]
@@ -361,7 +361,7 @@
     },
     {
      "heading": "أمثلة بيحلها",
-     "body": "الصفحة بتضرب أمثلة من الشغل الحقيقي: زرار بيكبر و يصغر مع تغيير النص، قايمة بتطول مع العناصر، و صفحة بتتظبط على مقاسات شاشات مختلفة.",
+     "body": "الصفحة بتضرب أمثلة من الشغل الحقيقي: زرار بيكبر و يصغر مع تغيير النص. قايمة بتطول مع العناصر، و صفحة بتتظبط على مقاسات شاشات مختلفة.",
      "quotes": [
       "Buttons that grow or shrink as you edit the text label"
      ]
@@ -468,14 +468,14 @@
     },
     {
      "heading": "مجمّعة حسب مكانها",
-     "body": "بما إن الخصائص كتير، الصفحة بتجمّعها حسب مكانها في Figma، و أشهرها في قسم Typography، و كل خاصية ليها شرح لما تدوس على اسمها.",
+     "body": "بما إن الخصائص كتير. الصفحة بتجمّعها حسب مكانها في Figma، و أشهرها في قسم Typography، و كل خاصية ليها شرح لما تدوس على اسمها.",
      "quotes": [
       "As there are a number of typography properties available, we've grouped them by their location in Figma."
      ]
     },
     {
      "heading": "مش صفحة واحدة",
-     "body": "الصفحة دي عن خصائص النص بس، و بتوريك صفحات تانية للنص نفسه: دليل النص، إضافة خطوط، أبعاد النص و إعادة تحجيمه، و حل مشاكل الخطوط.",
+     "body": "الصفحة دي عن خصائص النص بس، و بتوريك صفحات تانية للنص نفسه: دليل النص. إضافة خطوط، أبعاد النص و إعادة تحجيمه، و حل مشاكل الخطوط.",
      "quotes": [
       "This article covers just one aspect of working with text and type properties."
      ]
@@ -614,7 +614,7 @@
     },
     {
      "heading": "تعمل style من عنصر موجود",
-     "body": "أسرع طريق إنك تختار عنصر و تعمل منه style: تختار العنصر، تدوس Apply styles أو variables جنب القسم، بعدين New style، و تسميه و تظبط خصائصه.",
+     "body": "أسرع طريق إنك تختار عنصر و تعمل منه style: تختار العنصر. تدوس Apply styles أو variables جنب القسم، بعدين New style، و تسميه و تظبط خصائصه.",
      "quotes": [
       "Select the object you’d like to create a style from."
      ]
@@ -667,7 +667,7 @@
     },
     {
      "heading": "أداة Slice",
-     "body": "لو عندك صلاحية تعديل، الـ Slice tool بتختار بيها جزء من الكانفس و تصدّره، و تفيد في سكرين شوتس بجودة عالية أو مشاركة جزء من الشغل.",
+     "body": "لو عندك صلاحية تعديل. الـ Slice tool بتختار بيها جزء من الكانفس و تصدّره، و تفيد في سكرين شوتس بجودة عالية أو مشاركة جزء من الشغل.",
      "quotes": [
       "If you have can edit access to a file, you can use the Slice tool to select and export a portion of your canvas."
      ]
@@ -819,7 +819,7 @@
     },
     {
      "heading": "properties و values",
-     "body": "لكل variant properties و values: الـ property هو الوجه المتغيّر (زي size أو state أو color)، و الـ value هو الخيار (default، hover، pressed، disabled).",
+     "body": "لكل variant properties و values: الـ property هو الوجه المتغيّر (زي size أو state أو color)، و الـ value هو الخيار (default. hover، pressed، disabled).",
      "quotes": [
       "Variant properties and their values allow you to define the attributes of your variants."
      ]
@@ -1354,7 +1354,7 @@
     },
     {
      "heading": "الـ trigger بيحدد إيه",
-     "body": "الـ trigger هو نوع التفاعل اللي بيحصل على الـ hotspot و بيخلي الـ prototype يتقدّم؛ مش أي لمسة في الشاشة، لازم تكون على الـ hotspot.",
+     "body": "الـ trigger هو نوع التفاعل اللي بيحصل على الـ hotspot و بيخلي الـ prototype يتقدّم؛ مش أي لمسة في الشاشة. لازم تكون على الـ hotspot.",
      "quotes": [
       "The trigger determines what type of interaction with the hotspot will cause the prototype to advance."
      ]
@@ -1637,7 +1637,7 @@
     },
     {
      "heading": "من قائمة Plugins",
-     "body": "الطريق: تفتح تطبيق الديسكتوب، تفتح ملف، من قائمة Figma تختار Plugins، و تحت Development تختار New Plugin أو Import new plugin from manifest.",
+     "body": "الطريق: تفتح تطبيق الديسكتوب. تفتح ملف، من قائمة Figma تختار Plugins، و تحت Development تختار New Plugin أو Import new plugin from manifest.",
      "quotes": [
       "Select New Plugin... to create a plugin using a plugin template."
      ]
@@ -1651,7 +1651,7 @@
     },
     {
      "heading": "templates",
-     "body": "الصفحة بتعدّ templates: Default لصفحة فاضية، Run once لبلاجن بيشتغل مرة واحدة من غير واجهة، و Custom UI لو عايز واجهة تفاعلية أو APIs المتصفح.",
+     "body": "الصفحة بتعدّ templates: Default لصفحة فاضية. Run once لبلاجن بيشتغل مرة واحدة من غير واجهة، و Custom UI لو عايز واجهة تفاعلية أو APIs المتصفح.",
      "quotes": [
       "Default: A blank slate where you can build your plugin from the ground up.",
       "Custom UI: Use this template if you want to create a plugin with an interactive UI or that uses browser APIs."
@@ -1684,7 +1684,7 @@
     },
     {
      "heading": "بيتفيد في إيه",
-     "body": "الصفحة بتعدّ الفوايد: معاينة التفاعلات و الـ user flows، مشاركة الأفكار و التعديل عليها، و اختبار التفاعلات مع مستخدمين، و عرض التصميم على أصحاب القرار.",
+     "body": "الصفحة بتعدّ الفوايد: معاينة التفاعلات و الـ user flows. مشاركة الأفكار و التعديل عليها، و اختبار التفاعلات مع مستخدمين، و عرض التصميم على أصحاب القرار.",
      "quotes": [
       "Preview interactions and user flows Share and iterate on ideas Get feedback from collaborators Test interactions with users"
      ]

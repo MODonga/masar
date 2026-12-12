@@ -26,26 +26,8 @@
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/1/0/16",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
   "key": "backend/1/0/20",
   "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/1/0/22",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/1/0/24",
-  "detail": "26 words"
  },
  {
   "rule": "long-sentence",
@@ -56,37 +38,13 @@
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/3/0/6",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
   "key": "backend/3/0/25",
   "detail": "23 words"
  },
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/3/0/30",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/3/0/30",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
   "key": "backend/3/0/31",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/4/0/0",
   "detail": "24 words"
  },
  {
@@ -112,12 +70,6 @@
   "track": "backend",
   "key": "backend/5/0/7",
   "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/6/0/0",
-  "detail": "26 words"
  },
  {
   "rule": "long-sentence",
@@ -152,12 +104,6 @@
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/12/0/2",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
   "key": "backend/12/0/8",
   "detail": "23 words"
  },
@@ -183,12 +129,6 @@
   "rule": "term-before-taught",
   "track": "desktop",
   "key": "desktop/1/0/7",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "desktop",
-  "key": "desktop/1/0/7",
   "detail": "async/await"
  },
  {
@@ -208,54 +148,6 @@
   "track": "devops",
   "key": "devops/5/0/4",
   "detail": "23 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/0",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/1",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/3",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/4",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/5",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/8",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "game-dev",
-  "key": "game-dev/4/0/10",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/0",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -284,32 +176,8 @@
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/5/0/5",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/5",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
   "key": "game-dev/5/0/6",
-  "detail": "35 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/6",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/6",
-  "detail": "28 words"
+  "detail": "30 words"
  },
  {
   "rule": "long-sentence",
@@ -338,12 +206,6 @@
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/5/0/9",
-  "detail": "29 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
   "key": "game-dev/5/0/10",
   "detail": "27 words"
  },
@@ -351,12 +213,6 @@
   "rule": "long-sentence",
   "track": "game-dev",
   "key": "game-dev/5/0/10",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/11",
   "detail": "28 words"
  },
  {
@@ -368,20 +224,8 @@
  {
   "rule": "long-sentence",
   "track": "mobile",
-  "key": "mobile/1/0/0",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
   "key": "mobile/1/0/2",
-  "detail": "33 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/1/0/3",
-  "detail": "27 words"
+  "detail": "29 words"
  },
  {
   "rule": "term-before-taught",
@@ -392,80 +236,8 @@
  {
   "rule": "long-sentence",
   "track": "mobile",
-  "key": "mobile/1/0/7",
-  "detail": "28 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/1/0/9",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/1/0/12",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/1/0/14",
-  "detail": "25 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/0",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/1",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/4",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/5",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/8",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/9",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "mobile",
-  "key": "mobile/2/0/10",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/3/0/1",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
   "key": "mobile/3/0/3",
-  "detail": "27 words"
+  "detail": "24 words"
  },
  {
   "rule": "long-sentence",
@@ -482,12 +254,6 @@
  {
   "rule": "long-sentence",
   "track": "mobile",
-  "key": "mobile/3/0/10",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
   "key": "mobile/4/0/0",
   "detail": "24 words"
  },
@@ -500,32 +266,8 @@
  {
   "rule": "long-sentence",
   "track": "mobile",
-  "key": "mobile/5/0/1",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/6/0/1",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/6/0/6",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
   "key": "mobile/7/0/4",
   "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/8/0/0",
-  "detail": "32 words"
  },
  {
   "rule": "long-sentence",
@@ -543,12 +285,6 @@
   "rule": "long-sentence",
   "track": "mobile",
   "key": "mobile/8/0/1",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/8/0/1",
   "detail": "24 words"
  },
  {
@@ -560,56 +296,14 @@
  {
   "rule": "long-sentence",
   "track": "mobile",
-  "key": "mobile/9/0/1",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
   "key": "mobile/9/0/5",
   "detail": "27 words"
  },
  {
   "rule": "long-sentence",
   "track": "mobile",
-  "key": "mobile/9/0/7",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/9/0/10",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/10/0/2",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
   "key": "mobile/10/0/2",
   "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/10/0/3",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/10/0/3",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/10/0/7",
-  "detail": "24 words"
  },
  {
   "rule": "long-sentence",
@@ -628,12 +322,6 @@
   "track": "mobile",
   "key": "mobile/11/0/3",
   "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "mobile",
-  "key": "mobile/12/0/0",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -662,72 +350,6 @@
  {
   "rule": "term-before-taught",
   "track": "qa-automation",
-  "key": "qa-automation/1/0/0",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/1",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/5",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/6",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/8",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/9",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/10",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/11",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/1/0/12",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/2/0/3",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
-  "key": "qa-automation/2/0/4",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "qa-automation",
   "key": "qa-automation/4/0/2",
   "detail": "try/catch"
  },
@@ -741,25 +363,7 @@
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/1/0/0",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/1/0/0",
   "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/1/0/2",
-  "detail": "32 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/1/0/3",
-  "detail": "29 words"
  },
  {
   "rule": "long-sentence",
@@ -774,58 +378,10 @@
   "detail": "23 words"
  },
  {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/1/0/6",
-  "detail": "delegate/lambda"
- },
- {
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/2/0/0",
   "detail": "24 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/2/0/1",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/2/0/2",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/2/0/7",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/2/0/10",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/2/0/11",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/3/0/0",
-  "detail": "24 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/3/0/1",
-  "detail": "delegate/lambda"
  },
  {
   "rule": "long-sentence",
@@ -873,18 +429,6 @@
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/4/0/0",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/4/0/0",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/4/0/1",
   "detail": "23 words"
  },
  {
@@ -898,12 +442,6 @@
   "track": "ui-design",
   "key": "ui-design/4/0/2",
   "detail": "35 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/4/0/2",
-  "detail": "24 words"
  },
  {
   "rule": "long-sentence",
@@ -932,18 +470,6 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
-  "key": "ui-design/4/0/4",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/4/0/4",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
   "key": "ui-design/4/0/5",
   "detail": "24 words"
  },
@@ -968,18 +494,6 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
-  "key": "ui-design/4/0/7",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/4/0/8",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
   "key": "ui-design/4/0/8",
   "detail": "26 words"
  },
@@ -998,18 +512,6 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
-  "key": "ui-design/4/0/11",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/4/0/11",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
   "key": "ui-design/5/0/2",
   "detail": "26 words"
  },
@@ -1018,12 +520,6 @@
   "track": "ui-design",
   "key": "ui-design/5/0/2",
   "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/5/0/2",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -1035,12 +531,6 @@
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/5/0/7",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/5/0/7",
   "detail": "23 words"
  },
  {
@@ -1056,22 +546,10 @@
   "detail": "26 words"
  },
  {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/5/0/10",
-  "detail": "delegate/lambda"
- },
- {
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/5/0/11",
   "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/5/0/11",
-  "detail": "23 words"
  },
  {
   "rule": "long-sentence",
@@ -1080,106 +558,16 @@
   "detail": "29 words"
  },
  {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/6/0/2",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/6/0/3",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/6/0/4",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/6/0/5",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/6/0/8",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/0",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/1",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/2",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/3",
-  "detail": "23 words"
- },
- {
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/7/0/4",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/4",
-  "detail": "33 words"
+  "detail": "29 words"
  },
  {
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/7/0/5",
   "detail": "32 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/5",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/6",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/6",
-  "detail": "30 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/7/0/7",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/8/0/0",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -1196,56 +584,8 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
-  "key": "ui-design/8/0/2",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/8/0/4",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/8/0/4",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/8/0/5",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
   "key": "ui-design/8/0/5",
   "detail": "24 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/9/0/2",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/9/0/3",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/9/0/4",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/9/0/5",
-  "detail": "delegate/lambda"
  },
  {
   "rule": "long-sentence",
@@ -1258,12 +598,6 @@
   "track": "ui-design",
   "key": "ui-design/9/0/7",
   "detail": "24 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/9/0/9",
-  "detail": "delegate/lambda"
  },
  {
   "rule": "long-sentence",
@@ -1272,12 +606,6 @@
   "detail": "26 words"
  },
  {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/10/0/4",
-  "detail": "delegate/lambda"
- },
- {
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/10/0/5",
@@ -1288,30 +616,6 @@
   "track": "ui-design",
   "key": "ui-design/10/0/5",
   "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/10/0/6",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/10/0/6",
-  "detail": "23 words"
- },
- {
-  "rule": "term-before-taught",
-  "track": "ui-design",
-  "key": "ui-design/10/0/9",
-  "detail": "delegate/lambda"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/11/0/0",
-  "detail": "30 words"
  },
  {
   "rule": "long-sentence",
@@ -1323,7 +627,7 @@
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/11/0/2",
-  "detail": "27 words"
+  "detail": "23 words"
  },
  {
   "rule": "long-sentence",
@@ -1335,25 +639,13 @@
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/12/0/0",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/12/0/1",
   "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/12/0/0",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/12/0/1",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/12/0/1",
-  "detail": "26 words"
  },
  {
   "rule": "long-sentence",
@@ -1366,12 +658,6 @@
   "track": "ui-design",
   "key": "ui-design/12/0/3",
   "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "web",
-  "key": "web/1/0/17",
-  "detail": "26 words"
  },
  {
   "rule": "term-before-taught",
@@ -1390,18 +676,6 @@
   "track": "web",
   "key": "web/5/0/19",
   "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "web",
-  "key": "web/6/0/5",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "web",
-  "key": "web/10/0/4",
-  "detail": "28 words"
  },
  {
   "rule": "long-sentence",

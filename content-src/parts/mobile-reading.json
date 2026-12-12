@@ -409,7 +409,7 @@
     },
     {
      "heading": "List Views بتفرق في الأداء",
-     "body": "لو هتعرض ليست طويلة، الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي، و ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
+     "body": "لو هتعرض ليست طويلة. الصفحة بتفرق بين ScrollView العادي و بين List Views: الـ list components بترسم بس العناصر اللي على الشاشة دلوقتي، و ده اللي يخليها اختيار أفضل للأداء في القوايم الطويلة.",
      "quotes": [
       "This makes them a performant choice for displaying long lists of data."
      ]
@@ -455,7 +455,7 @@
     },
     {
      "heading": "الخطوط: مكوّن واحد للكل",
-     "body": "بدل ما تكرر نفس الـ fontFamily و الأحجام في كل مكان، الصفحة بتنصح تعمل component واحد زي MyAppText و تستخدمه في التطبيق كله.",
+     "body": "بدل ما تكرر نفس الـ fontFamily و الأحجام في كل مكان. الصفحة بتنصح تعمل component واحد زي MyAppText و تستخدمه في التطبيق كله.",
      "quotes": [
       "The recommended way to use consistent fonts and sizes across your application is to create a component MyAppText that includes them and use this component across your app."
      ]
@@ -519,7 +519,7 @@
    "sections": [
     {
      "heading": "المحرّك اللي بيشغّل الـ JS",
-     "body": "React Native بيشغّل JavaScript على محرّك جوه التطبيق نفسه، و الصفحة بتشرح إن الـ JIT مش متاح على iOS، فالأداء بيعتمد على المحرّك و على اللي بيعمله.",
+     "body": "React Native بيشغّل JavaScript على محرّك جوه التطبيق نفسه، و الصفحة بتشرح إن الـ JIT مش متاح على iOS. فالأداء بيعتمد على المحرّك و على اللي بيعمله.",
      "quotes": [
       "Note that on iOS, JavaScriptCore does not use JIT due to the absence of writable executable memory in iOS apps."
      ]
@@ -559,7 +559,7 @@
    "sections": [
     {
      "heading": "اللمس هو المدخل الأساسي",
-     "body": "الصفحة بتبدأ من فكرة إن المستخدم بيتعامل مع تطبيق الموبايل باللمس أساسًا، و الأشكال اللي بيستخدمها: ضغطة على زرار، سكرول في ليست، زووم على خريطة.",
+     "body": "الصفحة بتبدأ من فكرة إن المستخدم بيتعامل مع تطبيق الموبايل باللمس أساسًا، و الأشكال اللي بيستخدمها: ضغطة على زرار. سكرول في ليست، زووم على خريطة.",
      "quotes": [
       "Users interact with mobile apps mainly through touch.",
       "They can use a combination of gestures, such as tapping on a button, scrolling a list, or zooming on a map."
@@ -695,7 +695,7 @@
     },
     {
      "heading": "متعملش الحاجة مرتين",
-     "body": "لو استخدمت الـ static API و الـ component على نفس الـ prop، اللي جاي من الـ static بيتلغى في الرندر اللي بعده، فالصفحة مش بتنصح بالخلط.",
+     "body": "لو استخدمت الـ static API و الـ component على نفس الـ prop. اللي جاي من الـ static بيتلغى في الرندر اللي بعده، فالصفحة مش بتنصح بالخلط.",
      "quotes": [
       "It is however not recommended to use the static API and the component for the same prop because any value set by the static API will get overridden by the one set by the component in the next render."
      ]
@@ -804,7 +804,7 @@
    "sections": [
     {
      "heading": "الاتجاه العرضي (cross axis)",
-     "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده، و لو الـ children بتمشي رأسي، فده بيحاذيهم أفقيًا.",
+     "body": "أغلب خصائص الـ layout في React Native بتتكلم عن اتجاه عرضي: alignItems بيحاذي الـ children في الاتجاه ده، و لو الـ children بتمشي رأسي. فده بيحاذيهم أفقيًا.",
      "quotes": [
       "alignItems aligns children in the cross direction.",
       "For example, if children are flowing vertically, alignItems controls how they align horizontally."
@@ -844,7 +844,7 @@
    "sections": [
     {
      "heading": "التطبيق محتاج يقرا من بعيد",
-     "body": "الصفحة بتبدأ من الحاجة العملية: تطبيقات كتير بتحتاج تجيب resources من remote URL، سواء POST لـ REST API أو محتوى ثابت من سيرفر تاني.",
+     "body": "الصفحة بتبدأ من الحاجة العملية: تطبيقات كتير بتحتاج تجيب resources من remote URL. سواء POST لـ REST API أو محتوى ثابت من سيرفر تاني.",
      "quotes": [
       "Many mobile apps need to load resources from a remote URL.",
       "You may want to make a POST request to a REST API, or you may need to fetch a chunk of static content from another server."
@@ -886,7 +886,7 @@
     },
     {
      "heading": "على الويب الحكاية مختلفة",
-     "body": "لو شغّلت على الويب، الصفحة بتقول إن expo-sqlite بيستخدم بناء WebAssembly جاهز من SQLite من غير full-text search، و محتاج إعداد Metro و headers.",
+     "body": "لو شغّلت على الويب. الصفحة بتقول إن expo-sqlite بيستخدم بناء WebAssembly جاهز من SQLite من غير full-text search، و محتاج إعداد Metro و headers.",
      "quotes": [
       "On web, expo-sqlite uses a prebuilt WebAssembly build of SQLite without full-text search (FTS).",
       "To use expo-sqlite on web, you need to configure Metro bundler to support wasm files and add HTTP headers to allow SharedArrayBuffer usage."
@@ -926,7 +926,7 @@
     },
     {
      "heading": "الحدود و الأخطاء",
-     "body": "القيم الكبيرة ممكن تترفض من النظام، و Expo مش بيفرض حد، فلو هتخزن نصوص كبيرة لازم تتعامل مع الأخطاء الجاية من الـ native.",
+     "body": "القيم الكبيرة ممكن تترفض من النظام، و Expo مش بيفرض حد. فلو هتخزن نصوص كبيرة لازم تتعامل مع الأخطاء الجاية من الـ native.",
      "quotes": [
       "Large payloads can be rejected by the underlying platform.",
       "Expo does not enforce a limit, so make sure to handle native errors if you plan to store very large strings."
@@ -1080,7 +1080,7 @@
     },
     {
      "heading": "حدودها الحقيقية",
-     "body": "الـ component tests بتشتغل JavaScript في Node، فمش بتشوف كود iOS أو Android اللي واقف ورا المكوّنات، و عشان كده مش بتديك ثقة كاملة.",
+     "body": "الـ component tests بتشتغل JavaScript في Node. فمش بتشوف كود iOS أو Android اللي واقف ورا المكوّنات، و عشان كده مش بتديك ثقة كاملة.",
      "quotes": [
       "They do not take into account any iOS, Android, or other platform code which is backing the React Native components.",
       "It follows that they cannot give you a 100% confidence that everything works for the user."
@@ -1128,7 +1128,7 @@
     },
     {
      "heading": "label مش رفاهية",
-     "body": "لما تعلم view إنها accessible، الصفحة بتقول إن من الكويس تحدد accessibilityLabel عشان اللي بيستخدم VoiceOver أو TalkBack يعرف هو واقف على إيه.",
+     "body": "لما تعلم view إنها accessible. الصفحة بتقول إن من الكويس تحدد accessibilityLabel عشان اللي بيستخدم VoiceOver أو TalkBack يعرف هو واقف على إيه.",
      "quotes": [
       "When a view is marked as accessible, it is a good practice to set an accessibilityLabel on the view, so that people who use VoiceOver or TalkBack know what element they have selected."
      ]
@@ -1360,7 +1360,7 @@
     },
     {
      "heading": "الأخطاء القاتلة",
-     "body": "لو حصل خطأ مش قابل للاستمرار زي syntax error، الصفحة بتقول إن LogBox بيفتح و بيوريك مكان الخطأ، و بيفضل مفتوح لحد ما تتصلح.",
+     "body": "لو حصل خطأ مش قابل للاستمرار زي syntax error. الصفحة بتقول إن LogBox بيفتح و بيوريك مكان الخطأ، و بيفضل مفتوح لحد ما تتصلح.",
      "quotes": [
       "When an unrecoverable error occurs, such as a JavaScript syntax error, LogBox will open with the location of the error.",
       "LogBox will automatically dismiss once the syntax error is fixed — either via Fast Refresh or after a manual reload."
@@ -1440,7 +1440,7 @@
     },
     {
      "heading": "Custom scheme مش كفاية",
-     "body": "لو الهدف إنك تبعت لينك باللإيميل يفتح على الموبايل، الـ custom scheme مش اختيار كويس لأن المستخدم ممكن يفتح الإيميل على جهاز مكتبي. الصفحة بتنصح بـ https عادي، و على الموبايل تقدر تظبطه يفتح تطبيقك.",
+     "body": "لو الهدف إنك تبعت لينك باللإيميل يفتح على الموبايل. الـ custom scheme مش اختيار كويس لأن المستخدم ممكن يفتح الإيميل على جهاز مكتبي. الصفحة بتنصح بـ https عادي، و على الموبايل تقدر تظبطه يفتح تطبيقك.",
      "quotes": [
       "For example, if you want to email someone a link to be opened on mobile, using a custom URL scheme isn't ideal because the user might open the email on a desktop, where the link wouldn't work.",
       "On mobile, these links can be configured to open your app."
@@ -1489,7 +1489,7 @@
     },
     {
      "heading": "بيشتغل فين",
-     "body": "الصفحة بتحدد البيئات اللي الـ push بيشتغل فيها: أجهزة حقيقية، محاكيات Android اللي فيها Google Play services، و محاكيات iOS بإصدارات حديثة من Xcode.",
+     "body": "الصفحة بتحدد البيئات اللي الـ push بيشتغل فيها: أجهزة حقيقية. محاكيات Android اللي فيها Google Play services، و محاكيات iOS بإصدارات حديثة من Xcode.",
      "quotes": [
       "Push notifications work on physical devices, Android emulators with Google Play services, and iOS simulators on Xcode 14 or later (macOS 13+, iOS 16+)."
      ]
@@ -1521,7 +1521,7 @@
     },
     {
      "heading": "مش لازم Expo حتى",
-     "body": "الصفحة بتقول إن الخدمة مصممة تشتغل مع أي مشروع native، سواء استخدمت Expo و React Native أو لأ، و بتدي إعدادات افتراضية كويسة للمشاريع دي.",
+     "body": "الصفحة بتقول إن الخدمة مصممة تشتغل مع أي مشروع native. سواء استخدمت Expo و React Native أو لأ، و بتدي إعدادات افتراضية كويسة للمشاريع دي.",
      "quotes": [
       "Expo Build is also designed to work for any native project, whether or not you use Expo and React Native.",
       "Expo Build makes building your apps for distribution simple and easy to automate by providing defaults that work well for Expo and React Native projects out of the box, and by handling your app signing credentials for you (if you wish)."
@@ -1635,7 +1635,7 @@
    "sections": [
     {
      "heading": "المشروع بدأ من 2018",
-     "body": "الصفحة بتقول إن فريق React Native بدأ يعيد تصميم القلب الداخلي للإطار من 2018، بهدف إن المطورين يقدروا يعملوا تجارب بجودة أعلى، و من 2024 النسخة دي مشغّلة تطبيقات إنتاج في Meta.",
+     "body": "الصفحة بتقول إن فريق React Native بدأ يعيد تصميم القلب الداخلي للإطار من 2018. بهدف إن المطورين يقدروا يعملوا تجارب بجودة أعلى، و من 2024 النسخة دي مشغّلة تطبيقات إنتاج في Meta.",
      "quotes": [
       "Since 2018, the React Native team has been redesigning the core internals of React Native to enable developers to create higher-quality experiences.",
       "As of 2024, this version of React Native has been proven at scale and powers production apps by Meta."
@@ -1732,7 +1732,7 @@
     },
     {
      "heading": "النظام بيعرض الكلاسات إزاي",
-     "body": "نظام NativeModule بيعرض نسخ من كلاسات Java أو Objective-C أو C++ على الـ JavaScript ككائنات، فتقدر تنفّذ كود native من جوه الـ JS.",
+     "body": "نظام NativeModule بيعرض نسخ من كلاسات Java أو Objective-C أو C++ على الـ JavaScript ككائنات. فتقدر تنفّذ كود native من جوه الـ JS.",
      "quotes": [
       "The NativeModule system exposes instances of Java/Objective-C/C++ (native) classes to JavaScript (JS) as JS objects, thereby allowing you to execute arbitrary native code from within JS."
      ]
@@ -1765,7 +1765,7 @@
    "sections": [
     {
      "heading": "الطريق الرسمي بيبدأ بـ Framework",
-     "body": "صفحة Get Started مش بتبدأ بالكود، بتبدأ بقرار: أحسن طريقة تجرب بيها React Native هي Framework، يعني toolbox فيه الـ APIs اللي محتاجها عشان تبني تطبيق جاهز للإنتاج.",
+     "body": "صفحة Get Started مش بتبدأ بالكود، بتبدأ بقرار: أحسن طريقة تجرب بيها React Native هي Framework. يعني toolbox فيه الـ APIs اللي محتاجها عشان تبني تطبيق جاهز للإنتاج.",
      "quotes": [
       "We believe that the best way to experience React Native is through a Framework , a toolbox with all the necessary APIs to let you build production ready apps."
      ]
@@ -1948,14 +1948,14 @@
     },
     {
      "heading": "جوه E2E مفيش React",
-     "body": "في الاختبار ده بتنسى الـ components و الـ APIs و الـ stores و الـ business logic، لأنها مش متاحة أصلاً في المرحلة دي.",
+     "body": "في الاختبار ده بتنسى الـ components و الـ APIs و الـ stores و الـ business logic. لأنها مش متاحة أصلاً في المرحلة دي.",
      "quotes": [
       "In E2E tests, you no longer think about React components, React Native APIs, Redux stores or any business logic."
      ]
     },
     {
      "heading": "بتلمس الشاشة زي المستخدم",
-     "body": "مكتبات E2E بتلاقي عناصر الشاشة و تتحكم فيها: تدوس زرار، تكتب في TextInput، و بعدين تعمل assertion إن العنصر موجود أو ظاهر أو فيه نص معين.",
+     "body": "مكتبات E2E بتلاقي عناصر الشاشة و تتحكم فيها: تدوس زرار. تكتب في TextInput، و بعدين تعمل assertion إن العنصر موجود أو ظاهر أو فيه نص معين.",
      "quotes": [
       "E2E testing libraries allow you to find and control elements in the screen of your app: for example, you can actually tap buttons or insert text into TextInputs the same way a real user would."
      ]
@@ -2074,7 +2074,7 @@
     },
     {
      "heading": "نسخة Hermes بتيجي مع نسخة React Native",
-     "body": "React Native بيجي مع نسخة Hermes مبنية معاه، بتتعمل مع كل إصدار جديد، عشان النسختين يبقوا متوافقين من غير ما تجمّع حاجة بنفسك.",
+     "body": "React Native بيجي مع نسخة Hermes مبنية معاه، بتتعمل مع كل إصدار جديد. عشان النسختين يبقوا متوافقين من غير ما تجمّع حاجة بنفسك.",
      "quotes": [
       "React Native comes with a bundled version of Hermes.",
       "We are building a version of Hermes for you whenever we release a new version of React Native."

@@ -154,7 +154,7 @@
     },
     {
      "heading": "انت بتوصل للحلقة إزاي",
-     "body": "الطريقة التقليدية إنك تكتب MonoBehaviour، و المحرك بينده على event functions بتاعتك جوه الحلقة، فبتقدر تحدّث الـ GameObjects كل فريم أو ترد على حدث معين.",
+     "body": "الطريقة التقليدية إنك تكتب MonoBehaviour، و المحرك بينده على event functions بتاعتك جوه الحلقة. فبتقدر تحدّث الـ GameObjects كل فريم أو ترد على حدث معين.",
      "quotes": [
       "Traditional component-based Unity projects use MonoBehaviour script components to hook into the Player loop through a series of built-in callbacks called event functions, which provide the opportunity to update your GameObjects every frame, or in response to specific events."
      ]
@@ -345,7 +345,7 @@
    "sections": [
     {
      "heading": "فيه نوعين تحديث",
-     "body": "الصفحة بتفرّق بين تحديثات كل فريم، اللي بتحصل مرة كل فريم و ترددها بيعتمد على الـ frame rate، و تحديثات ثابتة بتحصل على فاصل زمني ثابت قابل للضبط.",
+     "body": "الصفحة بتفرّق بين تحديثات كل فريم. اللي بتحصل مرة كل فريم و ترددها بيعتمد على الـ frame rate، و تحديثات ثابتة بتحصل على فاصل زمني ثابت قابل للضبط.",
      "quotes": [
       "Per-frame updates Updates which happen once per frame and whose frequency therefore depends on frame rate.",
       "Fixed updates Updates which happen at a configurable fixed time interval."
@@ -353,7 +353,7 @@
     },
     {
      "heading": "لو غلطت في الحلقة",
-     "body": "لو كودك بيغيّر حاجة في حلقة التحديث الغلط، أو مش عامل حساب لتغيّر الوقت، الحركة تطلع سريعة أو بطيئة أو متقطعة بدل ما تكون ناعمة.",
+     "body": "لو كودك بيغيّر حاجة في حلقة التحديث الغلط، أو مش عامل حساب لتغيّر الوقت. الحركة تطلع سريعة أو بطيئة أو متقطعة بدل ما تكون ناعمة.",
      "quotes": [
       "If your code makes changes in the wrong update loop or doesn't allow for variations in time, effects like movement might be too fast, too slow, or jumpy instead of smooth."
      ]
@@ -385,7 +385,7 @@
    "sections": [
     {
      "heading": "الـ prefab بيعمل إيه",
-     "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset، Unity بتحدّث كل الـ instances.",
+     "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
      "quotes": [
       "You can use prefabs to reuse GameObject configurations in multiple places in a scene or across different scenes in your project.",
       "The prefab system keeps all copies of a GameObject in sync, so when you make changes to a prefab asset, Unity updates all instances of that prefab automatically."
@@ -393,7 +393,7 @@
     },
     {
      "heading": "الاستخدامات الشائعة",
-     "body": "الصفحة بتعدّ أمثلة: أصول بيئية زي شجرة متكررة، NPC بيتكرر بين مستويات، مقذوفات زي قذيفة بتتعمل كل ما تطلق، و شخصية اللاعب اللي بتحطها في بداية كل scene.",
+     "body": "الصفحة بتعدّ أمثلة: أصول بيئية زي شجرة متكررة، NPC بيتكرر بين مستويات. مقذوفات زي قذيفة بتتعمل كل ما تطلق، و شخصية اللاعب اللي بتحطها في بداية كل scene.",
      "quotes": [
       "Common uses for prefabs include: Environmental assets: For example, a specific type of tree used multiple times in a level.",
       "Projectiles: For example, a pirate ship's cannon instantiates a cannonball prefab each time it's fired."
@@ -401,7 +401,7 @@
     },
     {
      "heading": "الـ instantiation وقت التشغيل",
-     "body": "الـ prefabs بتفيد كمان لو عايز تعمل GameObjects وقت التشغيل مش موجودة في الـ scene من الأول، زي عناصر أو مؤثرات أو مقذوفات أو NPCs بتظهر أثناء اللعب.",
+     "body": "الـ prefabs بتفيد كمان لو عايز تعمل GameObjects وقت التشغيل مش موجودة في الـ scene من الأول. زي عناصر أو مؤثرات أو مقذوفات أو NPCs بتظهر أثناء اللعب.",
      "quotes": [
       "Prefabs are also useful when you want to instantiate GameObjects at runtime that don't exist in your scene at the start."
      ]
@@ -519,7 +519,7 @@
     },
     {
      "heading": "لو مشيت على الفريمات",
-     "body": "لو الكود مش عامل حساب لتغيّر الوقت بين الفريمات، الحركة بتطلع أسرع أو أبطأ حسب الجهاز و الحمل، عشان كده بتضرب في الوقت اللي عدّى مش في عدد فريمات.",
+     "body": "لو الكود مش عامل حساب لتغيّر الوقت بين الفريمات، الحركة بتطلع أسرع أو أبطأ حسب الجهاز و الحمل. عشان كده بتضرب في الوقت اللي عدّى مش في عدد فريمات.",
      "quotes": [
       "If your code makes changes in the wrong update loop or doesn't allow for variations in time, effects like movement might be too fast, too slow, or jumpy instead of smooth."
      ]
@@ -585,7 +585,7 @@
    "sections": [
     {
      "heading": "الـ build profile إيه",
-     "body": "الـ build profile مجموعة إعدادات بتستخدمها لبناء التطبيق على منصة معينة؛ و نافذة Build Profiles بتخليك تعمل أكتر من profile لكل منصة، بإعدادات مختلفة للـ release و التطوير.",
+     "body": "الـ build profile مجموعة إعدادات بتستخدمها لبناء التطبيق على منصة معينة؛ و نافذة Build Profiles بتخليك تعمل أكتر من profile لكل منصة. بإعدادات مختلفة للـ release و التطوير.",
      "quotes": [
       "A build profile is a set of configuration settings you can use to build your application on a particular platform.",
       "Use the Build Profiles window to create multiple build profiles for each platform you work on, saving different configurations for release and development builds."

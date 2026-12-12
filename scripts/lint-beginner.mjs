@@ -11,7 +11,9 @@ const GLOSSARY = [
   { term: 'GetType', use: /GetType\s*\(/, teaches: /classes?|objects?|type system|data types|value types/i },
   { term: 'class', use: /\bclass\s+[A-Za-z_]\w*/, teaches: /classes?|objects?/i },
   { term: 'interface', use: /\binterface\s+[A-Za-z_]\w*/, teaches: /interfaces?|abstraction/i },
-  { term: 'delegate/lambda', use: /\bdelegate\s*\(|=>/, teaches: /delegates?|events?|functions?|arrow/i },
+  // Arrow functions are basic JavaScript, not a term to be taught later; only real delegate
+  // syntax (C#) is tracked, which is what a beginner track introduces in its own lesson.
+  { term: 'delegate', use: /\bdelegate\s*\(|\bAction<|\bFunc</, teaches: /delegates?|events?|functions?/i },
   { term: 'generics', use: /<\s*[A-Z]\w*\s*>/, teaches: /generics?|types/i },
   { term: 'async/await', use: /\bawait\b/, teaches: /async|await|promises?/i },
   { term: 'try/catch', use: /\bcatch\s*\(/, teaches: /errors?|exceptions?|error handling/i },
