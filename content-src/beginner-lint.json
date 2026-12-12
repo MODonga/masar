@@ -566,6 +566,12 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
+  "key": "ui-design/1/0/1",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
   "key": "ui-design/1/0/4",
   "detail": "26 words"
  },
@@ -710,6 +716,12 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
+  "key": "ui-design/5/0/1",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
   "key": "ui-design/5/0/2",
   "detail": "26 words"
  },
@@ -718,6 +730,12 @@
   "track": "ui-design",
   "key": "ui-design/5/0/2",
   "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/3",
+  "detail": "24 words"
  },
  {
   "rule": "long-sentence",
@@ -758,8 +776,14 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
-  "key": "ui-design/6/0/1",
+  "key": "ui-design/5/0/12",
   "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/12",
+  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -807,13 +831,7 @@
   "rule": "long-sentence",
   "track": "ui-design",
   "key": "ui-design/9/0/8",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/9/0/8",
-  "detail": "26 words"
+  "detail": "25 words"
  },
  {
   "rule": "long-sentence",

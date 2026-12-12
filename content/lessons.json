@@ -38353,6 +38353,88 @@
   ]
  },
  {
+  "key": "ui-design/5/0/4",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Dialogs in Material",
+  "sourceSlug": "m3-dialogs",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "الـ dialog بيعمل إيه",
+    "body": "الـ Dialog بيعرض رسالة أو بيطلب إدخال من المستخدم في طبقة فوق المحتوى الأساسي، و بيعمل تجربة مقاطعة عشان يشد الانتباه.",
+    "quotes": [
+     "The Dialog component displays dialog messages or requests user input on a layer above the main app content.",
+     "It creates an interruptive UI experience to capture user attention."
+    ]
+   },
+   {
+    "heading": "استخداماته",
+    "body": "من حالات الاستخدام تأكيد فعل زي حذف ملف، و عرض قايمة اختيارات للمستخدم زي اختيار بلد في إعداد البروفايل.",
+    "quotes": [
+     "Among the use cases for a dialog are the following: Confirming user action, such as when deleting a file.",
+     "Presenting a list of options for user selection, like choosing a country in a profile setup."
+    ]
+   },
+   {
+    "heading": "الـ AlertDialog",
+    "body": "الـ AlertDialog بيوفر API جاهز لعمل dialog بستايل Material، و المثال بيحط زرارين: واحد بيقفل و واحد بيأكد الطلب.",
+    "quotes": [
+     "The AlertDialog composable provides a convenient API for creating a Material Design themed dialog.",
+     "The following example implements two buttons in an alert dialog, one that dismisses the dialog, and another that confirms its request."
+    ]
+   }
+  ],
+  "exercise": "اكتب حالتين لاستخدام الـ dialog من الصفحة، و اسم الـ composable اللي بيعمل dialog بستايل Material.",
+  "passCheck": [
+   "الحالتين مذكورين في الصفحة",
+   "اسم AlertDialog مكتوب صح"
+  ]
+ },
+ {
+  "key": "ui-design/5/0/5",
+  "trackSlug": "ui-design",
+  "phaseOrder": 5,
+  "topic": "Navigation Bar in Material",
+  "sourceSlug": "m3-navbar",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "بتعمل إيه",
+    "body": "الـ navigation bar بتخلي المستخدم ينقل بين الوجهات جوه التطبيق.",
+    "quotes": [
+     "The navigation bar allows users to switch between destinations in an app."
+    ]
+   },
+   {
+    "heading": "امتى تستخدمها",
+    "body": "الصفحة بتوصي بيها لـ ٣ لـ ٥ وجهات بنفس الأهمية، في النوافذ الصغيرة، و بوجهات ثابتة في كل شاشات التطبيق.",
+    "quotes": [
+     "You should use navigation bars for: Three to five destinations of equal importance Compact window sizes Consistent destinations across app screens Figure 1."
+    ]
+   },
+   {
+    "heading": "التنفيذ",
+    "body": "التنفيذ بـ NavigationBar و NavigationBarItem، و كل عنصر بيمثل وجهة واحدة.",
+    "quotes": [
+     "Use the NavigationBar and NavigationBarItem composables to implement destination switching logic.",
+     "Each NavigationBarItem represents a singular destination."
+    ]
+   }
+  ],
+  "exercise": "اكتب عدد الوجهات الموصى بيه و اسم الـ composable اللي بيمثل وجهة واحدة.",
+  "passCheck": [
+   "العدد 3 لـ 5 مكتوب صح",
+   "NavigationBarItem مكتوب صح"
+  ]
+ },
+ {
   "key": "ui-design/5/0/6",
   "trackSlug": "ui-design",
   "phaseOrder": 5,
@@ -38603,6 +38685,47 @@
   "passCheck": [
    "كل أنيميشن ليه سبب مكتوب",
    "في بديل غير بصري للمعلومة المهمة"
+  ]
+ },
+ {
+  "key": "ui-design/6/0/1",
+  "trackSlug": "ui-design",
+  "phaseOrder": 6,
+  "topic": "Motion in Material Design",
+  "sourceSlug": "m3-motion",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "الحركة ليه",
+    "body": "الحركة أساسية في تطبيق موبايل حديث عشان توصل لتجربة سلسة و مفهومة للمستخدم.",
+    "quotes": [
+     "Animations are essential in a modern mobile app in order to realize a smooth and understandable user experience."
+    ]
+   },
+   {
+    "heading": "أدوات الحركة",
+    "body": "AnimatedVisibility بتخفي أو تظهر محتوى، AnimatedContent بتنقل بين محتوى مختلف، و Transition بتحرك أكتر من قيمة مع بعض.",
+    "quotes": [
+     "The AnimatedVisibility composable allows you to hide or show content easily.",
+     "Use AnimatedContent to animate between composables that have different content.",
+     "Use Transition to animate multiple values at once."
+    ]
+   },
+   {
+    "heading": "التخصيص",
+    "body": "التخصيص بيغطي مدة الحركة و منحنى الـ easing و إعداد الـ spring.",
+    "quotes": [
+     "Learn how to customize your animations duration, easing curve and spring configuration."
+    ]
+   }
+  ],
+  "exercise": "اكتب تلات أدوات حركة من الصفحة و إيه اللي بتعمله كل واحدة.",
+  "passCheck": [
+   "التلات أدوات من الصفحة",
+   "وظيفة كل أداة مطابقة للصفحة"
   ]
  },
  {
@@ -39545,6 +39668,46 @@
   "passCheck": [
    "التلات صفات ليهم تقييم فعلي للشاشة",
    "كل فشل ليه تغيير محدد"
+  ]
+ },
+ {
+  "key": "ui-design/9/0/8",
+  "trackSlug": "ui-design",
+  "phaseOrder": 9,
+  "topic": "Designing for Accessibility in Material",
+  "sourceSlug": "m3-a11y",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "الـ accessibility معناها إيه",
+    "body": "التطوير بعين على الـ accessibility معناه إن التطبيق يبقى قابل للاستخدام لكل الناس، بمن فيهم اللي عندهم احتياجات وصول و بيستخدموا أجهزة Android بطرق مختلفة.",
+    "quotes": [
+     "Developing with accessibility in mind means making your apps usable for everyone, including people with accessibility needs, who may use Android devices in many different ways."
+    ]
+   },
+   {
+    "heading": "Compose بتوفر إيه",
+    "body": "Compose بتوفر أساس لبناء واجهات أكتر وصولًا بـ APIs تعريفية و أدوات بتساعد تخلي التطبيق أشمل.",
+    "quotes": [
+     "Compose provides a foundation for building more accessible UIs with its declarative APIs and tools that help make your apps more inclusive."
+    ]
+   },
+   {
+    "heading": "مفاهيم أساسية",
+    "body": "الـ Semantics بتمثل معنى و دور عناصر الواجهة لخدمات الوصول، و لازم تدعم إن المستخدم يكبّر النص و العناصر على مقاسه.",
+    "quotes": [
+     "Understand the system of representing the meaning and role of UI elements for accessibility services, and how to choose appropriate semantics to represent properties like content types, descriptions, and states.",
+     "Allow users to adjust the size of text and UI elements in your app to fit their needs."
+    ]
+   }
+  ],
+  "exercise": "اكتب مفهومين من قايمة مفاهيم الـ accessibility في الصفحة و إيه اللي بيغطيه كل واحد.",
+  "passCheck": [
+   "المفهومين مذكورين في الصفحة",
+   "الوصف مطابق للصفحة"
   ]
  },
  {

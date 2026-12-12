@@ -3003,7 +3003,7 @@
  {
   "slug": "m3-a11y",
   "name": "Accessibility designing – Material Design 3",
-  "url": "https://m3.material.io/foundations/designing/overview",
+  "url": "https://developer.android.com/develop/ui/compose/accessibility",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Accessibility designing – Material Design 3",
@@ -3036,7 +3036,7 @@
  {
   "slug": "m3-dialogs",
   "name": "Dialogs – Material Design 3",
-  "url": "https://m3.material.io/components/dialogs/overview",
+  "url": "https://developer.android.com/develop/ui/compose/components/dialog",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Dialogs – Material Design 3",
@@ -3080,7 +3080,7 @@
  {
   "slug": "m3-motion",
   "name": "Motion – Material Design 3",
-  "url": "https://m3.material.io/styles/motion/overview/how-it-works",
+  "url": "https://developer.android.com/develop/ui/compose/animation/introduction",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Motion – Material Design 3",
@@ -3091,7 +3091,7 @@
  {
   "slug": "m3-navbar",
   "name": "Navigation bar – Material Design 3",
-  "url": "https://m3.material.io/components/navigation-bar/overview",
+  "url": "https://developer.android.com/develop/ui/compose/components/navigation-bar",
   "version": "live page",
   "kind": "official-docs",
   "pageTitle": "Navigation bar – Material Design 3",

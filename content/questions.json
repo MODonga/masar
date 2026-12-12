@@ -74655,6 +74655,96 @@
   "why": "الصفحة بتوصف النمو لحد maxHeightInLines ثم سكرول رأسي."
  },
  {
+  "id": "ui-design/5/0/4#q1",
+  "lessonKey": "ui-design/5/0/4",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ Dialog بيعرض المحتوى فين؟",
+  "options": [
+   "في طبقة فوق المحتوى الأساسي",
+   "جوه الـ navigation bar",
+   "في الخلفية",
+   "في الـ status bar"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنه بيظهر على طبقة فوق محتوى التطبيق الأساسي."
+ },
+ {
+  "id": "ui-design/5/0/4#q2",
+  "lessonKey": "ui-design/5/0/4",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ AlertDialog بيوفر إيه؟",
+  "options": [
+   "API جاهز لعمل dialog بستايل Material",
+   "تخزين للبيانات",
+   "إشعارات",
+   "تنقل بين الشاشات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصفه كـ API ملائم لعمل dialog بستايل Material."
+ },
+ {
+  "id": "ui-design/5/0/4#q3",
+  "lessonKey": "ui-design/5/0/4",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "من حالات استخدام الـ dialog؟",
+  "options": [
+   "تأكيد فعل زي حذف ملف",
+   "تحديث تلقائي في الخلفية",
+   "تحميل الصور",
+   "تغيير اللغة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر تأكيد فعل المستخدم كأول حالة استخدام."
+ },
+ {
+  "id": "ui-design/5/0/5#q1",
+  "lessonKey": "ui-design/5/0/5",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "الـ navigation bar بتخلي المستخدم يعمل إيه؟",
+  "options": [
+   "ينقل بين الوجهات في التطبيق",
+   "يعدل الإعدادات",
+   "يبعت رسالة",
+   "يحمّل ملف"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها للتنقل بين الوجهات."
+ },
+ {
+  "id": "ui-design/5/0/5#q2",
+  "lessonKey": "ui-design/5/0/5",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "كام وجهة موصى بيها؟",
+  "options": [
+   "من 3 لـ 5",
+   "من 2 لـ 3",
+   "6 وجهات",
+   "بلا حد"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتوصي بـ 3 لـ 5 وجهات بنفس الأهمية."
+ },
+ {
+  "id": "ui-design/5/0/5#q3",
+  "lessonKey": "ui-design/5/0/5",
+  "phaseKey": "ui-design/5",
+  "kind": "concept",
+  "prompt": "كل NavigationBarItem بيمثل إيه؟",
+  "options": [
+   "وجهة واحدة",
+   "قايمة كاملة",
+   "شاشة كاملة",
+   "إشعار"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إن كل عنصر بيمثل وجهة واحدة."
+ },
+ {
   "id": "ui-design/5/0/6#q1",
   "lessonKey": "ui-design/5/0/6",
   "phaseKey": "ui-design/5",
@@ -74878,6 +74968,51 @@
   ],
   "correctIndex": 0,
   "why": "ده سبب الإرشاد."
+ },
+ {
+  "id": "ui-design/6/0/1#q1",
+  "lessonKey": "ui-design/6/0/1",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "ليه الحركة مهمة في التطبيق؟",
+  "options": [
+   "عشان تجربة سلسة و مفهومة",
+   "عشان تقلل حجم الحزمة",
+   "عشان الألوان",
+   "عشان سرعة الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها أساسية لتجربة سلسة و مفهومة."
+ },
+ {
+  "id": "ui-design/6/0/1#q2",
+  "lessonKey": "ui-design/6/0/1",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بتعمله AnimatedVisibility؟",
+  "options": [
+   "بتخفي أو تظهر محتوى",
+   "بتغيّر حجم المحتوى",
+   "بتنقل بين الشاشات",
+   "بتكرر الحركة بلا نهاية"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتخفي أو تظهر المحتوى بسهولة."
+ },
+ {
+  "id": "ui-design/6/0/1#q3",
+  "lessonKey": "ui-design/6/0/1",
+  "phaseKey": "ui-design/6",
+  "kind": "concept",
+  "prompt": "إيه اللي ممكن تخصصه في الحركة؟",
+  "options": [
+   "المدة و منحنى الـ easing و إعداد الـ spring",
+   "الألوان بس",
+   "الخطوط بس",
+   "الأيقونات بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتذكر المدة و منحنى الـ easing و إعداد الـ spring."
  },
  {
   "id": "ui-design/6/0/2#q1",
@@ -76228,6 +76363,51 @@
   ],
   "correctIndex": 0,
   "why": "ده وصف Adaptable."
+ },
+ {
+  "id": "ui-design/9/0/8#q1",
+  "lessonKey": "ui-design/9/0/8",
+  "phaseKey": "ui-design/9",
+  "kind": "concept",
+  "prompt": "الـ accessibility في التطوير معناها إيه؟",
+  "options": [
+   "إن التطبيق يبقى قابل للاستخدام لكل الناس بمن فيهم اللي عندهم احتياجات وصول",
+   "تحسين الأداء",
+   "تقليل حجم الحزمة",
+   "دعم لغات أكتر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها تخلي التطبيقات قابلة للاستخدام للجميع."
+ },
+ {
+  "id": "ui-design/9/0/8#q2",
+  "lessonKey": "ui-design/9/0/8",
+  "phaseKey": "ui-design/9",
+  "kind": "concept",
+  "prompt": "Compose بتوفر إيه للـ accessibility؟",
+  "options": [
+   "أساس لبناء واجهات أكتر وصولًا بـ APIs تعريفية و أدوات",
+   "مكتبة ألوان",
+   "محرك اختبارات",
+   "مترجم"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتقول إنها بتوفر أساس و أدوات تخلي التطبيق أشمل."
+ },
+ {
+  "id": "ui-design/9/0/8#q3",
+  "lessonKey": "ui-design/9/0/8",
+  "phaseKey": "ui-design/9",
+  "kind": "concept",
+  "prompt": "الـ Semantics بتغطي إيه؟",
+  "options": [
+   "معنى و دور عناصر الواجهة لخدمات الوصول",
+   "الألوان بس",
+   "الأحجام بس",
+   "الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة بتربط الـ semantics بتمثيل معنى و دور العناصر لخدمات الوصول."
  },
  {
   "id": "ui-design/9/0/9#q1",

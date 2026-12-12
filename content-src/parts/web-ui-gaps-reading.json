@@ -119,6 +119,46 @@
    "pageTitle": "Icons | Jetpack Compose | Android Developers",
    "httpStatus": 200,
    "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-dialogs",
+   "name": "Dialog in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/components/dialog",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Dialog | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-navbar",
+   "name": "Navigation bar in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/components/navigation-bar",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Navigation bar | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-motion",
+   "name": "Animations in Compose",
+   "url": "https://developer.android.com/develop/ui/compose/animation/introduction",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Animations in Compose | Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "m3-a11y",
+   "name": "Accessibility in Jetpack Compose",
+   "url": "https://developer.android.com/develop/ui/compose/accessibility",
+   "version": "live page",
+   "kind": "official-docs",
+   "pageTitle": "Accessibility in Jetpack Compose | Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
   }
  ],
  "lessons": [
@@ -603,6 +643,169 @@
    "passCheck": [
     "الحجم 24.dp مكتوب صح",
     "البديل مذكور من الصفحة"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/4",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Dialogs in Material",
+   "sourceSlug": "m3-dialogs",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "الـ dialog بيعمل إيه",
+     "body": "الـ Dialog بيعرض رسالة أو بيطلب إدخال من المستخدم في طبقة فوق المحتوى الأساسي، و بيعمل تجربة مقاطعة عشان يشد الانتباه.",
+     "quotes": [
+      "The Dialog component displays dialog messages or requests user input on a layer above the main app content.",
+      "It creates an interruptive UI experience to capture user attention."
+     ]
+    },
+    {
+     "heading": "استخداماته",
+     "body": "من حالات الاستخدام تأكيد فعل زي حذف ملف، و عرض قايمة اختيارات للمستخدم زي اختيار بلد في إعداد البروفايل.",
+     "quotes": [
+      "Among the use cases for a dialog are the following: Confirming user action, such as when deleting a file.",
+      "Presenting a list of options for user selection, like choosing a country in a profile setup."
+     ]
+    },
+    {
+     "heading": "الـ AlertDialog",
+     "body": "الـ AlertDialog بيوفر API جاهز لعمل dialog بستايل Material، و المثال بيحط زرارين: واحد بيقفل و واحد بيأكد الطلب.",
+     "quotes": [
+      "The AlertDialog composable provides a convenient API for creating a Material Design themed dialog.",
+      "The following example implements two buttons in an alert dialog, one that dismisses the dialog, and another that confirms its request."
+     ]
+    }
+   ],
+   "exercise": "اكتب حالتين لاستخدام الـ dialog من الصفحة، و اسم الـ composable اللي بيعمل dialog بستايل Material.",
+   "passCheck": [
+    "الحالتين مذكورين في الصفحة",
+    "اسم AlertDialog مكتوب صح"
+   ]
+  },
+  {
+   "key": "ui-design/5/0/5",
+   "trackSlug": "ui-design",
+   "phaseOrder": 5,
+   "topic": "Navigation Bar in Material",
+   "sourceSlug": "m3-navbar",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "بتعمل إيه",
+     "body": "الـ navigation bar بتخلي المستخدم ينقل بين الوجهات جوه التطبيق.",
+     "quotes": [
+      "The navigation bar allows users to switch between destinations in an app."
+     ]
+    },
+    {
+     "heading": "امتى تستخدمها",
+     "body": "الصفحة بتوصي بيها لـ ٣ لـ ٥ وجهات بنفس الأهمية، في النوافذ الصغيرة، و بوجهات ثابتة في كل شاشات التطبيق.",
+     "quotes": [
+      "You should use navigation bars for: Three to five destinations of equal importance Compact window sizes Consistent destinations across app screens Figure 1."
+     ]
+    },
+    {
+     "heading": "التنفيذ",
+     "body": "التنفيذ بـ NavigationBar و NavigationBarItem، و كل عنصر بيمثل وجهة واحدة.",
+     "quotes": [
+      "Use the NavigationBar and NavigationBarItem composables to implement destination switching logic.",
+      "Each NavigationBarItem represents a singular destination."
+     ]
+    }
+   ],
+   "exercise": "اكتب عدد الوجهات الموصى بيه و اسم الـ composable اللي بيمثل وجهة واحدة.",
+   "passCheck": [
+    "العدد 3 لـ 5 مكتوب صح",
+    "NavigationBarItem مكتوب صح"
+   ]
+  },
+  {
+   "key": "ui-design/6/0/1",
+   "trackSlug": "ui-design",
+   "phaseOrder": 6,
+   "topic": "Motion in Material Design",
+   "sourceSlug": "m3-motion",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "الحركة ليه",
+     "body": "الحركة أساسية في تطبيق موبايل حديث عشان توصل لتجربة سلسة و مفهومة للمستخدم.",
+     "quotes": [
+      "Animations are essential in a modern mobile app in order to realize a smooth and understandable user experience."
+     ]
+    },
+    {
+     "heading": "أدوات الحركة",
+     "body": "AnimatedVisibility بتخفي أو تظهر محتوى، AnimatedContent بتنقل بين محتوى مختلف، و Transition بتحرك أكتر من قيمة مع بعض.",
+     "quotes": [
+      "The AnimatedVisibility composable allows you to hide or show content easily.",
+      "Use AnimatedContent to animate between composables that have different content.",
+      "Use Transition to animate multiple values at once."
+     ]
+    },
+    {
+     "heading": "التخصيص",
+     "body": "التخصيص بيغطي مدة الحركة و منحنى الـ easing و إعداد الـ spring.",
+     "quotes": [
+      "Learn how to customize your animations duration, easing curve and spring configuration."
+     ]
+    }
+   ],
+   "exercise": "اكتب تلات أدوات حركة من الصفحة و إيه اللي بتعمله كل واحدة.",
+   "passCheck": [
+    "التلات أدوات من الصفحة",
+    "وظيفة كل أداة مطابقة للصفحة"
+   ]
+  },
+  {
+   "key": "ui-design/9/0/8",
+   "trackSlug": "ui-design",
+   "phaseOrder": 9,
+   "topic": "Designing for Accessibility in Material",
+   "sourceSlug": "m3-a11y",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 10,
+   "sections": [
+    {
+     "heading": "الـ accessibility معناها إيه",
+     "body": "التطوير بعين على الـ accessibility معناه إن التطبيق يبقى قابل للاستخدام لكل الناس، بمن فيهم اللي عندهم احتياجات وصول و بيستخدموا أجهزة Android بطرق مختلفة.",
+     "quotes": [
+      "Developing with accessibility in mind means making your apps usable for everyone, including people with accessibility needs, who may use Android devices in many different ways."
+     ]
+    },
+    {
+     "heading": "Compose بتوفر إيه",
+     "body": "Compose بتوفر أساس لبناء واجهات أكتر وصولًا بـ APIs تعريفية و أدوات بتساعد تخلي التطبيق أشمل.",
+     "quotes": [
+      "Compose provides a foundation for building more accessible UIs with its declarative APIs and tools that help make your apps more inclusive."
+     ]
+    },
+    {
+     "heading": "مفاهيم أساسية",
+     "body": "الـ Semantics بتمثل معنى و دور عناصر الواجهة لخدمات الوصول، و لازم تدعم إن المستخدم يكبّر النص و العناصر على مقاسه.",
+     "quotes": [
+      "Understand the system of representing the meaning and role of UI elements for accessibility services, and how to choose appropriate semantics to represent properties like content types, descriptions, and states.",
+      "Allow users to adjust the size of text and UI elements in your app to fit their needs."
+     ]
+    }
+   ],
+   "exercise": "اكتب مفهومين من قايمة مفاهيم الـ accessibility في الصفحة و إيه اللي بيغطيه كل واحد.",
+   "passCheck": [
+    "المفهومين مذكورين في الصفحة",
+    "الوصف مطابق للصفحة"
    ]
   }
  ],
@@ -1146,6 +1349,186 @@
    ],
    "correctIndex": 0,
    "why": "الصفحة بتوصي بـ Google Font Icons و تحميل ملف XML لستايل Material Symbols."
+  },
+  {
+   "id": "ui-design/5/0/4#q1",
+   "lessonKey": "ui-design/5/0/4",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ Dialog بيعرض المحتوى فين؟",
+   "options": [
+    "في طبقة فوق المحتوى الأساسي",
+    "جوه الـ navigation bar",
+    "في الخلفية",
+    "في الـ status bar"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنه بيظهر على طبقة فوق محتوى التطبيق الأساسي."
+  },
+  {
+   "id": "ui-design/5/0/4#q2",
+   "lessonKey": "ui-design/5/0/4",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ AlertDialog بيوفر إيه؟",
+   "options": [
+    "API جاهز لعمل dialog بستايل Material",
+    "تخزين للبيانات",
+    "إشعارات",
+    "تنقل بين الشاشات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصفه كـ API ملائم لعمل dialog بستايل Material."
+  },
+  {
+   "id": "ui-design/5/0/4#q3",
+   "lessonKey": "ui-design/5/0/4",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "من حالات استخدام الـ dialog؟",
+   "options": [
+    "تأكيد فعل زي حذف ملف",
+    "تحديث تلقائي في الخلفية",
+    "تحميل الصور",
+    "تغيير اللغة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر تأكيد فعل المستخدم كأول حالة استخدام."
+  },
+  {
+   "id": "ui-design/5/0/5#q1",
+   "lessonKey": "ui-design/5/0/5",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "الـ navigation bar بتخلي المستخدم يعمل إيه؟",
+   "options": [
+    "ينقل بين الوجهات في التطبيق",
+    "يعدل الإعدادات",
+    "يبعت رسالة",
+    "يحمّل ملف"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنها للتنقل بين الوجهات."
+  },
+  {
+   "id": "ui-design/5/0/5#q2",
+   "lessonKey": "ui-design/5/0/5",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "كام وجهة موصى بيها؟",
+   "options": [
+    "من 3 لـ 5",
+    "من 2 لـ 3",
+    "6 وجهات",
+    "بلا حد"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتوصي بـ 3 لـ 5 وجهات بنفس الأهمية."
+  },
+  {
+   "id": "ui-design/5/0/5#q3",
+   "lessonKey": "ui-design/5/0/5",
+   "phaseKey": "ui-design/5",
+   "kind": "concept",
+   "prompt": "كل NavigationBarItem بيمثل إيه؟",
+   "options": [
+    "وجهة واحدة",
+    "قايمة كاملة",
+    "شاشة كاملة",
+    "إشعار"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إن كل عنصر بيمثل وجهة واحدة."
+  },
+  {
+   "id": "ui-design/6/0/1#q1",
+   "lessonKey": "ui-design/6/0/1",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "ليه الحركة مهمة في التطبيق؟",
+   "options": [
+    "عشان تجربة سلسة و مفهومة",
+    "عشان تقلل حجم الحزمة",
+    "عشان الألوان",
+    "عشان سرعة الشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنها أساسية لتجربة سلسة و مفهومة."
+  },
+  {
+   "id": "ui-design/6/0/1#q2",
+   "lessonKey": "ui-design/6/0/1",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "إيه اللي بتعمله AnimatedVisibility؟",
+   "options": [
+    "بتخفي أو تظهر محتوى",
+    "بتغيّر حجم المحتوى",
+    "بتنقل بين الشاشات",
+    "بتكرر الحركة بلا نهاية"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنها بتخفي أو تظهر المحتوى بسهولة."
+  },
+  {
+   "id": "ui-design/6/0/1#q3",
+   "lessonKey": "ui-design/6/0/1",
+   "phaseKey": "ui-design/6",
+   "kind": "concept",
+   "prompt": "إيه اللي ممكن تخصصه في الحركة؟",
+   "options": [
+    "المدة و منحنى الـ easing و إعداد الـ spring",
+    "الألوان بس",
+    "الخطوط بس",
+    "الأيقونات بس"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتذكر المدة و منحنى الـ easing و إعداد الـ spring."
+  },
+  {
+   "id": "ui-design/9/0/8#q1",
+   "lessonKey": "ui-design/9/0/8",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "الـ accessibility في التطوير معناها إيه؟",
+   "options": [
+    "إن التطبيق يبقى قابل للاستخدام لكل الناس بمن فيهم اللي عندهم احتياجات وصول",
+    "تحسين الأداء",
+    "تقليل حجم الحزمة",
+    "دعم لغات أكتر"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنها تخلي التطبيقات قابلة للاستخدام للجميع."
+  },
+  {
+   "id": "ui-design/9/0/8#q2",
+   "lessonKey": "ui-design/9/0/8",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "Compose بتوفر إيه للـ accessibility؟",
+   "options": [
+    "أساس لبناء واجهات أكتر وصولًا بـ APIs تعريفية و أدوات",
+    "مكتبة ألوان",
+    "محرك اختبارات",
+    "مترجم"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتقول إنها بتوفر أساس و أدوات تخلي التطبيق أشمل."
+  },
+  {
+   "id": "ui-design/9/0/8#q3",
+   "lessonKey": "ui-design/9/0/8",
+   "phaseKey": "ui-design/9",
+   "kind": "concept",
+   "prompt": "الـ Semantics بتغطي إيه؟",
+   "options": [
+    "معنى و دور عناصر الواجهة لخدمات الوصول",
+    "الألوان بس",
+    "الأحجام بس",
+    "الملفات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة بتربط الـ semantics بتمثيل معنى و دور العناصر لخدمات الوصول."
   }
  ]
 }
