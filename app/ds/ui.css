@@ -354,6 +354,15 @@ a.m-st__body:hover { background: var(--surface-2) }
 .m-legend li { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-cap); color: var(--text-2) }
 .m-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none }
 
+/* ============================================================ steps ===== */
+/* the first run: three steps on a hairline, not three cards repeating each other */
+.m-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5) }
+@media (min-width: 760px) { .m-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.m-step { display: grid; gap: var(--sp-1); align-content: start; padding-block-start: var(--sp-3); border-block-start: 1px solid var(--line) }
+.m-step__n { font-family: var(--font-ar); font-size: var(--fs-cap); font-weight: 700; color: var(--primary-ink) }
+.m-step__t { margin: 0; font-family: var(--font-ar); font-size: var(--fs-body); font-weight: 700 }
+.m-step__d { margin: 0; font-size: var(--fs-body-sm); line-height: 1.8; color: var(--text-2) }
+
 /* ============================================================ lists ===== */
 .m-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
 .m-list > li { border-block-end: 1px solid var(--line) }

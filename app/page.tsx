@@ -7,6 +7,7 @@ import { duration } from '@/lib/bidi'
 import { firstName } from '@/lib/name'
 import Welcome from './welcome'
 import { ButtonLink, Card, CardHead, Bar, Stat, Icon, Railway } from './ds'
+import { fieldMark } from '@/lib/field-mark'
 import type { RailStop } from './ds'
 export const dynamic = 'force-dynamic'
 
@@ -37,29 +38,44 @@ export default async function Home() {
     return (<div className="m-page m-stack">
       <div>
         <p className="m-eyebrow">{dateLabel}</p>
-        <h1>أهلاً بيك، {hello}</h1>
+        <h1 className="m-page-title">أهلاً بيك، {hello}</h1>
         <p className="m-lede">لسه مفيش رحلة مفتوحة. اختار مجال من الـ{tracks.length}، و محطاته هتبقى على خط واحد، و المحطة اللي بعدها بتتفتح لما تعدي اللي قبلها.</p>
       </div>
-      <div className="m-grid-3">
-        <Card><h3>1. اختار مجال</h3><p className="m-muted">من الـ{tracks.length} مجال اللي تحت. تقدر تختار أكتر من مجال، كل واحد بيتابع لوحده.</p></Card>
-        <Card><h3>2. اقرا و علّم على اللي خلصته</h3><p className="m-muted">كل موضوع جنبه مصدره الرسمي و درسه، و بتعلّم على اللي خلصته.</p></Card>
-        <Card><h3>3. اختبر المحطة</h3><p className="m-muted">20 سؤال بيتصححوا على السيرفر، و لازم 90% عشان المحطة اللي بعدها تفتح.</p></Card>
-      </div>
-      <Card>
-        <CardHead title="اختار مجال تبدأ بيه" hint={`${tracks.length} مجال، ${tracks.reduce((n, t) => n + t.phases.length, 0)} محطة`} />
-        <ul className="m-list">
+      <ol className="m-steps">
+        <li className="m-step">
+          <span className="m-step__n m-num">1</span>
+          <p className="m-step__t">اختار مجال</p>
+          <p className="m-step__d">من الـ{tracks.length} مجال اللي تحت. تقدر تختار أكتر من مجال، كل واحد بيتابع لوحده.</p>
+        </li>
+        <li className="m-step">
+          <span className="m-step__n m-num">2</span>
+          <p className="m-step__t">اقرا و علّم على اللي خلصته</p>
+          <p className="m-step__d">كل موضوع جنبه مصدره الرسمي و درسه، و بتعلّم على اللي خلصته.</p>
+        </li>
+        <li className="m-step">
+          <span className="m-step__n m-num">3</span>
+          <p className="m-step__t">اختبر المحطة</p>
+          <p className="m-step__d">20 سؤال بيتصححوا على السيرفر، و لازم 90% عشان المحطة اللي بعدها تفتح.</p>
+        </li>
+      </ol>
+      <section aria-labelledby="pick-title">
+        <div className="m-head">
+          <h2 id="pick-title" className="m-m0">اختار مجال تبدأ بيه</h2>
+          <p className="m-fine"><span className="m-num">{tracks.length}</span> مجال، <span className="m-num">{tracks.reduce((n, t) => n + t.phases.length, 0)}</span> محطة</p>
+        </div>
+        <ul className="m-rows">
           {tracks.map(t => (<li key={t.id}>
-            <Link className="m-jrow" href={`/tracks/${t.slug}`}>
-              <span className="m-jrow__dot" data-track={t.slug} />
-              <span>
-                <span className="m-jrow__title">{t.title}</span>
-                <span className="m-jrow__sub m-num">{t.phases.length} محطة · {duration(t.duration)}</span>
+            <Link className="m-lrow" href={`/tracks/${t.slug}`}>
+              <span className="m-lrow__mark"><Icon name={fieldMark(t.slug)} size={20} /></span>
+              <span className="m-lrow__main">
+                <span className="m-lrow__title"><bdi>{t.title}</bdi></span>
+                <span className="m-lrow__meta"><span className="m-num">{t.phases.length}</span> محطة · {duration(t.duration)}</span>
               </span>
-              <span className="m-jrow__end"><span className="m-chev"><Icon name="chevron" size={18} /></span></span>
+              <span className="m-lrow__end"><Icon name="chevron" size={18} /></span>
             </Link>
           </li>))}
         </ul>
-      </Card>
+      </section>
     </div>)
   }
 
@@ -93,7 +109,7 @@ export default async function Home() {
     <div className="m-spread">
       <div>
         <p className="m-eyebrow">{dateLabel}</p>
-        <h1>أهلاً بيك، {hello}</h1>
+        <h1 className="m-page-title">أهلاً بيك، {hello}</h1>
         <p className="m-lede">جاهز تكمل رحلتك النهارده؟ المحطة اللي وقفت عندها مستنياك.</p>
       </div>
       <p className="m-fine">هدفك اليومي <span className="m-num">{enr[0].dailyHours}</span> ساعات</p>
