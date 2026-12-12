@@ -81,7 +81,7 @@ p { max-width: 70ch }
 }
 .m-who { display: flex; align-items: center; gap: var(--sp-2) }
 
-/* mobile bottom navigation: five destinations, the one place a phone user navigates from */
+/* mobile bottom navigation: the three destinations, the one place a phone user navigates from */
 .m-bottomnav { display: none }
 .m-bottomnav a {
   display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -482,7 +482,7 @@ a.m-st__body:hover { background: var(--surface-2) }
   .m-grid-3, .m-grid-2 { grid-template-columns: minmax(0, 1fr) }
   body { padding-block-end: 78px }
   .m-bottomnav {
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(3, 1fr);
     position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
     background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: blur(16px); border-block-start: 1px solid var(--line);

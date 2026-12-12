@@ -139,6 +139,21 @@ test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phas
   await page.screenshot({ path: 'shots/06-phase2.png', fullPage: true })
 })
 
+test('the account has one entry point: the avatar, never a nav item beside it', async ({ page }) => {
+  // The header used to carry both «حسابي» and the avatar, two links to the same page. The avatar is
+  // the account entry; the destinations are the three real pages. This locks that on both widths.
+  await newUser(page)
+  await page.goto('/tracks')
+  await expect(page.locator('header.m-top a[href="/profile"]')).toHaveCount(1)
+  await expect(page.locator('header.m-top nav a[href="/profile"]')).toHaveCount(0)
+  await expect(page.locator('header.m-top nav a')).toHaveCount(3)
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/tracks')
+  await expect(page.locator('header.m-top a[href="/profile"]')).toHaveCount(1)
+  await expect(page.locator('nav.m-bottomnav a[href="/profile"]')).toHaveCount(0)
+  await expect(page.locator('nav.m-bottomnav a')).toHaveCount(3)
+})
+
 test('the journey map starts the journey: the start button enrolls and parks the train on station 1', async ({ page }) => {
   // The button used to be an anchor to #start: it scrolled to the enroll form and changed nothing,
   // so the label promised a start the page never performed. Now the button is the enroll form.

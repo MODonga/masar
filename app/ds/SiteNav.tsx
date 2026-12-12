@@ -4,12 +4,12 @@ import { usePathname } from 'next/navigation'
 import { logout } from '@/app/actions'
 import { Icon, type IconName } from './icons'
 
-// Four real destinations, no placeholders: a link that 404s is worse than a shorter menu.
+// One entry point per destination: the account is the avatar in the header, so it is not repeated
+// here. Every item is a real destination; a link that 404s is worse than a shorter menu.
 const ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/', label: 'طريقي', icon: 'home' },
   { href: '/tracks', label: 'المجالات', icon: 'map' },
   { href: '/resources', label: 'مصادر', icon: 'book' },
-  { href: '/profile', label: 'حسابي', icon: 'user' },
 ]
 
 function isActive(pathname: string, href: string) {
@@ -38,8 +38,9 @@ export function SiteNav({ signedIn }: { signedIn: boolean }) {
   )
 }
 
-/** The phone's five-destination bar. It lives outside the header on purpose: the header carries a
-    backdrop-filter, and a filtered ancestor becomes the containing block for a fixed child. */
+/** The phone's destination bar. It lives outside the header on purpose: the header carries a
+    backdrop-filter, and a filtered ancestor becomes the containing block for a fixed child. The
+    account is not here either: the avatar in the header is the one way to it. */
 export function BottomNav() {
   const pathname = usePathname()
   return (
