@@ -39507,7 +39507,7 @@
     "Signature Algorithm: sha256WithRSAEncryption",
     "Signature Algorithm: sha1WithRSAEncryption",
     "Signature Algorithm: ecdsa-with-SHA256",
-    "Signature Algorithm: sha256WithRSAEncryption    "
+    "مفيش output خالص"
    ],
    "correctIndex": 0,
    "why": "طلبنا sha256، فالخوارزمية sha256WithRSAEncryption."

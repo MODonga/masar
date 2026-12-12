@@ -60789,7 +60789,7 @@
    "Signature Algorithm: sha256WithRSAEncryption",
    "Signature Algorithm: sha1WithRSAEncryption",
    "Signature Algorithm: ecdsa-with-SHA256",
-   "Signature Algorithm: sha256WithRSAEncryption    "
+   "مفيش output خالص"
   ],
   "correctIndex": 0,
   "why": "طلبنا sha256، فالخوارزمية sha256WithRSAEncryption."
@@ -72354,7 +72354,7 @@
    "rtl 0px 16px (سطر زيادة)",
    "rtl 0px 16px",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -72939,7 +72939,7 @@
    "59 130 246 rgb(59 130 246) (سطر زيادة)",
    "59 130 246 rgb(59 130 246)",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -73344,7 +73344,7 @@
    "8px 12px 2px 4px border-box (سطر زيادة)",
    "8px 12px 2px 4px border-box",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -74289,7 +74289,7 @@
    "#111111 color (سطر زيادة)",
    "#111111 color",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -75593,10 +75593,10 @@
   "options": [
    "1.1.1 alt",
    "4.1.2 label",
-   "1.1.1 alt, 4.1.2 label ",
-   "1.1.1 alt, 4.1.2 label"
+   "1.1.1 alt, 4.1.2 label",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -76134,7 +76134,7 @@
    "20px 30px 700 (سطر زيادة)",
    "20px 30px 700",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -76494,7 +76494,7 @@
    "header,nav,main,footer,div true",
    "header,nav,main,article,footer,div true",
    "header,nav,main,footer,div false",
-   "header,nav,main,footer,div true "
+   "مفيش output خالص"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -77393,10 +77393,10 @@
   "options": [
    "200 200 max-age=60",
    "304 304 max-age=60",
-   "200 304 max-age=60 ",
-   "200 304 max-age=60"
+   "200 304 max-age=60",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -77484,7 +77484,7 @@
    "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"} (سطر زيادة)",
    "{\"tall\":\"true 0.48\",\"low\":\"false 0.00\"}",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output الحقيقي من المتصفح."
@@ -77528,10 +77528,10 @@
   "options": [
    "fail",
    "1",
-   "pass ",
-   "pass"
+   "pass",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -77573,10 +77573,10 @@
   "options": [
    "<p title=\"a\"b\"><b></p>",
    "<p title=\"a&quot;b\"><b></b></p>",
-   "<p title=\"a&quot;b\">&lt;b&gt;</p> ",
-   "<p title=\"a&quot;b\">&lt;b&gt;</p>"
+   "<p title=\"a&quot;b\">&lt;b&gt;</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -78339,7 +78339,7 @@
    "number string object undefined (سطر زيادة)",
    "number string object undefined",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78429,7 +78429,7 @@
    "[ 'b' ] false [ [ 'b', 2 ] ] (سطر زيادة)",
    "[ 'b' ] false [ [ 'b', 2 ] ]",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78474,7 +78474,7 @@
    "1 false true (سطر زيادة)",
    "1 false true",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78519,7 +78519,7 @@
    "hi x! (سطر زيادة)",
    "hi x!",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78564,7 +78564,7 @@
    "a b (سطر زيادة)",
    "a b",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78609,7 +78609,7 @@
    "Cairo undefined undefined (سطر زيادة)",
    "Cairo undefined undefined",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78654,7 +78654,7 @@
    "0 5 5 false (سطر زيادة)",
    "0 5 5 false",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78699,7 +78699,7 @@
    "2 5 3 (سطر زيادة)",
    "2 5 3",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78744,7 +78744,7 @@
    "[ 1, 2 ] { value: 1, done: false } (سطر زيادة)",
    "[ 1, 2 ] { value: 1, done: false }",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78788,10 +78788,10 @@
   "options": [
    "1 2 object",
    "x f function",
-   "1 2 function ",
-   "1 2 function"
+   "1 2 function",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -78879,7 +78879,7 @@
    "11 3 (سطر زيادة)",
    "11 3",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -78969,7 +78969,7 @@
    "a b (سطر زيادة)",
    "a b",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79059,7 +79059,7 @@
    "{\"a\":1,\"b\":[1,2]} 2 (سطر زيادة)",
    "{\"a\":1,\"b\":[1,2]} 2",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79104,7 +79104,7 @@
    "2026 06 true a#b# (سطر زيادة)",
    "2026 06 true a#b#",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79149,7 +79149,7 @@
    "2026-12-06T13:30:00.000Z 0 11 (سطر زيادة)",
    "2026-12-06T13:30:00.000Z 0 11",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79194,7 +79194,7 @@
    "$1,234.50 Dec 6, 2026 (سطر زيادة)",
    "$1,234.50 Dec 6, 2026",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79374,7 +79374,7 @@
    "3 (سطر زيادة)",
    "3",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79599,7 +79599,7 @@
    "Masar v3 (سطر زيادة)",
    "Masar v3",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79644,7 +79644,7 @@
    "1 2 7 9 (سطر زيادة)",
    "1 2 7 9",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79689,7 +79689,7 @@
    "[ 1, 2, 3 ] 4 (سطر زيادة)",
    "[ 1, 2, 3 ] 4",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79734,7 +79734,7 @@
    "4 [ 1, 2 ] 2 (سطر زيادة)",
    "4 [ 1, 2 ] 2",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79779,7 +79779,7 @@
    "[ 2, 4, 6 ] [ 2, 3 ] (سطر زيادة)",
    "[ 2, 4, 6 ] [ 2, 3 ]",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79824,7 +79824,7 @@
    "10 [ 1, 2 ] (سطر زيادة)",
    "10 [ 1, 2 ]",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -79913,10 +79913,10 @@
   "options": [
    "5 string",
    "23 number",
-   "5 number ",
-   "5 number"
+   "5 number",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -79958,10 +79958,10 @@
   "options": [
    "a,b 12",
    "a 3",
-   "a,b 3 ",
-   "a,b 3"
+   "a,b 3",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80003,10 +80003,10 @@
   "options": [
    "no yes",
    "yes yes",
-   "yes no ",
-   "yes no"
+   "yes no",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80048,10 +80048,10 @@
   "options": [
    "btn-sm btn-sm",
    "btn lg",
-   "btn-sm BTN-SM ",
-   "btn-sm BTN-SM"
+   "btn-sm BTN-SM",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80093,10 +80093,10 @@
   "options": [
    "name,age id,name,age 2",
    "name id 1",
-   "name id,name 2 ",
-   "name id,name 2"
+   "name id,name 2",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80453,10 +80453,10 @@
   "options": [
    "0",
    "undefined",
-   "! ",
-   "!"
+   "!",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80588,10 +80588,10 @@
   "options": [
    "1 undefined true",
    "1 Mona false",
-   "1 Mona true ",
-   "1 Mona true"
+   "1 Mona true",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80678,10 +80678,10 @@
   "options": [
    "1 Mona",
    "name id",
-   "Mona 1 ",
-   "Mona 1"
+   "Mona 1",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80723,10 +80723,10 @@
   "options": [
    "localhost 5432 host,port",
    "db 1 port",
-   "db 1 host,port ",
-   "db 1 host,port"
+   "db 1 host,port",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80768,10 +80768,10 @@
   "options": [
    "admin string",
    "roles number",
-   "admin number ",
-   "admin number"
+   "admin number",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80858,10 +80858,10 @@
   "options": [
    "<ul><li>a</li></ul>",
    "<ul>a b</ul>",
-   "<ul><li>a</li><li>b</li></ul> ",
-   "<ul><li>a</li><li>b</li></ul>"
+   "<ul><li>a</li><li>b</li></ul>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -80993,10 +80993,10 @@
   "options": [
    "<button>1</button>",
    "<button>2</button>",
-   "<button>0</button> ",
-   "<button>0</button>"
+   "<button>0</button>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -81173,10 +81173,10 @@
   "options": [
    "<table><tbody></tbody></table>",
    "<table><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table>",
-   "<table><tbody><tr><td>a</td></tr></tbody></table> ",
-   "<table><tbody><tr><td>a</td></tr></tbody></table>"
+   "<table><tbody><tr><td>a</td></tr></tbody></table>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -81759,7 +81759,7 @@
    "alpha,beta (سطر زيادة)",
    "alpha,beta",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -81804,7 +81804,7 @@
    "count 0 (سطر زيادة)",
    "count 0",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -81848,10 +81848,10 @@
   "options": [
    "<p>loading</p>",
    "<P>MONA</P>",
-   "<p>Mona</p> ",
-   "<p>Mona</p>"
+   "<p>Mona</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -81894,7 +81894,7 @@
    "Mona #1 | Mona #1 (سطر زيادة)",
    "Mona #1 | Mona #1",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -81938,10 +81938,10 @@
   "options": [
    "2 2",
    "1 1",
-   "1 2 ",
-   "1 2"
+   "1 2",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -81983,10 +81983,10 @@
   "options": [
    "app:update",
    "mount:app",
-   "app:mount ",
-   "app:mount"
+   "app:mount",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -82118,10 +82118,10 @@
   "options": [
    "<p>Mo</p>",
    "<p>E Mo</p>",
-   "<p>Mo E</p> ",
-   "<p>Mo E</p>"
+   "<p>Mo E</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -82208,10 +82208,10 @@
   "options": [
    "3 <div><button>2</button><i>fixed</i></div>",
    "1 <div><button>1</button><i>fixed</i></div>",
-   "1 <div><button>2</button><i>fixed</i></div> ",
-   "1 <div><button>2</button><i>fixed</i></div>"
+   "1 <div><button>2</button><i>fixed</i></div>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -82298,10 +82298,10 @@
   "options": [
    "3 <div><button>2</button><i>pick</i></div>",
    "1 <div><button>1</button><i>pick</i></div>",
-   "1 <div><button>2</button><i>pick</i></div> ",
-   "1 <div><button>2</button><i>pick</i></div>"
+   "1 <div><button>2</button><i>pick</i></div>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -82388,10 +82388,10 @@
   "options": [
    "<p>wait</p>",
    "<P>LOADED</P>",
-   "<p>Loaded</p> ",
-   "<p>Loaded</p>"
+   "<p>Loaded</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -82434,7 +82434,7 @@
    "about page (سطر زيادة)",
    "about page",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82479,7 +82479,7 @@
    "site (سطر زيادة)",
    "site",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82524,7 +82524,7 @@
    "/about (سطر زيادة)",
    "/about",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82569,7 +82569,7 @@
    "css ok (سطر زيادة)",
    "css ok",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82614,7 +82614,7 @@
    "4x3 (سطر زيادة)",
    "4x3",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82659,7 +82659,7 @@
    "'font', 'font Fallback' (سطر زيادة)",
    "'font', 'font Fallback'",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82704,7 +82704,7 @@
    "Lesson title (سطر زيادة)",
    "Lesson title",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82749,7 +82749,7 @@
    "1 done (سطر زيادة)",
    "1 done",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82794,7 +82794,7 @@
    "About (سطر زيادة)",
    "About",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82839,7 +82839,7 @@
    "post hello (سطر زيادة)",
    "post hello",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82884,7 +82884,7 @@
    "server says hi (سطر زيادة)",
    "server says hi",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82929,7 +82929,7 @@
    "loading... (سطر زيادة)",
    "loading...",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -82974,7 +82974,7 @@
    "404 (سطر زيادة)",
    "404",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -83019,7 +83019,7 @@
    "on (سطر زيادة)",
    "on",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -83064,7 +83064,7 @@
    "on (سطر زيادة)",
    "on",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -83109,7 +83109,7 @@
    "307 (سطر زيادة)",
    "307",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده اللي الصفحة بترجّعه فعلاً."
@@ -83198,10 +83198,10 @@
   "options": [
    "<p>2</p> 2",
    "<p>1</p> 3",
-   "<p>2</p> 3 ",
-   "<p>2</p> 3"
+   "<p>2</p> 3",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -83289,7 +83289,7 @@
    "/learn 7 https://masar.dev/learn?id=7&tab=b#top (سطر زيادة)",
    "/learn 7 https://masar.dev/learn?id=7&tab=b#top",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -83603,10 +83603,10 @@
   "options": [
    "<p>3</p>",
    "<p>0</p>",
-   "<p>1</p> ",
-   "<p>1</p>"
+   "<p>1</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -83648,10 +83648,10 @@
   "options": [
    "<p>1</p>",
    "<p>0</p>",
-   "<p>3</p> ",
-   "<p>3</p>"
+   "<p>3</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -83693,10 +83693,10 @@
   "options": [
    "<p>a:1</p>",
    "<p>a:1</p>\n<p>a:2</p>",
-   "<p>a:2</p> ",
-   "<p>a:2</p>"
+   "<p>a:2</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -83828,10 +83828,10 @@
   "options": [
    "<p>2</p>",
    "<p>2</p><p></p>",
-   "<p>2</p><p>2</p> ",
-   "<p>2</p><p>2</p>"
+   "<p>2</p><p>2</p>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -83918,10 +83918,10 @@
   "options": [
    "<div><button>+</button><button>-</button><p>0</p></div>",
    "<p>1</p>",
-   "<div><button>+</button><button>-</button><p>1</p></div> ",
-   "<div><button>+</button><button>-</button><p>1</p></div>"
+   "<div><button>+</button><button>-</button><p>1</p></div>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -84054,7 +84054,7 @@
    "city=Cairo&age=24 (سطر زيادة)",
    "city=Cairo&age=24",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -84099,7 +84099,7 @@
    "[ '1', '2' ] x [ 'a', 'a', 'b' ] (سطر زيادة)",
    "[ '1', '2' ] x [ 'a', 'a', 'b' ]",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -84234,7 +84234,7 @@
    "https://example.com/submit post /submit (سطر زيادة)",
    "https://example.com/submit post /submit",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -84953,10 +84953,10 @@
   "options": [
    "<div role=\"button\" tabindex=\"0\">none</div>",
    "<div>Enter</div>",
-   "<div role=\"button\" tabindex=\"0\">Enter</div> ",
-   "<div role=\"button\" tabindex=\"0\">Enter</div>"
+   "<div role=\"button\" tabindex=\"0\">Enter</div>",
+   "مفيش output خالص"
   ],
-  "correctIndex": 3,
+  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
@@ -85089,7 +85089,7 @@
    "hero 960px, table 600px (سطر زيادة)",
    "hero 960px, table 600px",
    "خطأ في الـ console",
-   null
+   "مفيش output خالص"
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
