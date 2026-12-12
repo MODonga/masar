@@ -1088,6 +1088,10 @@
         "source": "py-tutorial"
        },
        {
+        "name": "Error Handling in Scripts",
+        "source": "py-tutorial"
+       },
+       {
         "name": "Python File Handling",
         "source": "py-tutorial"
        },
@@ -1114,10 +1118,6 @@
        {
         "name": "Python argparse for Tools",
         "source": "py-stdlib"
-       },
-       {
-        "name": "Error Handling in Scripts",
-        "source": "py-tutorial"
        }
       ]
      }
@@ -1188,6 +1188,10 @@
       "title": "Reconnaissance & Asset Discovery",
       "items": [
        {
+        "name": "Scope & Rules of Engagement",
+        "source": "pt-nist-115"
+       },
+       {
         "name": "Passive vs Active Recon",
         "source": "pt-attack-recon"
        },
@@ -1230,10 +1234,6 @@
        {
         "name": "Documenting Assets",
         "source": "pt-attack-recon"
-       },
-       {
-        "name": "Scope & Rules of Engagement",
-        "source": "pt-nist-115"
        }
       ]
      }

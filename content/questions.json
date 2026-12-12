@@ -57874,6 +57874,51 @@
   "lessonKey": "pentesting/4/0/10",
   "phaseKey": "pentesting/4",
   "kind": "concept",
+  "prompt": "ليه check_hostname مهم؟",
+  "options": [
+   "بيمنع شهادة صالحة لموقع تاني",
+   "بيسرّع الاتصال",
+   "بيشيل التشفير",
+   "بيفتح المنفذ"
+  ],
+  "correctIndex": 0,
+  "why": "التحقق من الاسم بيمنع إعادة استخدام شهادة لموقع مختلف."
+ },
+ {
+  "id": "pentesting/4/0/10#q2",
+  "lessonKey": "pentesting/4/0/10",
+  "phaseKey": "pentesting/4",
+  "kind": "concept",
+  "prompt": "create_default_context بتعمل إيه؟",
+  "options": [
+   "بتجهز إعدادات آمنة افتراضية",
+   "بتفتح منفذ",
+   "بتنشئ شهادة",
+   "بتقرأ ملف"
+  ],
+  "correctIndex": 0,
+  "why": "السياق الافتراضي فيه تحقق و إصدارات TLS الآمنة."
+ },
+ {
+  "id": "pentesting/4/0/10#q3",
+  "lessonKey": "pentesting/4/0/10",
+  "phaseKey": "pentesting/4",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "CERT_REQUIRED\nTrue\nTLSv1_2",
+   "CERT_NONE\nFalse\nTLSv1_2",
+   "CERT_REQUIRED\nFalse\nTLSv1",
+   "CERT_REQUIRED\nTrue"
+  ],
+  "correctIndex": 0,
+  "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "pentesting/4/0/11#q1",
+  "lessonKey": "pentesting/4/0/11",
+  "phaseKey": "pentesting/4",
+  "kind": "concept",
   "prompt": "base64 بتعتبر تشفير؟",
   "options": [
    "لأ، تحويل ترميز و ممكن يفك بسهولة",
@@ -57885,8 +57930,8 @@
   "why": "base64 ترميز بلا مفتاح، فأي حد يفكها."
  },
  {
-  "id": "pentesting/4/0/10#q2",
-  "lessonKey": "pentesting/4/0/10",
+  "id": "pentesting/4/0/11#q2",
+  "lessonKey": "pentesting/4/0/11",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "ليه Basic Auth محتاج HTTPS؟",
@@ -57900,8 +57945,8 @@
   "why": "من غير TLS أي حد على الشبكة يقرأ الهيدر."
  },
  {
-  "id": "pentesting/4/0/10#q3",
-  "lessonKey": "pentesting/4/0/10",
+  "id": "pentesting/4/0/11#q3",
+  "lessonKey": "pentesting/4/0/11",
   "phaseKey": "pentesting/4",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -57915,8 +57960,8 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
-  "id": "pentesting/4/0/11#q1",
-  "lessonKey": "pentesting/4/0/11",
+  "id": "pentesting/4/0/12#q1",
+  "lessonKey": "pentesting/4/0/12",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "ليه لازم تتحقق من returncode؟",
@@ -57930,8 +57975,8 @@
   "why": "كود الخروج هو اللي بيقول نجح ولا لأ."
  },
  {
-  "id": "pentesting/4/0/11#q2",
-  "lessonKey": "pentesting/4/0/11",
+  "id": "pentesting/4/0/12#q2",
+  "lessonKey": "pentesting/4/0/12",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "ليه نمرر الأمر كقائمة مش كنص واحد؟",
@@ -57945,8 +57990,8 @@
   "why": "التمرير كقائمة بيقلل مخاطر حقن الأوامر."
  },
  {
-  "id": "pentesting/4/0/11#q3",
-  "lessonKey": "pentesting/4/0/11",
+  "id": "pentesting/4/0/12#q3",
+  "lessonKey": "pentesting/4/0/12",
   "phaseKey": "pentesting/4",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -57960,8 +58005,8 @@
   "why": "النتيجة من الكود نفسه مش من الجهاز."
  },
  {
-  "id": "pentesting/4/0/12#q1",
-  "lessonKey": "pentesting/4/0/12",
+  "id": "pentesting/4/0/13#q1",
+  "lessonKey": "pentesting/4/0/13",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "إيه فايدة type=int في argparse؟",
@@ -57975,8 +58020,8 @@
   "why": "التحقق وقت التحليل بيمنع أخطاء لاحقة."
  },
  {
-  "id": "pentesting/4/0/12#q2",
-  "lessonKey": "pentesting/4/0/12",
+  "id": "pentesting/4/0/13#q2",
+  "lessonKey": "pentesting/4/0/13",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "ليه الافتراضيات الآمنة مهمة؟",
@@ -57990,8 +58035,8 @@
   "why": "الافتراضي الواسع بيوسع الفحص من غير قصد."
  },
  {
-  "id": "pentesting/4/0/12#q3",
-  "lessonKey": "pentesting/4/0/12",
+  "id": "pentesting/4/0/13#q3",
+  "lessonKey": "pentesting/4/0/13",
   "phaseKey": "pentesting/4",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -58003,51 +58048,6 @@
   ],
   "correctIndex": 0,
   "why": "البورتات اتقسمت لعنصرين، و الوقت اللي مررناه 5."
- },
- {
-  "id": "pentesting/4/0/13#q1",
-  "lessonKey": "pentesting/4/0/13",
-  "phaseKey": "pentesting/4",
-  "kind": "concept",
-  "prompt": "ليه نلتقط نوع الخطأ المحدد مش كل الأخطاء؟",
-  "options": [
-   "لأن الالتقاط العام بيخفي أخطاء برمجية حقيقية",
-   "لأنه أسرع",
-   "لأنه بيقلل الحجم",
-   "لأنه بيمنع الطباعة"
-  ],
-  "correctIndex": 0,
-  "why": "التحديد بيمنع إخفاء الأخطاء غير المتوقعة."
- },
- {
-  "id": "pentesting/4/0/13#q2",
-  "lessonKey": "pentesting/4/0/13",
-  "phaseKey": "pentesting/4",
-  "kind": "concept",
-  "prompt": "إيه اللي لازم تعمله الأداة لما هدف يفشل؟",
-  "options": [
-   "تسجل الفشل و تكمل باقي الأهداف",
-   "توقف خالص",
-   "تحذف النتائج",
-   "تعيد المحاولة للأبد"
-  ],
-  "correctIndex": 0,
-  "why": "الفشل الجزئي مش سبب لوقف الفحص كله."
- },
- {
-  "id": "pentesting/4/0/13#q3",
-  "lessonKey": "pentesting/4/0/13",
-  "phaseKey": "pentesting/4",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "{'error': 'missing'} | 1",
-   "{'error': 'bad json'} | 1",
-   "{'error': 'missing'} | None",
-   "{'error': 'missing'} | 0"
-  ],
-  "correctIndex": 0,
-  "why": "الملف مش موجود فيرجع خطأ missing، و القيمة الثانية 1."
  },
  {
   "id": "pentesting/4/0/2#q1",
@@ -58234,6 +58234,51 @@
   "lessonKey": "pentesting/4/0/6",
   "phaseKey": "pentesting/4",
   "kind": "concept",
+  "prompt": "ليه نلتقط نوع الخطأ المحدد مش كل الأخطاء؟",
+  "options": [
+   "لأن الالتقاط العام بيخفي أخطاء برمجية حقيقية",
+   "لأنه أسرع",
+   "لأنه بيقلل الحجم",
+   "لأنه بيمنع الطباعة"
+  ],
+  "correctIndex": 0,
+  "why": "التحديد بيمنع إخفاء الأخطاء غير المتوقعة."
+ },
+ {
+  "id": "pentesting/4/0/6#q2",
+  "lessonKey": "pentesting/4/0/6",
+  "phaseKey": "pentesting/4",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم تعمله الأداة لما هدف يفشل؟",
+  "options": [
+   "تسجل الفشل و تكمل باقي الأهداف",
+   "توقف خالص",
+   "تحذف النتائج",
+   "تعيد المحاولة للأبد"
+  ],
+  "correctIndex": 0,
+  "why": "الفشل الجزئي مش سبب لوقف الفحص كله."
+ },
+ {
+  "id": "pentesting/4/0/6#q3",
+  "lessonKey": "pentesting/4/0/6",
+  "phaseKey": "pentesting/4",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "{'error': 'missing'} | 1",
+   "{'error': 'bad json'} | 1",
+   "{'error': 'missing'} | None",
+   "{'error': 'missing'} | 0"
+  ],
+  "correctIndex": 0,
+  "why": "الملف مش موجود فيرجع خطأ missing، و القيمة الثانية 1."
+ },
+ {
+  "id": "pentesting/4/0/7#q1",
+  "lessonKey": "pentesting/4/0/7",
+  "phaseKey": "pentesting/4",
+  "kind": "concept",
   "prompt": "ليه القراءة سطر بسطر أفضل لسجل كبير؟",
   "options": [
    "لأنها مش بتحمل الملف كله في الذاكرة",
@@ -58245,8 +58290,8 @@
   "why": "الذاكرة بتفضل ثابتة مهما كبر الملف."
  },
  {
-  "id": "pentesting/4/0/6#q2",
-  "lessonKey": "pentesting/4/0/6",
+  "id": "pentesting/4/0/7#q2",
+  "lessonKey": "pentesting/4/0/7",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "إيه فايدة with open؟",
@@ -58260,8 +58305,8 @@
   "why": "الإغلاق التلقائي بيمنع تسريب الموارد."
  },
  {
-  "id": "pentesting/4/0/6#q3",
-  "lessonKey": "pentesting/4/0/6",
+  "id": "pentesting/4/0/7#q3",
+  "lessonKey": "pentesting/4/0/7",
   "phaseKey": "pentesting/4",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -58275,8 +58320,8 @@
   "why": "سطرين فاشلين من نفس العنوان."
  },
  {
-  "id": "pentesting/4/0/7#q1",
-  "lessonKey": "pentesting/4/0/7",
+  "id": "pentesting/4/0/8#q1",
+  "lessonKey": "pentesting/4/0/8",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "المنفذ 0 في bind بيعمل إيه؟",
@@ -58290,8 +58335,8 @@
   "why": "المنفذ 0 معناه اطلب من النظام منفذ متاح."
  },
  {
-  "id": "pentesting/4/0/7#q2",
-  "lessonKey": "pentesting/4/0/7",
+  "id": "pentesting/4/0/8#q2",
+  "lessonKey": "pentesting/4/0/8",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "listen(1) بتعمل إيه؟",
@@ -58305,8 +58350,8 @@
   "why": "listen بتجهز السوكت لاستقبال اتصالات و الطابور بحجم 1."
  },
  {
-  "id": "pentesting/4/0/7#q3",
-  "lessonKey": "pentesting/4/0/7",
+  "id": "pentesting/4/0/8#q3",
+  "lessonKey": "pentesting/4/0/8",
   "phaseKey": "pentesting/4",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -58320,8 +58365,8 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
-  "id": "pentesting/4/0/8#q1",
-  "lessonKey": "pentesting/4/0/8",
+  "id": "pentesting/4/0/9#q1",
+  "lessonKey": "pentesting/4/0/9",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "ليه md5 مش مناسب للتوقيع الأمني؟",
@@ -58335,8 +58380,8 @@
   "why": "التصادمات العملية بتخلي md5 غير آمن للتوقيع."
  },
  {
-  "id": "pentesting/4/0/8#q2",
-  "lessonKey": "pentesting/4/0/8",
+  "id": "pentesting/4/0/9#q2",
+  "lessonKey": "pentesting/4/0/9",
   "phaseKey": "pentesting/4",
   "kind": "concept",
   "prompt": "إيه اللي بيخلي hash مفيد للتحقق؟",
@@ -58350,51 +58395,6 @@
   "why": "الثبات هو اللي يسمح بمقارنة البصمات."
  },
  {
-  "id": "pentesting/4/0/8#q3",
-  "lessonKey": "pentesting/4/0/8",
-  "phaseKey": "pentesting/4",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "8fdcd86698a147bc\n321867a0",
-   "d8b8f0e2b1a1f2f6\nf2b1f9c0",
-   "masar\nmasar",
-   "e3b0c44298fc1c14\nd41d8cd9"
-  ],
-  "correctIndex": 0,
-  "why": "الناتج الحقيقي من python3."
- },
- {
-  "id": "pentesting/4/0/9#q1",
-  "lessonKey": "pentesting/4/0/9",
-  "phaseKey": "pentesting/4",
-  "kind": "concept",
-  "prompt": "ليه check_hostname مهم؟",
-  "options": [
-   "بيمنع شهادة صالحة لموقع تاني",
-   "بيسرّع الاتصال",
-   "بيشيل التشفير",
-   "بيفتح المنفذ"
-  ],
-  "correctIndex": 0,
-  "why": "التحقق من الاسم بيمنع إعادة استخدام شهادة لموقع مختلف."
- },
- {
-  "id": "pentesting/4/0/9#q2",
-  "lessonKey": "pentesting/4/0/9",
-  "phaseKey": "pentesting/4",
-  "kind": "concept",
-  "prompt": "create_default_context بتعمل إيه؟",
-  "options": [
-   "بتجهز إعدادات آمنة افتراضية",
-   "بتفتح منفذ",
-   "بتنشئ شهادة",
-   "بتقرأ ملف"
-  ],
-  "correctIndex": 0,
-  "why": "السياق الافتراضي فيه تحقق و إصدارات TLS الآمنة."
- },
- {
   "id": "pentesting/4/0/9#q3",
   "lessonKey": "pentesting/4/0/9",
   "phaseKey": "pentesting/4",
@@ -58402,9 +58402,9 @@
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
    "CERT_REQUIRED\nTrue\nTLSv1_2",
-   "CERT_NONE\nFalse\nTLSv1_2",
-   "CERT_REQUIRED\nFalse\nTLSv1",
-   "CERT_REQUIRED\nTrue"
+   "d8b8f0e2b1a1f2f6\nf2b1f9c0",
+   "masar\nmasar",
+   "e3b0c44298fc1c14\nd41d8cd9"
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من python3."
@@ -58954,141 +58954,6 @@
   "lessonKey": "pentesting/6/0/0",
   "phaseKey": "pentesting/6",
   "kind": "concept",
-  "prompt": "إيه اللي بيميز الاستطلاع السلبي؟",
-  "options": [
-   "إنه مش بيبعت ترافيك للهدف",
-   "إنه أبطأ",
-   "إنه بيستخدم nmap",
-   "إنه بيحتاج صلاحيات"
-  ],
-  "correctIndex": 0,
-  "why": "مصادر خارجية بس، فالهدف مش بيتأثر."
- },
- {
-  "id": "pentesting/6/0/0#q2",
-  "lessonKey": "pentesting/6/0/0",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه الاستطلاع النشط محتاج تصريح واضح؟",
-  "options": [
-   "لأنه بيتلمس أنظمة الهدف و بيظهر في سجلاته",
-   "لأنه أسرع",
-   "لأنه بيقلل الترافيك",
-   "لأنه بيشفر الاتصال"
-  ],
-  "correctIndex": 0,
-  "why": "اللمس المباشر ممكن يعتبر محاولة اختراق."
- },
- {
-  "id": "pentesting/6/0/0#q3",
-  "lessonKey": "pentesting/6/0/0",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "passive 3 | active 2 | noisy port scan",
-   "passive 2 | active 3 | noisy port scan",
-   "passive 3 | active 2 | noisy banner grab",
-   "passive 4 | active 1 | noisy port scan"
-  ],
-  "correctIndex": 0,
-  "why": "تلاتة سلبي و اتنين نشط، و أول نشط هو مسح البورتات."
- },
- {
-  "id": "pentesting/6/0/1#q1",
-  "lessonKey": "pentesting/6/0/1",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه عمر النطاق مؤشر مهم؟",
-  "options": [
-   "لأن النطاقات الجديدة أكتر عرضة للاستخدام في التصيد",
-   "لأنها أسرع",
-   "لأنها أرخص",
-   "لأنها بتشفر الترافيك"
-  ],
-  "correctIndex": 0,
-  "why": "السمعة بتبنى بالوقت، و النطاق الجديد مفيهوش تاريخ."
- },
- {
-  "id": "pentesting/6/0/1#q2",
-  "lessonKey": "pentesting/6/0/1",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه فايدة سجلات التسجيل في الاستطلاع؟",
-  "options": [
-   "بتربط النطاق بجهة و تواريخ و بيانات اتصال",
-   "بتشفر النطاق",
-   "بتفتح البورتات",
-   "بتمنع التصيد"
-  ],
-  "correctIndex": 0,
-  "why": "بيانات التسجيل بتكمل صورة الهدف."
- },
- {
-  "id": "pentesting/6/0/1#q3",
-  "lessonKey": "pentesting/6/0/1",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "registrar Example | year 2019 | age 7",
-   "registrar Example | year 2019 | age 6",
-   "registrar Example | year 2020 | age 6",
-   "registrar Registrar | year 2019 | age 7"
-  ],
-  "correctIndex": 0,
-  "why": "سنة التسجيل 2019 و الفرق عن 2026 هو 7."
- },
- {
-  "id": "pentesting/6/0/10#q1",
-  "lessonKey": "pentesting/6/0/10",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه حقل المالك أساسي في سجل الأصول؟",
-  "options": [
-   "لأنه من غيره محدش مسؤول عن الإصلاح",
-   "لأنه بيسرّع الفحص",
-   "لأنه بيشفر البيانات",
-   "لأنه بيقلل الحجم"
-  ],
-  "correctIndex": 0,
-  "why": "المسؤولية شرط التنفيذ."
- },
- {
-  "id": "pentesting/6/0/10#q2",
-  "lessonKey": "pentesting/6/0/10",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه فايدة تخزين النتائج كـ JSON؟",
-  "options": [
-   "لأنها قابلة للمعالجة و المقارنة بين فحصين",
-   "لأنه أسرع",
-   "لأنه بيشفر الملف",
-   "لأنه بيضغط الملف"
-  ],
-  "correctIndex": 0,
-  "why": "الصيغة المنظمة بتسهل المقارنة الآلية."
- },
- {
-  "id": "pentesting/6/0/10#q3",
-  "lessonKey": "pentesting/6/0/10",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "assets 2 | missing_fields 0 | owner unknown",
-   "assets 2 | missing_fields 2 | owner unknown",
-   "assets 2 | missing_fields 0 | owner Masar Labs",
-   "assets 1 | missing_fields 0 | owner unknown"
-  ],
-  "correctIndex": 0,
-  "why": "setdefault ملا الحقل، فمفيش حقول ناقصة."
- },
- {
-  "id": "pentesting/6/0/11#q1",
-  "lessonKey": "pentesting/6/0/11",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
   "prompt": "ليه الهدف خارج النطاق لازم يتوقف عنه؟",
   "options": [
    "لأن الفحص من غير تصريح ممكن يكون اعتداء",
@@ -59100,8 +58965,8 @@
   "why": "التصريح بيغطي نطاق محدد بالحرف."
  },
  {
-  "id": "pentesting/6/0/11#q2",
-  "lessonKey": "pentesting/6/0/11",
+  "id": "pentesting/6/0/0#q2",
+  "lessonKey": "pentesting/6/0/0",
   "phaseKey": "pentesting/6",
   "kind": "concept",
   "prompt": "إيه اللي لازم يبقى في مستند نطاق العمل؟",
@@ -59115,8 +58980,8 @@
   "why": "المستند بيحدد الحدود و إجراءات الطوارئ."
  },
  {
-  "id": "pentesting/6/0/11#q3",
-  "lessonKey": "pentesting/6/0/11",
+  "id": "pentesting/6/0/0#q3",
+  "lessonKey": "pentesting/6/0/0",
   "phaseKey": "pentesting/6",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -59130,323 +58995,53 @@
   "why": "اتنين جوه النطاق، و التالت خارج."
  },
  {
-  "id": "pentesting/6/0/2#q1",
-  "lessonKey": "pentesting/6/0/2",
+  "id": "pentesting/6/0/1#q1",
+  "lessonKey": "pentesting/6/0/1",
   "phaseKey": "pentesting/6",
   "kind": "concept",
-  "prompt": "ليه سجل TXT مفيد في الاستطلاع؟",
+  "prompt": "إيه اللي بيميز الاستطلاع السلبي؟",
   "options": [
-   "لأنه بيكشف خدمات و أدوات و طرق تحقق ملكية النطاق",
-   "لأنه بيسرّع الاتصال",
-   "لأنه بيمنع التصيد",
-   "لأنه بيشفر النطاق"
+   "إنه مش بيبعت ترافيك للهدف",
+   "إنه أبطأ",
+   "إنه بيستخدم nmap",
+   "إنه بيحتاج صلاحيات"
   ],
   "correctIndex": 0,
-  "why": "إعدادات التحقق بتفضح المنصات المستخدمة."
+  "why": "مصادر خارجية بس، فالهدف مش بيتأثر."
  },
  {
-  "id": "pentesting/6/0/2#q2",
-  "lessonKey": "pentesting/6/0/2",
+  "id": "pentesting/6/0/1#q2",
+  "lessonKey": "pentesting/6/0/1",
   "phaseKey": "pentesting/6",
   "kind": "concept",
-  "prompt": "إيه دلالة نطاق فرعي بيرد على عنوان داخلي؟",
+  "prompt": "ليه الاستطلاع النشط محتاج تصريح واضح؟",
   "options": [
-   "ممكن يكون بيئة تطوير مكشوفة مش محمية زي الإنتاج",
-   "إنه أسرع",
-   "إنه أرخص",
-   "إنه مش مهم"
-  ],
-  "correctIndex": 0,
-  "why": "بيئات التطوير غالبًا أقل تحصينًا."
- },
- {
-  "id": "pentesting/6/0/2#q3",
-  "lessonKey": "pentesting/6/0/2",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "names 3 | types A,MX,TXT | a 2",
-   "names 3 | types A,TXT | a 2",
-   "names 3 | types A,MX,TXT | a 3",
-   "names 4 | types A,MX,TXT | a 2"
-  ],
-  "correctIndex": 0,
-  "why": "النتيجة من الكود نفسه مش من الجهاز."
- },
- {
-  "id": "pentesting/6/0/3#q1",
-  "lessonKey": "pentesting/6/0/3",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه اكتشاف الأجهزة بيسبق فحص البورتات؟",
-  "options": [
-   "لأن الفحص على أجهزة غير موجودة بيضيع وقت و بيولّد ضجيج",
-   "لأنه أسرع بس",
-   "لأنه بيمنع الاكتشاف",
-   "لأنه بيشفر الترافيك"
-  ],
-  "correctIndex": 0,
-  "why": "تحديد الأهداف الحقيقية بيوفر الوقت."
- },
- {
-  "id": "pentesting/6/0/3#q2",
-  "lessonKey": "pentesting/6/0/3",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه اللي بيحصل لو ICMP مقفول على الهدف؟",
-  "options": [
-   "ping بيفشل لكن اتصال TCP على بورت مفتوح بيكشف الجهاز",
-   "الجهاز بيختفي",
-   "الفحص بيوقف",
-   "البورتات بتتقفل"
-  ],
-  "correctIndex": 0,
-  "why": "جدران الحماية بتحجب ICMP و تسيب TCP."
- },
- {
-  "id": "pentesting/6/0/3#q3",
-  "lessonKey": "pentesting/6/0/3",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "8100 up | 8101 down",
-   "8100 up | 8101 up",
-   "8100 down | 8101 down",
-   "8100 up | 8101 timeout"
-  ],
-  "correctIndex": 0,
-  "why": "النتيجة من الكود نفسه مش من الجهاز."
- },
- {
-  "id": "pentesting/6/0/4#q1",
-  "lessonKey": "pentesting/6/0/4",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه الفرق بين connect scan و SYN scan؟",
-  "options": [
-   "connect بيكمل الاتصال فيتسجل، و SYN بيسيبه ناقص",
-   "SYN أبطأ",
-   "connect بيستخدم UDP",
-   "مفيش فرق"
-  ],
-  "correctIndex": 0,
-  "why": "الفرق في أثر الفحص على سجلات الهدف."
- },
- {
-  "id": "pentesting/6/0/4#q2",
-  "lessonKey": "pentesting/6/0/4",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه الفحص بيبدأ بالبورتات الشائعة؟",
-  "options": [
-   "لأنها بتغطي أغلب الخدمات بأقل وقت",
-   "لأنها الوحيدة الممكنة",
-   "لأنها مش بتتسجل",
-   "لأنها أسرع دائمًا"
-  ],
-  "correctIndex": 0,
-  "why": "التغطية السريعة للخدمات المتوقعة."
- },
- {
-  "id": "pentesting/6/0/4#q3",
-  "lessonKey": "pentesting/6/0/4",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "open [8098] | scanned 3",
-   "open [8097, 8098, 8099] | scanned 3",
-   "open [] | scanned 3",
-   "open [8098, 8099] | scanned 3"
-  ],
-  "correctIndex": 0,
-  "why": "المستمع على 8098 بس."
- },
- {
-  "id": "pentesting/6/0/5#q1",
-  "lessonKey": "pentesting/6/0/5",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه البانر ممكن يكون مضلل؟",
-  "options": [
-   "لأن السيرفر ممكن يبعته معدل عمدًا لإخفاء النسخة الحقيقية",
-   "لأنه مشفور",
-   "لأنه طويل",
-   "لأنه مش موجود"
-  ],
-  "correctIndex": 0,
-  "why": "التضليل دفاع شائع، فالتأكد مهم."
- },
- {
-  "id": "pentesting/6/0/5#q2",
-  "lessonKey": "pentesting/6/0/5",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه فايدة كشف النسخة؟",
-  "options": [
-   "بتربطها بمشاكل معروفة في نفس النسخة",
-   "بتسرّع الاتصال",
-   "بتشفر الترافيك",
-   "بتقفل البورت"
-  ],
-  "correctIndex": 0,
-  "why": "النسخة هي أساس مقارنة الثغرات المعروفة."
- },
- {
-  "id": "pentesting/6/0/5#q3",
-  "lessonKey": "pentesting/6/0/5",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "banner SSH-2.0-OpenSSH_9.6p1 | product OpenSSH",
-   "banner SSH-2.0-OpenSSH_9.6p1 | product 9.6p1",
-   "banner OpenSSH_9.6p1 | product OpenSSH",
-   "banner SSH-2.0-OpenSSH_9.6p1 | product SSH"
-  ],
-  "correctIndex": 0,
-  "why": "البانر كامل، و المنتج هو الجزء قبل الشرطة السفلية."
- },
- {
-  "id": "pentesting/6/0/6#q1",
-  "lessonKey": "pentesting/6/0/6",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه اللي لازم يتوفر في فحص آمن؟",
-  "options": [
-   "قراءة بس بدون تعديل بيانات أو تنفيذ أوامر على الهدف",
-   "سرعة عالية",
-   "تشفير كامل",
-   "استخدام UDP"
-  ],
-  "correctIndex": 0,
-  "why": "الفحص لازم يثبت الحالة من غير تغييرها."
- },
- {
-  "id": "pentesting/6/0/6#q2",
-  "lessonKey": "pentesting/6/0/6",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه نكتب الفحوصات في قواعد منفصلة؟",
-  "options": [
-   "لأنها تسهل المراجعة و التوسع و الاختبار",
-   "لأنها أسرع",
-   "لأنها بتشفر الترافيك",
-   "لأنها بتقلل الحجم"
-  ],
-  "correctIndex": 0,
-  "why": "الفصل بيخلي كل فحص مفهوم و قابل للاختبار."
- },
- {
-  "id": "pentesting/6/0/6#q3",
-  "lessonKey": "pentesting/6/0/6",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "service ssh | check outdated_crypto_check | rules 2",
-   "service http | check header_review | rules 2",
-   "service ssh | check header_review | rules 2",
-   "service unknown | check none | rules 2"
-  ],
-  "correctIndex": 0,
-  "why": "البانر فيه OpenSSH_9.6، فالقاعدة الأولى طابقت."
- },
- {
-  "id": "pentesting/6/0/7#q1",
-  "lessonKey": "pentesting/6/0/7",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه نطاق فرعي قديم خطر؟",
-  "options": [
-   "لأنه ممكن يكون سيرفر منسي بغير تحديثات و بنفس النطاق",
+   "لأنه بيتلمس أنظمة الهدف و بيظهر في سجلاته",
    "لأنه أسرع",
-   "لأنه أرخص",
-   "لأنه مش بيتسجل"
+   "لأنه بيقلل الترافيك",
+   "لأنه بيشفر الاتصال"
   ],
   "correctIndex": 0,
-  "why": "السيرفرات المنسية بتبقى نقطة دخول سهلة."
+  "why": "اللمس المباشر ممكن يعتبر محاولة اختراق."
  },
  {
-  "id": "pentesting/6/0/7#q2",
-  "lessonKey": "pentesting/6/0/7",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه اللي بيميز التعداد بالقائمة عن التخمين العشوائي؟",
-  "options": [
-   "إنه منظم و قابل للتكرار و بيغطي كلمات شائعة",
-   "إنه أسرع",
-   "إنه بيشفر الترافيك",
-   "إنه بيمنع الاكتشاف"
-  ],
-  "correctIndex": 0,
-  "why": "القوائم بتخلي النتيجة قابلة للمقارنة."
- },
- {
-  "id": "pentesting/6/0/7#q3",
-  "lessonKey": "pentesting/6/0/7",
+  "id": "pentesting/6/0/1#q3",
+  "lessonKey": "pentesting/6/0/1",
   "phaseKey": "pentesting/6",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
   "options": [
-   "tested 5 | found 2 | api.masar.dev www.masar.dev",
-   "tested 5 | found 2 | www.masar.dev api.masar.dev",
-   "tested 4 | found 2 | api.masar.dev www.masar.dev",
-   "tested 5 | found 3 | api.masar.dev www.masar.dev staging.masar.dev"
+   "passive 3 | active 2 | noisy port scan",
+   "passive 2 | active 3 | noisy port scan",
+   "passive 3 | active 2 | noisy banner grab",
+   "passive 4 | active 1 | noisy port scan"
   ],
   "correctIndex": 0,
-  "why": "خمس كلمات اتجربت، و اتنين بس موجودين."
+  "why": "تلاتة سلبي و اتنين نشط، و أول نشط هو مسح البورتات."
  },
  {
-  "id": "pentesting/6/0/8#q1",
-  "lessonKey": "pentesting/6/0/8",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "ليه ترويسة X-Powered-By مشكلة؟",
-  "options": [
-   "لأنها بتعلن التقنية و النسخة للمهاجم من غير أي مجهود",
-   "لأنها بتزيد الحجم",
-   "لأنها بتبطأ الرد",
-   "لأنها بتقفل البورت"
-  ],
-  "correctIndex": 0,
-  "why": "إعلان المكونات بيوفر على المهاجم خطوة كاملة."
- },
- {
-  "id": "pentesting/6/0/8#q2",
-  "lessonKey": "pentesting/6/0/8",
-  "phaseKey": "pentesting/6",
-  "kind": "concept",
-  "prompt": "إيه اللي بيساعد على تحديد التقنية غير الترويسات؟",
-  "options": [
-   "امتدادات الملفات و أنماط المسارات و صفحات الخطأ",
-   "سرعة الاتصال",
-   "حجم الرد",
-   "رقم البورت"
-  ],
-  "correctIndex": 0,
-  "why": "بصمات المسارات و الأخطاء بتكمل الصورة."
- },
- {
-  "id": "pentesting/6/0/8#q3",
-  "lessonKey": "pentesting/6/0/8",
-  "phaseKey": "pentesting/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "server masar-srv/1.2  | powered py",
-   "server BaseHTTP/0.6 | powered py",
-   "server masar-srv/1.2 | powered py",
-   "server masar-srv | powered py"
-  ],
-  "correctIndex": 0,
-  "why": "النتيجة من الكود نفسه مش من الجهاز."
- },
- {
-  "id": "pentesting/6/0/9#q1",
-  "lessonKey": "pentesting/6/0/9",
+  "id": "pentesting/6/0/10#q1",
+  "lessonKey": "pentesting/6/0/10",
   "phaseKey": "pentesting/6",
   "kind": "concept",
   "prompt": "ليه التقرير جزء من الخطة؟",
@@ -59460,8 +59055,8 @@
   "why": "التوثيق هو اللي بيحوّل الفحص لقيمة."
  },
  {
-  "id": "pentesting/6/0/9#q2",
-  "lessonKey": "pentesting/6/0/9",
+  "id": "pentesting/6/0/10#q2",
+  "lessonKey": "pentesting/6/0/10",
   "phaseKey": "pentesting/6",
   "kind": "concept",
   "prompt": "ليه ترتيب الخطوات مهم؟",
@@ -59475,8 +59070,8 @@
   "why": "الاعتماد المتسلسل بيحدد الترتيب."
  },
  {
-  "id": "pentesting/6/0/9#q3",
-  "lessonKey": "pentesting/6/0/9",
+  "id": "pentesting/6/0/10#q3",
+  "lessonKey": "pentesting/6/0/10",
   "phaseKey": "pentesting/6",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -59488,6 +59083,411 @@
   ],
   "correctIndex": 0,
   "why": "أربع خطوات، و خطوات الاختبار تلاتة، و التقرير آخر واحدة."
+ },
+ {
+  "id": "pentesting/6/0/11#q1",
+  "lessonKey": "pentesting/6/0/11",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه حقل المالك أساسي في سجل الأصول؟",
+  "options": [
+   "لأنه من غيره محدش مسؤول عن الإصلاح",
+   "لأنه بيسرّع الفحص",
+   "لأنه بيشفر البيانات",
+   "لأنه بيقلل الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "المسؤولية شرط التنفيذ."
+ },
+ {
+  "id": "pentesting/6/0/11#q2",
+  "lessonKey": "pentesting/6/0/11",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة تخزين النتائج كـ JSON؟",
+  "options": [
+   "لأنها قابلة للمعالجة و المقارنة بين فحصين",
+   "لأنه أسرع",
+   "لأنه بيشفر الملف",
+   "لأنه بيضغط الملف"
+  ],
+  "correctIndex": 0,
+  "why": "الصيغة المنظمة بتسهل المقارنة الآلية."
+ },
+ {
+  "id": "pentesting/6/0/11#q3",
+  "lessonKey": "pentesting/6/0/11",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "assets 2 | missing_fields 0 | owner unknown",
+   "assets 2 | missing_fields 2 | owner unknown",
+   "assets 2 | missing_fields 0 | owner Masar Labs",
+   "assets 1 | missing_fields 0 | owner unknown"
+  ],
+  "correctIndex": 0,
+  "why": "setdefault ملا الحقل، فمفيش حقول ناقصة."
+ },
+ {
+  "id": "pentesting/6/0/2#q1",
+  "lessonKey": "pentesting/6/0/2",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه عمر النطاق مؤشر مهم؟",
+  "options": [
+   "لأن النطاقات الجديدة أكتر عرضة للاستخدام في التصيد",
+   "لأنها أسرع",
+   "لأنها أرخص",
+   "لأنها بتشفر الترافيك"
+  ],
+  "correctIndex": 0,
+  "why": "السمعة بتبنى بالوقت، و النطاق الجديد مفيهوش تاريخ."
+ },
+ {
+  "id": "pentesting/6/0/2#q2",
+  "lessonKey": "pentesting/6/0/2",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة سجلات التسجيل في الاستطلاع؟",
+  "options": [
+   "بتربط النطاق بجهة و تواريخ و بيانات اتصال",
+   "بتشفر النطاق",
+   "بتفتح البورتات",
+   "بتمنع التصيد"
+  ],
+  "correctIndex": 0,
+  "why": "بيانات التسجيل بتكمل صورة الهدف."
+ },
+ {
+  "id": "pentesting/6/0/2#q3",
+  "lessonKey": "pentesting/6/0/2",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "registrar Example | year 2019 | age 7",
+   "registrar Example | year 2019 | age 6",
+   "registrar Example | year 2020 | age 6",
+   "registrar Registrar | year 2019 | age 7"
+  ],
+  "correctIndex": 0,
+  "why": "سنة التسجيل 2019 و الفرق عن 2026 هو 7."
+ },
+ {
+  "id": "pentesting/6/0/3#q1",
+  "lessonKey": "pentesting/6/0/3",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه سجل TXT مفيد في الاستطلاع؟",
+  "options": [
+   "لأنه بيكشف خدمات و أدوات و طرق تحقق ملكية النطاق",
+   "لأنه بيسرّع الاتصال",
+   "لأنه بيمنع التصيد",
+   "لأنه بيشفر النطاق"
+  ],
+  "correctIndex": 0,
+  "why": "إعدادات التحقق بتفضح المنصات المستخدمة."
+ },
+ {
+  "id": "pentesting/6/0/3#q2",
+  "lessonKey": "pentesting/6/0/3",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه دلالة نطاق فرعي بيرد على عنوان داخلي؟",
+  "options": [
+   "ممكن يكون بيئة تطوير مكشوفة مش محمية زي الإنتاج",
+   "إنه أسرع",
+   "إنه أرخص",
+   "إنه مش مهم"
+  ],
+  "correctIndex": 0,
+  "why": "بيئات التطوير غالبًا أقل تحصينًا."
+ },
+ {
+  "id": "pentesting/6/0/3#q3",
+  "lessonKey": "pentesting/6/0/3",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "names 3 | types A,MX,TXT | a 2",
+   "names 3 | types A,TXT | a 2",
+   "names 3 | types A,MX,TXT | a 3",
+   "names 4 | types A,MX,TXT | a 2"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة من الكود نفسه مش من الجهاز."
+ },
+ {
+  "id": "pentesting/6/0/4#q1",
+  "lessonKey": "pentesting/6/0/4",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه اكتشاف الأجهزة بيسبق فحص البورتات؟",
+  "options": [
+   "لأن الفحص على أجهزة غير موجودة بيضيع وقت و بيولّد ضجيج",
+   "لأنه أسرع بس",
+   "لأنه بيمنع الاكتشاف",
+   "لأنه بيشفر الترافيك"
+  ],
+  "correctIndex": 0,
+  "why": "تحديد الأهداف الحقيقية بيوفر الوقت."
+ },
+ {
+  "id": "pentesting/6/0/4#q2",
+  "lessonKey": "pentesting/6/0/4",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لو ICMP مقفول على الهدف؟",
+  "options": [
+   "ping بيفشل لكن اتصال TCP على بورت مفتوح بيكشف الجهاز",
+   "الجهاز بيختفي",
+   "الفحص بيوقف",
+   "البورتات بتتقفل"
+  ],
+  "correctIndex": 0,
+  "why": "جدران الحماية بتحجب ICMP و تسيب TCP."
+ },
+ {
+  "id": "pentesting/6/0/4#q3",
+  "lessonKey": "pentesting/6/0/4",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "8100 up | 8101 down",
+   "8100 up | 8101 up",
+   "8100 down | 8101 down",
+   "8100 up | 8101 timeout"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة من الكود نفسه مش من الجهاز."
+ },
+ {
+  "id": "pentesting/6/0/5#q1",
+  "lessonKey": "pentesting/6/0/5",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين connect scan و SYN scan؟",
+  "options": [
+   "connect بيكمل الاتصال فيتسجل، و SYN بيسيبه ناقص",
+   "SYN أبطأ",
+   "connect بيستخدم UDP",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الفرق في أثر الفحص على سجلات الهدف."
+ },
+ {
+  "id": "pentesting/6/0/5#q2",
+  "lessonKey": "pentesting/6/0/5",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه الفحص بيبدأ بالبورتات الشائعة؟",
+  "options": [
+   "لأنها بتغطي أغلب الخدمات بأقل وقت",
+   "لأنها الوحيدة الممكنة",
+   "لأنها مش بتتسجل",
+   "لأنها أسرع دائمًا"
+  ],
+  "correctIndex": 0,
+  "why": "التغطية السريعة للخدمات المتوقعة."
+ },
+ {
+  "id": "pentesting/6/0/5#q3",
+  "lessonKey": "pentesting/6/0/5",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "open [8098] | scanned 3",
+   "open [8097, 8098, 8099] | scanned 3",
+   "open [] | scanned 3",
+   "open [8098, 8099] | scanned 3"
+  ],
+  "correctIndex": 0,
+  "why": "المستمع على 8098 بس."
+ },
+ {
+  "id": "pentesting/6/0/6#q1",
+  "lessonKey": "pentesting/6/0/6",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه البانر ممكن يكون مضلل؟",
+  "options": [
+   "لأن السيرفر ممكن يبعته معدل عمدًا لإخفاء النسخة الحقيقية",
+   "لأنه مشفور",
+   "لأنه طويل",
+   "لأنه مش موجود"
+  ],
+  "correctIndex": 0,
+  "why": "التضليل دفاع شائع، فالتأكد مهم."
+ },
+ {
+  "id": "pentesting/6/0/6#q2",
+  "lessonKey": "pentesting/6/0/6",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه فايدة كشف النسخة؟",
+  "options": [
+   "بتربطها بمشاكل معروفة في نفس النسخة",
+   "بتسرّع الاتصال",
+   "بتشفر الترافيك",
+   "بتقفل البورت"
+  ],
+  "correctIndex": 0,
+  "why": "النسخة هي أساس مقارنة الثغرات المعروفة."
+ },
+ {
+  "id": "pentesting/6/0/6#q3",
+  "lessonKey": "pentesting/6/0/6",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "banner SSH-2.0-OpenSSH_9.6p1 | product OpenSSH",
+   "banner SSH-2.0-OpenSSH_9.6p1 | product 9.6p1",
+   "banner OpenSSH_9.6p1 | product OpenSSH",
+   "banner SSH-2.0-OpenSSH_9.6p1 | product SSH"
+  ],
+  "correctIndex": 0,
+  "why": "البانر كامل، و المنتج هو الجزء قبل الشرطة السفلية."
+ },
+ {
+  "id": "pentesting/6/0/7#q1",
+  "lessonKey": "pentesting/6/0/7",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه اللي لازم يتوفر في فحص آمن؟",
+  "options": [
+   "قراءة بس بدون تعديل بيانات أو تنفيذ أوامر على الهدف",
+   "سرعة عالية",
+   "تشفير كامل",
+   "استخدام UDP"
+  ],
+  "correctIndex": 0,
+  "why": "الفحص لازم يثبت الحالة من غير تغييرها."
+ },
+ {
+  "id": "pentesting/6/0/7#q2",
+  "lessonKey": "pentesting/6/0/7",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه نكتب الفحوصات في قواعد منفصلة؟",
+  "options": [
+   "لأنها تسهل المراجعة و التوسع و الاختبار",
+   "لأنها أسرع",
+   "لأنها بتشفر الترافيك",
+   "لأنها بتقلل الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "الفصل بيخلي كل فحص مفهوم و قابل للاختبار."
+ },
+ {
+  "id": "pentesting/6/0/7#q3",
+  "lessonKey": "pentesting/6/0/7",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "service ssh | check outdated_crypto_check | rules 2",
+   "service http | check header_review | rules 2",
+   "service ssh | check header_review | rules 2",
+   "service unknown | check none | rules 2"
+  ],
+  "correctIndex": 0,
+  "why": "البانر فيه OpenSSH_9.6، فالقاعدة الأولى طابقت."
+ },
+ {
+  "id": "pentesting/6/0/8#q1",
+  "lessonKey": "pentesting/6/0/8",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه نطاق فرعي قديم خطر؟",
+  "options": [
+   "لأنه ممكن يكون سيرفر منسي بغير تحديثات و بنفس النطاق",
+   "لأنه أسرع",
+   "لأنه أرخص",
+   "لأنه مش بيتسجل"
+  ],
+  "correctIndex": 0,
+  "why": "السيرفرات المنسية بتبقى نقطة دخول سهلة."
+ },
+ {
+  "id": "pentesting/6/0/8#q2",
+  "lessonKey": "pentesting/6/0/8",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز التعداد بالقائمة عن التخمين العشوائي؟",
+  "options": [
+   "إنه منظم و قابل للتكرار و بيغطي كلمات شائعة",
+   "إنه أسرع",
+   "إنه بيشفر الترافيك",
+   "إنه بيمنع الاكتشاف"
+  ],
+  "correctIndex": 0,
+  "why": "القوائم بتخلي النتيجة قابلة للمقارنة."
+ },
+ {
+  "id": "pentesting/6/0/8#q3",
+  "lessonKey": "pentesting/6/0/8",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "tested 5 | found 2 | api.masar.dev www.masar.dev",
+   "tested 5 | found 2 | www.masar.dev api.masar.dev",
+   "tested 4 | found 2 | api.masar.dev www.masar.dev",
+   "tested 5 | found 3 | api.masar.dev www.masar.dev staging.masar.dev"
+  ],
+  "correctIndex": 0,
+  "why": "خمس كلمات اتجربت، و اتنين بس موجودين."
+ },
+ {
+  "id": "pentesting/6/0/9#q1",
+  "lessonKey": "pentesting/6/0/9",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "ليه ترويسة X-Powered-By مشكلة؟",
+  "options": [
+   "لأنها بتعلن التقنية و النسخة للمهاجم من غير أي مجهود",
+   "لأنها بتزيد الحجم",
+   "لأنها بتبطأ الرد",
+   "لأنها بتقفل البورت"
+  ],
+  "correctIndex": 0,
+  "why": "إعلان المكونات بيوفر على المهاجم خطوة كاملة."
+ },
+ {
+  "id": "pentesting/6/0/9#q2",
+  "lessonKey": "pentesting/6/0/9",
+  "phaseKey": "pentesting/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيساعد على تحديد التقنية غير الترويسات؟",
+  "options": [
+   "امتدادات الملفات و أنماط المسارات و صفحات الخطأ",
+   "سرعة الاتصال",
+   "حجم الرد",
+   "رقم البورت"
+  ],
+  "correctIndex": 0,
+  "why": "بصمات المسارات و الأخطاء بتكمل الصورة."
+ },
+ {
+  "id": "pentesting/6/0/9#q3",
+  "lessonKey": "pentesting/6/0/9",
+  "phaseKey": "pentesting/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "server masar-srv/1.2  | powered py",
+   "server BaseHTTP/0.6 | powered py",
+   "server masar-srv/1.2 | powered py",
+   "server masar-srv | powered py"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة من الكود نفسه مش من الجهاز."
  },
  {
   "id": "pentesting/7/0/0#q1",

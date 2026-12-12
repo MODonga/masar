@@ -27799,6 +27799,27 @@
   "key": "pentesting/4/0/10",
   "trackSlug": "pentesting",
   "phaseOrder": 4,
+  "topic": "Python ssl & TLS",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
+  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
+  "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
+  "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
+  "passCheck": [
+   "verify_mode مطبوع",
+   "check_hostname مطبوع True"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-pentesting-4-0-9",
+  "executedAt": "2026-12-06"
+ },
+ {
+  "key": "pentesting/4/0/11",
+  "trackSlug": "pentesting",
+  "phaseOrder": 4,
   "topic": "Python base64 & Encoding",
   "sourceSlug": "py-stdlib",
   "lang": "python",
@@ -27817,7 +27838,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "pentesting/4/0/11",
+  "key": "pentesting/4/0/12",
   "trackSlug": "pentesting",
   "phaseOrder": 4,
   "topic": "Python subprocess",
@@ -27836,7 +27857,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/4/0/12",
+  "key": "pentesting/4/0/13",
   "trackSlug": "pentesting",
   "phaseOrder": 4,
   "topic": "Python argparse for Tools",
@@ -27849,25 +27870,6 @@
   "passCheck": [
    "بتعرّف وسيط إلزامي و آخر اختياري",
    "بتقرا القيم بعد التحليل"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "pentesting/4/0/13",
-  "trackSlug": "pentesting",
-  "phaseOrder": 4,
-  "topic": "Error Handling in Scripts",
-  "sourceSlug": "py-tutorial",
-  "lang": "python",
-  "explanation": "الأداة لازم تتعامل مع المدخل الغلط و الملف المفقود من غير ما تقع.\nمعالجة الأخطاء بتخلي الفحص يكمل و يوضح اللي فشل.",
-  "code": "import json\ndef load(path):\n    try:\n        with open(path) as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {'error': 'missing'}\n    except json.JSONDecodeError:\n        return {'error': 'bad json'}\nprint(load('/tmp/none.json'), '|', json.loads('{\"a\": 1}')['a'])",
-  "expected": "{'error': 'missing'} | 1\n",
-  "exercise": "اعمل ملف فيه JSON غير صالح و اقراه، و اشرح ليه معالجة الخطأ أهم من تجاهله.",
-  "passCheck": [
-   "بتلتقط نوع الخطأ المحدد",
-   "بترجع نتيجة واضحة بدل ما تقع"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -27953,6 +27955,25 @@
   "key": "pentesting/4/0/6",
   "trackSlug": "pentesting",
   "phaseOrder": 4,
+  "topic": "Error Handling in Scripts",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الأداة لازم تتعامل مع المدخل الغلط و الملف المفقود من غير ما تقع.\nمعالجة الأخطاء بتخلي الفحص يكمل و يوضح اللي فشل.",
+  "code": "import json\ndef load(path):\n    try:\n        with open(path) as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {'error': 'missing'}\n    except json.JSONDecodeError:\n        return {'error': 'bad json'}\nprint(load('/tmp/none.json'), '|', json.loads('{\"a\": 1}')['a'])",
+  "expected": "{'error': 'missing'} | 1\n",
+  "exercise": "اعمل ملف فيه JSON غير صالح و اقراه، و اشرح ليه معالجة الخطأ أهم من تجاهله.",
+  "passCheck": [
+   "بتلتقط نوع الخطأ المحدد",
+   "بترجع نتيجة واضحة بدل ما تقع"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "pentesting/4/0/7",
+  "trackSlug": "pentesting",
+  "phaseOrder": 4,
   "topic": "Python File Handling",
   "sourceSlug": "py-tutorial",
   "lang": "python",
@@ -27969,7 +27990,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/4/0/7",
+  "key": "pentesting/4/0/8",
   "trackSlug": "pentesting",
   "phaseOrder": 4,
   "topic": "Python sockets",
@@ -27990,15 +28011,15 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "pentesting/4/0/8",
+  "key": "pentesting/4/0/9",
   "trackSlug": "pentesting",
   "phaseOrder": 4,
   "topic": "Python hashlib",
   "sourceSlug": "py-stdlib",
   "lang": "python",
   "explanation": "الـ hash بتحول أي بيانات لبصمة ثابتة الطول، و نفس المدخل بيدي نفس البصمة دايمًا.\nsha256 مستخدم في التكامل، و md5 بقى غير آمن للتوقيع.",
-  "code": "import hashlib\nprint(hashlib.sha256(b\"masar\").hexdigest()[:16])\nprint(hashlib.md5(b\"masar\").hexdigest()[:8])",
-  "expected": "8fdcd86698a147bc\n321867a0\n",
+  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
+  "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
   "exercise": "احسب sha256 لنص فاضي b\"\" و شغّل، و شوف البصمة.",
   "passCheck": [
    "البصمة الأولى 16 حرف",
@@ -28008,27 +28029,6 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-pentesting-4-0-8",
-  "executedAt": "2026-12-06"
- },
- {
-  "key": "pentesting/4/0/9",
-  "trackSlug": "pentesting",
-  "phaseOrder": 4,
-  "topic": "Python ssl & TLS",
-  "sourceSlug": "py-stdlib",
-  "lang": "python",
-  "explanation": "وحدة ssl بتدير TLS، و create_default_context بتفعّل التحقق من الشهادة.\nverify_mode و check_hostname هما اللي بيمنعوا الاتصال بسيرفر مجهول.",
-  "code": "import ssl\nctx = ssl.create_default_context()\nprint(ctx.verify_mode.name)\nprint(ctx.check_hostname)\nprint(ssl.TLSVersion.TLSv1_2.name)",
-  "expected": "CERT_REQUIRED\nTrue\nTLSv1_2\n",
-  "exercise": "جرّب ctx.check_hostname = False و شغّل، و لاحظ الفرق.",
-  "passCheck": [
-   "verify_mode مطبوع",
-   "check_hostname مطبوع True"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06",
-  "executedWith": "python 3.10.12 | /usr/bin/python3 /tmp/masar-run-python-pentesting-4-0-9",
   "executedAt": "2026-12-06"
  },
  {
@@ -28263,6 +28263,25 @@
   "key": "pentesting/6/0/0",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
+  "topic": "Scope & Rules of Engagement",
+  "sourceSlug": "pt-nist-115",
+  "lang": "python",
+  "explanation": "نطاق العمل بيكتب بوضوح: إيه المسموح، إيه الممنوع، و إمتى الفحص بيقف.\nأي هدف خارج النطاق لازم يتوقف عنه حتى لو ظهر في الشبكة.",
+  "code": "import ipaddress\nscope = [ipaddress.ip_network('10.0.0.0/24')]\ntargets = ['10.0.0.5', '10.0.1.7', '10.0.0.200']\nallowed = [t for t in targets\n           if any(ipaddress.ip_address(t) in n for n in scope)]\nblocked = [t for t in targets if t not in allowed]\nprint('allowed', len(allowed), '| blocked', blocked)",
+  "expected": "allowed 2 | blocked ['10.0.1.7']\n",
+  "exercise": "ضيف نطاق تاني للنطاق المسموح، و اشرح ليه لازم توثق قرار التوسع كتابةً قبل التنفيذ.",
+  "passCheck": [
+   "بتتحقق من كل هدف ضد النطاق المكتوب",
+   "بتمنع الأهداف خارج النطاق"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "pentesting/6/0/1",
+  "trackSlug": "pentesting",
+  "phaseOrder": 6,
   "topic": "Passive vs Active Recon",
   "sourceSlug": "pt-attack-recon",
   "lang": "python",
@@ -28279,26 +28298,26 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/1",
+  "key": "pentesting/6/0/10",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
-  "topic": "OSINT Sources",
-  "sourceSlug": "pt-attack-recon",
+  "topic": "Scanning from Kali",
+  "sourceSlug": "pt-kali-docs-tools",
   "lang": "python",
-  "explanation": "مصادر OSINT بتبدأ من سجلات التسجيل و الأرشيف و الإعلانات الوظيفية.\nالسجلات العامة بتكشف تاريخ التسجيل و بيانات الاتصال من غير أي لمس للهدف.",
-  "code": "rec = '''Domain Name: masar.dev\nRegistrar: Example Registrar\nCreation Date: 2019-04-11\nRegistrant Org: Masar Labs\n'''\nd = {}\nfor line in rec.strip().splitlines():\n    k, v = line.split(':', 1)\n    d[k.strip()] = v.strip()\nyear = d['Creation Date'][:4]\nprint('registrar', d['Registrar'].split()[0], '| year', year,\n      '| age', 2026 - int(year))",
-  "expected": "registrar Example | year 2019 | age 7\n",
-  "exercise": "استخرج المنظمة المسجلة و احسب عمر النطاق، و اشرح ليه نطاق جديد بيزود الشك.",
+  "explanation": "سلسلة الفحص بتتبني حسب نوع الهدف: شبكة، ويب، أو دومين.\nالترتيب مهم لأن كل خطوة بتغذي اللي بعدها، و التصريح بيحدد اللي مسموح بيه.",
+  "code": "plans = {'network': ['discover', 'scan', 'service', 'report'],\n         'web': ['fingerprint', 'crawl', 'test', 'report'],\n         'domain': ['osint', 'dns', 'subdomains', 'report']}\ndef plan(kind):\n    steps = plans[kind]\n    return steps, len(steps) - 1\nsteps, tests = plan('web')\nprint('web steps', tests, '| first', steps[0], '| last', steps[-1])",
+  "expected": "web steps 3 | first fingerprint | last report\n",
+  "exercise": "اطبع خطة نوع domain و قارنها بالشبكة، و اشرح ليه التقرير خطوة أساسية مش زيادة.",
   "passCheck": [
-   "بتستخرج حقول من سجل عام",
-   "بتحسب عمر النطاق"
+   "بتختار سلسلة حسب نوع الهدف",
+   "بتفصل خطوات الجمع عن خطوات الاختبار"
   ],
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/10",
+  "key": "pentesting/6/0/11",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "Documenting Assets",
@@ -28317,26 +28336,26 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/11",
+  "key": "pentesting/6/0/2",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
-  "topic": "Scope & Rules of Engagement",
-  "sourceSlug": "pt-nist-115",
+  "topic": "OSINT Sources",
+  "sourceSlug": "pt-attack-recon",
   "lang": "python",
-  "explanation": "نطاق العمل بيكتب بوضوح: إيه المسموح، إيه الممنوع، و إمتى الفحص بيقف.\nأي هدف خارج النطاق لازم يتوقف عنه حتى لو ظهر في الشبكة.",
-  "code": "import ipaddress\nscope = [ipaddress.ip_network('10.0.0.0/24')]\ntargets = ['10.0.0.5', '10.0.1.7', '10.0.0.200']\nallowed = [t for t in targets\n           if any(ipaddress.ip_address(t) in n for n in scope)]\nblocked = [t for t in targets if t not in allowed]\nprint('allowed', len(allowed), '| blocked', blocked)",
-  "expected": "allowed 2 | blocked ['10.0.1.7']\n",
-  "exercise": "ضيف نطاق تاني للنطاق المسموح، و اشرح ليه لازم توثق قرار التوسع كتابةً قبل التنفيذ.",
+  "explanation": "مصادر OSINT بتبدأ من سجلات التسجيل و الأرشيف و الإعلانات الوظيفية.\nالسجلات العامة بتكشف تاريخ التسجيل و بيانات الاتصال من غير أي لمس للهدف.",
+  "code": "rec = '''Domain Name: masar.dev\nRegistrar: Example Registrar\nCreation Date: 2019-04-11\nRegistrant Org: Masar Labs\n'''\nd = {}\nfor line in rec.strip().splitlines():\n    k, v = line.split(':', 1)\n    d[k.strip()] = v.strip()\nyear = d['Creation Date'][:4]\nprint('registrar', d['Registrar'].split()[0], '| year', year,\n      '| age', 2026 - int(year))",
+  "expected": "registrar Example | year 2019 | age 7\n",
+  "exercise": "استخرج المنظمة المسجلة و احسب عمر النطاق، و اشرح ليه نطاق جديد بيزود الشك.",
   "passCheck": [
-   "بتتحقق من كل هدف ضد النطاق المكتوب",
-   "بتمنع الأهداف خارج النطاق"
+   "بتستخرج حقول من سجل عام",
+   "بتحسب عمر النطاق"
   ],
   "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/2",
+  "key": "pentesting/6/0/3",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "DNS Enumeration",
@@ -28355,7 +28374,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/3",
+  "key": "pentesting/6/0/4",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "Host Discovery",
@@ -28374,7 +28393,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/4",
+  "key": "pentesting/6/0/5",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "Port Scanning with Nmap",
@@ -28393,7 +28412,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/5",
+  "key": "pentesting/6/0/6",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "Service & Version Detection",
@@ -28412,7 +28431,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/6",
+  "key": "pentesting/6/0/7",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "NSE Scripts",
@@ -28431,7 +28450,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/7",
+  "key": "pentesting/6/0/8",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "Subdomain Enumeration",
@@ -28450,7 +28469,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "pentesting/6/0/8",
+  "key": "pentesting/6/0/9",
   "trackSlug": "pentesting",
   "phaseOrder": 6,
   "topic": "Web Technology Fingerprinting",
@@ -28465,25 +28484,6 @@
    "بتستخرج مكونات التقنية من الترويسات"
   ],
   "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "pentesting/6/0/9",
-  "trackSlug": "pentesting",
-  "phaseOrder": 6,
-  "topic": "Scanning from Kali",
-  "sourceSlug": "pt-kali-docs-tools",
-  "lang": "python",
-  "explanation": "سلسلة الفحص بتتبني حسب نوع الهدف: شبكة، ويب، أو دومين.\nالترتيب مهم لأن كل خطوة بتغذي اللي بعدها، و التصريح بيحدد اللي مسموح بيه.",
-  "code": "plans = {'network': ['discover', 'scan', 'service', 'report'],\n         'web': ['fingerprint', 'crawl', 'test', 'report'],\n         'domain': ['osint', 'dns', 'subdomains', 'report']}\ndef plan(kind):\n    steps = plans[kind]\n    return steps, len(steps) - 1\nsteps, tests = plan('web')\nprint('web steps', tests, '| first', steps[0], '| last', steps[-1])",
-  "expected": "web steps 3 | first fingerprint | last report\n",
-  "exercise": "اطبع خطة نوع domain و قارنها بالشبكة، و اشرح ليه التقرير خطوة أساسية مش زيادة.",
-  "passCheck": [
-   "بتختار سلسلة حسب نوع الهدف",
-   "بتفصل خطوات الجمع عن خطوات الاختبار"
-  ],
-  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
