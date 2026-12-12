@@ -8550,6 +8550,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/3/0/23#q1",
+  "lessonKey": "backend/3/0/23",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "إمتى القفل اللي ماسكه معاملة بيتحرر؟",
+  "options": [
+   "لما المعاملة تخلص بـ COMMIT أو ROLLBACK",
+   "بعد كل استعلام في المعاملة",
+   "بعد ثانية من أخد القفل",
+   "لما تقفل الاتصال بالشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "القفل مربوط بالمعاملة، مش بالاستعلام."
+ },
+ {
+  "id": "backend/3/0/23#q2",
+  "lessonKey": "backend/3/0/23",
+  "phaseKey": "backend/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله for update على الصفوف اللي بيقراها؟",
+  "options": [
+   "بيقراها عادي و ما بيقفلش",
+   "بيقفلها لحد نهاية المعاملة",
+   "بيحذفها بعد القراءة",
+   "بيمنع أي حد يقراها للأبد"
+  ],
+  "correctIndex": 1,
+  "why": "ده فرق for update عن select العادي: قفل صفوف مش قراءة بس."
+ },
+ {
+  "id": "backend/3/0/23#q3",
+  "lessonKey": "backend/3/0/23",
+  "phaseKey": "backend/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nRowShareLock",
+   "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nAccessShareLock",
+   "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nExclusiveLock",
+   "id | balance\n---+--------\n1  | 50\n\nmode\n------------\nRowShareLock"
+  ],
+  "correctIndex": 0,
+  "why": "for update بياخد RowShareLock على الجدول، و الرصيد لسه 100."
+ },
+ {
   "id": "backend/3/0/24#q1",
   "lessonKey": "backend/3/0/24",
   "phaseKey": "backend/3",
@@ -38295,6 +38340,141 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "game-dev/10/0/1#q1",
+  "lessonKey": "game-dev/10/0/1",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "المكونات في Unity إيه؟",
+  "options": [
+   "الأجزاء الوظيفية في كل GameObject",
+   "ملفات إعدادات",
+   "سكربتات بس",
+   "مشاهد كاملة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/1#q2",
+  "lessonKey": "game-dev/10/0/1",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "كل GameObject لازم يكون عليه إيه؟",
+  "options": [
+   "Transform واحد بالظبط",
+   "مكون Rigidbody",
+   "سكربت واحد",
+   "Collider"
+  ],
+  "correctIndex": 0,
+  "why": "ده شرط الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/1#q3",
+  "lessonKey": "game-dev/10/0/1",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "المكونات بتحدد سلوك الكائن إزاي؟",
+  "options": [
+   "عن طريق الـ properties اللي بتتعدل",
+   "عن طريق الوراثة بس",
+   "عن طريق ملف JSON",
+   "عن طريق الـ prefab"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/10#q1",
+  "lessonKey": "game-dev/10/0/10",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحوّل كائنات Unity لـ JSON؟",
+  "options": [
+   "JsonUtility",
+   "PlayerPrefs",
+   "AssetDatabase",
+   "Debug.Log"
+  ],
+  "correctIndex": 0,
+  "why": "ده أول سطر في الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/10#q2",
+  "lessonKey": "game-dev/10/0/10",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "الـ JSON serialization بتعتمد على إيه؟",
+  "options": [
+   "class أو struct بيوصف المتغيرات اللي هتتخزن",
+   "ملف نصي من غير وصف",
+   "جدول في قاعدة بيانات",
+   "متغير static"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/10#q3",
+  "lessonKey": "game-dev/10/0/10",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "ليه JSON مفيد في الحفظ؟",
+  "options": [
+   "لأنه نص سهل تقراه و تبعته و ترجعه",
+   "لأنه أصغر صيغة",
+   "لأنه مش محتاج class",
+   "لأنه بيعمل نسخة احتياطية لوحده"
+  ],
+  "correctIndex": 0,
+  "why": "ده اللي بتقوله الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/11#q1",
+  "lessonKey": "game-dev/10/0/11",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "إيه اللي بيحصل لما تحط ملف نصي في المشروع؟",
+  "options": [
+   "Unity بتحوله لـ Text Asset",
+   "بيتحول لسكربت",
+   "بيتحول لصورة",
+   "بيتمسح"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/11#q2",
+  "lessonKey": "game-dev/10/0/11",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "إيه مثال على صيغة مدعومة؟",
+  "options": [
+   "JSON",
+   "PSD",
+   "FBX",
+   "WAV"
+  ],
+  "correctIndex": 0,
+  "why": "الصيغ مذكورة في الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/11#q3",
+  "lessonKey": "game-dev/10/0/11",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "ليه الـ text assets مفيدة؟",
+  "options": [
+   "لأنها بتجيب نص من ملفات مختلفة للتطبيق",
+   "لأنها بتسرّع البناء",
+   "لأنها بتقلل الذاكرة",
+   "لأنها بتشفّر الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
   "kind": "concept",
   "prompt": "إيه اللي بيرجعه الوصول لعنصر struct في قائمة؟",
   "options": [
@@ -38340,6 +38520,51 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
+  "id": "game-dev/10/0/2#q1",
+  "lessonKey": "game-dev/10/0/2",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "امتى تورّث من ScriptableObject؟",
+  "options": [
+   "لما تعوز كائن يعيش مستقل عن الـ GameObjects",
+   "لما تعوز مكون جديد",
+   "لما تعوز مشهد جديد",
+   "لما تعوز تغير الـ Transform"
+  ],
+  "correctIndex": 0,
+  "why": "ده وصف الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/2#q2",
+  "lessonKey": "game-dev/10/0/2",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "الـ ScriptableObjects بتستخدم في إيه؟",
+  "options": [
+   "تجميع البيانات في مكان يوصله المشاهد و الـ assets",
+   "تحريك الكاميرا",
+   "رسم الواجهة",
+   "إدارة الإدخال"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/2#q3",
+  "lessonKey": "game-dev/10/0/2",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "الـ ScriptableObject بيتحفظ إزاي؟",
+  "options": [
+   "كملف asset",
+   "جوه المشهد بس",
+   "في قاعدة بيانات",
+   "في ملف نصي خارجي"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
   "kind": "concept",
   "prompt": "إيه اللي بيمنع نسخة تانية؟",
   "options": [
@@ -38383,6 +38608,51 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "game-dev/10/0/4#q1",
+  "lessonKey": "game-dev/10/0/4",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "الـ ObjectPool بيقلل إيه؟",
+  "options": [
+   "تكلفة إنشاء و تدمير الكائنات المتكرر",
+   "حجم البناء",
+   "وقت التحميل الأول",
+   "عدد الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/4#q2",
+  "lessonKey": "game-dev/10/0/4",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "لو البول فاضي و عملت Get؟",
+  "options": [
+   "بتتعمل نسخة جديدة بالدالة اللي في الـ constructor",
+   "بيرجع null",
+   "بيحصل خطأ",
+   "بيستنى لحد ما تفضى نسخة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/4#q3",
+  "lessonKey": "game-dev/10/0/4",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "الـ Release بتعمل إيه؟",
+  "options": [
+   "بترجع النسخة للبول",
+   "بتدمر النسخة",
+   "بتعمل نسخة جديدة",
+   "بتقفل البول"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريفها في الصفحة."
  },
  {
   "kind": "concept",
@@ -38563,6 +38833,951 @@
   ],
   "correctIndex": 1,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "game-dev/10/0/9#q1",
+  "lessonKey": "game-dev/10/0/9",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "ملف الـ Assembly Definition نوعه إيه؟",
+  "options": [
+   "ملف JSON",
+   "ملف نصي عادي",
+   "ملف ثنائي",
+   "ملف مشروع C#"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/9#q2",
+  "lessonKey": "game-dev/10/0/9",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "تقدر تعدل الملف إزاي؟",
+  "options": [
+   "من الـ Inspector أو من الـ JSON بأداة خارجية",
+   "من الـ Inspector بس",
+   "من الـ JSON بس",
+   "من إعدادات النظام"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/10/0/9#q3",
+  "lessonKey": "game-dev/10/0/9",
+  "phaseKey": "game-dev/10",
+  "kind": "concept",
+  "prompt": "ليه التعديل الخارجي مفيد؟",
+  "options": [
+   "لأنه يخلي الاعتماديات قابلة للمراجعة في الـ diff",
+   "لأنه أسرع في التنفيذ",
+   "لأنه بيقلل حجم البناء",
+   "لأنه بيمنع الأخطاء"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب الفايدة."
+ },
+ {
+  "id": "game-dev/11/0/0#q1",
+  "lessonKey": "game-dev/11/0/0",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "في الـ client-server مين عنده السلطة؟",
+  "options": [
+   "السيرفر",
+   "أول عميل يتصل",
+   "كل عميل على حالته",
+   "مفيش سلطة محددة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/0#q2",
+  "lessonKey": "game-dev/11/0/0",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الطوبولوجي بيتكون من كام نوع instance؟",
+  "options": [
+   "سيرفر واحد و عميل أو أكتر",
+   "عملاء بس",
+   "سيرفرات بس",
+   "سيرفر لكل لاعب"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/0#q3",
+  "lessonKey": "game-dev/11/0/0",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "السيرفر بيعمل إيه في المحاكاة؟",
+  "options": [
+   "بيشغّل الفيزياء و إنشاء الكائنات و يوافق على طلبات العملاء",
+   "بيرسم الواجهة",
+   "بيكتب اللوج",
+   "بيحمّل الأصول"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/1#q1",
+  "lessonKey": "game-dev/11/0/1",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "كل كائن شبكي لازم يكون ليه كام authority؟",
+  "options": [
+   "واحدة بس",
+   "اتنين",
+   "واحدة لكل عميل",
+   "مفيش"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/1#q2",
+  "lessonKey": "game-dev/11/0/1",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ authority بتقرر إيه؟",
+  "options": [
+   "القرارات النهائية في حالة الكائن و سلوكه",
+   "شكل الواجهة",
+   "عدد اللاعبين",
+   "سرعة النت"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/1#q3",
+  "lessonKey": "game-dev/11/0/1",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "ليه لازم سلطة واحدة؟",
+  "options": [
+   "عشان النسخ ما تتعارضش و التجربة تبقى مشتركة",
+   "عشان الأداء",
+   "عشان الحجم",
+   "عشان الأمان بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/11#q1",
+  "lessonKey": "game-dev/11/0/11",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "إيه أصعب حاجة في اختبار multiplayer؟",
+  "options": [
+   "إنك محتاج تشغّل أكتر من نسخة و تفضل تعدل بسرعة",
+   "إنك محتاج إنترنت سريع",
+   "إنك محتاج جهاز قوي",
+   "إنك محتاج رسومات عالية"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/11#q2",
+  "lessonKey": "game-dev/11/0/11",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "Multiplayer Play Mode بيعمل إيه؟",
+  "options": [
+   "بيحاكي أكتر من لاعب في نفس الوقت",
+   "بيبني اللعبة للنشر",
+   "بيضغط الأصول",
+   "بيراقب الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/11#q3",
+  "lessonKey": "game-dev/11/0/11",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "إيه عيب الـ player builds في الاختبار المحلي؟",
+  "options": [
+   "بطيئة في التطوير المحلي",
+   "مش بتشتغل",
+   "مش بتدعم الشبكة",
+   "بتزود الحجم"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/2#q1",
+  "lessonKey": "game-dev/11/0/2",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ tick rate بيقيس إيه؟",
+  "options": [
+   "كل قد إيه السيرفر بيحدّث حالة اللعبة",
+   "سرعة النت",
+   "عدد اللاعبين",
+   "حجم الرسائل"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/2#q2",
+  "lessonKey": "game-dev/11/0/2",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ tick المنخفض بيعمل إيه؟",
+  "options": [
+   "بيقلل الاستجابة و بيزود الـ latency المحسوس",
+   "بيقلل حجم البيانات بس",
+   "بيزود عدد اللاعبين",
+   "بيحسن الدقة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/2#q3",
+  "lessonKey": "game-dev/11/0/2",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "السيرفر بيعمل إيه في بداية الـ tick؟",
+  "options": [
+   "بياخد بيانات العملاء و يشغّل المحاكاة",
+   "بيبعت الحالة بس",
+   "بيقفل الاتصال",
+   "بيعمل نسخة احتياطية"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/3#q1",
+  "lessonKey": "game-dev/11/0/3",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "Netcode for GameObjects إيه؟",
+  "options": [
+   "مكتبة شبكات عالية المستوى لـ Unity",
+   "محرك ألعاب",
+   "خدمة استضافة",
+   "أداة تصميم مستويات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/3#q2",
+  "lessonKey": "game-dev/11/0/3",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "بتخبي عنك إيه؟",
+  "options": [
+   "منطق الشبكة منخفض المستوى",
+   "الرسومات",
+   "الصوت",
+   "الإدخال"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/3#q3",
+  "lessonKey": "game-dev/11/0/3",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "بتنقل إيه بين اللاعبين؟",
+  "options": [
+   "GameObjects و بيانات العالم",
+   "ملفات المشروع",
+   "الشيدرز",
+   "إعدادات النظام"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/4#q1",
+  "lessonKey": "game-dev/11/0/4",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ NetworkObject لازم يكون عليه إيه؟",
+  "options": [
+   "NetworkObject و NetworkBehaviour",
+   "Rigidbody و Collider",
+   "Transform و Camera",
+   "Animator و AudioSource"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/4#q2",
+  "lessonKey": "game-dev/11/0/4",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "أنظمة الـ netcode بتعتمد على إيه؟",
+  "options": [
+   "وجود مكونات Netcode على الـ GameObject",
+   "ملف إعدادات",
+   "سكربت واحد بس",
+   "المشهد بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/4#q3",
+  "lessonKey": "game-dev/11/0/4",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ NetworkObjects بتشتغل في أنهي موديلات؟",
+  "options": [
+   "client-server و distributed authority",
+   "client-server بس",
+   "distributed authority بس",
+   "offline بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/5#q1",
+  "lessonKey": "game-dev/11/0/5",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ NetworkVariable بتزامن إزاي؟",
+  "options": [
+   "بشكل مستمر، مش رسالة لحظية",
+   "برسالة واحدة عند التغيير",
+   "بملف على القرص",
+   "باستدعاء RPC كل فريم"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/5#q2",
+  "lessonKey": "game-dev/11/0/5",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "إزاي تقرا القيمة المتزامنة؟",
+  "options": [
+   "من الـ Value property",
+   "من المتغير مباشرة",
+   "من الـ Inspector",
+   "من ملف JSON"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/5#q3",
+  "lessonKey": "game-dev/11/0/5",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "العميل اللي بييجي متأخر بياخد إيه؟",
+  "options": [
+   "الحالة الحالية للـ NetworkVariable وقت ما الـ NetworkObject بيتعمل spawn",
+   "مفيش، لازم يعيد اللعبة",
+   "رسالة RPC خاصة",
+   "نسخة من المشهد"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/6#q1",
+  "lessonKey": "game-dev/11/0/6",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ RPC بيعمل إيه؟",
+  "options": [
+   "بيخلي process يستدعي إجراء في process تاني",
+   "بيزامن المتغيرات باستمرار",
+   "بيحفظ الحالة",
+   "بيضغط البيانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/6#q2",
+  "lessonKey": "game-dev/11/0/6",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ Rpc attribute بيحدد إيه؟",
+  "options": [
+   "المستقبلين و حقوق التنفيذ",
+   "حجم الرسالة",
+   "ترتيب التنفيذ",
+   "نوع الشبكة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/6#q3",
+  "lessonKey": "game-dev/11/0/6",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "أنهي attribute موصى بيه للـ RPC؟",
+  "options": [
+   "Rpc",
+   "Server",
+   "Command",
+   "SyncVar"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/7#q1",
+  "lessonKey": "game-dev/11/0/7",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "Netcode بيدعم إيه بدل الـ prediction الكامل؟",
+  "options": [
+   "client anticipation",
+   "rollback كامل",
+   "lockstep",
+   "deterministic simulation"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/7#q2",
+  "lessonKey": "game-dev/11/0/7",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ anticipation ناقصه إيه؟",
+  "options": [
+   "حلقة rollback-and-replay الكاملة",
+   "الشبكة",
+   "السيرفر",
+   "المزامنة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/7#q3",
+  "lessonKey": "game-dev/11/0/7",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "لو التوقع غلط بيحصل إيه؟",
+  "options": [
+   "بيتصحح حسب تحديث السيرفر",
+   "بيتقفل الاتصال",
+   "بيتعاد الـ spawn",
+   "مفيش تصحيح"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/8#q1",
+  "lessonKey": "game-dev/11/0/8",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "من غير تعويض، العميل بيعمل إيه؟",
+  "options": [
+   "بيبعت الإدخال و يرسم الحالة اللي وصلته",
+   "بيتوقع الحالة بنفسه",
+   "بيوقف لحد السيرفر",
+   "بيعيد الإرسال"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/8#q2",
+  "lessonKey": "game-dev/11/0/8",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ interpolation بتحسن إيه؟",
+  "options": [
+   "الـ latency المحسوس",
+   "سرعة النت",
+   "عدد الـ ticks",
+   "حجم الحزم"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/8#q3",
+  "lessonKey": "game-dev/11/0/8",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الطريقة المباشرة دي عيبها إيه؟",
+  "options": [
+   "بتعرّض المستخدم لتأثير الـ latency كله",
+   "بتعرض حالة غلط",
+   "بتزوّد الحمل على السيرفر",
+   "بتقلل عدد اللاعبين"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/9#q1",
+  "lessonKey": "game-dev/11/0/9",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ MPS SDK بيجمع إيه؟",
+  "options": [
+   "Lobby و Matchmaker و Relay تحت API واحد",
+   "الفیزیکس و الرسومات",
+   "الصوت و الإدخال",
+   "البناء و النشر"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/9#q2",
+  "lessonKey": "game-dev/11/0/9",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "الـ sessions بتعمل إيه؟",
+  "options": [
+   "بتدير تجميع اللاعبين و الاتصال و تنسيق الحالة",
+   "بتبني اللعبة",
+   "بتضغط الأصول",
+   "بتدير الإعلانات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/11/0/9#q3",
+  "lessonKey": "game-dev/11/0/9",
+  "phaseKey": "game-dev/11",
+  "kind": "concept",
+  "prompt": "دور الـ Matchmaker إيه؟",
+  "options": [
+   "بيوصل اللاعبين و يعمل الماتشات",
+   "بيستضيف السيرفر",
+   "بيحفظ التقدم",
+   "بيضبط الرسومات"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/0#q1",
+  "lessonKey": "game-dev/12/0/0",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "البروفايلر بيديك إيه؟",
+  "options": [
+   "معلومات أداء عن التطبيق",
+   "حجم البناء النهائي",
+   "عدد اللاعبين",
+   "إيرادات اللعبة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/0#q2",
+  "lessonKey": "game-dev/12/0/0",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "تقدر توصّل البروفايلر بإيه؟",
+  "options": [
+   "أجهزة على الشبكة أو موصولة بالكمبيوتر",
+   "السيرفر بس",
+   "جهاز واحد بس",
+   "مفيش أجهزة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/0#q3",
+  "lessonKey": "game-dev/12/0/0",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "ليه تقيس على منصة الإصدار؟",
+  "options": [
+   "عشان تشوف الأداء الحقيقي مش أداء المحرر",
+   "عشان توفر وقت",
+   "عشان الحجم يقل",
+   "عشان الجرافيكس يبقى أحسن"
+  ],
+  "correctIndex": 0,
+  "why": "ده سبب الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/1#q1",
+  "lessonKey": "game-dev/12/0/1",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الـ draw call بيعمل إيه؟",
+  "options": [
+   "بيخلي الـ CPU يجهز البيانات و يقول للـ GPU يرسم",
+   "بيحفظ المشهد",
+   "بيضغط الـ mesh",
+   "بيحمّل الصور"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/1#q2",
+  "lessonKey": "game-dev/12/0/1",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "افتراضيًا كل mesh محتاج كام draw call؟",
+  "options": [
+   "واحد خاص بيه",
+   "اتنين",
+   "نص",
+   "مفيش"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/1#q3",
+  "lessonKey": "game-dev/12/0/1",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "إزاي التحسين بيقلل العدد؟",
+  "options": [
+   "بيجمع الـ meshes اللي بتستخدم نفس render state",
+   "بيصغّر الـ meshes",
+   "بيشيل الإضاءة",
+   "بيقلل عدد اللاعبين"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/10#q1",
+  "lessonKey": "game-dev/12/0/10",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "صفحة App content بتستخدم في إيه؟",
+  "options": [
+   "تقديم التصريحات الإجبارية قبل النشر",
+   "تحميل ملفات اللعبة",
+   "إعداد الإعلانات",
+   "تحليل الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/10#q2",
+  "lessonKey": "game-dev/12/0/10",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "إيه مثال على تصريح مطلوب؟",
+  "options": [
+   "سياسة الخصوصية",
+   "عدد اللاعبين",
+   "محرك اللعبة",
+   "حجم الملف"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/10#q3",
+  "lessonKey": "game-dev/12/0/10",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الهدف من التصريحات إيه؟",
+  "options": [
+   "إن التطبيق يبقى آمن و متوافق مع السياسات و المتطلبات القانونية",
+   "زيادة التحميلات",
+   "تقليل الحجم",
+   "تحسين الأداء"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/2#q1",
+  "lessonKey": "game-dev/12/0/2",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الذاكرة المُدارة بتشتغل على إيه؟",
+  "options": [
+   "Mono أو IL2CPP",
+   "DOTS بس",
+   "الشيدرز",
+   "الفيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/2#q2",
+  "lessonKey": "game-dev/12/0/2",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "فايدة النظام إيه؟",
+  "options": [
+   "إنه بيدير تحرير الذاكرة بدالك",
+   "إنه بيسرّع الرسومات",
+   "إنه بيقلل الحجم",
+   "إنه بيشيل الـ GC"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/2#q3",
+  "lessonKey": "game-dev/12/0/2",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "مين بيحرر الذاكرة؟",
+  "options": [
+   "الـ garbage collector",
+   "المطور يدوي",
+   "السيرفر",
+   "نظام التشغيل"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/3#q1",
+  "lessonKey": "game-dev/12/0/3",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الصيغة بتأثر على إيه؟",
+  "options": [
+   "الذاكرة اللي الـ texture بياخدها على الـ GPU",
+   "عدد الفريمات بس",
+   "حجم المشروع على القرص بس",
+   "سرعة النت"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/3#q2",
+  "lessonKey": "game-dev/12/0/3",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الاختيار بيتغير حسب إيه؟",
+  "options": [
+   "المنصة المستهدفة",
+   "عدد اللاعبين",
+   "حجم الشاشة",
+   "لغة الكود"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/3#q3",
+  "lessonKey": "game-dev/12/0/3",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "أنهي منصات مذكورة في الصفحة؟",
+  "options": [
+   "ديسكتوب و iOS و Android",
+   "ديسكتوب بس",
+   "Android بس",
+   "الكونسول بس"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/4#q1",
+  "lessonKey": "game-dev/12/0/4",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الـ build profile إيه؟",
+  "options": [
+   "مجموعة إعدادات بتبني بيها التطبيق لمنصة معينة",
+   "ملف مشهد",
+   "سكربت بناء",
+   "حزمة أصول"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/4#q2",
+  "lessonKey": "game-dev/12/0/4",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "بتعمل أكتر من profile ليه؟",
+  "options": [
+   "عشان تفصل إعدادات الإصدار عن التطوير",
+   "عشان تقلل الحجم",
+   "عشان تزود السرعة",
+   "عشان تغير المنصة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/4#q3",
+  "lessonKey": "game-dev/12/0/4",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "النافذة اللي بتدير بيها البروفايلات؟",
+  "options": [
+   "Build Profiles",
+   "Player Settings",
+   "Package Manager",
+   "Profiler"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/7#q1",
+  "lessonKey": "game-dev/12/0/7",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "Unity IAP بيديك إيه؟",
+  "options": [
+   "نظام موحّد للمشتريات على أكتر من متجر",
+   "محرك رسومات",
+   "أداة تحليل",
+   "نظام شبكة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/7#q2",
+  "lessonKey": "game-dev/12/0/7",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "كام نوع منتج بيدعمهم؟",
+  "options": [
+   "تلاتة: consumable و non-consumable و subscription",
+   "نوع واحد",
+   "اتنين",
+   "أربعة"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/7#q3",
+  "lessonKey": "game-dev/12/0/7",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الـ consumable معناه إيه؟",
+  "options": [
+   "منتج بيتشترى أكتر من مرة",
+   "منتج بيتشترى مرة واحدة",
+   "اشتراك متجدد",
+   "منتج مجاني"
+  ],
+  "correctIndex": 0,
+  "why": "ده تعريف الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/8#q1",
+  "lessonKey": "game-dev/12/0/8",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "الـ Ads SDK بيعمل إيه؟",
+  "options": [
+   "إطار لتحقيق دخل من اللعبة",
+   "أداة تصميم مستويات",
+   "محرك فيزياء",
+   "نظام حفظ"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/8#q2",
+  "lessonKey": "game-dev/12/0/8",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "بيربط إيه مع بعض؟",
+  "options": [
+   "الإعلانات و الشراء داخل التطبيق و التحليلات",
+   "الفيزياء و الرسومات",
+   "الصوت و الإدخال",
+   "المشاهد و الـ prefabs"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/8#q3",
+  "lessonKey": "game-dev/12/0/8",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "إيه الهدف المعلن؟",
+  "options": [
+   "زيادة الدخل مع الحفاظ على تجربة لاعب كويسة",
+   "زيادة عدد الإعلانات بس",
+   "تقليل حجم اللعبة",
+   "إلغاء الشراء داخل التطبيق"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/9#q1",
+  "lessonKey": "game-dev/12/0/9",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "Unity Analytics بتقدم إيه؟",
+  "options": [
+   "حل بيانات و تحليل من الأول للآخر",
+   "محرك رسومات",
+   "أداة بناء",
+   "نظام شراء"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/9#q2",
+  "lessonKey": "game-dev/12/0/9",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "التحليلات بتساعدك تفهم إيه؟",
+  "options": [
+   "أداء اللعبة و سلوك اللاعبين",
+   "أسعار المنافسين",
+   "سرعة النت",
+   "حجم البناء"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
+ },
+ {
+  "id": "game-dev/12/0/9#q3",
+  "lessonKey": "game-dev/12/0/9",
+  "phaseKey": "game-dev/12",
+  "kind": "concept",
+  "prompt": "إيه مثال على ميزة تجريبية مذكورة؟",
+  "options": [
+   "A/B testing",
+   "Ray tracing",
+   "Physics LOD",
+   "Asset bundles"
+  ],
+  "correctIndex": 0,
+  "why": "ده نص الصفحة."
  },
  {
   "lessonKey": "game-dev/2/0/0",
@@ -49768,6 +50983,51 @@
   ],
   "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "id": "mobile/8/0/6#q1",
+  "lessonKey": "mobile/8/0/6",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "مين المسموح له يكلم مصدر البيانات مباشرة حسب الصفحة؟",
+  "options": [
+   "أي طبقة في التطبيق",
+   "الـ repository بس، و الباقي بيكلمه هو",
+   "الـ UI layer على طول",
+   "مفيش وصول خالص للبيانات"
+  ],
+  "correctIndex": 1,
+  "why": "الصفحة بتقول إن نقاط الدخول لطبقة البيانات هي الـ repositories دايمًا."
+ },
+ {
+  "id": "mobile/8/0/6#q2",
+  "lessonKey": "mobile/8/0/6",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "إزاي الـ repository بياخد مصادر البيانات؟",
+  "options": [
+   "بيعملها بنفسه جوه كل دالة",
+   "بيقراها من ملف إعدادات",
+   "بتتحقن كـ dependencies في الكونستراكتور",
+   "بياخدها من الـ UI layer"
+  ],
+  "correctIndex": 2,
+  "why": "الصفحة بتحيل على dependency injection و بتوريه في الكود."
+ },
+ {
+  "id": "mobile/8/0/6#q3",
+  "lessonKey": "mobile/8/0/6",
+  "phaseKey": "mobile/8",
+  "kind": "concept",
+  "prompt": "ليه البيانات اللي بتتعرّض من طبقة البيانات لازم تكون immutable؟",
+  "options": [
+   "عشان توفر مساحة التخزين",
+   "عشان تشتغل على الويب كذلك",
+   "عشان تتخزن في الكاش أسرع",
+   "عشان محدش يعدّلها و يسبّب حالة غير متسقة"
+  ],
+  "correctIndex": 3,
+  "why": "التعديل من بره بيعرّض القيم للتعارض بين المستخدمين."
  },
  {
   "lessonKey": "mobile/8/0/7",

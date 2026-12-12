@@ -1,0 +1,168 @@
+{
+ "sources": [
+  {
+   "slug": "android-data-layer",
+   "name": "Android Developers: Data layer (App architecture guide)",
+   "url": "https://developer.android.com/topic/architecture/data-layer",
+   "version": "",
+   "kind": "official-docs",
+   "pageTitle": "Data layer  |  App architecture  |  Android Developers",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  }
+ ],
+ "lessons": [
+  {
+   "key": "backend/3/0/23",
+   "trackSlug": "backend",
+   "phaseOrder": 3,
+   "topic": "Locks",
+   "sourceSlug": "pg-locking",
+   "lang": "sql",
+   "explanation": "القفل بيمنع اتنين يعدلوا نفس الصف في نفس اللحظة: أول واحد بيقفل الصف و التاني بيستنى.\nفي PostgreSQL القفل بيمسك لحد نهاية المعاملة (COMMIT أو ROLLBACK)، و pg_locks بيوريك الأقفال الماسكة دلوقتي.",
+   "code": "create table accounts (id int primary key, balance int);\ninsert into accounts values (1, 100), (2, 50);\nbegin;\nselect id, balance from accounts where id = 1 for update;\nselect mode from pg_locks\n where relation = 'accounts'::regclass and locktype = 'relation';\ncommit;",
+   "expected": "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nRowShareLock",
+   "exercise": "افتح معاملة تانية في نفس الوقت و جرّب تحديث نفس الصف: هتلاقيها مستنية. بعدين غيّر for update لـ for update nowait و شوف الخطأ اللي بيطلع.",
+   "passCheck": [
+    "تقدر تقول القفل بيمسك لحد إمتى",
+    "تعرف تقرا نوع القفل من pg_locks"
+   ],
+   "estMinutes": 10,
+   "status": "published",
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "key": "mobile/8/0/6",
+   "trackSlug": "mobile",
+   "phaseOrder": 8,
+   "topic": "Repository Pattern for Data Access",
+   "sourceSlug": "android-data-layer",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ Repository هو باب البيانات الوحيد",
+     "body": "الصفحة الرسمية بتقول إن الطبقات التانية ما توصلش لمصدر البيانات مباشرة: نقطة الدخول لطبقة البيانات هي الـ repository دايمًا. يعني الـ UI أو الـ use case بيتكلم مع الـ repository، و هو اللي بيتصرف في مصادره.",
+     "quotes": [
+      "Other layers in the hierarchy should never access data sources directly; the entry points to the data layer are always the repository classes."
+     ]
+    },
+    {
+     "heading": "repository لكل نوع بيانات",
+     "body": "مش repository واحد لكل حاجة: الصفحة بتنصح بعمل class لكل نوع بيانات في التطبيق، و بتضرب مثال MoviesRepository للأفلام و PaymentsRepository للمدفوعات. التقسيم ده بيخلي التغيير في نوع واحد ما يلمسش الباقي.",
+     "quotes": [
+      "You should create a repository class for each different type of data you handle in your app."
+     ]
+    },
+    {
+     "heading": "المصادر بتتحقن، و اللي بيتعرض ثابت",
+     "body": "الـ repository بياخد مصادر البيانات كـ dependencies في الكونستراكتور، فتقدر تبدّل مصدر الشبكة أو قاعدة البيانات من غير ما تغيّر اللي بيستخدمه. و الصفحة بتنبه إن البيانات اللي بتتعرّض لازم تكون immutable عشان محدش يعدّلها من بره.",
+     "quotes": [
+      "the repository takes data sources as dependencies in its constructor",
+      "The data exposed by this layer should be immutable so that it cannot be tampered with by other classes"
+     ]
+    }
+   ],
+   "exercise": "افتح صفحة Data layer و اكتب تلات مهام من اللي الصفحة بتقول إن الـ repository مسؤول عنها، و بعدين حدد لمشروعك انت: إيه الـ repositories اللي محتاجها و إيه مصادر البيانات تحت كل واحد.",
+   "passCheck": [
+    "تلات مهام مكتوبة من الصفحة نفسها",
+    "قائمة repositories لمشروعك و المصادر تحت كل واحد"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "backend/3/0/23#q1",
+   "lessonKey": "backend/3/0/23",
+   "phaseKey": "backend/3",
+   "kind": "concept",
+   "prompt": "إمتى القفل اللي ماسكه معاملة بيتحرر؟",
+   "options": [
+    "لما المعاملة تخلص بـ COMMIT أو ROLLBACK",
+    "بعد كل استعلام في المعاملة",
+    "بعد ثانية من أخد القفل",
+    "لما تقفل الاتصال بالشبكة"
+   ],
+   "correctIndex": 0,
+   "why": "القفل مربوط بالمعاملة، مش بالاستعلام."
+  },
+  {
+   "id": "backend/3/0/23#q2",
+   "lessonKey": "backend/3/0/23",
+   "phaseKey": "backend/3",
+   "kind": "concept",
+   "prompt": "إيه اللي بيعمله for update على الصفوف اللي بيقراها؟",
+   "options": [
+    "بيقراها عادي و ما بيقفلش",
+    "بيقفلها لحد نهاية المعاملة",
+    "بيحذفها بعد القراءة",
+    "بيمنع أي حد يقراها للأبد"
+   ],
+   "correctIndex": 1,
+   "why": "ده فرق for update عن select العادي: قفل صفوف مش قراءة بس."
+  },
+  {
+   "id": "backend/3/0/23#q3",
+   "lessonKey": "backend/3/0/23",
+   "phaseKey": "backend/3",
+   "kind": "output",
+   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+   "options": [
+    "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nRowShareLock",
+    "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nAccessShareLock",
+    "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nExclusiveLock",
+    "id | balance\n---+--------\n1  | 50\n\nmode\n------------\nRowShareLock"
+   ],
+   "correctIndex": 0,
+   "why": "for update بياخد RowShareLock على الجدول، و الرصيد لسه 100."
+  },
+  {
+   "id": "mobile/8/0/6#q1",
+   "lessonKey": "mobile/8/0/6",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "مين المسموح له يكلم مصدر البيانات مباشرة حسب الصفحة؟",
+   "options": [
+    "أي طبقة في التطبيق",
+    "الـ repository بس، و الباقي بيكلمه هو",
+    "الـ UI layer على طول",
+    "مفيش وصول خالص للبيانات"
+   ],
+   "correctIndex": 1,
+   "why": "الصفحة بتقول إن نقاط الدخول لطبقة البيانات هي الـ repositories دايمًا."
+  },
+  {
+   "id": "mobile/8/0/6#q2",
+   "lessonKey": "mobile/8/0/6",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "إزاي الـ repository بياخد مصادر البيانات؟",
+   "options": [
+    "بيعملها بنفسه جوه كل دالة",
+    "بيقراها من ملف إعدادات",
+    "بتتحقن كـ dependencies في الكونستراكتور",
+    "بياخدها من الـ UI layer"
+   ],
+   "correctIndex": 2,
+   "why": "الصفحة بتحيل على dependency injection و بتوريه في الكود."
+  },
+  {
+   "id": "mobile/8/0/6#q3",
+   "lessonKey": "mobile/8/0/6",
+   "phaseKey": "mobile/8",
+   "kind": "concept",
+   "prompt": "ليه البيانات اللي بتتعرّض من طبقة البيانات لازم تكون immutable؟",
+   "options": [
+    "عشان توفر مساحة التخزين",
+    "عشان تشتغل على الويب كذلك",
+    "عشان تتخزن في الكاش أسرع",
+    "عشان محدش يعدّلها و يسبّب حالة غير متسقة"
+   ],
+   "correctIndex": 3,
+   "why": "التعديل من بره بيعرّض القيم للتعارض بين المستخدمين."
+  }
+ ]
+}

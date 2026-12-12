@@ -2193,8 +2193,7 @@
        },
        {
         "name": "Repository Pattern for Data Access",
-        "source": null,
-        "sourceNote": "مفيش مصدر رسمي: الـ Repository Pattern ممارسة عامة، و التوثيق الرسمي بيغطي الأدوات نفسها مش النمط."
+        "source": "android-data-layer"
        },
        {
         "name": "Normalizing State",
@@ -5551,11 +5550,11 @@
        },
        {
         "name": "Component-Based Architecture",
-        "source": "unity-scripting"
+        "source": "unity-components"
        },
        {
         "name": "ScriptableObjects for Data",
-        "source": "unity-scripting"
+        "source": "unity-scriptableobject"
        },
        {
         "name": "Singleton & Service Locator Trade-offs",
@@ -5563,7 +5562,7 @@
        },
        {
         "name": "Object Pooling Pattern",
-        "source": "unity-performance"
+        "source": "unity-object-pool"
        },
        {
         "name": "Observer & Event Systems",
@@ -5609,43 +5608,43 @@
       "items": [
        {
         "name": "Client-Server vs Peer-to-Peer",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-client-server"
        },
        {
         "name": "Authoritative Server Model",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-authority"
        },
        {
         "name": "Latency, Jitter & Tick Rate",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-ticks"
        },
        {
         "name": "Netcode for GameObjects Overview",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-overview"
        },
        {
         "name": "NetworkObject & Spawning",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-networkobject"
        },
        {
         "name": "NetworkVariables & Sync",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-networkvariable"
        },
        {
         "name": "RPCs & Server RPCs",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-rpc"
        },
        {
         "name": "Client Prediction & Reconciliation",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-client-anticipation"
        },
        {
         "name": "Interpolation & Snapshot Smoothing",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-interpolation"
        },
        {
         "name": "Lobbies & Matchmaking",
-        "source": "unity-multiplayer"
+        "source": "unity-multiplayer-services"
        },
        {
         "name": "Cheating & Server Validation",
@@ -5653,7 +5652,7 @@
        },
        {
         "name": "Testing Multiplayer Locally",
-        "source": "unity-multiplayer"
+        "source": "unity-ngo-testing-locally"
        },
        {
         "name": "Bandwidth Budgeting",
@@ -5671,23 +5670,23 @@
       "items": [
        {
         "name": "Profiling: CPU & GPU",
-        "source": "unity-performance"
+        "source": "unity-profiler"
        },
        {
         "name": "Draw Calls & Batching",
-        "source": "unity-performance"
+        "source": "unity-optimizing-draw-calls"
        },
        {
         "name": "Memory & Garbage Collection",
-        "source": "unity-performance"
+        "source": "unity-managed-memory"
        },
        {
         "name": "Asset Import & Texture Compression",
-        "source": "unity-performance"
+        "source": "unity-texture-compression-formats"
        },
        {
         "name": "Build Targets & Player Settings",
-        "source": "unity-build"
+        "source": "unity-build-profiles"
        },
        {
         "name": "Platform Store Requirements",
@@ -5703,15 +5702,15 @@
        },
        {
         "name": "Ads Integration Considerations",
-        "source": "unity-iap"
+        "source": "unity-ads-sdk"
        },
        {
         "name": "Analytics & Telemetry",
-        "source": "unity-performance"
+        "source": "unity-analytics"
        },
        {
         "name": "Store Submission Checklist",
-        "source": "unity-build"
+        "source": "gplay-app-content"
        },
        {
         "name": "Post-Launch Updates & Live Ops",

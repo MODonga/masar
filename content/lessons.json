@@ -3634,6 +3634,25 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "key": "backend/3/0/23",
+  "trackSlug": "backend",
+  "phaseOrder": 3,
+  "topic": "Locks",
+  "sourceSlug": "pg-locking",
+  "lang": "sql",
+  "explanation": "القفل بيمنع اتنين يعدلوا نفس الصف في نفس اللحظة: أول واحد بيقفل الصف و التاني بيستنى.\nفي PostgreSQL القفل بيمسك لحد نهاية المعاملة (COMMIT أو ROLLBACK)، و pg_locks بيوريك الأقفال الماسكة دلوقتي.",
+  "code": "create table accounts (id int primary key, balance int);\ninsert into accounts values (1, 100), (2, 50);\nbegin;\nselect id, balance from accounts where id = 1 for update;\nselect mode from pg_locks\n where relation = 'accounts'::regclass and locktype = 'relation';\ncommit;",
+  "expected": "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nRowShareLock",
+  "exercise": "افتح معاملة تانية في نفس الوقت و جرّب تحديث نفس الصف: هتلاقيها مستنية. بعدين غيّر for update لـ for update nowait و شوف الخطأ اللي بيطلع.",
+  "passCheck": [
+   "تقدر تقول القفل بيمسك لحد إمتى",
+   "تعرف تقرا نوع القفل من pg_locks"
+  ],
+  "estMinutes": 10,
+  "status": "published",
+  "checkedAt": "2026-12-12"
+ },
+ {
   "key": "backend/3/0/24",
   "trackSlug": "backend",
   "phaseOrder": 3,
@@ -17294,6 +17313,106 @@
   "status": "draft"
  },
  {
+  "key": "game-dev/10/0/1",
+  "trackSlug": "game-dev",
+  "phaseOrder": 10,
+  "topic": "Component-Based Architecture",
+  "sourceSlug": "unity-components",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "السلوك جاي من المكونات",
+    "body": "الـ GameObject نفسه وعاء، و اللي بيديله وظيفة هي المكونات. كل مكون فيه properties بتعدلها، و بذلك تحدد سلوك الكائن من غير ما تورّث class لكل نوع.",
+    "quotes": [
+     "Components are the functional pieces of every GameObject",
+     "Components contain properties which you can edit to define the behavior of a GameObject."
+    ]
+   },
+   {
+    "heading": "الـ Transform استثناء إجباري",
+    "body": "تقدر تحط مكونات كتير على GameObject واحد، لكن كل GameObject لازم يكون عليه Transform واحد بالظبط، لأنه هو اللي بيحدد المكان و الدوران و الحجم.",
+    "quotes": [
+     "You can attach many components to a GameObject, but every GameObject must have one and only one Transform component."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Introduction to components، و بعدين خد GameObject في مشروعك و اكتب كل مكون عليه، و حدد أنهي مكونات بتحقق سلوك و أنهي مكونات بتحقق بيانات.",
+  "passCheck": [
+   "كل مكون على الـ GameObject مكتوب باسمه",
+   "التقسيم سلوك/بيانات مكتوب لكل مكون"
+  ]
+ },
+ {
+  "key": "game-dev/10/0/10",
+  "trackSlug": "game-dev",
+  "phaseOrder": 10,
+  "topic": "Save Systems & Serialization",
+  "sourceSlug": "unity-json-serialization",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الحفظ بيبدأ من class",
+    "body": "لما تحفظ حالة اللعبة، انت بتحول بيانات كائنات لصيغة تقدر تكتبها في ملف و ترجعها بعدين. Unity بتعمل ده بـ JsonUtility، و الطريقة إنك تعرّف class أو struct بيوصف المتغيرات اللي عايز تخزنها.",
+    "quotes": [
+     "Use the JsonUtility class to convert Unity objects to and from the JSON format.",
+     "JSON Serialization uses a notion of \"structured\" JSON: you create a class or structure to describe what variables you want to store in your JSON data."
+    ]
+   },
+   {
+    "heading": "ليه JSON بالذات",
+    "body": "لأنه نص، تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+    "quotes": [
+     "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة JSON serialization و اكتب class فيها تلات حقول لحفظ حالة لاعب (المستوى، الوقت، الاسم)، و بعدين اكتب إيه اللي بيحصل لو الحقل مش متعَلّم بالـ Serializable.",
+  "passCheck": [
+   "الـ class فيه التلات حقول بعلامة Serializable",
+   "مكتوب إن الحقل غير المتعلّم مش بيتحفظ"
+  ]
+ },
+ {
+  "key": "game-dev/10/0/11",
+  "trackSlug": "game-dev",
+  "phaseOrder": 10,
+  "topic": "Config-Driven Content",
+  "sourceSlug": "unity-text-assets",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الملف النصي بيتحول asset",
+    "body": "لما تحط ملف نصي في مجلد المشروع، Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+    "quotes": [
+     "Text assets are a format for imported text files.",
+     "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
+     "The supported text formats are: .bytes .csv .fnt .htm .html .json .md .txt .xml .yaml"
+    ]
+   },
+   {
+    "heading": "المحتوى بيبقى بيانات مش كود",
+    "body": "الفايدة إنك تجيب نص من ملفات مختلفة للتطبيق و انت بتبنيه، فتقدر تغيّر المحتوى أو الإعدادات من غير ما تعيد كتابة السكربت.",
+    "quotes": [
+     "Text assets are useful for getting text from different text files into your application while you"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Text assets، و بعدين اعمل ملف JSON فيه إعدادات مستوى (سرعة العدو، عدد الأعداء) و حمّله كـ Text Asset و اكتب فين هتقراه في الكود.",
+  "passCheck": [
+   "الملف بصيغة من الصيغ المدعومة",
+   "مكان القراءة في الكود مكتوب باسم السكربت"
+  ]
+ },
+ {
   "lang": "csharp",
   "sourceSlug": "cs-oop",
   "explanation": "الوصول لعنصر في قائمة من struct بيرجع نسخة، فتعديل النسخة مش بيوصل للقائمة. لازم تكتب النسخة المعدلة مكان العنصر عشان التغيير يثبت.",
@@ -17321,6 +17440,39 @@
   "status": "draft"
  },
  {
+  "key": "game-dev/10/0/2",
+  "trackSlug": "game-dev",
+  "phaseOrder": 10,
+  "topic": "ScriptableObjects for Data",
+  "sourceSlug": "unity-scriptableobject",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "كائن مش مربوط بـ GameObject",
+    "body": "الـ ScriptableObject class بتورّث منها لما تعوز كائن يعيش لوحده، مستقل عن أي GameObject في المشهد، و ده اللي بيخليها مكان طبيعي لبيانات مشتركة.",
+    "quotes": [
+     "A class you can derive from if you want to create objects that live independently of GameObjects.",
+     "Use ScriptableObjects to centralise data in a way that can be conveniently accessed from scenes and assets within a project."
+    ]
+   },
+   {
+    "heading": "بتتحفظ كـ asset",
+    "body": "تقدر تحفظ الـ ScriptableObject كملف asset، فيبقى عندك مصدر بيانات واحد بتقراه المشاهد و المكونات، و تعدله من غير ما تلمس كود.",
+    "quotes": [
+     "You can save ScriptableObjects to asset files"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة ScriptableObject، و بعدين اعمل ScriptableObject فيه بيانات سلاح (الضرر، السرعة، الاسم) و اقراه من مكون على GameObject، و اكتب إيه اللي اتغيّر لما عدلت الـ asset.",
+  "passCheck": [
+   "الـ class بيورّث من ScriptableObject و متحفظ كـ asset",
+   "القراءة من المكون مكتوبة بالسطر"
+  ]
+ },
+ {
   "lang": "csharp",
   "sourceSlug": "cs-oop",
   "explanation": "الـ singleton بيضمن نسخة واحدة بس من الكلاس، و الباقي بيوصلها من نقطة واحدة. الفايدة إن الحالة مشتركة، و التكلفة إن الاعتماد على نسخة عامة بيصعّب الاختبار.",
@@ -17346,6 +17498,39 @@
   "trackSlug": "game-dev",
   "phaseOrder": 10,
   "status": "draft"
+ },
+ {
+  "key": "game-dev/10/0/4",
+  "trackSlug": "game-dev",
+  "phaseOrder": 10,
+  "topic": "Object Pooling Pattern",
+  "sourceSlug": "unity-object-pool",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "البول بيقلل تكلفة الإنشاء",
+    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني، و الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر، و ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
+    "quotes": [
+     "A stack-based pool of object instances of type T, which implements the IObjectPool interface.",
+     "Use this class to create a pool of object instances that can be reused to reduce the overhead of instantiating and destroying objects frequently."
+    ]
+   },
+   {
+    "heading": "الـ Get و الـ Release",
+    "body": "الـ Get بتجيب نسخة من البول، و لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor، و الـ Release بترجع النسخة للبول تاني.",
+    "quotes": [
+     "If the pool is empty then a new instance is created using the method passed as the createFunc parameter to the constructor."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة ObjectPool<T>، و بعدين اعمل بول لـ 10 نسخ من prefab رصاصة، خد واحدة بـ Get و رجّعها بـ Release، و اكتب إيه اللي بيحصل للنسخة لو البول وصل لأقصى حجم.",
+  "passCheck": [
+   "البول متعمل بأقصى حجم محدد",
+   "سلوك النسخة عند أقصى حجم مكتوب من الصفحة"
+  ]
  },
  {
   "lang": "csharp",
@@ -17454,6 +17639,715 @@
   "trackSlug": "game-dev",
   "phaseOrder": 10,
   "status": "draft"
+ },
+ {
+  "key": "game-dev/10/0/9",
+  "trackSlug": "game-dev",
+  "phaseOrder": 10,
+  "topic": "Dependency Direction & Assemblies",
+  "sourceSlug": "unity-assembly-definition-format",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ assembly ملف JSON",
+    "body": "في Unity تقدر تقسّم الكود لـ assemblies، و ملف الـ Assembly Definition نفسه ملف JSON، و فيه الـ references اللي بتحدد مين يشوف مين.",
+    "quotes": [
+     "Assembly Definition and Assembly Definition Reference assets are JSON files."
+    ]
+   },
+   {
+    "heading": "تعدله من بره المحرر",
+    "body": "تقدر تعدل الملف من الـ Inspector، و تقدر كمان تعدل الـ JSON نفسه بأداة خارجية، و ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
+    "quotes": [
+     "You can edit the asset files inside the Unity Editor using the Inspector window, but you can also modify the JSON content directly with an external tool."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Assembly Definition file format، و بعدين افتح ملف asmdef في مشروعك و اكتب كل reference فيه، و حدد أنهي reference ممكن يتشال من غير ما يحصل كسر.",
+  "passCheck": [
+   "كل reference مكتوب باسمه",
+   "كل reference ليه حكم واضح بالشيل أو الإبقاء و السبب"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/0",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Client-Server vs Peer-to-Peer",
+  "sourceSlug": "unity-ngo-client-server",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الطوبولوجي قرار",
+    "body": "الطوبولوجي هو شكل ترتيب الشبكة: مين بيتكلم مع مين، و مين بيملك الحقيقة. في الألعاب ده بيحدد شكل اللعب كله، و كل اختيار ليه تكلفته.",
+    "quotes": [
+     "Client-server is one possible network topology you can use for your multiplayer game.",
+     "A client-server topology consists of two distinct types of game instances: a single server game instance, and one or more client game instances."
+    ]
+   },
+   {
+    "heading": "السيرفر هو صاحب القرار",
+    "body": "في الـ client-server السيرفر هو اللي عنده السلطة: هو اللي بيشغّل المحاكاة، الفيزياء، إنشاء الكائنات، و الموافقة على طلبات العملاء. العميل بيبعت طلبات و بيستقبل حالة.",
+    "quotes": [
+     "The server always has authority and runs the main simulation of the game, including simulating physics, spawning and despawning objects, and authorizing client requests."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Client-server topologies، و بعدين اكتب في جدول: مين بيملك الحالة في client-server، و مين بيملكها لو كل جهاز بيلعب دور السيرفر لنفسه، و أنهي موديل يناسب لعبة 4 لاعبين و ليه.",
+  "passCheck": [
+   "الجدول فيه مين بيملك الحالة في كل موديل",
+   "اختيار الموديل متعلق بعدد اللاعبين و نوع اللعبة"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/1",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Authoritative Server Model",
+  "sourceSlug": "unity-ngo-authority",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "كل كائن ليه سلطة واحدة",
+    "body": "كل instance عندها نسخة من العالم، و عشان التجربة تبقى مشتركة لازم كل كائن شبكي يكون ليه authority واحدة بس، هي اللي بتاخد القرار النهائي فيه.",
+    "quotes": [
+     "each networked object is required to have an authority",
+     "The authority of a networked object has the ultimate power to make definitive decisions about that object.",
+     "Each object must have one and only one authority."
+    ]
+   },
+   {
+    "heading": "السلطة معناها التحكم الكامل",
+    "body": "الـ authority بتمسك كل حالة و سلوك الكائن، و الـ instance اللي عندها السلطة هي المسؤولة عن محاكاة الكائن، فمفيش تعارض بين نسختين.",
+    "quotes": [
+     "The authority has the final control over all state and behavior of that object."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Authority، و بعدين خد كائن شبكي في مشروعك و اكتب مين الـ authority عليه، و إيه القرارات اللي بقت عنده، و إيه اللي العميل بيبعته كطلب مش كحقيقة.",
+  "passCheck": [
+   "الـ authority متحدد لكل كائن",
+   "الفرق بين طلب العميل و قرار السلطة مكتوب"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/11",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Testing Multiplayer Locally",
+  "sourceSlug": "unity-ngo-testing-locally",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "التحدي",
+    "body": "اختبار لعبة multiplayer مختلف: محتاج تشغّل أكتر من نسخة في نفس الوقت، و في نفس الوقت تفضل تعدل في الكود بسرعة و تتأكد إن التعديل شغال في سيناريو شبكة.",
+    "quotes": [
+     "Testing a multiplayer game presents unique challenges: You need to run multiple instances of the game to test multiplayer scenarios.",
+     "You also need to iterate quickly on custom code and asset changes and validate work in a multiplayer scenario."
+    ]
+   },
+   {
+    "heading": "الطرق المتاحة",
+    "body": "الصفحة بتعدد الطرق: player builds على منصة التوزيع، لكنها بطيئة في التطوير المحلي، أو Multiplayer Play Mode اللي بيحاكي أكتر من لاعب في نفس الوقت.",
+    "quotes": [
+     "Using the Multiplayer Play Mode package to simulate up to four players",
+     "Using player builds to validate work on a target distribution platform"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Testing multiplayer games locally، و بعدين اكتب خطة اختبار محلي: كام نسخة، إيه السيناريو اللي بتختبره، و ليه اخترت Multiplayer Play Mode أو player build.",
+  "passCheck": [
+   "عدد النسخ و السيناريو مكتوبين",
+   "اختيار الطريقة ليه سبب من الصفحة"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/2",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Latency, Jitter & Tick Rate",
+  "sourceSlug": "unity-ngo-ticks",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ tick إيه",
+    "body": "الـ tick (أو simulation rate) هو كل قد إيه السيرفر بيحدّث حالة اللعبة: في بداية كل tick بياخد البيانات اللي وصلته من العملاء، يشغّل المحاكاة، و يبعت الحالة الجديدة.",
+    "quotes": [
+     "Tick rate, also known as the simulation rate, is a measure of how frequently the server updates the game state.",
+     "At the beginning of a tick, the server starts to process the data it's received from clients since the last tick and runs the necessary simulations to update the game state."
+    ]
+   },
+   {
+    "heading": "ليه الـ tick المنخفض مشكلة",
+    "body": "كل ما الـ tick و الـ update rate يقلوا، الاستجابة بتقل و الـ latency المحسوس بيزيد، حتى لو الشبكة نفسها سريعة.",
+    "quotes": [
+     "Low tick and update rates reduce game responsiveness and add to perceived latency for users."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Tick and update rates، و بعدين احسب: لو السيرفر بيعمل tick كل 50ms، كام tick في الثانية؟ و لو خليتها 100ms، إيه اللي بيحصل للإحساس بالاستجابة؟",
+  "passCheck": [
+   "الحساب مكتوب بالأرقام (20 و 10)",
+   "الأثر على الاستجابة مكتوب من نص الصفحة"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/3",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Netcode for GameObjects Overview",
+  "sourceSlug": "unity-ngo-overview",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "المكتبة بتعمل إيه",
+    "body": "Netcode for GameObjects مكتبة شبكات عالية المستوى لـ Unity، هدفها إنها تخبي تعقيد منطق الشبكة عنك، فتبعت كائنات و بيانات عالم لعدد لاعبين في نفس الوقت.",
+    "quotes": [
+     "Netcode for GameObjects is a high-level networking library built for Unity for you to abstract networking logic.",
+     "You can send GameObjects and world data across a networking session to many players at once."
+    ]
+   },
+   {
+    "heading": "بتوفر عليك إيه",
+    "body": "بدل ما تتعامل مع بروتوكولات و أطر شبكات منخفضة المستوى، بتركز على اللعبة نفسها، و المكتبة بتتكفل بالطبقة اللي تحتها.",
+    "quotes": [
+     "With Netcode for GameObjects, you can focus on building your game instead of low-level protocols and networking frameworks."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة نظرة عامة على Netcode for GameObjects، و بعدين اكتب تلات حاجات المكتبة بتوفرها لك، و حاجة واحدة لسه لازم تكتبها بنفسك في اللعبة.",
+  "passCheck": [
+   "التلاتة مكتوبين من نص الصفحة",
+   "الحاجة اللي بتتكتب بنفسك مبررة"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/4",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "NetworkObject & Spawning",
+  "sourceSlug": "unity-ngo-networkobject",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ NetworkObject إيه",
+    "body": "الـ NetworkObject هو GameObject عليه NetworkObject component و على الأقل NetworkBehaviour واحد، و ده اللي بيخليه يتفاعل مع الـ netcode أصلاً.",
+    "quotes": [
+     "A NetworkObject is a GameObject with a NetworkObject component and at least one NetworkBehaviour component, which enables the GameObject to respond to and interact with netcode."
+    ]
+   },
+   {
+    "heading": "أساس لكل حاجة",
+    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي، و الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
+    "quotes": [
+     "NetworkObjects are session-mode agnostic and used in both client-server and distributed authority contexts."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة NetworkObject، و بعدين خد prefab في مشروعك و اكتب المكونات اللي لازم تتضاف عليه عشان يبقى network object، و أنهي مكون بيمسك الحالة المتزامنة.",
+  "passCheck": [
+   "المكونين المطلوبين مكتوبين بالاسم",
+   "مكون الحالة المتزامنة متحدد"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/5",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "NetworkVariables & Sync",
+  "sourceSlug": "unity-ngo-networkvariable",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "تزامن مستمر مش رسالة",
+    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر، و ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
+    "quotes": [
+     "are a way of synchronizing properties between servers and clients in a persistent manner",
+     "New clients joining the game (also referred to as late-joining clients)"
+    ]
+   },
+   {
+    "heading": "القيمة جوه wrapper",
+    "body": "الـ NetworkVariable بتلف القيمة، فمش بتقراها مباشرة، بتقرا الـ Value بتاعها، و هي اللي بتتزامن.",
+    "quotes": [
+     "you need to use the NetworkVariable.Value property to access the actual value being synchronized"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة NetworkVariables، و بعدين حوّل متغير صحة اللاعب لـ NetworkVariable و اكتب فين هتقرا الـ Value، و إيه اللي بيحصل للاعب داخل بعد ما اللعبة بدأت.",
+  "passCheck": [
+   "المتغير متحوّل لـ NetworkVariable",
+   "حالة اللاعب المتأخر مكتوبة من نص الصفحة"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/6",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "RPCs & Server RPCs",
+  "sourceSlug": "unity-ngo-rpc",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ RPC إيه",
+    "body": "الـ RPC وسيلة إن أي process يتكلم مع أي process تاني عن طريق استدعاء إجراء بعيد، فبيبقى عندك دالة بتتنفذ على جهاز تاني كأنها استدعاء عادي.",
+    "quotes": [
+     "Any process can communicate with any other process by sending a remote procedure call (RPC)."
+    ]
+   },
+   {
+    "heading": "الـ attribute بيحدد مين ينفذ",
+    "body": "في Netcode بتستخدم الـ Rpc attribute، و بارامتراته بتحدد المستقبلين و حقوق التنفيذ، زي إن الدالة تتنفذ على السيرفر بس.",
+    "quotes": [
+     "The Rpc attribute's parameters define the receivers and execution rights for the RPC method.",
+     "The Rpc attribute is the recommended attribute to use when declaring RPC methods."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة RPC، و بعدين اكتب دالة RPC واحدة في مشروعك بتتنفذ على السيرفر بس، و اكتب إيه اللي هيحصل لو عميل حاول ينفذها محليًا.",
+  "passCheck": [
+   "الدالة معلّمة بالـ Rpc و مستقبلها السيرفر",
+   "سلوك العميل المحلي مكتوب"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/7",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Client Prediction & Reconciliation",
+  "sourceSlug": "unity-ngo-client-anticipation",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "النيتكود مبيعملش prediction كامل",
+    "body": "الصفحة واضحة: Netcode for GameObjects مبيقدمش client-side prediction و reconciliation كاملين، اللي بيقدمه client anticipation: موديل أبسط من غير rollback-and-replay.",
+    "quotes": [
+     "Netcode for GameObjects doesn't support full client-side prediction and reconciliation, but it does support client anticipation"
+    ]
+   },
+   {
+    "heading": "الـ anticipation بيعمل إيه",
+    "body": "بتحط قيمة بصرية مختلفة عن قيمة السيرفر، و بعدين تتعامل مع تحديث السيرفر حسب إعداد StaleDataHandling، و لو توقعت غلط بتصحح.",
+    "quotes": [
+     "a simplified model that lacks the full rollback-and-replay prediction loop, but still provides a mechanism for anticipating the server result of an action and then correcting if you anticipated incorrectly"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Client anticipation، و بعدين اكتب إجراء في لعبتك بيحصل على العميل فورًا و بيتأكد من السيرفر بعدين، و قول إيه اللي هيحصل لو السيرفر رفضه.",
+  "passCheck": [
+   "الإجراء مكتوب بخطوتين: توقع ثم تأكيد",
+   "حالة الرفض ليها سلوك تصحيح مكتوب"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/8",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Interpolation & Snapshot Smoothing",
+  "sourceSlug": "unity-ngo-interpolation",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "المشكلة",
+    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب، و من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال، و يستقبل الحالة و يرسمها.",
+    "quotes": [
+     "latency and jitter can negatively affect gameplay experience for users",
+     "Without any kind of compensation for latency, the client performs two simple operations: Sends inputs from the client to the server Receives states from the server and renders them"
+    ]
+   },
+   {
+    "heading": "الحل: interpolation",
+    "body": "الـ client-side interpolation بتحسن الـ latency المحسوس، و الطريقة المباشرة دي بتبقى آمنة إنها مش بتعرض حالة غلط، بس بتعرّض المستخدم لتأثير الـ latency كله.",
+    "quotes": [
+     "you can also use client-side interpolation to improve perceived latency for users",
+     "This is a conservative approach that never shows an incorrect user state, but exposes users directly to the effects of latency."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة client-side interpolation، و بعدين اكتب إزاي حركة لاعب في لعبتك هتترسم بين حالتين وصلتين من السيرفر، و ليه التأخير البسيط في العرض أفضل من القفز.",
+  "passCheck": [
+   "طريقة الرسم بين حالتين مكتوبة",
+   "المقارنة بين السلاسة و القفز مبررة"
+  ]
+ },
+ {
+  "key": "game-dev/11/0/9",
+  "trackSlug": "game-dev",
+  "phaseOrder": 11,
+  "topic": "Lobbies & Matchmaking",
+  "sourceSlug": "unity-multiplayer-services",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "تلات خدمات تحت API واحد",
+    "body": "الـ Multiplayer Services SDK بيجمع Lobby و Matchmaker و Relay تحت API واحد بدل تلات SDKs منفصلين، و ده بيقلل التعقيد مع الاحتفاظ بقدرات البنية التحتية.",
+    "quotes": [
+     "The Multiplayer Services (MPS) SDK unifies Lobby, Matchmaker, and Relay under a single, cohesive API, replacing their individual SDKs."
+    ]
+   },
+   {
+    "heading": "الـ sessions هي الطبقة اللي بتدير",
+    "body": "الـ SDK بيقدم الـ sessions كطبقة تجريد بتدير إزاي اللاعبين يتوصلوا و يتفاعلوا: تجميع اللاعبين، إدارة الاتصال، و تنسيق حالة اللعبة.",
+    "quotes": [
+     "an abstraction layer that manages how players connect and interact in multiplayer games",
+     "Sessions handle the complexities of player grouping, connection management, and game state coordination"
+    ]
+   },
+   {
+    "heading": "الماتشميكر بيوصل مين مع مين",
+    "body": "Matchmaker هو اللي بيوصل اللاعبين ببعض، بيعمل الماتشات، و بيدير مسار الماتشنج في اللعبة.",
+    "quotes": [
+     "Use Matchmaker to connect players, create matches, and manage matchmaking workflows for multiplayer games."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Multiplayer Services SDK، و بعدين اكتب مسار لاعب في لعبتك من لحظة ما يفتح اللعبة لحد ما يبدأ ماتش: فين الـ lobby، فين الـ matchmaking، و إيه اللي بيتعمل لما الماتش يخلص.",
+  "passCheck": [
+   "المسار مكتوب بخطوات بالترتيب",
+   "كل خدمة (Lobby و Matchmaker) ليها دور واضح في المسار"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/0",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Profiling: CPU & GPU",
+  "sourceSlug": "unity-profiler",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "البروفايلر بيقيس إيه",
+    "body": "الـ Unity Profiler أداة بتديك معلومات أداء عن التطبيق: بتعرف منها فين الوقت رايح و الموارد بتتوزع إزاي، بدل ما تخمّن.",
+    "quotes": [
+     "The Unity Profiler is a tool you can use to get performance information about your application."
+    ]
+   },
+   {
+    "heading": "تقيس على الجهاز الحقيقي",
+    "body": "تقدر توصّله بجهاز على الشبكة أو جهاز موصول بالكمبيوتر، عشان تشوف اللعبة بتشتغل إزاي على منصة الإصدار الحقيقية، مش على المحرر بس.",
+    "quotes": [
+     "You can connect it to devices on your network or devices connected to your computer to test how your application runs on your intended release platform."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Unity Profiler، و بعدين شغّل البروفايلر على مشهد في لعبتك، و اكتب أعلى حاجتين واخدين وقت، و هل المشكلة في الـ CPU و لا الـ GPU.",
+  "passCheck": [
+   "أعلى حاجتين مكتوبين بالاسم من البروفايلر",
+   "تحديد CPU أو GPU مبني على قراءة من البروفايلر مش تخمين"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/1",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Draw Calls & Batching",
+  "sourceSlug": "unity-optimizing-draw-calls",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ draw call إيه",
+    "body": "الـ draw call هو العملية اللي الـ CPU بيجهز فيها البيانات و يقول للـ GPU يرسم mesh. افتراضيًا كل mesh محتاج draw call لوحده.",
+    "quotes": [
+     "By default, each mesh needs its own draw call.",
+     "Optimizing draw calls speeds up rendering, by reducing how often the CPU sends information to the GPU."
+    ]
+   },
+   {
+    "heading": "التجميع بيقلل العدد",
+    "body": "لما تحسّن الـ draw calls، Unity بتجمع البيانات و الـ meshes اللي بتستخدم نفس render state، فالعدد بيقل و الوقت بيروح في مكانه.",
+    "quotes": [
+     "If you optimize draw calls, Unity groups data and meshes that use the same render state."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة optimizing draw calls، و بعدين افتح الـ Frame Debugger على مشهد فيه عناصر متكررة، و اكتب عدد الـ draw calls قبل و بعد ما تجمع المواد في مادة واحدة.",
+  "passCheck": [
+   "العدد قبل و بعد مكتوب",
+   "السبب في الفرق مكتوب من الصفحة"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/10",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Store Submission Checklist",
+  "sourceSlug": "gplay-app-content",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "قبل النشر فيه تصريحات إجبارية",
+    "body": "صفحة App content في Play Console هي المكان اللي بتقدّم فيه التصريحات الأمنية و السياسية و القانونية الإجبارية قبل النشر، و هي اللي بتعرف جوجل محتوى تطبيقك.",
+    "quotes": [
+     "to submit mandatory safety, policy, and legal declarations before publishing",
+     "The App content page lets us know about the content of your app."
+    ]
+   },
+   {
+    "heading": "إيه اللي بتصرّح بيه",
+    "body": "من التصريحات: سياسة الخصوصية، هل التطبيق فيه إعلانات، تعليمات الوصول للأجزاء المحدودة للمراجعين، الجمهور المستهدف، و تقييم المحتوى من جهات التقييم الرسمية.",
+    "quotes": [
+     "Add your privacy policy to share how you treat sensitive user and device data.",
+     "Declare whether your app contains ads.",
+     "Receive content ratings from official rating authorities."
+    ]
+   },
+   {
+    "heading": "ليه ده جزء من الشيك ليست",
+    "body": "الهدف المعلن إن التطبيق يبقى آمن لمستخدميه و متوافق مع سياسات Google Play و مستوفي المتطلبات القانونية، و ده شرط قبل المراجعة مش بعدها.",
+    "quotes": [
+     "you provide and manage the information we need to ensure that your app is safe for its intended users"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Prepare your app for review، و بعدين اعمل شيك ليست نشر للعبة بتاعتك فيها كل تصريح مطلوب في صفحة App content، و علّم على اللي جاهز و اللي ناقص.",
+  "passCheck": [
+   "كل تصريح مطلوب مكتوب في الشيك ليست",
+   "الجاهز و الناقص معلّم عليهم"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/2",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Memory & Garbage Collection",
+  "sourceSlug": "unity-managed-memory",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الذاكرة المُدارة إيه",
+    "body": "نظام الذاكرة المُدارة في Unity بيئة C# على Mono أو IL2CPP، فايدته إنه بيدير تحرير الذاكرة بدالك، فمش محتاج تطلب التحرير بنفسك في الكود.",
+    "quotes": [
+     "Unity’s managed memory system is a C# scripting environment based on the Mono or IL2CPP Virtual Machines (VMs).",
+     "Automatically manage the release and allocation of memory in your application."
+    ]
+   },
+   {
+    "heading": "الـ garbage collector",
+    "body": "التحرير بيحصل بالـ garbage collector اللي بيحرر التخصيصات اللي مبقاش ليها مرجع، و ده اللي بيخلي توقف اللعبة لحظات لو التخصيصات كتير.",
+    "quotes": [
+     "It makes use of a garbage collector to automatically free memory allocations."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Managed memory، و بعدين اكتب في مشروعك تلات أماكن بتخصّص ذاكرة كل فريم (زي new string أو new List)، و اكتب بديل لكل واحد يقلل التخصيص.",
+  "passCheck": [
+   "التلات أماكن مكتوبين بالسطر",
+   "لكل واحد بديل يقلل التخصيص"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/3",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Asset Import & Texture Compression",
+  "sourceSlug": "unity-texture-compression-formats",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الصيغة بتفرق في الذاكرة",
+    "body": "الصفحة مرجع لاختيار صيغ ضغط الـ texture على الـ GPU، لأن الصيغة بتحدد الذاكرة اللي بتتحجز على الجهاز مش بس حجم الملف.",
+    "quotes": [
+     "Resources for choosing and using texture compression formats on the GPU.",
+     "Learn about the optimized texture formats that GPUs use at runtime."
+    ]
+   },
+   {
+    "heading": "الاختيار حسب المنصة",
+    "body": "الاختيار مش واحد لكل المنصات: في صيغ مناسبة لديسكتوب، و غيرها لـ iOS و Android، و لازم تختار على أساس المنصة اللي بتنشر عليها.",
+    "quotes": [
+     "Choose suitable GPU texture formats for desktop, iOS and Android platforms."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Texture formats in memory، و بعدين خد تلات textures في مشروعك و اكتب الصيغة الحالية لكل واحد و الصيغة المناسبة لمنصتك و السبب.",
+  "passCheck": [
+   "الصيغة الحالية و المقترحة مكتوبين لكل texture",
+   "السبب مبني على المنصة المستهدفة"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/4",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Build Targets & Player Settings",
+  "sourceSlug": "unity-build-profiles",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ build profile إيه",
+    "body": "الـ build profile مجموعة إعدادات بتبني بيها التطبيق لمنصة معينة، و بتستخدم نافذة Build Profiles عشان تعمل أكتر من profile لكل منصة.",
+    "quotes": [
+     "A build profile is a set of configuration settings you can use to build your application on a particular platform.",
+     "Use the Build Profiles window to create multiple build profiles for each platform you work on, saving different configurations for release and development builds."
+    ]
+   },
+   {
+    "heading": "إصدار و تطوير",
+    "body": "الفصل بين إعدادات الإصدار و إعدادات التطوير بيخليك تبني نسخة تجريبية بأدوات التشخيص، و نسخة إصدار من غيرها، من نفس المشروع.",
+    "quotes": [
+     "saving different configurations for release and development builds"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Introduction to build profiles، و بعدين اكتب في مشروعك profile للتطوير و profile للإصدار، و حدد الفرق بينهم في الإعدادات.",
+  "passCheck": [
+   "البروفايلين متعرّفين",
+   "الفرق في الإعدادات مكتوب بند بند"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/7",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "In-App Purchases Setup",
+  "sourceSlug": "unity-iap",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "نظام شراء واحد لكل المتاجر",
+    "body": "Unity IAP بيديك نظام موحّد لتنفيذ و إدارة المشتريات داخل التطبيق على أكتر من متجر، و API واحد بيتعامل مع المعاملات على منصات توزيع مختلفة.",
+    "quotes": [
+     "Unity In-App Purchasing (IAP) provides a unified system for you to implement and manage in-app purchases across multiple stores.",
+     "Unity IAP provides a unified API to manage transactions across multiple digital distribution platforms, simplifying purchase implementation and management across different stores."
+    ]
+   },
+   {
+    "heading": "تلات أنواع منتجات",
+    "body": "قبل ما تعمل إعداد، لازم تحدد نوع المنتج: consumable بيتشترى أكتر من مرة، non-consumable بيتشترى مرة واحدة، و subscription متجدد. النوع هو اللي بيحدد منطق التسليم و الاسترجاع.",
+    "quotes": [
+     "Unity IAP supports three product types: consumables (purchased multiple times), non-consumables (purchased once), and recurring subscriptions."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة In-App Purchasing، و بعدين اكتب في مشروعك منتج واحد من كل نوع (consumable و non-consumable و subscription) و إيه اللي بيحصل للاعب بعد الشراء في كل واحد.",
+  "passCheck": [
+   "التلات أنواع مكتوبين بمنتج حقيقي لكل واحد",
+   "منطق التسليم بعد الشراء مكتوب لكل نوع"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/8",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Ads Integration Considerations",
+  "sourceSlug": "unity-ads-sdk",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الإعلانات جزء من نموذج العمل",
+    "body": "Unity بتقدّم نفسها كمنصة لتشغيل اللعبة و تحقيق دخل منها، مش بس أداة إنشاء، و الـ Ads SDK جزء من الصورة دي.",
+    "quotes": [
+     "Unity is not just a place for creating games.",
+     "the Unity Ads SDK provides a comprehensive monetization framework for your game, whether you develop in Unity, xCode, or Android Studio."
+    ]
+   },
+   {
+    "heading": "قبل ما تضيف إعلان",
+    "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة، فالاعتبار مش الدخل لوحده.",
+    "quotes": [
+     "It streamlines ads, in-app purchasing, and analytics, using cutting-edge machine learning to maximize your revenue while maintaining a great player experience."
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Advertisement Legacy، و بعدين اكتب في مشروعك مكانين ممكن يظهر فيهم إعلان، و لكل مكان: إيه اللي اللاعب حاسه، و هل الإعلان بيقطع اللعب و لا بينتظر نهايته.",
+  "passCheck": [
+   "المكانين محددين في اللعبة",
+   "تقييم الأثر على اللاعب مكتوب لكل مكان"
+  ]
+ },
+ {
+  "key": "game-dev/12/0/9",
+  "trackSlug": "game-dev",
+  "phaseOrder": 12,
+  "topic": "Analytics & Telemetry",
+  "sourceSlug": "unity-analytics",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "قرارات مبنية على بيانات",
+    "body": "Unity Analytics حل بيانات و تحليل من الأول للآخر، معمول عشان يخدم الاستوديو كله، و بيوصلك بسلوك اللاعبين و أداء اللعبة بدل الإحساس.",
+    "quotes": [
+     "Unity Analytics provides an end-to-end data and analysis solution designed to support your entire studio.",
+     "Analytics lets you easily understand game performance and player behaviors, providing valuable insights to help optimize overall gameplay."
+    ]
+   },
+   {
+    "heading": "إيه اللي بتقدر تعمله",
+    "body": "بتستخدم التحليلات عشان تاخد قرارات مبنية على معلومات، و فيه ميزات تفاعل و تجميع لبيانات السلوك على الميزات التجريبية زي تحليل المؤشرات الأساسية و الـ A/B testing.",
+    "quotes": [
+     "Use Analytics to make informed decisions",
+     "gather user behavior data on your experimental features, including core metrics analysis, A/B testing"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Analytics Overview، و بعدين اكتب تلات أحداث (events) عايز تقيسها في لعبتك، و لكل واحد: إيه القرار اللي هتاخده لو الرقم طلع أقل من المتوقع.",
+  "passCheck": [
+   "التلات أحداث محددة و ليها معنى",
+   "كل حدث مرتبط بقرار مكتوب"
+  ]
  },
  {
   "key": "game-dev/2/0/0",
@@ -25247,6 +26141,46 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "true\nfalse\n"
+ },
+ {
+  "key": "mobile/8/0/6",
+  "trackSlug": "mobile",
+  "phaseOrder": 8,
+  "topic": "Repository Pattern for Data Access",
+  "sourceSlug": "android-data-layer",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ Repository هو باب البيانات الوحيد",
+    "body": "الصفحة الرسمية بتقول إن الطبقات التانية ما توصلش لمصدر البيانات مباشرة: نقطة الدخول لطبقة البيانات هي الـ repository دايمًا. يعني الـ UI أو الـ use case بيتكلم مع الـ repository، و هو اللي بيتصرف في مصادره.",
+    "quotes": [
+     "Other layers in the hierarchy should never access data sources directly; the entry points to the data layer are always the repository classes."
+    ]
+   },
+   {
+    "heading": "repository لكل نوع بيانات",
+    "body": "مش repository واحد لكل حاجة: الصفحة بتنصح بعمل class لكل نوع بيانات في التطبيق، و بتضرب مثال MoviesRepository للأفلام و PaymentsRepository للمدفوعات. التقسيم ده بيخلي التغيير في نوع واحد ما يلمسش الباقي.",
+    "quotes": [
+     "You should create a repository class for each different type of data you handle in your app."
+    ]
+   },
+   {
+    "heading": "المصادر بتتحقن، و اللي بيتعرض ثابت",
+    "body": "الـ repository بياخد مصادر البيانات كـ dependencies في الكونستراكتور، فتقدر تبدّل مصدر الشبكة أو قاعدة البيانات من غير ما تغيّر اللي بيستخدمه. و الصفحة بتنبه إن البيانات اللي بتتعرّض لازم تكون immutable عشان محدش يعدّلها من بره.",
+    "quotes": [
+     "the repository takes data sources as dependencies in its constructor",
+     "The data exposed by this layer should be immutable so that it cannot be tampered with by other classes"
+    ]
+   }
+  ],
+  "exercise": "افتح صفحة Data layer و اكتب تلات مهام من اللي الصفحة بتقول إن الـ repository مسؤول عنها، و بعدين حدد لمشروعك انت: إيه الـ repositories اللي محتاجها و إيه مصادر البيانات تحت كل واحد.",
+  "passCheck": [
+   "تلات مهام مكتوبة من الصفحة نفسها",
+   "قائمة repositories لمشروعك و المصادر تحت كل واحد"
+  ]
  },
  {
   "key": "mobile/8/0/7",
