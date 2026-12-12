@@ -2434,16 +2434,8 @@
        "source": "de-pg-select"
       },
       {
-       "name": "B-Tree Indexes & Lookup Cost",
-       "source": "de-pg-indexes"
-      },
-      {
        "name": "Columnar vs Row Storage",
        "source": "de-redshift"
-      },
-      {
-       "name": "Python Collections for Data",
-       "source": "py-tutorial"
       }
      ]
     }
@@ -2466,6 +2458,10 @@
       },
       {
        "name": "Dictionaries & Sets",
+       "source": "py-tutorial"
+      },
+      {
+       "name": "Python Collections for Data",
        "source": "py-tutorial"
       },
       {
@@ -2532,6 +2528,14 @@
        "source": "de-pg-tableexpr"
       },
       {
+       "name": "Aggregates & GROUP BY",
+       "source": "de-pg-aggregate"
+      },
+      {
+       "name": "HAVING vs WHERE",
+       "source": "de-pg-aggregate"
+      },
+      {
        "name": "Subqueries & EXISTS",
        "source": "de-pg-tableexpr"
       },
@@ -2542,14 +2546,6 @@
       {
        "name": "Recursive CTEs",
        "source": "de-pg-cte"
-      },
-      {
-       "name": "Aggregates & GROUP BY",
-       "source": "de-pg-aggregate"
-      },
-      {
-       "name": "HAVING vs WHERE",
-       "source": "de-pg-aggregate"
       },
       {
        "name": "Window Functions",
@@ -2582,6 +2578,10 @@
       {
        "name": "EXPLAIN & Query Plans",
        "source": "de-pg-explain"
+      },
+      {
+       "name": "B-Tree Indexes & Lookup Cost",
+       "source": "de-pg-indexes"
       },
       {
        "name": "Index-Only Scans",
@@ -4910,7 +4910,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/1/0/10",
+   "key": "data-engineering/1/0/9",
    "trackSlug": "data-engineering",
    "phaseOrder": 1,
    "topic": "Columnar vs Row Storage",
@@ -4929,7 +4929,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/1/0/11",
+   "key": "data-engineering/2/0/3",
    "trackSlug": "data-engineering",
    "phaseOrder": 1,
    "topic": "Python Collections for Data",
@@ -5081,7 +5081,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/1/0/9",
+   "key": "data-engineering/3/0/15",
    "trackSlug": "data-engineering",
    "phaseOrder": 1,
    "topic": "B-Tree Indexes & Lookup Cost",
@@ -5824,7 +5824,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/2/0/10",
+   "key": "data-engineering/2/0/11",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Standard Library: datetime",
@@ -5843,7 +5843,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/2/0/11",
+   "key": "data-engineering/2/0/12",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Standard Library: csv & json",
@@ -5864,7 +5864,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/2/0/12",
+   "key": "data-engineering/2/0/13",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Type Hints",
@@ -5883,7 +5883,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/2/0/13",
+   "key": "data-engineering/2/0/14",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Virtual Environments & pip",
@@ -5923,7 +5923,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/2/0/3",
+   "key": "data-engineering/2/0/4",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Control Flow & Loops",
@@ -5942,7 +5942,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/2/0/4",
+   "key": "data-engineering/2/0/5",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Functions & Arguments",
@@ -5961,7 +5961,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/2/0/5",
+   "key": "data-engineering/2/0/6",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "List & Dict Comprehensions",
@@ -5982,7 +5982,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/2/0/6",
+   "key": "data-engineering/2/0/7",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Files & Context Managers",
@@ -6003,7 +6003,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/2/0/7",
+   "key": "data-engineering/2/0/8",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Exceptions & Error Handling",
@@ -6024,7 +6024,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/2/0/8",
+   "key": "data-engineering/2/0/9",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Modules & Packages",
@@ -6043,7 +6043,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/2/0/9",
+   "key": "data-engineering/2/0/10",
    "trackSlug": "data-engineering",
    "phaseOrder": 2,
    "topic": "Standard Library: pathlib & os",
@@ -6195,7 +6195,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/3/0/15",
+   "key": "data-engineering/3/0/16",
    "trackSlug": "data-engineering",
    "phaseOrder": 3,
    "topic": "Index-Only Scans",
@@ -6214,7 +6214,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "data-engineering/3/0/2",
+   "key": "data-engineering/3/0/4",
    "trackSlug": "data-engineering",
    "phaseOrder": 3,
    "topic": "Subqueries & EXISTS",
@@ -6233,7 +6233,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/3/0/3",
+   "key": "data-engineering/3/0/5",
    "trackSlug": "data-engineering",
    "phaseOrder": 3,
    "topic": "Common Table Expressions",
@@ -6252,7 +6252,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/3/0/4",
+   "key": "data-engineering/3/0/6",
    "trackSlug": "data-engineering",
    "phaseOrder": 3,
    "topic": "Recursive CTEs",
@@ -6271,7 +6271,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/3/0/5",
+   "key": "data-engineering/3/0/2",
    "trackSlug": "data-engineering",
    "phaseOrder": 3,
    "topic": "Aggregates & GROUP BY",
@@ -6290,7 +6290,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "data-engineering/3/0/6",
+   "key": "data-engineering/3/0/3",
    "trackSlug": "data-engineering",
    "phaseOrder": 3,
    "topic": "HAVING vs WHERE",
@@ -6354,8 +6354,8 @@
    "sourceSlug": "de-pg-string",
    "lang": "sql",
    "explanation": "دوال النصوص بتعدّل القيم قبل المقارنة أو العرض، زي trim و upper و split_part.\nده بيحل مشاكل المسافات الزيادة و اختلاف حالة الحروف في بيانات حقيقية.",
-   "code": "create table customers (id int, full_name text);\ninsert into customers values (1,'  ali hassan '),(2,'Mona Said');\nselect id, upper(trim(full_name)) as name,\n  split_part(trim(full_name), ' ', 1) as first_name\nfrom customers order by id;",
-   "expected": "id | name       | first_name\n---+------------+-----------\n1  | ALI HASSAN | ali\n2  | MONA SAID  | Mona",
+   "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD') as plus_week\nfrom events order by id;",
+   "expected": "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
    "exercise": "ضيف length(trim(full_name)) as chars و شغّل، و شوف طول الاسم بعد التنضيف.",
    "passCheck": [
     "الاسم ظاهر بحروف كبيرة",
@@ -16473,8 +16473,8 @@
    "why": "ده الـ output الحقيقي من التشغيل."
   },
   {
-   "id": "data-engineering/3/0/2#q1",
-   "lessonKey": "data-engineering/3/0/2",
+   "id": "data-engineering/3/0/4#q1",
+   "lessonKey": "data-engineering/3/0/4",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه اللي بيرجعه EXISTS؟",
@@ -16488,8 +16488,8 @@
    "why": "EXISTS بيتوقف عند أول صف مطابق و بيرجع boolean، مش بيانات."
   },
   {
-   "id": "data-engineering/3/0/2#q2",
-   "lessonKey": "data-engineering/3/0/2",
+   "id": "data-engineering/3/0/4#q2",
+   "lessonKey": "data-engineering/3/0/4",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "ليه NOT IN بتختلف عن NOT EXISTS مع NULL؟",
@@ -16503,8 +16503,8 @@
    "why": "مقارنة NULL بـ NOT IN بترجع unknown فالصف بيتشال، و ده بيخلي النتيجة فاضية."
   },
   {
-   "id": "data-engineering/3/0/2#q3",
-   "lessonKey": "data-engineering/3/0/2",
+   "id": "data-engineering/3/0/4#q3",
+   "lessonKey": "data-engineering/3/0/4",
    "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -16518,8 +16518,8 @@
    "why": "النتيجة الحقيقية من التشغيل."
   },
   {
-   "id": "data-engineering/3/0/3#q1",
-   "lessonKey": "data-engineering/3/0/3",
+   "id": "data-engineering/3/0/5#q1",
+   "lessonKey": "data-engineering/3/0/5",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "الـ CTE بتختلف عن الـ subquery إزاي؟",
@@ -16533,8 +16533,8 @@
    "why": "CTE اسم مؤقت للنتيجة، فالكود بيبقى مقسّم لخطوات مقروءة."
   },
   {
-   "id": "data-engineering/3/0/3#q2",
-   "lessonKey": "data-engineering/3/0/3",
+   "id": "data-engineering/3/0/5#q2",
+   "lessonKey": "data-engineering/3/0/5",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه اسم الكلمة اللي بتبدأ بيها الـ CTE؟",
@@ -16548,8 +16548,8 @@
    "why": "الصيغة هي WITH name AS ( ... ) SELECT ..."
   },
   {
-   "id": "data-engineering/3/0/3#q3",
-   "lessonKey": "data-engineering/3/0/3",
+   "id": "data-engineering/3/0/5#q3",
+   "lessonKey": "data-engineering/3/0/5",
    "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -16563,8 +16563,8 @@
    "why": "ده الناتج الحقيقي من التشغيل."
   },
   {
-   "id": "data-engineering/3/0/4#q1",
-   "lessonKey": "data-engineering/3/0/4",
+   "id": "data-engineering/3/0/6#q1",
+   "lessonKey": "data-engineering/3/0/6",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه اللي بيوقف الـ recursive CTE؟",
@@ -16578,8 +16578,8 @@
    "why": "لما شرط التكرار ميبقاش true، مفيش صفوف جديدة و التكرار بيقف."
   },
   {
-   "id": "data-engineering/3/0/4#q2",
-   "lessonKey": "data-engineering/3/0/4",
+   "id": "data-engineering/3/0/6#q2",
+   "lessonKey": "data-engineering/3/0/6",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه لازمة UNION ALL في الـ recursive CTE؟",
@@ -16593,8 +16593,8 @@
    "why": "UNION ALL هي اللي بتضيف صفوف الدورة الجديدة على النتيجة المتراكمة."
   },
   {
-   "id": "data-engineering/3/0/4#q3",
-   "lessonKey": "data-engineering/3/0/4",
+   "id": "data-engineering/3/0/6#q3",
+   "lessonKey": "data-engineering/3/0/6",
    "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -16608,8 +16608,8 @@
    "why": "الناتج الحقيقي من التشغيل."
   },
   {
-   "id": "data-engineering/3/0/5#q1",
-   "lessonKey": "data-engineering/3/0/5",
+   "id": "data-engineering/3/0/2#q1",
+   "lessonKey": "data-engineering/3/0/2",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "لو حطيت عمود مش في GROUP BY مع aggregate، إيه اللي بيحصل؟",
@@ -16623,8 +16623,8 @@
    "why": "كل عمود غير مجمّع لازم يكون في GROUP BY، و إلا الخطأ بيرجع."
   },
   {
-   "id": "data-engineering/3/0/5#q2",
-   "lessonKey": "data-engineering/3/0/5",
+   "id": "data-engineering/3/0/2#q2",
+   "lessonKey": "data-engineering/3/0/2",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "count(*) بتعد إيه؟",
@@ -16638,8 +16638,8 @@
    "why": "count(*) بتعد الصفوف كلها، بينما count(col) بتتجاهل NULL."
   },
   {
-   "id": "data-engineering/3/0/5#q3",
-   "lessonKey": "data-engineering/3/0/5",
+   "id": "data-engineering/3/0/2#q3",
+   "lessonKey": "data-engineering/3/0/2",
    "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -16653,8 +16653,8 @@
    "why": "الناتج الحقيقي من التشغيل."
   },
   {
-   "id": "data-engineering/3/0/6#q1",
-   "lessonKey": "data-engineering/3/0/6",
+   "id": "data-engineering/3/0/3#q1",
+   "lessonKey": "data-engineering/3/0/3",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "فين بتكتب شرط على sum(amount)؟",
@@ -16668,8 +16668,8 @@
    "why": "HAVING بتتقيّم بعد التجميع، فهي المكان الصح لشروط الـ aggregate."
   },
   {
-   "id": "data-engineering/3/0/6#q2",
-   "lessonKey": "data-engineering/3/0/6",
+   "id": "data-engineering/3/0/3#q2",
+   "lessonKey": "data-engineering/3/0/3",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "WHERE بتتقيّم إمتى؟",
@@ -16683,8 +16683,8 @@
    "why": "WHERE بتشتغل على الصفوف الخام قبل ما GROUP BY تجمّعها."
   },
   {
-   "id": "data-engineering/3/0/6#q3",
-   "lessonKey": "data-engineering/3/0/6",
+   "id": "data-engineering/3/0/3#q3",
+   "lessonKey": "data-engineering/3/0/3",
    "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -16824,7 +16824,7 @@
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
    "options": [
-    "id | name       | first_name\n---+------------+-----------\n1  | ALI HASSAN | ali\n2  | MONA SAID  | Mona",
+    "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
     "id | name       | first_name\n---+------------+------------\n 1 | ALI HASSAN | ali\n 2 | MONA SAID  | Mona",
     "id | name       | first_name\n---+------------+------------\n 1 |   ali hassan  |   ali\n 2 | Mona Said  | Mona",
     "id | name | first_name\n---+------+------------\n 1 | ALI  | HASSAN"
@@ -18363,8 +18363,8 @@
    "why": "الناتج الحقيقي من python3."
   },
   {
-   "id": "data-engineering/2/0/5#q1",
-   "lessonKey": "data-engineering/2/0/5",
+   "id": "data-engineering/2/0/6#q1",
+   "lessonKey": "data-engineering/2/0/6",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه اللي بيميز comprehension؟",
@@ -18378,8 +18378,8 @@
    "why": "الـ comprehension بترجع مجموعة جديدة بدل التعديل في مكانها."
   },
   {
-   "id": "data-engineering/2/0/5#q2",
-   "lessonKey": "data-engineering/2/0/5",
+   "id": "data-engineering/2/0/6#q2",
+   "lessonKey": "data-engineering/2/0/6",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "الشرط في comprehension بيعمل إيه؟",
@@ -18393,8 +18393,8 @@
    "why": "الشرط بعد for بيفلتر العناصر اللي هتدخل النتيجة."
   },
   {
-   "id": "data-engineering/2/0/5#q3",
-   "lessonKey": "data-engineering/2/0/5",
+   "id": "data-engineering/2/0/6#q3",
+   "lessonKey": "data-engineering/2/0/6",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -18408,8 +18408,8 @@
    "why": "الناتج الحقيقي من python3."
   },
   {
-   "id": "data-engineering/2/0/6#q1",
-   "lessonKey": "data-engineering/2/0/6",
+   "id": "data-engineering/2/0/7#q1",
+   "lessonKey": "data-engineering/2/0/7",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه بنستخدم with open؟",
@@ -18423,8 +18423,8 @@
    "why": "context manager بيضمن الإغلاق حتى لو حصل استثناء."
   },
   {
-   "id": "data-engineering/2/0/6#q2",
-   "lessonKey": "data-engineering/2/0/6",
+   "id": "data-engineering/2/0/7#q2",
+   "lessonKey": "data-engineering/2/0/7",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "readline() بترجع إيه؟",
@@ -18438,8 +18438,8 @@
    "why": "readline بترجع سطر واحد كل مرة."
   },
   {
-   "id": "data-engineering/2/0/6#q3",
-   "lessonKey": "data-engineering/2/0/6",
+   "id": "data-engineering/2/0/7#q3",
+   "lessonKey": "data-engineering/2/0/7",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -18453,8 +18453,8 @@
    "why": "الناتج الحقيقي من python3."
   },
   {
-   "id": "data-engineering/2/0/11#q1",
-   "lessonKey": "data-engineering/2/0/11",
+   "id": "data-engineering/2/0/12#q1",
+   "lessonKey": "data-engineering/2/0/12",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "DictReader بترجع إيه؟",
@@ -18468,8 +18468,8 @@
    "why": "DictReader بتستخدم الهيدر كمفاتيح لكل صف."
   },
   {
-   "id": "data-engineering/2/0/11#q2",
-   "lessonKey": "data-engineering/2/0/11",
+   "id": "data-engineering/2/0/12#q2",
+   "lessonKey": "data-engineering/2/0/12",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه sort_keys في json.dumps؟",
@@ -18483,8 +18483,8 @@
    "why": "الترتيب الثابت بيخلي المقارنة بين النواتج موثوقة."
   },
   {
-   "id": "data-engineering/2/0/11#q3",
-   "lessonKey": "data-engineering/2/0/11",
+   "id": "data-engineering/2/0/12#q3",
+   "lessonKey": "data-engineering/2/0/12",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -18498,8 +18498,8 @@
    "why": "الناتج الحقيقي من python3."
   },
   {
-   "id": "data-engineering/2/0/7#q1",
-   "lessonKey": "data-engineering/2/0/7",
+   "id": "data-engineering/2/0/8#q1",
+   "lessonKey": "data-engineering/2/0/8",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة except متعدد الأنواع؟",
@@ -18513,8 +18513,8 @@
    "why": "الصيغة (A, B) بتمسك أي نوع منهم بنفس الكود."
   },
   {
-   "id": "data-engineering/2/0/7#q2",
-   "lessonKey": "data-engineering/2/0/7",
+   "id": "data-engineering/2/0/8#q2",
+   "lessonKey": "data-engineering/2/0/8",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه اللي بيحصل لو مرّرنا None لـ int؟",
@@ -18528,8 +18528,8 @@
    "why": "int(None) بترمي TypeError لأن النوع غير مدعوم."
   },
   {
-   "id": "data-engineering/2/0/7#q3",
-   "lessonKey": "data-engineering/2/0/7",
+   "id": "data-engineering/2/0/8#q3",
+   "lessonKey": "data-engineering/2/0/8",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -27093,9 +27093,9 @@
    "why": "الترتيب تصاعدي و القيم المكررة بتتكرر."
   },
   {
-   "id": "data-engineering/1/0/9#q1",
-   "lessonKey": "data-engineering/1/0/9",
-   "phaseKey": "data-engineering/1",
+   "id": "data-engineering/3/0/15#q1",
+   "lessonKey": "data-engineering/3/0/15",
+   "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه اللي بيدفعه الفهرس؟",
    "options": [
@@ -27108,9 +27108,9 @@
    "why": "كل فهرس تكلفة على الكتابة."
   },
   {
-   "id": "data-engineering/1/0/9#q2",
-   "lessonKey": "data-engineering/1/0/9",
-   "phaseKey": "data-engineering/1",
+   "id": "data-engineering/3/0/15#q2",
+   "lessonKey": "data-engineering/3/0/15",
+   "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إمتى يفيد الفهرس؟",
    "options": [
@@ -27123,9 +27123,9 @@
    "why": "الفائدة في تقليل الصفحات المقروءة."
   },
   {
-   "id": "data-engineering/1/0/9#q3",
-   "lessonKey": "data-engineering/1/0/9",
-   "phaseKey": "data-engineering/1",
+   "id": "data-engineering/3/0/15#q3",
+   "lessonKey": "data-engineering/3/0/15",
+   "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
    "options": [
@@ -27138,8 +27138,8 @@
    "why": "فهرس واحد اتنشأ على العمود a."
   },
   {
-   "id": "data-engineering/1/0/10#q1",
-   "lessonKey": "data-engineering/1/0/10",
+   "id": "data-engineering/1/0/9#q1",
+   "lessonKey": "data-engineering/1/0/9",
    "phaseKey": "data-engineering/1",
    "kind": "concept",
    "prompt": "إمتى يتفوق التخزين العمودي؟",
@@ -27153,8 +27153,8 @@
    "why": "القراءة الانتقائية هي حالة التفوق."
   },
   {
-   "id": "data-engineering/1/0/10#q2",
-   "lessonKey": "data-engineering/1/0/10",
+   "id": "data-engineering/1/0/9#q2",
+   "lessonKey": "data-engineering/1/0/9",
    "phaseKey": "data-engineering/1",
    "kind": "concept",
    "prompt": "إيه عيب التخزين العمودي للتحديثات؟",
@@ -27168,8 +27168,8 @@
    "why": "التجميع العمودي بيصعّب التحديث الجزئي."
   },
   {
-   "id": "data-engineering/1/0/10#q3",
-   "lessonKey": "data-engineering/1/0/10",
+   "id": "data-engineering/1/0/9#q3",
+   "lessonKey": "data-engineering/1/0/9",
    "phaseKey": "data-engineering/1",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -27183,9 +27183,9 @@
    "why": "حجم العمود الواحد أقل بكتير من الصف كامل."
   },
   {
-   "id": "data-engineering/1/0/11#q1",
-   "lessonKey": "data-engineering/1/0/11",
-   "phaseKey": "data-engineering/1",
+   "id": "data-engineering/2/0/3#q1",
+   "lessonKey": "data-engineering/2/0/3",
+   "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة defaultdict؟",
    "options": [
@@ -27198,9 +27198,9 @@
    "why": "الافتراضي بيقلل الكود المتكرر."
   },
   {
-   "id": "data-engineering/1/0/11#q2",
-   "lessonKey": "data-engineering/1/0/11",
-   "phaseKey": "data-engineering/1",
+   "id": "data-engineering/2/0/3#q2",
+   "lessonKey": "data-engineering/2/0/3",
+   "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إمتى تستخدم set؟",
    "options": [
@@ -27213,9 +27213,9 @@
    "why": "set للتفرد و السرعة في الفحص."
   },
   {
-   "id": "data-engineering/1/0/11#q3",
-   "lessonKey": "data-engineering/1/0/11",
-   "phaseKey": "data-engineering/1",
+   "id": "data-engineering/2/0/3#q3",
+   "lessonKey": "data-engineering/2/0/3",
+   "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
    "options": [
@@ -28758,8 +28758,8 @@
    "why": "float أخطأ في المقارنة و Decimal صح."
   },
   {
-   "id": "data-engineering/2/0/3#q1",
-   "lessonKey": "data-engineering/2/0/3",
+   "id": "data-engineering/2/0/4#q1",
+   "lessonKey": "data-engineering/2/0/4",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة else في الحلقات؟",
@@ -28773,8 +28773,8 @@
    "why": "else مرتبطة بغياب break."
   },
   {
-   "id": "data-engineering/2/0/3#q2",
-   "lessonKey": "data-engineering/2/0/3",
+   "id": "data-engineering/2/0/4#q2",
+   "lessonKey": "data-engineering/2/0/4",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة enumerate؟",
@@ -28788,8 +28788,8 @@
    "why": "بيوفر عدّاد يدوي."
   },
   {
-   "id": "data-engineering/2/0/3#q3",
-   "lessonKey": "data-engineering/2/0/3",
+   "id": "data-engineering/2/0/4#q3",
+   "lessonKey": "data-engineering/2/0/4",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -28803,8 +28803,8 @@
    "why": "أول قيمة أكبر من 10 هي 15 عند الترتيب 2، و مجموع الزوجي 8+2."
   },
   {
-   "id": "data-engineering/2/0/4#q1",
-   "lessonKey": "data-engineering/2/0/4",
+   "id": "data-engineering/2/0/5#q1",
+   "lessonKey": "data-engineering/2/0/5",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه الافتراضي القابل للتغيير خطر؟",
@@ -28818,8 +28818,8 @@
    "why": "القيمة الافتراضية بتتقيم مرة واحدة."
   },
   {
-   "id": "data-engineering/2/0/4#q2",
-   "lessonKey": "data-engineering/2/0/4",
+   "id": "data-engineering/2/0/5#q2",
+   "lessonKey": "data-engineering/2/0/5",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه اللي بيستقبله **opts؟",
@@ -28833,8 +28833,8 @@
    "why": "** بتجمع الوسائط المسماه."
   },
   {
-   "id": "data-engineering/2/0/4#q3",
-   "lessonKey": "data-engineering/2/0/4",
+   "id": "data-engineering/2/0/5#q3",
+   "lessonKey": "data-engineering/2/0/5",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -28848,8 +28848,8 @@
    "why": "تلات صفوف، وحدتين إضافيتين، و خيار واحد؛ و القائمة بتتبني من جديد كل استدعاء."
   },
   {
-   "id": "data-engineering/2/0/8#q1",
-   "lessonKey": "data-engineering/2/0/8",
+   "id": "data-engineering/2/0/9#q1",
+   "lessonKey": "data-engineering/2/0/9",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه وظيفة __init__.py؟",
@@ -28863,8 +28863,8 @@
    "why": "من غيره المجلد مش حزمة تقليدية."
   },
   {
-   "id": "data-engineering/2/0/8#q2",
-   "lessonKey": "data-engineering/2/0/8",
+   "id": "data-engineering/2/0/9#q2",
+   "lessonKey": "data-engineering/2/0/9",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه ترتيب sys.path مهم؟",
@@ -28878,8 +28878,8 @@
    "why": "التعارض بين الأسماء بيتحل بالترتيب."
   },
   {
-   "id": "data-engineering/2/0/8#q3",
-   "lessonKey": "data-engineering/2/0/8",
+   "id": "data-engineering/2/0/9#q3",
+   "lessonKey": "data-engineering/2/0/9",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -28893,8 +28893,8 @@
    "why": "القيمة من الموديول، و اسمه الكامل pkg.mod، و الحزمة اتحملت."
   },
   {
-   "id": "data-engineering/2/0/9#q1",
-   "lessonKey": "data-engineering/2/0/9",
+   "id": "data-engineering/2/0/10#q1",
+   "lessonKey": "data-engineering/2/0/10",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه دمج المسارات كنصوص خطر؟",
@@ -28908,8 +28908,8 @@
    "why": "pathlib بيتعامل مع الفواصل تلقائيًا."
   },
   {
-   "id": "data-engineering/2/0/9#q2",
-   "lessonKey": "data-engineering/2/0/9",
+   "id": "data-engineering/2/0/10#q2",
+   "lessonKey": "data-engineering/2/0/10",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه اللي بيرجعه glob('*.csv')؟",
@@ -28923,8 +28923,8 @@
    "why": "المرشح بيتطبق على الاسم."
   },
   {
-   "id": "data-engineering/2/0/9#q3",
-   "lessonKey": "data-engineering/2/0/9",
+   "id": "data-engineering/2/0/10#q3",
+   "lessonKey": "data-engineering/2/0/10",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -28938,8 +28938,8 @@
    "why": "ملف CSV واحد، و ملفين عاديين، و الامتداد بنقطة."
   },
   {
-   "id": "data-engineering/2/0/10#q1",
-   "lessonKey": "data-engineering/2/0/10",
+   "id": "data-engineering/2/0/11#q1",
+   "lessonKey": "data-engineering/2/0/11",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه التوقيت لازم يتحدد؟",
@@ -28953,8 +28953,8 @@
    "why": "بدون توقيت النتيجة تعتمد على بيئة التشغيل."
   },
   {
-   "id": "data-engineering/2/0/10#q2",
-   "lessonKey": "data-engineering/2/0/10",
+   "id": "data-engineering/2/0/11#q2",
+   "lessonKey": "data-engineering/2/0/11",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة strftime؟",
@@ -28968,8 +28968,8 @@
    "why": "التنسيق الصريح بيمنع اختلاف العرض."
   },
   {
-   "id": "data-engineering/2/0/10#q3",
-   "lessonKey": "data-engineering/2/0/10",
+   "id": "data-engineering/2/0/11#q3",
+   "lessonKey": "data-engineering/2/0/11",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -28983,8 +28983,8 @@
    "why": "يومين و تلات ساعات = 51 ساعة، و التوقيت UTC."
   },
   {
-   "id": "data-engineering/2/0/12#q1",
-   "lessonKey": "data-engineering/2/0/12",
+   "id": "data-engineering/2/0/13#q1",
+   "lessonKey": "data-engineering/2/0/13",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه اللي بيفرضه بايثون من التلميحات؟",
@@ -28998,8 +28998,8 @@
    "why": "التلميح توثيق و أدوات تحليل بس."
   },
   {
-   "id": "data-engineering/2/0/12#q2",
-   "lessonKey": "data-engineering/2/0/12",
+   "id": "data-engineering/2/0/13#q2",
+   "lessonKey": "data-engineering/2/0/13",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة التلميحات في خطوط البيانات؟",
@@ -29013,8 +29013,8 @@
    "why": "العقد الواضح بيمنع أخطاء الشكل."
   },
   {
-   "id": "data-engineering/2/0/12#q3",
-   "lessonKey": "data-engineering/2/0/12",
+   "id": "data-engineering/2/0/13#q3",
+   "lessonKey": "data-engineering/2/0/13",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -29028,8 +29028,8 @@
    "why": "تلميحان (وسيط و ناتج)، و الناتج 6."
   },
   {
-   "id": "data-engineering/2/0/13#q1",
-   "lessonKey": "data-engineering/2/0/13",
+   "id": "data-engineering/2/0/14#q1",
+   "lessonKey": "data-engineering/2/0/14",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "ليه تثبيت الإصدارات مهم؟",
@@ -29043,8 +29043,8 @@
    "why": "الإصدار الحر بيتغير مع الوقت."
   },
   {
-   "id": "data-engineering/2/0/13#q2",
-   "lessonKey": "data-engineering/2/0/13",
+   "id": "data-engineering/2/0/14#q2",
+   "lessonKey": "data-engineering/2/0/14",
    "phaseKey": "data-engineering/2",
    "kind": "concept",
    "prompt": "إيه فايدة البيئة الافتراضية؟",
@@ -29058,8 +29058,8 @@
    "why": "العزل بيمنع تعارض الإصدارات."
   },
   {
-   "id": "data-engineering/2/0/13#q3",
-   "lessonKey": "data-engineering/2/0/13",
+   "id": "data-engineering/2/0/14#q3",
+   "lessonKey": "data-engineering/2/0/14",
    "phaseKey": "data-engineering/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -29118,8 +29118,8 @@
    "why": "أربع أسطر في الخطة، و أعلى تكلفة 18.5."
   },
   {
-   "id": "data-engineering/3/0/15#q1",
-   "lessonKey": "data-engineering/3/0/15",
+   "id": "data-engineering/3/0/16#q1",
+   "lessonKey": "data-engineering/3/0/16",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه شرط الاستفادة من الفهرس الغطائي؟",
@@ -29133,8 +29133,8 @@
    "why": "لو محتاج عمود مش في الفهرس بيرجع للجدول."
   },
   {
-   "id": "data-engineering/3/0/15#q2",
-   "lessonKey": "data-engineering/3/0/15",
+   "id": "data-engineering/3/0/16#q2",
+   "lessonKey": "data-engineering/3/0/16",
    "phaseKey": "data-engineering/3",
    "kind": "concept",
    "prompt": "إيه تكلفة include في الفهرس؟",
@@ -29148,8 +29148,8 @@
    "why": "الأعمدة الإضافية بتكبر حجم الفهرس."
   },
   {
-   "id": "data-engineering/3/0/15#q3",
-   "lessonKey": "data-engineering/3/0/15",
+   "id": "data-engineering/3/0/16#q3",
+   "lessonKey": "data-engineering/3/0/16",
    "phaseKey": "data-engineering/3",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",

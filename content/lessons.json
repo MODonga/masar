@@ -7135,44 +7135,6 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "data-engineering/1/0/10",
-  "trackSlug": "data-engineering",
-  "phaseOrder": 1,
-  "topic": "Columnar vs Row Storage",
-  "sourceSlug": "de-redshift",
-  "lang": "python",
-  "explanation": "التخزين الصفي بيقرا الصف كامل، و العمودي بيقرا العمود المطلوب بس.\nلما الاستعلام محتاج عمود واحد من أعمدة كثيرة، العمودي بيقرا أقل.",
-  "code": "rows = [{'id': i, 'name': 'n%d' % i, 'v': i} for i in range(1000)]\nrow_bytes = sum(len(str(r)) for r in rows)\ncol_bytes = sum(len(str(r['v'])) for r in rows)\nprint('row_scan', row_bytes > col_bytes, '| col_ratio',\n      round(col_bytes / row_bytes, 3))",
-  "expected": "row_scan True | col_ratio 0.079\n",
-  "exercise": "اجعل الاستعلام محتاج كل الأعمدة و قارن، و اشرح ليه التخزين العمودي مش الأفضل دايمًا.",
-  "passCheck": [
-   "بتقارن حجم القراءة بين النمطين",
-   "بتحسب نسبة العمود الواحد"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "data-engineering/1/0/11",
-  "trackSlug": "data-engineering",
-  "phaseOrder": 1,
-  "topic": "Python Collections for Data",
-  "sourceSlug": "py-tutorial",
-  "lang": "python",
-  "explanation": "قواميس و قوائم بايثون بتغطي أغلب احتياجات التجميع و الفرز.\nالفهم بالقاموس بيحول قائمة سجلات لملخص في سطر واحد.",
-  "code": "rows = [('sara', 100), ('omar', 250), ('sara', 50)]\nby = {}\nfor name, amt in rows:\n    by[name] = by.get(name, 0) + amt\ntop = max(by, key=by.get)\nprint('keys', len(by), '| top', top, by[top], '| total', sum(by.values()))",
-  "expected": "keys 2 | top omar 250 | total 400\n",
-  "exercise": "أضف عميل تالت و شغّل، و اشرح إمتى تحتاج مجموعة (set) بدل قائمة.",
-  "passCheck": [
-   "بتجمع بقيم مفاتيح",
-   "بتختار أعلى قيمة"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
   "key": "data-engineering/1/0/2",
   "trackSlug": "data-engineering",
   "phaseOrder": 1,
@@ -7309,16 +7271,16 @@
   "key": "data-engineering/1/0/9",
   "trackSlug": "data-engineering",
   "phaseOrder": 1,
-  "topic": "B-Tree Indexes & Lookup Cost",
-  "sourceSlug": "de-pg-indexes",
-  "lang": "sql",
-  "explanation": "الفهرس الشجري بيخلي البحث بالقيمة أسرع لأنه بيقلل الصفحات المقروءة.\nوجود الفهرس بيتحقق من كتالوج قاعدة البيانات.",
-  "code": "create table t (id int, a int);\ninsert into t select g, g * 2 from generate_series(1, 100) g;\ncreate index t_a_idx on t (a);\nselect count(*) as idx from pg_indexes where indexname = 't_a_idx';",
-  "expected": "idx\n---\n1",
-  "exercise": "احذف الفهرس و شغّل تاني، و اشرح ليه الفهرس بيكلف كتابة إضافية.",
+  "topic": "Columnar vs Row Storage",
+  "sourceSlug": "de-redshift",
+  "lang": "python",
+  "explanation": "التخزين الصفي بيقرا الصف كامل، و العمودي بيقرا العمود المطلوب بس.\nلما الاستعلام محتاج عمود واحد من أعمدة كثيرة، العمودي بيقرا أقل.",
+  "code": "rows = [{'id': i, 'name': 'n%d' % i, 'v': i} for i in range(1000)]\nrow_bytes = sum(len(str(r)) for r in rows)\ncol_bytes = sum(len(str(r['v'])) for r in rows)\nprint('row_scan', row_bytes > col_bytes, '| col_ratio',\n      round(col_bytes / row_bytes, 3))",
+  "expected": "row_scan True | col_ratio 0.079\n",
+  "exercise": "اجعل الاستعلام محتاج كل الأعمدة و قارن، و اشرح ليه التخزين العمودي مش الأفضل دايمًا.",
   "passCheck": [
-   "بتنشئ فهرس على عمود",
-   "بتتحقق من وجوده في الكتالوج"
+   "بتقارن حجم القراءة بين النمطين",
+   "بتحسب نسبة العمود الواحد"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -8052,6 +8014,25 @@
   "key": "data-engineering/2/0/10",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
+  "topic": "Standard Library: pathlib & os",
+  "sourceSlug": "py-stdlib",
+  "lang": "python",
+  "explanation": "pathlib بيتعامل مع المسارات ككائنات، و بيشتغل على أي نظام.\nالمرور على مجلد و تصفية الملفات بيتم بأنماط واضحة.",
+  "code": "import pathlib, tempfile\nd = pathlib.Path(tempfile.mkdtemp())\n(d / 'a.csv').write_text('x')\n(d / 'b.json').write_text('yy')\n(d / 'sub').mkdir()\nfiles = sorted(p.name for p in d.glob('*.csv'))\nallf = [p.name for p in d.iterdir() if p.is_file()]\nsfx = d.joinpath('a.csv').suffix\nprint('csv', files, '| files', len(allf), '| suffix', sfx)",
+  "expected": "csv ['a.csv'] | files 2 | suffix .csv\n",
+  "exercise": "جرّب النمط '*.*' و قارن، و اشرح ليه pathlib أنسب من دمج النصوص.",
+  "passCheck": [
+   "بتستخدم كائنات المسار",
+   "بتفلتر الملفات بنمط"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/2/0/11",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 2,
   "topic": "Standard Library: datetime",
   "sourceSlug": "py-stdlib",
   "lang": "python",
@@ -8068,7 +8049,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "data-engineering/2/0/11",
+  "key": "data-engineering/2/0/12",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Standard Library: csv & json",
@@ -8089,7 +8070,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "data-engineering/2/0/12",
+  "key": "data-engineering/2/0/13",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Type Hints",
@@ -8108,7 +8089,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "data-engineering/2/0/13",
+  "key": "data-engineering/2/0/14",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Virtual Environments & pip",
@@ -8150,6 +8131,25 @@
  {
   "key": "data-engineering/2/0/3",
   "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "Python Collections for Data",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "قواميس و قوائم بايثون بتغطي أغلب احتياجات التجميع و الفرز.\nالفهم بالقاموس بيحول قائمة سجلات لملخص في سطر واحد.",
+  "code": "rows = [('sara', 100), ('omar', 250), ('sara', 50)]\nby = {}\nfor name, amt in rows:\n    by[name] = by.get(name, 0) + amt\ntop = max(by, key=by.get)\nprint('keys', len(by), '| top', top, by[top], '| total', sum(by.values()))",
+  "expected": "keys 2 | top omar 250 | total 400\n",
+  "exercise": "أضف عميل تالت و شغّل، و اشرح إمتى تحتاج مجموعة (set) بدل قائمة.",
+  "passCheck": [
+   "بتجمع بقيم مفاتيح",
+   "بتختار أعلى قيمة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/2/0/4",
+  "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Control Flow & Loops",
   "sourceSlug": "py-tutorial",
@@ -8167,7 +8167,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "data-engineering/2/0/4",
+  "key": "data-engineering/2/0/5",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Functions & Arguments",
@@ -8186,7 +8186,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "data-engineering/2/0/5",
+  "key": "data-engineering/2/0/6",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "List & Dict Comprehensions",
@@ -8207,7 +8207,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "data-engineering/2/0/6",
+  "key": "data-engineering/2/0/7",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Files & Context Managers",
@@ -8228,7 +8228,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "data-engineering/2/0/7",
+  "key": "data-engineering/2/0/8",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Exceptions & Error Handling",
@@ -8249,7 +8249,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "data-engineering/2/0/8",
+  "key": "data-engineering/2/0/9",
   "trackSlug": "data-engineering",
   "phaseOrder": 2,
   "topic": "Modules & Packages",
@@ -8262,25 +8262,6 @@
   "passCheck": [
    "بتنشئ حزمة و تستورد منها",
    "بتقرا قيمة من الموديول"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "data-engineering/2/0/9",
-  "trackSlug": "data-engineering",
-  "phaseOrder": 2,
-  "topic": "Standard Library: pathlib & os",
-  "sourceSlug": "py-stdlib",
-  "lang": "python",
-  "explanation": "pathlib بيتعامل مع المسارات ككائنات، و بيشتغل على أي نظام.\nالمرور على مجلد و تصفية الملفات بيتم بأنماط واضحة.",
-  "code": "import pathlib, tempfile\nd = pathlib.Path(tempfile.mkdtemp())\n(d / 'a.csv').write_text('x')\n(d / 'b.json').write_text('yy')\n(d / 'sub').mkdir()\nfiles = sorted(p.name for p in d.glob('*.csv'))\nallf = [p.name for p in d.iterdir() if p.is_file()]\nsfx = d.joinpath('a.csv').suffix\nprint('csv', files, '| files', len(allf), '| suffix', sfx)",
-  "expected": "csv ['a.csv'] | files 2 | suffix .csv\n",
-  "exercise": "جرّب النمط '*.*' و قارن، و اشرح ليه pathlib أنسب من دمج النصوص.",
-  "passCheck": [
-   "بتستخدم كائنات المسار",
-   "بتفلتر الملفات بنمط"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -8422,6 +8403,25 @@
  {
   "key": "data-engineering/3/0/15",
   "trackSlug": "data-engineering",
+  "phaseOrder": 1,
+  "topic": "B-Tree Indexes & Lookup Cost",
+  "sourceSlug": "de-pg-indexes",
+  "lang": "sql",
+  "explanation": "الفهرس الشجري بيخلي البحث بالقيمة أسرع لأنه بيقلل الصفحات المقروءة.\nوجود الفهرس بيتحقق من كتالوج قاعدة البيانات.",
+  "code": "create table t (id int, a int);\ninsert into t select g, g * 2 from generate_series(1, 100) g;\ncreate index t_a_idx on t (a);\nselect count(*) as idx from pg_indexes where indexname = 't_a_idx';",
+  "expected": "idx\n---\n1",
+  "exercise": "احذف الفهرس و شغّل تاني، و اشرح ليه الفهرس بيكلف كتابة إضافية.",
+  "passCheck": [
+   "بتنشئ فهرس على عمود",
+   "بتتحقق من وجوده في الكتالوج"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "data-engineering/3/0/16",
+  "trackSlug": "data-engineering",
   "phaseOrder": 3,
   "topic": "Index-Only Scans",
   "sourceSlug": "de-pg-indexes",
@@ -8442,6 +8442,44 @@
   "key": "data-engineering/3/0/2",
   "trackSlug": "data-engineering",
   "phaseOrder": 3,
+  "topic": "Aggregates & GROUP BY",
+  "sourceSlug": "de-pg-aggregate",
+  "lang": "sql",
+  "explanation": "الـ aggregate بتاخد مجموعة صفوف و ترجع قيمة واحدة زي count و sum و avg.\nلما تحط عمود عادي مع aggregate لازم تحطه في GROUP BY، و إلا الاستعلام يرفض.",
+  "code": "create table sales (region text, amount int);\ninsert into sales values ('cairo',100),('cairo',50),('giza',200),('giza',20);\nselect region, count(*) as orders, sum(amount) as total\nfrom sales group by region order by region;",
+  "expected": "region | orders | total\n-------+--------+------\ncairo  | 2      | 150\ngiza   | 2      | 220",
+  "exercise": "ضيف avg(amount) as avg_amount للاستعلام و شغّله، و قارن المتوسط بين المنطقتين.",
+  "passCheck": [
+   "النتيجة فيها صفين",
+   "cairo عندها orders = 2"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/3/0/3",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 3,
+  "topic": "HAVING vs WHERE",
+  "sourceSlug": "de-pg-aggregate",
+  "lang": "sql",
+  "explanation": "WHERE بيفلتر الصفوف قبل التجميع، و HAVING بيفلتر المجموعات بعد التجميع.\nعشان كده أي شرط على aggregate بيتكتب في HAVING.",
+  "code": "create table sales (region text, amount int);\ninsert into sales values ('cairo',100),('cairo',50),('giza',200),('giza',20);\nselect region, sum(amount) as total from sales\nwhere amount >= 50 group by region having sum(amount) > 100\norder by region;",
+  "expected": "region | total\n-------+------\ncairo  | 150\ngiza   | 200",
+  "exercise": "شيل شرط amount >= 50 من WHERE و شغّل، و شوف giza بقى total كام.",
+  "passCheck": [
+   "النتيجة صفين",
+   "total لـ giza بقى 220 بعد شيل الشرط"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "data-engineering/3/0/4",
+  "trackSlug": "data-engineering",
+  "phaseOrder": 3,
   "topic": "Subqueries & EXISTS",
   "sourceSlug": "de-pg-tableexpr",
   "lang": "sql",
@@ -8458,7 +8496,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "data-engineering/3/0/3",
+  "key": "data-engineering/3/0/5",
   "trackSlug": "data-engineering",
   "phaseOrder": 3,
   "topic": "Common Table Expressions",
@@ -8477,7 +8515,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "data-engineering/3/0/4",
+  "key": "data-engineering/3/0/6",
   "trackSlug": "data-engineering",
   "phaseOrder": 3,
   "topic": "Recursive CTEs",
@@ -8492,44 +8530,6 @@
    "القيم من 1 لـ 5"
   ],
   "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "data-engineering/3/0/5",
-  "trackSlug": "data-engineering",
-  "phaseOrder": 3,
-  "topic": "Aggregates & GROUP BY",
-  "sourceSlug": "de-pg-aggregate",
-  "lang": "sql",
-  "explanation": "الـ aggregate بتاخد مجموعة صفوف و ترجع قيمة واحدة زي count و sum و avg.\nلما تحط عمود عادي مع aggregate لازم تحطه في GROUP BY، و إلا الاستعلام يرفض.",
-  "code": "create table sales (region text, amount int);\ninsert into sales values ('cairo',100),('cairo',50),('giza',200),('giza',20);\nselect region, count(*) as orders, sum(amount) as total\nfrom sales group by region order by region;",
-  "expected": "region | orders | total\n-------+--------+------\ncairo  | 2      | 150\ngiza   | 2      | 220",
-  "exercise": "ضيف avg(amount) as avg_amount للاستعلام و شغّله، و قارن المتوسط بين المنطقتين.",
-  "passCheck": [
-   "النتيجة فيها صفين",
-   "cairo عندها orders = 2"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "data-engineering/3/0/6",
-  "trackSlug": "data-engineering",
-  "phaseOrder": 3,
-  "topic": "HAVING vs WHERE",
-  "sourceSlug": "de-pg-aggregate",
-  "lang": "sql",
-  "explanation": "WHERE بيفلتر الصفوف قبل التجميع، و HAVING بيفلتر المجموعات بعد التجميع.\nعشان كده أي شرط على aggregate بيتكتب في HAVING.",
-  "code": "create table sales (region text, amount int);\ninsert into sales values ('cairo',100),('cairo',50),('giza',200),('giza',20);\nselect region, sum(amount) as total from sales\nwhere amount >= 50 group by region having sum(amount) > 100\norder by region;",
-  "expected": "region | total\n-------+------\ncairo  | 150\ngiza   | 200",
-  "exercise": "شيل شرط amount >= 50 من WHERE و شغّل، و شوف giza بقى total كام.",
-  "passCheck": [
-   "النتيجة صفين",
-   "total لـ giza بقى 220 بعد شيل الشرط"
-  ],
-  "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
  },
@@ -8579,8 +8579,8 @@
   "sourceSlug": "de-pg-string",
   "lang": "sql",
   "explanation": "دوال النصوص بتعدّل القيم قبل المقارنة أو العرض، زي trim و upper و split_part.\nده بيحل مشاكل المسافات الزيادة و اختلاف حالة الحروف في بيانات حقيقية.",
-  "code": "create table customers (id int, full_name text);\ninsert into customers values (1,'  ali hassan '),(2,'Mona Said');\nselect id, upper(trim(full_name)) as name,\n  split_part(trim(full_name), ' ', 1) as first_name\nfrom customers order by id;",
-  "expected": "id | name       | first_name\n---+------------+-----------\n1  | ALI HASSAN | ali\n2  | MONA SAID  | Mona",
+  "code": "create table events (id int, happened_at timestamp);\ninsert into events values (1,'2026-01-10 10:00'),(2,'2026-01-12 09:00');\nselect id, to_char(happened_at, 'YYYY-MM-DD') as day,\n  to_char(happened_at + interval '7 days', 'YYYY-MM-DD') as plus_week\nfrom events order by id;",
+  "expected": "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
   "exercise": "ضيف length(trim(full_name)) as chars و شغّل، و شوف طول الاسم بعد التنضيف.",
   "passCheck": [
    "الاسم ظاهر بحروف كبيرة",

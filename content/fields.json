@@ -2570,16 +2570,8 @@
         "source": "de-pg-select"
        },
        {
-        "name": "B-Tree Indexes & Lookup Cost",
-        "source": "de-pg-indexes"
-       },
-       {
         "name": "Columnar vs Row Storage",
         "source": "de-redshift"
-       },
-       {
-        "name": "Python Collections for Data",
-        "source": "py-tutorial"
        }
       ]
      }
@@ -2601,6 +2593,10 @@
        },
        {
         "name": "Dictionaries & Sets",
+        "source": "py-tutorial"
+       },
+       {
+        "name": "Python Collections for Data",
         "source": "py-tutorial"
        },
        {
@@ -2666,6 +2662,14 @@
         "source": "de-pg-tableexpr"
        },
        {
+        "name": "Aggregates & GROUP BY",
+        "source": "de-pg-aggregate"
+       },
+       {
+        "name": "HAVING vs WHERE",
+        "source": "de-pg-aggregate"
+       },
+       {
         "name": "Subqueries & EXISTS",
         "source": "de-pg-tableexpr"
        },
@@ -2676,14 +2680,6 @@
        {
         "name": "Recursive CTEs",
         "source": "de-pg-cte"
-       },
-       {
-        "name": "Aggregates & GROUP BY",
-        "source": "de-pg-aggregate"
-       },
-       {
-        "name": "HAVING vs WHERE",
-        "source": "de-pg-aggregate"
        },
        {
         "name": "Window Functions",
@@ -2716,6 +2712,10 @@
        {
         "name": "EXPLAIN & Query Plans",
         "source": "de-pg-explain"
+       },
+       {
+        "name": "B-Tree Indexes & Lookup Cost",
+        "source": "de-pg-indexes"
        },
        {
         "name": "Index-Only Scans",

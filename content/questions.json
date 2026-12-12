@@ -16785,96 +16785,6 @@
   "why": "صفين بيانات، و الحقل المقتبس اتفك كقيمة واحدة."
  },
  {
-  "id": "data-engineering/1/0/10#q1",
-  "lessonKey": "data-engineering/1/0/10",
-  "phaseKey": "data-engineering/1",
-  "kind": "concept",
-  "prompt": "إمتى يتفوق التخزين العمودي؟",
-  "options": [
-   "لما الاستعلام بيقرا أعمدة قليلة من جدول عريض",
-   "لما الجدول صغير",
-   "لما التحديثات كثيرة",
-   "لما الصفوف قليلة"
-  ],
-  "correctIndex": 0,
-  "why": "القراءة الانتقائية هي حالة التفوق."
- },
- {
-  "id": "data-engineering/1/0/10#q2",
-  "lessonKey": "data-engineering/1/0/10",
-  "phaseKey": "data-engineering/1",
-  "kind": "concept",
-  "prompt": "إيه عيب التخزين العمودي للتحديثات؟",
-  "options": [
-   "كتابة صف واحد بتلمس أعمدة كثيرة منفصلة",
-   "إنه أبطأ في القراءة",
-   "إنه بيكبر الملف",
-   "إنه مش بيدعم SQL"
-  ],
-  "correctIndex": 0,
-  "why": "التجميع العمودي بيصعّب التحديث الجزئي."
- },
- {
-  "id": "data-engineering/1/0/10#q3",
-  "lessonKey": "data-engineering/1/0/10",
-  "phaseKey": "data-engineering/1",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "row_scan True | col_ratio 0.079",
-   "row_scan False | col_ratio 0.079",
-   "row_scan True | col_ratio 1.0",
-   "row_scan True | col_ratio 0.5"
-  ],
-  "correctIndex": 0,
-  "why": "حجم العمود الواحد أقل بكتير من الصف كامل."
- },
- {
-  "id": "data-engineering/1/0/11#q1",
-  "lessonKey": "data-engineering/1/0/11",
-  "phaseKey": "data-engineering/1",
-  "kind": "concept",
-  "prompt": "إيه فايدة defaultdict؟",
-  "options": [
-   "بيوفر التحقق من وجود المفتاح قبل الجمع",
-   "بيسرّع الطباعة",
-   "بيقلل الحجم",
-   "بيشفر القيم"
-  ],
-  "correctIndex": 0,
-  "why": "الافتراضي بيقلل الكود المتكرر."
- },
- {
-  "id": "data-engineering/1/0/11#q2",
-  "lessonKey": "data-engineering/1/0/11",
-  "phaseKey": "data-engineering/1",
-  "kind": "concept",
-  "prompt": "إمتى تستخدم set؟",
-  "options": [
-   "لما تحتاج قيم فريدة بدون ترتيب",
-   "لما تحتاج ترتيب",
-   "لما تحتاج مفاتيح و قيم",
-   "لما تحتاج تكرار"
-  ],
-  "correctIndex": 0,
-  "why": "set للتفرد و السرعة في الفحص."
- },
- {
-  "id": "data-engineering/1/0/11#q3",
-  "lessonKey": "data-engineering/1/0/11",
-  "phaseKey": "data-engineering/1",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "keys 2 | top omar 250 | total 400",
-   "keys 3 | top omar 250 | total 400",
-   "keys 2 | top sara 150 | total 400",
-   "keys 2 | top omar 250 | total 350"
-  ],
-  "correctIndex": 0,
-  "why": "عميلين، الأعلى عمر بـ 250، و الإجمالي 400."
- },
- {
   "id": "data-engineering/1/0/2#q1",
   "lessonKey": "data-engineering/1/0/2",
   "phaseKey": "data-engineering/1",
@@ -17194,30 +17104,30 @@
   "lessonKey": "data-engineering/1/0/9",
   "phaseKey": "data-engineering/1",
   "kind": "concept",
-  "prompt": "إيه اللي بيدفعه الفهرس؟",
+  "prompt": "إمتى يتفوق التخزين العمودي؟",
   "options": [
-   "مساحة و وقت كتابة إضافي عند كل تعديل",
-   "ذاكرة القراءة فقط",
-   "شبكة أسرع",
-   "تشفير أقل"
+   "لما الاستعلام بيقرا أعمدة قليلة من جدول عريض",
+   "لما الجدول صغير",
+   "لما التحديثات كثيرة",
+   "لما الصفوف قليلة"
   ],
   "correctIndex": 0,
-  "why": "كل فهرس تكلفة على الكتابة."
+  "why": "القراءة الانتقائية هي حالة التفوق."
  },
  {
   "id": "data-engineering/1/0/9#q2",
   "lessonKey": "data-engineering/1/0/9",
   "phaseKey": "data-engineering/1",
   "kind": "concept",
-  "prompt": "إمتى يفيد الفهرس؟",
+  "prompt": "إيه عيب التخزين العمودي للتحديثات؟",
   "options": [
-   "لما الاستعلام بيفلتر أو يرتب على العمود المفهرس",
-   "لما الجدول فاضي",
-   "لما العمود نص حر",
-   "لما الاستعلام بلا شرط"
+   "كتابة صف واحد بتلمس أعمدة كثيرة منفصلة",
+   "إنه أبطأ في القراءة",
+   "إنه بيكبر الملف",
+   "إنه مش بيدعم SQL"
   ],
   "correctIndex": 0,
-  "why": "الفائدة في تقليل الصفحات المقروءة."
+  "why": "التجميع العمودي بيصعّب التحديث الجزئي."
  },
  {
   "id": "data-engineering/1/0/9#q3",
@@ -17226,13 +17136,13 @@
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
   "options": [
-   "idx\n---\n1",
-   "idx\n---\n0",
-   "idx\n---\n2",
-   "(0 rows)"
+   "row_scan True | col_ratio 0.079",
+   "row_scan False | col_ratio 0.079",
+   "row_scan True | col_ratio 1.0",
+   "row_scan True | col_ratio 0.5"
   ],
   "correctIndex": 0,
-  "why": "فهرس واحد اتنشأ على العمود a."
+  "why": "حجم العمود الواحد أقل بكتير من الصف كامل."
  },
  {
   "id": "data-engineering/10/0/0#q1",
@@ -18949,6 +18859,51 @@
   "lessonKey": "data-engineering/2/0/10",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
+  "prompt": "ليه دمج المسارات كنصوص خطر؟",
+  "options": [
+   "لأن الفواصل تختلف بين الأنظمة",
+   "لأنه أبطأ",
+   "لأنه بيشفر",
+   "لأنه بيضغط"
+  ],
+  "correctIndex": 0,
+  "why": "pathlib بيتعامل مع الفواصل تلقائيًا."
+ },
+ {
+  "id": "data-engineering/2/0/10#q2",
+  "lessonKey": "data-engineering/2/0/10",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه glob('*.csv')؟",
+  "options": [
+   "كائنات مسار للملفات المطابقة",
+   "أسماء نصية فقط",
+   "عدد الملفات",
+   "محتوى الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "المرشح بيتطبق على الاسم."
+ },
+ {
+  "id": "data-engineering/2/0/10#q3",
+  "lessonKey": "data-engineering/2/0/10",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "csv ['a.csv'] | files 2 | suffix .csv",
+   "csv ['a.csv', 'b.json'] | files 2 | suffix .csv",
+   "csv ['a.csv'] | files 3 | suffix .csv",
+   "csv ['a.csv'] | files 2 | suffix csv"
+  ],
+  "correctIndex": 0,
+  "why": "ملف CSV واحد، و ملفين عاديين، و الامتداد بنقطة."
+ },
+ {
+  "id": "data-engineering/2/0/11#q1",
+  "lessonKey": "data-engineering/2/0/11",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
   "prompt": "ليه التوقيت لازم يتحدد؟",
   "options": [
    "لأن التاريخ بلا توقيت مش لحظة محددة",
@@ -18960,8 +18915,8 @@
   "why": "بدون توقيت النتيجة تعتمد على بيئة التشغيل."
  },
  {
-  "id": "data-engineering/2/0/10#q2",
-  "lessonKey": "data-engineering/2/0/10",
+  "id": "data-engineering/2/0/11#q2",
+  "lessonKey": "data-engineering/2/0/11",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه فايدة strftime؟",
@@ -18975,8 +18930,8 @@
   "why": "التنسيق الصريح بيمنع اختلاف العرض."
  },
  {
-  "id": "data-engineering/2/0/10#q3",
-  "lessonKey": "data-engineering/2/0/10",
+  "id": "data-engineering/2/0/11#q3",
+  "lessonKey": "data-engineering/2/0/11",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -18990,8 +18945,8 @@
   "why": "يومين و تلات ساعات = 51 ساعة، و التوقيت UTC."
  },
  {
-  "id": "data-engineering/2/0/11#q1",
-  "lessonKey": "data-engineering/2/0/11",
+  "id": "data-engineering/2/0/12#q1",
+  "lessonKey": "data-engineering/2/0/12",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "DictReader بترجع إيه؟",
@@ -19005,8 +18960,8 @@
   "why": "DictReader بتستخدم الهيدر كمفاتيح لكل صف."
  },
  {
-  "id": "data-engineering/2/0/11#q2",
-  "lessonKey": "data-engineering/2/0/11",
+  "id": "data-engineering/2/0/12#q2",
+  "lessonKey": "data-engineering/2/0/12",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "ليه sort_keys في json.dumps؟",
@@ -19020,8 +18975,8 @@
   "why": "الترتيب الثابت بيخلي المقارنة بين النواتج موثوقة."
  },
  {
-  "id": "data-engineering/2/0/11#q3",
-  "lessonKey": "data-engineering/2/0/11",
+  "id": "data-engineering/2/0/12#q3",
+  "lessonKey": "data-engineering/2/0/12",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -19035,8 +18990,8 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
-  "id": "data-engineering/2/0/12#q1",
-  "lessonKey": "data-engineering/2/0/12",
+  "id": "data-engineering/2/0/13#q1",
+  "lessonKey": "data-engineering/2/0/13",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه اللي بيفرضه بايثون من التلميحات؟",
@@ -19050,8 +19005,8 @@
   "why": "التلميح توثيق و أدوات تحليل بس."
  },
  {
-  "id": "data-engineering/2/0/12#q2",
-  "lessonKey": "data-engineering/2/0/12",
+  "id": "data-engineering/2/0/13#q2",
+  "lessonKey": "data-engineering/2/0/13",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه فايدة التلميحات في خطوط البيانات؟",
@@ -19065,8 +19020,8 @@
   "why": "العقد الواضح بيمنع أخطاء الشكل."
  },
  {
-  "id": "data-engineering/2/0/12#q3",
-  "lessonKey": "data-engineering/2/0/12",
+  "id": "data-engineering/2/0/13#q3",
+  "lessonKey": "data-engineering/2/0/13",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -19080,8 +19035,8 @@
   "why": "تلميحان (وسيط و ناتج)، و الناتج 6."
  },
  {
-  "id": "data-engineering/2/0/13#q1",
-  "lessonKey": "data-engineering/2/0/13",
+  "id": "data-engineering/2/0/14#q1",
+  "lessonKey": "data-engineering/2/0/14",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "ليه تثبيت الإصدارات مهم؟",
@@ -19095,8 +19050,8 @@
   "why": "الإصدار الحر بيتغير مع الوقت."
  },
  {
-  "id": "data-engineering/2/0/13#q2",
-  "lessonKey": "data-engineering/2/0/13",
+  "id": "data-engineering/2/0/14#q2",
+  "lessonKey": "data-engineering/2/0/14",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه فايدة البيئة الافتراضية؟",
@@ -19110,8 +19065,8 @@
   "why": "العزل بيمنع تعارض الإصدارات."
  },
  {
-  "id": "data-engineering/2/0/13#q3",
-  "lessonKey": "data-engineering/2/0/13",
+  "id": "data-engineering/2/0/14#q3",
+  "lessonKey": "data-engineering/2/0/14",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -19174,6 +19129,51 @@
   "lessonKey": "data-engineering/2/0/3",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
+  "prompt": "إيه فايدة defaultdict؟",
+  "options": [
+   "بيوفر التحقق من وجود المفتاح قبل الجمع",
+   "بيسرّع الطباعة",
+   "بيقلل الحجم",
+   "بيشفر القيم"
+  ],
+  "correctIndex": 0,
+  "why": "الافتراضي بيقلل الكود المتكرر."
+ },
+ {
+  "id": "data-engineering/2/0/3#q2",
+  "lessonKey": "data-engineering/2/0/3",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
+  "prompt": "إمتى تستخدم set؟",
+  "options": [
+   "لما تحتاج قيم فريدة بدون ترتيب",
+   "لما تحتاج ترتيب",
+   "لما تحتاج مفاتيح و قيم",
+   "لما تحتاج تكرار"
+  ],
+  "correctIndex": 0,
+  "why": "set للتفرد و السرعة في الفحص."
+ },
+ {
+  "id": "data-engineering/2/0/3#q3",
+  "lessonKey": "data-engineering/2/0/3",
+  "phaseKey": "data-engineering/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "keys 2 | top omar 250 | total 400",
+   "keys 3 | top omar 250 | total 400",
+   "keys 2 | top sara 150 | total 400",
+   "keys 2 | top omar 250 | total 350"
+  ],
+  "correctIndex": 0,
+  "why": "عميلين، الأعلى عمر بـ 250، و الإجمالي 400."
+ },
+ {
+  "id": "data-engineering/2/0/4#q1",
+  "lessonKey": "data-engineering/2/0/4",
+  "phaseKey": "data-engineering/2",
+  "kind": "concept",
   "prompt": "إيه فايدة else في الحلقات؟",
   "options": [
    "بتنفذ لما الحلقة تخلص من غير break",
@@ -19185,8 +19185,8 @@
   "why": "else مرتبطة بغياب break."
  },
  {
-  "id": "data-engineering/2/0/3#q2",
-  "lessonKey": "data-engineering/2/0/3",
+  "id": "data-engineering/2/0/4#q2",
+  "lessonKey": "data-engineering/2/0/4",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه فايدة enumerate؟",
@@ -19200,8 +19200,8 @@
   "why": "بيوفر عدّاد يدوي."
  },
  {
-  "id": "data-engineering/2/0/3#q3",
-  "lessonKey": "data-engineering/2/0/3",
+  "id": "data-engineering/2/0/4#q3",
+  "lessonKey": "data-engineering/2/0/4",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -19215,8 +19215,8 @@
   "why": "أول قيمة أكبر من 10 هي 15 عند الترتيب 2، و مجموع الزوجي 8+2."
  },
  {
-  "id": "data-engineering/2/0/4#q1",
-  "lessonKey": "data-engineering/2/0/4",
+  "id": "data-engineering/2/0/5#q1",
+  "lessonKey": "data-engineering/2/0/5",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "ليه الافتراضي القابل للتغيير خطر؟",
@@ -19230,8 +19230,8 @@
   "why": "القيمة الافتراضية بتتقيم مرة واحدة."
  },
  {
-  "id": "data-engineering/2/0/4#q2",
-  "lessonKey": "data-engineering/2/0/4",
+  "id": "data-engineering/2/0/5#q2",
+  "lessonKey": "data-engineering/2/0/5",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه اللي بيستقبله **opts؟",
@@ -19245,8 +19245,8 @@
   "why": "** بتجمع الوسائط المسماه."
  },
  {
-  "id": "data-engineering/2/0/4#q3",
-  "lessonKey": "data-engineering/2/0/4",
+  "id": "data-engineering/2/0/5#q3",
+  "lessonKey": "data-engineering/2/0/5",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -19260,8 +19260,8 @@
   "why": "تلات صفوف، وحدتين إضافيتين، و خيار واحد؛ و القائمة بتتبني من جديد كل استدعاء."
  },
  {
-  "id": "data-engineering/2/0/5#q1",
-  "lessonKey": "data-engineering/2/0/5",
+  "id": "data-engineering/2/0/6#q1",
+  "lessonKey": "data-engineering/2/0/6",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه اللي بيميز comprehension؟",
@@ -19275,8 +19275,8 @@
   "why": "الـ comprehension بترجع مجموعة جديدة بدل التعديل في مكانها."
  },
  {
-  "id": "data-engineering/2/0/5#q2",
-  "lessonKey": "data-engineering/2/0/5",
+  "id": "data-engineering/2/0/6#q2",
+  "lessonKey": "data-engineering/2/0/6",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "الشرط في comprehension بيعمل إيه؟",
@@ -19290,8 +19290,8 @@
   "why": "الشرط بعد for بيفلتر العناصر اللي هتدخل النتيجة."
  },
  {
-  "id": "data-engineering/2/0/5#q3",
-  "lessonKey": "data-engineering/2/0/5",
+  "id": "data-engineering/2/0/6#q3",
+  "lessonKey": "data-engineering/2/0/6",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -19305,8 +19305,8 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
-  "id": "data-engineering/2/0/6#q1",
-  "lessonKey": "data-engineering/2/0/6",
+  "id": "data-engineering/2/0/7#q1",
+  "lessonKey": "data-engineering/2/0/7",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "ليه بنستخدم with open؟",
@@ -19320,8 +19320,8 @@
   "why": "context manager بيضمن الإغلاق حتى لو حصل استثناء."
  },
  {
-  "id": "data-engineering/2/0/6#q2",
-  "lessonKey": "data-engineering/2/0/6",
+  "id": "data-engineering/2/0/7#q2",
+  "lessonKey": "data-engineering/2/0/7",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "readline() بترجع إيه؟",
@@ -19335,8 +19335,8 @@
   "why": "readline بترجع سطر واحد كل مرة."
  },
  {
-  "id": "data-engineering/2/0/6#q3",
-  "lessonKey": "data-engineering/2/0/6",
+  "id": "data-engineering/2/0/7#q3",
+  "lessonKey": "data-engineering/2/0/7",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -19350,8 +19350,8 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
-  "id": "data-engineering/2/0/7#q1",
-  "lessonKey": "data-engineering/2/0/7",
+  "id": "data-engineering/2/0/8#q1",
+  "lessonKey": "data-engineering/2/0/8",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه فايدة except متعدد الأنواع؟",
@@ -19365,8 +19365,8 @@
   "why": "الصيغة (A, B) بتمسك أي نوع منهم بنفس الكود."
  },
  {
-  "id": "data-engineering/2/0/7#q2",
-  "lessonKey": "data-engineering/2/0/7",
+  "id": "data-engineering/2/0/8#q2",
+  "lessonKey": "data-engineering/2/0/8",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه اللي بيحصل لو مرّرنا None لـ int؟",
@@ -19380,8 +19380,8 @@
   "why": "int(None) بترمي TypeError لأن النوع غير مدعوم."
  },
  {
-  "id": "data-engineering/2/0/7#q3",
-  "lessonKey": "data-engineering/2/0/7",
+  "id": "data-engineering/2/0/8#q3",
+  "lessonKey": "data-engineering/2/0/8",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -19395,8 +19395,8 @@
   "why": "الناتج الحقيقي من python3."
  },
  {
-  "id": "data-engineering/2/0/8#q1",
-  "lessonKey": "data-engineering/2/0/8",
+  "id": "data-engineering/2/0/9#q1",
+  "lessonKey": "data-engineering/2/0/9",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "إيه وظيفة __init__.py؟",
@@ -19410,8 +19410,8 @@
   "why": "من غيره المجلد مش حزمة تقليدية."
  },
  {
-  "id": "data-engineering/2/0/8#q2",
-  "lessonKey": "data-engineering/2/0/8",
+  "id": "data-engineering/2/0/9#q2",
+  "lessonKey": "data-engineering/2/0/9",
   "phaseKey": "data-engineering/2",
   "kind": "concept",
   "prompt": "ليه ترتيب sys.path مهم؟",
@@ -19425,8 +19425,8 @@
   "why": "التعارض بين الأسماء بيتحل بالترتيب."
  },
  {
-  "id": "data-engineering/2/0/8#q3",
-  "lessonKey": "data-engineering/2/0/8",
+  "id": "data-engineering/2/0/9#q3",
+  "lessonKey": "data-engineering/2/0/9",
   "phaseKey": "data-engineering/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -19438,51 +19438,6 @@
   ],
   "correctIndex": 0,
   "why": "القيمة من الموديول، و اسمه الكامل pkg.mod، و الحزمة اتحملت."
- },
- {
-  "id": "data-engineering/2/0/9#q1",
-  "lessonKey": "data-engineering/2/0/9",
-  "phaseKey": "data-engineering/2",
-  "kind": "concept",
-  "prompt": "ليه دمج المسارات كنصوص خطر؟",
-  "options": [
-   "لأن الفواصل تختلف بين الأنظمة",
-   "لأنه أبطأ",
-   "لأنه بيشفر",
-   "لأنه بيضغط"
-  ],
-  "correctIndex": 0,
-  "why": "pathlib بيتعامل مع الفواصل تلقائيًا."
- },
- {
-  "id": "data-engineering/2/0/9#q2",
-  "lessonKey": "data-engineering/2/0/9",
-  "phaseKey": "data-engineering/2",
-  "kind": "concept",
-  "prompt": "إيه اللي بيرجعه glob('*.csv')؟",
-  "options": [
-   "كائنات مسار للملفات المطابقة",
-   "أسماء نصية فقط",
-   "عدد الملفات",
-   "محتوى الملفات"
-  ],
-  "correctIndex": 0,
-  "why": "المرشح بيتطبق على الاسم."
- },
- {
-  "id": "data-engineering/2/0/9#q3",
-  "lessonKey": "data-engineering/2/0/9",
-  "phaseKey": "data-engineering/2",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "csv ['a.csv'] | files 2 | suffix .csv",
-   "csv ['a.csv', 'b.json'] | files 2 | suffix .csv",
-   "csv ['a.csv'] | files 3 | suffix .csv",
-   "csv ['a.csv'] | files 2 | suffix csv"
-  ],
-  "correctIndex": 0,
-  "why": "ملف CSV واحد، و ملفين عاديين، و الامتداد بنقطة."
  },
  {
   "id": "data-engineering/3/0/0#q1",
@@ -19804,6 +19759,51 @@
   "lessonKey": "data-engineering/3/0/15",
   "phaseKey": "data-engineering/3",
   "kind": "concept",
+  "prompt": "إيه اللي بيدفعه الفهرس؟",
+  "options": [
+   "مساحة و وقت كتابة إضافي عند كل تعديل",
+   "ذاكرة القراءة فقط",
+   "شبكة أسرع",
+   "تشفير أقل"
+  ],
+  "correctIndex": 0,
+  "why": "كل فهرس تكلفة على الكتابة."
+ },
+ {
+  "id": "data-engineering/3/0/15#q2",
+  "lessonKey": "data-engineering/3/0/15",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إمتى يفيد الفهرس؟",
+  "options": [
+   "لما الاستعلام بيفلتر أو يرتب على العمود المفهرس",
+   "لما الجدول فاضي",
+   "لما العمود نص حر",
+   "لما الاستعلام بلا شرط"
+  ],
+  "correctIndex": 0,
+  "why": "الفائدة في تقليل الصفحات المقروءة."
+ },
+ {
+  "id": "data-engineering/3/0/15#q3",
+  "lessonKey": "data-engineering/3/0/15",
+  "phaseKey": "data-engineering/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "idx\n---\n1",
+   "idx\n---\n0",
+   "idx\n---\n2",
+   "(0 rows)"
+  ],
+  "correctIndex": 0,
+  "why": "فهرس واحد اتنشأ على العمود a."
+ },
+ {
+  "id": "data-engineering/3/0/16#q1",
+  "lessonKey": "data-engineering/3/0/16",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
   "prompt": "إيه شرط الاستفادة من الفهرس الغطائي؟",
   "options": [
    "إن كل الأعمدة المطلوبة موجودة في الفهرس",
@@ -19815,8 +19815,8 @@
   "why": "لو محتاج عمود مش في الفهرس بيرجع للجدول."
  },
  {
-  "id": "data-engineering/3/0/15#q2",
-  "lessonKey": "data-engineering/3/0/15",
+  "id": "data-engineering/3/0/16#q2",
+  "lessonKey": "data-engineering/3/0/16",
   "phaseKey": "data-engineering/3",
   "kind": "concept",
   "prompt": "إيه تكلفة include في الفهرس؟",
@@ -19830,8 +19830,8 @@
   "why": "الأعمدة الإضافية بتكبر حجم الفهرس."
  },
  {
-  "id": "data-engineering/3/0/15#q3",
-  "lessonKey": "data-engineering/3/0/15",
+  "id": "data-engineering/3/0/16#q3",
+  "lessonKey": "data-engineering/3/0/16",
   "phaseKey": "data-engineering/3",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -19849,141 +19849,6 @@
   "lessonKey": "data-engineering/3/0/2",
   "phaseKey": "data-engineering/3",
   "kind": "concept",
-  "prompt": "إيه اللي بيرجعه EXISTS؟",
-  "options": [
-   "true أو false بس",
-   "كل صفوف الاستعلام الداخلي",
-   "عدد الصفوف",
-   "NULL لو مفيش صفوف"
-  ],
-  "correctIndex": 0,
-  "why": "EXISTS بيتوقف عند أول صف مطابق و بيرجع boolean، مش بيانات."
- },
- {
-  "id": "data-engineering/3/0/2#q2",
-  "lessonKey": "data-engineering/3/0/2",
-  "phaseKey": "data-engineering/3",
-  "kind": "concept",
-  "prompt": "ليه NOT IN بتختلف عن NOT EXISTS مع NULL؟",
-  "options": [
-   "NOT IN بترجع نتيجة فاضية لو فيه NULL",
-   "الاتنين نفس الحاجة",
-   "NOT EXISTS أبطأ دايمًا",
-   "NOT IN مبتشتغلش مع subquery"
-  ],
-  "correctIndex": 0,
-  "why": "مقارنة NULL بـ NOT IN بترجع unknown فالصف بيتشال، و ده بيخلي النتيجة فاضية."
- },
- {
-  "id": "data-engineering/3/0/2#q3",
-  "lessonKey": "data-engineering/3/0/2",
-  "phaseKey": "data-engineering/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "name\n----\nhoda",
-   "name\n-----\nali\nmona",
-   "name\n-----\nhoda",
-   "(0 rows)"
-  ],
-  "correctIndex": 0,
-  "why": "النتيجة الحقيقية من التشغيل."
- },
- {
-  "id": "data-engineering/3/0/3#q1",
-  "lessonKey": "data-engineering/3/0/3",
-  "phaseKey": "data-engineering/3",
-  "kind": "concept",
-  "prompt": "الـ CTE بتختلف عن الـ subquery إزاي؟",
-  "options": [
-   "بتتسمّى و تتقرأ كخطوة مستقلة",
-   "بتشتغل أسرع دايمًا",
-   "مبتقدرش تستخدم aggregate",
-   "بتنشئ جدول دائم"
-  ],
-  "correctIndex": 0,
-  "why": "CTE اسم مؤقت للنتيجة، فالكود بيبقى مقسّم لخطوات مقروءة."
- },
- {
-  "id": "data-engineering/3/0/3#q2",
-  "lessonKey": "data-engineering/3/0/3",
-  "phaseKey": "data-engineering/3",
-  "kind": "concept",
-  "prompt": "إيه اسم الكلمة اللي بتبدأ بيها الـ CTE؟",
-  "options": [
-   "WITH",
-   "USING",
-   "INTO",
-   "OVER"
-  ],
-  "correctIndex": 0,
-  "why": "الصيغة هي WITH name AS ( ... ) SELECT ..."
- },
- {
-  "id": "data-engineering/3/0/3#q3",
-  "lessonKey": "data-engineering/3/0/3",
-  "phaseKey": "data-engineering/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "region | total\n-------+------\ncairo  | 150\ngiza   | 200",
-   "region | total\n-------+-------\ncairo  |   150\ngiza   |   200",
-   "region | total\n-------+-------\ngiza   |   200",
-   "region | total\n-------+-------\ncairo  |   100\ncairo  |    50"
-  ],
-  "correctIndex": 0,
-  "why": "ده الناتج الحقيقي من التشغيل."
- },
- {
-  "id": "data-engineering/3/0/4#q1",
-  "lessonKey": "data-engineering/3/0/4",
-  "phaseKey": "data-engineering/3",
-  "kind": "concept",
-  "prompt": "إيه اللي بيوقف الـ recursive CTE؟",
-  "options": [
-   "شرط في الجزء المتكرر بيبقى false",
-   "UNION ALL",
-   "كلمة recursive",
-   "ORDER BY"
-  ],
-  "correctIndex": 0,
-  "why": "لما شرط التكرار ميبقاش true، مفيش صفوف جديدة و التكرار بيقف."
- },
- {
-  "id": "data-engineering/3/0/4#q2",
-  "lessonKey": "data-engineering/3/0/4",
-  "phaseKey": "data-engineering/3",
-  "kind": "concept",
-  "prompt": "إيه لازمة UNION ALL في الـ recursive CTE؟",
-  "options": [
-   "بتوصل نقطة البداية بالجزء المتكرر",
-   "بترتب النتيجة",
-   "بتمنع التكرار اللانهائي",
-   "بتنشئ فهرس"
-  ],
-  "correctIndex": 0,
-  "why": "UNION ALL هي اللي بتضيف صفوف الدورة الجديدة على النتيجة المتراكمة."
- },
- {
-  "id": "data-engineering/3/0/4#q3",
-  "lessonKey": "data-engineering/3/0/4",
-  "phaseKey": "data-engineering/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "n\n-\n1\n2\n3\n4\n5",
-   "n\n---\n1\n2\n3\n4\n5\n6",
-   "n\n---\n1",
-   "n\n---\n5\n4\n3\n2\n1"
-  ],
-  "correctIndex": 0,
-  "why": "الناتج الحقيقي من التشغيل."
- },
- {
-  "id": "data-engineering/3/0/5#q1",
-  "lessonKey": "data-engineering/3/0/5",
-  "phaseKey": "data-engineering/3",
-  "kind": "concept",
   "prompt": "لو حطيت عمود مش في GROUP BY مع aggregate، إيه اللي بيحصل؟",
   "options": [
    "PostgreSQL بيرفض الاستعلام",
@@ -19995,8 +19860,8 @@
   "why": "كل عمود غير مجمّع لازم يكون في GROUP BY، و إلا الخطأ بيرجع."
  },
  {
-  "id": "data-engineering/3/0/5#q2",
-  "lessonKey": "data-engineering/3/0/5",
+  "id": "data-engineering/3/0/2#q2",
+  "lessonKey": "data-engineering/3/0/2",
   "phaseKey": "data-engineering/3",
   "kind": "concept",
   "prompt": "count(*) بتعد إيه؟",
@@ -20010,8 +19875,8 @@
   "why": "count(*) بتعد الصفوف كلها، بينما count(col) بتتجاهل NULL."
  },
  {
-  "id": "data-engineering/3/0/5#q3",
-  "lessonKey": "data-engineering/3/0/5",
+  "id": "data-engineering/3/0/2#q3",
+  "lessonKey": "data-engineering/3/0/2",
   "phaseKey": "data-engineering/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -20025,8 +19890,8 @@
   "why": "الناتج الحقيقي من التشغيل."
  },
  {
-  "id": "data-engineering/3/0/6#q1",
-  "lessonKey": "data-engineering/3/0/6",
+  "id": "data-engineering/3/0/3#q1",
+  "lessonKey": "data-engineering/3/0/3",
   "phaseKey": "data-engineering/3",
   "kind": "concept",
   "prompt": "فين بتكتب شرط على sum(amount)؟",
@@ -20040,8 +19905,8 @@
   "why": "HAVING بتتقيّم بعد التجميع، فهي المكان الصح لشروط الـ aggregate."
  },
  {
-  "id": "data-engineering/3/0/6#q2",
-  "lessonKey": "data-engineering/3/0/6",
+  "id": "data-engineering/3/0/3#q2",
+  "lessonKey": "data-engineering/3/0/3",
   "phaseKey": "data-engineering/3",
   "kind": "concept",
   "prompt": "WHERE بتتقيّم إمتى؟",
@@ -20055,8 +19920,8 @@
   "why": "WHERE بتشتغل على الصفوف الخام قبل ما GROUP BY تجمّعها."
  },
  {
-  "id": "data-engineering/3/0/6#q3",
-  "lessonKey": "data-engineering/3/0/6",
+  "id": "data-engineering/3/0/3#q3",
+  "lessonKey": "data-engineering/3/0/3",
   "phaseKey": "data-engineering/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -20065,6 +19930,141 @@
    "region | total\n-------+-------\ncairo  |   150\ngiza   |   200",
    "region | total\n-------+-------\ncairo  |   150",
    "region | total\n-------+-------\ngiza   |   220"
+  ],
+  "correctIndex": 0,
+  "why": "الناتج الحقيقي من التشغيل."
+ },
+ {
+  "id": "data-engineering/3/0/4#q1",
+  "lessonKey": "data-engineering/3/0/4",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرجعه EXISTS؟",
+  "options": [
+   "true أو false بس",
+   "كل صفوف الاستعلام الداخلي",
+   "عدد الصفوف",
+   "NULL لو مفيش صفوف"
+  ],
+  "correctIndex": 0,
+  "why": "EXISTS بيتوقف عند أول صف مطابق و بيرجع boolean، مش بيانات."
+ },
+ {
+  "id": "data-engineering/3/0/4#q2",
+  "lessonKey": "data-engineering/3/0/4",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "ليه NOT IN بتختلف عن NOT EXISTS مع NULL؟",
+  "options": [
+   "NOT IN بترجع نتيجة فاضية لو فيه NULL",
+   "الاتنين نفس الحاجة",
+   "NOT EXISTS أبطأ دايمًا",
+   "NOT IN مبتشتغلش مع subquery"
+  ],
+  "correctIndex": 0,
+  "why": "مقارنة NULL بـ NOT IN بترجع unknown فالصف بيتشال، و ده بيخلي النتيجة فاضية."
+ },
+ {
+  "id": "data-engineering/3/0/4#q3",
+  "lessonKey": "data-engineering/3/0/4",
+  "phaseKey": "data-engineering/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "name\n----\nhoda",
+   "name\n-----\nali\nmona",
+   "name\n-----\nhoda",
+   "(0 rows)"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة الحقيقية من التشغيل."
+ },
+ {
+  "id": "data-engineering/3/0/5#q1",
+  "lessonKey": "data-engineering/3/0/5",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "الـ CTE بتختلف عن الـ subquery إزاي؟",
+  "options": [
+   "بتتسمّى و تتقرأ كخطوة مستقلة",
+   "بتشتغل أسرع دايمًا",
+   "مبتقدرش تستخدم aggregate",
+   "بتنشئ جدول دائم"
+  ],
+  "correctIndex": 0,
+  "why": "CTE اسم مؤقت للنتيجة، فالكود بيبقى مقسّم لخطوات مقروءة."
+ },
+ {
+  "id": "data-engineering/3/0/5#q2",
+  "lessonKey": "data-engineering/3/0/5",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه اسم الكلمة اللي بتبدأ بيها الـ CTE؟",
+  "options": [
+   "WITH",
+   "USING",
+   "INTO",
+   "OVER"
+  ],
+  "correctIndex": 0,
+  "why": "الصيغة هي WITH name AS ( ... ) SELECT ..."
+ },
+ {
+  "id": "data-engineering/3/0/5#q3",
+  "lessonKey": "data-engineering/3/0/5",
+  "phaseKey": "data-engineering/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "region | total\n-------+------\ncairo  | 150\ngiza   | 200",
+   "region | total\n-------+-------\ncairo  |   150\ngiza   |   200",
+   "region | total\n-------+-------\ngiza   |   200",
+   "region | total\n-------+-------\ncairo  |   100\ncairo  |    50"
+  ],
+  "correctIndex": 0,
+  "why": "ده الناتج الحقيقي من التشغيل."
+ },
+ {
+  "id": "data-engineering/3/0/6#q1",
+  "lessonKey": "data-engineering/3/0/6",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه اللي بيوقف الـ recursive CTE؟",
+  "options": [
+   "شرط في الجزء المتكرر بيبقى false",
+   "UNION ALL",
+   "كلمة recursive",
+   "ORDER BY"
+  ],
+  "correctIndex": 0,
+  "why": "لما شرط التكرار ميبقاش true، مفيش صفوف جديدة و التكرار بيقف."
+ },
+ {
+  "id": "data-engineering/3/0/6#q2",
+  "lessonKey": "data-engineering/3/0/6",
+  "phaseKey": "data-engineering/3",
+  "kind": "concept",
+  "prompt": "إيه لازمة UNION ALL في الـ recursive CTE؟",
+  "options": [
+   "بتوصل نقطة البداية بالجزء المتكرر",
+   "بترتب النتيجة",
+   "بتمنع التكرار اللانهائي",
+   "بتنشئ فهرس"
+  ],
+  "correctIndex": 0,
+  "why": "UNION ALL هي اللي بتضيف صفوف الدورة الجديدة على النتيجة المتراكمة."
+ },
+ {
+  "id": "data-engineering/3/0/6#q3",
+  "lessonKey": "data-engineering/3/0/6",
+  "phaseKey": "data-engineering/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "n\n-\n1\n2\n3\n4\n5",
+   "n\n---\n1\n2\n3\n4\n5\n6",
+   "n\n---\n1",
+   "n\n---\n5\n4\n3\n2\n1"
   ],
   "correctIndex": 0,
   "why": "الناتج الحقيقي من التشغيل."
@@ -20196,7 +20196,7 @@
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "id | name       | first_name\n---+------------+-----------\n1  | ALI HASSAN | ali\n2  | MONA SAID  | Mona",
+   "id | day        | plus_week\n---+------------+-----------\n1  | 2026-01-10 | 2026-01-17\n2  | 2026-01-12 | 2026-01-19",
    "id | name       | first_name\n---+------------+------------\n 1 | ALI HASSAN | ali\n 2 | MONA SAID  | Mona",
    "id | name       | first_name\n---+------------+------------\n 1 |   ali hassan  |   ali\n 2 | Mona Said  | Mona",
    "id | name | first_name\n---+------+------------\n 1 | ALI  | HASSAN"
