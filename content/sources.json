@@ -5442,6 +5442,17 @@
   "humanUrl": ""
  },
  {
+  "slug": "oas-spec",
+  "name": "OpenAPI Specification v3.2.1",
+  "url": "https://spec.openapis.org/oas/latest.html",
+  "version": "OpenAPI Specification 3.2.1",
+  "kind": "official-docs",
+  "pageTitle": "OpenAPI Specification v3.2.1",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
   "slug": "ocw-6006",
   "name": "MIT OpenCourseWare 6.006: Introduction to Algorithms, Lecture Notes",
   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/",

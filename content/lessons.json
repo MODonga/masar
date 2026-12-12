@@ -2820,20 +2820,44 @@
   "key": "backend/14/1/4",
   "trackSlug": "backend",
   "phaseOrder": 14,
-  "topic": "API Documentation",
-  "sourceSlug": "s-openapi",
-  "lang": "js",
+  "topic": "OpenAPI Specification: شكل ملف التوثيق",
+  "sourceSlug": "oas-spec",
+  "lang": "reading",
   "explanation": "توثيق الـ API بيوصف المسار و الطريقة و الحقول المطلوبة و الردود الممكنة. المثال بيبني تعريف من المسارات و بيتأكد إن كل مسار ليه ردود موثقة، و ده اللي بيطلبه OpenAPI.",
-  "code": "const routes = [\n  { path: \"/users\", method: \"get\", responses: [200, 500] },\n  { path: \"/users\", method: \"post\", responses: [201, 422] },\n  { path: \"/health\", method: \"get\", responses: [] },\n]\nconst gaps = routes.filter(r => r.responses.length === 0)\nconsole.log(\"operations\", routes.length)\nconsole.log(\"undocumented\", gaps.length)\nconsole.log(\"gaps\", gaps.map(r => r.method + \" \" + r.path).join(\",\"))\nconst codes = [...new Set(routes.flatMap(r => r.responses))]\nconsole.log(\"codes\", codes.sort((a, b) => a - b).join(\",\"))",
-  "expected": "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422,500\n",
-  "exercise": "ضيف رد 404 لمسار الصحة و شوف الفجوات.",
+  "code": "",
+  "expected": "",
+  "exercise": "اكتب ملف OpenAPI صغير بـ YAML لـ endpoint واحد GET /users بيرجّع array، و حدد فيه الإصدار و المسار و شكل الـ response.",
   "passCheck": [
-   "كل عملية لازم يكون لها ردود",
-   "الأكواد المتكررة بتتجمع مرة"
+   "الـ OAS كمعيار مستقل عن اللغة مذكور",
+   "الملف JSON أو YAML مذكور",
+   "المسارات و الإصدار كحقول أساسية مذكورين"
   ],
-  "estMinutes": 25,
+  "estMinutes": 7,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-12",
+  "sections": [
+   {
+    "heading": "الـ OAS معيار موصوف",
+    "body": "الـ OpenAPI Specification معيار بيوصف واجهة الـ HTTP API بلغة مستقلة عن أي لغة برمجة. الوصف ده بيخلي الإنسان و الآلة يقرأوا نفس الملف و يفهموا الـ endpoints و الشكل.",
+    "quotes": [
+     "The OpenAPI Specification (OAS) defines a standard, programming language-agnostic interface description for HTTP APIs, which allows both humans and computers to discover"
+    ]
+   },
+   {
+    "heading": "الملف نفسه JSON أو YAML",
+    "body": "ملف الـ OpenAPI document هو JSON object، و ممكن يتكتب YAML و يتحول لـ JSON. يعني نفس التوثيق بيتقرا من أدوات مختلفة زي الـ docs و الـ codegen.",
+    "quotes": [
+     "An OpenAPI document that conforms to the OpenAPI Specification is itself a JSON object, which may be represented either in JSON or YAML format."
+    ]
+   },
+   {
+    "heading": "حقول أساسية لازم توجد",
+    "body": "الملف لازم يكون فيه إصدار الـ spec، و معلومات الـ API، و المسارات. من غير المسارات مفيش حاجة تتوثق، و الأدوات مش هتعرف تعمل إيه.",
+    "quotes": [
+     "This string MUST be the version number of the OpenAPI Specification that"
+    ]
+   }
+  ]
  },
  {
   "key": "backend/14/1/5",

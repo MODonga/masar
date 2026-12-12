@@ -1849,6 +1849,17 @@
    "pageTitle": "Writing good CL descriptions | eng-practices",
    "httpStatus": 200,
    "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "oas-spec",
+   "name": "OpenAPI Specification v3.2.1",
+   "url": "https://spec.openapis.org/oas/latest.html",
+   "version": "OpenAPI Specification 3.2.1",
+   "kind": "official-docs",
+   "pageTitle": "OpenAPI Specification v3.2.1",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
   }
  ],
  "phases": [
@@ -2840,8 +2851,8 @@
        "source": "j-gstyle"
       },
       {
-       "name": "API Documentation",
-       "source": "s-openapi"
+       "name": "OpenAPI Specification: شكل ملف التوثيق",
+       "source": "oas-spec"
       },
       {
        "name": "Tests",
@@ -6597,20 +6608,44 @@
    "key": "backend/14/1/4",
    "trackSlug": "backend",
    "phaseOrder": 14,
-   "topic": "API Documentation",
-   "sourceSlug": "s-openapi",
-   "lang": "js",
+   "topic": "OpenAPI Specification: شكل ملف التوثيق",
+   "sourceSlug": "oas-spec",
+   "lang": "reading",
    "explanation": "توثيق الـ API بيوصف المسار و الطريقة و الحقول المطلوبة و الردود الممكنة. المثال بيبني تعريف من المسارات و بيتأكد إن كل مسار ليه ردود موثقة، و ده اللي بيطلبه OpenAPI.",
-   "code": "const routes = [\n  { path: \"/users\", method: \"get\", responses: [200, 500] },\n  { path: \"/users\", method: \"post\", responses: [201, 422] },\n  { path: \"/health\", method: \"get\", responses: [] },\n]\nconst gaps = routes.filter(r => r.responses.length === 0)\nconsole.log(\"operations\", routes.length)\nconsole.log(\"undocumented\", gaps.length)\nconsole.log(\"gaps\", gaps.map(r => r.method + \" \" + r.path).join(\",\"))\nconst codes = [...new Set(routes.flatMap(r => r.responses))]\nconsole.log(\"codes\", codes.sort((a, b) => a - b).join(\",\"))",
-   "expected": "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422,500\n",
-   "exercise": "ضيف رد 404 لمسار الصحة و شوف الفجوات.",
+   "code": "",
+   "expected": "",
+   "exercise": "اكتب ملف OpenAPI صغير بـ YAML لـ endpoint واحد GET /users بيرجّع array، و حدد فيه الإصدار و المسار و شكل الـ response.",
    "passCheck": [
-    "كل عملية لازم يكون لها ردود",
-    "الأكواد المتكررة بتتجمع مرة"
+    "الـ OAS كمعيار مستقل عن اللغة مذكور",
+    "الملف JSON أو YAML مذكور",
+    "المسارات و الإصدار كحقول أساسية مذكورين"
    ],
-   "estMinutes": 25,
+   "estMinutes": 7,
    "status": "published",
-   "checkedAt": "2026-12-09"
+   "checkedAt": "2026-12-12",
+   "sections": [
+    {
+     "heading": "الـ OAS معيار موصوف",
+     "body": "الـ OpenAPI Specification معيار بيوصف واجهة الـ HTTP API بلغة مستقلة عن أي لغة برمجة. الوصف ده بيخلي الإنسان و الآلة يقرأوا نفس الملف و يفهموا الـ endpoints و الشكل.",
+     "quotes": [
+      "The OpenAPI Specification (OAS) defines a standard, programming language-agnostic interface description for HTTP APIs, which allows both humans and computers to discover"
+     ]
+    },
+    {
+     "heading": "الملف نفسه JSON أو YAML",
+     "body": "ملف الـ OpenAPI document هو JSON object، و ممكن يتكتب YAML و يتحول لـ JSON. يعني نفس التوثيق بيتقرا من أدوات مختلفة زي الـ docs و الـ codegen.",
+     "quotes": [
+      "An OpenAPI document that conforms to the OpenAPI Specification is itself a JSON object, which may be represented either in JSON or YAML format."
+     ]
+    },
+    {
+     "heading": "حقول أساسية لازم توجد",
+     "body": "الملف لازم يكون فيه إصدار الـ spec، و معلومات الـ API، و المسارات. من غير المسارات مفيش حاجة تتوثق، و الأدوات مش هتعرف تعمل إيه.",
+     "quotes": [
+      "This string MUST be the version number of the OpenAPI Specification that"
+     ]
+    }
+   ]
   },
   {
    "key": "backend/14/1/5",
@@ -15492,51 +15527,6 @@
    "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
   },
   {
-   "id": "backend/14/1/4#q1",
-   "lessonKey": "backend/14/1/4",
-   "phaseKey": "backend/14",
-   "kind": "concept",
-   "prompt": "ليه توثيق الردود مهم زي توثيق الطلب؟",
-   "options": [
-    "لأن المستهلك بيكتب تعامل مع الأخطاء بناء على الأكواد",
-    "لأنه أسهل",
-    "لأنه بيقلل حجم الرد",
-    "لأن الـ OpenAPI بيطلبه شكليا"
-   ],
-   "correctIndex": 0,
-   "why": "العقد بيشمل الأخطاء."
-  },
-  {
-   "id": "backend/14/1/4#q2",
-   "lessonKey": "backend/14/1/4",
-   "phaseKey": "backend/14",
-   "kind": "concept",
-   "prompt": "إيه فايدة توليد التوثيق من تعريف واحد؟",
-   "options": [
-    "بيسرّع الرد",
-    "بيقلل عدد المسارات",
-    "يمنع اختلاف التوثيق عن التنفيذ",
-    "بيلغي الاختبار"
-   ],
-   "correctIndex": 2,
-   "why": "مصدر واحد للحقيقة."
-  },
-  {
-   "id": "backend/14/1/4#q3",
-   "lessonKey": "backend/14/1/4",
-   "phaseKey": "backend/14",
-   "kind": "output",
-   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-   "options": [
-    "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422",
-    "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422,500",
-    "operations 3\nundocumented 0\ngaps \ncodes 200,201,422,500",
-    "codes 200,201,422,500\ngaps get /health\nundocumented 1\noperations 3"
-   ],
-   "correctIndex": 1,
-   "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
-  },
-  {
    "id": "backend/14/1/5#q1",
    "lessonKey": "backend/14/1/5",
    "phaseKey": "backend/14",
@@ -15670,6 +15660,51 @@
    ],
    "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+  },
+  {
+   "id": "backend/14/1/4#q1",
+   "lessonKey": "backend/14/1/4",
+   "phaseKey": "backend/14",
+   "kind": "concept",
+   "prompt": "الـ OpenAPI Specification بتوصف إيه؟",
+   "options": [
+    "واجهة HTTP API بشكل مستقل عن لغة البرمجة",
+    "ملفات CSS",
+    "قاعدة بيانات SQL",
+    "إعدادات السيرفر"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتقول إنها interface description مستقلة عن اللغة."
+  },
+  {
+   "id": "backend/14/1/4#q2",
+   "lessonKey": "backend/14/1/4",
+   "phaseKey": "backend/14",
+   "kind": "concept",
+   "prompt": "ملف الـ OpenAPI document بيتكتب في إيه؟",
+   "options": [
+    "JSON أو YAML",
+    "HTML بس",
+    "CSV بس",
+    "ملف ثنائي"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتقول إنه JSON object و ممكن يتحول لـ YAML."
+  },
+  {
+   "id": "backend/14/1/4#q3",
+   "lessonKey": "backend/14/1/4",
+   "phaseKey": "backend/14",
+   "kind": "concept",
+   "prompt": "إيه الحقول اللي لازم توجد في الملف؟",
+   "options": [
+    "الإصدار و معلومات الـ API و المسارات",
+    "الاسم و العنوان بس",
+    "اللوجو بس",
+    "عدد المستخدمين"
+   ],
+   "correctIndex": 0,
+   "why": "الإصدار و info و paths حقول أساسية في الـ spec."
   }
  ]
 }

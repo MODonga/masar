@@ -1836,8 +1836,8 @@
       "source": "j-gstyle"
      },
      {
-      "name": "API Documentation",
-      "source": "s-openapi"
+      "name": "OpenAPI Specification: شكل ملف التوثيق",
+      "source": "oas-spec"
      },
      {
       "name": "Tests",

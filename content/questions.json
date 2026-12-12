@@ -6619,45 +6619,45 @@
   "lessonKey": "backend/14/1/4",
   "phaseKey": "backend/14",
   "kind": "concept",
-  "prompt": "ليه توثيق الردود مهم زي توثيق الطلب؟",
+  "prompt": "الـ OpenAPI Specification بتوصف إيه؟",
   "options": [
-   "لأن المستهلك بيكتب تعامل مع الأخطاء بناء على الأكواد",
-   "لأنه أسهل",
-   "لأنه بيقلل حجم الرد",
-   "لأن الـ OpenAPI بيطلبه شكليا"
+   "واجهة HTTP API بشكل مستقل عن لغة البرمجة",
+   "ملفات CSS",
+   "قاعدة بيانات SQL",
+   "إعدادات السيرفر"
   ],
   "correctIndex": 0,
-  "why": "العقد بيشمل الأخطاء."
+  "why": "الصفحة الرسمية بتقول إنها interface description مستقلة عن اللغة."
  },
  {
   "id": "backend/14/1/4#q2",
   "lessonKey": "backend/14/1/4",
   "phaseKey": "backend/14",
   "kind": "concept",
-  "prompt": "إيه فايدة توليد التوثيق من تعريف واحد؟",
+  "prompt": "ملف الـ OpenAPI document بيتكتب في إيه؟",
   "options": [
-   "بيسرّع الرد",
-   "بيقلل عدد المسارات",
-   "يمنع اختلاف التوثيق عن التنفيذ",
-   "بيلغي الاختبار"
+   "JSON أو YAML",
+   "HTML بس",
+   "CSV بس",
+   "ملف ثنائي"
   ],
-  "correctIndex": 2,
-  "why": "مصدر واحد للحقيقة."
+  "correctIndex": 0,
+  "why": "الصفحة الرسمية بتقول إنه JSON object و ممكن يتحول لـ YAML."
  },
  {
   "id": "backend/14/1/4#q3",
   "lessonKey": "backend/14/1/4",
   "phaseKey": "backend/14",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "kind": "concept",
+  "prompt": "إيه الحقول اللي لازم توجد في الملف؟",
   "options": [
-   "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422",
-   "operations 3\nundocumented 1\ngaps get /health\ncodes 200,201,422,500",
-   "operations 3\nundocumented 0\ngaps \ncodes 200,201,422,500",
-   "codes 200,201,422,500\ngaps get /health\nundocumented 1\noperations 3"
+   "الإصدار و معلومات الـ API و المسارات",
+   "الاسم و العنوان بس",
+   "اللوجو بس",
+   "عدد المستخدمين"
   ],
-  "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلا لما المثال اتشغل."
+  "correctIndex": 0,
+  "why": "الإصدار و info و paths حقول أساسية في الـ spec."
  },
  {
   "id": "backend/14/1/5#q1",
