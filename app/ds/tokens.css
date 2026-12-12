@@ -141,10 +141,11 @@
   --accent-deep: var(--primary-ink);
   --accent-ink: var(--primary-ink);
   --accent-tint: var(--primary-soft);
-  --on-dark: var(--text);
-  --on-dark-muted: var(--text-2);
-  --on-dark-label: var(--text-3);
-  --line-on-dark: var(--line-strong);
+  /* the dark band is --ink as a ground, so its ink has to be the paper, not the text colour */
+  --on-dark: #FFFFFF;
+  --on-dark-muted: rgba(255, 255, 255, .80);
+  --on-dark-label: rgba(255, 255, 255, .66);
+  --line-on-dark: rgba(255, 255, 255, .24);
   --hairline: var(--line);
   --hairline-strong: var(--line-strong);
   --paper-soft: var(--surface);
@@ -269,10 +270,10 @@ html[data-theme="dark"] {
   --track-game-dev: #FF8FA1;
   --track-odoo: #D89A6E;
   --on-forest: #111426;
-  --on-dark: var(--text);
-  --on-dark-muted: var(--text-2);
-  --on-dark-label: var(--text-3);
-  --line-on-dark: var(--line-strong);
+  --on-dark: #111426;
+  --on-dark-muted: rgba(17, 20, 38, .78);
+  --on-dark-label: rgba(17, 20, 38, .64);
+  --line-on-dark: rgba(17, 20, 38, .22);
 }
 
 /* ---- the names the older screens were written against ----

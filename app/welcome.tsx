@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { db } from '@/lib/db'
 import { mixed, duration } from '@/lib/bidi'
 import { PASS_PERCENT, TEST_SIZE } from '@/lib/grading'
+import { fieldMark } from '@/lib/field-mark'
+import { Icon } from '@/app/ds'
 import { Band } from './ui/Band'
 import { Container } from './ui/Container'
 import { ButtonLink } from './ui/Button'
@@ -38,7 +40,7 @@ export default async function Welcome() {
   return (
     <div className="land">
       <section className="land-hero" aria-labelledby="land-title">
-        <p className="eyebrow">منصة تعلّم برمجة بالعربي</p>
+        <p className="m-eyebrow">منصة تعلّم برمجة بالعربي</p>
         <h1 id="land-title">مسار: خط واحد واضح من أول درس لحد أول شغل.</h1>
         <p className="lede">
           {tracks.length} مجال برمجة، كل مجال مقسّم محطات على خط واحد. كل محطة فيها مواضيع بمصادرها الرسمية، دروس
@@ -84,19 +86,21 @@ export default async function Welcome() {
           title={`${tracks.length} مجال تختار منهم`}
           action={<ButtonLink href="/register" variant="secondary">ابدأ بأي مجال</ButtonLink>}
         />
-        <div className="field-grid">
+        <ul className="m-rows">
           {tracks.map(t => (
-            <article key={t.id} className="fieldcard">
-              <p className="fieldcard-name"><bdi>{t.title}</bdi></p>
-              <p className="fieldcard-goal">{mixed(t.goal)}</p>
-              <p className="meta">
-                <span className="pill num">{t.phases.length} محطة</span>
-                <span className="pill pill--quiet num">المدة: {duration(t.duration)}</span>
-              </p>
-              <div className="foot"><span className="pill pill--quiet">الدروس و الاختبار بعد التسجيل</span></div>
-            </article>
+            <li key={t.id}>
+              <div className="m-lrow">
+                <span className="m-lrow__mark"><Icon name={fieldMark(t.slug)} size={20} /></span>
+                <span className="m-lrow__main">
+                  <span className="m-lrow__title"><bdi>{t.title}</bdi></span>
+                  <span className="land-goal">{mixed(t.goal)}</span>
+                  <span className="m-lrow__meta"><span className="m-num">{t.phases.length}</span> محطة · المدة {duration(t.duration)}</span>
+                </span>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
+        <p className="land-note">الدروس و الاختبارات بتفتح بعد التسجيل. المدد دي تقديرات من المنهج الأصلي، ومش مؤكدة.</p>
       </section>
 
       {lesson && (

@@ -5,24 +5,9 @@ import { db } from '@/lib/db'
 import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
 import { mixed, duration } from '@/lib/bidi'
-import { Bar, ButtonLink, Icon, type IconName } from '@/app/ds'
+import { Bar, ButtonLink, Icon } from '@/app/ds'
+import { fieldMark } from '@/lib/field-mark'
 export const dynamic = 'force-dynamic'
-
-// Each field keeps its own mark, so the grid reads as eleven different journeys rather than one card
-// repeated eleven times. The colour comes from --track-<slug> in tokens.css.
-const MARK: Record<string, IconName> = {
-  backend: 'code',
-  web: 'layout',
-  'ui-design': 'palette',
-  pentesting: 'shield',
-  mobile: 'phone',
-  devops: 'server',
-  'data-engineering': 'database',
-  'qa-automation': 'bug',
-  desktop: 'monitor',
-  'game-dev': 'gamepad',
-  odoo: 'boxes',
-}
 
 export default async function Tracks() {
   const u = await requireUser()
@@ -48,7 +33,7 @@ export default async function Tracks() {
         const cur = t.phases.find(ph => ph.order === st.current) ?? t.phases[0]
         return (<article key={t.id} className="m-hero" data-track={t.slug}>
           <div className="m-hero__top">
-            <span className="m-mark"><Icon name={MARK[t.slug] ?? 'map'} size={22} /></span>
+            <span className="m-mark"><Icon name={fieldMark(t.slug)} size={22} /></span>
             <div className="m-hero__head">
               <p className="m-eyebrow">رحلتك الحالية</p>
               <h2 className="m-hero__title"><bdi>{t.title}</bdi></h2>
@@ -78,7 +63,7 @@ export default async function Tracks() {
           const hasTopics = t.phases.some(ph => ph.topics !== '[]')
           return (<li key={t.id}>
             <Link href={`/tracks/${t.slug}`} className="m-lrow">
-              <span className="m-lrow__mark"><Icon name={MARK[t.slug] ?? 'map'} size={20} /></span>
+              <span className="m-lrow__mark"><Icon name={fieldMark(t.slug)} size={20} /></span>
               <span className="m-lrow__main">
                 <span className="m-lrow__title"><bdi>{t.title}</bdi></span>
                 <span className="m-lrow__meta">

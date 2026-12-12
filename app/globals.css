@@ -884,10 +884,10 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
 
 .land-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-inner) }
 @media (min-width: 900px) { .land-facts { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+/* a number and its name, on a hairline. Not a card: the page has one heavy card and that is the lesson. */
 .land-fact {
   display: grid; gap: var(--space-tight); align-content: start;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
-  padding: var(--space-card); box-shadow: var(--shadow-card);
+  padding-block-start: var(--space-inner); border-block-start: 1px solid var(--line);
 }
 .land-fact .n { margin: 0; font-family: var(--font-display); font-size: var(--text-display-3); font-weight: 700; line-height: 1.1; color: var(--ink) }
 .land-fact .k { margin: 0; font-size: var(--text-caption); line-height: 1.6; color: var(--ink-2) }
@@ -899,8 +899,7 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
 @media (min-width: 768px) { .land-feats { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
 .land-feat {
   display: grid; gap: var(--space-snug); align-content: start;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
-  padding: var(--space-panel); box-shadow: var(--shadow-card);
+  padding-block-start: var(--space-inner); border-block-start: 1px solid var(--line);
 }
 .land-feat h3 { margin: 0; font-size: var(--text-display-5) }
 .land-feat p { margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
@@ -918,18 +917,16 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
 .land-lesson .src { padding-block: 0 }
 .land-lesson .fineprint { margin-block-start: var(--space-snug) }
 
+.land-goal { font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2) }
 .land-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-card) }
 @media (min-width: 768px) { .land-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 .land-step {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-inner); align-items: start;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
-  padding: var(--space-panel); box-shadow: var(--shadow-card); margin: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-inner); align-items: baseline;
+  padding-block-start: var(--space-inner); border-block-start: 1px solid var(--line); margin: 0;
 }
 .land-step .no {
-  display: inline-flex; align-items: center; justify-content: center;
-  inline-size: 30px; block-size: 30px; border-radius: var(--r-pill);
-  background: var(--accent-tint); color: var(--accent-ink);
-  font-family: var(--font-display); font-size: var(--text-caption); font-weight: 700; line-height: 1;
+  color: var(--primary-ink); background: none;
+  font-family: var(--font-display); font-size: var(--text-body); font-weight: 700; line-height: 1;
 }
 .land-step h3 { margin: 0; font-size: var(--text-body); font-weight: 700; line-height: 1.6 }
 .land-step p { margin: var(--space-tight) 0 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
@@ -940,10 +937,12 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
 .land-band h2 { margin: 0 }
 .land-band p { margin: 0; max-width: 56ch }
 .land-band .land-actions { margin-block-start: var(--space-card) }
-.ui-btn--light { background: var(--paper); border-color: var(--paper); color: var(--ink) }
-.ui-btn--light:hover { background: var(--band); border-color: var(--band); color: var(--ink) }
 .land-band .ui-btn--secondary { border-color: var(--line-on-dark); color: var(--on-dark) }
 .land-band .ui-btn--secondary:hover { background: var(--forest); border-color: var(--forest); color: var(--on-forest) }
+/* the light button carries its own ink: ButtonLink also emits --secondary, so the band rule below
+   would otherwise paint white text on the white fill. */
+.land-band .ui-btn--light,
+.land-band .ui-btn--light:hover { background: var(--paper); border-color: var(--paper); color: var(--ink) }
 
 /* ---- the two auth screens: the form on the reading side, the short story beside it ---- */
 .auth { display: grid; gap: var(--space-section); align-items: start; margin-block: var(--space-block) var(--space-section) }
