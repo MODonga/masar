@@ -15820,6 +15820,25 @@
   "key": "devops/5/0/3",
   "trackSlug": "devops",
   "phaseOrder": 5,
+  "topic": "Merge Conflict Resolution",
+  "sourceSlug": "git-book",
+  "lang": "bash",
+  "explanation": "التعارض بيحصل لما فرعين يعدلوا نفس السطور، و Git بيحط علامات في الملف و يسيبك تقرر.\nالملف بيتفضل في حالة تعارض لحد ما تعمل add بعد التعديل، و بعدها الدمج بيكمل.",
+  "code": "git init -q -b main r && cd r\ngit config user.email a@b && git config user.name a\necho one > f.txt && git add . && git commit -qm one\ngit checkout -qb side\necho side > f.txt && git commit -qam side\ngit checkout -q main\necho main > f.txt && git commit -qam main\ngit merge side >/dev/null 2>&1\nu=$(git diff --name-only --diff-filter=U | paste -sd, -)\necho fixed > f.txt && git add f.txt && git commit -qm fix\necho \"conflict $u | resolved $(git ls-files -u | wc -l)\"",
+  "expected": "conflict f.txt | resolved 0\n",
+  "exercise": "افتح الملف وقت التعارض و شوف علامات <<<<<<< و =======، و اشرح وظيفة كل علامة.",
+  "passCheck": [
+   "بتصنع تعارض حقيقي و تشوفه في diff",
+   "بتتحقق إن التعارض اختفى بعد الحل"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "devops/5/0/4",
+  "trackSlug": "devops",
+  "phaseOrder": 5,
   "topic": "Rebase vs Merge",
   "sourceSlug": "git-book",
   "lang": "bash",
@@ -15836,7 +15855,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "devops/5/0/4",
+  "key": "devops/5/0/5",
   "trackSlug": "devops",
   "phaseOrder": 5,
   "topic": "Remotes & Tracking Branches",
@@ -15855,7 +15874,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "devops/5/0/5",
+  "key": "devops/5/0/6",
   "trackSlug": "devops",
   "phaseOrder": 5,
   "topic": "Tags & Releases",
@@ -15874,7 +15893,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "devops/5/0/6",
+  "key": "devops/5/0/7",
   "trackSlug": "devops",
   "phaseOrder": 5,
   "topic": "Distributed Workflows",
@@ -15893,7 +15912,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "devops/5/0/7",
+  "key": "devops/5/0/8",
   "trackSlug": "devops",
   "phaseOrder": 5,
   "topic": "Fork & Pull Request Flow",
@@ -15908,25 +15927,6 @@
    "بتتحقق إن الدمج وصل للفرع الأساسي"
   ],
   "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "devops/5/0/8",
-  "trackSlug": "devops",
-  "phaseOrder": 5,
-  "topic": "Merge Conflict Resolution",
-  "sourceSlug": "git-book",
-  "lang": "bash",
-  "explanation": "التعارض بيحصل لما فرعين يعدلوا نفس السطور، و Git بيحط علامات في الملف و يسيبك تقرر.\nالملف بيتفضل في حالة تعارض لحد ما تعمل add بعد التعديل، و بعدها الدمج بيكمل.",
-  "code": "git init -q -b main r && cd r\ngit config user.email a@b && git config user.name a\necho one > f.txt && git add . && git commit -qm one\ngit checkout -qb side\necho side > f.txt && git commit -qam side\ngit checkout -q main\necho main > f.txt && git commit -qam main\ngit merge side >/dev/null 2>&1\nu=$(git diff --name-only --diff-filter=U | paste -sd, -)\necho fixed > f.txt && git add f.txt && git commit -qm fix\necho \"conflict $u | resolved $(git ls-files -u | wc -l)\"",
-  "expected": "conflict f.txt | resolved 0\n",
-  "exercise": "افتح الملف وقت التعارض و شوف علامات <<<<<<< و =======، و اشرح وظيفة كل علامة.",
-  "passCheck": [
-   "بتصنع تعارض حقيقي و تشوفه في diff",
-   "بتتحقق إن التعارض اختفى بعد الحل"
-  ],
-  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
@@ -15972,18 +15972,18 @@
   "key": "devops/6/0/1",
   "trackSlug": "devops",
   "phaseOrder": 6,
-  "topic": "Dockerfile Instructions",
-  "sourceSlug": "docker-dockerfile",
+  "topic": "Container Lifecycle & docker run",
+  "sourceSlug": "docker-run",
   "lang": "python",
-  "explanation": "الـ Dockerfile ملف تعليمات متسلسلة: FROM بيحدد الأساس، RUN بينفذ أمر وقت البناء، COPY بينقل ملفات.\nكل تعليمة بتبني طبقة، و ترتيبهم هو اللي بيحدد كفاءة الكاش و حجم الصورة.",
-  "code": "text = '''FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"main.py\"]'''\nlines = [l.strip() for l in text.splitlines() if l.strip()]\nins = [l.split()[0] for l in lines]\nbase = lines[0].split()[1]\nprint('instructions', len(ins), '| base', base)",
-  "expected": "instructions 6 | base python:3.12-slim\n",
-  "exercise": "ضيف تعليمة ENV قبل CMD، و شغّل تاني، و شوف عدد التعليمات و إزاي الترتيب بيتحسب.",
+  "explanation": "الحاوية بتعدي بحالات: created بعد الإنشاء، running بعد التشغيل، exited لما العملية الأساسية تخلص.\nلو العملية الأساسية خلصت، الحاوية بتقف، حتى لو فيه أوامر تانية ممكن تشتغل.",
+  "code": "states = {'created': ['running'], 'running': ['exited'],\n          'exited': []}\npath = ['created']\ncur = 'created'\nfor target in ['running', 'exited']:\n    if target in states[cur]:\n        cur = target\n        path.append(cur)\nprint(' -> '.join(path), '| final', cur)",
+  "expected": "created -> running -> exited | final exited\n",
+  "exercise": "خلي العملية الأساسية تخرج بكود 1، و اشرح الفرق بين exit 0 و exit 1 في تشخيص الخدمة.",
   "passCheck": [
-   "بتقرا التعليمات بترتيبها و تحدد الأساس",
-   "بتفهم إن كل تعليمة بتضيف طبقة"
+   "بتوضح تسلسل حالات الحاوية",
+   "بتفهم إن نهاية العملية الأساسية بتقفل الحاوية"
   ],
-  "estMinutes": 30,
+  "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
@@ -16048,16 +16048,16 @@
   "key": "devops/6/0/2",
   "trackSlug": "devops",
   "phaseOrder": 6,
-  "topic": "Multi-Stage Builds",
-  "sourceSlug": "docker-build",
+  "topic": "Dockerfile Instructions",
+  "sourceSlug": "docker-dockerfile",
   "lang": "python",
-  "explanation": "البناء متعدد المراحل بيستخدم صورة كاملة للبناء و صورة صغيرة للتشغيل، و بينقل الناتج بس.\nالنتيجة إن الصورة النهائية بتفقد أدوات البناء و الحزم اللي مش محتاجة، فحجمها يقل كتير.",
-  "code": "builder = {'python': 120, 'build-tools': 200, 'wheel': 3}\nfinal = {'runtime': 45, 'wheel': 3}\nb = sum(builder.values())\nf = sum(final.values())\nprint('builder', str(b) + 'MB', '| final', str(f) + 'MB',\n      '| saved', str(b - f) + 'MB')",
-  "expected": "builder 323MB | final 48MB | saved 275MB\n",
-  "exercise": "احسب نسبة التوفير لو أدوات البناء كانت 500 ميجا، و اكتب النتيجة بصيغة ميجابايت.",
+  "explanation": "الـ Dockerfile ملف تعليمات متسلسلة: FROM بيحدد الأساس، RUN بينفذ أمر وقت البناء، COPY بينقل ملفات.\nكل تعليمة بتبني طبقة، و ترتيبهم هو اللي بيحدد كفاءة الكاش و حجم الصورة.",
+  "code": "text = '''FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"main.py\"]'''\nlines = [l.strip() for l in text.splitlines() if l.strip()]\nins = [l.split()[0] for l in lines]\nbase = lines[0].split()[1]\nprint('instructions', len(ins), '| base', base)",
+  "expected": "instructions 6 | base python:3.12-slim\n",
+  "exercise": "ضيف تعليمة ENV قبل CMD، و شغّل تاني، و شوف عدد التعليمات و إزاي الترتيب بيتحسب.",
   "passCheck": [
-   "بتحسب حجم كل مرحلة لوحدها",
-   "بتفهم إن المرحلة النهائية بتاخد الناتج بس"
+   "بتقرا التعليمات بترتيبها و تحدد الأساس",
+   "بتفهم إن كل تعليمة بتضيف طبقة"
   ],
   "estMinutes": 30,
   "status": "published",
@@ -16086,6 +16086,25 @@
   "key": "devops/6/0/4",
   "trackSlug": "devops",
   "phaseOrder": 6,
+  "topic": "Multi-Stage Builds",
+  "sourceSlug": "docker-build",
+  "lang": "python",
+  "explanation": "البناء متعدد المراحل بيستخدم صورة كاملة للبناء و صورة صغيرة للتشغيل، و بينقل الناتج بس.\nالنتيجة إن الصورة النهائية بتفقد أدوات البناء و الحزم اللي مش محتاجة، فحجمها يقل كتير.",
+  "code": "builder = {'python': 120, 'build-tools': 200, 'wheel': 3}\nfinal = {'runtime': 45, 'wheel': 3}\nb = sum(builder.values())\nf = sum(final.values())\nprint('builder', str(b) + 'MB', '| final', str(f) + 'MB',\n      '| saved', str(b - f) + 'MB')",
+  "expected": "builder 323MB | final 48MB | saved 275MB\n",
+  "exercise": "احسب نسبة التوفير لو أدوات البناء كانت 500 ميجا، و اكتب النتيجة بصيغة ميجابايت.",
+  "passCheck": [
+   "بتحسب حجم كل مرحلة لوحدها",
+   "بتفهم إن المرحلة النهائية بتاخد الناتج بس"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "devops/6/0/5",
+  "trackSlug": "devops",
+  "phaseOrder": 6,
   "topic": "Image Layers & Registries",
   "sourceSlug": "docker-storage",
   "lang": "python",
@@ -16098,25 +16117,6 @@
    "بتفهم إن الـ digest بيتحقق من سلامة المحتوى"
   ],
   "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "devops/6/0/5",
-  "trackSlug": "devops",
-  "phaseOrder": 6,
-  "topic": "Container Lifecycle & docker run",
-  "sourceSlug": "docker-run",
-  "lang": "python",
-  "explanation": "الحاوية بتعدي بحالات: created بعد الإنشاء، running بعد التشغيل، exited لما العملية الأساسية تخلص.\nلو العملية الأساسية خلصت، الحاوية بتقف، حتى لو فيه أوامر تانية ممكن تشتغل.",
-  "code": "states = {'created': ['running'], 'running': ['exited'],\n          'exited': []}\npath = ['created']\ncur = 'created'\nfor target in ['running', 'exited']:\n    if target in states[cur]:\n        cur = target\n        path.append(cur)\nprint(' -> '.join(path), '| final', cur)",
-  "expected": "created -> running -> exited | final exited\n",
-  "exercise": "خلي العملية الأساسية تخرج بكود 1، و اشرح الفرق بين exit 0 و exit 1 في تشخيص الخدمة.",
-  "passCheck": [
-   "بتوضح تسلسل حالات الحاوية",
-   "بتفهم إن نهاية العملية الأساسية بتقفل الحاوية"
-  ],
-  "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-09"
  },

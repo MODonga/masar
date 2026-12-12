@@ -35104,231 +35104,6 @@
   "lessonKey": "devops/5/0/3",
   "phaseKey": "devops/5",
   "kind": "concept",
-  "prompt": "ليه الـ rebase بيغير هاش الـ commits؟",
-  "options": [
-   "لأنه بيعيد إنشاء الـ commits بأب مختلف",
-   "لأنه بيغير الملفات",
-   "لأنه بيمسح الفرع",
-   "لأنه بيستخدم الدمج"
-  ],
-  "correctIndex": 0,
-  "why": "تغيير الأب بيغير محتوى الـ commit فبيتغير الهاش."
- },
- {
-  "id": "devops/5/0/3#q2",
-  "lessonKey": "devops/5/0/3",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إمتى تتجنب rebase؟",
-  "options": [
-   "لما الفرع منشور و ناس تانية بتبني عليه",
-   "لما يكون الفرع محلي",
-   "لما تكون لوحدك على الفرع",
-   "لما تحب ترتب الـ commits"
-  ],
-  "correctIndex": 0,
-  "why": "إعادة الكتابة بتكسر تاريخ اللي بنى على الفرع."
- },
- {
-  "id": "devops/5/0/3#q3",
-  "lessonKey": "devops/5/0/3",
-  "phaseKey": "devops/5",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
-  "options": [
-   "merge parents 2 | rebase parents 1",
-   "merge parents 1 | rebase parents 1",
-   "merge parents 2 | rebase parents 2",
-   "merge parents 1 | rebase parents 2"
-  ],
-  "correctIndex": 0,
-  "why": "commit الدمج ليه والدين، و بعد الـ rebase كل commit ليه والد واحد."
- },
- {
-  "id": "devops/5/0/4#q1",
-  "lessonKey": "devops/5/0/4",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إيه فايدة -u مع git push؟",
-  "options": [
-   "بيربط الفرع المحلي بالفرع على الريموت للمرات الجاية",
-   "بيمسح الفرع بعد الدفع",
-   "بيعمل rebase قبل الدفع",
-   "بيغير اسم الفرع"
-  ],
-  "correctIndex": 0,
-  "why": "الربط بيخلي push و pull يعرفوا الهدف من غير بارامترات."
- },
- {
-  "id": "devops/5/0/4#q2",
-  "lessonKey": "devops/5/0/4",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إيه الفرق بين origin/main و main؟",
-  "options": [
-   "origin/main مرجع محلي لآخر حالة شافها Git من الريموت",
-   "main موجود على السيرفر بس",
-   "origin/main فرع قديم",
-   "مفيش فرق"
-  ],
-  "correctIndex": 0,
-  "why": "المراجع البعيدة نسخة محلية بتتحدث مع fetch."
- },
- {
-  "id": "devops/5/0/4#q3",
-  "lessonKey": "devops/5/0/4",
-  "phaseKey": "devops/5",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الأمر بالظبط؟",
-  "options": [
-   "origin/main",
-   "main",
-   "origin",
-   "origin/HEAD"
-  ],
-  "correctIndex": 0,
-  "why": "HEAD على الريموت بيشاور على main، فالمرجع المتتبع اسمه origin/main."
- },
- {
-  "id": "devops/5/0/5#q1",
-  "lessonKey": "devops/5/0/5",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إيه الفرق بين tag خفيف و tag مشروح؟",
-  "options": [
-   "المشروح كائن مستقل فيه رسالة و بيانات المُوسِّم",
-   "الخفيف أبطأ",
-   "المشروح بيتحرك مع الفرع",
-   "مفيش فرق"
-  ],
-  "correctIndex": 0,
-  "why": "الوسم المشروح بيتحفظ ككائن و بيشاور على الـ commit."
- },
- {
-  "id": "devops/5/0/5#q2",
-  "lessonKey": "devops/5/0/5",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "ليه تستخدم tags للإصدارات بدل الفروع؟",
-  "options": [
-   "لأن الوسم ثابت مش بيتحرك مع الـ commits الجديدة",
-   "لأنه أسرع في الدفع",
-   "لأنه بيشتغل من غير ريموت",
-   "لأنه بيمنع التعديل على الملفات"
-  ],
-  "correctIndex": 0,
-  "why": "الفرع بيتحرك، الوسم بيفضل على نفس النسخة."
- },
- {
-  "id": "devops/5/0/5#q3",
-  "lessonKey": "devops/5/0/5",
-  "phaseKey": "devops/5",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
-  "options": [
-   "tags v1.0 | type tag",
-   "tags v1.0 | type commit",
-   "tags v1.0 | type blob",
-   "tags | type tag"
-  ],
-  "correctIndex": 0,
-  "why": "الوسم المشروح نوعه tag، و هو بيشاور على الـ commit."
- },
- {
-  "id": "devops/5/0/6#q1",
-  "lessonKey": "devops/5/0/6",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "ليه الـ push بيرفض لو حد دفع قبلك؟",
-  "options": [
-   "عشان الدفع لازم يبني على آخر حالة على الريموت",
-   "لأن الريموت واقع",
-   "لأن الفرع اتمسح",
-   "لأن الرسالة طويلة"
-  ],
-  "correctIndex": 0,
-  "why": "Git بيرفض الدفع اللي بيكتب تاريخ مختلف من غير دمج."
- },
- {
-  "id": "devops/5/0/6#q2",
-  "lessonKey": "devops/5/0/6",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إيه اللي بيعمله git pull؟",
-  "options": [
-   "fetch ثم دمج أو rebase للفرع المتتبع",
-   "دفع التغييرات",
-   "مسح الفروع القديمة",
-   "إنشاء ريموت جديد"
-  ],
-  "correctIndex": 0,
-  "why": "pull = fetch + merge (أو rebase لو مظبوط)."
- },
- {
-  "id": "devops/5/0/6#q3",
-  "lessonKey": "devops/5/0/6",
-  "phaseKey": "devops/5",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
-  "options": [
-   "a 2 | b 2",
-   "a 1 | b 2",
-   "a 2 | b 1",
-   "a 1 | b 1"
-  ],
-  "correctIndex": 0,
-  "why": "b سحب الـ commit الأول و بنى عليه، فالاتنين عندهم نفس التاريخ بعد الدفع."
- },
- {
-  "id": "devops/5/0/7#q1",
-  "lessonKey": "devops/5/0/7",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إيه اللي بيميز نموذج الفورك عن الفروع داخل نفس المستودع؟",
-  "options": [
-   "المساهم مش محتاج صلاحية كتابة على المستودع الأصلي",
-   "الفورك أسرع",
-   "الفورك بيمنع المراجعة",
-   "مفيش فرق"
-  ],
-  "correctIndex": 0,
-  "why": "الدفع بيحصل في نسخة المساهم، و الدمج بيتم بمراجعة."
- },
- {
-  "id": "devops/5/0/7#q2",
-  "lessonKey": "devops/5/0/7",
-  "phaseKey": "devops/5",
-  "kind": "concept",
-  "prompt": "إيه فايدة طلب الدمج؟",
-  "options": [
-   "بيخلي التغيير يتراجع و يتناقش قبل ما يدخل الفرع الأساسي",
-   "بيشتغل كاختبار تلقائي بس",
-   "بيمسح الفرع بعد الدمج",
-   "بيدفع الكود مباشرة"
-  ],
-  "correctIndex": 0,
-  "why": "الطلب بيجمع الفرق و المراجعة و نتائج الاختبارات في مكان واحد."
- },
- {
-  "id": "devops/5/0/7#q3",
-  "lessonKey": "devops/5/0/7",
-  "phaseKey": "devops/5",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
-  "options": [
-   "upstream has pr: 1",
-   "upstream has pr: 0",
-   "upstream has pr: 2",
-   "upstream has pr: 3"
-  ],
-  "correctIndex": 0,
-  "why": "الفرع المدمج موجود في main مرة واحدة."
- },
- {
-  "id": "devops/5/0/8#q1",
-  "lessonKey": "devops/5/0/8",
-  "phaseKey": "devops/5",
-  "kind": "concept",
   "prompt": "إيه معنى الملفات اللي في diff --diff-filter=U؟",
   "options": [
    "ملفات لسه فيها تعارض و محتاجة حل",
@@ -35340,8 +35115,8 @@
   "why": "U معناها unmerged، و دي اللي لازم تحلها."
  },
  {
-  "id": "devops/5/0/8#q2",
-  "lessonKey": "devops/5/0/8",
+  "id": "devops/5/0/3#q2",
+  "lessonKey": "devops/5/0/3",
   "phaseKey": "devops/5",
   "kind": "concept",
   "prompt": "إيه اللي بيخلي Git يعرف إن التعارض اتحل؟",
@@ -35355,8 +35130,8 @@
   "why": "الـ add هو اللي بيعلّم Git إن الملف اتحل."
  },
  {
-  "id": "devops/5/0/8#q3",
-  "lessonKey": "devops/5/0/8",
+  "id": "devops/5/0/3#q3",
+  "lessonKey": "devops/5/0/3",
   "phaseKey": "devops/5",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
@@ -35368,6 +35143,231 @@
   ],
   "correctIndex": 0,
   "why": "ملف واحد اتعارض، و بعد الحل مبقى فيه أي مدخل غير مدمج."
+ },
+ {
+  "id": "devops/5/0/4#q1",
+  "lessonKey": "devops/5/0/4",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "ليه الـ rebase بيغير هاش الـ commits؟",
+  "options": [
+   "لأنه بيعيد إنشاء الـ commits بأب مختلف",
+   "لأنه بيغير الملفات",
+   "لأنه بيمسح الفرع",
+   "لأنه بيستخدم الدمج"
+  ],
+  "correctIndex": 0,
+  "why": "تغيير الأب بيغير محتوى الـ commit فبيتغير الهاش."
+ },
+ {
+  "id": "devops/5/0/4#q2",
+  "lessonKey": "devops/5/0/4",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إمتى تتجنب rebase؟",
+  "options": [
+   "لما الفرع منشور و ناس تانية بتبني عليه",
+   "لما يكون الفرع محلي",
+   "لما تكون لوحدك على الفرع",
+   "لما تحب ترتب الـ commits"
+  ],
+  "correctIndex": 0,
+  "why": "إعادة الكتابة بتكسر تاريخ اللي بنى على الفرع."
+ },
+ {
+  "id": "devops/5/0/4#q3",
+  "lessonKey": "devops/5/0/4",
+  "phaseKey": "devops/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
+  "options": [
+   "merge parents 2 | rebase parents 1",
+   "merge parents 1 | rebase parents 1",
+   "merge parents 2 | rebase parents 2",
+   "merge parents 1 | rebase parents 2"
+  ],
+  "correctIndex": 0,
+  "why": "commit الدمج ليه والدين، و بعد الـ rebase كل commit ليه والد واحد."
+ },
+ {
+  "id": "devops/5/0/5#q1",
+  "lessonKey": "devops/5/0/5",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إيه فايدة -u مع git push؟",
+  "options": [
+   "بيربط الفرع المحلي بالفرع على الريموت للمرات الجاية",
+   "بيمسح الفرع بعد الدفع",
+   "بيعمل rebase قبل الدفع",
+   "بيغير اسم الفرع"
+  ],
+  "correctIndex": 0,
+  "why": "الربط بيخلي push و pull يعرفوا الهدف من غير بارامترات."
+ },
+ {
+  "id": "devops/5/0/5#q2",
+  "lessonKey": "devops/5/0/5",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين origin/main و main؟",
+  "options": [
+   "origin/main مرجع محلي لآخر حالة شافها Git من الريموت",
+   "main موجود على السيرفر بس",
+   "origin/main فرع قديم",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "المراجع البعيدة نسخة محلية بتتحدث مع fetch."
+ },
+ {
+  "id": "devops/5/0/5#q3",
+  "lessonKey": "devops/5/0/5",
+  "phaseKey": "devops/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الأمر بالظبط؟",
+  "options": [
+   "origin/main",
+   "main",
+   "origin",
+   "origin/HEAD"
+  ],
+  "correctIndex": 0,
+  "why": "HEAD على الريموت بيشاور على main، فالمرجع المتتبع اسمه origin/main."
+ },
+ {
+  "id": "devops/5/0/6#q1",
+  "lessonKey": "devops/5/0/6",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين tag خفيف و tag مشروح؟",
+  "options": [
+   "المشروح كائن مستقل فيه رسالة و بيانات المُوسِّم",
+   "الخفيف أبطأ",
+   "المشروح بيتحرك مع الفرع",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الوسم المشروح بيتحفظ ككائن و بيشاور على الـ commit."
+ },
+ {
+  "id": "devops/5/0/6#q2",
+  "lessonKey": "devops/5/0/6",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "ليه تستخدم tags للإصدارات بدل الفروع؟",
+  "options": [
+   "لأن الوسم ثابت مش بيتحرك مع الـ commits الجديدة",
+   "لأنه أسرع في الدفع",
+   "لأنه بيشتغل من غير ريموت",
+   "لأنه بيمنع التعديل على الملفات"
+  ],
+  "correctIndex": 0,
+  "why": "الفرع بيتحرك، الوسم بيفضل على نفس النسخة."
+ },
+ {
+  "id": "devops/5/0/6#q3",
+  "lessonKey": "devops/5/0/6",
+  "phaseKey": "devops/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
+  "options": [
+   "tags v1.0 | type tag",
+   "tags v1.0 | type commit",
+   "tags v1.0 | type blob",
+   "tags | type tag"
+  ],
+  "correctIndex": 0,
+  "why": "الوسم المشروح نوعه tag، و هو بيشاور على الـ commit."
+ },
+ {
+  "id": "devops/5/0/7#q1",
+  "lessonKey": "devops/5/0/7",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "ليه الـ push بيرفض لو حد دفع قبلك؟",
+  "options": [
+   "عشان الدفع لازم يبني على آخر حالة على الريموت",
+   "لأن الريموت واقع",
+   "لأن الفرع اتمسح",
+   "لأن الرسالة طويلة"
+  ],
+  "correctIndex": 0,
+  "why": "Git بيرفض الدفع اللي بيكتب تاريخ مختلف من غير دمج."
+ },
+ {
+  "id": "devops/5/0/7#q2",
+  "lessonKey": "devops/5/0/7",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله git pull؟",
+  "options": [
+   "fetch ثم دمج أو rebase للفرع المتتبع",
+   "دفع التغييرات",
+   "مسح الفروع القديمة",
+   "إنشاء ريموت جديد"
+  ],
+  "correctIndex": 0,
+  "why": "pull = fetch + merge (أو rebase لو مظبوط)."
+ },
+ {
+  "id": "devops/5/0/7#q3",
+  "lessonKey": "devops/5/0/7",
+  "phaseKey": "devops/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
+  "options": [
+   "a 2 | b 2",
+   "a 1 | b 2",
+   "a 2 | b 1",
+   "a 1 | b 1"
+  ],
+  "correctIndex": 0,
+  "why": "b سحب الـ commit الأول و بنى عليه، فالاتنين عندهم نفس التاريخ بعد الدفع."
+ },
+ {
+  "id": "devops/5/0/8#q1",
+  "lessonKey": "devops/5/0/8",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز نموذج الفورك عن الفروع داخل نفس المستودع؟",
+  "options": [
+   "المساهم مش محتاج صلاحية كتابة على المستودع الأصلي",
+   "الفورك أسرع",
+   "الفورك بيمنع المراجعة",
+   "مفيش فرق"
+  ],
+  "correctIndex": 0,
+  "why": "الدفع بيحصل في نسخة المساهم، و الدمج بيتم بمراجعة."
+ },
+ {
+  "id": "devops/5/0/8#q2",
+  "lessonKey": "devops/5/0/8",
+  "phaseKey": "devops/5",
+  "kind": "concept",
+  "prompt": "إيه فايدة طلب الدمج؟",
+  "options": [
+   "بيخلي التغيير يتراجع و يتناقش قبل ما يدخل الفرع الأساسي",
+   "بيشتغل كاختبار تلقائي بس",
+   "بيمسح الفرع بعد الدمج",
+   "بيدفع الكود مباشرة"
+  ],
+  "correctIndex": 0,
+  "why": "الطلب بيجمع الفرق و المراجعة و نتائج الاختبارات في مكان واحد."
+ },
+ {
+  "id": "devops/5/0/8#q3",
+  "lessonKey": "devops/5/0/8",
+  "phaseKey": "devops/5",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
+  "options": [
+   "upstream has pr: 1",
+   "upstream has pr: 0",
+   "upstream has pr: 2",
+   "upstream has pr: 3"
+  ],
+  "correctIndex": 0,
+  "why": "الفرع المدمج موجود في main مرة واحدة."
  },
  {
   "id": "devops/5/0/9#q1",
@@ -35464,30 +35464,30 @@
   "lessonKey": "devops/6/0/1",
   "phaseKey": "devops/6",
   "kind": "concept",
-  "prompt": "ليه بنحط COPY requirements.txt قبل COPY . .؟",
+  "prompt": "ليه الحاوية بتقف لما العملية الأساسية تخلص؟",
   "options": [
-   "عشان طبقة تثبيت الحزم تفضل في الكاش لو الكود اتغير",
-   "عشان الملف أصغر",
-   "عشان Python محتاج كده",
-   "عشان الترتيب مش مهم"
+   "لأن الحاوية معناها العملية دي، مش نظام تشغيل كامل شغال",
+   "لأن الذاكرة بتخلص",
+   "لأن الشبكة بتتقفل",
+   "لأن الصورة بتتمسح"
   ],
   "correctIndex": 0,
-  "why": "لو نسخت الكود الأول، أي تعديل بيلغي كاش تثبيت الحزم."
+  "why": "الحاوية بتعيش طول ما PID 1 شغال."
  },
  {
   "id": "devops/6/0/1#q2",
   "lessonKey": "devops/6/0/1",
   "phaseKey": "devops/6",
   "kind": "concept",
-  "prompt": "إيه الفرق بين RUN و CMD؟",
+  "prompt": "إيه معنى exit code غير صفر؟",
   "options": [
-   "RUN بيتنفذ وقت البناء، و CMD هو أمر التشغيل الافتراضي للحاوية",
-   "CMD بيتنفذ وقت البناء",
-   "RUN بيتنفذ عند التشغيل",
-   "مفيش فرق"
+   "العملية الأساسية فشلت، و ده مؤشر مهم في التشخيص",
+   "الحاوية شغالة عادي",
+   "الصورة تالفة",
+   "الـ Dockerfile غلط"
   ],
   "correctIndex": 0,
-  "why": "RUN بيبني الطبقة، CMD بيوصف أمر التشغيل."
+  "why": "كود الخروج هو أول إشارة للحالة في docker ps -a."
  },
  {
   "id": "devops/6/0/1#q3",
@@ -35496,13 +35496,13 @@
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
   "options": [
-   "instructions 6 | base python:3.12-slim",
-   "instructions 5 | base python:3.12-slim",
-   "instructions 6 | base python",
-   "instructions 6 | base /app"
+   "created -> running -> exited | final exited",
+   "created -> exited | final exited",
+   "running -> exited | final exited",
+   "created -> running | final running"
   ],
   "correctIndex": 0,
-  "why": "ست تعليمات في الملف، و الأساس هو صورة python:3.12-slim."
+  "why": "المسار بيمشي على الحالات المسموحة، و بينتهي عند exited."
  },
  {
   "id": "devops/6/0/10#q1",
@@ -35644,30 +35644,30 @@
   "lessonKey": "devops/6/0/2",
   "phaseKey": "devops/6",
   "kind": "concept",
-  "prompt": "إيه اللي بيوصل من مرحلة البناء للمرحلة النهائية؟",
+  "prompt": "ليه بنحط COPY requirements.txt قبل COPY . .؟",
   "options": [
-   "الملفات المنسوخة بـ COPY --from بس",
-   "كل حزم البناء",
-   "الصورة كاملة",
-   "الـ Dockerfile"
+   "عشان طبقة تثبيت الحزم تفضل في الكاش لو الكود اتغير",
+   "عشان الملف أصغر",
+   "عشان Python محتاج كده",
+   "عشان الترتيب مش مهم"
   ],
   "correctIndex": 0,
-  "why": "COPY --from بينقل المسار المطلوب فقط."
+  "why": "لو نسخت الكود الأول، أي تعديل بيلغي كاش تثبيت الحزم."
  },
  {
   "id": "devops/6/0/2#q2",
   "lessonKey": "devops/6/0/2",
   "phaseKey": "devops/6",
   "kind": "concept",
-  "prompt": "ليه الصورة النهائية أصغر بكتير؟",
+  "prompt": "إيه الفرق بين RUN و CMD؟",
   "options": [
-   "لأن أدوات البناء و المترجمات مش موجودة فيها",
-   "لأنها مضغوطة",
-   "لأنها بتستخدم نواة تانية",
-   "لأنها بتحذف الملفات عند التشغيل"
+   "RUN بيتنفذ وقت البناء، و CMD هو أمر التشغيل الافتراضي للحاوية",
+   "CMD بيتنفذ وقت البناء",
+   "RUN بيتنفذ عند التشغيل",
+   "مفيش فرق"
   ],
   "correctIndex": 0,
-  "why": "الأدوات الثقيلة بتفضل في مرحلة البناء و بتترمي."
+  "why": "RUN بيبني الطبقة، CMD بيوصف أمر التشغيل."
  },
  {
   "id": "devops/6/0/2#q3",
@@ -35676,13 +35676,13 @@
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
   "options": [
-   "builder 323MB | final 48MB | saved 275MB",
-   "builder 320MB | final 48MB | saved 272MB",
-   "builder 323MB | final 45MB | saved 278MB",
-   "builder 323MB | final 48MB | saved 275"
+   "instructions 6 | base python:3.12-slim",
+   "instructions 5 | base python:3.12-slim",
+   "instructions 6 | base python",
+   "instructions 6 | base /app"
   ],
   "correctIndex": 0,
-  "why": "مجموع البناء 323، و النهائي 48، و الفرق 275 ميجا."
+  "why": "ست تعليمات في الملف، و الأساس هو صورة python:3.12-slim."
  },
  {
   "id": "devops/6/0/3#q1",
@@ -35734,6 +35734,51 @@
   "lessonKey": "devops/6/0/4",
   "phaseKey": "devops/6",
   "kind": "concept",
+  "prompt": "إيه اللي بيوصل من مرحلة البناء للمرحلة النهائية؟",
+  "options": [
+   "الملفات المنسوخة بـ COPY --from بس",
+   "كل حزم البناء",
+   "الصورة كاملة",
+   "الـ Dockerfile"
+  ],
+  "correctIndex": 0,
+  "why": "COPY --from بينقل المسار المطلوب فقط."
+ },
+ {
+  "id": "devops/6/0/4#q2",
+  "lessonKey": "devops/6/0/4",
+  "phaseKey": "devops/6",
+  "kind": "concept",
+  "prompt": "ليه الصورة النهائية أصغر بكتير؟",
+  "options": [
+   "لأن أدوات البناء و المترجمات مش موجودة فيها",
+   "لأنها مضغوطة",
+   "لأنها بتستخدم نواة تانية",
+   "لأنها بتحذف الملفات عند التشغيل"
+  ],
+  "correctIndex": 0,
+  "why": "الأدوات الثقيلة بتفضل في مرحلة البناء و بتترمي."
+ },
+ {
+  "id": "devops/6/0/4#q3",
+  "lessonKey": "devops/6/0/4",
+  "phaseKey": "devops/6",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
+  "options": [
+   "builder 323MB | final 48MB | saved 275MB",
+   "builder 320MB | final 48MB | saved 272MB",
+   "builder 323MB | final 45MB | saved 278MB",
+   "builder 323MB | final 48MB | saved 275"
+  ],
+  "correctIndex": 0,
+  "why": "مجموع البناء 323، و النهائي 48، و الفرق 275 ميجا."
+ },
+ {
+  "id": "devops/6/0/5#q1",
+  "lessonKey": "devops/6/0/5",
+  "phaseKey": "devops/6",
+  "kind": "concept",
   "prompt": "إيه وظيفة الـ digest في الـ registry؟",
   "options": [
    "بيتحقق إن المحتوى اللي اتسحب هو نفسه اللي اتنشر",
@@ -35745,8 +35790,8 @@
   "why": "الهاش بيربط المحتوى بالاسم، فأي تغيير بيبان."
  },
  {
-  "id": "devops/6/0/4#q2",
-  "lessonKey": "devops/6/0/4",
+  "id": "devops/6/0/5#q2",
+  "lessonKey": "devops/6/0/5",
   "phaseKey": "devops/6",
   "kind": "concept",
   "prompt": "ليه الطبقات المشتركة بتوفر مساحة على القرص؟",
@@ -35760,8 +35805,8 @@
   "why": "التطابق بالـ digest بيخلي الطبقة الواحدة تخدم صور كتير."
  },
  {
-  "id": "devops/6/0/4#q3",
-  "lessonKey": "devops/6/0/4",
+  "id": "devops/6/0/5#q3",
+  "lessonKey": "devops/6/0/5",
   "phaseKey": "devops/6",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -35773,51 +35818,6 @@
   ],
   "correctIndex": 0,
   "why": "طبقتين في الـ manifest، و الـ digest محسوب من نفس المحتوى."
- },
- {
-  "id": "devops/6/0/5#q1",
-  "lessonKey": "devops/6/0/5",
-  "phaseKey": "devops/6",
-  "kind": "concept",
-  "prompt": "ليه الحاوية بتقف لما العملية الأساسية تخلص؟",
-  "options": [
-   "لأن الحاوية معناها العملية دي، مش نظام تشغيل كامل شغال",
-   "لأن الذاكرة بتخلص",
-   "لأن الشبكة بتتقفل",
-   "لأن الصورة بتتمسح"
-  ],
-  "correctIndex": 0,
-  "why": "الحاوية بتعيش طول ما PID 1 شغال."
- },
- {
-  "id": "devops/6/0/5#q2",
-  "lessonKey": "devops/6/0/5",
-  "phaseKey": "devops/6",
-  "kind": "concept",
-  "prompt": "إيه معنى exit code غير صفر؟",
-  "options": [
-   "العملية الأساسية فشلت، و ده مؤشر مهم في التشخيص",
-   "الحاوية شغالة عادي",
-   "الصورة تالفة",
-   "الـ Dockerfile غلط"
-  ],
-  "correctIndex": 0,
-  "why": "كود الخروج هو أول إشارة للحالة في docker ps -a."
- },
- {
-  "id": "devops/6/0/5#q3",
-  "lessonKey": "devops/6/0/5",
-  "phaseKey": "devops/6",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
-  "options": [
-   "created -> running -> exited | final exited",
-   "created -> exited | final exited",
-   "running -> exited | final exited",
-   "created -> running | final running"
-  ],
-  "correctIndex": 0,
-  "why": "المسار بيمشي على الحالات المسموحة، و بينتهي عند exited."
  },
  {
   "id": "devops/6/0/6#q1",

@@ -360,6 +360,10 @@
         "source": "git-branches"
        },
        {
+        "name": "Merge Conflict Resolution",
+        "source": "git-book"
+       },
+       {
         "name": "Rebase vs Merge",
         "source": "git-book"
        },
@@ -378,10 +382,6 @@
        {
         "name": "Fork & Pull Request Flow",
         "source": "git-distributed"
-       },
-       {
-        "name": "Merge Conflict Resolution",
-        "source": "git-book"
        },
        {
         "name": "Interactive Staging",
@@ -410,24 +410,24 @@
         "source": "docker-start"
        },
        {
-        "name": "Dockerfile Instructions",
-        "source": "docker-dockerfile"
+        "name": "Container Lifecycle & docker run",
+        "source": "docker-run"
        },
        {
-        "name": "Multi-Stage Builds",
-        "source": "docker-build"
+        "name": "Dockerfile Instructions",
+        "source": "docker-dockerfile"
        },
        {
         "name": "Build Context & Layer Cache",
         "source": "docker-build"
        },
        {
-        "name": "Image Layers & Registries",
-        "source": "docker-storage"
+        "name": "Multi-Stage Builds",
+        "source": "docker-build"
        },
        {
-        "name": "Container Lifecycle & docker run",
-        "source": "docker-run"
+        "name": "Image Layers & Registries",
+        "source": "docker-storage"
        },
        {
         "name": "Volumes & Bind Mounts",

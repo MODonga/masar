@@ -1934,6 +1934,10 @@
        "source": "git-branches"
       },
       {
+       "name": "Merge Conflict Resolution",
+       "source": "git-book"
+      },
+      {
        "name": "Rebase vs Merge",
        "source": "git-book"
       },
@@ -1952,10 +1956,6 @@
       {
        "name": "Fork & Pull Request Flow",
        "source": "git-distributed"
-      },
-      {
-       "name": "Merge Conflict Resolution",
-       "source": "git-book"
       },
       {
        "name": "Interactive Staging",
@@ -1985,24 +1985,24 @@
        "source": "docker-start"
       },
       {
-       "name": "Dockerfile Instructions",
-       "source": "docker-dockerfile"
+       "name": "Container Lifecycle & docker run",
+       "source": "docker-run"
       },
       {
-       "name": "Multi-Stage Builds",
-       "source": "docker-build"
+       "name": "Dockerfile Instructions",
+       "source": "docker-dockerfile"
       },
       {
        "name": "Build Context & Layer Cache",
        "source": "docker-build"
       },
       {
-       "name": "Image Layers & Registries",
-       "source": "docker-storage"
+       "name": "Multi-Stage Builds",
+       "source": "docker-build"
       },
       {
-       "name": "Container Lifecycle & docker run",
-       "source": "docker-run"
+       "name": "Image Layers & Registries",
+       "source": "docker-storage"
       },
       {
        "name": "Volumes & Bind Mounts",
@@ -9776,7 +9776,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/5/0/3",
+   "key": "devops/5/0/4",
    "trackSlug": "devops",
    "phaseOrder": 5,
    "topic": "Rebase vs Merge",
@@ -9795,7 +9795,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/5/0/4",
+   "key": "devops/5/0/5",
    "trackSlug": "devops",
    "phaseOrder": 5,
    "topic": "Remotes & Tracking Branches",
@@ -9814,7 +9814,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/5/0/5",
+   "key": "devops/5/0/6",
    "trackSlug": "devops",
    "phaseOrder": 5,
    "topic": "Tags & Releases",
@@ -9833,7 +9833,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/5/0/6",
+   "key": "devops/5/0/7",
    "trackSlug": "devops",
    "phaseOrder": 5,
    "topic": "Distributed Workflows",
@@ -9852,7 +9852,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/5/0/7",
+   "key": "devops/5/0/8",
    "trackSlug": "devops",
    "phaseOrder": 5,
    "topic": "Fork & Pull Request Flow",
@@ -9871,7 +9871,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/5/0/8",
+   "key": "devops/5/0/3",
    "trackSlug": "devops",
    "phaseOrder": 5,
    "topic": "Merge Conflict Resolution",
@@ -9928,7 +9928,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/6/0/1",
+   "key": "devops/6/0/2",
    "trackSlug": "devops",
    "phaseOrder": 6,
    "topic": "Dockerfile Instructions",
@@ -10004,7 +10004,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/6/0/2",
+   "key": "devops/6/0/4",
    "trackSlug": "devops",
    "phaseOrder": 6,
    "topic": "Multi-Stage Builds",
@@ -10042,7 +10042,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/6/0/4",
+   "key": "devops/6/0/5",
    "trackSlug": "devops",
    "phaseOrder": 6,
    "topic": "Image Layers & Registries",
@@ -10061,7 +10061,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "devops/6/0/5",
+   "key": "devops/6/0/1",
    "trackSlug": "devops",
    "phaseOrder": 6,
    "topic": "Container Lifecycle & docker run",
@@ -22458,8 +22458,8 @@
    "why": "الفرعين بقوا مدمجين في main، فالاتنين ظاهرين في قائمة المدمج."
   },
   {
-   "id": "devops/5/0/3#q1",
-   "lessonKey": "devops/5/0/3",
+   "id": "devops/5/0/4#q1",
+   "lessonKey": "devops/5/0/4",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "ليه الـ rebase بيغير هاش الـ commits؟",
@@ -22473,8 +22473,8 @@
    "why": "تغيير الأب بيغير محتوى الـ commit فبيتغير الهاش."
   },
   {
-   "id": "devops/5/0/3#q2",
-   "lessonKey": "devops/5/0/3",
+   "id": "devops/5/0/4#q2",
+   "lessonKey": "devops/5/0/4",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إمتى تتجنب rebase؟",
@@ -22488,8 +22488,8 @@
    "why": "إعادة الكتابة بتكسر تاريخ اللي بنى على الفرع."
   },
   {
-   "id": "devops/5/0/3#q3",
-   "lessonKey": "devops/5/0/3",
+   "id": "devops/5/0/4#q3",
+   "lessonKey": "devops/5/0/4",
    "phaseKey": "devops/5",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
@@ -22503,8 +22503,8 @@
    "why": "commit الدمج ليه والدين، و بعد الـ rebase كل commit ليه والد واحد."
   },
   {
-   "id": "devops/5/0/4#q1",
-   "lessonKey": "devops/5/0/4",
+   "id": "devops/5/0/5#q1",
+   "lessonKey": "devops/5/0/5",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه فايدة -u مع git push؟",
@@ -22518,8 +22518,8 @@
    "why": "الربط بيخلي push و pull يعرفوا الهدف من غير بارامترات."
   },
   {
-   "id": "devops/5/0/4#q2",
-   "lessonKey": "devops/5/0/4",
+   "id": "devops/5/0/5#q2",
+   "lessonKey": "devops/5/0/5",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه الفرق بين origin/main و main؟",
@@ -22533,8 +22533,8 @@
    "why": "المراجع البعيدة نسخة محلية بتتحدث مع fetch."
   },
   {
-   "id": "devops/5/0/4#q3",
-   "lessonKey": "devops/5/0/4",
+   "id": "devops/5/0/5#q3",
+   "lessonKey": "devops/5/0/5",
    "phaseKey": "devops/5",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الأمر بالظبط؟",
@@ -22548,8 +22548,8 @@
    "why": "HEAD على الريموت بيشاور على main، فالمرجع المتتبع اسمه origin/main."
   },
   {
-   "id": "devops/5/0/5#q1",
-   "lessonKey": "devops/5/0/5",
+   "id": "devops/5/0/6#q1",
+   "lessonKey": "devops/5/0/6",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه الفرق بين tag خفيف و tag مشروح؟",
@@ -22563,8 +22563,8 @@
    "why": "الوسم المشروح بيتحفظ ككائن و بيشاور على الـ commit."
   },
   {
-   "id": "devops/5/0/5#q2",
-   "lessonKey": "devops/5/0/5",
+   "id": "devops/5/0/6#q2",
+   "lessonKey": "devops/5/0/6",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "ليه تستخدم tags للإصدارات بدل الفروع؟",
@@ -22578,8 +22578,8 @@
    "why": "الفرع بيتحرك، الوسم بيفضل على نفس النسخة."
   },
   {
-   "id": "devops/5/0/5#q3",
-   "lessonKey": "devops/5/0/5",
+   "id": "devops/5/0/6#q3",
+   "lessonKey": "devops/5/0/6",
    "phaseKey": "devops/5",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
@@ -22593,8 +22593,8 @@
    "why": "الوسم المشروح نوعه tag، و هو بيشاور على الـ commit."
   },
   {
-   "id": "devops/5/0/6#q1",
-   "lessonKey": "devops/5/0/6",
+   "id": "devops/5/0/7#q1",
+   "lessonKey": "devops/5/0/7",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "ليه الـ push بيرفض لو حد دفع قبلك؟",
@@ -22608,8 +22608,8 @@
    "why": "Git بيرفض الدفع اللي بيكتب تاريخ مختلف من غير دمج."
   },
   {
-   "id": "devops/5/0/6#q2",
-   "lessonKey": "devops/5/0/6",
+   "id": "devops/5/0/7#q2",
+   "lessonKey": "devops/5/0/7",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه اللي بيعمله git pull؟",
@@ -22623,8 +22623,8 @@
    "why": "pull = fetch + merge (أو rebase لو مظبوط)."
   },
   {
-   "id": "devops/5/0/6#q3",
-   "lessonKey": "devops/5/0/6",
+   "id": "devops/5/0/7#q3",
+   "lessonKey": "devops/5/0/7",
    "phaseKey": "devops/5",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
@@ -22638,8 +22638,8 @@
    "why": "b سحب الـ commit الأول و بنى عليه، فالاتنين عندهم نفس التاريخ بعد الدفع."
   },
   {
-   "id": "devops/5/0/7#q1",
-   "lessonKey": "devops/5/0/7",
+   "id": "devops/5/0/8#q1",
+   "lessonKey": "devops/5/0/8",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه اللي بيميز نموذج الفورك عن الفروع داخل نفس المستودع؟",
@@ -22653,8 +22653,8 @@
    "why": "الدفع بيحصل في نسخة المساهم، و الدمج بيتم بمراجعة."
   },
   {
-   "id": "devops/5/0/7#q2",
-   "lessonKey": "devops/5/0/7",
+   "id": "devops/5/0/8#q2",
+   "lessonKey": "devops/5/0/8",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه فايدة طلب الدمج؟",
@@ -22668,8 +22668,8 @@
    "why": "الطلب بيجمع الفرق و المراجعة و نتائج الاختبارات في مكان واحد."
   },
   {
-   "id": "devops/5/0/7#q3",
-   "lessonKey": "devops/5/0/7",
+   "id": "devops/5/0/8#q3",
+   "lessonKey": "devops/5/0/8",
    "phaseKey": "devops/5",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
@@ -22683,8 +22683,8 @@
    "why": "الفرع المدمج موجود في main مرة واحدة."
   },
   {
-   "id": "devops/5/0/8#q1",
-   "lessonKey": "devops/5/0/8",
+   "id": "devops/5/0/3#q1",
+   "lessonKey": "devops/5/0/3",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه معنى الملفات اللي في diff --diff-filter=U؟",
@@ -22698,8 +22698,8 @@
    "why": "U معناها unmerged، و دي اللي لازم تحلها."
   },
   {
-   "id": "devops/5/0/8#q2",
-   "lessonKey": "devops/5/0/8",
+   "id": "devops/5/0/3#q2",
+   "lessonKey": "devops/5/0/3",
    "phaseKey": "devops/5",
    "kind": "concept",
    "prompt": "إيه اللي بيخلي Git يعرف إن التعارض اتحل؟",
@@ -22713,8 +22713,8 @@
    "why": "الـ add هو اللي بيعلّم Git إن الملف اتحل."
   },
   {
-   "id": "devops/5/0/8#q3",
-   "lessonKey": "devops/5/0/8",
+   "id": "devops/5/0/3#q3",
+   "lessonKey": "devops/5/0/3",
    "phaseKey": "devops/5",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه السكربت بالظبط؟",
@@ -22908,8 +22908,8 @@
    "why": "الصورة 3 طبقات، و الحاوية 4 بعد إضافة طبقة الكتابة، و الحاوية الجديدة بتبدأ بـ 4."
   },
   {
-   "id": "devops/6/0/1#q1",
-   "lessonKey": "devops/6/0/1",
+   "id": "devops/6/0/2#q1",
+   "lessonKey": "devops/6/0/2",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "ليه بنحط COPY requirements.txt قبل COPY . .؟",
@@ -22923,8 +22923,8 @@
    "why": "لو نسخت الكود الأول، أي تعديل بيلغي كاش تثبيت الحزم."
   },
   {
-   "id": "devops/6/0/1#q2",
-   "lessonKey": "devops/6/0/1",
+   "id": "devops/6/0/2#q2",
+   "lessonKey": "devops/6/0/2",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "إيه الفرق بين RUN و CMD؟",
@@ -22938,8 +22938,8 @@
    "why": "RUN بيبني الطبقة، CMD بيوصف أمر التشغيل."
   },
   {
-   "id": "devops/6/0/1#q3",
-   "lessonKey": "devops/6/0/1",
+   "id": "devops/6/0/2#q3",
+   "lessonKey": "devops/6/0/2",
    "phaseKey": "devops/6",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -22953,8 +22953,8 @@
    "why": "ست تعليمات في الملف، و الأساس هو صورة python:3.12-slim."
   },
   {
-   "id": "devops/6/0/2#q1",
-   "lessonKey": "devops/6/0/2",
+   "id": "devops/6/0/4#q1",
+   "lessonKey": "devops/6/0/4",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "إيه اللي بيوصل من مرحلة البناء للمرحلة النهائية؟",
@@ -22968,8 +22968,8 @@
    "why": "COPY --from بينقل المسار المطلوب فقط."
   },
   {
-   "id": "devops/6/0/2#q2",
-   "lessonKey": "devops/6/0/2",
+   "id": "devops/6/0/4#q2",
+   "lessonKey": "devops/6/0/4",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "ليه الصورة النهائية أصغر بكتير؟",
@@ -22983,8 +22983,8 @@
    "why": "الأدوات الثقيلة بتفضل في مرحلة البناء و بتترمي."
   },
   {
-   "id": "devops/6/0/2#q3",
-   "lessonKey": "devops/6/0/2",
+   "id": "devops/6/0/4#q3",
+   "lessonKey": "devops/6/0/4",
    "phaseKey": "devops/6",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -23043,8 +23043,8 @@
    "why": "أول تعليمتين زي ما هما، و التالتة اتغيرت فالباقي كله اتبدل."
   },
   {
-   "id": "devops/6/0/4#q1",
-   "lessonKey": "devops/6/0/4",
+   "id": "devops/6/0/5#q1",
+   "lessonKey": "devops/6/0/5",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "إيه وظيفة الـ digest في الـ registry؟",
@@ -23058,8 +23058,8 @@
    "why": "الهاش بيربط المحتوى بالاسم، فأي تغيير بيبان."
   },
   {
-   "id": "devops/6/0/4#q2",
-   "lessonKey": "devops/6/0/4",
+   "id": "devops/6/0/5#q2",
+   "lessonKey": "devops/6/0/5",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "ليه الطبقات المشتركة بتوفر مساحة على القرص؟",
@@ -23073,8 +23073,8 @@
    "why": "التطابق بالـ digest بيخلي الطبقة الواحدة تخدم صور كتير."
   },
   {
-   "id": "devops/6/0/4#q3",
-   "lessonKey": "devops/6/0/4",
+   "id": "devops/6/0/5#q3",
+   "lessonKey": "devops/6/0/5",
    "phaseKey": "devops/6",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
@@ -23088,8 +23088,8 @@
    "why": "طبقتين في الـ manifest، و الـ digest محسوب من نفس المحتوى."
   },
   {
-   "id": "devops/6/0/5#q1",
-   "lessonKey": "devops/6/0/5",
+   "id": "devops/6/0/1#q1",
+   "lessonKey": "devops/6/0/1",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "ليه الحاوية بتقف لما العملية الأساسية تخلص؟",
@@ -23103,8 +23103,8 @@
    "why": "الحاوية بتعيش طول ما PID 1 شغال."
   },
   {
-   "id": "devops/6/0/5#q2",
-   "lessonKey": "devops/6/0/5",
+   "id": "devops/6/0/1#q2",
+   "lessonKey": "devops/6/0/1",
    "phaseKey": "devops/6",
    "kind": "concept",
    "prompt": "إيه معنى exit code غير صفر؟",
@@ -23118,8 +23118,8 @@
    "why": "كود الخروج هو أول إشارة للحالة في docker ps -a."
   },
   {
-   "id": "devops/6/0/5#q3",
-   "lessonKey": "devops/6/0/5",
+   "id": "devops/6/0/1#q3",
+   "lessonKey": "devops/6/0/1",
    "phaseKey": "devops/6",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط؟",
