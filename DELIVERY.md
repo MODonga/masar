@@ -38,3 +38,15 @@ npx next dev                                  # 5) التشغيل على http://
 - **الإيميل اختياري في التشغيل**: من غير `RESEND_API_KEY` الحساب بيتعمل و لينك التأكيد و لينك استعادة الباسورد بيتولدوا و يتخزنوا، و الإرسال بيتسجل في اللوج كـ `mail: not configured`. عشان الإرسال يشتغل: مفتاح Resend في `RESEND_API_KEY`، و `MAIL_FROM`، و `APP_URL` بالعنوان اللي اللينكات هتفتح عليه. من غير دومين متأكد في Resend، الإرسال بيوصل لعنوان صاحب الحساب بس (`onboarding@resend.dev`).
 - **الحساب الأول** بيتعمل من `/register` عادي؛ مفيش حساب أدمن و لا لوحة إدارة (متسجلين في `LIMITATIONS.md` كـ features مش bugs).
 - **الاختبار** 20 سؤال من بنك المحطة، الاجتياز 90%، و أحسن محاولة هي اللي بتتحسب.
+
+## Editing content: part files only
+
+Content lives in `content-src/parts/*.json`. `content/lessons.json`, `content/questions.json` and
+`content/sources.json` are build output: `python3 content-src/merge_parts.py` rebuilds them from the
+parts every time, so any edit made directly to the merged file is silently thrown away by the next
+merge. Fix content in the part that owns it (and in the matching `fields-*.json` when an item's
+source or position changes), then merge.
+
+This cost real time once: sentence fixes applied to `content/lessons.json` kept disappearing after
+each merge, so the readability count kept climbing back to where it started. After moving the same
+fixes into the part files the count held (147 to 29 flags).
