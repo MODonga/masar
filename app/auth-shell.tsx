@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ButtonLink } from './ds'
 import type { ReactNode } from 'react'
 
 // The frame the auth screens sit in: the form on the reading side, and beside it the short version of
@@ -26,7 +27,7 @@ export function AuthShell({ title, lede, children, footer }: {
           <li><span className="tick" aria-hidden="true">✓</span><span>كل درس فيه مثال اتشغّل فعلاً، و المصدر الرسمي جنبه بتاريخه.</span></li>
           <li><span className="tick" aria-hidden="true">✓</span><span>مفيش مؤقت: بتختبر لما تكون جاهز، و لازم 90% عشان المحطة اللي بعدها تفتح.</span></li>
         </ul>
-        <p><Link href="/">شوف المنصة الأول</Link></p>
+        <p className="auth-aside__go"><ButtonLink href="/" variant="secondary">شوف المنصة الأول</ButtonLink></p>
       </aside>
     </div>
   )

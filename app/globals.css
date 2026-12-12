@@ -950,15 +950,14 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
   .auth { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: var(--space-section); align-items: center }
 }
 .auth-card {
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card);
-  box-shadow: var(--shadow-card); padding: var(--space-roomy);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: var(--space-roomy);
 }
 @media (min-width: 640px) { .auth-card { padding: var(--space-pad) } }
 .auth-card .eyebrow { margin: 0 0 var(--space-snug) }
 .auth-card h1 { font-size: var(--text-display-3); margin: 0 0 var(--space-tight) }
 .auth-card .lede { margin: 0 0 var(--space-panel); max-width: 40ch }
 .auth-card form.stack { max-width: none; margin: 0; gap: var(--space-card) }
-.auth-card label { font-size: var(--text-caption); font-weight: 600; color: var(--ink) }
 .auth-card .fineprint { font-weight: 400 }
 /* an error is structure, not a hue: a rule on the reading side of the box */
 .auth-card .err {
@@ -973,15 +972,20 @@ a.fieldcard:hover .cardlink { text-decoration: underline; text-underline-offset:
   font-size: var(--text-body-sm); line-height: 1.8; color: var(--ink-2);
 }
 .auth-aside { display: grid; gap: var(--space-card); align-content: start; max-width: 46ch }
+.auth-aside__go { margin-block-start: var(--space-snug) }
 .auth-aside h2 { margin: 0; font-size: var(--text-display-4) }
 .auth-aside p { margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2); max-width: 100% }
-.auth-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-snug); direction: rtl }
-.auth-list li {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-snug); align-items: start;
-  direction: rtl;
-  margin: 0; font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2);
+.auth-list {
+  list-style: none; padding: 0; margin: 0; display: grid; direction: rtl;
+  border-block-start: 1px solid var(--line);
 }
-.auth-list .tick { color: var(--accent-ink); font-weight: 700; line-height: 1.7 }
+.auth-list li {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--space-snug); align-items: baseline;
+  direction: rtl; margin: 0; padding-block: var(--space-inner); border-block-end: 1px solid var(--line);
+  font-size: var(--text-body-sm); line-height: 1.85; color: var(--ink-2);
+}
+/* the mark is a mark, not a status: it takes the quiet ink, and colour stays for state */
+.auth-list .tick { color: var(--ink-3); font-weight: 700; line-height: 1.7; font-size: var(--text-caption) }
 
 /* ---- the first-run dashboard: a greeting, the three steps, and the fields to pick from ---- */
 .home-start { display: grid; gap: var(--space-section) }
