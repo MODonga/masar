@@ -65,5 +65,18 @@
  "game-dev/8/0/9": "unity-root-motion",
  "game-dev/8/0/10": "unity-humanoid-avatar",
  "game-dev/8/0/11": "unity-timeline",
- "game-dev/8/0/12": "unity-physics-performance"
+ "game-dev/8/0/12": "unity-physics-performance",
+ "game-dev/9/0/0": "unity-nav-inner-workings",
+ "game-dev/9/0/1": "unity-nav-bake",
+ "game-dev/9/0/2": "unity-nav-move",
+ "game-dev/9/0/3": "unity-nav-patrol",
+ "game-dev/9/0/4": "unity-nav-set-destination",
+ "game-dev/9/0/5": "unity-nav-link",
+ "game-dev/9/0/6": "unity-nav-obstacle",
+ "game-dev/9/0/7": "unity-state-machine",
+ "game-dev/9/0/8": "unity-behavior",
+ "game-dev/9/0/9": "unity-overlap-sphere",
+ "game-dev/9/0/10": "unity-nav-areas",
+ "game-dev/9/0/11": "unity-nav-mixing",
+ "game-dev/9/0/12": "unity-nav-overlay"
 }

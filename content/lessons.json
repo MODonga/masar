@@ -20462,6 +20462,513 @@
   ]
  },
  {
+  "key": "game-dev/9/0/0",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "AI in Games: Reactive vs Planned",
+  "sourceSlug": "unity-nav-inner-workings",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "مشكلتين لازم تحلهم",
+    "body": "عشان تحرك شخصية بذكاء، عندك مشكلتين: إزاي تفكر في الـ level عشان تلاقي الـ destination، و إزاي تتحرك لها فعليًا.",
+    "quotes": [
+     "When you want to intelligently move characters in your game (or agents as they are called in AI circles), you have to solve two problems: how to reason about the level to find the destination, then how to move there."
+    ]
+   },
+   {
+    "heading": "الـ global planning",
+    "body": "التخطيط البعيد (global) هو اللي بيدور على الـ corridor في العالم كله، و هو تشغيل غالي بياخد معالجة و ذاكرة.",
+    "quotes": [
+     "Global navigation is used to find the corridor across the world."
+    ]
+   },
+   {
+    "heading": "الـ local reaction",
+    "body": "التصرف المحلي (local) بيحدد إزاي تتحرك ناحية أقرب corner من غير ما تخبط في agents أو أجسام متحركة.",
+    "quotes": [
+     "Local navigation tries to figure out how to efficiently move towards the next corner without colliding with other agents or moving objects."
+    ]
+   }
+  ],
+  "exercise": "اكتب مثال من لعبة تعرفها: أنهي قرار فيها planned و أنهي قرار reactive، و ليه.",
+  "passCheck": [
+   "المشكلتين مذكورين",
+   "الفرق بين global و local مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/1",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "NavMesh Baking",
+  "sourceSlug": "unity-nav-bake",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ NavMesh بيعمل إيه",
+    "body": "بتعمل NavMesh عشان تحدد المساحة اللي الشخصية تقدر تتحرك فيها بذكاء.",
+    "quotes": [
+     "You need to create a NavMesh to define an area of your scene within which a character can navigate intelligently."
+    ]
+   },
+   {
+    "heading": "بتبنه إزاي",
+    "body": "بتضيف NavMesh Surface على الـ geometry، تظبط الإعدادات، و تدوس Bake.",
+    "quotes": [
+     "Select the scene geometry where you want to add the NavMesh."
+    ]
+   },
+   {
+    "heading": "الـ bake بيتكرر",
+    "body": "كل ما تغيّر الـ geometry أو الـ modifiers أو إعدادات الـ surface أو نوع الـ agent، تعيد الـ bake.",
+    "quotes": [
+     "You can bake the NavMesh again to update it each time you make changes to either the scene geometry, the NavMesh modifiers, the properties of the NavMesh Surface component, or the settings of the selected agent type."
+    ]
+   }
+  ],
+  "exercise": "اعمل bake لـ scene فيها سلم و سور، و اكتب إيه اللي اتغير في الـ NavMesh بعد ما عدلت السور.",
+  "passCheck": [
+   "خطوة الـ bake مذكورة",
+   "إعادة الـ bake بعد التغيير مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/10",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Pathfinding Cost & Areas",
+  "sourceSlug": "unity-nav-areas",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ area بتحدد إيه",
+    "body": "الـ Navigation Area بتحدد مدى صعوبة المشي على مساحة معينة، و ده مهم لاختيار المسار الأقل تكلفة.",
+    "quotes": [
+     "The Navigation Area defines how difficult it is to walk across a specific area."
+    ]
+   },
+   {
+    "heading": "الـ Area Mask",
+    "body": "كل agent عنده Area Mask بتحدد المساحات اللي يقدر يتحرك عليها.",
+    "quotes": [
+     "In addition, each NavMesh Agent has an Area Mask which you can use to specify which areas the agent can move on."
+    ]
+   },
+   {
+    "heading": "مثال الماء",
+    "body": "مساحة الماء بتتصعب بزيادة الـ cost، عشان المشي في ماء ضحل أبطأ.",
+    "quotes": [
+     "The Water area is made more costly to walk through by assigning it a higher cost, to deal with a scenario where walking in shallow water is slower."
+    ]
+   }
+  ],
+  "exercise": "اعمل area اسمها Mud بـ cost 3، خلي agent يعديها، و اكتب إزاي اتغير المسار.",
+  "passCheck": [
+   "تعريف الـ area مذكور",
+   "الـ Area Mask مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/11",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Group Coordination & Spawning",
+  "sourceSlug": "unity-nav-mixing",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "مش محتاج colliders",
+    "body": "الـ agents بتتفادى بعض من غير ما تضيف colliders فيزيائية.",
+    "quotes": [
+     "You don’t need to add physics colliders to NavMesh Agents for them to avoid each other"
+    ]
+   },
+   {
+    "heading": "أولوية التفادي",
+    "body": "بتدي الـ agent رقم صغير في avoidance priority (أولوية عالية) عشان اللاعب يعدي وسط الزحمة.",
+    "quotes": [
+     "Set players agent’s avoidance priority to a small number (high priority), to allow the player to brush through crowds"
+    ]
+   },
+   {
+    "heading": "بديل تاني",
+    "body": "أو تستخدم الأولويات عشان تخلي agents معينة تتفادى أكتر.",
+    "quotes": [
+     "Alternatively you can use priorities to make certain agents to be avoided more"
+    ]
+   }
+  ],
+  "exercise": "حط 10 agents في ممر ضيق و لاعب وسطهم، و اكتب إزاي الأولويات غيرت التصرف.",
+  "passCheck": [
+   "الاستغناء عن الـ colliders مذكور",
+   "الأولويات مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/12",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "AI Debugging & Tuning",
+  "sourceSlug": "unity-nav-overlay",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ overlay بيعرض إيه",
+    "body": "الـ AI Navigation overlay بتتحكم في عرض الـ surfaces و الـ agents و الـ GameObjects في الـ Scene view.",
+    "quotes": [
+     "The AI Navigation overlay allows you to control the display of NavMesh surfaces, agents, and GameObjects in the Scene view."
+    ]
+   },
+   {
+    "heading": "بتفيد في إيه",
+    "body": "بتستخدمها تساعدك في تصحيح مشاكل الـ navigation و الـ pathfinding.",
+    "quotes": [
+     "You can use it to help you debug any issues with AI Navigation and pathfinding."
+    ]
+   },
+   {
+    "heading": "تفاصيل مسار الـ agent",
+    "body": "فيها خيارات تعرض polygons المسار و nodes الاستعلام و الـ neighbors و الحوائط و التفادي.",
+    "quotes": [
+     "Display the path nodes explored during the pathfinding query in yellow."
+    ]
+   }
+  ],
+  "exercise": "شغّل الـ overlay على agent و اكتب أنهي خيار كشف لك مشكلة المسار.",
+  "passCheck": [
+   "دور الـ overlay مذكور",
+   "خيارات التصحيح مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/2",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "NavMeshAgent Movement",
+  "sourceSlug": "unity-nav-move",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الحركة بأمر واحد",
+    "body": "بتأمر الـ agent يحسب path بمجرد إنك تحط الـ destination في خاصية NavMeshAgent.destination.",
+    "quotes": [
+     "You can tell an agent to start calculating a path simply by setting the NavMeshAgent.destination property with the point you want the agent to move to."
+    ]
+   },
+   {
+    "heading": "بعد الحساب",
+    "body": "أول ما الحساب يخلص، الـ agent بيمشي على الـ path لوحده لحد ما يوصل.",
+    "quotes": [
+     "As soon as the calculation is finished, the agent will automatically move along the path until it reaches its destination."
+    ]
+   },
+   {
+    "heading": "شرط السكربت",
+    "body": "السكربت بيفترض إنك ضفت و ظبطت الـ NavMeshAgent من المحرر.",
+    "quotes": [
+     "Note that the script assumes you have already added and configured the NavMeshAgent component from the editor."
+    ]
+   }
+  ],
+  "exercise": "حط agent على cylinder و هدف على sphere، شغّل المشهد، و اكتب إيه اللي حصل في الـ Console.",
+  "passCheck": [
+   "طريقة بدء الحركة مذكورة",
+   "شرط وجود الـ component مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/3",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Patrol & Waypoints",
+  "sourceSlug": "unity-nav-patrol",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ patrol إيه",
+    "body": "كتير من الألعاب فيها NPCs بتلف المنطقة لوحدها في دورية.",
+    "quotes": [
+     "Many games feature NPCs that patrol automatically around the playing area."
+    ]
+   },
+   {
+    "heading": "ليه مش أقصر path",
+    "body": "لو استخدمت أقصر مسار بين نقطتين بس، الدوريات تبقى محدودة و متوقعة.",
+    "quotes": [
+     "merely using the shortest path between two points makes for a limited and predictable patrol route"
+    ]
+   },
+   {
+    "heading": "الحل",
+    "body": "بتحدد نقاط مهمة الـ NPC يعدي عليها و تمشي عليها بترتيب معين، زي المفترقات و الأركان في maze.",
+    "quotes": [
+     "You can get a more convincing patrol pattern by keeping a set of key points that are “useful” for the NPC to pass through and visiting them in some kind of sequence."
+    ]
+   }
+  ],
+  "exercise": "حط 4 نقاط patrol في مربع، شغّل الـ agent، و اكتب إزاي بيتصرف عند كل نقطة.",
+  "passCheck": [
+   "فكرة الـ patrol مذكورة",
+   "سبب اختيار النقاط مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/4",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Chase & Flee Behaviors",
+  "sourceSlug": "unity-nav-set-destination",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "تحديث الهدف كل frame",
+    "body": "SetDestination بيحدد أو يحدّث الـ destination، و بالتالي يبدأ حساب path جديد.",
+    "quotes": [
+     "Sets or updates the destination thus triggering the calculation for a new path."
+    ]
+   },
+   {
+    "heading": "الـ path مش فوري",
+    "body": "الـ path ممكن ما يبقاش جاهز غير بعد كام frame، و طول ما هو بيتحسب pathPending بتبقى true.",
+    "quotes": [
+     "Note that the path may not become available until after a few frames later. While the path is being computed, NavMeshAgent.pathPending will be true."
+    ]
+   },
+   {
+    "heading": "لما الـ path يبقى صالح",
+    "body": "أول ما path صالح يتوفر، الـ agent بيرجع يتحرك.",
+    "quotes": [
+     "If a valid path becomes available then the agent will resume movement."
+    ]
+   }
+  ],
+  "exercise": "اعمل حالة chase بتحدّث الـ destination كل frame، و اكتب إيه اللي بيحصل لما الهدف يبقى برة الـ NavMesh.",
+  "passCheck": [
+   "تحديث الـ destination مذكور",
+   "pathPending مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/5",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Off-Mesh Links",
+  "sourceSlug": "unity-nav-link",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "امتى تستخدم Link",
+    "body": "الـ NavMesh Links بتستخدمها لما تحتاج مسار يعدي برة سطح الـ NavMesh، زي نطة فوق خندق أو سور.",
+    "quotes": [
+     "Use NavMesh Links when you want to create paths that cross outside of the walkable navigation mesh surface."
+    ]
+   },
+   {
+    "heading": "إمتى الـ pathfinder يختاره",
+    "body": "الـ pathfinder بيرجع المسار اللي بيعدي على الـ link لو كان أقصر من المشي على الـ NavMesh.",
+    "quotes": [
+     "Pathfinding returns the path going through the NavMesh link if that path is shorter than walking along the NavMesh."
+    ]
+   },
+   {
+    "heading": "النطة بتتولد لوحدها",
+    "body": "الـ bake بيقدر يكتشف و يعمل links للنطات و النزلات الشائعة أوتوماتيك.",
+    "quotes": [
+     "The NavMesh bake process can detect and create common jump-across and drop-down links automatically."
+    ]
+   }
+  ],
+  "exercise": "اعمل link بين منصة عالية و الأرض، شغّل الـ agent، و اكتب إمتى اختار الـ link و إمتى لأ.",
+  "passCheck": [
+   "استخدام الـ link مذكور",
+   "توليد الـ links التلقائي مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/6",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Dynamic Obstacles",
+  "sourceSlug": "unity-nav-obstacle",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "طريقتين للتأثير",
+    "body": "الـ NavMesh Obstacle بيأثر على حركة الـ agent أثناء اللعب بطريقتين: إنه يعطّل، أو إنه يحفر في الـ NavMesh.",
+    "quotes": [
+     "NavMesh Obstacles can affect the NavMesh Agent’s navigation during the game in two ways:"
+    ]
+   },
+   {
+    "heading": "الحفر بيعمل إيه",
+    "body": "لما تفعّل الـ Carve، العائق بيحفر فتحة في الـ NavMesh و هو واقف، فالـ pathfinder بيلف حواليه.",
+    "quotes": [
+     "When Carve is enabled, the obstacle carves a hole in the NavMesh when stationary."
+    ]
+   },
+   {
+    "heading": "إمتى تفعّله",
+    "body": "الأفضل تفعّل الحفر للعوائق اللي بتسد الطريق بس بتتحرك، زي صناديق و براميل اللاعب يزقها.",
+    "quotes": [
+     "It’s good practice to turn on carving for NavMesh Obstacles that generally block navigation but can be moved by the player or other game events like explosions (for example, crates or barrels)."
+    ]
+   }
+  ],
+  "exercise": "جرّب صندوق بـ Carve مقفول و مفتوح، و اكتب الفرق في مسار الـ agent.",
+  "passCheck": [
+   "الطريقتين مذكورتين",
+   "نصيحة تفعيل الحفر مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/7",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "State Machines for Enemies",
+  "sourceSlug": "unity-state-machine",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ state machine إيه",
+    "body": "الـ state machine رسم بياني بيمثل سلوك نظام أو كائن، و فيه nodes بتمثل الحالات و خطوط بتمثل الانتقالات.",
+    "quotes": [
+     "A state machine is a diagram that represents the behavior of a system or an object."
+    ]
+   },
+   {
+    "heading": "حالة واحدة بس",
+    "body": "الـ state machine بتبقى في حالة واحدة في أي لحظة.",
+    "quotes": [
+     "A state machine is only in one state at a time."
+    ]
+   },
+   {
+    "heading": "امتى تنتقل",
+    "body": "بتفضل في نفس الحالة لحد ما شروط الانتقال تتحقق أو حركة معينة تخلص.",
+    "quotes": [
+     "It remains in the same state until the conditions for a transition are met or when a specific action completes."
+    ]
+   }
+  ],
+  "exercise": "ارسم state machine لعدو فيه idle و patrol و chase و attack، و اكتب شرط كل انتقال.",
+  "passCheck": [
+   "تعريف الـ state machine مذكور",
+   "شرط الانتقال مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/8",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Behavior Trees Concept",
+  "sourceSlug": "unity-behavior",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "Unity Behavior بيعمل إيه",
+    "body": "هو أداة بصرية لتأليف سلوكيات بتتحكم في الـ NPCs و منطق اللعب و الكائنات و تفاعلات المشهد.",
+    "quotes": [
+     "Unity Behavior is a visual tool for authoring behaviors that control non-player characters (NPCs), gameplay logic, objects, and scene interactions in Unity."
+    ]
+   },
+   {
+    "heading": "تسمية الـ graphs",
+    "body": "Unity بتسمي الـ behavior trees «behavior graphs» عشان توضح القدرات الإضافية بتاعتها.",
+    "quotes": [
+     "Unity refers to behavior trees as behavior graphs to highlight its advanced capabilities and added features."
+    ]
+   },
+   {
+    "heading": "الفرق عن الشجرة التقليدية",
+    "body": "غير الشجرة التقليدية، الـ behavior graphs بتسمح ببنية غير خطية الفروع فيها ترجع تدمج تاني.",
+    "quotes": [
+     "Unlike traditional behavior trees, behavior graphs in Unity Behavior allow for non-linear structures where branches can merge back, enabling more complex and interconnected behaviors."
+    ]
+   }
+  ],
+  "exercise": "قارن behavior tree بسيط لعدو مع state machine من الدرس اللي فات، و اكتب مين أنسب لمين.",
+  "passCheck": [
+   "دور الأداة مذكور",
+   "فرق الـ graphs عن الشجرة التقليدية مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/9/0/9",
+  "trackSlug": "game-dev",
+  "phaseOrder": 9,
+  "topic": "Perception: Vision & Hearing",
+  "sourceSlug": "unity-overlap-sphere",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "كشف بالقرب",
+    "body": "OverlapSphere بتحسب و تخزن الـ colliders اللي بتلمس أو جوه الكورة.",
+    "quotes": [
+     "Computes and stores colliders touching or inside the sphere."
+    ]
+   },
+   {
+    "heading": "بترجع إيه",
+    "body": "بترجع array فيه كل الـ colliders اللي بتلمس الكورة أو جواها.",
+    "quotes": [
+     "Returns an array with all colliders touching or inside the sphere."
+    ]
+   },
+   {
+    "heading": "الـ layer mask",
+    "body": "الـ layer mask بتحدد أنهي layers تتضمنها في الاستعلام، و بتحمي الأداء.",
+    "quotes": [
+     "A Layer mask defines which layers of colliders to include in the query."
+    ]
+   }
+  ],
+  "exercise": "اعمل نطاق سمع بكورة نصف قطرها 5، اطبع الأجسام اللي جواها، و اكتب إزاي تستخدم layer mask تفلتر اللاعب بس.",
+  "passCheck": [
+   "دور OverlapSphere مذكور",
+   "الـ layer mask مذكورة"
+  ]
+ },
+ {
   "key": "mobile/1/0/0",
   "trackSlug": "mobile",
   "phaseOrder": 1,

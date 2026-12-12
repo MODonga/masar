@@ -5485,55 +5485,55 @@
       "items": [
        {
         "name": "AI in Games: Reactive vs Planned",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-inner-workings"
        },
        {
         "name": "NavMesh Baking",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-bake"
        },
        {
         "name": "NavMeshAgent Movement",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-move"
        },
        {
         "name": "Patrol & Waypoints",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-patrol"
        },
        {
         "name": "Chase & Flee Behaviors",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-set-destination"
        },
        {
         "name": "Off-Mesh Links",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-link"
        },
        {
         "name": "Dynamic Obstacles",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-obstacle"
        },
        {
         "name": "State Machines for Enemies",
-        "source": "unity-scripting"
+        "source": "unity-state-machine"
        },
        {
         "name": "Behavior Trees Concept",
-        "source": "unity-scripting"
+        "source": "unity-behavior"
        },
        {
         "name": "Perception: Vision & Hearing",
-        "source": "unity-physics"
+        "source": "unity-overlap-sphere"
        },
        {
         "name": "Pathfinding Cost & Areas",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-areas"
        },
        {
         "name": "Group Coordination & Spawning",
-        "source": "unity-scripting"
+        "source": "unity-nav-mixing"
        },
        {
         "name": "AI Debugging & Tuning",
-        "source": "unity-ai-nav"
+        "source": "unity-nav-overlay"
        }
       ]
      }

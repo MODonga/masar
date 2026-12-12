@@ -42570,6 +42570,591 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/9/0/0#q1",
+  "lessonKey": "game-dev/9/0/0",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "إيه المشكلتين اللي لازم تحلهم عشان تحرك agent بذكاء؟",
+  "options": [
+   "تحديد الـ destination و التحرك لها",
+   "الألوان و الصوت",
+   "الحساب و الشبكة",
+   "الـ UI و الـ input"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/0#q2",
+  "lessonKey": "game-dev/9/0/0",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ global navigation بتعمل إيه؟",
+  "options": [
+   "بتدور على الـ corridor في العالم",
+   "بتظبط الأنيميشن",
+   "بتضبط الصوت",
+   "بتعمل build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/0#q3",
+  "lessonKey": "game-dev/9/0/0",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ local navigation بتفكر في إيه؟",
+  "options": [
+   "أقرب corner من غير تصادم",
+   "عدد الـ scenes",
+   "حجم الـ texture",
+   "سرعة النت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/1#q1",
+  "lessonKey": "game-dev/9/0/1",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ NavMesh بيعرّف إيه؟",
+  "options": [
+   "المساحة اللي الشخصية تتحرك فيها",
+   "ألوان المشهد",
+   "سرعة الأنيميشن",
+   "إعدادات الصوت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/1#q2",
+  "lessonKey": "game-dev/9/0/1",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "بتبني الـ NavMesh بإيه؟",
+  "options": [
+   "NavMesh Surface و Bake",
+   "Canvas و Button",
+   "Sprite و Tilemap",
+   "Rigidbody و Collider"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/1#q3",
+  "lessonKey": "game-dev/9/0/1",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "امتى تعيد الـ bake؟",
+  "options": [
+   "لما تغيّر الـ geometry أو الإعدادات",
+   "كل frame",
+   "كل ثانية",
+   "بعد كل build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/10#q1",
+  "lessonKey": "game-dev/9/0/10",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ Navigation Area بتحدد إيه؟",
+  "options": [
+   "صعوبة المشي على مساحة",
+   "عدد الـ agents",
+   "سرعة النت",
+   "حجم الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/10#q2",
+  "lessonKey": "game-dev/9/0/10",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ Area Mask بتاعة الـ agent بتحدد إيه؟",
+  "options": [
+   "المساحات اللي يقدر يتحرك عليها",
+   "ألوانه",
+   "صوته",
+   "سرعته القصوى"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/10#q3",
+  "lessonKey": "game-dev/9/0/10",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "ليه مساحة الماء بتاخد cost أعلى؟",
+  "options": [
+   "لأن المشي في ماء ضحل أبطأ",
+   "لأنها أجمل",
+   "لأنها أرخص",
+   "لأنها أعمق"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/11#q1",
+  "lessonKey": "game-dev/9/0/11",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ agents بتتفادى بعض من غير إيه؟",
+  "options": [
+   "colliders فيزيائية",
+   "NavMesh",
+   "cameras",
+   "scripts"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/11#q2",
+  "lessonKey": "game-dev/9/0/11",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "عشان اللاعب يعدي وسط الزحمة تعمل إيه؟",
+  "options": [
+   "avoidance priority صغير (أولوية عالية)",
+   "تحذف الـ agent",
+   "تكبّر الـ radius",
+   "توقف الـ NavMesh"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/11#q3",
+  "lessonKey": "game-dev/9/0/11",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الأولويات بتنفع في إيه كمان؟",
+  "options": [
+   "تخلي agents معينة تتفادى أكتر",
+   "تسرّع الـ build",
+   "تقلل الـ draw calls",
+   "تغير الألوان"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/12#q1",
+  "lessonKey": "game-dev/9/0/12",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ AI Navigation overlay بتتحكم في إيه؟",
+  "options": [
+   "عرض الـ surfaces و الـ agents و الـ GameObjects",
+   "سرعة اللعبة",
+   "عدد المستخدمين",
+   "الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/12#q2",
+  "lessonKey": "game-dev/9/0/12",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ overlay بتفيد في إيه؟",
+  "options": [
+   "تصحيح مشاكل الـ navigation",
+   "تغيير الألوان",
+   "زيادة الـ FPS",
+   "عمل deploy"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/12#q3",
+  "lessonKey": "game-dev/9/0/12",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "خيار Show Path Query Nodes بيعرض إيه؟",
+  "options": [
+   "الـ nodes اللي اتفحصت في الاستعلام",
+   "الـ materials",
+   "الأصوات",
+   "الـ prefabs"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/2#q1",
+  "lessonKey": "game-dev/9/0/2",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "بتأمر الـ agent يتحرك بإيه؟",
+  "options": [
+   "تحط قيمة في NavMeshAgent.destination",
+   "تدوس Play",
+   "تحذف الـ collider",
+   "تغير الـ material"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/2#q2",
+  "lessonKey": "game-dev/9/0/2",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "بعد حساب الـ path الـ agent بيعمل إيه؟",
+  "options": [
+   "بيمشي لوحده لحد الهدف",
+   "بيقف",
+   "بينادي Scene",
+   "بينشئ prefab"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/2#q3",
+  "lessonKey": "game-dev/9/0/2",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "السكربت بيفترض إيه؟",
+  "options": [
+   "إن الـ NavMeshAgent مضاف و مظبوط",
+   "إن فيه 2 كاميرات",
+   "إن اللعبة online",
+   "إن فيه صوت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/3#q1",
+  "lessonKey": "game-dev/9/0/3",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "ليه أقصر مسار بين نقطتين مش كفاية للـ patrol؟",
+  "options": [
+   "بيخلي الدورية محدودة و متوقعة",
+   "بيكسر اللعبة",
+   "بيزوّد الـ draw calls",
+   "بيحذف الـ NavMesh"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/3#q2",
+  "lessonKey": "game-dev/9/0/3",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "إزاي تعمل patrol مقنع؟",
+  "options": [
+   "نقاط مهمة و ترتيب زيارتها",
+   "مسار عشوائي كل frame",
+   "كاميرا متحركة",
+   "صوت متكرر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/3#q3",
+  "lessonKey": "game-dev/9/0/3",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "مثال نقاط مهمة في maze إيه؟",
+  "options": [
+   "المفترقات و الأركان",
+   "الـ UI",
+   "الـ materials",
+   "الـ shaders"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/4#q1",
+  "lessonKey": "game-dev/9/0/4",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "SetDestination بيعمل إيه؟",
+  "options": [
+   "بيحدد أو يحدّث الـ destination و يبدأ حساب path",
+   "بيحذف الـ agent",
+   "بيغير الكاميرا",
+   "بيوقف الفيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/4#q2",
+  "lessonKey": "game-dev/9/0/4",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "pathPending بتبقى true امتى؟",
+  "options": [
+   "طول ما الـ path بيتحسب",
+   "لما الـ agent يقف",
+   "لما الـ scene تحمّل",
+   "لما الـ build يخلص"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/4#q3",
+  "lessonKey": "game-dev/9/0/4",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "لما path صالح يتوفر؟",
+  "options": [
+   "الـ agent بيرجع يتحرك",
+   "الـ agent بيتحذف",
+   "الـ scene بتقفل",
+   "الـ NavMesh بيتحفر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/5#q1",
+  "lessonKey": "game-dev/9/0/5",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "امتى تستخدم NavMesh Link؟",
+  "options": [
+   "لما المسار يعدي برة سطح الـ NavMesh",
+   "لما تعمل UI",
+   "لما تغير الألوان",
+   "لما تعمل build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/5#q2",
+  "lessonKey": "game-dev/9/0/5",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "إمتى الـ pathfinder بيختار الـ link؟",
+  "options": [
+   "لو المسار بيه أقصر",
+   "دايمًا",
+   "أبدًا",
+   "لو الـ agent واقف"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/5#q3",
+  "lessonKey": "game-dev/9/0/5",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ bake بيعمل links إيه أوتوماتيك؟",
+  "options": [
+   "النطات و النزلات الشائعة",
+   "الـ UI",
+   "الصوت",
+   "الـ shaders"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/6#q1",
+  "lessonKey": "game-dev/9/0/6",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ NavMesh Obstacle بيأثر على الـ agent إزاي؟",
+  "options": [
+   "بالتعطيل أو بالحفر",
+   "بالألوان",
+   "بالصوت",
+   "بالسرعة بس"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/6#q2",
+  "lessonKey": "game-dev/9/0/6",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ Carve بيعمل إيه؟",
+  "options": [
+   "بيحفر فتحة في الـ NavMesh و العائق واقف",
+   "بيحذف الـ agent",
+   "بيغير الـ layer",
+   "بيبطّأ الوقت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/6#q3",
+  "lessonKey": "game-dev/9/0/6",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "إمتى الحفر أفضل خيار؟",
+  "options": [
+   "لعائق بيسد الطريق بس بيتحرك",
+   "لعائق ثابت خالص",
+   "للكاميرا",
+   "للـ UI"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/7#q1",
+  "lessonKey": "game-dev/9/0/7",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ state machine بتتمثل بإيه؟",
+  "options": [
+   "حالات و انتقالات",
+   "ألوان و خطوط",
+   "أصوات و صور",
+   "ملفات و مجلدات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/7#q2",
+  "lessonKey": "game-dev/9/0/7",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "كام حالة في نفس الوقت؟",
+  "options": [
+   "واحدة",
+   "اتنين",
+   "تلاتة",
+   "مفيش حد"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/7#q3",
+  "lessonKey": "game-dev/9/0/7",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "امتى تنتقل لحالة تانية؟",
+  "options": [
+   "لما شروط الانتقال تتحقق",
+   "كل frame",
+   "كل ثانية",
+   "لما الـ scene تقفل"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/8#q1",
+  "lessonKey": "game-dev/9/0/8",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "Unity Behavior بيتحكم في إيه؟",
+  "options": [
+   "سلوك الـ NPCs و منطق اللعب",
+   "إعدادات الشبكة",
+   "الـ database",
+   "الـ CI"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/8#q2",
+  "lessonKey": "game-dev/9/0/8",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "Unity بتسمي الـ behavior trees إيه؟",
+  "options": [
+   "behavior graphs",
+   "state charts",
+   "flow maps",
+   "node sets"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/8#q3",
+  "lessonKey": "game-dev/9/0/8",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "إيه اللي بيميز الـ behavior graphs؟",
+  "options": [
+   "بنية غير خطية الفروع ترجع تدمج",
+   "إنها أسرع",
+   "إنها مجانية بس",
+   "إنها للـ UI"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/9#q1",
+  "lessonKey": "game-dev/9/0/9",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "OverlapSphere بتحسب إيه؟",
+  "options": [
+   "الـ colliders اللي جوه أو بتلمس الكورة",
+   "الألوان",
+   "الأصوات",
+   "الـ animations"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/9#q2",
+  "lessonKey": "game-dev/9/0/9",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "OverlapSphere بترجع إيه؟",
+  "options": [
+   "array بكل الـ colliders",
+   "رقم واحد",
+   "نص",
+   "صورة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/9/0/9#q3",
+  "lessonKey": "game-dev/9/0/9",
+  "phaseKey": "game-dev/9",
+  "kind": "concept",
+  "prompt": "الـ layer mask بتعمل إيه؟",
+  "options": [
+   "بتحدد الـ layers اللي تتضمنها",
+   "بتحدد الألوان",
+   "بتحدد السرعة",
+   "بتحدد الوقت"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "mobile/1/0/0#q1",
   "lessonKey": "mobile/1/0/0",
   "phaseKey": "mobile/1",

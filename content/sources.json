@@ -9357,17 +9357,6 @@
   "humanUrl": ""
  },
  {
-  "slug": "unity-ai-nav",
-  "name": "Unity AI Navigation package manual",
-  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html",
-  "version": "2.0.17",
-  "kind": "official-docs",
-  "pageTitle": "AI Navigation | AI Navigation | 2.0.17",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
   "slug": "unity-build",
   "name": "Unity Manual: Building and publishing",
   "url": "https://docs.unity3d.com/Manual/PublishingBuilds.html",
@@ -9407,17 +9396,6 @@
   "version": "6000.6",
   "kind": "official-docs",
   "pageTitle": "Optimization • Unity 6.6 User Manual • 6000.6 • Unity Editor",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
-  "slug": "unity-physics",
-  "name": "Unity Manual: Physics",
-  "url": "https://docs.unity3d.com/Manual/PhysicsSection.html",
-  "version": "6000.6",
-  "kind": "official-docs",
-  "pageTitle": "Unity - Manual: Physics",
   "httpStatus": 200,
   "checkedAt": "2026-12-06",
   "humanUrl": ""
@@ -10379,6 +10357,149 @@
   "version": "Unity 6.0 (6000.0)",
   "kind": "official-docs",
   "pageTitle": "Optimize physics performance",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-inner-workings",
+  "name": "Unity docs: Inner Workings of the Navigation System",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavInnerWorkings.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Inner Workings of the Navigation System",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-bake",
+  "name": "Unity docs: Create a NavMesh",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/CreateNavMesh.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Create a NavMesh",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-move",
+  "name": "Unity docs: Tell a NavMeshAgent to Move to a Destination",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMoveToDestination.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Tell a NavMeshAgent to Move to a Destination",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-patrol",
+  "name": "Unity docs: Make an Agent Patrol Between a Set of Points",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavAgentPatrol.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Make an Agent Patrol Between a Set of Points",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-set-destination",
+  "name": "Unity docs: SetDestination(Vector3)",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AI.NavMeshAgent.SetDestination.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "SetDestination(Vector3)",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-link",
+  "name": "Unity docs: Create a NavMesh Link",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/CreateNavMeshLink.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Create a NavMesh Link",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-obstacle",
+  "name": "Unity docs: About NavMesh Obstacles",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/AboutObstacles.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "About NavMesh Obstacles",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-state-machine",
+  "name": "Unity docs: State machine basics",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/StateMachineBasics.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "State machine basics",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-behavior",
+  "name": "Unity docs: About Unity Behavior",
+  "url": "https://docs.unity3d.com/Packages/com.unity.behavior@1.0/manual/index.html",
+  "version": "Behavior 1.0",
+  "kind": "official-docs",
+  "pageTitle": "About Unity Behavior",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-overlap-sphere",
+  "name": "Unity docs: OverlapSphere(Vector3, float, int, QueryTriggerInteraction)",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.OverlapSphere.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "OverlapSphere(Vector3, float, int, QueryTriggerInteraction)",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-areas",
+  "name": "Unity docs: Navigation Areas and Costs",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/AreasAndCosts.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Navigation Areas and Costs",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-mixing",
+  "name": "Unity docs: Use NavMesh Agent with Other Components",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/MixingComponents.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "Use NavMesh Agent with Other Components",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-nav-overlay",
+  "name": "Unity docs: AI Navigation overlay reference",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavigationOverlay.html",
+  "version": "AI Navigation 2.0.17",
+  "kind": "official-docs",
+  "pageTitle": "AI Navigation overlay reference",
   "httpStatus": 200,
   "checkedAt": "2026-12-12",
   "humanUrl": ""
