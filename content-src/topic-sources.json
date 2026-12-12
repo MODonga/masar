@@ -27,5 +27,17 @@
  "game-dev/5/0/9": "unity-time-and-frame-rate",
  "game-dev/5/0/10": "unity-collision-layers",
  "game-dev/5/0/11": "unity-build-profiles",
- "game-dev/5/0/12": "unity-csharp-debugging"
+ "game-dev/5/0/12": "unity-csharp-debugging",
+ "game-dev/6/0/0": "unity-sprites",
+ "game-dev/6/0/1": "unity-sprite-atlas",
+ "game-dev/6/0/2": "unity-2d-physics",
+ "game-dev/6/0/3": "unity-tilemaps",
+ "game-dev/6/0/4": "unity-sprite-editor",
+ "game-dev/6/0/5": "unity-cameras",
+ "game-dev/6/0/7": "unity-pixel-perfect",
+ "game-dev/6/0/8": "unity-sorting-sprites",
+ "game-dev/6/0/9": "unity-rigidbody-2d",
+ "game-dev/6/0/10": "unity-ontrigger",
+ "game-dev/6/0/11": "unity-ugui",
+ "game-dev/6/0/12": "unity-tilemaps-landing"
 }

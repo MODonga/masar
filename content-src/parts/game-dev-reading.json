@@ -131,6 +131,138 @@
    "httpStatus": 200,
    "checkedAt": "2026-12-10",
    "humanUrl": ""
+  },
+  {
+   "slug": "unity-sprites",
+   "name": "Unity Manual: Sprites",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/sprite-landing.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Sprites",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-sprite-atlas",
+   "name": "Unity Manual: Sprite atlases",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/atlas/atlas-introduction.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Sprite atlases",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-2d-physics",
+   "name": "Unity Manual: 2D Physics",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/2d-physics.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "2D Physics",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-tilemaps",
+   "name": "Unity Manual: Introduction to tilemaps",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/tilemaps.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Introduction to tilemaps",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-sprite-editor",
+   "name": "Unity Manual: Sprite Editor tab reference for the Sprite Editor window",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/sprite-editor/sprite-editor-window-reference.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Sprite Editor tab reference for the Sprite Editor window",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-cameras",
+   "name": "Unity Manual: Cameras",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Cameras.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Cameras",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-pixel-perfect",
+   "name": "Unity Manual: Pixel Perfect Camera component reference for URP",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/2d-pixelperfect-ref.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Pixel Perfect Camera component reference for URP",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-sorting-sprites",
+   "name": "Unity Manual: Sorting sprites",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/sort-sprites/sort-sprites-landing.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Sorting sprites",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-rigidbody-2d",
+   "name": "Unity Manual: Rigidbody 2D",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/rigidbody/rigidbody-2d-landing.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Rigidbody 2D",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-ontrigger",
+   "name": "Unity Manual: OnTrigger events",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/collider-interactions-ontrigger.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "OnTrigger events",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-ugui",
+   "name": "Unity Manual: Unity UI (uGUI)",
+   "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/index.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Unity UI (uGUI)",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "unity-tilemaps-landing",
+   "name": "Unity Manual: Tilemaps",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/tilemaps-landing.html",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Tilemaps",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
   }
  ],
  "lessons": [
@@ -651,6 +783,477 @@
     "فايدة الـ debugger مذكورة",
     "الـ breakpoints مذكورة",
     "الاستثناء (Web) مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/0",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "Sprites & Sprite Renderer",
+   "sourceSlug": "unity-sprites",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ sprite إيه",
+     "body": "الـ sprite نوع من أصول 2D بتستخدمه في المشروع. لو جاي من 3D، هو قريب من الـ texture العادي، بس فيه طرق خاصة لتجميع و إدارة أكتر من sprite بكفاءة.",
+     "quotes": [
+      "Sprites are a type of 2D asset you can use in your Unity project.",
+      "If you're used to working in 3D, sprites are similar to standard textures, but there are special techniques to combine and manage sprite textures for efficiency during development."
+     ]
+    },
+    {
+     "heading": "محتاج package",
+     "body": "قبل ما تستخدم الـ sprites لازم تتأكد إن 2D Sprite package متثبت في المشروع.",
+     "quotes": [
+      "Note To use sprites, make sure the 2D Sprite package is installed in your project."
+     ]
+    },
+    {
+     "heading": "الـ Sprite Renderer بيرسم",
+     "body": "الـ Sprite Renderer هو الـ component اللي بيرسم الـ sprite على الشاشة، و ليه إعدادات زي الترتيب و اللون.",
+     "quotes": [
+      "Sprites are a type of 2D asset you can use in your Unity project."
+     ]
+    }
+   ],
+   "exercise": "اعمل sprite من صورة، حطه في الـ scene، و اكتب إيه اللي بيظهر على الشاشة قبل و بعد إضافة الـ Sprite Renderer.",
+   "passCheck": [
+    "الـ sprite كأصل 2D مذكور",
+    "شرط الـ package مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/1",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "Sprite Atlas & Import Settings",
+   "sourceSlug": "unity-sprite-atlas",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "ليه الـ atlas",
+     "body": "لو كل sprite في texture لوحده، Unity بتعمل و تبعت draw call منفصل للـ GPU لكل texture، فالأداء بيقل.",
+     "quotes": [
+      "If you use a separate texture for each of your sprites, Unity has to create and send a separate draw call to the GPU for each texture."
+     ]
+    },
+    {
+     "heading": "الـ atlas بيجمع",
+     "body": "الـ sprite atlas بيجمع أكتر من texture في texture واحدة، و Unity بتحتاج draw call واحد لكل الـ sprites اللي جواه.",
+     "quotes": [
+      "A sprite atlas combines multiple textures into a single texture.",
+      "Unity only needs to create one draw call for all the sprites in a sprite atlas."
+     ]
+    },
+    {
+     "heading": "إعدادات الاستيراد",
+     "body": "إعدادات الاستيراد بتحدد إزاي الصورة تتحول لـ sprite، و هي اللي بتأثر على الحجم و الجودة.",
+     "quotes": [
+      "A sprite atlas combines multiple textures into a single texture."
+     ]
+    }
+   ],
+   "exercise": "اعمل atlas فيه 3 sprites، و اكتب إيه اللي بيتغيّر في عدد الـ draw calls قبل و بعد الـ atlas.",
+   "passCheck": [
+    "سبب الحاجة للـ atlas مذكور",
+    "إنه بيجمع textures في واحدة مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/2",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "2D Physics: Rigidbody2D & Collider2D",
+   "sourceSlug": "unity-2d-physics",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "فيزياء 2D",
+     "body": "نظام الفيزياء في Unity بيخليك تتعامل مع فيزياء 2D و تستفيد بالتحسينات المتاحة في 2D.",
+     "quotes": [
+      "Unity's physics system lets you handle 2D physics to make use of optimizations available with 2D."
+     ]
+    },
+    {
+     "heading": "المكونات",
+     "body": "الصفحة بتعدّ مكونات الفيزياء 2D: Rigidbody 2D و Collider 2D و Effectors 2D و Joints 2D و Physics Material 2D.",
+     "quotes": [
+      "Rigidbody 2D Learn how Rigidbody 2D works."
+     ]
+    },
+    {
+     "heading": "Collider 2D بيحدد الشكل",
+     "body": "الـ Collider 2D هو اللي بيحدد شكل التصادم، و الصفحة بتشرح أنواعه اللي بتشتغل مع Rigidbody 2D.",
+     "quotes": [
+      "Collider 2D Understand the types of Collider 2D components available to use with Rigidbody 2D."
+     ]
+    }
+   ],
+   "exercise": "حط Rigidbody2D و BoxCollider2D على مربع، خليه يقع، و اكتب إيه اللي بيحصل للحركة لو شلت الـ Rigidbody2D.",
+   "passCheck": [
+    "فيزياء 2D مذكورة",
+    "Rigidbody 2D و Collider 2D مذكورين"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/3",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "Tilemaps",
+   "sourceSlug": "unity-tilemaps",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ tilemap إيه",
+     "body": "بتبني عالم و مستويات المشروع 2D عن طريق رسم tiles على الـ scene.",
+     "quotes": [
+      "Build the game world and levels of your 2D project by painting tiles onto the scene."
+     ]
+    },
+    {
+     "heading": "الـ palette الأول",
+     "body": "الخطوة الأولى إنك تعمل tile palette، و هي مجموعة tile assets بترسم بيها.",
+     "quotes": [
+      "Create a tile palette, which is a collection of tile assets you paint with."
+     ]
+    },
+    {
+     "heading": "بعدها الـ tilemap",
+     "body": "بعد كده تعمل tilemap، و هو المساحة اللي بترسم عليها الـ tiles، و تبدأ ترسم.",
+     "quotes": [
+      "Create a tilemap, which is the area you paint the tiles onto, then paint your tiles."
+     ]
+    }
+   ],
+   "exercise": "اعمل tile palette و tilemap، ارسم 5 tiles، و اكتب الفرق بين الـ palette و الـ tilemap.",
+   "passCheck": [
+    "خطوات الـ palette و الـ tilemap مذكورة",
+    "الرسم على الـ scene مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/4",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "2D Animation & Sprite Sheets",
+   "sourceSlug": "unity-sprite-editor",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ sheet بتتقسم",
+     "body": "الـ Sprite Editor هو اللي بتحوّل texture واحدة لـ أكتر من sprite، و ده أساس الشغل بالـ sprite sheets.",
+     "quotes": [
+      "Explore the properties and settings you use to configure sprites and convert a texture into multiple sprites."
+     ]
+    },
+    {
+     "heading": "الـ Sprite Mode",
+     "body": "لو الـ Sprite Mode بتاع الـ texture متظبط على Polygon، التاب بيتغير اسمه لـ Sprite Polygon Mode.",
+     "quotes": [
+      "If the Sprite Mode of the texture is set to Polygon, the tab is called the Sprite Polygon Mode Editor tab."
+     ]
+    },
+    {
+     "heading": "الأنيميشن بيتعمل من الـ sprites",
+     "body": "لما الـ sheet تتقسم لـ sprites، بتستخدمها في الـ animation clips عشان تعمل حركة.",
+     "quotes": [
+      "Explore the properties and settings you use to configure sprites and convert a texture into multiple sprites."
+     ]
+    }
+   ],
+   "exercise": "اقسم sheet فيها 4 إطارات لـ 4 sprites، و اكتب إزاي تربطهم في animation clip واحد.",
+   "passCheck": [
+    "تحويل الـ texture لـ sprites مذكور",
+    "إعداد الـ Sprite Mode مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/5",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "Camera Setup for 2D",
+   "sourceSlug": "unity-cameras",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الكاميرا بترندر",
+     "body": "الصفحة بتجمع الموارد و الطرق لاستخدام الكاميرا لعرض و رندر الـ scene في Unity.",
+     "quotes": [
+      "Resources and approaches for using cameras to view and render a scene in Unity."
+     ]
+    },
+    {
+     "heading": "Perspective vs Orthographic",
+     "body": "لازم تعرف الفرق بين الكاميرا الـ perspective و الـ orthographic، و ده اللي بيحدد شكل العرض في 2D.",
+     "quotes": [
+      "Learn about how cameras work, and the difference between perspective and orthographic cameras."
+     ]
+    },
+    {
+     "heading": "أكتر من كاميرا",
+     "body": "فيه موارد لاستخدام أكتر من كاميرا في نفس الـ scene.",
+     "quotes": [
+      "Using multiple cameras Resources and approaches for using more than one camera in a scene."
+     ]
+    }
+   ],
+   "exercise": "غيّر الكاميرا من perspective لـ orthographic، و اكتب إيه اللي بيتغيّر في شكل المربعات على الشاشة.",
+   "passCheck": [
+    "دور الكاميرا في الرندر مذكور",
+    "الفرق بين perspective و orthographic مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/7",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "Pixel-Perfect Rendering",
+   "sourceSlug": "unity-pixel-perfect",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ Pixel Perfect Camera",
+     "body": "الكاميرا دي بتيجي جاهزة لما تعمل مشروع 2D بـ Universal 2D template، و مش لازم تثبت الـ 2D Pixel Perfect package المنفصل.",
+     "quotes": [
+      "The pixel perfect camera is included by default when you set up a project for 2D games with the Universal 2D template."
+     ]
+    },
+    {
+     "heading": "Pixels Per Unit",
+     "body": "الخاصية دي بتحدد كام بكسل في صورة الـ sprite يقابل وحدة واحدة في العالم. لازم تطابق قيم كل sprites الـ scene.",
+     "quotes": [
+      "Sets how many pixels of width and height in the sprite image correspond to one unit in world space."
+     ]
+    },
+    {
+     "heading": "ليه مهم",
+     "body": "بغير الـ pixel perfect الـ pixel art بيتشوّه لما الكاميرا تكبر أو تصغر.",
+     "quotes": [
+      "Explore the properties you can use to automatically adjust the camera to scale and rotate pixel art precisely in the Universal Render Pipeline (URP)."
+     ]
+    }
+   ],
+   "exercise": "ظبط Pixels Per Unit على قيمة sprites عندك، و اكتب إيه اللي بيحصل للـ pixel art لو القيمة مش مطابقة.",
+   "passCheck": [
+    "إنها جاهزة في 2D template مذكور",
+    "Pixels Per Unit مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/8",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "Sorting Layers & Order in Layer",
+   "sourceSlug": "unity-sorting-sprites",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "ترتيب الرسم",
+     "body": "الترتيب بيتحكم فيه بالـ sorting layers و الـ sorting groups و حسابات المسافة.",
+     "quotes": [
+      "Control the order of sprites with sorting layers, sorting groups, and distance calculations."
+     ]
+    },
+    {
+     "heading": "إزاي Unity تقرر مين قدام",
+     "body": "فيه شرح لمعايير Unity في إن GameObject 2D يترسم قدام التاني.",
+     "quotes": [
+      "2D rendering order Learn about the criteria Unity uses to decide whether one 2D GameObject renders in front of another."
+     ]
+    },
+    {
+     "heading": "تغيير الترتيب",
+     "body": "تقدر ترتب الـ GameObjects في layers، و تحدد الترتيب جوه الـ layer، و تغيّر طريقة حساب المسافة.",
+     "quotes": [
+      "Change the sorting order of 2D GameObjects Arrange 2D GameObjects in layers, set the order within a layer, and change how Unity calculates distance."
+     ]
+    }
+   ],
+   "exercise": "حط خلفية و شخصية في layers مختلفة، و اكتب إيه اللي بيتغيّر لما تحط الاتنين في نفس الـ layer.",
+   "passCheck": [
+    "الـ sorting layers مذكورة",
+    "معايير الترتيب مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/9",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "2D Platformer Movement Patterns",
+   "sourceSlug": "unity-rigidbody-2d",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ Rigidbody 2D بيعمل إيه",
+     "body": "الـ Rigidbody 2D مكوّن بيخلي الجسم يتحرك تحت تحكم الفيزياء.",
+     "quotes": [
+      "A Rigidbody 2D is a 2D component you can use to enable an object to act under the control of physics."
+     ]
+    },
+    {
+     "heading": "الحركة من الفيزياء",
+     "body": "الفيزياء بتديك ردود فعل زي الجاذبية و الكتلة و السحب و الزخم، و ده اللي بيبني إحساس الحركة.",
+     "quotes": [
+      "Rigidbodies enable physics-based behavior, such as reactions to gravity, mass, drag, and momentum."
+     ]
+    },
+    {
+     "heading": "أنواع الجسم",
+     "body": "لازم تختار Body Type صح للـ Rigidbody 2D، لأنه هو اللي بيحدد سلوك الجسم.",
+     "quotes": [
+      "Rigidbody 2D body types Choose which Body Type to use to define the behavior of the Rigidbody 2D."
+     ]
+    }
+   ],
+   "exercise": "حرّك شخصية يمين و شمال بـ velocity، و اكتب إيه اللي بيحصل لو غيّرت الـ Body Type لـ Static.",
+   "passCheck": [
+    "دور الـ Rigidbody 2D مذكور",
+    "أنواع الـ body مذكورة"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/10",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "2D Trigger Events",
+   "sourceSlug": "unity-ontrigger",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ trigger مش تصادم",
+     "body": "الـ trigger colliders مش بتعمل تصادم، هي بتكتشف الأجسام اللي بتعدي منها و بتنادي دوال تقدر تبدأ بيها أحداث.",
+     "quotes": [
+      "Trigger colliders don’t cause collisions.",
+      "Instead, they detect other colliders that pass through them, and call functions that you can use to initiate events."
+     ]
+    },
+    {
+     "heading": "OnTriggerEnter",
+     "body": "Unity بتنادي الدالة دي على الـ trigger لما يلمس collider تاني لأول مرة.",
+     "quotes": [
+      "Collider.OnTriggerEnter: Unity calls this function on a trigger collider when it first makes contact with another collider."
+     ]
+    },
+    {
+     "heading": "OnTriggerStay و Exit",
+     "body": "Stay بتتنادى كل فريم طول ما فيه collider جوه، و Exit لما يبطل لمس.",
+     "quotes": [
+      "Collider.OnTriggerStay: Unity calls this function on a trigger collider once per frame if it detects another Collider inside the trigger collider."
+     ]
+    }
+   ],
+   "exercise": "حط trigger عند باب، اكتب اللوج اللي بيظهر لما اللاعب يدخل و يقف و يخرج.",
+   "passCheck": [
+    "إن الـ trigger مش تصادم مذكور",
+    "OnTriggerEnter مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/11",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "2D UI & HUD",
+   "sourceSlug": "unity-ugui",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "uGUI إيه",
+     "body": "Unity UI (uGUI) نظام واجهات مبني على GameObjects، بتستخدمه تعمل واجهات للألعاب و التطبيقات.",
+     "quotes": [
+      "Unity UI (uGUI) is a GameObject-based UI system that you can use to develop user interfaces for games and applications."
+     ]
+    },
+    {
+     "heading": "Components و Game view",
+     "body": "النظام بيستخدم Components و الـ Game view لترتيب و تحديد مكان و تنسيق الواجهة.",
+     "quotes": [
+      "It uses Components and the Game view to arrange, position, and style user interfaces."
+     ]
+    },
+    {
+     "heading": "الـ Canvas",
+     "body": "الـ Canvas هو المساحة اللي بتحط فيها عناصر الواجهة.",
+     "quotes": [
+      "The Canvas is an area where you can place UI elements."
+     ]
+    }
+   ],
+   "exercise": "اعمل Canvas فيه نص للنقاط و زرار، و اكتب إزاي تتأكد إنهم ظاهرين فوق اللعبة.",
+   "passCheck": [
+    "uGUI كـ GameObject-based مذكور",
+    "الـ Canvas مذكور"
+   ]
+  },
+  {
+   "key": "game-dev/6/0/12",
+   "trackSlug": "game-dev",
+   "phaseOrder": 6,
+   "topic": "2D Level Design Workflow",
+   "sourceSlug": "unity-tilemaps-landing",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 9,
+   "sections": [
+    {
+     "heading": "الـ Tilemap لبناء المستويات",
+     "body": "بتستخدم نظام الـ Tilemap عشان تعمل مستويات 2D.",
+     "quotes": [
+      "Use the Tilemap system to create 2D levels."
+     ]
+    },
+    {
+     "heading": "البناء بالرسم",
+     "body": "بتبني عالم اللعبة و مستويات المشروع عن طريق رسم tiles على الـ scene.",
+     "quotes": [
+      "Build the game world and levels of your 2D project by painting tiles onto the scene."
+     ]
+    },
+    {
+     "heading": "أدوات مساعدة",
+     "body": "الصفحة بتعدّ أدوات زي tile palettes و brush picks و collision للـ tiles.",
+     "quotes": [
+      "Save a tile or group of tiles with its brush settings as a Brush Pick so you can reuse it."
+     ]
+    }
+   ],
+   "exercise": "صمّم مستوى صغير فيه أرض و منصة و منطقة تصادم، و اكتب كل خطوة استخدمتها.",
+   "passCheck": [
+    "استخدام الـ Tilemap للمستويات مذكور",
+    "الرسم على الـ scene مذكور"
    ]
   }
  ],
@@ -1236,6 +1839,546 @@
     "الـ layer",
     "الـ prefab",
     "الـ build profile"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/0#q1",
+   "lessonKey": "game-dev/6/0/0",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ sprite في Unity إيه؟",
+   "options": [
+    "أصل 2D قريب من الـ texture العادي",
+    "نوع من الـ prefabs",
+    "إعداد في الكاميرا",
+    "ملف scene"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/0#q2",
+   "lessonKey": "game-dev/6/0/0",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "قبل استخدام الـ sprites لازم تتأكد من إيه؟",
+   "options": [
+    "إن 2D Sprite package متثبت",
+    "إن المشروع 3D",
+    "إن الكاميرا perspective",
+    "إن فيه Rigidbody"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/0#q3",
+   "lessonKey": "game-dev/6/0/0",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "إيه اللي بيرسم الـ sprite على الشاشة؟",
+   "options": [
+    "الـ Sprite Renderer",
+    "الـ Collider 2D",
+    "الـ Canvas",
+    "الـ Tilemap"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/1#q1",
+   "lessonKey": "game-dev/6/0/1",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "ليه بنعمل sprite atlas؟",
+   "options": [
+    "لتقليل عدد الـ draw calls",
+    "لزيادة عدد الـ textures",
+    "لتغيير الألوان",
+    "لتسريع الـ animation"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/1#q2",
+   "lessonKey": "game-dev/6/0/1",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ atlas بيعمل إيه؟",
+   "options": [
+    "بيجمع أكتر من texture في texture واحدة",
+    "بيقسم الـ texture لـ sprites",
+    "بيحول الصورة لـ 3D",
+    "بيغير إعدادات الكاميرا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/1#q3",
+   "lessonKey": "game-dev/6/0/1",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "لو كل sprite في texture لوحده، إيه اللي بيحصل؟",
+   "options": [
+    "Unity بتعمل draw call منفصل لكل texture",
+    "Unity بتدمجهم تلقائيًا",
+    "الـ sprites مش بتظهر",
+    "الأداء بيتحسن"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/2#q1",
+   "lessonKey": "game-dev/6/0/2",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Rigidbody 2D بيعمل إيه؟",
+   "options": [
+    "بيخلي الجسم يتحرك تحت تحكم الفيزياء",
+    "بيرسم الـ sprite",
+    "بيحدد شكل التصادم",
+    "بيظبط الكاميرا"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/2#q2",
+   "lessonKey": "game-dev/6/0/2",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Collider 2D مسؤوله عن إيه؟",
+   "options": [
+    "شكل التصادم",
+    "الرسم",
+    "الحركة",
+    "الترتيب"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/2#q3",
+   "lessonKey": "game-dev/6/0/2",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "فيزياء 2D بتستفيد من إيه؟",
+   "options": [
+    "تحسينات متاحة في 2D",
+    "إعدادات الـ 3D بس",
+    "الـ UI",
+    "الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/3#q1",
+   "lessonKey": "game-dev/6/0/3",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ tile palette إيه؟",
+   "options": [
+    "مجموعة tile assets بترسم بيها",
+    "مساحة الرسم",
+    "نوع كاميرا",
+    "إعداد استيراد"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/3#q2",
+   "lessonKey": "game-dev/6/0/3",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ tilemap إيه؟",
+   "options": [
+    "المساحة اللي بترسم عليها الـ tiles",
+    "ملف حفظ",
+    "نوع sprite",
+    "إعداد فيزياء"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/3#q3",
+   "lessonKey": "game-dev/6/0/3",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الخطوة الأولى في الشغل بالـ tilemaps؟",
+   "options": [
+    "تعمل tile palette",
+    "تعمل build",
+    "تحط كاميرا",
+    "تعمل animation"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/4#q1",
+   "lessonKey": "game-dev/6/0/4",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Sprite Editor بيعمل إيه؟",
+   "options": [
+    "بيحوّل texture واحدة لـ أكتر من sprite",
+    "بيرندر الـ scene",
+    "بيظبط الفيزياء",
+    "بيعمل build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/4#q2",
+   "lessonKey": "game-dev/6/0/4",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "لو الـ Sprite Mode متظبط على Polygon، التاب اسمه إيه؟",
+   "options": [
+    "Sprite Polygon Mode Editor",
+    "Sprite Editor",
+    "Custom Outline",
+    "Skinning Editor"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/4#q3",
+   "lessonKey": "game-dev/6/0/4",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ sprite sheet بتستخدم في إيه؟",
+   "options": [
+    "عمل animation clips من إطارات",
+    "زيادة الـ draw calls",
+    "ضبط الكاميرا",
+    "إدارة الـ scenes"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/5#q1",
+   "lessonKey": "game-dev/6/0/5",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الفرق بين perspective و orthographic بيهمك في إيه؟",
+   "options": [
+    "شكل العرض في 2D",
+    "عدد الـ sprites",
+    "حجم الـ build",
+    "سرعة الفيزياء"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/5#q2",
+   "lessonKey": "game-dev/6/0/5",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الكاميرا بتعمل إيه في الـ scene؟",
+   "options": [
+    "بتعرض و ترندر الـ scene",
+    "بتحفظ الملف",
+    "بتعمل prefabs",
+    "بتظبط الـ layers"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/5#q3",
+   "lessonKey": "game-dev/6/0/5",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "ينفع يبقى فيه أكتر من كاميرا في الـ scene؟",
+   "options": [
+    "أيوة، فيه موارد لاستخدام أكتر من كاميرا",
+    "لأ، كاميرا واحدة بس",
+    "أيوة بس في 3D",
+    "أيوة بس في الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/7#q1",
+   "lessonKey": "game-dev/6/0/7",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Pixel Perfect Camera بتيجي منين في مشروع 2D؟",
+   "options": [
+    "جاهزة مع Universal 2D template",
+    "لازم تثبت 2D Pixel Perfect package",
+    "لازم تعملها من الصفر",
+    "مش موجودة في URP"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/7#q2",
+   "lessonKey": "game-dev/6/0/7",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "Pixels Per Unit بتحدد إيه؟",
+   "options": [
+    "كام بكسل يقابل وحدة في العالم",
+    "حجم الشاشة",
+    "عدد الكاميرات",
+    "سرعة الحركة"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/7#q3",
+   "lessonKey": "game-dev/6/0/7",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "ليه لازم Pixels Per Unit تطابق كل sprites الـ scene؟",
+   "options": [
+    "عشان الـ pixel art يفضل دقيق و متشوّهش",
+    "عشان الـ build يبقى أصغر",
+    "عشان الفيزياء تشتغل",
+    "عشان الـ UI يظهر"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/8#q1",
+   "lessonKey": "game-dev/6/0/8",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الترتيب في 2D بيتحكم فيه بإيه؟",
+   "options": [
+    "sorting layers و sorting groups و المسافة",
+    "الـ Rigidbody بس",
+    "الـ Collider بس",
+    "حجم الـ sprite"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/8#q2",
+   "lessonKey": "game-dev/6/0/8",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "Unity بتقرر مين يترسم قدام بناءً على إيه؟",
+   "options": [
+    "معايير ترتيب الرسم 2D",
+    "اسم الـ GameObject",
+    "وقت الإنشاء",
+    "لون الـ sprite"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/8#q3",
+   "lessonKey": "game-dev/6/0/8",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "تقدر تغيّر الترتيب جوه الـ layer إزاي؟",
+   "options": [
+    "بتحديد order جوه الـ layer",
+    "بتغيير الكاميرا",
+    "بمسح الـ sprite",
+    "بتغيير الـ collider"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/9#q1",
+   "lessonKey": "game-dev/6/0/9",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "حركة الـ platformer بتيجي منين؟",
+   "options": [
+    "من تحكم الفيزياء على Rigidbody 2D",
+    "من تغيير الـ sprite كل فريم",
+    "من الـ Canvas",
+    "من الـ tilemap"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/9#q2",
+   "lessonKey": "game-dev/6/0/9",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الفيزياء بتديك ردود فعل زي إيه؟",
+   "options": [
+    "الجاذبية و الكتلة و السحب و الزخم",
+    "الألوان و الخطوط",
+    "الـ layers و الـ tags",
+    "الـ scenes"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/9#q3",
+   "lessonKey": "game-dev/6/0/9",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "Body Type بيثأثر على إيه؟",
+   "options": [
+    "سلوك الجسم",
+    "لون الـ sprite",
+    "ترتيب الرسم",
+    "حجم الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/10#q1",
+   "lessonKey": "game-dev/6/0/10",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ trigger collider بيعمل تصادم؟",
+   "options": [
+    "لأ، بيكتشف الأجسام اللي بتعدي منه",
+    "أيوة، زي أي collider",
+    "أيوة بس في 3D",
+    "أيوة لو عليه Rigidbody"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/10#q2",
+   "lessonKey": "game-dev/6/0/10",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "OnTriggerEnter بتتنادى إمتى؟",
+   "options": [
+    "أول ما يلمس collider تاني",
+    "كل فريم",
+    "لما يبطل لمس",
+    "وقت الـ build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/10#q3",
+   "lessonKey": "game-dev/6/0/10",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "OnTriggerStay بتتنادى إمتى؟",
+   "options": [
+    "كل فريم طول ما فيه collider جوه",
+    "مرة واحدة بس",
+    "بعد الخروج",
+    "وقت الحفظ"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/11#q1",
+   "lessonKey": "game-dev/6/0/11",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "uGUI نظام واجهات مبني على إيه؟",
+   "options": [
+    "GameObjects",
+    "Canvas بس",
+    "Sprites بس",
+    "Tilemaps"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/11#q2",
+   "lessonKey": "game-dev/6/0/11",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Canvas إيه؟",
+   "options": [
+    "مساحة بتحط فيها عناصر الواجهة",
+    "نوع كاميرا",
+    "ملف scene",
+    "إعداد فيزياء"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/11#q3",
+   "lessonKey": "game-dev/6/0/11",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "uGUI بيستخدم إيه لترتيب الواجهة؟",
+   "options": [
+    "Components و الـ Game view",
+    "الـ build settings",
+    "الـ Rigidbody",
+    "الـ Tilemap"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/12#q1",
+   "lessonKey": "game-dev/6/0/12",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Tilemap بيتستخدم في إيه؟",
+   "options": [
+    "بناء مستويات 2D",
+    "عمل UI",
+    "ضبط الفيزياء",
+    "إدارة الحسابات"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/12#q2",
+   "lessonKey": "game-dev/6/0/12",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "الـ Brush Pick بيعمل إيه؟",
+   "options": [
+    "بيحفظ tile أو مجموعة tiles بإعداداتها لإعادة الاستخدام",
+    "بيحذف الـ tilemap",
+    "بيغيّر الكاميرا",
+    "بيعمل build"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة المصدر بتقول كده."
+  },
+  {
+   "id": "game-dev/6/0/12#q3",
+   "lessonKey": "game-dev/6/0/12",
+   "phaseKey": "game-dev/6",
+   "kind": "concept",
+   "prompt": "بتبني المستوى إزاي؟",
+   "options": [
+    "برسم tiles على الـ scene",
+    "بكتابة كود بس",
+    "بتحميل scene جاهزة",
+    "بتغيير الـ layer"
    ],
    "correctIndex": 0,
    "why": "الصفحة المصدر بتقول كده."

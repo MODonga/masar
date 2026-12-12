@@ -40860,6 +40860,546 @@
   "why": "الصفحة المصدر بتقول كده."
  },
  {
+  "id": "game-dev/6/0/0#q1",
+  "lessonKey": "game-dev/6/0/0",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ sprite في Unity إيه؟",
+  "options": [
+   "أصل 2D قريب من الـ texture العادي",
+   "نوع من الـ prefabs",
+   "إعداد في الكاميرا",
+   "ملف scene"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/0#q2",
+  "lessonKey": "game-dev/6/0/0",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "قبل استخدام الـ sprites لازم تتأكد من إيه؟",
+  "options": [
+   "إن 2D Sprite package متثبت",
+   "إن المشروع 3D",
+   "إن الكاميرا perspective",
+   "إن فيه Rigidbody"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/0#q3",
+  "lessonKey": "game-dev/6/0/0",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "إيه اللي بيرسم الـ sprite على الشاشة؟",
+  "options": [
+   "الـ Sprite Renderer",
+   "الـ Collider 2D",
+   "الـ Canvas",
+   "الـ Tilemap"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/1#q1",
+  "lessonKey": "game-dev/6/0/1",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "ليه بنعمل sprite atlas؟",
+  "options": [
+   "لتقليل عدد الـ draw calls",
+   "لزيادة عدد الـ textures",
+   "لتغيير الألوان",
+   "لتسريع الـ animation"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/1#q2",
+  "lessonKey": "game-dev/6/0/1",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ atlas بيعمل إيه؟",
+  "options": [
+   "بيجمع أكتر من texture في texture واحدة",
+   "بيقسم الـ texture لـ sprites",
+   "بيحول الصورة لـ 3D",
+   "بيغير إعدادات الكاميرا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/1#q3",
+  "lessonKey": "game-dev/6/0/1",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "لو كل sprite في texture لوحده، إيه اللي بيحصل؟",
+  "options": [
+   "Unity بتعمل draw call منفصل لكل texture",
+   "Unity بتدمجهم تلقائيًا",
+   "الـ sprites مش بتظهر",
+   "الأداء بيتحسن"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/10#q1",
+  "lessonKey": "game-dev/6/0/10",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ trigger collider بيعمل تصادم؟",
+  "options": [
+   "لأ، بيكتشف الأجسام اللي بتعدي منه",
+   "أيوة، زي أي collider",
+   "أيوة بس في 3D",
+   "أيوة لو عليه Rigidbody"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/10#q2",
+  "lessonKey": "game-dev/6/0/10",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "OnTriggerEnter بتتنادى إمتى؟",
+  "options": [
+   "أول ما يلمس collider تاني",
+   "كل فريم",
+   "لما يبطل لمس",
+   "وقت الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/10#q3",
+  "lessonKey": "game-dev/6/0/10",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "OnTriggerStay بتتنادى إمتى؟",
+  "options": [
+   "كل فريم طول ما فيه collider جوه",
+   "مرة واحدة بس",
+   "بعد الخروج",
+   "وقت الحفظ"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/11#q1",
+  "lessonKey": "game-dev/6/0/11",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "uGUI نظام واجهات مبني على إيه؟",
+  "options": [
+   "GameObjects",
+   "Canvas بس",
+   "Sprites بس",
+   "Tilemaps"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/11#q2",
+  "lessonKey": "game-dev/6/0/11",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Canvas إيه؟",
+  "options": [
+   "مساحة بتحط فيها عناصر الواجهة",
+   "نوع كاميرا",
+   "ملف scene",
+   "إعداد فيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/11#q3",
+  "lessonKey": "game-dev/6/0/11",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "uGUI بيستخدم إيه لترتيب الواجهة؟",
+  "options": [
+   "Components و الـ Game view",
+   "الـ build settings",
+   "الـ Rigidbody",
+   "الـ Tilemap"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/12#q1",
+  "lessonKey": "game-dev/6/0/12",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Tilemap بيتستخدم في إيه؟",
+  "options": [
+   "بناء مستويات 2D",
+   "عمل UI",
+   "ضبط الفيزياء",
+   "إدارة الحسابات"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/12#q2",
+  "lessonKey": "game-dev/6/0/12",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Brush Pick بيعمل إيه؟",
+  "options": [
+   "بيحفظ tile أو مجموعة tiles بإعداداتها لإعادة الاستخدام",
+   "بيحذف الـ tilemap",
+   "بيغيّر الكاميرا",
+   "بيعمل build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/12#q3",
+  "lessonKey": "game-dev/6/0/12",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "بتبني المستوى إزاي؟",
+  "options": [
+   "برسم tiles على الـ scene",
+   "بكتابة كود بس",
+   "بتحميل scene جاهزة",
+   "بتغيير الـ layer"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/2#q1",
+  "lessonKey": "game-dev/6/0/2",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Rigidbody 2D بيعمل إيه؟",
+  "options": [
+   "بيخلي الجسم يتحرك تحت تحكم الفيزياء",
+   "بيرسم الـ sprite",
+   "بيحدد شكل التصادم",
+   "بيظبط الكاميرا"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/2#q2",
+  "lessonKey": "game-dev/6/0/2",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Collider 2D مسؤوله عن إيه؟",
+  "options": [
+   "شكل التصادم",
+   "الرسم",
+   "الحركة",
+   "الترتيب"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/2#q3",
+  "lessonKey": "game-dev/6/0/2",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "فيزياء 2D بتستفيد من إيه؟",
+  "options": [
+   "تحسينات متاحة في 2D",
+   "إعدادات الـ 3D بس",
+   "الـ UI",
+   "الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/3#q1",
+  "lessonKey": "game-dev/6/0/3",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ tile palette إيه؟",
+  "options": [
+   "مجموعة tile assets بترسم بيها",
+   "مساحة الرسم",
+   "نوع كاميرا",
+   "إعداد استيراد"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/3#q2",
+  "lessonKey": "game-dev/6/0/3",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ tilemap إيه؟",
+  "options": [
+   "المساحة اللي بترسم عليها الـ tiles",
+   "ملف حفظ",
+   "نوع sprite",
+   "إعداد فيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/3#q3",
+  "lessonKey": "game-dev/6/0/3",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الخطوة الأولى في الشغل بالـ tilemaps؟",
+  "options": [
+   "تعمل tile palette",
+   "تعمل build",
+   "تحط كاميرا",
+   "تعمل animation"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/4#q1",
+  "lessonKey": "game-dev/6/0/4",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Sprite Editor بيعمل إيه؟",
+  "options": [
+   "بيحوّل texture واحدة لـ أكتر من sprite",
+   "بيرندر الـ scene",
+   "بيظبط الفيزياء",
+   "بيعمل build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/4#q2",
+  "lessonKey": "game-dev/6/0/4",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "لو الـ Sprite Mode متظبط على Polygon، التاب اسمه إيه؟",
+  "options": [
+   "Sprite Polygon Mode Editor",
+   "Sprite Editor",
+   "Custom Outline",
+   "Skinning Editor"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/4#q3",
+  "lessonKey": "game-dev/6/0/4",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ sprite sheet بتستخدم في إيه؟",
+  "options": [
+   "عمل animation clips من إطارات",
+   "زيادة الـ draw calls",
+   "ضبط الكاميرا",
+   "إدارة الـ scenes"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/5#q1",
+  "lessonKey": "game-dev/6/0/5",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الفرق بين perspective و orthographic بيهمك في إيه؟",
+  "options": [
+   "شكل العرض في 2D",
+   "عدد الـ sprites",
+   "حجم الـ build",
+   "سرعة الفيزياء"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/5#q2",
+  "lessonKey": "game-dev/6/0/5",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الكاميرا بتعمل إيه في الـ scene؟",
+  "options": [
+   "بتعرض و ترندر الـ scene",
+   "بتحفظ الملف",
+   "بتعمل prefabs",
+   "بتظبط الـ layers"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/5#q3",
+  "lessonKey": "game-dev/6/0/5",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "ينفع يبقى فيه أكتر من كاميرا في الـ scene؟",
+  "options": [
+   "أيوة، فيه موارد لاستخدام أكتر من كاميرا",
+   "لأ، كاميرا واحدة بس",
+   "أيوة بس في 3D",
+   "أيوة بس في الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/7#q1",
+  "lessonKey": "game-dev/6/0/7",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الـ Pixel Perfect Camera بتيجي منين في مشروع 2D؟",
+  "options": [
+   "جاهزة مع Universal 2D template",
+   "لازم تثبت 2D Pixel Perfect package",
+   "لازم تعملها من الصفر",
+   "مش موجودة في URP"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/7#q2",
+  "lessonKey": "game-dev/6/0/7",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "Pixels Per Unit بتحدد إيه؟",
+  "options": [
+   "كام بكسل يقابل وحدة في العالم",
+   "حجم الشاشة",
+   "عدد الكاميرات",
+   "سرعة الحركة"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/7#q3",
+  "lessonKey": "game-dev/6/0/7",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "ليه لازم Pixels Per Unit تطابق كل sprites الـ scene؟",
+  "options": [
+   "عشان الـ pixel art يفضل دقيق و متشوّهش",
+   "عشان الـ build يبقى أصغر",
+   "عشان الفيزياء تشتغل",
+   "عشان الـ UI يظهر"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/8#q1",
+  "lessonKey": "game-dev/6/0/8",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الترتيب في 2D بيتحكم فيه بإيه؟",
+  "options": [
+   "sorting layers و sorting groups و المسافة",
+   "الـ Rigidbody بس",
+   "الـ Collider بس",
+   "حجم الـ sprite"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/8#q2",
+  "lessonKey": "game-dev/6/0/8",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "Unity بتقرر مين يترسم قدام بناءً على إيه؟",
+  "options": [
+   "معايير ترتيب الرسم 2D",
+   "اسم الـ GameObject",
+   "وقت الإنشاء",
+   "لون الـ sprite"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/8#q3",
+  "lessonKey": "game-dev/6/0/8",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "تقدر تغيّر الترتيب جوه الـ layer إزاي؟",
+  "options": [
+   "بتحديد order جوه الـ layer",
+   "بتغيير الكاميرا",
+   "بمسح الـ sprite",
+   "بتغيير الـ collider"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/9#q1",
+  "lessonKey": "game-dev/6/0/9",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "حركة الـ platformer بتيجي منين؟",
+  "options": [
+   "من تحكم الفيزياء على Rigidbody 2D",
+   "من تغيير الـ sprite كل فريم",
+   "من الـ Canvas",
+   "من الـ tilemap"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/9#q2",
+  "lessonKey": "game-dev/6/0/9",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "الفيزياء بتديك ردود فعل زي إيه؟",
+  "options": [
+   "الجاذبية و الكتلة و السحب و الزخم",
+   "الألوان و الخطوط",
+   "الـ layers و الـ tags",
+   "الـ scenes"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
+  "id": "game-dev/6/0/9#q3",
+  "lessonKey": "game-dev/6/0/9",
+  "phaseKey": "game-dev/6",
+  "kind": "concept",
+  "prompt": "Body Type بيثأثر على إيه؟",
+  "options": [
+   "سلوك الجسم",
+   "لون الـ sprite",
+   "ترتيب الرسم",
+   "حجم الـ build"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة المصدر بتقول كده."
+ },
+ {
   "id": "mobile/1/0/0#q1",
   "lessonKey": "mobile/1/0/0",
   "phaseKey": "mobile/1",

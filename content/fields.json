@@ -5298,55 +5298,56 @@
       "items": [
        {
         "name": "Sprites & Sprite Renderer",
-        "source": "unity-2d"
+        "source": "unity-sprites"
        },
        {
         "name": "Sprite Atlas & Import Settings",
-        "source": "unity-2d"
+        "source": "unity-sprite-atlas"
        },
        {
         "name": "2D Physics: Rigidbody2D & Collider2D",
-        "source": "unity-physics"
+        "source": "unity-2d-physics"
        },
        {
         "name": "Tilemaps",
-        "source": "unity-2d"
+        "source": "unity-tilemaps"
        },
        {
         "name": "2D Animation & Sprite Sheets",
-        "source": "unity-animation"
+        "source": "unity-sprite-editor"
        },
        {
         "name": "Camera Setup for 2D",
-        "source": "unity-2d"
+        "source": "unity-cameras"
        },
        {
         "name": "Parallax Backgrounds",
-        "source": "unity-2d"
+        "source": "unity-2d",
+        "sourceNote": "مفيش صفحة رسمية مخصصة للـ parallax backgrounds في Unity Manual. الموضوع محتاج مصدر تاني أو يتسجل كمفتوح."
        },
        {
         "name": "Pixel-Perfect Rendering",
-        "source": "unity-2d"
+        "source": "unity-pixel-perfect"
        },
        {
         "name": "Sorting Layers & Order in Layer",
-        "source": "unity-2d"
+        "source": "unity-sorting-sprites"
        },
        {
         "name": "2D Platformer Movement Patterns",
-        "source": "unity-physics"
+        "source": "unity-rigidbody-2d"
        },
        {
         "name": "2D Trigger Events",
-        "source": "unity-physics"
+        "source": "unity-ontrigger"
        },
        {
         "name": "2D UI & HUD",
-        "source": "unity-manual"
+        "source": "unity-ugui"
        },
        {
         "name": "2D Level Design Workflow",
-        "source": "unity-2d"
+        "source": "unity-tilemaps-landing"
        }
       ]
      }

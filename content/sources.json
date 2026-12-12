@@ -9999,6 +9999,138 @@
   "humanUrl": ""
  },
  {
+  "slug": "unity-sprites",
+  "name": "Unity Manual: Sprites",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/sprite-landing.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Sprites",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-sprite-atlas",
+  "name": "Unity Manual: Sprite atlases",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/atlas/atlas-introduction.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Sprite atlases",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-2d-physics",
+  "name": "Unity Manual: 2D Physics",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/2d-physics.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "2D Physics",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-tilemaps",
+  "name": "Unity Manual: Introduction to tilemaps",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/tilemaps.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Introduction to tilemaps",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-sprite-editor",
+  "name": "Unity Manual: Sprite Editor tab reference for the Sprite Editor window",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/sprite-editor/sprite-editor-window-reference.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Sprite Editor tab reference for the Sprite Editor window",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-cameras",
+  "name": "Unity Manual: Cameras",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Cameras.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Cameras",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-pixel-perfect",
+  "name": "Unity Manual: Pixel Perfect Camera component reference for URP",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/2d-pixelperfect-ref.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Pixel Perfect Camera component reference for URP",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-sorting-sprites",
+  "name": "Unity Manual: Sorting sprites",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/sort-sprites/sort-sprites-landing.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Sorting sprites",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-rigidbody-2d",
+  "name": "Unity Manual: Rigidbody 2D",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/rigidbody/rigidbody-2d-landing.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Rigidbody 2D",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-ontrigger",
+  "name": "Unity Manual: OnTrigger events",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/collider-interactions-ontrigger.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "OnTrigger events",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-ugui",
+  "name": "Unity Manual: Unity UI (uGUI)",
+  "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/index.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Unity UI (uGUI)",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-tilemaps-landing",
+  "name": "Unity Manual: Tilemaps",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/tilemaps-landing.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Tilemaps",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
   "slug": "rn-hermes",
   "name": "React Native: Using Hermes",
   "url": "https://reactnative.dev/docs/hermes",
