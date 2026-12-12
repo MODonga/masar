@@ -132,7 +132,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
                           <div key={si}>
                             <p className="m-label">{sec.heading}</p>
                             <p className="m-muted">{sec.body}</p>
-                            {sec.quotes.map((q, qi) => <blockquote key={qi} dir="ltr" className="m-out">{q}</blockquote>)}
+                            {sec.quotes.map((q, qi) => <blockquote key={qi} dir="ltr" className="m-quote">{q}</blockquote>)}
                           </div>
                         ))}
                       </>) : (<>

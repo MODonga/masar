@@ -412,6 +412,13 @@ a.m-st__body:hover { background: var(--surface-2) }
   /* the element itself owns the direction and the bidi isolation, not its parent */
   unicode-bidi: plaintext; white-space: pre;
 }
+
+/* a quoted source sentence is prose, not output: it wraps and never scrolls sideways.
+   .m-out stays for recorded output, which keeps white-space: pre and its own scroll. */
+.m-quote { max-width: 100%; background: var(--surface-2); color: var(--text-2); border: 1px dashed var(--line-strong);
+  border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4); direction: ltr; text-align: start; margin: 0;
+  unicode-bidi: plaintext; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; overflow-x: visible }
+
 .m-out { max-width: 100%; background: var(--surface-2); color: var(--text-2); border: 1px dashed var(--line-strong);
   border-radius: var(--r-card); padding: var(--sp-3) var(--sp-4); overflow-x: auto; direction: ltr; text-align: start; margin: 0;
   unicode-bidi: plaintext; white-space: pre }
