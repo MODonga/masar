@@ -1174,3 +1174,17 @@ pre.code, pre.out { max-width: 100% }
 }
 .p-card__body .m-field::before, .p-modal__box .m-field::before { content: none }
 .p-card__body .m-field:hover, .p-modal__box .m-field:hover { border: 0; box-shadow: none; transform: none }
+
+/* ---- the theme switch: a circle that starts at the toggle and covers the screen ---- */
+/* The default cross-fade is replaced by a clip-path circle drawn on one layer: the new page when
+   the dark theme comes in, the outgoing dark page when the light theme comes back. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+/* Which layer is on top decides what the circle reveals: coming into the dark theme the new page
+   grows over the old one, and going back the old dark page shrinks away above the new one. */
+/* The direction is carried by two custom properties on <html>: React owns that element's class
+   attribute and rewrites it on every render, so a class set for the transition does not survive. */
+::view-transition-old(root) { z-index: var(--vt-old-z, 1) }
+::view-transition-new(root) { z-index: var(--vt-new-z, 0) }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none }
+}

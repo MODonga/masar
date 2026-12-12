@@ -156,6 +156,22 @@ test('the profile reads as one column: the card stops at a measure and each row 
   expect((await field.boundingBox())!.width).toBeGreaterThan(400)
 })
 
+test('the theme switch still flips the page, and the circle animation adds no overflow', async ({ page }) => {
+  // The toggle draws a clip-path circle from its own centre. Whatever the animation does, the theme
+  // is still the same attribute on <html> and the page must not gain a scrollbar while it runs.
+  await newUser(page)
+  await page.goto('/tracks')
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme)
+  expect(await theme()).toBe('light')
+  await page.locator('header.m-top form button.m-icon-btn').click()
+  await expect.poll(theme, { timeout: 10000 }).toBe('dark')
+  await page.waitForTimeout(700)
+  const after = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }))
+  expect(after.sw).toBeLessThanOrEqual(after.cw)
+  await page.locator('header.m-top form button.m-icon-btn').click()
+  await expect.poll(theme, { timeout: 10000 }).toBe('light')
+})
+
 test('the account has one entry point: the avatar, never a nav item beside it', async ({ page }) => {
   // The header used to carry both «حسابي» and the avatar, two links to the same page. The avatar is
   // the account entry; the destinations are the three real pages. This locks that on both widths.
