@@ -118,6 +118,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
                         <span>{KIND_LABEL[s.kind] ?? 'مصدر موثوق'}:</span> <bdi>{s.name}</bdi>
                         <bdi className="m-fine m-num">{s.checkedAt.toISOString().slice(0, 10)}</bdi>
                     </a> : <span className="m-src">{it.sourceNote ?? 'مفيش مصدر رسمي'}</span>}
+                  </div>
                   {l && <details className="m-fold" open={key === firstLessonKey}>
                     <summary>
                       <span>{l.topic}</span>
@@ -148,7 +149,6 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
                       <ul className="m-muted m-bullets">{pc.map((x, i) => <li key={i}>{x}</li>)}</ul>
                     </div>
                   </details>}
-                  </div>
                 </li>)
               })}
             </ul>
