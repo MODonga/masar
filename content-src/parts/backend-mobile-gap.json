@@ -20,7 +20,7 @@
    "topic": "Locks",
    "sourceSlug": "pg-locking",
    "lang": "sql",
-   "explanation": "القفل بيمنع اتنين يعدلوا نفس الصف في نفس اللحظة: أول واحد بيقفل الصف و التاني بيستنى.\nفي PostgreSQL القفل بيمسك لحد نهاية المعاملة (COMMIT أو ROLLBACK)، و pg_locks بيوريك الأقفال الماسكة دلوقتي.",
+   "explanation": "القفل بيمنع اتنين يعدلوا نفس الصف في نفس اللحظة: أول واحد بيقفل الصف و التاني بيستنى. في PostgreSQL القفل بيمسك لحد نهاية المعاملة (COMMIT أو ROLLBACK)، و pg_locks بيوريك الأقفال الماسكة دلوقتي.",
    "code": "create table accounts (id int primary key, balance int);\ninsert into accounts values (1, 100), (2, 50);\nbegin;\nselect id, balance from accounts where id = 1 for update;\nselect mode from pg_locks\n where relation = 'accounts'::regclass and locktype = 'relation';\ncommit;",
    "expected": "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nRowShareLock",
    "exercise": "افتح معاملة تانية في نفس الوقت و جرّب تحديث نفس الصف: هتلاقيها مستنية. بعدين غيّر for update لـ for update nowait و شوف الخطأ اللي بيطلع.",

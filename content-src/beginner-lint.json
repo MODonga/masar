@@ -2,80 +2,14 @@
  {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/1/0/6",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/1/0/8",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/1/0/10",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/1/0/22",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/3/0/5",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/3/0/25",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/3/0/31",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/5/0/29",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
   "key": "backend/5/0/29",
   "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/6/0/0",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/6/0/2",
-  "detail": "24 words"
  },
  {
   "rule": "term-before-taught",
   "track": "backend",
   "key": "backend/6/0/5",
   "detail": "async/await"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/6/0/7",
-  "detail": "24 words"
  },
  {
   "rule": "term-before-taught",
@@ -112,18 +46,6 @@
   "track": "backend",
   "key": "backend/7/1/16",
   "detail": "async/await"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/11/2/0",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/11/2/1",
-  "detail": "24 words"
  },
  {
   "rule": "long-sentence",
@@ -248,18 +170,6 @@
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/10/0/1",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/2",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
   "key": "game-dev/10/0/4",
   "detail": "30 words"
  },
@@ -285,37 +195,19 @@
   "rule": "long-sentence",
   "track": "game-dev",
   "key": "game-dev/10/0/10",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/11",
-  "detail": "39 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/1",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/1",
   "detail": "23 words"
  },
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/11/0/2",
-  "detail": "29 words"
+  "key": "game-dev/10/0/11",
+  "detail": "32 words"
  },
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/11/0/3",
-  "detail": "26 words"
+  "key": "game-dev/11/0/2",
+  "detail": "23 words"
  },
  {
   "rule": "long-sentence",
@@ -328,18 +220,6 @@
   "track": "game-dev",
   "key": "game-dev/11/0/5",
   "detail": "32 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/6",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/8",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -362,24 +242,6 @@
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/11/0/11",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/12/0/1",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/12/0/2",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
   "key": "game-dev/12/0/3",
   "detail": "24 words"
  },
@@ -393,13 +255,7 @@
   "rule": "long-sentence",
   "track": "game-dev",
   "key": "game-dev/12/0/8",
-  "detail": "29 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/12/0/9",
-  "detail": "23 words"
+  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -782,12 +638,6 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
-  "key": "ui-design/5/0/12",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
   "key": "ui-design/7/0/4",
   "detail": "29 words"
  },
@@ -826,12 +676,6 @@
   "track": "ui-design",
   "key": "ui-design/9/0/7",
   "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "ui-design",
-  "key": "ui-design/9/0/8",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",
@@ -908,12 +752,6 @@
  {
   "rule": "long-sentence",
   "track": "web",
-  "key": "web/5/0/18",
-  "detail": "29 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "web",
   "key": "web/5/0/19",
   "detail": "26 words"
  },
@@ -933,12 +771,6 @@
   "rule": "long-sentence",
   "track": "web",
   "key": "web/11/0/4",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "web",
-  "key": "web/12/0/12",
   "detail": "23 words"
  }
 ]

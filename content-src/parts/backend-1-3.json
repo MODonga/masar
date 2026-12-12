@@ -437,7 +437,7 @@
    "lang": "sql",
    "code": "create table customers (\n  id int primary key,\n  name text not null,\n  email text not null unique\n);\ncreate table orders (\n  id int primary key,\n  customer_id int not null references customers(id),\n  placed_on date not null,\n  total int not null check (total >= 0)\n);\ninsert into customers values\n  (1, 'Mona', 'mona@example.com'),\n  (2, 'Ali', 'ali@example.com');\ninsert into orders values\n  (10, 1, '2026-01-05', 285),\n  (11, 1, '2026-01-09', 120),\n  (12, 2, '2026-01-11', 230);\nselect c.name, count(o.id) as orders, sum(o.total) as spent\nfrom customers c\njoin orders o on o.customer_id = c.id\ngroup by c.name\norder by c.name;",
    "expected": "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 2      | 405",
-   "explanation": "الـ ERD بيرسم الكيانات و علاقاتها، و الـ schema بيحوّل الرسم لجداول فيها primary keys و foreign keys و constraints. المثال بيعمل customers و orders بعلاقة one-to-many، و الـ unique و الـ check بيمنعوا بيانات غلط، و الاستعلام بيجمع لكل عميل عدد طلباته و مجموعها.",
+   "explanation": "الـ ERD بيرسم الكيانات و علاقاتها، و الـ schema بيحوّل الرسم لجداول فيها primary keys و foreign keys و constraints. المثال بيعمل customers و orders بعلاقة one-to-many. الـ unique و الـ check بيمنعوا بيانات غلط. الاستعلام بيجمع لكل عميل عدد طلباته و مجموعها.",
    "exercise": "ضيف عميل من غير طلبات، و شوفه ظهر في الاستعلام و لا لأ و ليه.",
    "passCheck": [
     "العلاقة بين الجدولين موجودة كـ foreign key",

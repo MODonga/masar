@@ -63,7 +63,7 @@
   "phaseOrder": 1,
   "topic": "Encapsulation",
   "sourceSlug": "php-visibility",
-  "explanation": "الـ encapsulation معناه تخلي البيانات جوه الـ object و تمنع التعديل المباشر عليها من برة، و تسمح بس من خلال methods بتتحقق من القيمة. ده اللي بيمنع حالة زي رصيد سالب أو كمية مخزون تحت الصفر.",
+  "explanation": "الـ encapsulation معناه تخلي البيانات جوه الـ object و تمنع التعديل المباشر عليها من برة. تسمح بس من خلال methods بتتحقق من القيمة. ده اللي بيمنع حالة زي رصيد سالب أو كمية مخزون تحت الصفر.",
   "code": "<?php\ndeclare(strict_types=1);\nclass Wallet\n{\n    private float $balance = 0.0;\n    public function deposit(float $amount): void\n    {\n        if ($amount <= 0) {\n            throw new InvalidArgumentException('amount must be positive');\n        }\n        $this->balance += $amount;\n    }\n    public function balance(): float\n    {\n        return $this->balance;\n    }\n}\n$wallet = new Wallet();\n$wallet->deposit(50);\necho $wallet->balance(), \"\\n\";\ntry {\n    $wallet->deposit(-10);\n} catch (InvalidArgumentException $e) {\n    echo \"rejected: \", $e->getMessage(), \"\\n\";\n}",
   "expected": "50\nrejected: amount must be positive\n",
   "exercise": "اعمل class `Stock` فيها `private int $quantity`، و method `remove(int $n)` بترفض السحب لو الكمية مش كافية.",
@@ -310,7 +310,7 @@
   "phaseOrder": 1,
   "topic": "Sets & Maps",
   "sourceSlug": "php-splobjectstorage",
-  "explanation": "الـ set بتخزن عناصر من غير تكرار، و الـ map بتربط مفتاح بقيمة، و في PHP الاتنين بيتعملوا بـ array أو بـ `SplObjectStorage` لما المفاتيح تكون objects. `SplObjectStorage` بتعرف تعمل set للـ objects (كل object مرة واحدة) و في نفس الوقت map لقيمة مع كل object.",
+  "explanation": "الـ set بتخزن عناصر من غير تكرار. الـ map بتربط مفتاح بقيمة. في PHP الاتنين بيتعملوا بـ array أو بـ `SplObjectStorage` لما المفاتيح تكون objects. `SplObjectStorage` بتعرف تعمل set للـ objects (كل object مرة واحدة) و في نفس الوقت map لقيمة مع كل object.",
   "code": "<?php\ndeclare(strict_types=1);\n$set = new SplObjectStorage();\n$first = new stdClass();\n$first->id = 1;\n$second = new stdClass();\n$second->id = 2;\n$set->attach($first);\n$set->attach($second);\n$set->attach($first);\necho 'objects: ', count($set), \"\\n\";\nvar_dump($set->contains($second));\n$map = new SplObjectStorage();\n$map[$first] = 'owner';\necho $map[$first], \"\\n\";",
   "expected": "objects: 2\nbool(true)\nowner\n",
   "exercise": "اعمل set بأرقام فيها تكرار، و اطبع الأرقام من غير تكرار باستخدام array بمفاتيح، و قارن العدد قبل و بعد.",
@@ -557,7 +557,7 @@
   "phaseOrder": 1,
   "topic": "Arrays & Strings",
   "sourceSlug": "php-array",
-  "explanation": "الـ array في PHP هي map مرتبة: تقدر تخزّن فيها قيم بمفاتيح أرقام أو نصوص، و هي الـ structure اللي هتستخدمها في كل حاجة تقريباً. النصوص بتتعامل معاها بـ functions جاهزة زي `trim` و `strlen` و `implode`، مش بتعديل يدوي.",
+  "explanation": "الـ array في PHP هي map مرتبة: تقدر تخزّن فيها قيم بمفاتيح أرقام أو نصوص. هي الـ structure اللي هتستخدمها في كل حاجة تقريباً. النصوص بتتعامل معاها بـ functions جاهزة زي `trim` و `strlen` و `implode`، مش بتعديل يدوي.",
   "code": "<?php\ndeclare(strict_types=1);\n$order = ['id' => 12, 'status' => 'paid', 'total' => 250.5];\n$order['status'] = 'shipped';\necho count($order), \" keys: \", implode(',', array_keys($order)), \"\\n\";\n$items = ['pen', 'book'];\n$items[] = 'bag';\necho implode(' | ', $items), \"\\n\";\n$title = \"  Laravel API  \";\necho \"[\", trim($title), \"] len=\", strlen(trim($title)), \"\\n\";\necho strtoupper(substr(trim($title), 0, 7)), \"\\n\";",
   "expected": "3 keys: id,status,total\npen | book | bag\n[Laravel API] len=11\nLARAVEL\n",
   "exercise": "عندك array فيها أسعار. اطبع مجموعها، و اطبع أغلى سعر باستخدام `max`، و اطبع الأسعار مرتبة تنازلي من غير ما تعدّل الأصل.",
@@ -595,7 +595,7 @@
   "phaseOrder": 1,
   "topic": "Object-Oriented Programming",
   "sourceSlug": "php-oop",
-  "explanation": "الـ OOP طريقة تفكير: بدل ما توزّع البيانات على متغيرات و الدوال على functions منفصلة، بتلمّهم في class واحدة بتمثل حاجة حقيقية. الـ class = الوصف (properties + methods)، و الـ object = نسخة بتستخدمها، و ده اللي بيخلي الكود بتاع نظام الطلبات مفهوم و قابل للتعديل.",
+  "explanation": "الـ OOP طريقة تفكير: بدل ما توزّع البيانات على متغيرات و الدوال على functions منفصلة، بتلمّهم في class واحدة بتمثل حاجة حقيقية. الـ class = الوصف (properties + methods). الـ object = نسخة بتستخدمها. ده اللي بيخلي الكود بتاع نظام الطلبات مفهوم و قابل للتعديل.",
   "code": "<?php\ndeclare(strict_types=1);\nclass Cart\n{\n    private array $items = [];\n    public function add(string $name, float $price): void\n    {\n        $this->items[] = ['name' => $name, 'price' => $price];\n    }\n    public function total(): float\n    {\n        $sum = 0.0;\n        foreach ($this->items as $item) {\n            $sum += $item['price'];\n        }\n        return $sum;\n    }\n    public function count(): int\n    {\n        return count($this->items);\n    }\n}\n$first = new Cart();\n$first->add('pen', 10.0);\n$first->add('book', 40.0);\n$second = new Cart();\n$second->add('bag', 100.0);\necho $first->count(), \" items, total \", $first->total(), \"\\n\";\necho $second->count(), \" items, total \", $second->total(), \"\\n\";",
   "expected": "2 items, total 50\n1 items, total 100\n",
   "exercise": "اعمل class `Counter` فيها method `increment()` و method `value()`، و اعمل منها objectين و أثبت إن كل واحد ليه عدّاده المستقل.",
@@ -1356,7 +1356,7 @@
   "topic": "VPS",
   "sourceSlug": "do-droplets",
   "lang": "bash",
-  "explanation": "الـ VPS سيرفر كامل بجذر (root) و مسؤوليتك فيه كلها عليك: التحديثات، الجدار الناري، و صلاحيات الدخول. أول حاجة بتتعمل على أي VPS جديد هي تقفيل الـ SSH: تمنع دخول root بكلمة سر، و تمنع كلمات السر خالص و تخلي المفاتيح بس. السكربت ده بيفحص ملف sshd_config و بيقول إيه اللي لسه مفتوح.",
+  "explanation": "الـ VPS سيرفر كامل بجذر (root) و مسؤوليتك فيه كلها عليك: التحديثات، الجدار الناري، و صلاحيات الدخول. أول حاجة بتتعمل على أي VPS جديد هي تقفيل الـ SSH: تمنع دخول root بكلمة سر. تمنع كلمات السر خالص و تخلي المفاتيح بس. السكربت ده بيفحص ملف sshd_config و بيقول إيه اللي لسه مفتوح.",
   "code": "cat > /tmp/sshd_config <<'CONF'\nPermitRootLogin yes\nPasswordAuthentication yes\nPubkeyAuthentication yes\nPort 22\nCONF\n\ncheck() {\n  if grep -qiE \"^$1[[:space:]]+$2\" /tmp/sshd_config; then echo \"$3: ok\"; else echo \"$3: needs fixing\"; fi\n}\n\ncheck PermitRootLogin no \"root login disabled\"\ncheck PasswordAuthentication no \"password auth disabled\"\ncheck PubkeyAuthentication yes \"key auth enabled\"\n\necho \"open ports:\"\ngrep -E \"^Port\" /tmp/sshd_config",
   "expected": "root login disabled: needs fixing\npassword auth disabled: needs fixing\nkey auth enabled: ok\nopen ports:\nPort 22\n",
   "exercise": "عدّل الملف بحيث يبقى مقفول صح و شغّل السكربت تاني.",
@@ -1375,7 +1375,7 @@
   "topic": "Nginx",
   "sourceSlug": "d-nginx",
   "lang": "js",
-  "explanation": "الـ location في Nginx بيتطابق بترتيب محدد: المطابقة التامة الأول، بعدين أطول prefix. المثال بيطبق نفس القاعدة على URI و بيطلع أي location هيتنفذ، و ده اللي بيحدد هل الطلب يروح لـ upstream و لا لملفات ثابتة.",
+  "explanation": "الـ location في Nginx بيتطابق بترتيب محدد: المطابقة التامة الأول، بعدين أطول prefix. المثال بيطبق نفس القاعدة على URI و بيطلع أي location هيتنفذ. ده اللي بيحدد هل الطلب يروح لـ upstream و لا لملفات ثابتة.",
   "code": "const locations = [\n  { mod: \"exact\", path: \"/api/health\" },\n  { mod: \"prefix\", path: \"/api/\" },\n  { mod: \"prefix\", path: \"/\" },\n]\nconst match = uri => {\n  const exact = locations.find(l => l.mod === \"exact\" && l.path === uri)\n  if (exact) return exact\n  return locations\n    .filter(l => l.mod === \"prefix\" && uri.startsWith(l.path))\n    .sort((a, b) => b.path.length - a.path.length)[0]\n}\nfor (const uri of [\"/api/health\", \"/api/orders\", \"/img/logo.png\"]) {\n  console.log(uri, \"->\", match(uri).path)\n}",
   "expected": "/api/health -> /api/health\n/api/orders -> /api/\n/img/logo.png -> /\n",
   "exercise": "ضيف location تانية بـ prefix /img/ و شوف النتيجة اتغيرت إزاي.",
@@ -3640,7 +3640,7 @@
   "topic": "Locks",
   "sourceSlug": "pg-locking",
   "lang": "sql",
-  "explanation": "القفل بيمنع اتنين يعدلوا نفس الصف في نفس اللحظة: أول واحد بيقفل الصف و التاني بيستنى.\nفي PostgreSQL القفل بيمسك لحد نهاية المعاملة (COMMIT أو ROLLBACK)، و pg_locks بيوريك الأقفال الماسكة دلوقتي.",
+  "explanation": "القفل بيمنع اتنين يعدلوا نفس الصف في نفس اللحظة: أول واحد بيقفل الصف و التاني بيستنى. في PostgreSQL القفل بيمسك لحد نهاية المعاملة (COMMIT أو ROLLBACK)، و pg_locks بيوريك الأقفال الماسكة دلوقتي.",
   "code": "create table accounts (id int primary key, balance int);\ninsert into accounts values (1, 100), (2, 50);\nbegin;\nselect id, balance from accounts where id = 1 for update;\nselect mode from pg_locks\n where relation = 'accounts'::regclass and locktype = 'relation';\ncommit;",
   "expected": "id | balance\n---+--------\n1  | 100\n\nmode\n------------\nRowShareLock",
   "exercise": "افتح معاملة تانية في نفس الوقت و جرّب تحديث نفس الصف: هتلاقيها مستنية. بعدين غيّر for update لـ for update nowait و شوف الخطأ اللي بيطلع.",
@@ -3678,7 +3678,7 @@
   "topic": "MVCC",
   "sourceSlug": "pg-mvcc",
   "lang": "sql",
-  "explanation": "الـ MVCC معناه إن كل تعديل بيكتب نسخة جديدة من الصف، و القراءة بتشوف النسخة اللي تنفع لوقتها من غير ما تستنى الكتابة. عشان كده القراءة و الكتابة مش بيتعارضوا، و النسخ القديمة بتتنضف بعدين بـ vacuum.",
+  "explanation": "الـ MVCC معناه إن كل تعديل بيكتب نسخة جديدة من الصف. القراءة بتشوف النسخة اللي تنفع لوقتها من غير ما تستنى الكتابة. عشان كده القراءة و الكتابة مش بيتعارضوا، و النسخ القديمة بتتنضف بعدين بـ vacuum.",
   "code": "create table docs (id int primary key, body text not null);\ninsert into docs values (1, 'v1');\nselect ctid, body from docs where id = 1;\nupdate docs set body = 'v2' where id = 1;\nselect ctid, body from docs where id = 1;\nselect count(*) as visible_rows from docs;",
   "expected": "ctid  | body\n------+-----\n(0,1) | v1\n\nctid  | body\n------+-----\n(0,2) | v2\n\nvisible_rows\n------------\n1",
   "exercise": "اعمل تحديثين ورا بعض و اطبع `ctid` بعد كل واحد، و اكتب في كومنت إيه اللي حصل للنسخة القديمة.",
@@ -3813,7 +3813,7 @@
   "topic": "MongoDB لفهم قواعد البيانات غير العلائقية ومتى تكون مناسبة",
   "sourceSlug": "mongo-intro",
   "lang": "mongo",
-  "explanation": "MongoDB بيخزّن documents بصيغة JSON-like جوه collections، و الـ collection مش بتفرض schema ثابت زي الجدول في SQL. عشان كده documents في نفس الـ collection ممكن يختلف شكلها، و بتسأل بـ filter زي `{ age: { $gt: 25 } }` بدل `WHERE`.",
+  "explanation": "MongoDB بيخزّن documents بصيغة JSON-like جوه collections، و الـ collection مش بتفرض schema ثابت زي الجدول في SQL. عشان كده documents في نفس الـ collection ممكن يختلف شكلها. بتسأل بـ filter زي `{ age: { $gt: 25 } }` بدل `WHERE`.",
   "code": "const d = db.getSiblingDB('masar_demo');\nd.users.drop();\nd.users.insertMany([\n  { name: 'Mona', age: 24, tags: ['php', 'sql'] },\n  { name: 'Ali', age: 31, tags: ['js'] },\n]);\nprint('count', d.users.countDocuments());\nprint('mona', d.users.findOne({ name: 'Mona' }).tags.join(','));\nprint('older', d.users.countDocuments({ age: { $gt: 25 } }));",
   "expected": "count 2\nmona php,sql\nolder 1\n",
   "exercise": "ضيف document تالت باسم `Sara` و عمرها 28، و اطبع عدد اللي أعمارهم أكبر من 25 بعد الإضافة.",
@@ -3855,7 +3855,7 @@
   "lang": "sql",
   "code": "create table customers (\n  id int primary key,\n  name text not null,\n  email text not null unique\n);\ncreate table orders (\n  id int primary key,\n  customer_id int not null references customers(id),\n  placed_on date not null,\n  total int not null check (total >= 0)\n);\ninsert into customers values\n  (1, 'Mona', 'mona@example.com'),\n  (2, 'Ali', 'ali@example.com');\ninsert into orders values\n  (10, 1, '2026-01-05', 285),\n  (11, 1, '2026-01-09', 120),\n  (12, 2, '2026-01-11', 230);\nselect c.name, count(o.id) as orders, sum(o.total) as spent\nfrom customers c\njoin orders o on o.customer_id = c.id\ngroup by c.name\norder by c.name;",
   "expected": "name | orders | spent\n-----+--------+------\nAli  | 1      | 230\nMona | 2      | 405",
-  "explanation": "الـ ERD بيرسم الكيانات و علاقاتها، و الـ schema بيحوّل الرسم لجداول فيها primary keys و foreign keys و constraints. المثال بيعمل customers و orders بعلاقة one-to-many، و الـ unique و الـ check بيمنعوا بيانات غلط، و الاستعلام بيجمع لكل عميل عدد طلباته و مجموعها.",
+  "explanation": "الـ ERD بيرسم الكيانات و علاقاتها، و الـ schema بيحوّل الرسم لجداول فيها primary keys و foreign keys و constraints. المثال بيعمل customers و orders بعلاقة one-to-many. الـ unique و الـ check بيمنعوا بيانات غلط. الاستعلام بيجمع لكل عميل عدد طلباته و مجموعها.",
   "exercise": "ضيف عميل من غير طلبات، و شوفه ظهر في الاستعلام و لا لأ و ليه.",
   "passCheck": [
    "العلاقة بين الجدولين موجودة كـ foreign key",
@@ -4786,7 +4786,7 @@
   "topic": "Redis",
   "sourceSlug": "laravel-redis",
   "lang": "php",
-  "explanation": "الـ Redis مخزن key-value في الذاكرة، و Laravel بيوصله من الـ Redis facade بأوامر زي `set` و `get` و `incr`، و المفتاح ممكن ياخد TTL فينتهي لوحده. المثال ده محاكاة مصغّرة لأوامر Redis مش Redis حقيقي: المكوّن الحقيقي هو Redis facade في Laravel و بيكلم سيرفر Redis عن طريق phpredis أو predis.",
+  "explanation": "الـ Redis مخزن key-value في الذاكرة. Laravel بيوصله من الـ Redis facade بأوامر زي `set` و `get` و `incr`. المفتاح ممكن ياخد TTL فينتهي لوحده. المثال ده محاكاة مصغّرة لأوامر Redis مش Redis حقيقي: المكوّن الحقيقي هو Redis facade في Laravel و بيكلم سيرفر Redis عن طريق phpredis أو predis.",
   "code": "<?php\ndeclare(strict_types=1);\n// محاكاة مصغّرة لأوامر Redis بساعة مزروعة\nfinal class MiniRedis\n{\n    private array $data = [];\n    private array $ttl = [];\n    public function __construct(private int $now)\n    {\n    }\n    private function purge(string $key): void\n    {\n        if (isset($this->ttl[$key]) && $this->ttl[$key] <= $this->now) {\n            unset($this->data[$key], $this->ttl[$key]);\n        }\n    }\n    public function set(string $key, string $value, ?int $ttl = null): string\n    {\n        $this->data[$key] = $value;\n        if ($ttl !== null) {\n            $this->ttl[$key] = $this->now + $ttl;\n        }\n        return 'OK';\n    }\n    public function get(string $key): ?string\n    {\n        $this->purge($key);\n        return $this->data[$key] ?? null;\n    }\n    public function incr(string $key): int\n    {\n        $this->purge($key);\n        $value = (int) ($this->data[$key] ?? 0) + 1;\n        $this->data[$key] = (string) $value;\n        return $value;\n    }\n    public function ttl(string $key): int\n    {\n        $this->purge($key);\n        return isset($this->ttl[$key]) ? $this->ttl[$key] - $this->now : -1;\n    }\n    public function del(string $key): int\n    {\n        $this->purge($key);\n        if (!isset($this->data[$key])) {\n            return 0;\n        }\n        unset($this->data[$key], $this->ttl[$key]);\n        return 1;\n    }\n    public function tick(int $seconds): void\n    {\n        $this->now += $seconds;\n    }\n}\n$redis = new MiniRedis(1000);\necho 'set: ', $redis->set('page:home', 'cached-html', 30), \"\\n\";\necho 'get: ', $redis->get('page:home'), \"\\n\";\necho 'incr hits: ', $redis->incr('hits'), \"\\n\";\necho 'incr hits: ', $redis->incr('hits'), \"\\n\";\necho 'ttl page:home: ', $redis->ttl('page:home'), \"\\n\";\n$redis->tick(31);\necho 'after 31s get: ', var_export($redis->get('page:home'), true), \"\\n\";\necho 'del hits: ', $redis->del('hits'), \"\\n\";\necho 'hits after del: ', var_export($redis->get('hits'), true), \"\\n\";",
   "expected": "set: OK\nget: cached-html\nincr hits: 1\nincr hits: 2\nttl page:home: 30\nafter 31s get: NULL\ndel hits: 1\nhits after del: NULL\n",
   "exercise": "خلي الـ TTL 5 ثواني بدل 30، و شوف `ttl page:home` و `get` بعد 6 ثواني بقوا إيه.",
@@ -5071,7 +5071,7 @@
   "topic": "Backend Architecture",
   "sourceSlug": "ms-arch-styles",
   "lang": "php",
-  "explanation": "الـ Backend Architecture هي تقسيم التطبيق لطبقات كل واحدة ليها مسؤولية، و كل طبقة بتتكلم مع اللي جنبها بس. المثال ده محاكاة مصغّرة للفكرة: Controller بيسأل Service، و الـ Service بيسأل Repository عن طريق interface، و ده نفس مبدأ الـ Service Container في Laravel.",
+  "explanation": "الـ Backend Architecture هي تقسيم التطبيق لطبقات كل واحدة ليها مسؤولية، و كل طبقة بتتكلم مع اللي جنبها بس. المثال ده محاكاة مصغّرة للفكرة: Controller بيسأل Service. الـ Service بيسأل Repository عن طريق interface. ده نفس مبدأ الـ Service Container في Laravel.",
   "code": "<?php\ndeclare(strict_types=1);\ninterface UserRepository { public function find(int $id): array; }\nfinal class ArrayUserRepository implements UserRepository\n{\n    public function find(int $id): array\n    {\n        return ['id' => $id, 'name' => 'Mona'];\n    }\n}\nfinal class UserService\n{\n    public function __construct(private UserRepository $repo) {}\n    public function profile(int $id): string\n    {\n        $user = $this->repo->find($id);\n        return $user['name'] . ' (#' . $user['id'] . ')';\n    }\n}\nfinal class UserController\n{\n    public function __construct(private UserService $service) {}\n    public function show(int $id): string\n    {\n        return $this->service->profile($id);\n    }\n}\n$controller = new UserController(new UserService(new ArrayUserRepository()));\necho $controller->show(7), \"\\n\";",
   "expected": "Mona (#7)\n",
   "exercise": "اعمل implementation تاني للـ `UserRepository` بيرجع اسم مختلف، و شوف الـ output اتغير من غير ما تلمس الـ Controller.",
@@ -5299,7 +5299,7 @@
   "topic": "Layered Architecture",
   "sourceSlug": "ms-n-tier",
   "lang": "php",
-  "explanation": "قاعدة الطبقات إن كل طبقة تتكلم مع اللي تحتها بس، و الـ Controller ممنوع يلمس الـ database مباشرة. المثال بيفحص الكود نفسه بـ `token_get_all` و بيدوّر على أسماء ممنوعة في كل طبقة، و ده نفس فكرة الـ architecture tests في المشاريع الكبيرة.",
+  "explanation": "قاعدة الطبقات إن كل طبقة تتكلم مع اللي تحتها بس، و الـ Controller ممنوع يلمس الـ database مباشرة. المثال بيفحص الكود نفسه بـ `token_get_all` و بيدوّر على أسماء ممنوعة في كل طبقة. ده نفس فكرة الـ architecture tests في المشاريع الكبيرة.",
   "code": "<?php\ndeclare(strict_types=1);\n$controller = '<?php class C { public function show() {'\n    . ' $db = new PDO(\"sqlite::memory:\"); } }';\n$service = '<?php class S { public function show(Repo $r) {'\n    . ' return $r->all(); } }';\n$check = function (string $code, array $forbidden): array\n{\n    $found = [];\n    foreach (token_get_all($code) as $token) {\n        if (is_array($token) && in_array($token[1], $forbidden, true)) {\n            $found[] = $token[1];\n        }\n    }\n    return $found;\n};\necho 'controller touches db: ', json_encode($check($controller, ['PDO'])), \"\\n\";\necho 'service touches db: ', json_encode($check($service, ['PDO'])), \"\\n\";",
   "expected": "controller touches db: [\"PDO\"]\nservice touches db: []\n",
   "exercise": "خلي الـ service يستخدم `PDO` كمان و شوف الفحص التاني بقى إيه.",
@@ -5432,7 +5432,7 @@
   "topic": "Error Handling",
   "sourceSlug": "rfc9457",
   "lang": "php",
-  "explanation": "الـ RFC 9457 بيعرّف شكل موحد لأخطاء الـ API: `type` و `title` و `status` و `detail`، و ده اللي بيخلي الـ client يفهم الغلطة. المثال بيحوّل exceptions لشكل problem+json بدل ما يرجع HTML أو رسالة عامة.",
+  "explanation": "الـ RFC 9457 بيعرّف شكل موحد لأخطاء الـ API: `type` و `title` و `status` و `detail`. ده اللي بيخلي الـ client يفهم الغلطة. المثال بيحوّل exceptions لشكل problem+json بدل ما يرجع HTML أو رسالة عامة.",
   "code": "<?php\ndeclare(strict_types=1);\nfinal class ValidationException extends RuntimeException\n{\n    public function __construct(public array $errors)\n    {\n        parent::__construct('validation failed');\n    }\n}\nfunction problem(Throwable $e): array\n{\n    if ($e instanceof ValidationException) {\n        return [\n            'type' => 'about:blank',\n            'title' => 'Unprocessable Content',\n            'status' => 422,\n            'detail' => 'invalid input',\n            'errors' => $e->errors\n        ];\n    }\n    return [\n        'type' => 'about:blank',\n        'title' => 'Server Error',\n        'status' => 500\n    ];\n}\n$cases = [\n    new ValidationException(['email' => ['email']]),\n    new RuntimeException('x')\n];\nforeach ($cases as $e) {\n    echo json_encode(problem($e), JSON_UNESCAPED_SLASHES), \"\\n\";\n}",
   "expected": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"detail\":\"invalid input\",\"errors\":{\"email\":[\"email\"]}}\n{\"type\":\"about:blank\",\"title\":\"Server Error\",\"status\":500}\n",
   "exercise": "ضيف exception نوع تالت بيرجع 404 و شوف الشكل.",
@@ -17333,7 +17333,7 @@
    },
    {
     "heading": "الـ Transform استثناء إجباري",
-    "body": "تقدر تحط مكونات كتير على GameObject واحد، لكن كل GameObject لازم يكون عليه Transform واحد بالظبط، لأنه هو اللي بيحدد المكان و الدوران و الحجم.",
+    "body": "تقدر تحط مكونات كتير على GameObject واحد، لكن كل GameObject لازم يكون عليه Transform واحد بالظبط. لأنه هو اللي بيحدد المكان و الدوران و الحجم.",
     "quotes": [
      "You can attach many components to a GameObject, but every GameObject must have one and only one Transform component."
     ]
@@ -17366,7 +17366,7 @@
    },
    {
     "heading": "ليه JSON بالذات",
-    "body": "لأنه نص، تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
     "quotes": [
      "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
     ]
@@ -17391,7 +17391,7 @@
   "sections": [
    {
     "heading": "الملف النصي بيتحول asset",
-    "body": "لما تحط ملف نصي في مجلد المشروع، Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
     "quotes": [
      "Text assets are a format for imported text files.",
      "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
@@ -17452,7 +17452,7 @@
   "sections": [
    {
     "heading": "كائن مش مربوط بـ GameObject",
-    "body": "الـ ScriptableObject class بتورّث منها لما تعوز كائن يعيش لوحده، مستقل عن أي GameObject في المشهد، و ده اللي بيخليها مكان طبيعي لبيانات مشتركة.",
+    "body": "الـ ScriptableObject class بتورّث منها لما تعوز كائن يعيش لوحده. مستقل عن أي GameObject في المشهد، و ده اللي بيخليها مكان طبيعي لبيانات مشتركة.",
     "quotes": [
      "A class you can derive from if you want to create objects that live independently of GameObjects.",
      "Use ScriptableObjects to centralise data in a way that can be conveniently accessed from scenes and assets within a project."
@@ -17718,7 +17718,7 @@
   "sections": [
    {
     "heading": "كل كائن ليه سلطة واحدة",
-    "body": "كل instance عندها نسخة من العالم، و عشان التجربة تبقى مشتركة لازم كل كائن شبكي يكون ليه authority واحدة بس، هي اللي بتاخد القرار النهائي فيه.",
+    "body": "كل instance عندها نسخة من العالم، و عشان التجربة تبقى مشتركة لازم كل كائن شبكي يكون ليه authority واحدة بس. هي اللي بتاخد القرار النهائي فيه.",
     "quotes": [
      "each networked object is required to have an authority",
      "The authority of a networked object has the ultimate power to make definitive decisions about that object.",
@@ -17727,7 +17727,7 @@
    },
    {
     "heading": "السلطة معناها التحكم الكامل",
-    "body": "الـ authority بتمسك كل حالة و سلوك الكائن، و الـ instance اللي عندها السلطة هي المسؤولة عن محاكاة الكائن، فمفيش تعارض بين نسختين.",
+    "body": "الـ authority بتمسك كل حالة و سلوك الكائن، و الـ instance اللي عندها السلطة هي المسؤولة عن محاكاة الكائن. فمفيش تعارض بين نسختين.",
     "quotes": [
      "The authority has the final control over all state and behavior of that object."
     ]
@@ -17760,7 +17760,7 @@
    },
    {
     "heading": "الطرق المتاحة",
-    "body": "الصفحة بتعدد الطرق: player builds على منصة التوزيع، لكنها بطيئة في التطوير المحلي، أو Multiplayer Play Mode اللي بيحاكي أكتر من لاعب في نفس الوقت.",
+    "body": "الصفحة بتعدد الطرق: player builds على منصة التوزيع. لكنها بطيئة في التطوير المحلي، أو Multiplayer Play Mode اللي بيحاكي أكتر من لاعب في نفس الوقت.",
     "quotes": [
      "Using the Multiplayer Play Mode package to simulate up to four players",
      "Using player builds to validate work on a target distribution platform"
@@ -17786,7 +17786,7 @@
   "sections": [
    {
     "heading": "الـ tick إيه",
-    "body": "الـ tick (أو simulation rate) هو كل قد إيه السيرفر بيحدّث حالة اللعبة: في بداية كل tick بياخد البيانات اللي وصلته من العملاء، يشغّل المحاكاة، و يبعت الحالة الجديدة.",
+    "body": "الـ tick (أو simulation rate) هو كل قد إيه السيرفر بيحدّث حالة اللعبة: في بداية كل tick بياخد البيانات اللي وصلته من العملاء. يشغّل المحاكاة، و يبعت الحالة الجديدة.",
     "quotes": [
      "Tick rate, also known as the simulation rate, is a measure of how frequently the server updates the game state.",
      "At the beginning of a tick, the server starts to process the data it's received from clients since the last tick and runs the necessary simulations to update the game state."
@@ -17819,7 +17819,7 @@
   "sections": [
    {
     "heading": "المكتبة بتعمل إيه",
-    "body": "Netcode for GameObjects مكتبة شبكات عالية المستوى لـ Unity، هدفها إنها تخبي تعقيد منطق الشبكة عنك، فتبعت كائنات و بيانات عالم لعدد لاعبين في نفس الوقت.",
+    "body": "Netcode for GameObjects مكتبة شبكات عالية المستوى لـ Unity، هدفها إنها تخبي تعقيد منطق الشبكة عنك. فتبعت كائنات و بيانات عالم لعدد لاعبين في نفس الوقت.",
     "quotes": [
      "Netcode for GameObjects is a high-level networking library built for Unity for you to abstract networking logic.",
      "You can send GameObjects and world data across a networking session to many players at once."
@@ -17917,7 +17917,7 @@
   "sections": [
    {
     "heading": "الـ RPC إيه",
-    "body": "الـ RPC وسيلة إن أي process يتكلم مع أي process تاني عن طريق استدعاء إجراء بعيد، فبيبقى عندك دالة بتتنفذ على جهاز تاني كأنها استدعاء عادي.",
+    "body": "الـ RPC وسيلة إن أي process يتكلم مع أي process تاني عن طريق استدعاء إجراء بعيد. فبيبقى عندك دالة بتتنفذ على جهاز تاني كأنها استدعاء عادي.",
     "quotes": [
      "Any process can communicate with any other process by sending a remote procedure call (RPC)."
     ]
@@ -17990,7 +17990,7 @@
    },
    {
     "heading": "الحل: interpolation",
-    "body": "الـ client-side interpolation بتحسن الـ latency المحسوس، و الطريقة المباشرة دي بتبقى آمنة إنها مش بتعرض حالة غلط، بس بتعرّض المستخدم لتأثير الـ latency كله.",
+    "body": "الـ client-side interpolation بتحسن الـ latency المحسوس، و الطريقة المباشرة دي بتبقى آمنة إنها مش بتعرض حالة غلط. بس بتعرّض المستخدم لتأثير الـ latency كله.",
     "quotes": [
      "you can also use client-side interpolation to improve perceived latency for users",
      "This is a conservative approach that never shows an incorrect user state, but exposes users directly to the effects of latency."
@@ -18096,7 +18096,7 @@
    },
    {
     "heading": "التجميع بيقلل العدد",
-    "body": "لما تحسّن الـ draw calls، Unity بتجمع البيانات و الـ meshes اللي بتستخدم نفس render state، فالعدد بيقل و الوقت بيروح في مكانه.",
+    "body": "لما تحسّن الـ draw calls، Unity بتجمع البيانات و الـ meshes اللي بتستخدم نفس render state. فالعدد بيقل و الوقت بيروح في مكانه.",
     "quotes": [
      "If you optimize draw calls, Unity groups data and meshes that use the same render state."
     ]
@@ -18163,7 +18163,7 @@
   "sections": [
    {
     "heading": "الذاكرة المُدارة إيه",
-    "body": "نظام الذاكرة المُدارة في Unity بيئة C# على Mono أو IL2CPP، فايدته إنه بيدير تحرير الذاكرة بدالك، فمش محتاج تطلب التحرير بنفسك في الكود.",
+    "body": "نظام الذاكرة المُدارة في Unity بيئة C# على Mono أو IL2CPP. فايدته إنه بيدير تحرير الذاكرة بدالك، فمش محتاج تطلب التحرير بنفسك في الكود.",
     "quotes": [
      "Unity’s managed memory system is a C# scripting environment based on the Mono or IL2CPP Virtual Machines (VMs).",
      "Automatically manage the release and allocation of memory in your application."
@@ -18303,7 +18303,7 @@
    },
    {
     "heading": "قبل ما تضيف إعلان",
-    "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة، فالاعتبار مش الدخل لوحده.",
+    "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة. فالاعتبار مش الدخل لوحده.",
     "quotes": [
      "It streamlines ads, in-app purchasing, and analytics, using cutting-edge machine learning to maximize your revenue while maintaining a great player experience."
     ]
@@ -18328,7 +18328,7 @@
   "sections": [
    {
     "heading": "قرارات مبنية على بيانات",
-    "body": "Unity Analytics حل بيانات و تحليل من الأول للآخر، معمول عشان يخدم الاستوديو كله، و بيوصلك بسلوك اللاعبين و أداء اللعبة بدل الإحساس.",
+    "body": "Unity Analytics حل بيانات و تحليل من الأول للآخر. معمول عشان يخدم الاستوديو كله، و بيوصلك بسلوك اللاعبين و أداء اللعبة بدل الإحساس.",
     "quotes": [
      "Unity Analytics provides an end-to-end data and analysis solution designed to support your entire studio.",
      "Analytics lets you easily understand game performance and player behaviors, providing valuable insights to help optimize overall gameplay."
@@ -38258,7 +38258,7 @@
    },
    {
     "heading": "البديل الموصى بيه",
-    "body": "بدل مكتبة الأيقونات القديمة، الصفحة بتوصي تجيب الأيقونة من Google Font Icons و تحمّل ملف XML من تاب Android عشان تطلع ستايل Material Symbols محدث.",
+    "body": "بدل مكتبة الأيقونات القديمة. الصفحة بتوصي تجيب الأيقونة من Google Font Icons و تحمّل ملف XML من تاب Android عشان تطلع ستايل Material Symbols محدث.",
     "quotes": [
      "Instead, we recommend using Google Font Icons and download the XML file from the Android Tab to create an up-to-date Material Symbols style Icon."
     ]
@@ -39683,7 +39683,7 @@
   "sections": [
    {
     "heading": "الـ accessibility معناها إيه",
-    "body": "التطوير بعين على الـ accessibility معناه إن التطبيق يبقى قابل للاستخدام لكل الناس، بمن فيهم اللي عندهم احتياجات وصول و بيستخدموا أجهزة Android بطرق مختلفة.",
+    "body": "التطوير بعين على الـ accessibility معناه إن التطبيق يبقى قابل للاستخدام لكل الناس. بمن فيهم اللي عندهم احتياجات وصول و بيستخدموا أجهزة Android بطرق مختلفة.",
     "quotes": [
      "Developing with accessibility in mind means making your apps usable for everyone, including people with accessibility needs, who may use Android devices in many different ways."
     ]
@@ -40886,7 +40886,7 @@
    },
    {
     "heading": "تفعيله في CI",
-    "body": "عشان تستفيد من الكاش في بيئة الـ CI، لازم الـ workflow يحفظ الكاش بين بناء و بناء، و إلا الكاش بيضيع كل مرة.",
+    "body": "عشان تستفيد من الكاش في بيئة الـ CI. لازم الـ workflow يحفظ الكاش بين بناء و بناء، و إلا الكاش بيضيع كل مرة.",
     "quotes": [
      "To take advantage of this cache in Continuous Integration (CI) environments, your CI workflow will need to be configured to correctly persist the cache between builds."
     ]
@@ -42860,7 +42860,7 @@
    },
    {
     "heading": "التبني التدريجي",
-    "body": "لو مش جاهز تفعّله في كل المشروع، الصفحة بتشرح استراتيجيات تبنّي تدريجي في كود موجود بالفعل، و في دليل debugging يفرّق بين أخطاء الـ compiler و مشاكل الـ runtime.",
+    "body": "لو مش جاهز تفعّله في كل المشروع. الصفحة بتشرح استراتيجيات تبنّي تدريجي في كود موجود بالفعل، و في دليل debugging يفرّق بين أخطاء الـ compiler و مشاكل الـ runtime.",
     "quotes": [
      "Learn strategies for gradually adopting React Compiler in your existing codebase if you’re not ready to enable it everywhere yet."
     ]

@@ -3505,7 +3505,7 @@
     },
     {
      "heading": "ليه JSON بالذات",
-     "body": "لأنه نص، تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+     "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
      "quotes": [
       "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
      ]
@@ -3562,7 +3562,7 @@
    "sections": [
     {
      "heading": "الملف النصي بيتحول asset",
-     "body": "لما تحط ملف نصي في مجلد المشروع، Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+     "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
      "quotes": [
       "Text assets are a format for imported text files.",
       "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
@@ -3604,7 +3604,7 @@
     },
     {
      "heading": "الـ Transform استثناء إجباري",
-     "body": "تقدر تحط مكونات كتير على GameObject واحد، لكن كل GameObject لازم يكون عليه Transform واحد بالظبط، لأنه هو اللي بيحدد المكان و الدوران و الحجم.",
+     "body": "تقدر تحط مكونات كتير على GameObject واحد، لكن كل GameObject لازم يكون عليه Transform واحد بالظبط. لأنه هو اللي بيحدد المكان و الدوران و الحجم.",
      "quotes": [
       "You can attach many components to a GameObject, but every GameObject must have one and only one Transform component."
      ]
@@ -3629,7 +3629,7 @@
    "sections": [
     {
      "heading": "كائن مش مربوط بـ GameObject",
-     "body": "الـ ScriptableObject class بتورّث منها لما تعوز كائن يعيش لوحده، مستقل عن أي GameObject في المشهد، و ده اللي بيخليها مكان طبيعي لبيانات مشتركة.",
+     "body": "الـ ScriptableObject class بتورّث منها لما تعوز كائن يعيش لوحده. مستقل عن أي GameObject في المشهد، و ده اللي بيخليها مكان طبيعي لبيانات مشتركة.",
      "quotes": [
       "A class you can derive from if you want to create objects that live independently of GameObjects.",
       "Use ScriptableObjects to centralise data in a way that can be conveniently accessed from scenes and assets within a project."
@@ -3728,7 +3728,7 @@
    "sections": [
     {
      "heading": "الـ tick إيه",
-     "body": "الـ tick (أو simulation rate) هو كل قد إيه السيرفر بيحدّث حالة اللعبة: في بداية كل tick بياخد البيانات اللي وصلته من العملاء، يشغّل المحاكاة، و يبعت الحالة الجديدة.",
+     "body": "الـ tick (أو simulation rate) هو كل قد إيه السيرفر بيحدّث حالة اللعبة: في بداية كل tick بياخد البيانات اللي وصلته من العملاء. يشغّل المحاكاة، و يبعت الحالة الجديدة.",
      "quotes": [
       "Tick rate, also known as the simulation rate, is a measure of how frequently the server updates the game state.",
       "At the beginning of a tick, the server starts to process the data it's received from clients since the last tick and runs the necessary simulations to update the game state."
@@ -3826,7 +3826,7 @@
    "sections": [
     {
      "heading": "الـ RPC إيه",
-     "body": "الـ RPC وسيلة إن أي process يتكلم مع أي process تاني عن طريق استدعاء إجراء بعيد، فبيبقى عندك دالة بتتنفذ على جهاز تاني كأنها استدعاء عادي.",
+     "body": "الـ RPC وسيلة إن أي process يتكلم مع أي process تاني عن طريق استدعاء إجراء بعيد. فبيبقى عندك دالة بتتنفذ على جهاز تاني كأنها استدعاء عادي.",
      "quotes": [
       "Any process can communicate with any other process by sending a remote procedure call (RPC)."
      ]
@@ -3899,7 +3899,7 @@
     },
     {
      "heading": "الحل: interpolation",
-     "body": "الـ client-side interpolation بتحسن الـ latency المحسوس، و الطريقة المباشرة دي بتبقى آمنة إنها مش بتعرض حالة غلط، بس بتعرّض المستخدم لتأثير الـ latency كله.",
+     "body": "الـ client-side interpolation بتحسن الـ latency المحسوس، و الطريقة المباشرة دي بتبقى آمنة إنها مش بتعرض حالة غلط. بس بتعرّض المستخدم لتأثير الـ latency كله.",
      "quotes": [
       "you can also use client-side interpolation to improve perceived latency for users",
       "This is a conservative approach that never shows an incorrect user state, but exposes users directly to the effects of latency."
@@ -3925,7 +3925,7 @@
    "sections": [
     {
      "heading": "كل كائن ليه سلطة واحدة",
-     "body": "كل instance عندها نسخة من العالم، و عشان التجربة تبقى مشتركة لازم كل كائن شبكي يكون ليه authority واحدة بس، هي اللي بتاخد القرار النهائي فيه.",
+     "body": "كل instance عندها نسخة من العالم، و عشان التجربة تبقى مشتركة لازم كل كائن شبكي يكون ليه authority واحدة بس. هي اللي بتاخد القرار النهائي فيه.",
      "quotes": [
       "each networked object is required to have an authority",
       "The authority of a networked object has the ultimate power to make definitive decisions about that object.",
@@ -3934,7 +3934,7 @@
     },
     {
      "heading": "السلطة معناها التحكم الكامل",
-     "body": "الـ authority بتمسك كل حالة و سلوك الكائن، و الـ instance اللي عندها السلطة هي المسؤولة عن محاكاة الكائن، فمفيش تعارض بين نسختين.",
+     "body": "الـ authority بتمسك كل حالة و سلوك الكائن، و الـ instance اللي عندها السلطة هي المسؤولة عن محاكاة الكائن. فمفيش تعارض بين نسختين.",
      "quotes": [
       "The authority has the final control over all state and behavior of that object."
      ]
@@ -3959,7 +3959,7 @@
    "sections": [
     {
      "heading": "المكتبة بتعمل إيه",
-     "body": "Netcode for GameObjects مكتبة شبكات عالية المستوى لـ Unity، هدفها إنها تخبي تعقيد منطق الشبكة عنك، فتبعت كائنات و بيانات عالم لعدد لاعبين في نفس الوقت.",
+     "body": "Netcode for GameObjects مكتبة شبكات عالية المستوى لـ Unity، هدفها إنها تخبي تعقيد منطق الشبكة عنك. فتبعت كائنات و بيانات عالم لعدد لاعبين في نفس الوقت.",
      "quotes": [
       "Netcode for GameObjects is a high-level networking library built for Unity for you to abstract networking logic.",
       "You can send GameObjects and world data across a networking session to many players at once."
@@ -4000,7 +4000,7 @@
     },
     {
      "heading": "الطرق المتاحة",
-     "body": "الصفحة بتعدد الطرق: player builds على منصة التوزيع، لكنها بطيئة في التطوير المحلي، أو Multiplayer Play Mode اللي بيحاكي أكتر من لاعب في نفس الوقت.",
+     "body": "الصفحة بتعدد الطرق: player builds على منصة التوزيع. لكنها بطيئة في التطوير المحلي، أو Multiplayer Play Mode اللي بيحاكي أكتر من لاعب في نفس الوقت.",
      "quotes": [
       "Using the Multiplayer Play Mode package to simulate up to four players",
       "Using player builds to validate work on a target distribution platform"
@@ -4066,7 +4066,7 @@
     },
     {
      "heading": "التجميع بيقلل العدد",
-     "body": "لما تحسّن الـ draw calls، Unity بتجمع البيانات و الـ meshes اللي بتستخدم نفس render state، فالعدد بيقل و الوقت بيروح في مكانه.",
+     "body": "لما تحسّن الـ draw calls، Unity بتجمع البيانات و الـ meshes اللي بتستخدم نفس render state. فالعدد بيقل و الوقت بيروح في مكانه.",
      "quotes": [
       "If you optimize draw calls, Unity groups data and meshes that use the same render state."
      ]
@@ -4091,7 +4091,7 @@
    "sections": [
     {
      "heading": "الذاكرة المُدارة إيه",
-     "body": "نظام الذاكرة المُدارة في Unity بيئة C# على Mono أو IL2CPP، فايدته إنه بيدير تحرير الذاكرة بدالك، فمش محتاج تطلب التحرير بنفسك في الكود.",
+     "body": "نظام الذاكرة المُدارة في Unity بيئة C# على Mono أو IL2CPP. فايدته إنه بيدير تحرير الذاكرة بدالك، فمش محتاج تطلب التحرير بنفسك في الكود.",
      "quotes": [
       "Unity’s managed memory system is a C# scripting environment based on the Mono or IL2CPP Virtual Machines (VMs).",
       "Automatically manage the release and allocation of memory in your application."
@@ -4198,7 +4198,7 @@
     },
     {
      "heading": "قبل ما تضيف إعلان",
-     "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة، فالاعتبار مش الدخل لوحده.",
+     "body": "الـ SDK بيربط الإعلانات و الشراء داخل التطبيق و التحليلات في إطار واحد، و الهدف المعلن إنه يزوّد الدخل مع الحفاظ على تجربة لاعب كويسة. فالاعتبار مش الدخل لوحده.",
      "quotes": [
       "It streamlines ads, in-app purchasing, and analytics, using cutting-edge machine learning to maximize your revenue while maintaining a great player experience."
      ]
@@ -4223,7 +4223,7 @@
    "sections": [
     {
      "heading": "قرارات مبنية على بيانات",
-     "body": "Unity Analytics حل بيانات و تحليل من الأول للآخر، معمول عشان يخدم الاستوديو كله، و بيوصلك بسلوك اللاعبين و أداء اللعبة بدل الإحساس.",
+     "body": "Unity Analytics حل بيانات و تحليل من الأول للآخر. معمول عشان يخدم الاستوديو كله، و بيوصلك بسلوك اللاعبين و أداء اللعبة بدل الإحساس.",
      "quotes": [
       "Unity Analytics provides an end-to-end data and analysis solution designed to support your entire studio.",
       "Analytics lets you easily understand game performance and player behaviors, providing valuable insights to help optimize overall gameplay."

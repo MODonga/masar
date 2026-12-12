@@ -8,7 +8,7 @@
    "topic": "VPS",
    "sourceSlug": "do-droplets",
    "lang": "bash",
-   "explanation": "الـ VPS سيرفر كامل بجذر (root) و مسؤوليتك فيه كلها عليك: التحديثات، الجدار الناري، و صلاحيات الدخول. أول حاجة بتتعمل على أي VPS جديد هي تقفيل الـ SSH: تمنع دخول root بكلمة سر، و تمنع كلمات السر خالص و تخلي المفاتيح بس. السكربت ده بيفحص ملف sshd_config و بيقول إيه اللي لسه مفتوح.",
+   "explanation": "الـ VPS سيرفر كامل بجذر (root) و مسؤوليتك فيه كلها عليك: التحديثات، الجدار الناري، و صلاحيات الدخول. أول حاجة بتتعمل على أي VPS جديد هي تقفيل الـ SSH: تمنع دخول root بكلمة سر. تمنع كلمات السر خالص و تخلي المفاتيح بس. السكربت ده بيفحص ملف sshd_config و بيقول إيه اللي لسه مفتوح.",
    "code": "cat > /tmp/sshd_config <<'CONF'\nPermitRootLogin yes\nPasswordAuthentication yes\nPubkeyAuthentication yes\nPort 22\nCONF\n\ncheck() {\n  if grep -qiE \"^$1[[:space:]]+$2\" /tmp/sshd_config; then echo \"$3: ok\"; else echo \"$3: needs fixing\"; fi\n}\n\ncheck PermitRootLogin no \"root login disabled\"\ncheck PasswordAuthentication no \"password auth disabled\"\ncheck PubkeyAuthentication yes \"key auth enabled\"\n\necho \"open ports:\"\ngrep -E \"^Port\" /tmp/sshd_config",
    "expected": "root login disabled: needs fixing\npassword auth disabled: needs fixing\nkey auth enabled: ok\nopen ports:\nPort 22\n",
    "exercise": "عدّل الملف بحيث يبقى مقفول صح و شغّل السكربت تاني.",

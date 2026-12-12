@@ -189,7 +189,7 @@
     },
     {
      "heading": "التبني التدريجي",
-     "body": "لو مش جاهز تفعّله في كل المشروع، الصفحة بتشرح استراتيجيات تبنّي تدريجي في كود موجود بالفعل، و في دليل debugging يفرّق بين أخطاء الـ compiler و مشاكل الـ runtime.",
+     "body": "لو مش جاهز تفعّله في كل المشروع. الصفحة بتشرح استراتيجيات تبنّي تدريجي في كود موجود بالفعل، و في دليل debugging يفرّق بين أخطاء الـ compiler و مشاكل الـ runtime.",
      "quotes": [
       "Learn strategies for gradually adopting React Compiler in your existing codebase if you’re not ready to enable it everywhere yet."
      ]
@@ -378,7 +378,7 @@
     },
     {
      "heading": "تفعيله في CI",
-     "body": "عشان تستفيد من الكاش في بيئة الـ CI، لازم الـ workflow يحفظ الكاش بين بناء و بناء، و إلا الكاش بيضيع كل مرة.",
+     "body": "عشان تستفيد من الكاش في بيئة الـ CI. لازم الـ workflow يحفظ الكاش بين بناء و بناء، و إلا الكاش بيضيع كل مرة.",
      "quotes": [
       "To take advantage of this cache in Continuous Integration (CI) environments, your CI workflow will need to be configured to correctly persist the cache between builds."
      ]
@@ -633,7 +633,7 @@
     },
     {
      "heading": "البديل الموصى بيه",
-     "body": "بدل مكتبة الأيقونات القديمة، الصفحة بتوصي تجيب الأيقونة من Google Font Icons و تحمّل ملف XML من تاب Android عشان تطلع ستايل Material Symbols محدث.",
+     "body": "بدل مكتبة الأيقونات القديمة. الصفحة بتوصي تجيب الأيقونة من Google Font Icons و تحمّل ملف XML من تاب Android عشان تطلع ستايل Material Symbols محدث.",
      "quotes": [
       "Instead, we recommend using Google Font Icons and download the XML file from the Android Tab to create an up-to-date Material Symbols style Icon."
      ]
@@ -781,7 +781,7 @@
    "sections": [
     {
      "heading": "الـ accessibility معناها إيه",
-     "body": "التطوير بعين على الـ accessibility معناه إن التطبيق يبقى قابل للاستخدام لكل الناس، بمن فيهم اللي عندهم احتياجات وصول و بيستخدموا أجهزة Android بطرق مختلفة.",
+     "body": "التطوير بعين على الـ accessibility معناه إن التطبيق يبقى قابل للاستخدام لكل الناس. بمن فيهم اللي عندهم احتياجات وصول و بيستخدموا أجهزة Android بطرق مختلفة.",
      "quotes": [
       "Developing with accessibility in mind means making your apps usable for everyone, including people with accessibility needs, who may use Android devices in many different ways."
      ]
