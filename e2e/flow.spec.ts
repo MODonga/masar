@@ -139,6 +139,28 @@ test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phas
   await page.screenshot({ path: 'shots/06-phase2.png', fullPage: true })
 })
 
+test('the journey map starts the journey: the start button enrolls and parks the train on station 1', async ({ page }) => {
+  // The button used to be an anchor to #start: it scrolled to the enroll form and changed nothing,
+  // so the label promised a start the page never performed. Now the button is the enroll form.
+  await newUser(page)
+  await page.goto('/tracks/backend')
+  const hero = page.locator('article.m-hero')
+  const rail = page.locator('ol.m-rwy > li')
+  const stations = page.locator('ol.m-rail > li.m-st')
+  await expect(hero.getByRole('link', { name: /كمّل من المحطة/ })).toHaveCount(0)
+  await expect(rail.first()).toHaveClass(/m-rwy__stop--ahead/)
+  await expect(stations.first()).toHaveClass(/m-st--open/)
+  await hydrated(page, 'article.m-hero form')
+  await hero.getByRole('button', { name: 'ابدأ الرحلة' }).click()
+  // The proof is the state after the server action: the button becomes "continue from station 1",
+  // the train sits on station 1, and the stations list marks exactly one station as current.
+  await expect(hero.getByRole('link', { name: /كمّل من المحطة 1/ })).toBeVisible({ timeout: 30000 })
+  await expect(rail.first()).toHaveClass(/m-rwy__stop--current/)
+  await expect(stations.first()).toHaveClass(/m-st--current/)
+  await expect(page.locator('li.m-st--current')).toHaveCount(1)
+  await expect(page.locator('li.m-st--current')).toContainText('Programming & Computer Science Fundamentals')
+})
+
 test('90% is the pass mark: 18 of 20 passes, 17 of 20 does not', async ({ page }) => {
   await newUser(page)
   await startTrack(page, 'backend')

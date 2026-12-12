@@ -7,7 +7,7 @@ import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
 import { PASS_PERCENT, passed } from '@/lib/grading'
 import { mixed, duration } from '@/lib/bidi'
-import { ButtonLink, Card, CardHead, Bar, Station, Icon, StateBadge, Railway } from '@/app/ds'
+import { Button, ButtonLink, Card, CardHead, Bar, Station, Icon, StateBadge, Railway } from '@/app/ds'
 import type { StationState, RailStop } from '@/app/ds'
 import { enroll } from '../../actions'
 export const dynamic = 'force-dynamic'
@@ -69,7 +69,13 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
         <div className="m-row">
         {enrolled
           ? <ButtonLink variant="primary" href={`/tracks/${slug}/${current.order}`} icon={<Icon name="train" size={17} />}>كمّل من المحطة {current.order}</ButtonLink>
-          : <ButtonLink variant="primary" href="#start" icon={<Icon name="flag" size={17} />}>ابدأ الرحلة</ButtonLink>}
+          // The label promises a start, so the button starts: it is the enroll form itself, and the
+          // page comes back with the train parked on station 1. It used to be an anchor to #start,
+          // which only scrolled to the same form further down and looked like nothing happened.
+          : <form action={enroll}>
+            <input type="hidden" name="slug" value={t.slug} />
+            <Button type="submit" variant="primary" icon={<Icon name="flag" size={17} />}>ابدأ الرحلة</Button>
+          </form>}
         <ButtonLink variant="ghost" href="/">رجوع للوحة</ButtonLink>
         </div>
       </div>
