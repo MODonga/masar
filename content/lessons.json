@@ -19952,6 +19952,516 @@
   ]
  },
  {
+  "key": "game-dev/8/0/0",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Rigidbody Dynamics Basics",
+  "sourceSlug": "unity-rigidbody-dynamics",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الحركة من الفيزياء",
+    "body": "الأجسام الصلبة بتديك سلوك مبني على الفيزياء زي الحركة و الجاذبية و التصادم.",
+    "quotes": [
+     "In physics simulation, rigid bodies enable physics-based behaviour such as movement, gravity, and collision."
+    ]
+   },
+   {
+    "heading": "بتظبطه إزاي",
+    "body": "بتظبط الأجسام دي بـ كلاس Rigidbody أو الـ component المقابل.",
+    "quotes": [
+     "In Unity, you can configure rigid bodies with the Rigidbody class, or the corresponding Rigidbody component."
+    ]
+   },
+   {
+    "heading": "التصادم محتاج collider",
+    "body": "لازم تضبط الـ colliders على الـ Rigidbody عشان النظام يكتشف التصادم بدقة.",
+    "quotes": [
+     "Configure Rigidbody colliders How to configure Colliders on a Rigidbody so that the physics system can accurately detect collisions."
+    ]
+   }
+  ],
+  "exercise": "حط Rigidbody على مكعب و خليه يقع، و اكتب إيه اللي بيتغيّر لما تزوّد الـ mass.",
+  "passCheck": [
+   "سلوك الـ rigid body مذكور",
+   "ضبط الـ colliders مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/1",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Colliders & Compound Colliders",
+  "sourceSlug": "unity-compound-colliders",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ compound collider إيه",
+    "body": "الـ compound colliders مجموعة colliders على نفس الـ Rigidbody GameObject. كل واحد فيهم على GameObject ابن، و الأب هو اللي عليه الـ Rigidbody.",
+    "quotes": [
+     "Compound colliders are collections of multiple colliders on a single Rigidbody GameObject."
+    ]
+   },
+   {
+    "heading": "مركز كتلة واحد",
+    "body": "المجموعة كلها بتتعامل كأنها مركز كتلة واحد.",
+    "quotes": [
+     "Compound colliders are a combination of multiple other colliders, which together have a single center of mass."
+    ]
+   },
+   {
+    "heading": "أشكال معقدة",
+    "body": "ده بيخليك تجمّع و ترتب colliders في أشكال معقدة، و نظام الفيزياء يعاملهم كجسم صلب واحد.",
+    "quotes": [
+     "This allows you to group and arrange colliders into complex shapes, and have the physics system treat them as a single rigid body."
+    ]
+   }
+  ],
+  "exercise": "اعمل شكل معقد من 3 colliders على Rigidbody واحد، و اكتب إزاي النظام بيتعامل معاهم.",
+  "passCheck": [
+   "تعريف الـ compound colliders مذكور",
+   "مركز الكتلة الواحد مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/10",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "IK & Avatar Setup",
+  "sourceSlug": "unity-humanoid-avatar",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Avatar بيعرف إيه",
+    "body": "الـ Avatar system هو اللي Unity بتعرف بيه إن الموديل humanoid. و بتعرف أنهي أجزاء الموديل بتمثل الرجلين و الدراعات و الراس و الجسم.",
+    "quotes": [
+     "The Avatar system is how Unity identifies that a particular animated model is a humanoid, and which parts of the model correspond to the legs, arms, head, and body."
+    ]
+   },
+   {
+    "heading": "ليه فيه نظام خاص",
+    "body": "بسبب إن الشخصيات الـ humanoid شائعة، Unity بتدي workflow متخصص و أدوات موسعة لحركات الـ humanoid.",
+    "quotes": [
+     "Unity's Animation System has special features for working with humanoid characters."
+    ]
+   },
+   {
+    "heading": "Retargeting",
+    "body": "نظام الـ Avatar بيخلي Unity تعيد استخدام الحركات على موديلات تانية.",
+    "quotes": [
+     "Set up humanoid avatars so Unity can map and retarget character animation."
+    ]
+   }
+  ],
+  "exercise": "ظبط Avatar لموديل humanoid، و اكتب إيه اللي بيتغيّر لما تربط حركة من موديل تاني.",
+  "passCheck": [
+   "دور الـ Avatar مذكور",
+   "الـ retargeting مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/11",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Timeline for Cutscenes",
+  "sourceSlug": "unity-timeline",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "Timeline بيعمل إيه",
+    "body": "بتستخدم Timeline تعمل محتوى سينمائي و تسلسلات لعب و صوت و تأثيرات جزيئات معقدة.",
+    "quotes": [
+     "Use Unity's Timeline to create cinematic content, gameplay sequences, audio sequences, and complex particle effects."
+    ]
+   },
+   {
+    "heading": "Asset و instance",
+    "body": "كل مشهد سينمائي أو تسلسل بيتكون من Timeline asset و Timeline instance.",
+    "quotes": [
+     "Each cut-scene, cinematic, or gameplay sequence that you create with Unity's Timeline consists of a Timeline asset and a Timeline instance."
+    ]
+   },
+   {
+    "heading": "النافذة",
+    "body": "نافذة الـ Timeline بتعمل و تعدل الـ assets و الـ instances في نفس الوقت.",
+    "quotes": [
+     "The Timeline window creates and modifies Timeline assets and Timeline instances simultaneously."
+    ]
+   }
+  ],
+  "exercise": "اعمل Timeline فيه مسار حركة لكاميرا و مقطع صوت، و اكتب الفرق بين الـ asset و الـ instance.",
+  "passCheck": [
+   "دور الـ Timeline مذكور",
+   "الفرق بين asset و instance مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/12",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Physics & Animation Performance",
+  "sourceSlug": "unity-physics-performance",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الهدف",
+    "body": "الصفحة بتدي إرشادات لتحسين نظام الفيزياء عشان تحافظ على الـ frame rate المستهدف و لعب سلس.",
+    "quotes": [
+     "Use the guidance in these pages to optimize the physics system so you can maintain your target frame rate and ensure smooth, responsive gameplay."
+    ]
+   },
+   {
+    "heading": "مبنية على قياس",
+    "body": "الإرشادات دي بتعالج مشاكل الـ diagnostic tools في المحرر بتحددها.",
+    "quotes": [
+     "The instructions in these pages address issues identified by Unity Editor diagnostic tools."
+    ]
+   },
+   {
+    "heading": "قبل التحسين",
+    "body": "قبل ما تطبق التحسينات، لازم تعرف فين المشكلة بالقياس مش بالتخمين.",
+    "quotes": [
+     "Before you apply the optimizations described in the documentation in this section and throughout"
+    ]
+   }
+  ],
+  "exercise": "قيس الـ physics time في الـ Profiler، طبّق تحسين واحد، و اكتب الفرق قبل و بعد.",
+  "passCheck": [
+   "هدف التحسين مذكور",
+   "الاعتماد على القياس مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/2",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Collision Detection Modes",
+  "sourceSlug": "unity-collision-detection",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "التصادم بيتكشف إزاي",
+    "body": "كشف التصادم هو عملية محرك الفيزياء لمعرفة إن جسم فيزيائي لمس collider.",
+    "quotes": [
+     "Collision detection is the physics engine’s process for detecting when a physics body (Rigidbody or ArticulationBody) comes into contact with a collider."
+    ]
+   },
+   {
+    "heading": "خوارزميات مختلفة",
+    "body": "Unity بتدي خوارزميات كشف تصادم مختلفة لمواقف مختلفة، عشان تختار الأكفأ لكل جسم.",
+    "quotes": [
+     "Unity provides different collision detection algorithms for different situations, so that you can choose the most efficient approach for each individual physics body (Rigi"
+    ]
+   },
+   {
+    "heading": "الاختيار على الأداء",
+    "body": "الاختيار بيتأثر بترتيب الـ colliders و بالأداء، مش بشيء واحد بس.",
+    "quotes": [
+     "How PhysX detects collisions in Unity, and how to select the right algorithm depending on your collider configuration for optimal performance."
+    ]
+   }
+  ],
+  "exercise": "قارن الوضع الافتراضي مع Continuous Detection على جسم سريع، و اكتب إيه اللي بيتغيّر.",
+  "passCheck": [
+   "تعريف كشف التصادم مذكور",
+   "وجود خوارزميات متعددة مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/3",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Joints & Constraints",
+  "sourceSlug": "unity-joints",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Joint بيعمل إيه",
+    "body": "الـ Joint بيربط Rigidbody بـ Rigidbody تاني أو بنقطة ثابتة في الفضاء.",
+    "quotes": [
+     "A Joint connects a Rigidbody to another Rigidbody, or to a fixed point in space."
+    ]
+   },
+   {
+    "heading": "قوى و حدود",
+    "body": "الـ Joints بتطبق قوى تحرك الأجسام، و حدود الـ joint بتقدر تقيّد الحركة دي.",
+    "quotes": [
+     "Joints can apply forces that move rigid bodies, and joint limits can restrict that movement."
+    ]
+   },
+   {
+    "heading": "إزاي تظبطه",
+    "body": "بتظبط الـ Joints من كلاس Joint أو من الـ component المناسب.",
+    "quotes": [
+     "You can configure Joints via the Joint class, or the appropriate Joint component."
+    ]
+   }
+  ],
+  "exercise": "اربط جسمين بـ Hinge Joint، حدد حد للزاوية، و اكتب إيه اللي بيتغيّر في الحركة.",
+  "passCheck": [
+   "دور الـ Joint مذكور",
+   "حدود الحركة مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/4",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Raycasting",
+  "sourceSlug": "unity-raycasting",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الشعاع إيه",
+    "body": "أي نقطة في رؤية الكاميرا بتمثل خط في فضاء العالم، و Unity بتديك تمثيل رياضي للخط ده في شكل كائن Ray.",
+    "quotes": [
+     "In the section Understanding the View Frustum, it was explained that any point in the camera's view corresponds to a line in world space.",
+     "It is sometimes useful to have a mathematical representation of that line and Unity can provide this in the form of a Ray object."
+    ]
+   },
+   {
+    "heading": "من الكاميرا",
+    "body": "الـ Ray بيربط دايمًا بنقطة في الرؤية، و كلاس Camera بيدي ScreenPointToRay لتحويل نقطة على الشاشة لشعاع.",
+    "quotes": [
+     "The Ray always corresponds to a point in the view, so the Camera class provides the ScreenPointToRay and Viewpor"
+    ]
+   },
+   {
+    "heading": "بيستخدم في إيه",
+    "body": "الشعاع بيفيد لما تحتاج تعرف إيه اللي تحت نقطة معينة، زي التقاط جسم بالماوس.",
+    "quotes": [
+     "Learn about rays that point from the camera to a position in world space."
+    ]
+   }
+  ],
+  "exercise": "اعمل Ray من مكان الماوس، اطبع اسم الجسم اللي اتلمس، و اكتب إيه اللي بيحصل لو مفيش جسم.",
+  "passCheck": [
+   "تعريف الـ Ray مذكور",
+   "ScreenPointToRay مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/5",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Physics Materials & Friction",
+  "sourceSlug": "unity-physics-material",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Physics Material بيعمل إيه",
+    "body": "بتعمل Physics Material يحدد خصائص سطح الـ collider، و بتطبقه على الـ collider.",
+    "quotes": [
+     "Create and configure a Physics Material to define a collider's surface properties, and apply it to a collider."
+    ]
+   },
+   {
+    "heading": "أكتر من collider بنفس المادة",
+    "body": "تقدر تعمل عدد ما تحب من Physics Material، و أكتر من collider يقدر يشاركوا نفس المادة.",
+    "quotes": [
+     "You can create as many custom Physics Material assets as you need, and apply them to colliders in your scene.",
+     "Several colliders can have the same Physics Material asset assigned to them, and you can set a project-wide default to apply new default settings to all colliders in the project."
+    ]
+   },
+   {
+    "heading": "الافتراضي للمشروع",
+    "body": "تقدر تحدد default على مستوى المشروع يتطبق على كل colliders جديدة.",
+    "quotes": [
+     "Several colliders can have the same Physics Material asset assigned to them, and you can set a project-wide default to apply new default settings to all colliders in the project."
+    ]
+   }
+  ],
+  "exercise": "اعمل مادة بفرك عالي و مادة بفرك منخفض، جرّب جسم على كل واحدة، و اكتب الفرق.",
+  "passCheck": [
+   "دور الـ Physics Material مذكور",
+   "المشاركة و الافتراضي مذكورين"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/6",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Animator Controller & States",
+  "sourceSlug": "unity-animator-states",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ controller بيرتب إيه",
+    "body": "بتستخدمه ترتب و تحافظ على مجموعة Animation Clips و الـ Transitions المرتبطة بيها لشخصية أو GameObject متحرك.",
+    "quotes": [
+     "Use an Animator Controller to arrange and maintain a set of Animation Clips and associated Animation Transitions for a character or an animated GameObject."
+    ]
+   },
+   {
+    "heading": "State machines",
+    "body": "الـ controller بيبني state machines بتدير الـ clips و الانتقالات و تدفق الحركة.",
+    "quotes": [
+     "Build state machines that drive clips, transitions, and character animation flow."
+    ]
+   },
+   {
+    "heading": "إنشاؤه",
+    "body": "بتعمل Animator Controller asset من نافذة المشروع أو قائمة Assets.",
+    "quotes": [
+     "Create an Animator Controller Build an Animator Controller asset from the Project window or Assets menu."
+    ]
+   }
+  ],
+  "exercise": "اعمل controller بحالتين و transition بينهم بشرط بولياني، و اكتب إزاي تختبر الانتقال.",
+  "passCheck": [
+   "دور الـ controller مذكور",
+   "الـ state machines مذكورة"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/7",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Blend Trees",
+  "sourceSlug": "unity-blend-trees",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ blend tree بيعمل إيه",
+    "body": "بتستخدمه تمزج بين اتنين أو أكتر من الحركات المتشابهة، زي المشي و الجري.",
+    "quotes": [
+     "Use blend trees to blend between two or more similar motions, such as between walking and running animations."
+    ]
+   },
+   {
+    "heading": "في نافذة الـ Animator",
+    "body": "نافذة الـ Animator فيها blend tree بصري تمزج بيه أكتر من حركة بسلاسة.",
+    "quotes": [
+     "The Animator window contains a visual blend tree which you can use to smoothly blend multiple animations together."
+    ]
+   },
+   {
+    "heading": "المزج بالباراميترات",
+    "body": "المزج بيتحصل بالباراميترات و الوقت المطبع.",
+    "quotes": [
+     "Blend similar motions smoothly using parameters and normalized time."
+    ]
+   }
+  ],
+  "exercise": "اعمل blend tree بين مشي و جري بباراميتر للسرعة، و اكتب إيه اللي بيحصل عند 0.5.",
+  "passCheck": [
+   "استخدام الـ blend tree مذكور",
+   "المزج بالباراميترات مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/8",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Animation Events",
+  "sourceSlug": "unity-animation-events",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Animation Event بيعمل إيه",
+    "body": "بيستخدم لنداء دالة في نقطة زمنية محددة.",
+    "quotes": [
+     "Use an Animation Event to call a function at a specific point in time."
+    ]
+   },
+   {
+    "heading": "الدالة في أي سكربت",
+    "body": "الدالة تقدر تكون في أي سكربت على الـ GameObject. لازم تاخد باراميتر واحد بس: float أو int أو string أو object أو AnimationEvent.",
+    "quotes": [
+     "This function can be in any script attached to the GameObject but must only accept a single parameter of type float, int, string, an object reference, or an AnimationEvent object."
+    ]
+   },
+   {
+    "heading": "مثال",
+    "body": "مثال الصفحة بيسجل الوقت و قيمة باراميتر نصي لما الحدث بيتنفذ.",
+    "quotes": [
+     "For example, the following script accepts a string."
+    ]
+   }
+  ],
+  "exercise": "حط Animation Event عند نص الحركة بينادي دالة بتطبع رسالة، و اكتب اللوج اللي ظهر.",
+  "passCheck": [
+   "دور الـ Animation Event مذكور",
+   "قيد الباراميتر الواحد مذكور"
+  ]
+ },
+ {
+  "key": "game-dev/8/0/9",
+  "trackSlug": "game-dev",
+  "phaseOrder": 8,
+  "topic": "Root Motion",
+  "sourceSlug": "unity-root-motion",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 9,
+  "sections": [
+   {
+    "heading": "الـ Body Transform إيه",
+    "body": "الـ Body Transform هو مركز كتلة الشخصية، و بيستخدم في محرك الـ retargeting و بيدي أنسب موديل للإزاحة.",
+    "quotes": [
+     "The Body Transform is the mass center of the character.",
+     "It is used in Mecanim's retargeting engine and provides the most stable displacement model."
+    ]
+   },
+   {
+    "heading": "اتجاه الجسم",
+    "body": "اتجاه الجسم (Body Orientation) هو متوسط اتجاه الجزء العلوي و السفلي بالنسبة لـ Avatar T-Pose.",
+    "quotes": [
+     "The Body Orientation is an average of the lower and upper body orientation relative to the Avatar T-Pose."
+    ]
+   },
+   {
+    "heading": "بيتخزن فين",
+    "body": "الـ Body Transform و الاتجاه بيتخزنوا في الـ Animation Clip باستخدام تعريفات الـ Muscle.",
+    "quotes": [
+     "The Body Transform and Orientation are stored in the Animation Clip (using the Muscle definitions set up in the A"
+    ]
+   }
+  ],
+  "exercise": "فعّل Apply Root Motion على شخصية، شغّل حركة، و اكتب إيه اللي بيتغيّر في مكان الجسم.",
+  "passCheck": [
+   "تعريف الـ Body Transform مذكور",
+   "تخزينه في الـ clip مذكور"
+  ]
+ },
+ {
   "key": "mobile/1/0/0",
   "trackSlug": "mobile",
   "phaseOrder": 1,

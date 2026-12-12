@@ -9368,17 +9368,6 @@
   "humanUrl": ""
  },
  {
-  "slug": "unity-animation",
-  "name": "Unity Manual: Animation",
-  "url": "https://docs.unity3d.com/Manual/AnimationSection.html",
-  "version": "6000.6",
-  "kind": "official-docs",
-  "pageTitle": "Unity - Manual: Animation",
-  "httpStatus": 200,
-  "checkedAt": "2026-12-06",
-  "humanUrl": ""
- },
- {
   "slug": "unity-build",
   "name": "Unity Manual: Building and publishing",
   "url": "https://docs.unity3d.com/Manual/PublishingBuilds.html",
@@ -10247,6 +10236,149 @@
   "version": "Unity 6.0 (6000.0)",
   "kind": "official-docs",
   "pageTitle": "Optimize rendering lots of objects",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-rigidbody-dynamics",
+  "name": "Unity Manual: Rigidbody physics",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/rigidbody-physics-section.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Rigidbody physics",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-compound-colliders",
+  "name": "Unity Manual: Compound colliders",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/compound-colliders.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Compound colliders",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-collision-detection",
+  "name": "Unity Manual: Collision detection",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/collision-detection.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Collision detection",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-joints",
+  "name": "Unity Manual: Joints",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/joints-section.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Joints",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-raycasting",
+  "name": "Unity Manual: Introduction to raycasting",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/CameraRays-introduction.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Introduction to raycasting",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-physics-material",
+  "name": "Unity Manual: Create and apply a custom Physics Material",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/create-apply-physics-material.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Create and apply a custom Physics Material",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-animator-states",
+  "name": "Unity Manual: Animator Controller",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/animation-animator-controller.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Animator Controller",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-blend-trees",
+  "name": "Unity Manual: Animation blend trees",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/animation-blend-trees.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Animation blend trees",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-animation-events",
+  "name": "Unity Manual: Add an Animation Event",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/script-AnimationWindowEvent.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Add an Animation Event",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-root-motion",
+  "name": "Unity Manual: How Root Motion works",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/RootMotion.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "How Root Motion works",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-humanoid-avatar",
+  "name": "Unity Manual: Humanoid Avatar",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AvatarCreationandSetup.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Humanoid Avatar",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-timeline",
+  "name": "Unity Manual: Unity's Timeline",
+  "url": "https://docs.unity3d.com/Packages/com.unity.timeline@1.8/manual/index.html",
+  "version": "Timeline 1.8",
+  "kind": "official-docs",
+  "pageTitle": "Unity's Timeline",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
+  "slug": "unity-physics-performance",
+  "name": "Unity Manual: Optimize physics performance",
+  "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/physics-optimization.html",
+  "version": "Unity 6.0 (6000.0)",
+  "kind": "official-docs",
+  "pageTitle": "Optimize physics performance",
   "httpStatus": 200,
   "checkedAt": "2026-12-12",
   "humanUrl": ""

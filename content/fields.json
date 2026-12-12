@@ -5423,55 +5423,55 @@
       "items": [
        {
         "name": "Rigidbody Dynamics Basics",
-        "source": "unity-physics"
+        "source": "unity-rigidbody-dynamics"
        },
        {
         "name": "Colliders & Compound Colliders",
-        "source": "unity-physics"
+        "source": "unity-compound-colliders"
        },
        {
         "name": "Collision Detection Modes",
-        "source": "unity-physics"
+        "source": "unity-collision-detection"
        },
        {
         "name": "Joints & Constraints",
-        "source": "unity-physics"
+        "source": "unity-joints"
        },
        {
         "name": "Raycasting",
-        "source": "unity-physics"
+        "source": "unity-raycasting"
        },
        {
         "name": "Physics Materials & Friction",
-        "source": "unity-physics"
+        "source": "unity-physics-material"
        },
        {
         "name": "Animator Controller & States",
-        "source": "unity-animation"
+        "source": "unity-animator-states"
        },
        {
         "name": "Blend Trees",
-        "source": "unity-animation"
+        "source": "unity-blend-trees"
        },
        {
         "name": "Animation Events",
-        "source": "unity-animation"
+        "source": "unity-animation-events"
        },
        {
         "name": "Root Motion",
-        "source": "unity-animation"
+        "source": "unity-root-motion"
        },
        {
         "name": "IK & Avatar Setup",
-        "source": "unity-animation"
+        "source": "unity-humanoid-avatar"
        },
        {
         "name": "Timeline for Cutscenes",
-        "source": "unity-animation"
+        "source": "unity-timeline"
        },
        {
         "name": "Physics & Animation Performance",
-        "source": "unity-performance"
+        "source": "unity-physics-performance"
        }
       ]
      }

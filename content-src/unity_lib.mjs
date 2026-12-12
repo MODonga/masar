@@ -40,7 +40,9 @@ export const fetchPage = async (url, tries = 3) => {
 export const toRe = (s) => {
   let out = ''
   for (const ch of s) {
-    if ('.,;:!?)'.includes(ch)) out += '\\s*' + ch
+    // punctuation is matched with an optional space before it, and the character itself still
+    // needs escaping when it is also a regex metacharacter (")" and "?" are both).
+    if ('.,;:!?)'.includes(ch)) out += '\\s*' + ('\\^$*+?()[]{}|/'.includes(ch) ? '\\' + ch : ch)
     else if (ch === "'" || ch === '\u2019') out += "['\u2019]"
     else if ('\\^$*+?()[]{}|/'.includes(ch)) out += '\\' + ch
     else out += ch

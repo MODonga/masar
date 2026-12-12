@@ -52,5 +52,18 @@
  "game-dev/7/0/9": "unity-animator-controller",
  "game-dev/7/0/10": "unity-occlusion-culling",
  "game-dev/7/0/11": "unity-world-building",
- "game-dev/7/0/12": "unity-draw-calls"
+ "game-dev/7/0/12": "unity-draw-calls",
+ "game-dev/8/0/0": "unity-rigidbody-dynamics",
+ "game-dev/8/0/1": "unity-compound-colliders",
+ "game-dev/8/0/2": "unity-collision-detection",
+ "game-dev/8/0/3": "unity-joints",
+ "game-dev/8/0/4": "unity-raycasting",
+ "game-dev/8/0/5": "unity-physics-material",
+ "game-dev/8/0/6": "unity-animator-states",
+ "game-dev/8/0/7": "unity-blend-trees",
+ "game-dev/8/0/8": "unity-animation-events",
+ "game-dev/8/0/9": "unity-root-motion",
+ "game-dev/8/0/10": "unity-humanoid-avatar",
+ "game-dev/8/0/11": "unity-timeline",
+ "game-dev/8/0/12": "unity-physics-performance"
 }
