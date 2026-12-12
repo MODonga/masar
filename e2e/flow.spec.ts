@@ -139,6 +139,23 @@ test('learner flow: register, enroll, tick topics, save repo, pass phase 1, phas
   await page.screenshot({ path: 'shots/06-phase2.png', fullPage: true })
 })
 
+test('the profile reads as one column: the card stops at a measure and each row is a unit', async ({ page }) => {
+  // The card used to stretch to 1070px on a wide screen with the chevron at the opposite edge from
+  // its title, and the fields sat in a narrow block at one end of it.
+  await newUser(page)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/profile')
+  const card = page.locator('.p-card--open')
+  expect((await card.boundingBox())!.width).toBeLessThanOrEqual(760)
+  const head = page.locator('.p-card').nth(1).locator('.p-card__head')
+  const chev = page.locator('.p-card').nth(1).locator('.p-card__chev')
+  const hb = (await head.boundingBox())!, cb = (await chev.boundingBox())!
+  // RTL: the row's start edge is its right edge, and the chevron has to sit next to the title there
+  expect(hb.x + hb.width - (cb.x + cb.width)).toBeLessThan(240)
+  const field = page.locator('.p-card--open input[name=name]')
+  expect((await field.boundingBox())!.width).toBeGreaterThan(400)
+})
+
 test('the account has one entry point: the avatar, never a nav item beside it', async ({ page }) => {
   // The header used to carry both «حسابي» and the avatar, two links to the same page. The avatar is
   // the account entry; the destinations are the three real pages. This locks that on both widths.

@@ -1105,6 +1105,11 @@ pre.code, pre.out { max-width: 100% }
 /* ---- the profile: one row per unit, and only the open one is a card ---- */
 /* v2 shape: the units are rows on a hairline, the row the reader opened is the page's single card,
    and the icon is an icon in the text colour, not a pastel square. */
+/* the profile is a reading column: on a wide screen the card stops at a sane measure instead of
+   stretching, and every row reads as one unit instead of two ends of a long empty band. */
+/* two classes deep so it wins over .m-page, which is loaded after this file and sets the wide
+   measure the rest of the app reads at. */
+.m-page.p-wrap { max-width: 720px }
 .p-cards { display: grid; gap: 0; border-block-start: 1px solid var(--line) }
 .p-card { background: none; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; box-shadow: none }
 .p-card--open {
@@ -1115,7 +1120,7 @@ pre.code, pre.out { max-width: 100% }
 /* the open card already draws its own top edge, so the row under it keeps only its bottom one */
 .p-card--open + .p-card { border-block-start: 0 }
 .p-card__head {
-  display: flex; align-items: center; gap: var(--sp-3); inline-size: 100%;
+  display: flex; align-items: center; justify-content: flex-start; gap: var(--sp-3); inline-size: 100%;
   padding: var(--sp-4) var(--sp-2); background: none; border: 0; cursor: pointer;
   text-align: start; color: var(--text); font: inherit;
   transition: background var(--dur) var(--ease);
@@ -1123,19 +1128,22 @@ pre.code, pre.out { max-width: 100% }
 .p-card:not(.p-card--open) .p-card__head:hover { background: var(--surface-2) }
 .p-card__icon { display: inline-flex; flex: none; color: var(--text-3) }
 .p-card--open .p-card__icon { color: var(--primary-ink) }
-.p-card__text { display: grid; gap: 2px; min-inline-size: 0; flex: 1 }
+.p-card__text { display: grid; gap: 2px; min-inline-size: 0; flex: 0 1 auto }
 .p-card__title { font-family: var(--font-ar); font-size: var(--fs-card); font-weight: 700; line-height: 1.4 }
 /* one step up from the caption size: at 12px the hamza in "الإيميل" all but disappears in
    Alexandria, and the card then reads as if the word were spelled without it. */
 .p-card__summary { font-size: var(--fs-body-sm); font-weight: 600; color: var(--text-2) }
 /* the icon is a right-pointing chevron; a quarter turn down means "closed" and a quarter turn up
    means "open", the reading everyone already knows from the accordions in the app. */
-.p-card__chev { display: inline-flex; color: var(--text-3); transition: transform var(--dur) var(--ease); transform: rotate(-90deg) }
+.p-card__chev {
+  display: inline-flex; color: var(--text-3); margin-inline-end: auto;
+  transition: transform var(--dur) var(--ease); transform: rotate(-90deg);
+}
 .p-card__chev--open { transform: rotate(90deg) }
 .p-card__body { padding: var(--sp-4); border-block-start: 1px solid var(--line) }
 .p-card__body > form:first-child { margin-block-start: 0 }
-/* a form in the card is a column to fill in, not the full width of a 1280 screen */
-.p-card__body > form { max-inline-size: 480px }
+/* the card is already a column, so the form fills it: label over its field, one edge for both */
+.p-card__body > form { max-inline-size: 100% }
 
 /* ---- the sources list: the title over its source line, so a long source name does not push the
    title aside, and the row reads as one block ---- */

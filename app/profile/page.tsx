@@ -10,7 +10,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
   const { verified } = await searchParams
   const since = new Intl.DateTimeFormat('ar-EG', { year: 'numeric', month: 'long' }).format(u.createdAt)
   return (
-    <div className="m-page m-stack">
+    <div className="m-page m-stack p-wrap">
       <div>
         <p className="m-eyebrow">الحساب</p>
         <h1 className="m-page-title">بروفايلي</h1>
