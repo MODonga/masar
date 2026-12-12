@@ -62,110 +62,20 @@
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/5/0/6",
-  "detail": "30 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/7",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
   "key": "game-dev/5/0/8",
-  "detail": "30 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/8",
-  "detail": "34 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/9",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/10",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/10",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/11",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/4",
-  "detail": "30 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/4",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/9",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/9",
-  "detail": "27 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/10/0/10",
   "detail": "23 words"
  },
  {
   "rule": "long-sentence",
   "track": "game-dev",
-  "key": "game-dev/10/0/11",
-  "detail": "32 words"
+  "key": "game-dev/5/0/10",
+  "detail": "27 words"
  },
  {
   "rule": "long-sentence",
   "track": "game-dev",
   "key": "game-dev/11/0/2",
   "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/4",
-  "detail": "26 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/5",
-  "detail": "32 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/11/0/8",
-  "detail": "25 words"
  },
  {
   "rule": "long-sentence",

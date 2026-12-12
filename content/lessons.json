@@ -17366,7 +17366,7 @@
    },
    {
     "heading": "ليه JSON بالذات",
-    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب. تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
     "quotes": [
      "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
     ]
@@ -17376,7 +17376,8 @@
   "passCheck": [
    "الـ class فيه التلات حقول بعلامة Serializable",
    "مكتوب إن الحقل غير المتعلّم مش بيتحفظ"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/10/0/11",
@@ -17391,7 +17392,7 @@
   "sections": [
    {
     "heading": "الملف النصي بيتحول asset",
-    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset. الصيغ المدعومة بتشمل json و csv و xml و yaml. ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
     "quotes": [
      "Text assets are a format for imported text files.",
      "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
@@ -17410,7 +17411,8 @@
   "passCheck": [
    "الملف بصيغة من الصيغ المدعومة",
    "مكان القراءة في الكود مكتوب باسم السكربت"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "lang": "csharp",
@@ -17512,7 +17514,7 @@
   "sections": [
    {
     "heading": "البول بيقلل تكلفة الإنشاء",
-    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني، و الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر، و ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
+    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني. الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر. ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
     "quotes": [
      "A stack-based pool of object instances of type T, which implements the IObjectPool interface.",
      "Use this class to create a pool of object instances that can be reused to reduce the overhead of instantiating and destroying objects frequently."
@@ -17520,7 +17522,7 @@
    },
    {
     "heading": "الـ Get و الـ Release",
-    "body": "الـ Get بتجيب نسخة من البول، و لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor، و الـ Release بترجع النسخة للبول تاني.",
+    "body": "الـ Get بتجيب نسخة من البول. لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor. الـ Release بترجع النسخة للبول تاني.",
     "quotes": [
      "If the pool is empty then a new instance is created using the method passed as the createFunc parameter to the constructor."
     ]
@@ -17530,7 +17532,8 @@
   "passCheck": [
    "البول متعمل بأقصى حجم محدد",
    "سلوك النسخة عند أقصى حجم مكتوب من الصفحة"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "lang": "csharp",
@@ -17653,14 +17656,14 @@
   "sections": [
    {
     "heading": "الـ assembly ملف JSON",
-    "body": "في Unity تقدر تقسّم الكود لـ assemblies، و ملف الـ Assembly Definition نفسه ملف JSON، و فيه الـ references اللي بتحدد مين يشوف مين.",
+    "body": "في Unity تقدر تقسّم الكود لـ assemblies. ملف الـ Assembly Definition نفسه ملف JSON. فيه الـ references اللي بتحدد مين يشوف مين.",
     "quotes": [
      "Assembly Definition and Assembly Definition Reference assets are JSON files."
     ]
    },
    {
     "heading": "تعدله من بره المحرر",
-    "body": "تقدر تعدل الملف من الـ Inspector، و تقدر كمان تعدل الـ JSON نفسه بأداة خارجية، و ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
+    "body": "تقدر تعدل الملف من الـ Inspector. تقدر كمان تعدل الـ JSON نفسه بأداة خارجية. ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
     "quotes": [
      "You can edit the asset files inside the Unity Editor using the Inspector window, but you can also modify the JSON content directly with an external tool."
     ]
@@ -17670,7 +17673,8 @@
   "passCheck": [
    "كل reference مكتوب باسمه",
    "كل reference ليه حكم واضح بالشيل أو الإبقاء و السبب"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/11/0/0",
@@ -17804,7 +17808,8 @@
   "passCheck": [
    "الحساب مكتوب بالأرقام (20 و 10)",
    "الأثر على الاستجابة مكتوب من نص الصفحة"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/11/0/3",
@@ -17859,7 +17864,7 @@
    },
    {
     "heading": "أساس لكل حاجة",
-    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي، و الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
+    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي. الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
     "quotes": [
      "NetworkObjects are session-mode agnostic and used in both client-server and distributed authority contexts."
     ]
@@ -17869,7 +17874,8 @@
   "passCheck": [
    "المكونين المطلوبين مكتوبين بالاسم",
    "مكون الحالة المتزامنة متحدد"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/11/0/5",
@@ -17884,7 +17890,7 @@
   "sections": [
    {
     "heading": "تزامن مستمر مش رسالة",
-    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر، و ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
+    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر. ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
     "quotes": [
      "are a way of synchronizing properties between servers and clients in a persistent manner",
      "New clients joining the game (also referred to as late-joining clients)"
@@ -17902,7 +17908,8 @@
   "passCheck": [
    "المتغير متحوّل لـ NetworkVariable",
    "حالة اللاعب المتأخر مكتوبة من نص الصفحة"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/11/0/6",
@@ -17982,7 +17989,7 @@
   "sections": [
    {
     "heading": "المشكلة",
-    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب، و من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال، و يستقبل الحالة و يرسمها.",
+    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب. من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال. يستقبل الحالة و يرسمها.",
     "quotes": [
      "latency and jitter can negatively affect gameplay experience for users",
      "Without any kind of compensation for latency, the client performs two simple operations: Sends inputs from the client to the server Receives states from the server and renders them"
@@ -18001,7 +18008,8 @@
   "passCheck": [
    "طريقة الرسم بين حالتين مكتوبة",
    "المقارنة بين السلاسة و القفز مبررة"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/11/0/9",
@@ -19495,7 +19503,7 @@
    },
    {
     "heading": "الفايدة على الأداء",
-    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة، و كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
+    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة. كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
     "quotes": [
      "Reduced broad phase workload: The physics system skips entire groups of objects when calculating potential collisions."
     ]
@@ -19505,7 +19513,8 @@
   "passCheck": [
    "دور المصفوفة مذكور",
    "أثر الـ layer-based filtering على الأداء مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/11",
@@ -19535,7 +19544,7 @@
    },
    {
     "heading": "ليه أكتر من profile",
-    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل، و بتتقدر تحدد scenes معينة لكل profile، و بتتحفظ كـ asset جاهز للـ version control.",
+    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل. بتتقدر تحدد scenes معينة لكل profile. بتتحفظ كـ asset جاهز للـ version control.",
     "quotes": [
      "Build profiles allow you to save multiple independent build configurations."
     ]
@@ -19545,7 +19554,8 @@
   "passCheck": [
    "تعريف الـ build profile مذكور",
    "مكان النافذة مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/12",
@@ -19762,7 +19772,7 @@
   "sections": [
    {
     "heading": "الـ prefab بيعمل إيه",
-    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
+    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة. النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
     "quotes": [
      "You can use prefabs to reuse GameObject configurations in multiple places in a scene or across different scenes in your project.",
      "The prefab system keeps all copies of a GameObject in sync, so when you make changes to a prefab asset, Unity updates all instances of that prefab automatically."
@@ -19788,7 +19798,8 @@
   "passCheck": [
    "فكرة التزامن بين النسخ مذكورة",
    "الـ instantiation وقت التشغيل مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/7",
@@ -19810,7 +19821,7 @@
    },
    {
     "heading": "المحور بيديك رقم",
-    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح، و لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
+    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح. لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
     "quotes": [
      "A virtual axis (plural: axes) is mapped to a control, such as a button or a key. When the user activates the control, the axis receives a value in the range of [-1..1]."
     ]
@@ -19827,7 +19838,8 @@
   "passCheck": [
    "Input Manager كتعريف محاور مذكور",
    "تحذير الـ legacy مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/8",
@@ -19842,7 +19854,7 @@
   "sections": [
    {
     "heading": "الاستيراد بيعمل metadata",
-    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع، و بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
+    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع. بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
     "quotes": [
      "As part of the importing process, Unity creates metadata about any assets you import into your project.",
      "Assigns the asset a unique ID."
@@ -19857,7 +19869,7 @@
    },
    {
     "heading": "ملف الـ .meta",
-    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد، و لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
+    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد. لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
     "quotes": [
      "The.meta files contain the unique ID assigned to the asset, and values for all the asset's import settings."
     ]
@@ -19867,7 +19879,8 @@
   "passCheck": [
    "الـ ID الفريد مذكور",
    "دور ملف الـ .meta مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/9",
@@ -19889,7 +19902,7 @@
    },
    {
     "heading": "الوقت في اللعبة مقابل الوقت الحقيقي",
-    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها، و بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
+    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها. بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
     "quotes": [
      "In-game time and real time The configurable relationship between in-game time and real time and the potential effects."
     ]
@@ -19907,7 +19920,8 @@
    "كلاس Time مذكور",
    "العلاقة بين وقت اللعبة و الوقت الحقيقي مذكورة",
    "أثر تجاهل تغيّر الوقت مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/6/0/0",
