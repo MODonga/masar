@@ -26731,6 +26731,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "إيه اللي بيعمله المتصفح بصيغة اللون؟",
+  "options": [
+   "بيوحدها لـ rgb",
+   "بيحولها لصورة",
+   "بيحذفها",
+   "بيحولها لنص"
+  ],
+  "correctIndex": 0,
+  "why": "التوحيد بيخلي الحساب ممكن.",
+  "lessonKey": "desktop/3/0/10",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/10#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بتقيسه نسبة التباين؟",
+  "options": [
+   "فرق الإضاءة بين اللونين",
+   "حجم الخط",
+   "سماكة الحد",
+   "المسافة"
+  ],
+  "correctIndex": 0,
+  "why": "الإضاءة هي الأساس.",
+  "lessonKey": "desktop/3/0/10",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/10#q2"
+ },
+ {
+  "id": "desktop/3/0/10#q3",
+  "lessonKey": "desktop/3/0/10",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
+   "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
+   "rgb(0, 128, 0)\n0.1544\n4.50\ntrue",
+   "rgb(0, 128, 0)\n0.1544\n5.14\ntrue"
+  ],
+  "correctIndex": 3,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إيه وظيفة aria-label؟",
   "options": [
    "توفير اسم مقروء للعنصر",
@@ -26740,9 +26785,9 @@
   ],
   "correctIndex": 0,
   "why": "الاسم بيوصف الغرض.",
-  "lessonKey": "desktop/3/0/10",
+  "lessonKey": "desktop/3/0/11",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/10#q1"
+  "id": "desktop/3/0/11#q1"
  },
  {
   "kind": "concept",
@@ -26755,13 +26800,13 @@
   ],
   "correctIndex": 0,
   "why": "الدور بيوصف السلوك.",
-  "lessonKey": "desktop/3/0/10",
+  "lessonKey": "desktop/3/0/11",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/10#q2"
+  "id": "desktop/3/0/11#q2"
  },
  {
-  "id": "desktop/3/0/10#q3",
-  "lessonKey": "desktop/3/0/10",
+  "id": "desktop/3/0/11#q3",
+  "lessonKey": "desktop/3/0/11",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -26775,7 +26820,7 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
-  "lessonKey": "desktop/3/0/11",
+  "lessonKey": "desktop/3/0/12",
   "kind": "concept",
   "prompt": "إيه أقل نسبة تباين للنص العادي في WCAG؟",
   "options": [
@@ -26787,10 +26832,10 @@
   "correctIndex": 0,
   "why": "4.5 هي الحد للنص العادي.",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/11#q1"
+  "id": "desktop/3/0/12#q1"
  },
  {
-  "lessonKey": "desktop/3/0/11",
+  "lessonKey": "desktop/3/0/12",
   "kind": "concept",
   "prompt": "ليه الـ focus state مهم؟",
   "options": [
@@ -26802,11 +26847,11 @@
   "correctIndex": 0,
   "why": "بدون focus واضح التنقل بالكيبورد بيبقى أعمى.",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/11#q2"
+  "id": "desktop/3/0/12#q2"
  },
  {
-  "id": "desktop/3/0/11#q3",
-  "lessonKey": "desktop/3/0/11",
+  "id": "desktop/3/0/12#q3",
+  "lessonKey": "desktop/3/0/12",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -26817,51 +26862,6 @@
    "21\n3.9"
   ],
   "correctIndex": 1,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
- },
- {
-  "kind": "concept",
-  "prompt": "من إيه بيتحسب الـ em؟",
-  "options": [
-   "حجم خط العنصر نفسه",
-   "حجم خط الجذر",
-   "عرض الشاشة",
-   "ارتفاع الصفحة"
-  ],
-  "correctIndex": 0,
-  "why": "الـ em نسبي للعنصر.",
-  "lessonKey": "desktop/3/0/12",
-  "phaseKey": "desktop/3",
-  "id": "desktop/3/0/12#q1"
- },
- {
-  "kind": "concept",
-  "prompt": "إيه اللي بيحدده box-sizing؟",
-  "options": [
-   "هل العرض شامل الحشو",
-   "لون الخلفية",
-   "نوع الحد",
-   "مكان العنصر"
-  ],
-  "correctIndex": 0,
-  "why": "النموذج بيحدد الحساب.",
-  "lessonKey": "desktop/3/0/12",
-  "phaseKey": "desktop/3",
-  "id": "desktop/3/0/12#q2"
- },
- {
-  "id": "desktop/3/0/12#q3",
-  "lessonKey": "desktop/3/0/12",
-  "phaseKey": "desktop/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
-   "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
-   "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)",
-   "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
-  ],
-  "correctIndex": 2,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -26956,6 +26956,51 @@
  },
  {
   "kind": "concept",
+  "prompt": "من إيه بيتحسب الـ em؟",
+  "options": [
+   "حجم خط العنصر نفسه",
+   "حجم خط الجذر",
+   "عرض الشاشة",
+   "ارتفاع الصفحة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ em نسبي للعنصر.",
+  "lessonKey": "desktop/3/0/4",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/4#q1"
+ },
+ {
+  "kind": "concept",
+  "prompt": "إيه اللي بيحدده box-sizing؟",
+  "options": [
+   "هل العرض شامل الحشو",
+   "لون الخلفية",
+   "نوع الحد",
+   "مكان العنصر"
+  ],
+  "correctIndex": 0,
+  "why": "النموذج بيحدد الحساب.",
+  "lessonKey": "desktop/3/0/4",
+  "phaseKey": "desktop/3",
+  "id": "desktop/3/0/4#q2"
+ },
+ {
+  "id": "desktop/3/0/4#q3",
+  "lessonKey": "desktop/3/0/4",
+  "phaseKey": "desktop/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
+   "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
+   "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)",
+   "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
+  ],
+  "correctIndex": 2,
+  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
+ },
+ {
+  "kind": "concept",
   "prompt": "إيه اللي بيحدده flex: 1؟",
   "options": [
    "نصيب العنصر من المساحة الفاضية",
@@ -26965,9 +27010,9 @@
   ],
   "correctIndex": 0,
   "why": "المرونة بتقسم الباقي.",
-  "lessonKey": "desktop/3/0/4",
+  "lessonKey": "desktop/3/0/5",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/4#q1"
+  "id": "desktop/3/0/5#q1"
  },
  {
   "kind": "concept",
@@ -26980,13 +27025,13 @@
   ],
   "correctIndex": 0,
   "why": "المسافة داخلية بين الأبناء.",
-  "lessonKey": "desktop/3/0/4",
+  "lessonKey": "desktop/3/0/5",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/4#q2"
+  "id": "desktop/3/0/5#q2"
  },
  {
-  "id": "desktop/3/0/4#q3",
-  "lessonKey": "desktop/3/0/4",
+  "id": "desktop/3/0/5#q3",
+  "lessonKey": "desktop/3/0/5",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -27010,9 +27055,9 @@
   ],
   "correctIndex": 0,
   "why": "fr نسبة من الباقي.",
-  "lessonKey": "desktop/3/0/5",
+  "lessonKey": "desktop/3/0/6",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/5#q1"
+  "id": "desktop/3/0/6#q1"
  },
  {
   "kind": "concept",
@@ -27025,13 +27070,13 @@
   ],
   "correctIndex": 0,
   "why": "الشبكة بتولّد صفوف تلقائي.",
-  "lessonKey": "desktop/3/0/5",
+  "lessonKey": "desktop/3/0/6",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/5#q2"
+  "id": "desktop/3/0/6#q2"
  },
  {
-  "id": "desktop/3/0/5#q3",
-  "lessonKey": "desktop/3/0/5",
+  "id": "desktop/3/0/6#q3",
+  "lessonKey": "desktop/3/0/6",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -27055,9 +27100,9 @@
   ],
   "correctIndex": 0,
   "why": "مش بيأثر على اللي بعده.",
-  "lessonKey": "desktop/3/0/6",
+  "lessonKey": "desktop/3/0/7",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/6#q1"
+  "id": "desktop/3/0/7#q1"
  },
  {
   "kind": "concept",
@@ -27070,13 +27115,13 @@
   ],
   "correctIndex": 0,
   "why": "الأب المحدد هو المرجع.",
-  "lessonKey": "desktop/3/0/6",
+  "lessonKey": "desktop/3/0/7",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/6#q2"
+  "id": "desktop/3/0/7#q2"
  },
  {
-  "id": "desktop/3/0/6#q3",
-  "lessonKey": "desktop/3/0/6",
+  "id": "desktop/3/0/7#q3",
+  "lessonKey": "desktop/3/0/7",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -27090,7 +27135,7 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
-  "lessonKey": "desktop/3/0/7",
+  "lessonKey": "desktop/3/0/8",
   "kind": "concept",
   "prompt": "إمتى الـ media query بتتطبق؟",
   "options": [
@@ -27102,10 +27147,10 @@
   "correctIndex": 0,
   "why": "الشرط هو اللي بيحدد التطبيق.",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/7#q1"
+  "id": "desktop/3/0/8#q1"
  },
  {
-  "lessonKey": "desktop/3/0/7",
+  "lessonKey": "desktop/3/0/8",
   "kind": "concept",
   "prompt": "ليه بنجمع الـ breakpoints في مكان واحد؟",
   "options": [
@@ -27117,11 +27162,11 @@
   "correctIndex": 0,
   "why": "المصدر الواحد بيمنع التعارض.",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/7#q2"
+  "id": "desktop/3/0/8#q2"
  },
  {
-  "id": "desktop/3/0/7#q3",
-  "lessonKey": "desktop/3/0/7",
+  "id": "desktop/3/0/8#q3",
+  "lessonKey": "desktop/3/0/8",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -27135,7 +27180,7 @@
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
-  "lessonKey": "desktop/3/0/8",
+  "lessonKey": "desktop/3/0/9",
   "kind": "concept",
   "prompt": "إيه فايدة var() مع fallback؟",
   "options": [
@@ -27147,10 +27192,10 @@
   "correctIndex": 0,
   "why": "البديل بيمنع قيمة فاضية.",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/8#q1"
+  "id": "desktop/3/0/9#q1"
  },
  {
-  "lessonKey": "desktop/3/0/8",
+  "lessonKey": "desktop/3/0/9",
   "kind": "concept",
   "prompt": "إيه اللي بيحصل لو property بتشاور على نفسها؟",
   "options": [
@@ -27162,11 +27207,11 @@
   "correctIndex": 0,
   "why": "المرجع الدائري بيمنع الوصول لقيمة.",
   "phaseKey": "desktop/3",
-  "id": "desktop/3/0/8#q2"
+  "id": "desktop/3/0/9#q2"
  },
  {
-  "id": "desktop/3/0/8#q3",
-  "lessonKey": "desktop/3/0/8",
+  "id": "desktop/3/0/9#q3",
+  "lessonKey": "desktop/3/0/9",
   "phaseKey": "desktop/3",
   "kind": "output",
   "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -27177,51 +27222,6 @@
    "#0a7\n12px\n12px"
   ],
   "correctIndex": 2,
-  "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
- },
- {
-  "kind": "concept",
-  "prompt": "إيه اللي بيعمله المتصفح بصيغة اللون؟",
-  "options": [
-   "بيوحدها لـ rgb",
-   "بيحولها لصورة",
-   "بيحذفها",
-   "بيحولها لنص"
-  ],
-  "correctIndex": 0,
-  "why": "التوحيد بيخلي الحساب ممكن.",
-  "lessonKey": "desktop/3/0/9",
-  "phaseKey": "desktop/3",
-  "id": "desktop/3/0/9#q1"
- },
- {
-  "kind": "concept",
-  "prompt": "إيه اللي بتقيسه نسبة التباين؟",
-  "options": [
-   "فرق الإضاءة بين اللونين",
-   "حجم الخط",
-   "سماكة الحد",
-   "المسافة"
-  ],
-  "correctIndex": 0,
-  "why": "الإضاءة هي الأساس.",
-  "lessonKey": "desktop/3/0/9",
-  "phaseKey": "desktop/3",
-  "id": "desktop/3/0/9#q2"
- },
- {
-  "id": "desktop/3/0/9#q3",
-  "lessonKey": "desktop/3/0/9",
-  "phaseKey": "desktop/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
-   "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
-   "rgb(0, 128, 0)\n0.1544\n4.50\ntrue",
-   "rgb(0, 128, 0)\n0.1544\n5.14\ntrue"
-  ],
-  "correctIndex": 3,
   "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
  },
  {
@@ -50449,276 +50449,6 @@
   "lessonKey": "odoo/2/0/2",
   "phaseKey": "odoo/2",
   "kind": "concept",
-  "prompt": "إيه فايدة القيمة الافتراضية؟",
-  "options": [
-   "تخلي المعامل اختياريًا",
-   "تسرع التنفيذ",
-   "تقلل الذاكرة",
-   "بتشفر القيمة"
-  ],
-  "correctIndex": 0,
-  "why": "الاختيارية بتبسط النداء."
- },
- {
-  "id": "odoo/2/0/2#q2",
-  "lessonKey": "odoo/2/0/2",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه خطر استخدام قائمة كقيمة افتراضية؟",
-  "options": [
-   "بتتشارك بين النداءات و بتتغير",
-   "بتفشل دائمًا",
-   "بتسرع التنفيذ",
-   "بتنسخ نفسها"
-  ],
-  "correctIndex": 0,
-  "why": "الكائن الافتراضي بيتعمل مرة واحدة."
- },
- {
-  "id": "odoo/2/0/2#q3",
-  "lessonKey": "odoo/2/0/2",
-  "phaseKey": "odoo/2",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
-  "options": [
-   "plain 100.0 | disc 90.0 | kw 24.0",
-   "plain 100.0 | disc 90.0 | kw 30.0",
-   "plain 100.0 | disc 100.0 | kw 24.0",
-   "plain 100.0 | disc 90.0 | kw 24.1"
-  ],
-  "correctIndex": 0,
-  "why": "خصم 10% بيدي 90، و 3×10 بخصم 20% بيدي 24."
- },
- {
-  "id": "odoo/2/0/3#q1",
-  "lessonKey": "odoo/2/0/3",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه وظيفة __init__؟",
-  "options": [
-   "بينفذ عند إنشاء الكائن و يجهز خصائصه",
-   "بيطبع الكائن",
-   "بيحذف الكائن",
-   "بينشئ كلاس"
-  ],
-  "correctIndex": 0,
-  "why": "__init__ هو الـ constructor اللي بيجهز حالة الكائن."
- },
- {
-  "id": "odoo/2/0/3#q2",
-  "lessonKey": "odoo/2/0/3",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "ليه بنستخدم self في الدوال؟",
-  "options": [
-   "للوصول لخصائص الكائن نفسه",
-   "لتعريف متغير عام",
-   "للاستيراد",
-   "للوراثة"
-  ],
-  "correctIndex": 0,
-  "why": "self بيربط الدالة بالكائن اللي اتنادت عليه."
- },
- {
-  "id": "odoo/2/0/3#q3",
-  "lessonKey": "odoo/2/0/3",
-  "phaseKey": "odoo/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "chair x4 4",
-   "chair 4",
-   "Order x4 4",
-   "chair x5 5"
-  ],
-  "correctIndex": 0,
-  "why": "الناتج الحقيقي من python3."
- },
- {
-  "id": "odoo/2/0/4#q1",
-  "lessonKey": "odoo/2/0/4",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه وظيفة super()؟",
-  "options": [
-   "بتنادي نسخة الأب من الدالة",
-   "بتحذف الأب",
-   "بتنشئ كائن جديد",
-   "بتطبع"
-  ],
-  "correctIndex": 0,
-  "why": "super() بتوصل للتنفيذ في الكلاس الأب."
- },
- {
-  "id": "odoo/2/0/4#q2",
-  "lessonKey": "odoo/2/0/4",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "الوراثة بتفيد في إيه؟",
-  "options": [
-   "إعادة استخدام السلوك مع تخصيصه",
-   "زيادة السرعة",
-   "تقليل الملفات",
-   "إلغاء الكلاسات"
-  ],
-  "correctIndex": 0,
-  "why": "الوراثة بتسمح بإعادة الاستخدام و التوسيع معًا."
- },
- {
-  "id": "odoo/2/0/4#q3",
-  "lessonKey": "odoo/2/0/4",
-  "phaseKey": "odoo/2",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "product:base",
-   "base",
-   "product",
-   "base:product"
-  ],
-  "correctIndex": 0,
-  "why": "الناتج الحقيقي من python3."
- },
- {
-  "id": "odoo/2/0/5#q1",
-  "lessonKey": "odoo/2/0/5",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه فايدة التقسيم لموديولات؟",
-  "options": [
-   "تنظيم الكود و إعادة الاستخدام",
-   "تقليل الملفات",
-   "تسريع الشبكة",
-   "تشفير الكود"
-  ],
-  "correctIndex": 0,
-  "why": "التنظيم بيسهل الصيانة."
- },
- {
-  "id": "odoo/2/0/5#q2",
-  "lessonKey": "odoo/2/0/5",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه الفرق بين import و from import؟",
-  "options": [
-   "التاني بيجيب أسماء محددة للاستخدام المباشر",
-   "مفيش فرق",
-   "التاني أبطأ",
-   "التاني بيمنع الاستخدام"
-  ],
-  "correctIndex": 0,
-  "why": "الأسماء بتتوفر محليًا."
- },
- {
-  "id": "odoo/2/0/5#q3",
-  "lessonKey": "odoo/2/0/5",
-  "phaseKey": "odoo/2",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
-  "options": [
-   "sqrt 12 | date 2026-12-09 | common ('a', 2)",
-   "sqrt 12 | date 2026-12-09 | common ('b', 1)",
-   "sqrt 144 | date 2026-12-09 | common ('a', 2)",
-   "sqrt 12 | date 2026-12-09 | common ('a', 3)"
-  ],
-  "correctIndex": 0,
-  "why": "الجذر 12 و الأكثر تكرارًا a مرتين."
- },
- {
-  "id": "odoo/2/0/6#q1",
-  "lessonKey": "odoo/2/0/6",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إمتى ترفع استثناء؟",
-  "options": [
-   "لما الحالة غير قابلة للمتابعة",
-   "لما القيمة صحيحة",
-   "دائمًا",
-   "أبدًا"
-  ],
-  "correctIndex": 0,
-  "why": "الرفع للخطأ الحقيقي."
- },
- {
-  "id": "odoo/2/0/6#q2",
-  "lessonKey": "odoo/2/0/6",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "ليه ما نلتقطش كل الاستثناءات؟",
-  "options": [
-   "عشان ما نخفيش أخطاء حقيقية",
-   "لأنه أبطأ",
-   "لأنه أصعب",
-   "لأنه غير مسموح"
-  ],
-  "correctIndex": 0,
-  "why": "الالتقاط العام بيخفي المشاكل."
- },
- {
-  "id": "odoo/2/0/6#q3",
-  "lessonKey": "odoo/2/0/6",
-  "phaseKey": "odoo/2",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
-  "options": [
-   "values 3 | ok 2 | failed 1",
-   "values 3 | ok 3 | failed 0",
-   "values 3 | ok 1 | failed 2",
-   "values 3 | ok 2 | failed 2"
-  ],
-  "correctIndex": 0,
-  "why": "قيمة واحدة فشلت في التحويل."
- },
- {
-  "id": "odoo/2/0/7#q1",
-  "lessonKey": "odoo/2/0/7",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه اللي بيعمله الديكوريتور؟",
-  "options": [
-   "يضيف سلوك للدالة بدون تعديلها",
-   "يحذف الدالة",
-   "يغير الاسم فقط",
-   "يسرع التنفيذ"
-  ],
-  "correctIndex": 0,
-  "why": "التغليف بيضيف سلوك."
- },
- {
-  "id": "odoo/2/0/7#q2",
-  "lessonKey": "odoo/2/0/7",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
-  "prompt": "إيه فايدة functools.wraps؟",
-  "options": [
-   "الحفاظ على اسم و وصف الدالة الأصلية",
-   "تسريع النداء",
-   "تشفير الناتج",
-   "حذف المعاملات"
-  ],
-  "correctIndex": 0,
-  "why": "بيحفظ البيانات الوصفية."
- },
- {
-  "id": "odoo/2/0/7#q3",
-  "lessonKey": "odoo/2/0/7",
-  "phaseKey": "odoo/2",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
-  "options": [
-   "value 30 | calls 1",
-   "value 30 | calls 2",
-   "value 10 | calls 1",
-   "value 32 | calls 1"
-  ],
-  "correctIndex": 0,
-  "why": "نداء واحد و الناتج 30."
- },
- {
-  "id": "odoo/2/0/8#q1",
-  "lessonKey": "odoo/2/0/8",
-  "phaseKey": "odoo/2",
-  "kind": "concept",
   "prompt": "إيه فايدة الاستيعاب؟",
   "options": [
    "كود أقصر و نية أوضح",
@@ -50730,8 +50460,8 @@
   "why": "الاختصار بيسهل القراءة."
  },
  {
-  "id": "odoo/2/0/8#q2",
-  "lessonKey": "odoo/2/0/8",
+  "id": "odoo/2/0/2#q2",
+  "lessonKey": "odoo/2/0/2",
   "phaseKey": "odoo/2",
   "kind": "concept",
   "prompt": "إمتى يبقى الاستيعاب غير واضح؟",
@@ -50745,8 +50475,8 @@
   "why": "التعقيد بيقلل الوضوح."
  },
  {
-  "id": "odoo/2/0/8#q3",
-  "lessonKey": "odoo/2/0/8",
+  "id": "odoo/2/0/2#q3",
+  "lessonKey": "odoo/2/0/2",
   "phaseKey": "odoo/2",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الكود بالظبط?",
@@ -50758,6 +50488,276 @@
   ],
   "correctIndex": 0,
   "why": "سطرين بكمية موجبة بمجموع 48."
+ },
+ {
+  "id": "odoo/2/0/3#q1",
+  "lessonKey": "odoo/2/0/3",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة القيمة الافتراضية؟",
+  "options": [
+   "تخلي المعامل اختياريًا",
+   "تسرع التنفيذ",
+   "تقلل الذاكرة",
+   "بتشفر القيمة"
+  ],
+  "correctIndex": 0,
+  "why": "الاختيارية بتبسط النداء."
+ },
+ {
+  "id": "odoo/2/0/3#q2",
+  "lessonKey": "odoo/2/0/3",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه خطر استخدام قائمة كقيمة افتراضية؟",
+  "options": [
+   "بتتشارك بين النداءات و بتتغير",
+   "بتفشل دائمًا",
+   "بتسرع التنفيذ",
+   "بتنسخ نفسها"
+  ],
+  "correctIndex": 0,
+  "why": "الكائن الافتراضي بيتعمل مرة واحدة."
+ },
+ {
+  "id": "odoo/2/0/3#q3",
+  "lessonKey": "odoo/2/0/3",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "plain 100.0 | disc 90.0 | kw 24.0",
+   "plain 100.0 | disc 90.0 | kw 30.0",
+   "plain 100.0 | disc 100.0 | kw 24.0",
+   "plain 100.0 | disc 90.0 | kw 24.1"
+  ],
+  "correctIndex": 0,
+  "why": "خصم 10% بيدي 90، و 3×10 بخصم 20% بيدي 24."
+ },
+ {
+  "id": "odoo/2/0/4#q1",
+  "lessonKey": "odoo/2/0/4",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه وظيفة __init__؟",
+  "options": [
+   "بينفذ عند إنشاء الكائن و يجهز خصائصه",
+   "بيطبع الكائن",
+   "بيحذف الكائن",
+   "بينشئ كلاس"
+  ],
+  "correctIndex": 0,
+  "why": "__init__ هو الـ constructor اللي بيجهز حالة الكائن."
+ },
+ {
+  "id": "odoo/2/0/4#q2",
+  "lessonKey": "odoo/2/0/4",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "ليه بنستخدم self في الدوال؟",
+  "options": [
+   "للوصول لخصائص الكائن نفسه",
+   "لتعريف متغير عام",
+   "للاستيراد",
+   "للوراثة"
+  ],
+  "correctIndex": 0,
+  "why": "self بيربط الدالة بالكائن اللي اتنادت عليه."
+ },
+ {
+  "id": "odoo/2/0/4#q3",
+  "lessonKey": "odoo/2/0/4",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "chair x4 4",
+   "chair 4",
+   "Order x4 4",
+   "chair x5 5"
+  ],
+  "correctIndex": 0,
+  "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "odoo/2/0/5#q1",
+  "lessonKey": "odoo/2/0/5",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه وظيفة super()؟",
+  "options": [
+   "بتنادي نسخة الأب من الدالة",
+   "بتحذف الأب",
+   "بتنشئ كائن جديد",
+   "بتطبع"
+  ],
+  "correctIndex": 0,
+  "why": "super() بتوصل للتنفيذ في الكلاس الأب."
+ },
+ {
+  "id": "odoo/2/0/5#q2",
+  "lessonKey": "odoo/2/0/5",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "الوراثة بتفيد في إيه؟",
+  "options": [
+   "إعادة استخدام السلوك مع تخصيصه",
+   "زيادة السرعة",
+   "تقليل الملفات",
+   "إلغاء الكلاسات"
+  ],
+  "correctIndex": 0,
+  "why": "الوراثة بتسمح بإعادة الاستخدام و التوسيع معًا."
+ },
+ {
+  "id": "odoo/2/0/5#q3",
+  "lessonKey": "odoo/2/0/5",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "product:base",
+   "base",
+   "product",
+   "base:product"
+  ],
+  "correctIndex": 0,
+  "why": "الناتج الحقيقي من python3."
+ },
+ {
+  "id": "odoo/2/0/6#q1",
+  "lessonKey": "odoo/2/0/6",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة التقسيم لموديولات؟",
+  "options": [
+   "تنظيم الكود و إعادة الاستخدام",
+   "تقليل الملفات",
+   "تسريع الشبكة",
+   "تشفير الكود"
+  ],
+  "correctIndex": 0,
+  "why": "التنظيم بيسهل الصيانة."
+ },
+ {
+  "id": "odoo/2/0/6#q2",
+  "lessonKey": "odoo/2/0/6",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين import و from import؟",
+  "options": [
+   "التاني بيجيب أسماء محددة للاستخدام المباشر",
+   "مفيش فرق",
+   "التاني أبطأ",
+   "التاني بيمنع الاستخدام"
+  ],
+  "correctIndex": 0,
+  "why": "الأسماء بتتوفر محليًا."
+ },
+ {
+  "id": "odoo/2/0/6#q3",
+  "lessonKey": "odoo/2/0/6",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "sqrt 12 | date 2026-12-09 | common ('a', 2)",
+   "sqrt 12 | date 2026-12-09 | common ('b', 1)",
+   "sqrt 144 | date 2026-12-09 | common ('a', 2)",
+   "sqrt 12 | date 2026-12-09 | common ('a', 3)"
+  ],
+  "correctIndex": 0,
+  "why": "الجذر 12 و الأكثر تكرارًا a مرتين."
+ },
+ {
+  "id": "odoo/2/0/7#q1",
+  "lessonKey": "odoo/2/0/7",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إمتى ترفع استثناء؟",
+  "options": [
+   "لما الحالة غير قابلة للمتابعة",
+   "لما القيمة صحيحة",
+   "دائمًا",
+   "أبدًا"
+  ],
+  "correctIndex": 0,
+  "why": "الرفع للخطأ الحقيقي."
+ },
+ {
+  "id": "odoo/2/0/7#q2",
+  "lessonKey": "odoo/2/0/7",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "ليه ما نلتقطش كل الاستثناءات؟",
+  "options": [
+   "عشان ما نخفيش أخطاء حقيقية",
+   "لأنه أبطأ",
+   "لأنه أصعب",
+   "لأنه غير مسموح"
+  ],
+  "correctIndex": 0,
+  "why": "الالتقاط العام بيخفي المشاكل."
+ },
+ {
+  "id": "odoo/2/0/7#q3",
+  "lessonKey": "odoo/2/0/7",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "values 3 | ok 2 | failed 1",
+   "values 3 | ok 3 | failed 0",
+   "values 3 | ok 1 | failed 2",
+   "values 3 | ok 2 | failed 2"
+  ],
+  "correctIndex": 0,
+  "why": "قيمة واحدة فشلت في التحويل."
+ },
+ {
+  "id": "odoo/2/0/8#q1",
+  "lessonKey": "odoo/2/0/8",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه اللي بيعمله الديكوريتور؟",
+  "options": [
+   "يضيف سلوك للدالة بدون تعديلها",
+   "يحذف الدالة",
+   "يغير الاسم فقط",
+   "يسرع التنفيذ"
+  ],
+  "correctIndex": 0,
+  "why": "التغليف بيضيف سلوك."
+ },
+ {
+  "id": "odoo/2/0/8#q2",
+  "lessonKey": "odoo/2/0/8",
+  "phaseKey": "odoo/2",
+  "kind": "concept",
+  "prompt": "إيه فايدة functools.wraps؟",
+  "options": [
+   "الحفاظ على اسم و وصف الدالة الأصلية",
+   "تسريع النداء",
+   "تشفير الناتج",
+   "حذف المعاملات"
+  ],
+  "correctIndex": 0,
+  "why": "بيحفظ البيانات الوصفية."
+ },
+ {
+  "id": "odoo/2/0/8#q3",
+  "lessonKey": "odoo/2/0/8",
+  "phaseKey": "odoo/2",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الكود بالظبط?",
+  "options": [
+   "value 30 | calls 1",
+   "value 30 | calls 2",
+   "value 10 | calls 1",
+   "value 32 | calls 1"
+  ],
+  "correctIndex": 0,
+  "why": "نداء واحد و الناتج 30."
  },
  {
   "id": "odoo/2/0/9#q1",
@@ -51079,276 +51079,6 @@
   "lessonKey": "odoo/3/0/2",
   "phaseKey": "odoo/3",
   "kind": "concept",
-  "prompt": "WHERE بتتقيّم إمتى بالنسبة لـ ORDER BY؟",
-  "options": [
-   "قبل الترتيب، على الصفوف",
-   "بعد الترتيب",
-   "مع بعض",
-   "بعد الـ SELECT"
-  ],
-  "correctIndex": 0,
-  "why": "WHERE بتفلتر الصفوف الأول، بعدها ORDER BY بترتب الناتج."
- },
- {
-  "id": "odoo/3/0/2#q2",
-  "lessonKey": "odoo/3/0/2",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "لو شلت ORDER BY، هل الترتيب مضمون؟",
-  "options": [
-   "لأ، ترتيب الصفوف مش مضمون",
-   "أيوه دايمًا تصاعدي",
-   "أيوه دايمًا تنازلي",
-   "الاستعلام هيفشل"
-  ],
-  "correctIndex": 0,
-  "why": "SQL مبيضمنش ترتيب من غير ORDER BY."
- },
- {
-  "id": "odoo/3/0/2#q3",
-  "lessonKey": "odoo/3/0/2",
-  "phaseKey": "odoo/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "city  | total\n------+------\ncairo | 120\ngiza  | 80",
-   "city  | total\n-------+-------\ncairo |   120\ngiza  |    80",
-   "city  | total\n-------+-------\ngiza  |    80\ncairo |   120",
-   "city | total\n------+------\ncairo |  45"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
- },
- {
-  "id": "odoo/3/0/3#q1",
-  "lessonKey": "odoo/3/0/3",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "إيه اللي LEFT JOIN بيعمله للصفوف اللي ملهاش مطابقة؟",
-  "options": [
-   "بيرجعها و بيحط NULL في أعمدة اليمين",
-   "بيشيلها",
-   "بيكررها",
-   "بيحوّلها لصفوف في اليمين"
-  ],
-  "correctIndex": 0,
-  "why": "LEFT JOIN بيحافظ على كل صفوف الشمال."
- },
- {
-  "id": "odoo/3/0/3#q2",
-  "lessonKey": "odoo/3/0/3",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "إمتى تستخدم INNER JOIN؟",
-  "options": [
-   "لما تكون عايز الصفوف اللي عندها مطابقة في الجدولين بس",
-   "لما تكون عايز كل صفوف الشمال",
-   "لما تكون عايز كل الصفوف من الجهتين",
-   "لما مفيش مفتاح مشترك"
-  ],
-  "correctIndex": 0,
-  "why": "INNER بيرجع المطابقات بس."
- },
- {
-  "id": "odoo/3/0/3#q3",
-  "lessonKey": "odoo/3/0/3",
-  "phaseKey": "odoo/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "name | total\n-----+------\nali  | 100\nhoda | NULL\nmona | 70",
-   "name | total\n------+-------\nali  |   100\nhoda |\nmona |    70",
-   "name | total\n------+-------\nali  |   100\nmona |    70",
-   "name | total\n------+-------\nhoda |"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
- },
- {
-  "id": "odoo/3/0/4#q1",
-  "lessonKey": "odoo/3/0/4",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "ليه كل عمود غير مجمّع لازم يكون في GROUP BY؟",
-  "options": [
-   "لأن الصف بيمثل مجموعة، فمحتاج مفتاح التجميع",
-   "لأنه أسرع",
-   "لأن Postgres بيطلب ده للترتيب",
-   "مش شرط خالص"
-  ],
-  "correctIndex": 0,
-  "why": "النتيجة صف لكل مجموعة، فالأعمدة لازم تكون مفاتيح تجميع أو نتايج دوال."
- },
- {
-  "id": "odoo/3/0/4#q2",
-  "lessonKey": "odoo/3/0/4",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "count(*) بتحسب إيه؟",
-  "options": [
-   "عدد الصفوف في كل مجموعة",
-   "عدد الأعمدة",
-   "مجموع القيم",
-   "القيم المختلفة"
-  ],
-  "correctIndex": 0,
-  "why": "count(*) بيعد صفوف المجموعة."
- },
- {
-  "id": "odoo/3/0/4#q3",
-  "lessonKey": "odoo/3/0/4",
-  "phaseKey": "odoo/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "city  | count | sum\n------+-------+----\ncairo | 2     | 165\ngiza  | 1     | 80",
-   "city  | count | sum\n-------+-------+-----\ncairo |     2 | 165\ngiza  |     1 |  80",
-   "city  | count | sum\n-------+-------+-----\ngiza  |     1 |  80\ncairo |     2 | 165",
-   "city | count | sum\n------+-------+-----\ncairo |     3 | 245"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
- },
- {
-  "id": "odoo/3/0/5#q1",
-  "lessonKey": "odoo/3/0/5",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "إيه فايدة الاستعلام الفرعي هنا؟",
-  "options": [
-   "حساب قيمة مرجعية للفلترة",
-   "حذف الصفوف",
-   "إنشاء جدول",
-   "تعديل القيم"
-  ],
-  "correctIndex": 0,
-  "why": "القيمة المرجعية هي الهدف."
- },
- {
-  "id": "odoo/3/0/5#q2",
-  "lessonKey": "odoo/3/0/5",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "إمتى يفضل join؟",
-  "options": [
-   "لما تحتاج أعمدة من الجدول التاني في الناتج",
-   "لما تحتاج متوسط",
-   "لما تحتاج ترتيب",
-   "لما تحتاج فلتر"
-  ],
-  "correctIndex": 0,
-  "why": "الجوين بيضيف أعمدة."
- },
- {
-  "id": "odoo/3/0/5#q3",
-  "lessonKey": "odoo/3/0/5",
-  "phaseKey": "odoo/3",
-  "kind": "output",
-  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
-  "options": [
-   "customer | total\n---------+------\nsara     | 100",
-   "customer | total\n----------+-------\nsara     |   100",
-   "customer | total\n----------+-------\nomar     |    50",
-   "customer | total\n----------+-------\nsara     |   100\nsara     |    70"
-  ],
-  "correctIndex": 0,
-  "why": "المتوسط 73.3 و الصف الوحيد الأعلى هو sara بـ 100."
- },
- {
-  "id": "odoo/3/0/6#q1",
-  "lessonKey": "odoo/3/0/6",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "الفهرس بيسرّع إيه؟",
-  "options": [
-   "البحث و الترتيب على العمود المفهرس",
-   "الـ insert",
-   "الـ commit",
-   "حجم الجدول"
-  ],
-  "correctIndex": 0,
-  "why": "الفهرس بيقلل الصفوف اللي لازم تتقرأ في البحث على العمود."
- },
- {
-  "id": "odoo/3/0/6#q2",
-  "lessonKey": "odoo/3/0/6",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "إيه تكلفة الفهرس؟",
-  "options": [
-   "مساحة زيادة و بطء بسيط في الكتابة",
-   "مفيش تكلفة",
-   "بيمنع البحث",
-   "بيغيّر أنواع الأعمدة"
-  ],
-  "correctIndex": 0,
-  "why": "كل insert/update لازم يحدّث الفهرس كمان."
- },
- {
-  "id": "odoo/3/0/6#q3",
-  "lessonKey": "odoo/3/0/6",
-  "phaseKey": "odoo/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "indexname\n-----------\nod_idx_name",
-   "indexname\n-----------\nod_idx_name2",
-   "indexname\n-----------\nod_idx_name\nod_idx",
-   "(0 rows)"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
- },
- {
-  "id": "odoo/3/0/7#q1",
-  "lessonKey": "odoo/3/0/7",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "ROLLBACK بيعمل إيه للتغييرات اللي جوه المعاملة؟",
-  "options": [
-   "بيلغيها كلها",
-   "بيحفظها",
-   "بيحفظ نصها",
-   "بيحوّلها لجدول تاني"
-  ],
-  "correctIndex": 0,
-  "why": "ROLLBACK بيرجّع الداتابيز لحالة ما قبل BEGIN."
- },
- {
-  "id": "odoo/3/0/7#q2",
-  "lessonKey": "odoo/3/0/7",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
-  "prompt": "ليه Odoo بيستخدم معاملات؟",
-  "options": [
-   "عشان العملية تتسجل كلها أو تتلغي كلها",
-   "عشان يسرّع الاستعلامات",
-   "عشان يعمل نسخ احتياطي",
-   "عشان يمنع الفهارس"
-  ],
-  "correctIndex": 0,
-  "why": "الذرّية (atomicity) بتمنع نص عملية يتسجل."
- },
- {
-  "id": "odoo/3/0/7#q3",
-  "lessonKey": "odoo/3/0/7",
-  "phaseKey": "odoo/3",
-  "kind": "output",
-  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "count\n-----\n1",
-   "count\n-------\n     1",
-   "count\n-------\n     2",
-   "(0 rows)"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
- },
- {
-  "id": "odoo/3/0/8#q1",
-  "lessonKey": "odoo/3/0/8",
-  "phaseKey": "odoo/3",
-  "kind": "concept",
   "prompt": "إيه وظيفة المفتاح الأجنبي؟",
   "options": [
    "منع سطر بدون طلب موجود",
@@ -51360,8 +51090,8 @@
   "why": "المرجعية شرط التكامل."
  },
  {
-  "id": "odoo/3/0/8#q2",
-  "lessonKey": "odoo/3/0/8",
+  "id": "odoo/3/0/2#q2",
+  "lessonKey": "odoo/3/0/2",
   "phaseKey": "odoo/3",
   "kind": "concept",
   "prompt": "ليه القيد في القاعدة أفضل من التحقق في الكود؟",
@@ -51375,8 +51105,8 @@
   "why": "الحماية على مستوى البيانات."
  },
  {
-  "id": "odoo/3/0/8#q3",
-  "lessonKey": "odoo/3/0/8",
+  "id": "odoo/3/0/2#q3",
+  "lessonKey": "odoo/3/0/2",
   "phaseKey": "odoo/3",
   "kind": "output",
   "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
@@ -51388,6 +51118,276 @@
   ],
   "correctIndex": 0,
   "why": "تلات قيود: أساسي و تحقق و مرجعي."
+ },
+ {
+  "id": "odoo/3/0/3#q1",
+  "lessonKey": "odoo/3/0/3",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "WHERE بتتقيّم إمتى بالنسبة لـ ORDER BY؟",
+  "options": [
+   "قبل الترتيب، على الصفوف",
+   "بعد الترتيب",
+   "مع بعض",
+   "بعد الـ SELECT"
+  ],
+  "correctIndex": 0,
+  "why": "WHERE بتفلتر الصفوف الأول، بعدها ORDER BY بترتب الناتج."
+ },
+ {
+  "id": "odoo/3/0/3#q2",
+  "lessonKey": "odoo/3/0/3",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "لو شلت ORDER BY، هل الترتيب مضمون؟",
+  "options": [
+   "لأ، ترتيب الصفوف مش مضمون",
+   "أيوه دايمًا تصاعدي",
+   "أيوه دايمًا تنازلي",
+   "الاستعلام هيفشل"
+  ],
+  "correctIndex": 0,
+  "why": "SQL مبيضمنش ترتيب من غير ORDER BY."
+ },
+ {
+  "id": "odoo/3/0/3#q3",
+  "lessonKey": "odoo/3/0/3",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "city  | total\n------+------\ncairo | 120\ngiza  | 80",
+   "city  | total\n-------+-------\ncairo |   120\ngiza  |    80",
+   "city  | total\n-------+-------\ngiza  |    80\ncairo |   120",
+   "city | total\n------+------\ncairo |  45"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
+ },
+ {
+  "id": "odoo/3/0/4#q1",
+  "lessonKey": "odoo/3/0/4",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه اللي LEFT JOIN بيعمله للصفوف اللي ملهاش مطابقة؟",
+  "options": [
+   "بيرجعها و بيحط NULL في أعمدة اليمين",
+   "بيشيلها",
+   "بيكررها",
+   "بيحوّلها لصفوف في اليمين"
+  ],
+  "correctIndex": 0,
+  "why": "LEFT JOIN بيحافظ على كل صفوف الشمال."
+ },
+ {
+  "id": "odoo/3/0/4#q2",
+  "lessonKey": "odoo/3/0/4",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إمتى تستخدم INNER JOIN؟",
+  "options": [
+   "لما تكون عايز الصفوف اللي عندها مطابقة في الجدولين بس",
+   "لما تكون عايز كل صفوف الشمال",
+   "لما تكون عايز كل الصفوف من الجهتين",
+   "لما مفيش مفتاح مشترك"
+  ],
+  "correctIndex": 0,
+  "why": "INNER بيرجع المطابقات بس."
+ },
+ {
+  "id": "odoo/3/0/4#q3",
+  "lessonKey": "odoo/3/0/4",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "name | total\n-----+------\nali  | 100\nhoda | NULL\nmona | 70",
+   "name | total\n------+-------\nali  |   100\nhoda |\nmona |    70",
+   "name | total\n------+-------\nali  |   100\nmona |    70",
+   "name | total\n------+-------\nhoda |"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
+ },
+ {
+  "id": "odoo/3/0/5#q1",
+  "lessonKey": "odoo/3/0/5",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "ليه كل عمود غير مجمّع لازم يكون في GROUP BY؟",
+  "options": [
+   "لأن الصف بيمثل مجموعة، فمحتاج مفتاح التجميع",
+   "لأنه أسرع",
+   "لأن Postgres بيطلب ده للترتيب",
+   "مش شرط خالص"
+  ],
+  "correctIndex": 0,
+  "why": "النتيجة صف لكل مجموعة، فالأعمدة لازم تكون مفاتيح تجميع أو نتايج دوال."
+ },
+ {
+  "id": "odoo/3/0/5#q2",
+  "lessonKey": "odoo/3/0/5",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "count(*) بتحسب إيه؟",
+  "options": [
+   "عدد الصفوف في كل مجموعة",
+   "عدد الأعمدة",
+   "مجموع القيم",
+   "القيم المختلفة"
+  ],
+  "correctIndex": 0,
+  "why": "count(*) بيعد صفوف المجموعة."
+ },
+ {
+  "id": "odoo/3/0/5#q3",
+  "lessonKey": "odoo/3/0/5",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "city  | count | sum\n------+-------+----\ncairo | 2     | 165\ngiza  | 1     | 80",
+   "city  | count | sum\n-------+-------+-----\ncairo |     2 | 165\ngiza  |     1 |  80",
+   "city  | count | sum\n-------+-------+-----\ngiza  |     1 |  80\ncairo |     2 | 165",
+   "city | count | sum\n------+-------+-----\ncairo |     3 | 245"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
+ },
+ {
+  "id": "odoo/3/0/6#q1",
+  "lessonKey": "odoo/3/0/6",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه فايدة الاستعلام الفرعي هنا؟",
+  "options": [
+   "حساب قيمة مرجعية للفلترة",
+   "حذف الصفوف",
+   "إنشاء جدول",
+   "تعديل القيم"
+  ],
+  "correctIndex": 0,
+  "why": "القيمة المرجعية هي الهدف."
+ },
+ {
+  "id": "odoo/3/0/6#q2",
+  "lessonKey": "odoo/3/0/6",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إمتى يفضل join؟",
+  "options": [
+   "لما تحتاج أعمدة من الجدول التاني في الناتج",
+   "لما تحتاج متوسط",
+   "لما تحتاج ترتيب",
+   "لما تحتاج فلتر"
+  ],
+  "correctIndex": 0,
+  "why": "الجوين بيضيف أعمدة."
+ },
+ {
+  "id": "odoo/3/0/6#q3",
+  "lessonKey": "odoo/3/0/6",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
+  "options": [
+   "customer | total\n---------+------\nsara     | 100",
+   "customer | total\n----------+-------\nsara     |   100",
+   "customer | total\n----------+-------\nomar     |    50",
+   "customer | total\n----------+-------\nsara     |   100\nsara     |    70"
+  ],
+  "correctIndex": 0,
+  "why": "المتوسط 73.3 و الصف الوحيد الأعلى هو sara بـ 100."
+ },
+ {
+  "id": "odoo/3/0/7#q1",
+  "lessonKey": "odoo/3/0/7",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "الفهرس بيسرّع إيه؟",
+  "options": [
+   "البحث و الترتيب على العمود المفهرس",
+   "الـ insert",
+   "الـ commit",
+   "حجم الجدول"
+  ],
+  "correctIndex": 0,
+  "why": "الفهرس بيقلل الصفوف اللي لازم تتقرأ في البحث على العمود."
+ },
+ {
+  "id": "odoo/3/0/7#q2",
+  "lessonKey": "odoo/3/0/7",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "إيه تكلفة الفهرس؟",
+  "options": [
+   "مساحة زيادة و بطء بسيط في الكتابة",
+   "مفيش تكلفة",
+   "بيمنع البحث",
+   "بيغيّر أنواع الأعمدة"
+  ],
+  "correctIndex": 0,
+  "why": "كل insert/update لازم يحدّث الفهرس كمان."
+ },
+ {
+  "id": "odoo/3/0/7#q3",
+  "lessonKey": "odoo/3/0/7",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "indexname\n-----------\nod_idx_name",
+   "indexname\n-----------\nod_idx_name2",
+   "indexname\n-----------\nod_idx_name\nod_idx",
+   "(0 rows)"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
+ },
+ {
+  "id": "odoo/3/0/8#q1",
+  "lessonKey": "odoo/3/0/8",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "ROLLBACK بيعمل إيه للتغييرات اللي جوه المعاملة؟",
+  "options": [
+   "بيلغيها كلها",
+   "بيحفظها",
+   "بيحفظ نصها",
+   "بيحوّلها لجدول تاني"
+  ],
+  "correctIndex": 0,
+  "why": "ROLLBACK بيرجّع الداتابيز لحالة ما قبل BEGIN."
+ },
+ {
+  "id": "odoo/3/0/8#q2",
+  "lessonKey": "odoo/3/0/8",
+  "phaseKey": "odoo/3",
+  "kind": "concept",
+  "prompt": "ليه Odoo بيستخدم معاملات؟",
+  "options": [
+   "عشان العملية تتسجل كلها أو تتلغي كلها",
+   "عشان يسرّع الاستعلامات",
+   "عشان يعمل نسخ احتياطي",
+   "عشان يمنع الفهارس"
+  ],
+  "correctIndex": 0,
+  "why": "الذرّية (atomicity) بتمنع نص عملية يتسجل."
+ },
+ {
+  "id": "odoo/3/0/8#q3",
+  "lessonKey": "odoo/3/0/8",
+  "phaseKey": "odoo/3",
+  "kind": "output",
+  "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "count\n-----\n1",
+   "count\n-------\n     1",
+   "count\n-------\n     2",
+   "(0 rows)"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
  },
  {
   "id": "odoo/3/0/9#q1",

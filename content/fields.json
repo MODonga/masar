@@ -4315,6 +4315,10 @@
         "source": "mdn-box-model"
        },
        {
+        "name": "Sizing & box-sizing",
+        "source": "mdn-box-model"
+       },
+       {
         "name": "Flexbox Layout",
         "source": "mdn-flexbox"
        },
@@ -4345,10 +4349,6 @@
        {
         "name": "WCAG Contrast & Focus States",
         "source": "wcag22"
-       },
-       {
-        "name": "Sizing & box-sizing",
-        "source": "mdn-box-model"
        }
       ]
      }
@@ -5877,6 +5877,10 @@
         "source": "py-tutorial"
        },
        {
+        "name": "Comprehensions",
+        "source": "py-tutorial"
+       },
+       {
         "name": "Functions & Arguments",
         "source": "py-tutorial"
        },
@@ -5898,10 +5902,6 @@
        },
        {
         "name": "Decorators",
-        "source": "py-tutorial"
-       },
-       {
-        "name": "Comprehensions",
         "source": "py-tutorial"
        },
        {
@@ -5935,6 +5935,10 @@
         "source": "de-pg-datatype"
        },
        {
+        "name": "Constraints",
+        "source": "de-pg-constraints"
+       },
+       {
         "name": "SELECT & Filtering",
         "source": "de-pg-select"
        },
@@ -5957,10 +5961,6 @@
        {
         "name": "Transactions",
         "source": "de-pg-transactions"
-       },
-       {
-        "name": "Constraints",
-        "source": "de-pg-constraints"
        },
        {
         "name": "Views",

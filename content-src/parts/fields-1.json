@@ -1862,6 +1862,10 @@
        "source": "mdn-box-model"
       },
       {
+       "name": "Sizing & box-sizing",
+       "source": "mdn-box-model"
+      },
+      {
        "name": "Flexbox Layout",
        "source": "mdn-flexbox"
       },
@@ -1892,10 +1896,6 @@
       {
        "name": "WCAG Contrast & Focus States",
        "source": "wcag22"
-      },
-      {
-       "name": "Sizing & box-sizing",
-       "source": "mdn-box-model"
       }
      ]
     }
@@ -5448,7 +5448,7 @@
    "expected": "334\n300\n300\n"
   },
   {
-   "key": "desktop/3/0/7",
+   "key": "desktop/3/0/8",
    "topic": "Media Queries & Breakpoints",
    "sourceSlug": "mdn-media-queries",
    "lang": "js",
@@ -5472,7 +5472,7 @@
    "expected": "single two-col sidebar\ntwo-col\ntwo-col\n"
   },
   {
-   "key": "desktop/3/0/8",
+   "key": "desktop/3/0/9",
    "topic": "CSS Custom Properties (theming)",
    "sourceSlug": "mdn-custom-properties",
    "lang": "js",
@@ -5496,7 +5496,7 @@
    "expected": "#0a7\nunset\n12px\n"
   },
   {
-   "key": "desktop/3/0/11",
+   "key": "desktop/3/0/12",
    "topic": "WCAG Contrast & Focus States",
    "sourceSlug": "wcag22",
    "lang": "js",
@@ -5587,7 +5587,7 @@
     "rgb(0, 128, 0)\n0.1544\n4.50\ntrue"
    ],
    "expected": "rgb(0, 128, 0)\n0.1544\n5.14\ntrue\n",
-   "key": "desktop/3/0/9",
+   "key": "desktop/3/0/10",
    "topic": "Color Values & Contrast",
    "trackSlug": "desktop",
    "phaseOrder": 3,
@@ -5612,7 +5612,7 @@
     "dialog\n0\n40\n1"
    ],
    "expected": "Close dialog\n0\n40\n2\n",
-   "key": "desktop/3/0/10",
+   "key": "desktop/3/0/11",
    "topic": "ARIA Roles & Labels",
    "trackSlug": "desktop",
    "phaseOrder": 3,
@@ -5637,7 +5637,7 @@
     "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
    ],
    "expected": "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)\n",
-   "key": "desktop/3/0/12",
+   "key": "desktop/3/0/4",
    "topic": "Sizing & box-sizing",
    "trackSlug": "desktop",
    "phaseOrder": 3,
@@ -5662,7 +5662,7 @@
     "same line true\na width 100\nb width 400\ngap 20"
    ],
    "expected": "same line true\na width 100\nb width 360\ngap 20\n",
-   "key": "desktop/3/0/4",
+   "key": "desktop/3/0/5",
    "topic": "Flexbox Layout",
    "trackSlug": "desktop",
    "phaseOrder": 3,
@@ -5687,7 +5687,7 @@
     "206.667px 413.333px\nfirst 206.667\ngap 10\nwrapped false"
    ],
    "expected": "206.656px 413.344px\nfirst 206.65625\ngap 10\nwrapped true\n",
-   "key": "desktop/3/0/5",
+   "key": "desktop/3/0/6",
    "topic": "CSS Grid Layout",
    "trackSlug": "desktop",
    "phaseOrder": 3,
@@ -5712,7 +5712,7 @@
     "abs top 10\nabs right 10\nflow top 50\nz 2"
    ],
    "expected": "abs top 10\nabs right 10\nflow top 0\nz 2\n",
-   "key": "desktop/3/0/6",
+   "key": "desktop/3/0/7",
    "topic": "Positioning & Stacking",
    "trackSlug": "desktop",
    "phaseOrder": 3,
@@ -17696,7 +17696,7 @@
    "id": "desktop/3/0/3#q2"
   },
   {
-   "lessonKey": "desktop/3/0/7",
+   "lessonKey": "desktop/3/0/8",
    "kind": "concept",
    "prompt": "إمتى الـ media query بتتطبق؟",
    "options": [
@@ -17708,10 +17708,10 @@
    "correctIndex": 0,
    "why": "الشرط هو اللي بيحدد التطبيق.",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/7#q1"
+   "id": "desktop/3/0/8#q1"
   },
   {
-   "lessonKey": "desktop/3/0/7",
+   "lessonKey": "desktop/3/0/8",
    "kind": "concept",
    "prompt": "ليه بنجمع الـ breakpoints في مكان واحد؟",
    "options": [
@@ -17723,10 +17723,10 @@
    "correctIndex": 0,
    "why": "المصدر الواحد بيمنع التعارض.",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/7#q2"
+   "id": "desktop/3/0/8#q2"
   },
   {
-   "lessonKey": "desktop/3/0/8",
+   "lessonKey": "desktop/3/0/9",
    "kind": "concept",
    "prompt": "إيه فايدة var() مع fallback؟",
    "options": [
@@ -17738,10 +17738,10 @@
    "correctIndex": 0,
    "why": "البديل بيمنع قيمة فاضية.",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/8#q1"
+   "id": "desktop/3/0/9#q1"
   },
   {
-   "lessonKey": "desktop/3/0/8",
+   "lessonKey": "desktop/3/0/9",
    "kind": "concept",
    "prompt": "إيه اللي بيحصل لو property بتشاور على نفسها؟",
    "options": [
@@ -17753,10 +17753,10 @@
    "correctIndex": 0,
    "why": "المرجع الدائري بيمنع الوصول لقيمة.",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/8#q2"
+   "id": "desktop/3/0/9#q2"
   },
   {
-   "lessonKey": "desktop/3/0/11",
+   "lessonKey": "desktop/3/0/12",
    "kind": "concept",
    "prompt": "إيه أقل نسبة تباين للنص العادي في WCAG؟",
    "options": [
@@ -17768,10 +17768,10 @@
    "correctIndex": 0,
    "why": "4.5 هي الحد للنص العادي.",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/11#q1"
+   "id": "desktop/3/0/12#q1"
   },
   {
-   "lessonKey": "desktop/3/0/11",
+   "lessonKey": "desktop/3/0/12",
    "kind": "concept",
    "prompt": "ليه الـ focus state مهم؟",
    "options": [
@@ -17783,7 +17783,7 @@
    "correctIndex": 0,
    "why": "بدون focus واضح التنقل بالكيبورد بيبقى أعمى.",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/11#q2"
+   "id": "desktop/3/0/12#q2"
   },
   {
    "kind": "concept",
@@ -17856,9 +17856,9 @@
    ],
    "correctIndex": 0,
    "why": "التوحيد بيخلي الحساب ممكن.",
-   "lessonKey": "desktop/3/0/9",
+   "lessonKey": "desktop/3/0/10",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/9#q1"
+   "id": "desktop/3/0/10#q1"
   },
   {
    "kind": "concept",
@@ -17871,9 +17871,9 @@
    ],
    "correctIndex": 0,
    "why": "الإضاءة هي الأساس.",
-   "lessonKey": "desktop/3/0/9",
+   "lessonKey": "desktop/3/0/10",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/9#q2"
+   "id": "desktop/3/0/10#q2"
   },
   {
    "kind": "concept",
@@ -17886,9 +17886,9 @@
    ],
    "correctIndex": 0,
    "why": "الاسم بيوصف الغرض.",
-   "lessonKey": "desktop/3/0/10",
+   "lessonKey": "desktop/3/0/11",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/10#q1"
+   "id": "desktop/3/0/11#q1"
   },
   {
    "kind": "concept",
@@ -17901,9 +17901,9 @@
    ],
    "correctIndex": 0,
    "why": "الدور بيوصف السلوك.",
-   "lessonKey": "desktop/3/0/10",
+   "lessonKey": "desktop/3/0/11",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/10#q2"
+   "id": "desktop/3/0/11#q2"
   },
   {
    "kind": "concept",
@@ -17916,9 +17916,9 @@
    ],
    "correctIndex": 0,
    "why": "الـ em نسبي للعنصر.",
-   "lessonKey": "desktop/3/0/12",
+   "lessonKey": "desktop/3/0/4",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/12#q1"
+   "id": "desktop/3/0/4#q1"
   },
   {
    "kind": "concept",
@@ -17931,9 +17931,9 @@
    ],
    "correctIndex": 0,
    "why": "النموذج بيحدد الحساب.",
-   "lessonKey": "desktop/3/0/12",
+   "lessonKey": "desktop/3/0/4",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/12#q2"
+   "id": "desktop/3/0/4#q2"
   },
   {
    "kind": "concept",
@@ -17946,9 +17946,9 @@
    ],
    "correctIndex": 0,
    "why": "المرونة بتقسم الباقي.",
-   "lessonKey": "desktop/3/0/4",
+   "lessonKey": "desktop/3/0/5",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/4#q1"
+   "id": "desktop/3/0/5#q1"
   },
   {
    "kind": "concept",
@@ -17961,9 +17961,9 @@
    ],
    "correctIndex": 0,
    "why": "المسافة داخلية بين الأبناء.",
-   "lessonKey": "desktop/3/0/4",
+   "lessonKey": "desktop/3/0/5",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/4#q2"
+   "id": "desktop/3/0/5#q2"
   },
   {
    "kind": "concept",
@@ -17976,9 +17976,9 @@
    ],
    "correctIndex": 0,
    "why": "fr نسبة من الباقي.",
-   "lessonKey": "desktop/3/0/5",
+   "lessonKey": "desktop/3/0/6",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/5#q1"
+   "id": "desktop/3/0/6#q1"
   },
   {
    "kind": "concept",
@@ -17991,9 +17991,9 @@
    ],
    "correctIndex": 0,
    "why": "الشبكة بتولّد صفوف تلقائي.",
-   "lessonKey": "desktop/3/0/5",
+   "lessonKey": "desktop/3/0/6",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/5#q2"
+   "id": "desktop/3/0/6#q2"
   },
   {
    "kind": "concept",
@@ -18006,9 +18006,9 @@
    ],
    "correctIndex": 0,
    "why": "مش بيأثر على اللي بعده.",
-   "lessonKey": "desktop/3/0/6",
+   "lessonKey": "desktop/3/0/7",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/6#q1"
+   "id": "desktop/3/0/7#q1"
   },
   {
    "kind": "concept",
@@ -18021,9 +18021,9 @@
    ],
    "correctIndex": 0,
    "why": "الأب المحدد هو المرجع.",
-   "lessonKey": "desktop/3/0/6",
+   "lessonKey": "desktop/3/0/7",
    "phaseKey": "desktop/3",
-   "id": "desktop/3/0/6#q2"
+   "id": "desktop/3/0/7#q2"
   },
   {
    "lessonKey": "desktop/4/0/1",
@@ -31766,8 +31766,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/7#q3",
-   "lessonKey": "desktop/3/0/7",
+   "id": "desktop/3/0/8#q3",
+   "lessonKey": "desktop/3/0/8",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31781,8 +31781,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/8#q3",
-   "lessonKey": "desktop/3/0/8",
+   "id": "desktop/3/0/9#q3",
+   "lessonKey": "desktop/3/0/9",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31796,8 +31796,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/11#q3",
-   "lessonKey": "desktop/3/0/11",
+   "id": "desktop/3/0/12#q3",
+   "lessonKey": "desktop/3/0/12",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31841,8 +31841,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/9#q3",
-   "lessonKey": "desktop/3/0/9",
+   "id": "desktop/3/0/10#q3",
+   "lessonKey": "desktop/3/0/10",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31856,8 +31856,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/10#q3",
-   "lessonKey": "desktop/3/0/10",
+   "id": "desktop/3/0/11#q3",
+   "lessonKey": "desktop/3/0/11",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31871,8 +31871,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/12#q3",
-   "lessonKey": "desktop/3/0/12",
+   "id": "desktop/3/0/4#q3",
+   "lessonKey": "desktop/3/0/4",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31886,8 +31886,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/4#q3",
-   "lessonKey": "desktop/3/0/4",
+   "id": "desktop/3/0/5#q3",
+   "lessonKey": "desktop/3/0/5",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31901,8 +31901,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/5#q3",
-   "lessonKey": "desktop/3/0/5",
+   "id": "desktop/3/0/6#q3",
+   "lessonKey": "desktop/3/0/6",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -31916,8 +31916,8 @@
    "why": "ده الـ output اللي طلع فعلًا لما المثال اتشغل."
   },
   {
-   "id": "desktop/3/0/6#q3",
-   "lessonKey": "desktop/3/0/6",
+   "id": "desktop/3/0/7#q3",
+   "lessonKey": "desktop/3/0/7",
    "phaseKey": "desktop/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",

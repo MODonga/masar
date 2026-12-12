@@ -3937,6 +3937,10 @@
        "source": "py-tutorial"
       },
       {
+       "name": "Comprehensions",
+       "source": "py-tutorial"
+      },
+      {
        "name": "Functions & Arguments",
        "source": "py-tutorial"
       },
@@ -3958,10 +3962,6 @@
       },
       {
        "name": "Decorators",
-       "source": "py-tutorial"
-      },
-      {
-       "name": "Comprehensions",
        "source": "py-tutorial"
       },
       {
@@ -3996,6 +3996,10 @@
        "source": "de-pg-datatype"
       },
       {
+       "name": "Constraints",
+       "source": "de-pg-constraints"
+      },
+      {
        "name": "SELECT & Filtering",
        "source": "de-pg-select"
       },
@@ -4018,10 +4022,6 @@
       {
        "name": "Transactions",
        "source": "de-pg-transactions"
-      },
-      {
-       "name": "Constraints",
-       "source": "de-pg-constraints"
       },
       {
        "name": "Views",
@@ -11834,7 +11834,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/2/0/2",
+   "key": "odoo/2/0/3",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Functions & Arguments",
@@ -11853,7 +11853,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/2/0/3",
+   "key": "odoo/2/0/4",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Classes & Objects",
@@ -11874,7 +11874,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "odoo/2/0/4",
+   "key": "odoo/2/0/5",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Inheritance",
@@ -11895,7 +11895,7 @@
    "executedAt": "2026-12-06"
   },
   {
-   "key": "odoo/2/0/5",
+   "key": "odoo/2/0/6",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Modules & Imports",
@@ -11914,7 +11914,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/2/0/6",
+   "key": "odoo/2/0/7",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Exceptions",
@@ -11933,7 +11933,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/2/0/7",
+   "key": "odoo/2/0/8",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Decorators",
@@ -11952,7 +11952,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/2/0/8",
+   "key": "odoo/2/0/2",
    "trackSlug": "odoo",
    "phaseOrder": 2,
    "topic": "Comprehensions",
@@ -12104,7 +12104,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/3/0/2",
+   "key": "odoo/3/0/3",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "SELECT & Filtering",
@@ -12123,7 +12123,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "odoo/3/0/3",
+   "key": "odoo/3/0/4",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "JOINs",
@@ -12142,7 +12142,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "odoo/3/0/4",
+   "key": "odoo/3/0/5",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "GROUP BY & Aggregates",
@@ -12161,7 +12161,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "odoo/3/0/5",
+   "key": "odoo/3/0/6",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "Subqueries",
@@ -12180,7 +12180,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "odoo/3/0/6",
+   "key": "odoo/3/0/7",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "Indexes",
@@ -12199,7 +12199,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "odoo/3/0/7",
+   "key": "odoo/3/0/8",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "Transactions",
@@ -12218,7 +12218,7 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "odoo/3/0/8",
+   "key": "odoo/3/0/2",
    "trackSlug": "odoo",
    "phaseOrder": 3,
    "topic": "Constraints",
@@ -17508,8 +17508,8 @@
    "why": "ده الـ output الحقيقي من تشغيل الـ SQL على PostgreSQL."
   },
   {
-   "id": "odoo/3/0/2#q1",
-   "lessonKey": "odoo/3/0/2",
+   "id": "odoo/3/0/3#q1",
+   "lessonKey": "odoo/3/0/3",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "WHERE بتتقيّم إمتى بالنسبة لـ ORDER BY؟",
@@ -17523,8 +17523,8 @@
    "why": "WHERE بتفلتر الصفوف الأول، بعدها ORDER BY بترتب الناتج."
   },
   {
-   "id": "odoo/3/0/2#q2",
-   "lessonKey": "odoo/3/0/2",
+   "id": "odoo/3/0/3#q2",
+   "lessonKey": "odoo/3/0/3",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "لو شلت ORDER BY، هل الترتيب مضمون؟",
@@ -17538,8 +17538,8 @@
    "why": "SQL مبيضمنش ترتيب من غير ORDER BY."
   },
   {
-   "id": "odoo/3/0/2#q3",
-   "lessonKey": "odoo/3/0/2",
+   "id": "odoo/3/0/3#q3",
+   "lessonKey": "odoo/3/0/3",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -17553,8 +17553,8 @@
    "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
   },
   {
-   "id": "odoo/3/0/3#q1",
-   "lessonKey": "odoo/3/0/3",
+   "id": "odoo/3/0/4#q1",
+   "lessonKey": "odoo/3/0/4",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "إيه اللي LEFT JOIN بيعمله للصفوف اللي ملهاش مطابقة؟",
@@ -17568,8 +17568,8 @@
    "why": "LEFT JOIN بيحافظ على كل صفوف الشمال."
   },
   {
-   "id": "odoo/3/0/3#q2",
-   "lessonKey": "odoo/3/0/3",
+   "id": "odoo/3/0/4#q2",
+   "lessonKey": "odoo/3/0/4",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "إمتى تستخدم INNER JOIN؟",
@@ -17583,8 +17583,8 @@
    "why": "INNER بيرجع المطابقات بس."
   },
   {
-   "id": "odoo/3/0/3#q3",
-   "lessonKey": "odoo/3/0/3",
+   "id": "odoo/3/0/4#q3",
+   "lessonKey": "odoo/3/0/4",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -17598,8 +17598,8 @@
    "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
   },
   {
-   "id": "odoo/3/0/4#q1",
-   "lessonKey": "odoo/3/0/4",
+   "id": "odoo/3/0/5#q1",
+   "lessonKey": "odoo/3/0/5",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "ليه كل عمود غير مجمّع لازم يكون في GROUP BY؟",
@@ -17613,8 +17613,8 @@
    "why": "النتيجة صف لكل مجموعة، فالأعمدة لازم تكون مفاتيح تجميع أو نتايج دوال."
   },
   {
-   "id": "odoo/3/0/4#q2",
-   "lessonKey": "odoo/3/0/4",
+   "id": "odoo/3/0/5#q2",
+   "lessonKey": "odoo/3/0/5",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "count(*) بتحسب إيه؟",
@@ -17628,8 +17628,8 @@
    "why": "count(*) بيعد صفوف المجموعة."
   },
   {
-   "id": "odoo/3/0/4#q3",
-   "lessonKey": "odoo/3/0/4",
+   "id": "odoo/3/0/5#q3",
+   "lessonKey": "odoo/3/0/5",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -17643,8 +17643,8 @@
    "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
   },
   {
-   "id": "odoo/3/0/6#q1",
-   "lessonKey": "odoo/3/0/6",
+   "id": "odoo/3/0/7#q1",
+   "lessonKey": "odoo/3/0/7",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "الفهرس بيسرّع إيه؟",
@@ -17658,8 +17658,8 @@
    "why": "الفهرس بيقلل الصفوف اللي لازم تتقرأ في البحث على العمود."
   },
   {
-   "id": "odoo/3/0/6#q2",
-   "lessonKey": "odoo/3/0/6",
+   "id": "odoo/3/0/7#q2",
+   "lessonKey": "odoo/3/0/7",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "إيه تكلفة الفهرس؟",
@@ -17673,8 +17673,8 @@
    "why": "كل insert/update لازم يحدّث الفهرس كمان."
   },
   {
-   "id": "odoo/3/0/6#q3",
-   "lessonKey": "odoo/3/0/6",
+   "id": "odoo/3/0/7#q3",
+   "lessonKey": "odoo/3/0/7",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -17688,8 +17688,8 @@
    "why": "ده الـ output الحقيقي من تشغيل الـ SQL."
   },
   {
-   "id": "odoo/3/0/7#q1",
-   "lessonKey": "odoo/3/0/7",
+   "id": "odoo/3/0/8#q1",
+   "lessonKey": "odoo/3/0/8",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "ROLLBACK بيعمل إيه للتغييرات اللي جوه المعاملة؟",
@@ -17703,8 +17703,8 @@
    "why": "ROLLBACK بيرجّع الداتابيز لحالة ما قبل BEGIN."
   },
   {
-   "id": "odoo/3/0/7#q2",
-   "lessonKey": "odoo/3/0/7",
+   "id": "odoo/3/0/8#q2",
+   "lessonKey": "odoo/3/0/8",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "ليه Odoo بيستخدم معاملات؟",
@@ -17718,8 +17718,8 @@
    "why": "الذرّية (atomicity) بتمنع نص عملية يتسجل."
   },
   {
-   "id": "odoo/3/0/7#q3",
-   "lessonKey": "odoo/3/0/7",
+   "id": "odoo/3/0/8#q3",
+   "lessonKey": "odoo/3/0/8",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -18768,8 +18768,8 @@
    "why": "الناتج الحقيقي من python3."
   },
   {
-   "id": "odoo/2/0/3#q1",
-   "lessonKey": "odoo/2/0/3",
+   "id": "odoo/2/0/4#q1",
+   "lessonKey": "odoo/2/0/4",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه وظيفة __init__؟",
@@ -18783,8 +18783,8 @@
    "why": "__init__ هو الـ constructor اللي بيجهز حالة الكائن."
   },
   {
-   "id": "odoo/2/0/3#q2",
-   "lessonKey": "odoo/2/0/3",
+   "id": "odoo/2/0/4#q2",
+   "lessonKey": "odoo/2/0/4",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "ليه بنستخدم self في الدوال؟",
@@ -18798,8 +18798,8 @@
    "why": "self بيربط الدالة بالكائن اللي اتنادت عليه."
   },
   {
-   "id": "odoo/2/0/3#q3",
-   "lessonKey": "odoo/2/0/3",
+   "id": "odoo/2/0/4#q3",
+   "lessonKey": "odoo/2/0/4",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -18813,8 +18813,8 @@
    "why": "الناتج الحقيقي من python3."
   },
   {
-   "id": "odoo/2/0/4#q1",
-   "lessonKey": "odoo/2/0/4",
+   "id": "odoo/2/0/5#q1",
+   "lessonKey": "odoo/2/0/5",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه وظيفة super()؟",
@@ -18828,8 +18828,8 @@
    "why": "super() بتوصل للتنفيذ في الكلاس الأب."
   },
   {
-   "id": "odoo/2/0/4#q2",
-   "lessonKey": "odoo/2/0/4",
+   "id": "odoo/2/0/5#q2",
+   "lessonKey": "odoo/2/0/5",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "الوراثة بتفيد في إيه؟",
@@ -18843,8 +18843,8 @@
    "why": "الوراثة بتسمح بإعادة الاستخدام و التوسيع معًا."
   },
   {
-   "id": "odoo/2/0/4#q3",
-   "lessonKey": "odoo/2/0/4",
+   "id": "odoo/2/0/5#q3",
+   "lessonKey": "odoo/2/0/5",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "لو شغّلت المثال زي ما هو، الـ output هيبقى إيه؟",
@@ -33843,8 +33843,8 @@
    "why": "طلبين بمجموع 350 و أكبر معرف 2."
   },
   {
-   "id": "odoo/2/0/2#q1",
-   "lessonKey": "odoo/2/0/2",
+   "id": "odoo/2/0/3#q1",
+   "lessonKey": "odoo/2/0/3",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه فايدة القيمة الافتراضية؟",
@@ -33858,8 +33858,8 @@
    "why": "الاختيارية بتبسط النداء."
   },
   {
-   "id": "odoo/2/0/2#q2",
-   "lessonKey": "odoo/2/0/2",
+   "id": "odoo/2/0/3#q2",
+   "lessonKey": "odoo/2/0/3",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه خطر استخدام قائمة كقيمة افتراضية؟",
@@ -33873,8 +33873,8 @@
    "why": "الكائن الافتراضي بيتعمل مرة واحدة."
   },
   {
-   "id": "odoo/2/0/2#q3",
-   "lessonKey": "odoo/2/0/2",
+   "id": "odoo/2/0/3#q3",
+   "lessonKey": "odoo/2/0/3",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط?",
@@ -33888,8 +33888,8 @@
    "why": "خصم 10% بيدي 90، و 3×10 بخصم 20% بيدي 24."
   },
   {
-   "id": "odoo/2/0/5#q1",
-   "lessonKey": "odoo/2/0/5",
+   "id": "odoo/2/0/6#q1",
+   "lessonKey": "odoo/2/0/6",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه فايدة التقسيم لموديولات؟",
@@ -33903,8 +33903,8 @@
    "why": "التنظيم بيسهل الصيانة."
   },
   {
-   "id": "odoo/2/0/5#q2",
-   "lessonKey": "odoo/2/0/5",
+   "id": "odoo/2/0/6#q2",
+   "lessonKey": "odoo/2/0/6",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه الفرق بين import و from import؟",
@@ -33918,8 +33918,8 @@
    "why": "الأسماء بتتوفر محليًا."
   },
   {
-   "id": "odoo/2/0/5#q3",
-   "lessonKey": "odoo/2/0/5",
+   "id": "odoo/2/0/6#q3",
+   "lessonKey": "odoo/2/0/6",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط?",
@@ -33933,8 +33933,8 @@
    "why": "الجذر 12 و الأكثر تكرارًا a مرتين."
   },
   {
-   "id": "odoo/2/0/6#q1",
-   "lessonKey": "odoo/2/0/6",
+   "id": "odoo/2/0/7#q1",
+   "lessonKey": "odoo/2/0/7",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إمتى ترفع استثناء؟",
@@ -33948,8 +33948,8 @@
    "why": "الرفع للخطأ الحقيقي."
   },
   {
-   "id": "odoo/2/0/6#q2",
-   "lessonKey": "odoo/2/0/6",
+   "id": "odoo/2/0/7#q2",
+   "lessonKey": "odoo/2/0/7",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "ليه ما نلتقطش كل الاستثناءات؟",
@@ -33963,8 +33963,8 @@
    "why": "الالتقاط العام بيخفي المشاكل."
   },
   {
-   "id": "odoo/2/0/6#q3",
-   "lessonKey": "odoo/2/0/6",
+   "id": "odoo/2/0/7#q3",
+   "lessonKey": "odoo/2/0/7",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط?",
@@ -33978,8 +33978,8 @@
    "why": "قيمة واحدة فشلت في التحويل."
   },
   {
-   "id": "odoo/2/0/7#q1",
-   "lessonKey": "odoo/2/0/7",
+   "id": "odoo/2/0/8#q1",
+   "lessonKey": "odoo/2/0/8",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه اللي بيعمله الديكوريتور؟",
@@ -33993,8 +33993,8 @@
    "why": "التغليف بيضيف سلوك."
   },
   {
-   "id": "odoo/2/0/7#q2",
-   "lessonKey": "odoo/2/0/7",
+   "id": "odoo/2/0/8#q2",
+   "lessonKey": "odoo/2/0/8",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه فايدة functools.wraps؟",
@@ -34008,8 +34008,8 @@
    "why": "بيحفظ البيانات الوصفية."
   },
   {
-   "id": "odoo/2/0/7#q3",
-   "lessonKey": "odoo/2/0/7",
+   "id": "odoo/2/0/8#q3",
+   "lessonKey": "odoo/2/0/8",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط?",
@@ -34023,8 +34023,8 @@
    "why": "نداء واحد و الناتج 30."
   },
   {
-   "id": "odoo/2/0/8#q1",
-   "lessonKey": "odoo/2/0/8",
+   "id": "odoo/2/0/2#q1",
+   "lessonKey": "odoo/2/0/2",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إيه فايدة الاستيعاب؟",
@@ -34038,8 +34038,8 @@
    "why": "الاختصار بيسهل القراءة."
   },
   {
-   "id": "odoo/2/0/8#q2",
-   "lessonKey": "odoo/2/0/8",
+   "id": "odoo/2/0/2#q2",
+   "lessonKey": "odoo/2/0/2",
    "phaseKey": "odoo/2",
    "kind": "concept",
    "prompt": "إمتى يبقى الاستيعاب غير واضح؟",
@@ -34053,8 +34053,8 @@
    "why": "التعقيد بيقلل الوضوح."
   },
   {
-   "id": "odoo/2/0/8#q3",
-   "lessonKey": "odoo/2/0/8",
+   "id": "odoo/2/0/2#q3",
+   "lessonKey": "odoo/2/0/2",
    "phaseKey": "odoo/2",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الكود بالظبط?",
@@ -34248,8 +34248,8 @@
    "why": "أربع معاملات و اسم القاعدة odoo."
   },
   {
-   "id": "odoo/3/0/5#q1",
-   "lessonKey": "odoo/3/0/5",
+   "id": "odoo/3/0/6#q1",
+   "lessonKey": "odoo/3/0/6",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "إيه فايدة الاستعلام الفرعي هنا؟",
@@ -34263,8 +34263,8 @@
    "why": "القيمة المرجعية هي الهدف."
   },
   {
-   "id": "odoo/3/0/5#q2",
-   "lessonKey": "odoo/3/0/5",
+   "id": "odoo/3/0/6#q2",
+   "lessonKey": "odoo/3/0/6",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "إمتى يفضل join؟",
@@ -34278,8 +34278,8 @@
    "why": "الجوين بيضيف أعمدة."
   },
   {
-   "id": "odoo/3/0/5#q3",
-   "lessonKey": "odoo/3/0/5",
+   "id": "odoo/3/0/6#q3",
+   "lessonKey": "odoo/3/0/6",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",
@@ -34293,8 +34293,8 @@
    "why": "المتوسط 73.3 و الصف الوحيد الأعلى هو sara بـ 100."
   },
   {
-   "id": "odoo/3/0/8#q1",
-   "lessonKey": "odoo/3/0/8",
+   "id": "odoo/3/0/2#q1",
+   "lessonKey": "odoo/3/0/2",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "إيه وظيفة المفتاح الأجنبي؟",
@@ -34308,8 +34308,8 @@
    "why": "المرجعية شرط التكامل."
   },
   {
-   "id": "odoo/3/0/8#q2",
-   "lessonKey": "odoo/3/0/8",
+   "id": "odoo/3/0/2#q2",
+   "lessonKey": "odoo/3/0/2",
    "phaseKey": "odoo/3",
    "kind": "concept",
    "prompt": "ليه القيد في القاعدة أفضل من التحقق في الكود؟",
@@ -34323,8 +34323,8 @@
    "why": "الحماية على مستوى البيانات."
   },
   {
-   "id": "odoo/3/0/8#q3",
-   "lessonKey": "odoo/3/0/8",
+   "id": "odoo/3/0/2#q3",
+   "lessonKey": "odoo/3/0/2",
    "phaseKey": "odoo/3",
    "kind": "output",
    "prompt": "إيه اللي هيطبعه الاستعلام بالظبط?",

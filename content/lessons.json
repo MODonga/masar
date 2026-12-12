@@ -11753,6 +11753,31 @@
  },
  {
   "lang": "js",
+  "sourceSlug": "mdn-color",
+  "explanation": "المتصفح بيوحد اللون لصيغة rgb واحدة، فالتحويل من hsl لـ rgb بيخلي الحساب ممكن.\nنسبة التباين بتتحسب من إضاءة اللونين و بتتقارن بحد WCAG العادي.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<!doctype html><body><p id=\"a\">x</p></body>')\nconst w = dom.window\nconst p = w.document.getElementById('a')\np.style.color = 'hsl(120, 100%, 25%)'\nconst cs = w.getComputedStyle(p)\nconst rgb = cs.getPropertyValue('color')\nconsole.log(rgb)\nconst [r, g, b] = rgb.match(/\\d+/g).map(Number)\nconst lum = (c) => {\n  const s = c / 255\n  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4\n}\nconst L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b)\nconst ratio = 1.05 / (L + 0.05)\nconsole.log(L.toFixed(4))\nconsole.log(ratio.toFixed(2))\nconsole.log(ratio >= 4.5)",
+  "exercise": "غيّر اللون لـ hsl(120, 100%, 75%) و اطبع النسبة.",
+  "passCheck": [
+   "اللون بيتوحد لـ rgb",
+   "التباين بيتحسب من إضاءة اللون",
+   "النسبة بتتقارن بحد 4.5"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
+   "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
+   "rgb(0, 128, 0)\n0.1544\n4.50\ntrue"
+  ],
+  "expected": "rgb(0, 128, 0)\n0.1544\n5.14\ntrue\n",
+  "key": "desktop/3/0/10",
+  "topic": "Color Values & Contrast",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "lang": "js",
   "sourceSlug": "mdn-aria",
   "explanation": "الـ role بيقول للمساعد الصوتي نوع العنصر لما يكون مش عنصر HTML معروف.\nالـ aria-label بيوفر الاسم، و قيم progressbar بتوصف الحالة الحالية للنسبة.",
   "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><body>\n  <div role=\"button\" aria-label=\"Close dialog\" tabindex=\"0\">x</div>\n  <div role=\"progressbar\" aria-valuenow=\"40\"\n       aria-valuemin=\"0\" aria-valuemax=\"100\"></div>\n</body>`)\nconst doc = dom.window.document\nconst btn = doc.querySelector('[role=\"button\"]')\nconsole.log(btn.getAttribute('aria-label'))\nconsole.log(btn.getAttribute('tabindex'))\nconst bar = doc.querySelector('[role=\"progressbar\"]')\nconst now = Number(bar.getAttribute('aria-valuenow'))\nconst max = Number(bar.getAttribute('aria-valuemax'))\nconsole.log(Math.round((now / max) * 100))\nconsole.log(doc.querySelectorAll('[role]').length)",
@@ -11769,7 +11794,7 @@
    "dialog\n0\n40\n1"
   ],
   "expected": "Close dialog\n0\n40\n2\n",
-  "key": "desktop/3/0/10",
+  "key": "desktop/3/0/11",
   "topic": "ARIA Roles & Labels",
   "trackSlug": "desktop",
   "phaseOrder": 3,
@@ -11777,7 +11802,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "desktop/3/0/11",
+  "key": "desktop/3/0/12",
   "topic": "WCAG Contrast & Focus States",
   "sourceSlug": "wcag22",
   "lang": "js",
@@ -11799,31 +11824,6 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "21\n4.48\n"
- },
- {
-  "lang": "js",
-  "sourceSlug": "mdn-box-model",
-  "explanation": "الـ em بيتحسب من حجم خط العنصر نفسه، و الـ rem من حجم خط الجذر المعلن في html.\nالـ box-sizing بيحدد إذا كان العرض شامل الحشو، و clamp بتحصر القيمة بين حدين.",
-  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><head><style>\nhtml { font-size: 10px }\n.a { font-size: 20px; padding: 2em }\n.b { box-sizing: border-box; padding: 1rem; width: 10rem }\n.c { width: clamp(10rem, 50%, 20rem) }\n</style></head><body>\n<p class=\"a\">a</p><p class=\"b\">b</p><p class=\"c\">c</p>\n</body>`)\nconst w = dom.window\nconst cs = (s) => w.getComputedStyle(w.document.querySelector(s))\nconsole.log(cs('.a').getPropertyValue('padding'))\nconsole.log(cs('.b').getPropertyValue('box-sizing'))\nconsole.log(cs('.b').getPropertyValue('width'))\nconsole.log(cs('.c').getPropertyValue('width'))",
-  "exercise": "غيّر font-size لـ 10px و اطبع الحشو.",
-  "passCheck": [
-   "em بيتحسب من خط العنصر",
-   "rem بيتحسب من خط الجذر",
-   "clamp بتحصر القيمة بين حدين"
-  ],
-  "estMinutes": 20,
-  "wrong": [
-   "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
-   "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
-   "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
-  ],
-  "expected": "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)\n",
-  "key": "desktop/3/0/12",
-  "topic": "Sizing & box-sizing",
-  "trackSlug": "desktop",
-  "phaseOrder": 3,
-  "status": "published",
-  "checkedAt": "2026-12-06"
  },
  {
   "key": "desktop/3/0/2",
@@ -11874,6 +11874,31 @@
   "expected": "334\n300\n300\n"
  },
  {
+  "lang": "js",
+  "sourceSlug": "mdn-box-model",
+  "explanation": "الـ em بيتحسب من حجم خط العنصر نفسه، و الـ rem من حجم خط الجذر المعلن في html.\nالـ box-sizing بيحدد إذا كان العرض شامل الحشو، و clamp بتحصر القيمة بين حدين.",
+  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<!doctype html><head><style>\nhtml { font-size: 10px }\n.a { font-size: 20px; padding: 2em }\n.b { box-sizing: border-box; padding: 1rem; width: 10rem }\n.c { width: clamp(10rem, 50%, 20rem) }\n</style></head><body>\n<p class=\"a\">a</p><p class=\"b\">b</p><p class=\"c\">c</p>\n</body>`)\nconst w = dom.window\nconst cs = (s) => w.getComputedStyle(w.document.querySelector(s))\nconsole.log(cs('.a').getPropertyValue('padding'))\nconsole.log(cs('.b').getPropertyValue('box-sizing'))\nconsole.log(cs('.b').getPropertyValue('width'))\nconsole.log(cs('.c').getPropertyValue('width'))",
+  "exercise": "غيّر font-size لـ 10px و اطبع الحشو.",
+  "passCheck": [
+   "em بيتحسب من خط العنصر",
+   "rem بيتحسب من خط الجذر",
+   "clamp بتحصر القيمة بين حدين"
+  ],
+  "estMinutes": 20,
+  "wrong": [
+   "32px\nborder-box\n160px\nclamp(160px, 50%, 320px)",
+   "40px\ncontent-box\n100px\nclamp(100px, 50%, 200px)",
+   "40px\nborder-box\n10rem\nclamp(100px, 50%, 200px)"
+  ],
+  "expected": "40px\nborder-box\n100px\nclamp(100px, 50%, 200px)\n",
+  "key": "desktop/3/0/4",
+  "topic": "Sizing & box-sizing",
+  "trackSlug": "desktop",
+  "phaseOrder": 3,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
   "lang": "browser",
   "sourceSlug": "mdn-flexbox",
   "explanation": "الـ flex container بيوزع المساحة الفاضية على الأبناء، و flex: 1 بياخد الباقي بعد العناصر الثابتة.\nالـ gap مسافة بين العناصر بس، مش بتتحسب على الأطراف، و align-items بيضبط المحور التاني.",
@@ -11891,7 +11916,7 @@
    "same line true\na width 100\nb width 400\ngap 20"
   ],
   "expected": "same line true\na width 100\nb width 360\ngap 20\n",
-  "key": "desktop/3/0/4",
+  "key": "desktop/3/0/5",
   "topic": "Flexbox Layout",
   "trackSlug": "desktop",
   "phaseOrder": 3,
@@ -11916,7 +11941,7 @@
    "206.667px 413.333px\nfirst 206.667\ngap 10\nwrapped false"
   ],
   "expected": "206.656px 413.344px\nfirst 206.65625\ngap 10\nwrapped true\n",
-  "key": "desktop/3/0/5",
+  "key": "desktop/3/0/6",
   "topic": "CSS Grid Layout",
   "trackSlug": "desktop",
   "phaseOrder": 3,
@@ -11941,7 +11966,7 @@
    "abs top 10\nabs right 10\nflow top 50\nz 2"
   ],
   "expected": "abs top 10\nabs right 10\nflow top 0\nz 2\n",
-  "key": "desktop/3/0/6",
+  "key": "desktop/3/0/7",
   "topic": "Positioning & Stacking",
   "trackSlug": "desktop",
   "phaseOrder": 3,
@@ -11949,7 +11974,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "desktop/3/0/7",
+  "key": "desktop/3/0/8",
   "topic": "Media Queries & Breakpoints",
   "sourceSlug": "mdn-media-queries",
   "lang": "js",
@@ -11973,7 +11998,7 @@
   "expected": "single two-col sidebar\ntwo-col\ntwo-col\n"
  },
  {
-  "key": "desktop/3/0/8",
+  "key": "desktop/3/0/9",
   "topic": "CSS Custom Properties (theming)",
   "sourceSlug": "mdn-custom-properties",
   "lang": "js",
@@ -11995,31 +12020,6 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "expected": "#0a7\nunset\n12px\n"
- },
- {
-  "lang": "js",
-  "sourceSlug": "mdn-color",
-  "explanation": "المتصفح بيوحد اللون لصيغة rgb واحدة، فالتحويل من hsl لـ rgb بيخلي الحساب ممكن.\nنسبة التباين بتتحسب من إضاءة اللونين و بتتقارن بحد WCAG العادي.",
-  "code": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM('<!doctype html><body><p id=\"a\">x</p></body>')\nconst w = dom.window\nconst p = w.document.getElementById('a')\np.style.color = 'hsl(120, 100%, 25%)'\nconst cs = w.getComputedStyle(p)\nconst rgb = cs.getPropertyValue('color')\nconsole.log(rgb)\nconst [r, g, b] = rgb.match(/\\d+/g).map(Number)\nconst lum = (c) => {\n  const s = c / 255\n  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4\n}\nconst L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b)\nconst ratio = 1.05 / (L + 0.05)\nconsole.log(L.toFixed(4))\nconsole.log(ratio.toFixed(2))\nconsole.log(ratio >= 4.5)",
-  "exercise": "غيّر اللون لـ hsl(120, 100%, 75%) و اطبع النسبة.",
-  "passCheck": [
-   "اللون بيتوحد لـ rgb",
-   "التباين بيتحسب من إضاءة اللون",
-   "النسبة بتتقارن بحد 4.5"
-  ],
-  "estMinutes": 20,
-  "wrong": [
-   "rgb(0, 128, 0)\n0.2159\n5.14\ntrue",
-   "hsl(120, 100%, 25%)\n0.1544\n5.14\ntrue",
-   "rgb(0, 128, 0)\n0.1544\n4.50\ntrue"
-  ],
-  "expected": "rgb(0, 128, 0)\n0.1544\n5.14\ntrue\n",
-  "key": "desktop/3/0/9",
-  "topic": "Color Values & Contrast",
-  "trackSlug": "desktop",
-  "phaseOrder": 3,
-  "status": "published",
-  "checkedAt": "2026-12-06"
  },
  {
   "key": "desktop/4/0/0",
@@ -24628,6 +24628,25 @@
   "key": "odoo/2/0/2",
   "trackSlug": "odoo",
   "phaseOrder": 2,
+  "topic": "Comprehensions",
+  "sourceSlug": "py-tutorial",
+  "lang": "python",
+  "explanation": "الاستيعابات بتبني قائمة أو قاموس في تعبير واحد مع شرط.\nبتقلل الكود و بتوضح النية، و Odoo بيستخدمها في تجميع الحقول.",
+  "code": "lines = [{'qty': 2, 'price': 10}, {'qty': 0, 'price': 5},\n         {'qty': 4, 'price': 7}]\npositive = [l['qty'] * l['price'] for l in lines if l['qty'] > 0]\nprint('lines', len(lines), '| kept', len(positive),\n      '| total', sum(positive))",
+  "expected": "lines 3 | kept 2 | total 48\n",
+  "exercise": "غيّر الشرط ليختار السعر أكبر من 6 و شوف الناتج، و اشرح إمتى الاستيعاب يبقى أقل وضوحًا.",
+  "passCheck": [
+   "بتبني قائمة بشرط",
+   "بتجمع الناتج"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/2/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 2,
   "topic": "Functions & Arguments",
   "sourceSlug": "py-tutorial",
   "lang": "python",
@@ -24644,7 +24663,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "odoo/2/0/3",
+  "key": "odoo/2/0/4",
   "trackSlug": "odoo",
   "phaseOrder": 2,
   "topic": "Classes & Objects",
@@ -24665,7 +24684,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "odoo/2/0/4",
+  "key": "odoo/2/0/5",
   "trackSlug": "odoo",
   "phaseOrder": 2,
   "topic": "Inheritance",
@@ -24686,7 +24705,7 @@
   "executedAt": "2026-12-06"
  },
  {
-  "key": "odoo/2/0/5",
+  "key": "odoo/2/0/6",
   "trackSlug": "odoo",
   "phaseOrder": 2,
   "topic": "Modules & Imports",
@@ -24705,7 +24724,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "odoo/2/0/6",
+  "key": "odoo/2/0/7",
   "trackSlug": "odoo",
   "phaseOrder": 2,
   "topic": "Exceptions",
@@ -24724,7 +24743,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "odoo/2/0/7",
+  "key": "odoo/2/0/8",
   "trackSlug": "odoo",
   "phaseOrder": 2,
   "topic": "Decorators",
@@ -24739,25 +24758,6 @@
    "بتتحقق من عدد النداءات"
   ],
   "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "odoo/2/0/8",
-  "trackSlug": "odoo",
-  "phaseOrder": 2,
-  "topic": "Comprehensions",
-  "sourceSlug": "py-tutorial",
-  "lang": "python",
-  "explanation": "الاستيعابات بتبني قائمة أو قاموس في تعبير واحد مع شرط.\nبتقلل الكود و بتوضح النية، و Odoo بيستخدمها في تجميع الحقول.",
-  "code": "lines = [{'qty': 2, 'price': 10}, {'qty': 0, 'price': 5},\n         {'qty': 4, 'price': 7}]\npositive = [l['qty'] * l['price'] for l in lines if l['qty'] > 0]\nprint('lines', len(lines), '| kept', len(positive),\n      '| total', sum(positive))",
-  "expected": "lines 3 | kept 2 | total 48\n",
-  "exercise": "غيّر الشرط ليختار السعر أكبر من 6 و شوف الناتج، و اشرح إمتى الاستيعاب يبقى أقل وضوحًا.",
-  "passCheck": [
-   "بتبني قائمة بشرط",
-   "بتجمع الناتج"
-  ],
-  "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
@@ -24898,6 +24898,25 @@
   "key": "odoo/3/0/2",
   "trackSlug": "odoo",
   "phaseOrder": 3,
+  "topic": "Constraints",
+  "sourceSlug": "de-pg-constraints",
+  "lang": "sql",
+  "explanation": "القيود بتحمي بيانات Odoo: مفتاح أساسي، شرط على القيمة، و مفتاح أجنبي.\nالكود بينشئ الجدول و بيتحقق من عدد القيود عليه.",
+  "code": "create table orders (id int primary key);\ncreate table lines (id int primary key, qty int check (qty > 0),\n                    order_id int references orders(id));\ninsert into orders values (1);\ninsert into lines values (1, 5, 1);\nselect count(*) as cons from pg_constraint\nwhere conrelid = 'lines'::regclass and contype in ('p', 'c', 'f');",
+  "expected": "cons\n----\n3",
+  "exercise": "أضف قيدًا فريدًا على عمود جديد و شوف العدد، و اشرح ليه القيد على مستوى القاعدة أقوى من التحقق في الكود.",
+  "passCheck": [
+   "بتنشئ قيود تحقق و مرجعية",
+   "بتتحقق من وجودها على الجدول"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "odoo/3/0/3",
+  "trackSlug": "odoo",
+  "phaseOrder": 3,
   "topic": "SELECT & Filtering",
   "sourceSlug": "de-pg-select",
   "lang": "sql",
@@ -24914,7 +24933,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "odoo/3/0/3",
+  "key": "odoo/3/0/4",
   "trackSlug": "odoo",
   "phaseOrder": 3,
   "topic": "JOINs",
@@ -24933,7 +24952,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "odoo/3/0/4",
+  "key": "odoo/3/0/5",
   "trackSlug": "odoo",
   "phaseOrder": 3,
   "topic": "GROUP BY & Aggregates",
@@ -24952,7 +24971,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "odoo/3/0/5",
+  "key": "odoo/3/0/6",
   "trackSlug": "odoo",
   "phaseOrder": 3,
   "topic": "Subqueries",
@@ -24971,7 +24990,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "odoo/3/0/6",
+  "key": "odoo/3/0/7",
   "trackSlug": "odoo",
   "phaseOrder": 3,
   "topic": "Indexes",
@@ -24990,7 +25009,7 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "odoo/3/0/7",
+  "key": "odoo/3/0/8",
   "trackSlug": "odoo",
   "phaseOrder": 3,
   "topic": "Transactions",
@@ -25007,25 +25026,6 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-06"
- },
- {
-  "key": "odoo/3/0/8",
-  "trackSlug": "odoo",
-  "phaseOrder": 3,
-  "topic": "Constraints",
-  "sourceSlug": "de-pg-constraints",
-  "lang": "sql",
-  "explanation": "القيود بتحمي بيانات Odoo: مفتاح أساسي، شرط على القيمة، و مفتاح أجنبي.\nالكود بينشئ الجدول و بيتحقق من عدد القيود عليه.",
-  "code": "create table orders (id int primary key);\ncreate table lines (id int primary key, qty int check (qty > 0),\n                    order_id int references orders(id));\ninsert into orders values (1);\ninsert into lines values (1, 5, 1);\nselect count(*) as cons from pg_constraint\nwhere conrelid = 'lines'::regclass and contype in ('p', 'c', 'f');",
-  "expected": "cons\n----\n3",
-  "exercise": "أضف قيدًا فريدًا على عمود جديد و شوف العدد، و اشرح ليه القيد على مستوى القاعدة أقوى من التحقق في الكود.",
-  "passCheck": [
-   "بتنشئ قيود تحقق و مرجعية",
-   "بتتحقق من وجودها على الجدول"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
  },
  {
   "key": "odoo/3/0/9",
