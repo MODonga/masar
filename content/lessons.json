@@ -39862,6 +39862,46 @@
   "nextSelect": "#out"
  },
  {
+  "key": "web/10/0/14",
+  "trackSlug": "web",
+  "phaseOrder": 10,
+  "topic": "Production Checklist",
+  "sourceSlug": "next-production",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "قبل الإنتاج",
+    "body": "قبل ما تنشر تطبيق Next.js في الإنتاج، في تحسينات و أنماط المفروض تراجعها عشان أفضل تجربة و أداء و أمان.",
+    "quotes": [
+     "Before taking your Next.js application to production, there are some optimizations and patterns you should consider implementing for the best user experience, performance, and security."
+    ]
+   },
+   {
+    "heading": "تحسينات شغالة افتراضيًا",
+    "body": "في تحسينات Next.js مفعّلة افتراضيًا و مش محتاجة إعداد، زي الـ code-splitting بالـ route segments و الـ prefetching للروابط.",
+    "quotes": [
+     "These Next.js optimizations are enabled by default and require no configuration:",
+     "Code-splitting: Server Components enable automatic code-splitting by route segments. You may also consider lazy loading Client Components and third-party libraries, where appropriate."
+    ]
+   },
+   {
+    "heading": "الـ prefetching",
+    "body": "لما رابط لمسار جديد يدخل الـ viewport، Next.js بيجيب المسار في الخلفية فالتنقل يبقى شبه فوري، و ممكن توقفه لو مش محتاجه.",
+    "quotes": [
+     "Prefetching: When a link to a new route enters the user's viewport, Next.js prefetches the route in background. This makes navigation to new routes almost instant. You can opt out of prefetching, where appropriate."
+    ]
+   }
+  ],
+  "exercise": "اكتب تلات تحسينات مفعّلة افتراضيًا من الصفحة و قول أي واحد ممكن توقفه.",
+  "passCheck": [
+   "التلاتة مكتوبين زي الصفحة",
+   "التحسين اللي ممكن يوقف مذكور صح"
+  ]
+ },
+ {
   "key": "web/10/0/15",
   "trackSlug": "web",
   "phaseOrder": 10,
@@ -40170,6 +40210,123 @@
   "nextSelect": "#out"
  },
  {
+  "key": "web/11/0/3",
+  "trackSlug": "web",
+  "phaseOrder": 11,
+  "topic": "Vitest with Next.js",
+  "sourceSlug": "next-vitest",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "Vitest مع Next.js",
+    "body": "Vitest و React Testing Library بيتستخدموا مع بعض في الـ unit testing، و الصفحة بتمشي معاك في الإعداد لحد أول اختبار.",
+    "quotes": [
+     "Vitest and React Testing Library are frequently used together for Unit Testing. This guide will show you how to set up Vitest with Next.js and write your first tests."
+    ]
+   },
+   {
+    "heading": "الـ async Server Components",
+    "body": "الـ async Server Components جديدة على React، و Vitest مش بيدعمها حاليًا؛ الاختبارات الشغالة للـ synchronous Server و Client Components، و الـ async بيتغطى بـ E2E.",
+    "quotes": [
+     "Since `async` Server Components are new to the React ecosystem, Vitest currently does not support them. While you can still run unit tests for synchronous Server and Client Components, we recommend using E2E tests for `async` components."
+    ]
+   },
+   {
+    "heading": "التثبيت اليدوي",
+    "body": "لو مش بدأت من الـ example الجاهز، بتثبت vitest و حزم الاختبار كـ dev dependencies و تضبط الإعدادات بنفسك.",
+    "quotes": [
+     "To manually set up Vitest, install `vitest` and the following packages as dev dependencies:"
+    ]
+   }
+  ],
+  "exercise": "اكتب اسم الحزم اللي الصفحة بتطلب تثبيتها كـ dev dependencies في الإعداد اليدوي.",
+  "passCheck": [
+   "الحزم مكتوبة زي الصفحة",
+   "تقدر تقول إيه اللي Vitest مش بيدعمه دلوقتي"
+  ]
+ },
+ {
+  "key": "web/11/0/4",
+  "trackSlug": "web",
+  "phaseOrder": 11,
+  "topic": "Jest with Next.js",
+  "sourceSlug": "next-jest",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "Jest مع Next.js",
+    "body": "Jest و React Testing Library بيتستخدموا في الـ unit testing و الـ snapshot testing، و الصفحة بتمشي معاك في الإعداد و أول اختبار.",
+    "quotes": [
+     "Jest and React Testing Library are frequently used together for Unit Testing and Snapshot Testing. This guide will show you how to set up Jest with Next.js and write your first tests."
+    ]
+   },
+   {
+    "heading": "إعداد مدمج",
+    "body": "من Next.js 12 بقى فيه إعداد مدمج لـ Jest، فمش محتاج تبني الإعداد من الصفر.",
+    "quotes": [
+     "Since the release of Next.js 12, Next.js now has built-in configuration for Jest."
+    ]
+   },
+   {
+    "heading": "حدود الدعم",
+    "body": "الـ async Server Components مش مدعومة في Jest حاليًا، فبتغطيها بـ E2E، و الـ synchronous بيتغطى بـ unit tests.",
+    "quotes": [
+     "Since `async` Server Components are new to the React ecosystem, Jest currently does not support them. While you can still run unit tests for synchronous Server and Client Components, we recommend using an E2E tests for `async` components."
+    ]
+   }
+  ],
+  "exercise": "اكتب من الصفحة إمتى Next.js بقى فيه إعداد مدمج لـ Jest.",
+  "passCheck": [
+   "الإصدار مذكور صح",
+   "تقدر تقول إيه اللي Jest مش بيدعمه دلوقتي"
+  ]
+ },
+ {
+  "key": "web/11/0/5",
+  "trackSlug": "web",
+  "phaseOrder": 11,
+  "topic": "Playwright with Next.js",
+  "sourceSlug": "next-playwright",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "أسرع بداية",
+    "body": "أسرع طريقة إنك تبدأ من مثال with-playwright مع create-next-app، فيطلعلك مشروع Next.js جاهز بـ Playwright متظبط.",
+    "quotes": [
+     "The fastest way to get started is to use `create-next-app` with the with-playwright example. This will create a Next.js project complete with Playwright configured."
+    ]
+   },
+   {
+    "heading": "التثبيت و الإعداد",
+    "body": "لو مش هتستخدم المثال، بتثبت Playwright و بتعدي على أسئلة بتظبط المشروع و تضيف ملف playwright.config.ts.",
+    "quotes": [
+     "This will take you through a series of prompts to set up and configure Playwright for your project, including adding a `playwright.config.ts` file."
+    ]
+   },
+   {
+    "heading": "أول اختبار",
+    "body": "بعد الإعداد بتضيف اختبار بيتأكد إن التنقل شغال، زي الانتقال لصفحة about و التأكد إن العنوان ظاهر.",
+    "quotes": [
+     "Then, add a test to verify that your navigation is working correctly:"
+    ]
+   }
+  ],
+  "exercise": "اكتب اسم ملف الإعداد اللي Playwright بيضيفه و إيه اللي بيتأكد منه أول اختبار.",
+  "passCheck": [
+   "اسم الملف مكتوب صح",
+   "الاختبار الأول بيوصف التحقق من التنقل"
+  ]
+ },
+ {
   "key": "web/11/0/6",
   "trackSlug": "web",
   "phaseOrder": 11,
@@ -40297,6 +40454,45 @@
    "/data.json": "{\"edge\":\"ok\"}"
   },
   "expected": "origin cache-control no-store\nbody ok\ns-maxage 60\nswr 300\n"
+ },
+ {
+  "key": "web/12/0/12",
+  "trackSlug": "web",
+  "phaseOrder": 12,
+  "topic": "CI Build Caching",
+  "sourceSlug": "next-ci",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "الكاش فين",
+    "body": "Next.js بيحفظ كاش في .next/cache و بيتشارك بين البناءات عشان يحسّن أداء الـ build.",
+    "quotes": [
+     "To improve build performance, Next.js saves a cache to `.next/cache` that is shared between builds."
+    ]
+   },
+   {
+    "heading": "تفعيله في CI",
+    "body": "عشان تستفيد من الكاش في بيئة الـ CI، لازم الـ workflow يحفظ الكاش بين بناء و بناء، و إلا الكاش بيضيع كل مرة.",
+    "quotes": [
+     "To take advantage of this cache in Continuous Integration (CI) environments, your CI workflow will need to be configured to correctly persist the cache between builds."
+    ]
+   },
+   {
+    "heading": "لو الكاش مش محفوظ",
+    "body": "لو الـ CI مش بيحفظ .next/cache بين البناءات، ممكن تشوف خطأ No Cache Detected في اللوج.",
+    "quotes": [
+     "If your CI is not configured to persist `.next/cache` between builds, you may see a No Cache Detected error."
+    ]
+   }
+  ],
+  "exercise": "اكتب مسار الكاش اللي Next.js بيحفظه و الرسالة اللي بتظهر لو مش محفوظ.",
+  "passCheck": [
+   "المسار .next/cache مكتوب صح",
+   "اسم رسالة الخطأ مكتوب صح"
+  ]
  },
  {
   "key": "web/12/0/13",
@@ -42225,6 +42421,45 @@
   "estMinutes": 25,
   "status": "published",
   "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "web/5/0/18",
+  "trackSlug": "web",
+  "phaseOrder": 5,
+  "topic": "React Compiler",
+  "sourceSlug": "react-compiler",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 10,
+  "sections": [
+   {
+    "heading": "الـ compiler بيعمل إيه",
+    "body": "الـ React Compiler بيحوّل الـ memoization لشغل تلقائي، فمش محتاج تكتب useMemo و useCallback و React.memo بإيدك.",
+    "quotes": [
+     "Learn what React Compiler does and how it automatically optimizes your React application by handling memoization for you, eliminating the need for manual `useMemo`, `useCallback`, and `React.memo`."
+    ]
+   },
+   {
+    "heading": "التثبيت و التهيئة",
+    "body": "البداية بالتثبيت و ضبط الـ compiler مع أدوات البناء اللي بتستخدمها، و ده اللي بيخلي المكوّنات تتcompile أثناء البناء.",
+    "quotes": [
+     "Get started with installing React Compiler and learn how to configure it with your build tools."
+    ]
+   },
+   {
+    "heading": "التبني التدريجي",
+    "body": "لو مش جاهز تفعّله في كل المشروع، الصفحة بتشرح استراتيجيات تبنّي تدريجي في كود موجود بالفعل، و في دليل debugging يفرّق بين أخطاء الـ compiler و مشاكل الـ runtime.",
+    "quotes": [
+     "Learn strategies for gradually adopting React Compiler in your existing codebase if you’re not ready to enable it everywhere yet."
+    ]
+   }
+  ],
+  "exercise": "افتح الصفحة و اكتب تلات روابط من قسم الـ configuration و API reference بأسمائهم.",
+  "passCheck": [
+   "التلات أسماء مكتوبين زي الصفحة",
+   "تقدر تقول إيه اللي الـ compiler بيشيله من إيدك"
+  ]
  },
  {
   "key": "web/5/0/19",

@@ -758,6 +758,12 @@
  {
   "rule": "long-sentence",
   "track": "ui-design",
+  "key": "ui-design/6/0/1",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
   "key": "ui-design/7/0/4",
   "detail": "29 words"
  },
@@ -796,6 +802,18 @@
   "track": "ui-design",
   "key": "ui-design/9/0/7",
   "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/9/0/8",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/9/0/8",
+  "detail": "26 words"
  },
  {
   "rule": "long-sentence",
@@ -872,6 +890,12 @@
  {
   "rule": "long-sentence",
   "track": "web",
+  "key": "web/5/0/18",
+  "detail": "29 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "web",
   "key": "web/5/0/19",
   "detail": "26 words"
  },
@@ -880,5 +904,23 @@
   "track": "web",
   "key": "web/10/0/4",
   "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "web",
+  "key": "web/11/0/3",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "web",
+  "key": "web/11/0/4",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "web",
+  "key": "web/12/0/12",
+  "detail": "23 words"
  }
 ]
