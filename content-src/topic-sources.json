@@ -78,5 +78,8 @@
  "game-dev/9/0/9": "unity-overlap-sphere",
  "game-dev/9/0/10": "unity-nav-areas",
  "game-dev/9/0/11": "unity-nav-mixing",
- "game-dev/9/0/12": "unity-nav-overlay"
+ "game-dev/9/0/12": "unity-nav-overlay",
+ "game-dev/10/0/9": "unity-assembly-definition-format",
+ "game-dev/10/0/10": "unity-json-serialization",
+ "game-dev/10/0/11": "unity-text-assets"
 }

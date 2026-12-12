@@ -5583,15 +5583,15 @@
        },
        {
         "name": "Dependency Direction & Assemblies",
-        "source": "unity-scripting"
+        "source": "unity-assembly-definition-format"
        },
        {
         "name": "Save Systems & Serialization",
-        "source": "unity-scripting"
+        "source": "unity-json-serialization"
        },
        {
         "name": "Config-Driven Content",
-        "source": "unity-scripting"
+        "source": "unity-text-assets"
        },
        {
         "name": "Code Review for Game Code",

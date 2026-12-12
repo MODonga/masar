@@ -1709,6 +1709,39 @@
    "pageTitle": "Publishing to Google Play Store · React Native",
    "httpStatus": 200,
    "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "unity-assembly-definition-format",
+   "name": "Unity Manual: Assembly Definition file format reference",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/assembly-definition-file-format.html",
+   "humanUrl": "",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Assembly Definition file format reference",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "unity-json-serialization",
+   "name": "Unity Manual: JSON serialization",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/json-serialization.html",
+   "humanUrl": "",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "JSON serialization",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
+  },
+  {
+   "slug": "unity-text-assets",
+   "name": "Unity Manual: Text assets",
+   "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-TextAsset.html",
+   "humanUrl": "",
+   "version": "Unity 6.0 (6000.0)",
+   "kind": "official-docs",
+   "pageTitle": "Text assets",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
   }
  ],
  "phases": [
@@ -3076,15 +3109,15 @@
       },
       {
        "name": "Dependency Direction & Assemblies",
-       "source": "unity-scripting"
+       "source": "unity-assembly-definition-format"
       },
       {
        "name": "Save Systems & Serialization",
-       "source": "unity-scripting"
+       "source": "unity-json-serialization"
       },
       {
        "name": "Config-Driven Content",
-       "source": "unity-scripting"
+       "source": "unity-text-assets"
       },
       {
        "name": "Code Review for Game Code",
