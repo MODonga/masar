@@ -1181,10 +1181,15 @@ pre.code, pre.out { max-width: 100% }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
 /* Which layer is on top decides what the circle reveals: coming into the dark theme the new page
    grows over the old one, and going back the old dark page shrinks away above the new one. */
-/* The direction is carried by two custom properties on <html>: React owns that element's class
-   attribute and rewrites it on every render, so a class set for the transition does not survive. */
-::view-transition-old(root) { z-index: var(--vt-old-z, 1) }
-::view-transition-new(root) { z-index: var(--vt-new-z, 0) }
+/* The direction rides on an element the toggle adds for the length of the switch, and :has() reads
+   it from the root: React rewrites <html>'s own attributes on every render and the CSP refuses
+   inline styles, so neither a class nor a style property on <html> survives the switch. */
+/* no space before the pseudo-element: the view-transition pseudo belongs to the root element
+   itself, so a descendant combinator would never match it. */
+html:has(.vt-dir--dark)::view-transition-old(root) { z-index: 0 }
+html:has(.vt-dir--dark)::view-transition-new(root) { z-index: 1 }
+html:has(.vt-dir--light)::view-transition-old(root) { z-index: 1 }
+html:has(.vt-dir--light)::view-transition-new(root) { z-index: 0 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none }
 }

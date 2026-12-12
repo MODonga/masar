@@ -10,9 +10,9 @@ import type { Theme } from '@/lib/theme'
 // actually rendered.
 //
 // On a browser with the View Transitions API the switch is drawn as a circle that starts at the
-// button itself and grows until it covers the screen, and shrinks back into the button on the way
-// home. The form still does the work: the transition only decides how the new page is revealed, so
-// the theme is still the cookie, still server-rendered, and still there on the first byte.
+// button itself and covers the screen, and shrinks back into the button on the way home. The form
+// still does the work: the transition only decides how the new page is revealed, so the theme is
+// still the cookie, still server-rendered, and still right on the first byte.
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (cb: () => Promise<void> | void) => { ready: Promise<void>; finished: Promise<void> }
@@ -45,13 +45,8 @@ export function ThemeToggle({ theme }: { theme: Theme }) {
     const root = document.documentElement
     const goingDark = next === 'dark'
 
-    // Which snapshot sits on top for this direction. Two custom properties, not a class: React owns
-    // <html>'s class attribute and rewrites it when the server action re-renders the layout.
-    root.style.setProperty('--vt-old-z', goingDark ? '0' : '1')
-    root.style.setProperty('--vt-new-z', goingDark ? '1' : '0')
-
-    // The callback resolves once the server action has re-rendered the page with the new theme:
-    // the snapshot the browser animates to is the real page, not an empty one.
+    // The callback resolves once the server action has re-rendered the page with the new theme: the
+    // snapshot the browser animates to is the real page, not an empty one.
     const transition = doc.startViewTransition(() => new Promise<void>((resolve) => {
       let settled = false
       const done = () => { if (settled) return; settled = true; observer.disconnect(); resolve() }
@@ -59,10 +54,21 @@ export function ThemeToggle({ theme }: { theme: Theme }) {
       observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
       posting.current = true
       form.requestSubmit()
+      // the re-entrant submit fired synchronously inside requestSubmit; the guard has done its job
+      posting.current = false
       window.setTimeout(done, 2500)
     }))
 
+    // Which snapshot sits on top decides what the circle reveals. The direction has to live
+    // somewhere React does not rewrite: it owns <html>'s attributes on every render after the
+    // server action, and the CSP refuses inline styles, so it rides on an element of our own and
+    // the stylesheet reads it with :has().
+    const carrier = document.createElement('span')
+    carrier.className = `vt-dir ${goingDark ? 'vt-dir--dark' : 'vt-dir--light'}`
+    carrier.setAttribute('aria-hidden', 'true')
+
     transition.ready.then(() => {
+      document.body.appendChild(carrier)
       const from = `circle(0px at ${x}px ${y}px)`
       const to = `circle(${radius}px at ${x}px ${y}px)`
       root.animate(
@@ -70,18 +76,14 @@ export function ThemeToggle({ theme }: { theme: Theme }) {
         {
           duration: 520,
           easing: 'ease-in-out',
-          // Light to dark: the new (dark) layer grows. Dark to light: the old (dark) layer shrinks
-          // back into the button and the light page is what stays.
+          // Light to dark: the new (dark) layer grows out of the button. Dark to light: the old
+          // (dark) layer shrinks back into it, so the light page is what stays.
           pseudoElement: goingDark ? '::view-transition-new(root)' : '::view-transition-old(root)',
         },
       )
     }).catch(() => { /* the page already changed; nothing to animate */ })
-    transition.finished.finally(() => {
-      root.style.removeProperty('--vt-old-z')
-      root.style.removeProperty('--vt-new-z')
-      // the next toggle is a fresh switch, not the pass that requestSubmit made
-      posting.current = false
-    })
+
+    transition.finished.finally(() => { carrier.remove() })
   }
 
   return (
