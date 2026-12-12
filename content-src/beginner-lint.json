@@ -48,76 +48,16 @@
   "detail": "async/await"
  },
  {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/12/0/8",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/12/0/17",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/13/0/3",
-  "detail": "24 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "backend",
-  "key": "backend/13/1/6",
-  "detail": "24 words"
- },
- {
   "rule": "term-before-taught",
   "track": "desktop",
   "key": "desktop/1/0/7",
   "detail": "async/await"
  },
  {
-  "rule": "long-sentence",
-  "track": "devops",
-  "key": "devops/1/0/11",
-  "detail": "23 words"
- },
- {
   "rule": "term-before-taught",
   "track": "devops",
   "key": "devops/3/0/9",
   "detail": "class"
- },
- {
-  "rule": "long-sentence",
-  "track": "devops",
-  "key": "devops/5/0/4",
-  "detail": "23 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/0",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/2",
-  "detail": "25 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/2",
-  "detail": "28 words"
- },
- {
-  "rule": "long-sentence",
-  "track": "game-dev",
-  "key": "game-dev/5/0/4",
-  "detail": "23 words"
  },
  {
   "rule": "long-sentence",

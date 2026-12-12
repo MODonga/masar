@@ -1850,7 +1850,7 @@
   "topic": "Event-Driven Architecture",
   "sourceSlug": "p-eda",
   "lang": "js",
-  "explanation": "في الـ event-driven architecture الجزء اللي بيحصل فيه حدث بينشره، و أكتر من consumer بيسمعوا و يتصرفوا من غير ما الـ producer يعرفهم. المثال ده in-process بـ EventEmitter عشان يوضح الفكرة بس، مش message broker حقيقي.",
+  "explanation": "في الـ event-driven architecture الجزء اللي بيحصل فيه حدث بينشره. أكتر من consumer بيسمعوا و يتصرفوا من غير ما الـ producer يعرفهم. المثال ده in-process بـ EventEmitter عشان يوضح الفكرة بس، مش message broker حقيقي.",
   "code": "import { EventEmitter } from 'node:events'\nconst bus = new EventEmitter()\nconst log = []\nbus.on('order.created', o => log.push('email:' + o.id))\nbus.on('order.created', o => log.push('stock:' + o.id))\nbus.emit('order.created', { id: 7 })\nconsole.log(log.join(' '))\nconsole.log(bus.listenerCount('order.created'))",
   "expected": "email:7 stock:7\n2\n",
   "exercise": "ضيف consumer تالت بيعمل push لـ invoice.",
@@ -2059,7 +2059,7 @@
   "topic": "Race Conditions",
   "sourceSlug": "p-pg-iso",
   "lang": "js",
-  "explanation": "الـ race condition بتحصل لما عمليتين تقروا نفس القيمة و بعدين كل واحدة تكتب فوق التانية فيضيع تحديث (lost update). المثال ده in-process في JavaScript بيوري نفس نوع المشكلة اللي الـ transaction isolation في قواعد البيانات بتحلها، و الحل هنا طابور بيرتّب العمليات.",
+  "explanation": "الـ race condition بتحصل لما عمليتين تقروا نفس القيمة و بعدين كل واحدة تكتب فوق التانية فيضيع تحديث (lost update). المثال ده in-process في JavaScript بيوري نفس نوع المشكلة اللي الـ transaction isolation في قواعد البيانات بتحلها. الحل هنا طابور بيرتّب العمليات.",
   "code": "let balance = 100\nconst sleep = ms => new Promise(r => setTimeout(r, ms))\nasync function withdraw(n) {\n  const seen = balance\n  await sleep(5)\n  balance = seen - n\n}\nawait Promise.all([withdraw(30), withdraw(50)])\nconsole.log('unsafe', balance)\nbalance = 100\nlet lock = Promise.resolve()\nconst safe = fn => (lock = lock.then(fn))\nawait Promise.all([safe(() => withdraw(30)), safe(() => withdraw(50))])\nconsole.log('safe', balance)",
   "expected": "unsafe 50\nsafe 20\n",
   "exercise": "ضيف سحب تالت بقيمة 10 في الحالتين.",
@@ -2344,7 +2344,7 @@
   "topic": "Low-Level Design",
   "sourceSlug": "refactoring-guru-patterns",
   "lang": "js",
-  "explanation": "الـ Low-Level Design هو تفصيل الكود جوه المكوّن الواحد: الكلاسات، المسؤوليات، و إزاي الأجزاء بتتكلم مع بعض. المثال هنا rate limiter بـ token bucket: كل عميل عنده رصيد توكنز بيتملى بمعدل ثابت، و الطلب بياخد توكن، و لو الرصيد خلص بيترفض. لاحظ إن كل المنطق في كلاس واحد مسؤول عن حاجة واحدة، و إن الوقت بيدخل كـ parameter عشان الاختبار يبقى محدد.",
+  "explanation": "الـ Low-Level Design هو تفصيل الكود جوه المكوّن الواحد: الكلاسات، المسؤوليات، و إزاي الأجزاء بتتكلم مع بعض. المثال هنا rate limiter بـ token bucket: كل عميل عنده رصيد توكنز بيتملى بمعدل ثابت. الطلب بياخد توكن. لو الرصيد خلص بيترفض. لاحظ إن كل المنطق في كلاس واحد مسؤول عن حاجة واحدة، و إن الوقت بيدخل كـ parameter عشان الاختبار يبقى محدد.",
   "code": "class TokenBucket {\n  constructor(capacity, refillPerSecond) {\n    this.capacity = capacity\n    this.refillPerSecond = refillPerSecond\n    this.tokens = capacity\n    this.last = 0\n  }\n  allow(nowMs) {\n    const elapsed = (nowMs - this.last) / 1000\n    this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.refillPerSecond)\n    this.last = nowMs\n    if (this.tokens >= 1) { this.tokens -= 1; return true }\n    return false\n  }\n}\n\nconst bucket = new TokenBucket(2, 1)\nconst calls = [0, 100, 200, 1200, 1300, 1400]\nfor (const t of calls) console.log(t + 'ms ->', bucket.allow(t) ? 'allowed' : 'rejected')\nconsole.log('tokens left:', bucket.tokens.toFixed(2))",
   "expected": "0ms -> allowed\n100ms -> allowed\n200ms -> rejected\n1200ms -> allowed\n1300ms -> rejected\n1400ms -> rejected\ntokens left: 0.40\n",
   "exercise": "خلّي الـ capacity 3 و شوف أي طلبات هتتغير.",
@@ -2537,7 +2537,7 @@
   "topic": "Inventory Management System",
   "sourceSlug": "odoo-18-inventory",
   "lang": "sql",
-  "explanation": "المخزون بيتحجز بـ conditional update واحد، مش read ثم write. الشرط `on_hand - reserved >= 3` جوه الـ update معناه: احجز بس لو المتاح فعلاً يكفي، و لو ماكفاش الـ update بيمس 0 صفوف. كده مفيش حالة إن اتنين طلبوا نفس آخر قطعة في نفس اللحظة و الاتنين نجحوا.",
+  "explanation": "المخزون بيتحجز بـ conditional update واحد، مش read ثم write. الشرط `on_hand - reserved >= 3` جوه الـ update معناه: احجز بس لو المتاح فعلاً يكفي. لو ماكفاش الـ update بيمس 0 صفوف. كده مفيش حالة إن اتنين طلبوا نفس آخر قطعة في نفس اللحظة و الاتنين نجحوا.",
   "code": "create table stock (sku text primary key, on_hand int not null, reserved int not null default 0);\ninsert into stock values ('A-1', 5, 0), ('B-2', 1, 0);\n\n-- محاولة حجز 3 من A-1، و المتاح 5\nupdate stock set reserved = reserved + 3\nwhere sku = 'A-1' and on_hand - reserved >= 3\nreturning sku, reserved;\n\n-- محاولة حجز 5 من B-2، و المتاح 1 بس\nupdate stock set reserved = reserved + 5\nwhere sku = 'B-2' and on_hand - reserved >= 5\nreturning sku, reserved;\n\nselect sku, on_hand, reserved, on_hand - reserved as available\nfrom stock order by sku;",
   "expected": "sku | reserved\n----+---------\nA-1 | 3\n\n(0 rows)\n\nsku | on_hand | reserved | available\n----+---------+----------+----------\nA-1 | 5       | 3        | 2\nB-2 | 1       | 0        | 1",
   "exercise": "زوّد عمود `damaged` و اطرحه من المتاح جوه نفس الشرط.",
@@ -14038,7 +14038,7 @@
   "topic": "Page Cache & Buffered I/O",
   "sourceSlug": "cf-ostep",
   "lang": "python",
-  "explanation": "الكتابة على الملف بتمر بالـ page cache الأول، فالبيانات بتتجمع في الذاكرة قبل ما تنزل للقرص. عشان كده حجم الملف على القرص ممكن يفضل صفر لحد ما تعمل flush أو تقفل الملف، و ده مش معناه إن الكتابة ضاعت.",
+  "explanation": "الكتابة على الملف بتمر بالـ page cache الأول، فالبيانات بتتجمع في الذاكرة قبل ما تنزل للقرص. عشان كده حجم الملف على القرص ممكن يفضل صفر لحد ما تعمل flush أو تقفل الملف. ده مش معناه إن الكتابة ضاعت.",
   "code": "import os\nf = open('log.txt', 'w')\nf.write('first line\\n')\nbefore = os.path.getsize('log.txt')\nf.flush()\nafter = os.path.getsize('log.txt')\nf.close()\nprint('before flush', before, '| after flush', after)",
   "expected": "before flush 0 | after flush 11\n",
   "exercise": "غيّر النص لسطرين و شغّل تاني، و شوف الرقمين قبل و بعد الـ flush و اشرح الفرق.",
@@ -15900,7 +15900,7 @@
   "topic": "Rebase vs Merge",
   "sourceSlug": "git-book",
   "lang": "bash",
-  "explanation": "الدمج بيحافظ على التاريخ المتفرع و بيعمل commit بوالدين، و الـ rebase بيعيد كتابة الـ commits فوق الفرع الهدف فالتاريخ يبقى خط واحد. الاختيار بيعتمد على هل التاريخ المتفرع مهم للفريق ولا عايزين تاريخ نظيف خطي.",
+  "explanation": "الدمج بيحافظ على التاريخ المتفرع و بيعمل commit بوالدين. الـ rebase بيعيد كتابة الـ commits فوق الفرع الهدف فالتاريخ يبقى خط واحد. الاختيار بيعتمد على هل التاريخ المتفرع مهم للفريق ولا عايزين تاريخ نظيف خطي.",
   "code": "git init -q -b main r && cd r\ngit config user.email a@b && git config user.name a\necho a > f.txt && git add . && git commit -qm a\ngit checkout -qb feat\necho b >> f.txt && git commit -qam b\ngit checkout -q main\necho c > g.txt && git add . && git commit -qm c\ngit merge -q --no-ff feat -m m\nmp=$(git cat-file -p HEAD | grep -c '^parent')\ncd .. && git init -q -b main r2 && cd r2\ngit config user.email a@b && git config user.name a\necho a > f.txt && git add . && git commit -qm a\ngit checkout -qb feat\necho b >> f.txt && git commit -qam b\ngit checkout -q main\necho c > g.txt && git add . && git commit -qm c\ngit checkout -q feat && git rebase -q main\nrp=$(git cat-file -p HEAD | grep -c '^parent')\necho \"merge parents $mp | rebase parents $rp\"",
   "expected": "merge parents 2 | rebase parents 1\n",
   "exercise": "قارن git log --graph --oneline في الحالتين، و شوف شكل التاريخ اختلف إزاي.",
@@ -19414,7 +19414,7 @@
    },
    {
     "heading": "ليه ترتيب التنفيذ يهمك",
-    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم، أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
+    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم. أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
     "quotes": [
      "For example, you might need to ensure some setup work always happens before the first frame update, or that scripts controlling the engine of a vehicle always run before those that control its steering."
     ]
@@ -19425,7 +19425,8 @@
    "الـ loop و مكوناتها مذكورة",
    "الـ event functions كطريقة للوصول للحلقة مذكورة",
    "مثال ترتيب تنفيذ مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/1",
@@ -19600,7 +19601,7 @@
   "sections": [
    {
     "heading": "الـ GameObject هو الوحدة الأساسية",
-    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject، من الشخصيات و البيئة للكاميرات و الأضواء.",
+    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject. من الشخصيات و البيئة للكاميرات و الأضواء.",
     "quotes": [
      "GameObjects are the essential building blocks of any Unity project.",
      "Everything you interact with in a Unity scene is a GameObject, from characters and environments, to cameras and lights."
@@ -19615,7 +19616,7 @@
    },
    {
     "heading": "السلوك جاي من الـ components",
-    "body": "السلوك و الشكل مش جوه الـ GameObject، لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
+    "body": "السلوك و الشكل مش جوه الـ GameObject. لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
     "quotes": [
      "Add components to GameObjects Add, create, and manage components that define GameObject behavior and functionality."
     ]
@@ -19625,7 +19626,8 @@
   "passCheck": [
    "الـ GameObject كبلوك أساسي مذكور",
    "إن السلوك من الـ components مذكور"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/3",
@@ -19687,7 +19689,7 @@
    },
    {
     "heading": "السكربت ملف عادي",
-    "body": "بتعمل سكربت MonoBehaviour من المحرر، و الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
+    "body": "بتعمل سكربت MonoBehaviour من المحرر. الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
     "quotes": [
      "You can create new MonoBehaviour scripts in the Editor as described in Create scripts."
     ]
@@ -19704,7 +19706,8 @@
   "passCheck": [
    "ربط السكربت بالـ GameObject مذكور",
    "Start و Update كـ hooks مذكورين"
-  ]
+  ],
+  "explanation": ""
  },
  {
   "key": "game-dev/5/0/5",
