@@ -507,112 +507,6 @@
  },
  {
   "order": 5,
-  "title": "Backend Architecture & API Development",
-  "month": "الشهر 5",
-  "intro": [
-   "بناء الأنظمة الخلفية",
-   "هنا تبدأ تفكر كمهندس Backend، مش مجرد شخص بيكتب Controllers."
-  ],
-  "topics": [
-   {
-    "title": "Backend Architecture & API Development",
-    "items": [
-     {
-      "name": "Backend Architecture",
-      "source": "ms-arch-styles"
-     },
-     {
-      "name": "Monolithic Architecture",
-      "source": "ms-common-web-app"
-     },
-     {
-      "name": "Layered Architecture",
-      "source": "ms-n-tier"
-     },
-     {
-      "name": "MVC",
-      "source": "mdn-mvc"
-     },
-     {
-      "name": "RESTful API Design",
-      "source": "ms-api-guidelines"
-     },
-     {
-      "name": "API Versioning",
-      "source": "aip-185"
-     },
-     {
-      "name": "Request Validation",
-      "source": "laravel-validation"
-     },
-     {
-      "name": "Error Handling",
-      "source": "rfc9457"
-     },
-     {
-      "name": "Pagination",
-      "source": "aip-158"
-     },
-     {
-      "name": "Filtering & Sorting",
-      "source": "aip-160"
-     },
-     {
-      "name": "File Uploads",
-      "source": "rfc7578"
-     },
-     {
-      "name": "API Documentation",
-      "source": "openapi"
-     },
-     {
-      "name": "Authentication",
-      "source": "owasp-authn"
-     },
-     {
-      "name": "Session-Based Authentication",
-      "source": "owasp-session"
-     },
-     {
-      "name": "JWT",
-      "source": "rfc7519"
-     },
-     {
-      "name": "OAuth 2.0",
-      "source": "rfc6749"
-     },
-     {
-      "name": "OpenID Connect",
-      "source": "oidc-core"
-     },
-     {
-      "name": "Authorization",
-      "source": "owasp-authz"
-     },
-     {
-      "name": "RBAC & Permissions",
-      "source": "nist-rbac"
-     },
-     {
-      "name": "Rate Limiting",
-      "source": "rfc6585"
-     },
-     {
-      "name": "Idempotency",
-      "source": "rfc9110"
-     },
-     {
-      "name": "Webhooks",
-      "source": "github-webhooks"
-     }
-    ]
-   }
-  ],
-  "project": "نظام إدارة مستخدمين وصلاحيات ومهام، يدعم عدة أدوار وواجهات API موثقة.",
-  "criteria": "تقدر تستلم متطلبات تطبيق وتحولها إلى API Design واضح، ثم تنفذه بشكل منظم وآمن."
- },
- {
-  "order": 6,
   "title": "Laravel Professional Engineering",
   "month": "الشهر 6",
   "intro": [
@@ -778,6 +672,112 @@
   "criteria": "تقدر تبني تطبيق Laravel منظم، تختار الأدوات المناسبة، وتشرح سبب كل قرار معماري."
  },
  {
+  "order": 6,
+  "title": "Backend Architecture & API Development",
+  "month": "الشهر 5",
+  "intro": [
+   "بناء الأنظمة الخلفية",
+   "هنا تبدأ تفكر كمهندس Backend، مش مجرد شخص بيكتب Controllers."
+  ],
+  "topics": [
+   {
+    "title": "Backend Architecture & API Development",
+    "items": [
+     {
+      "name": "Backend Architecture",
+      "source": "ms-arch-styles"
+     },
+     {
+      "name": "Monolithic Architecture",
+      "source": "ms-common-web-app"
+     },
+     {
+      "name": "Layered Architecture",
+      "source": "ms-n-tier"
+     },
+     {
+      "name": "MVC",
+      "source": "mdn-mvc"
+     },
+     {
+      "name": "RESTful API Design",
+      "source": "ms-api-guidelines"
+     },
+     {
+      "name": "API Versioning",
+      "source": "aip-185"
+     },
+     {
+      "name": "Request Validation",
+      "source": "laravel-validation"
+     },
+     {
+      "name": "Error Handling",
+      "source": "rfc9457"
+     },
+     {
+      "name": "Pagination",
+      "source": "aip-158"
+     },
+     {
+      "name": "Filtering & Sorting",
+      "source": "aip-160"
+     },
+     {
+      "name": "File Uploads",
+      "source": "rfc7578"
+     },
+     {
+      "name": "API Documentation",
+      "source": "openapi"
+     },
+     {
+      "name": "Authentication",
+      "source": "owasp-authn"
+     },
+     {
+      "name": "Session-Based Authentication",
+      "source": "owasp-session"
+     },
+     {
+      "name": "JWT",
+      "source": "rfc7519"
+     },
+     {
+      "name": "OAuth 2.0",
+      "source": "rfc6749"
+     },
+     {
+      "name": "OpenID Connect",
+      "source": "oidc-core"
+     },
+     {
+      "name": "Authorization",
+      "source": "owasp-authz"
+     },
+     {
+      "name": "RBAC & Permissions",
+      "source": "nist-rbac"
+     },
+     {
+      "name": "Rate Limiting",
+      "source": "rfc6585"
+     },
+     {
+      "name": "Idempotency",
+      "source": "rfc9110"
+     },
+     {
+      "name": "Webhooks",
+      "source": "github-webhooks"
+     }
+    ]
+   }
+  ],
+  "project": "نظام إدارة مستخدمين وصلاحيات ومهام، يدعم عدة أدوار وواجهات API موثقة.",
+  "criteria": "تقدر تستلم متطلبات تطبيق وتحولها إلى API Design واضح، ثم تنفذه بشكل منظم وآمن."
+ },
+ {
   "order": 7,
   "title": "Node.js & TypeScript Backend Development",
   "month": "الشهر 7",
@@ -786,6 +786,51 @@
    "Node.js بتشغّل JavaScript على السيرفر، و هي اللغة اللي هتستخدمها في NestJS و في الويب."
   ],
   "topics": [
+   {
+    "title": "TypeScript",
+    "items": [
+     {
+      "name": "Everyday Types",
+      "source": "ts-everyday"
+     },
+     {
+      "name": "Narrowing",
+      "source": "ts-narrowing"
+     },
+     {
+      "name": "Object Types",
+      "source": "ts-objects"
+     },
+     {
+      "name": "Generics",
+      "source": "ts-generics"
+     },
+     {
+      "name": "Utility Types",
+      "source": "ts-utility"
+     },
+     {
+      "name": "Modules",
+      "source": "ts-modules"
+     },
+     {
+      "name": "tsconfig.json",
+      "source": "ts-tsconfig"
+     },
+     {
+      "name": "Declaration Files",
+      "source": "ts-dts"
+     },
+     {
+      "name": "Decorators",
+      "source": "ts-decorators"
+     },
+     {
+      "name": "Running TypeScript in Node.js",
+      "source": "node-ts"
+     }
+    ]
+   },
    {
     "title": "Node.js and TypeScript Backend",
     "items": [
@@ -880,51 +925,6 @@
      {
       "name": "DNS",
       "source": "dns"
-     }
-    ]
-   },
-   {
-    "title": "TypeScript",
-    "items": [
-     {
-      "name": "Everyday Types",
-      "source": "ts-everyday"
-     },
-     {
-      "name": "Narrowing",
-      "source": "ts-narrowing"
-     },
-     {
-      "name": "Object Types",
-      "source": "ts-objects"
-     },
-     {
-      "name": "Generics",
-      "source": "ts-generics"
-     },
-     {
-      "name": "Utility Types",
-      "source": "ts-utility"
-     },
-     {
-      "name": "Modules",
-      "source": "ts-modules"
-     },
-     {
-      "name": "tsconfig.json",
-      "source": "ts-tsconfig"
-     },
-     {
-      "name": "Declaration Files",
-      "source": "ts-dts"
-     },
-     {
-      "name": "Decorators",
-      "source": "ts-decorators"
-     },
-     {
-      "name": "Running TypeScript in Node.js",
-      "source": "node-ts"
      }
     ]
    }

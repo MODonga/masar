@@ -4307,424 +4307,6 @@
   "key": "backend/5/0/0",
   "trackSlug": "backend",
   "phaseOrder": 5,
-  "topic": "Backend Architecture",
-  "sourceSlug": "ms-arch-styles",
-  "lang": "php",
-  "explanation": "الـ Backend Architecture هي تقسيم التطبيق لطبقات كل واحدة ليها مسؤولية، و كل طبقة بتتكلم مع اللي جنبها بس. المثال ده محاكاة مصغّرة للفكرة: Controller بيسأل Service، و الـ Service بيسأل Repository عن طريق interface، و ده نفس مبدأ الـ Service Container في Laravel.",
-  "code": "<?php\ndeclare(strict_types=1);\ninterface UserRepository { public function find(int $id): array; }\nfinal class ArrayUserRepository implements UserRepository\n{\n    public function find(int $id): array\n    {\n        return ['id' => $id, 'name' => 'Mona'];\n    }\n}\nfinal class UserService\n{\n    public function __construct(private UserRepository $repo) {}\n    public function profile(int $id): string\n    {\n        $user = $this->repo->find($id);\n        return $user['name'] . ' (#' . $user['id'] . ')';\n    }\n}\nfinal class UserController\n{\n    public function __construct(private UserService $service) {}\n    public function show(int $id): string\n    {\n        return $this->service->profile($id);\n    }\n}\n$controller = new UserController(new UserService(new ArrayUserRepository()));\necho $controller->show(7), \"\\n\";",
-  "expected": "Mona (#7)\n",
-  "exercise": "اعمل implementation تاني للـ `UserRepository` بيرجع اسم مختلف، و شوف الـ output اتغير من غير ما تلمس الـ Controller.",
-  "passCheck": [
-   "الـ Controller مابيعرفش الـ repository خالص",
-   "تغيير الـ implementation غيّر الـ output"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/1",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Monolithic Architecture",
-  "sourceSlug": "ms-common-web-app",
-  "lang": "php",
-  "explanation": "الـ Monolith معناه كل الوحدات (users، orders، billing) في تطبيق واحد و deploy واحد، و بتنادي بعض في نفس العملية. المثال بيحاكي الـ front controller: كل الوحدات مسجّلة في مكان واحد، و ده اللي بيخلي النشر بسيط بس الربط بينهم قوي.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class Modules\n{\n    public array $loaded = [];\n    public function register(string $name, callable $handler): void\n    {\n        $this->loaded[$name] = $handler;\n    }\n    public function handle(string $name, array $input): string\n    {\n        return ($this->loaded[$name])($input);\n    }\n}\n$app = new Modules();\n$app->register('users', fn (array $in) => 'user ' . $in['id']);\n$app->register('orders', fn (array $in) => 'order ' . $in['id']);\n$app->register('billing', fn (array $in) => 'invoice ' . $in['id']);\necho 'modules: ', implode(',', array_keys($app->loaded)), \"\\n\";\necho $app->handle('users', ['id' => 1]), \"\\n\";\necho $app->handle('orders', ['id' => 2]), \"\\n\";\necho $app->handle('billing', ['id' => 3]), \"\\n\";",
-  "expected": "modules: users,orders,billing\nuser 1\norder 2\ninvoice 3\n",
-  "exercise": "شيل وحدة `billing` من الـ register و شوف اللي يحصل لما تستدعيها.",
-  "passCheck": [
-   "التلات وحدات ظهرت في قائمة الوحدات",
-   "كل وحدة رجعت ردها"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/10",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "File Uploads",
-  "sourceSlug": "rfc7578",
-  "lang": "php",
-  "explanation": "الـ file upload بيتبعت كـ `multipart/form-data`، و كل جزء فيه headers و body مفصولين بسطر فاضي. المثال بيقرا الـ body بنفسه زي ما السيرفر بيعمل، و بيطلع اسم الملف و حجمه.",
-  "code": "<?php\ndeclare(strict_types=1);\n$boundary = 'X-BOUNDARY';\n$raw = \"--$boundary\\r\\n\"\n    . \"Content-Disposition: form-data; name=\\\"avatar\\\"; filename=\\\"me.txt\\\"\\r\\n\"\n    . \"Content-Type: text/plain\\r\\n\\r\\n\"\n    . \"hello upload\\r\\n\"\n    . \"--$boundary--\\r\\n\";\n$parts = explode(\"--$boundary\", $raw);\nforeach ($parts as $part) {\n    if (!str_contains($part, 'filename=')) {\n        continue;\n    }\n    [$head, $body] = explode(\"\\r\\n\\r\\n\", $part, 2);\n    preg_match('/filename=\"([^\"]+)\"/', $head, $m);\n    echo 'filename: ', $m[1], \"\\n\";\n    echo 'size: ', strlen(trim($body)), \"\\n\";\n    echo 'body: ', trim($body), \"\\n\";\n}",
-  "expected": "filename: me.txt\nsize: 12\nbody: hello upload\n",
-  "exercise": "غيّر اسم الملف في الـ body و شوف الـ output.",
-  "passCheck": [
-   "اسم الملف اتقرا من الـ header",
-   "الحجم مطابق لطول المحتوى"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/11",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "API Documentation",
-  "sourceSlug": "openapi",
-  "lang": "php",
-  "explanation": "الـ OpenAPI وصف للـ API بيتكتب مرة و يتولد منه docs و clients و tests. المثال بيبني وصف صغير من قائمة routes و بيتأكد إن الحقول الأساسية موجودة.",
-  "code": "<?php\ndeclare(strict_types=1);\n$routes = [\n    ['get', '/users', 'List users'],\n    ['post', '/users', 'Create user'],\n    ['get', '/users/{id}', 'Show user']\n];\n$doc = [\n    'openapi' => '3.2.1',\n    'info' => ['title' => 'Users API', 'version' => '1.0.0'],\n    'paths' => []\n];\nforeach ($routes as [$method, $path, $summary]) {\n    $doc['paths'][$path][$method] = ['summary' => $summary];\n}\necho 'openapi: ', $doc['openapi'], \"\\n\";\necho 'paths: ', count($doc['paths']), \"\\n\";\nforeach ($doc['paths'] as $path => $ops) {\n    echo $path, ' -> ', implode(',', array_keys($ops)), \"\\n\";\n}\n$ok = isset($doc['info']['title'], $doc['paths']);\necho 'valid: ', $ok ? 'yes' : 'no', \"\\n\";",
-  "expected": "openapi: 3.2.1\npaths: 2\n/users -> get,post\n/users/{id} -> get\nvalid: yes\n",
-  "exercise": "ضيف route بـ `delete` على `/users/{id}` و شوف عدد الـ paths.",
-  "passCheck": [
-   "الـ paths اتحسبت صح",
-   "الـ document فيه `openapi` و `info`"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/12",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Authentication",
-  "sourceSlug": "owasp-authn",
-  "lang": "php",
-  "explanation": "الـ password بيتخزن hash بـ bcrypt مش نص، و المقارنة بتتم بـ `password_verify` اللي بتقارن بأمان. المثال بيوري الفرق بين كلمة صح و غلط، و بيولّد token عشوائي للجلسة.",
-  "code": "<?php\ndeclare(strict_types=1);\n$stored = password_hash('secret123', PASSWORD_BCRYPT);\necho 'hash prefix: ', substr($stored, 0, 7), \"\\n\";\n$right = password_verify('secret123', $stored);\necho 'right password: ', var_export($right, true), \"\\n\";\n$wrong = password_verify('secret124', $stored);\necho 'wrong password: ', var_export($wrong, true), \"\\n\";\necho 'token length: ', strlen(bin2hex(random_bytes(4))), \"\\n\";",
-  "expected": "hash prefix: $2y$12$\nright password: true\nwrong password: false\ntoken length: 8\n",
-  "exercise": "شغّل المثال مرتين و شوف هل الـ hash اتغير و الـ verify فضل true.",
-  "passCheck": [
-   "الكلمة الصح عدّت",
-   "الكلمة الغلط اترفضت"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/13",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Session-Based Authentication",
-  "sourceSlug": "owasp-session",
-  "lang": "php",
-  "explanation": "الـ session id لازم يبقى عشوائي و طويل، و الـ cookie بتاعته لازم تكون `HttpOnly` و `Secure` و `SameSite`. المثال بيوري دورة كاملة: إنشاء session، قراءتها، و تدميرها عند الـ logout.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class SessionStore\n{\n    private array $data = [];\n    public function start(): string\n    {\n        $id = bin2hex(random_bytes(8));\n        $this->data[$id] = ['user_id' => 7];\n        return $id;\n    }\n    public function read(string $id): ?array\n    {\n        return $this->data[$id] ?? null;\n    }\n    public function destroy(string $id): void\n    {\n        unset($this->data[$id]);\n    }\n}\n$store = new SessionStore();\n$id = $store->start();\necho 'session id length: ', strlen($id), \"\\n\";\necho 'cookie flags: HttpOnly; Secure; SameSite=Lax', \"\\n\";\necho 'user: ', $store->read($id)['user_id'], \"\\n\";\n$store->destroy($id);\necho 'after logout: ', var_export($store->read($id), true), \"\\n\";",
-  "expected": "session id length: 16\ncookie flags: HttpOnly; Secure; SameSite=Lax\nuser: 7\nafter logout: NULL\n",
-  "exercise": "شيل `destroy` و شوف الـ output بعد الـ logout.",
-  "passCheck": [
-   "الـ session id طوله 16 حرف hex",
-   "بعد الـ logout الـ session بقت NULL"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/14",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "JWT",
-  "sourceSlug": "rfc7519",
-  "lang": "php",
-  "explanation": "الـ JWT تلات أجزاء: header و payload و signature، و التوقيع بيتحسب على أول جزئين بـ secret. المثال بيبني token بـ HS256 و بيتأكد إن أي تعديل في الـ payload بيكسر التوقيع.",
-  "code": "<?php\ndeclare(strict_types=1);\nfunction b64url(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');\n}\n$secret = 'jwt-secret';\n$head = ['alg' => 'HS256', 'typ' => 'JWT'];\n$body = ['sub' => '7', 'exp' => 1765000000];\n$header = b64url(json_encode($head));\n$payload = b64url(json_encode($body));\n$signing = $header . '.' . $payload;\n$sig = b64url(hash_hmac('sha256', $signing, $secret, true));\n$parts = explode('.', $signing . '.' . $sig);\necho 'parts: ', count($parts), \"\\n\";\n$head = json_decode(base64_decode(strtr($parts[0], '-_', '+/')), true);\necho 'alg: ', $head['alg'], \"\\n\";\n$signing = $parts[0] . '.' . $parts[1];\n$expected = b64url(hash_hmac('sha256', $signing, $secret, true));\n$ok = hash_equals($expected, $parts[2]);\necho 'signature valid: ', var_export($ok, true), \"\\n\";\n$bad = b64url(hash_hmac('sha256', $parts[0] . '.x', $secret, true));\necho 'tampered valid: ', var_export(hash_equals($expected, $bad), true), \"\\n\";",
-  "expected": "parts: 3\nalg: HS256\nsignature valid: true\ntampered valid: false\n",
-  "exercise": "غيّر `sub` في الـ payload بعد التوقيع و شوف التحقق.",
-  "passCheck": [
-   "التوقيع الأصلي عدّى",
-   "الـ token المعدّل اترفض"
-  ],
-  "estMinutes": 40,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/15",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "OAuth 2.0",
-  "sourceSlug": "rfc6749",
-  "lang": "php",
-  "explanation": "في authorization code flow الـ client بياخد code و بيحوله لـ token، و PKCE بيضيف challenge عشان الكود مايتسرقش. المثال بيوري التحقق من الـ `code_verifier` قبل إصدار الـ token.",
-  "code": "<?php\ndeclare(strict_types=1);\nfunction b64url(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');\n}\n$verifier = 'verifier-abc';\n$challenge = b64url(hash('sha256', $verifier, true));\necho 'challenge prefix: ', substr($challenge, 0, 12), \"...\\n\";\n$store = ['auth-code-1' => ['client' => 'app', 'challenge' => $challenge]];\n$req = [\n    'grant_type' => 'authorization_code',\n    'code' => 'auth-code-1',\n    'code_verifier' => $verifier\n];\n$entry = $store[$req['code']] ?? null;\necho 'code found: ', var_export($entry !== null, true), \"\\n\";\n$calc = b64url(hash('sha256', $req['code_verifier'], true));\necho 'pkce ok: ', var_export($calc === $entry['challenge'], true), \"\\n\";\necho 'token: access-', substr(hash('sha256', $req['code']), 0, 8), \"\\n\";",
-  "expected": "challenge prefix: K5x6-41mFxTv...\ncode found: true\npkce ok: true\ntoken: access-34972770\n",
-  "exercise": "غيّر الـ verifier و شوف الـ pkce ok بقيت إيه.",
-  "passCheck": [
-   "الـ challenge اتحسب من الـ verifier",
-   "الـ verifier الغلط اترفض"
-  ],
-  "estMinutes": 40,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/16",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "OpenID Connect",
-  "sourceSlug": "oidc-core",
-  "lang": "php",
-  "explanation": "الـ OIDC بيضيف طبقة هوية فوق OAuth، و الـ ID token فيه claims زي `iss` و `aud` و `exp` لازم تتأكد منهم. المثال بيفحص التلاتة بساعة ثابتة، و بيرفض أي token منتهي أو جمهور مختلف.",
-  "code": "<?php\ndeclare(strict_types=1);\n$claims = [\n    'iss' => 'https://auth.example.com',\n    'aud' => 'app-1',\n    'exp' => 1765000000,\n    'sub' => '7'\n];\n$now = 1764000000;\n$checks = [\n    'iss' => $claims['iss'] === 'https://auth.example.com',\n    'aud' => $claims['aud'] === 'app-1',\n    'exp' => $claims['exp'] > $now\n];\nforeach ($checks as $name => $ok) {\n    echo $name, ': ', $ok ? 'ok' : 'reject', \"\\n\";\n}\necho 'all valid: ', var_export(!in_array(false, $checks, true), true), \"\\n\";\n$expired = ['exp' => 1763000000];\necho 'expired ok: ', var_export($expired['exp'] > $now, true), \"\\n\";",
-  "expected": "iss: ok\naud: ok\nexp: ok\nall valid: true\nexpired ok: false\n",
-  "exercise": "غيّر `aud` لـ `app-2` و شوف الفحص.",
-  "passCheck": [
-   "الـ token الصح عدّى",
-   "الـ token المنتهي اترفض"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/17",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Authorization",
-  "sourceSlug": "owasp-authz",
-  "lang": "php",
-  "explanation": "الـ authentication بتقول مين انت، و الـ authorization بتقول مسموحلك تعمل إيه على الـ resource ده. المثال بيوري policy على عملية `update` و `delete` بترجع allowed أو 403 حسب المستخدم.",
-  "code": "<?php\ndeclare(strict_types=1);\n$post = ['owner_id' => 5];\n$policy = [\n    'update' => fn (array $u) => $u['id'] === $post['owner_id']\n        || $u['role'] === 'admin',\n    'delete' => fn (array $u) => $u['role'] === 'admin'\n];\n$checks = [\n    ['owner', ['id' => 5, 'role' => 'user']],\n    ['other', ['id' => 9, 'role' => 'user']],\n    ['admin', ['id' => 9, 'role' => 'admin']]\n];\nforeach ($checks as [$label, $user]) {\n    foreach (['update', 'delete'] as $ability) {\n        $ok = $policy[$ability]($user);\n        echo $label, ' ', $ability, ': ', $ok ? 'allowed' : '403', \"\\n\";\n    }\n}",
-  "expected": "owner update: allowed\nowner delete: 403\nother update: 403\nother delete: 403\nadmin update: allowed\nadmin delete: allowed\n",
-  "exercise": "خلي `delete` مسموحة لصاحب البوست كمان و شوف النتيجة.",
-  "passCheck": [
-   "صاحب البوست قدر يعدّل",
-   "غير صاحب البوست أخد 403"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/18",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "RBAC & Permissions",
-  "sourceSlug": "nist-rbac",
-  "lang": "php",
-  "explanation": "في RBAC المستخدم بياخد roles، و كل role ليها permissions، و الكود بيسأل عن الـ permission مش عن الـ role. المثال بيجمع permissions من الأدوار و بيمنع اللي مش موجود.",
-  "code": "<?php\ndeclare(strict_types=1);\n$roles = [\n    'admin' => ['users.read', 'users.write', 'orders.write'],\n    'editor' => ['users.read', 'orders.write'],\n    'viewer' => ['users.read']\n];\n$permissions = [];\nforeach (['editor'] as $role) {\n    $permissions = array_merge($permissions, $roles[$role]);\n}\n$permissions = array_values(array_unique($permissions));\nsort($permissions);\necho 'permissions: ', implode(',', $permissions), \"\\n\";\nforeach (['users.read', 'users.write'] as $need) {\n    $ok = in_array($need, $permissions, true);\n    echo $need, ': ', $ok ? 'allowed' : 'denied', \"\\n\";\n}",
-  "expected": "permissions: orders.write,users.read\nusers.read: allowed\nusers.write: denied\n",
-  "exercise": "ضيف role `viewer` للمستخدم و شوف الـ permissions.",
-  "passCheck": [
-   "الـ permissions متجمعة من الأدوار",
-   "الـ permission الغلط اترفض"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/19",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Rate Limiting",
-  "sourceSlug": "rfc6585",
-  "lang": "php",
-  "explanation": "الـ rate limiting بيحدد عدد الطلبات في نافذة وقت، و لما تتعدى بيرجع 429 مع `Retry-After`. المثال بيمشي على نافذة ثابتة بساعة مزروعة (clock ثابت) عشان النتيجة تبقى قابلة للتكرار.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class RateLimiter\n{\n    private array $hits = [];\n    public function __construct(\n        private int $limit,\n        private int $window,\n        private int $now\n    ) {}\n    public function attempt(string $key): array\n    {\n        $start = $this->now - $this->window;\n        $this->hits[$key] = array_values(array_filter(\n            $this->hits[$key] ?? [],\n            fn (int $t) => $t > $start\n        ));\n        if (count($this->hits[$key]) >= $this->limit) {\n            $retry = $this->hits[$key][0] + $this->window - $this->now;\n            return [\n                'allowed' => false,\n                'retry_after' => $retry,\n                'status' => 429\n            ];\n        }\n        $this->hits[$key][] = $this->now;\n        $left = $this->limit - count($this->hits[$key]);\n        return ['allowed' => true, 'remaining' => $left];\n    }\n}\n$limiter = new RateLimiter(2, 60, 1000);\nforeach ([1, 2, 3] as $i) {\n    echo 'request ', $i, ': ', json_encode($limiter->attempt('user-1')), \"\\n\";\n}",
-  "expected": "request 1: {\"allowed\":true,\"remaining\":1}\nrequest 2: {\"allowed\":true,\"remaining\":0}\nrequest 3: {\"allowed\":false,\"retry_after\":60,\"status\":429}\n",
-  "exercise": "غيّر الـ limit لـ 1 و شوف الطلب التاني.",
-  "passCheck": [
-   "الطلب الزيادة رجع 429",
-   "`retry_after` محسوب من النافذة"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/2",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Layered Architecture",
-  "sourceSlug": "ms-n-tier",
-  "lang": "php",
-  "explanation": "قاعدة الطبقات إن كل طبقة تتكلم مع اللي تحتها بس، و الـ Controller ممنوع يلمس الـ database مباشرة. المثال بيفحص الكود نفسه بـ `token_get_all` و بيدوّر على أسماء ممنوعة في كل طبقة، و ده نفس فكرة الـ architecture tests في المشاريع الكبيرة.",
-  "code": "<?php\ndeclare(strict_types=1);\n$controller = '<?php class C { public function show() {'\n    . ' $db = new PDO(\"sqlite::memory:\"); } }';\n$service = '<?php class S { public function show(Repo $r) {'\n    . ' return $r->all(); } }';\n$check = function (string $code, array $forbidden): array\n{\n    $found = [];\n    foreach (token_get_all($code) as $token) {\n        if (is_array($token) && in_array($token[1], $forbidden, true)) {\n            $found[] = $token[1];\n        }\n    }\n    return $found;\n};\necho 'controller touches db: ', json_encode($check($controller, ['PDO'])), \"\\n\";\necho 'service touches db: ', json_encode($check($service, ['PDO'])), \"\\n\";",
-  "expected": "controller touches db: [\"PDO\"]\nservice touches db: []\n",
-  "exercise": "خلي الـ service يستخدم `PDO` كمان و شوف الفحص التاني بقى إيه.",
-  "passCheck": [
-   "الـ controller اتكشف فيه PDO",
-   "الـ service فضل نضيف"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/20",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Idempotency",
-  "sourceSlug": "rfc9110",
-  "lang": "php",
-  "explanation": "الـ idempotency معناها إن نفس الطلب لو اتبعت مرتين النتيجة تبقى نفسها، و ده مهم في الدفع و الإنشاء. المثال بيحفظ نتيجة كل `Idempotency-Key` و بيرجع نفس الرد لو المفتاح اتكرر.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class IdempotencyStore\n{\n    private array $done = [];\n    public function handle(string $key, callable $work): array\n    {\n        if (isset($this->done[$key])) {\n            return ['replayed' => true, 'body' => $this->done[$key]];\n        }\n        $this->done[$key] = $work();\n        return ['replayed' => false, 'body' => $this->done[$key]];\n    }\n}\n$store = new IdempotencyStore();\n$charge = fn () => 'charged-77';\nforeach (['key-a', 'key-a', 'key-b'] as $key) {\n    $r = $store->handle($key, $charge);\n    $flag = var_export($r['replayed'], true);\n    echo $key, ' replayed=', $flag, ' body=', $r['body'], \"\\n\";\n}",
-  "expected": "key-a replayed=false body=charged-77\nkey-a replayed=true body=charged-77\nkey-b replayed=false body=charged-77\n",
-  "exercise": "امسح المخزن بين الطلبين و شوف الـ replay بقى إيه.",
-  "passCheck": [
-   "نفس المفتاح رجع `replayed=true`",
-   "مفتاح جديد رجع `replayed=false`"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/21",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Webhooks",
-  "sourceSlug": "github-webhooks",
-  "lang": "php",
-  "explanation": "الـ webhook طلب بيتبعت لك من خدمة تانية، و لازم تتأكد إنه جاي منها عن طريق توقيع HMAC في header. المثال بيحسب التوقيع بنفس الطريقة (`sha256` على الـ body) و بيقارن بـ `hash_equals` عشان يمنع timing attacks.",
-  "code": "<?php\ndeclare(strict_types=1);\n$secret = 'whsec_test';\n$body = '{\"event\":\"push\"}';\n$good = 'sha256=' . hash_hmac('sha256', $body, $secret);\n$bad = 'sha256=' . hash_hmac('sha256', $body . 'x', $secret);\nforeach (['good' => $good, 'bad' => $bad] as $label => $sig) {\n    $ok = hash_equals($good, $sig);\n    echo $label, ' signature valid: ', var_export($ok, true), \"\\n\";\n}\necho 'header: X-Hub-Signature-256=', substr($good, 0, 20), \"...\\n\";",
-  "expected": "good signature valid: true\nbad signature valid: false\nheader: X-Hub-Signature-256=sha256=b6bf2aefa4e5e...\n",
-  "exercise": "غيّر الـ body بعد حساب التوقيع و شوف التحقق.",
-  "passCheck": [
-   "التوقيع الصح عدّى",
-   "التوقيع الغلط اترفض"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/3",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "MVC",
-  "sourceSlug": "mdn-mvc",
-  "lang": "php",
-  "explanation": "في MVC: الـ Model بيمسك البيانات، الـ View بيرسمها، و الـ Controller بيربط بينهم و بيستقبل الطلب. المثال محاكاة مصغّرة لنفس التقسيم، و في Laravel الـ Controller هو نفسه و الـ View هي Blade.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class Model\n{\n    public function __construct(public array $rows = []) {}\n    public function all(): array\n    {\n        return $this->rows;\n    }\n}\nfinal class View\n{\n    public function render(array $rows): string\n    {\n        $out = '';\n        foreach ($rows as $row) {\n            $out .= '<li>' . $row . '</li>';\n        }\n        return '<ul>' . $out . '</ul>';\n    }\n}\nfinal class Controller\n{\n    public function __construct(private Model $model, private View $view) {}\n    public function index(): string\n    {\n        return $this->view->render($this->model->all());\n    }\n}\n$controller = new Controller(new Model(['Mona', 'Ali']), new View());\necho $controller->index(), \"\\n\";",
-  "expected": "<ul><li>Mona</li><li>Ali</li></ul>\n",
-  "exercise": "ضيف صف تالت للـ Model و شوف الـ View رسمه إزاي.",
-  "passCheck": [
-   "الـ Controller مابيعملش HTML بنفسه",
-   "الـ View رجع HTML فيه كل الصفوف"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/4",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "RESTful API Design",
-  "sourceSlug": "ms-api-guidelines",
-  "lang": "js",
-  "explanation": "تصميم الـ REST بيبدأ من الـ resources و الأفعال، و كل عملية ليها status code متوقع. المثال بيفحص تصميم API مكتوب كـ data، و بيطلع أي عملية status بتاعها غلط.",
-  "code": "const design = [\n  { resource: '/users', methods: { GET: 200, POST: 201 } },\n  { resource: '/users/{id}', methods: { GET: 200, PATCH: 200, DELETE: 204 } }\n]\nconst want = { POST: 201, DELETE: 204, GET: 200, PATCH: 200 }\nconst problems = []\nfor (const item of design) {\n  for (const [method, code] of Object.entries(item.methods)) {\n    if (want[method] !== code) problems.push(method + ' ' + item.resource)\n  }\n}\nconst ops = design.reduce((n, d) => n + Object.keys(d.methods).length, 0)\nconsole.log('resources:', design.length)\nconsole.log('operations:', ops)\nconsole.log('design problems:', problems.length)\nfor (const item of design) {\n  console.log(item.resource, Object.keys(item.methods).join(','))\n}",
-  "expected": "resources: 2\noperations: 5\ndesign problems: 0\n/users GET,POST\n/users/{id} GET,PATCH,DELETE\n",
-  "exercise": "ضيف resource جديد بـ `DELETE` بيرجع 200 و شوف الـ design problems بقيت كام.",
-  "passCheck": [
-   "الـ operations محسوبة صح",
-   "الـ problems بتزيد لما الـ status يبقى غلط"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/5",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "API Versioning",
-  "sourceSlug": "aip-185",
-  "lang": "js",
-  "explanation": "الـ versioning بيخليك تغيّر شكل الرد من غير ما تكسر الـ clients القديمة، و أشهر طريقة هي الـ path prefix زي `/v1`. المثال بيخدم نفس الـ resource بشكلين مختلفين، و الـ client القديم بيفضل شغال.",
-  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  if (req.url.startsWith('/v1/')) {\n    res.writeHead(200, { 'Content-Type': 'application/json' })\n    res.end('{\"id\":1,\"name\":\"Mona\"}')\n    return\n  }\n  if (req.url.startsWith('/v2/')) {\n    res.writeHead(200, { 'Content-Type': 'application/json' })\n    res.end('{\"id\":1,\"full_name\":\"Mona\"}')\n    return\n  }\n  res.writeHead(404)\n  res.end('{}')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst get = (path) => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(res.statusCode + ' ' + d))\n  })\n})\nfor (const p of ['/v1/users/1', '/v2/users/1', '/users/1']) {\n  console.log(p, '->', await get(p))\n}\nserver.close()",
-  "expected": "/v1/users/1 -> 200 {\"id\":1,\"name\":\"Mona\"}\n/v2/users/1 -> 200 {\"id\":1,\"full_name\":\"Mona\"}\n/users/1 -> 404 {}\n",
-  "exercise": "ضيف `/v3/users/1` بشكل تالت و شوف الرد.",
-  "passCheck": [
-   "`/v1` و `/v2` رجعوا 200",
-   "المسار من غير version رجع 404"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/6",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Request Validation",
-  "sourceSlug": "laravel-validation",
-  "lang": "php",
-  "explanation": "الـ validation بتمنع البيانات الغلط تدخل التطبيق، و بتطلع errors لكل حقل بدل ما ترمي exception عام. المثال محاكاة مصغّرة لشكل rules في Laravel (`required|min:3`)، و نفس الفكرة موجودة في `FormRequest`.",
-  "code": "<?php\ndeclare(strict_types=1);\n$rules = [\n    'name' => 'required|min:3',\n    'email' => 'required|email',\n    'age' => 'required|int|min:18'\n];\n$input = ['name' => 'Mo', 'email' => 'not-an-email', 'age' => '17'];\n$errors = [];\nforeach ($rules as $field => $rule) {\n    $value = $input[$field] ?? null;\n    foreach (explode('|', $rule) as $one) {\n        [$name, $arg] = array_pad(explode(':', $one), 2, null);\n        $empty = $value === null || $value === '';\n        $text = (string) $value;\n        $badEmail = $name === 'email'\n            && !filter_var($value, FILTER_VALIDATE_EMAIL);\n        $badInt = $name === 'int'\n            && filter_var($value, FILTER_VALIDATE_INT) === false;\n        if ($name === 'required' && $empty) {\n            $errors[$field][] = 'required';\n        } elseif ($name === 'min' && !$empty && strlen($text) < (int) $arg) {\n            $errors[$field][] = 'min:' . $arg;\n        } elseif ($badEmail) {\n            $errors[$field][] = 'email';\n        } elseif ($badInt) {\n            $errors[$field][] = 'int';\n        }\n    }\n}\necho json_encode($errors, JSON_UNESCAPED_SLASHES), \"\\n\";",
-  "expected": "{\"name\":[\"min:3\"],\"email\":[\"email\"],\"age\":[\"min:18\"]}\n",
-  "exercise": "زوّد قاعدة `max:5` على `name` و شوف الـ errors.",
-  "passCheck": [
-   "كل حقل غلط طلع error بتاعه",
-   "الـ output JSON فيه أسماء الحقول"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/7",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Error Handling",
-  "sourceSlug": "rfc9457",
-  "lang": "php",
-  "explanation": "الـ RFC 9457 بيعرّف شكل موحد لأخطاء الـ API: `type` و `title` و `status` و `detail`، و ده اللي بيخلي الـ client يفهم الغلطة. المثال بيحوّل exceptions لشكل problem+json بدل ما يرجع HTML أو رسالة عامة.",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class ValidationException extends RuntimeException\n{\n    public function __construct(public array $errors)\n    {\n        parent::__construct('validation failed');\n    }\n}\nfunction problem(Throwable $e): array\n{\n    if ($e instanceof ValidationException) {\n        return [\n            'type' => 'about:blank',\n            'title' => 'Unprocessable Content',\n            'status' => 422,\n            'detail' => 'invalid input',\n            'errors' => $e->errors\n        ];\n    }\n    return [\n        'type' => 'about:blank',\n        'title' => 'Server Error',\n        'status' => 500\n    ];\n}\n$cases = [\n    new ValidationException(['email' => ['email']]),\n    new RuntimeException('x')\n];\nforeach ($cases as $e) {\n    echo json_encode(problem($e), JSON_UNESCAPED_SLASHES), \"\\n\";\n}",
-  "expected": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"detail\":\"invalid input\",\"errors\":{\"email\":[\"email\"]}}\n{\"type\":\"about:blank\",\"title\":\"Server Error\",\"status\":500}\n",
-  "exercise": "ضيف exception نوع تالت بيرجع 404 و شوف الشكل.",
-  "passCheck": [
-   "كل exception طلع status صح",
-   "الشكل فيه الحقول الأربعة الأساسية"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/8",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Pagination",
-  "sourceSlug": "aip-158",
-  "lang": "sql",
-  "explanation": "الـ offset pagination سهلة بس بتبطأ و بتكرر صفوف لو البيانات بتتغير، عشان كده في keyset pagination على عمود مرتب. المثال بيوريك الاتنين على نفس الجدول و الفرق في الشرط.",
-  "code": "create table events (id integer primary key, created_at text not null);\ninsert into events values\n  (1, '2026-01-01'), (2, '2026-01-02'),\n  (3, '2026-01-03'), (4, '2026-01-04');\nselect id, created_at from events order by id limit 2 offset 0;\nselect id, created_at from events order by id limit 2 offset 2;\nselect id, created_at from events where id > 2 order by id limit 2;",
-  "expected": "id | created_at\n---+-----------\n1  | 2026-01-01\n2  | 2026-01-02\n\nid | created_at\n---+-----------\n3  | 2026-01-03\n4  | 2026-01-04\n\nid | created_at\n---+-----------\n3  | 2026-01-03\n4  | 2026-01-04",
-  "exercise": "جرّب keyset على `created_at` بدل `id` و شوف النتيجة.",
-  "passCheck": [
-   "الـ offset رجع صفحتين مختلفتين",
-   "الـ keyset رجع نفس صفوف الصفحة التانية"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/5/0/9",
-  "trackSlug": "backend",
-  "phaseOrder": 5,
-  "topic": "Filtering & Sorting",
-  "sourceSlug": "aip-160",
-  "lang": "sql",
-  "explanation": "الـ filtering و الـ sorting بيتنفذوا في الـ database مش في الكود، عشان البيانات الكبيرة ماتتحملش كلها في الذاكرة. المثال بيوري فلتر على boolean، فلتر على نص، و ترتيب بأكتر من عمود.",
-  "code": "create table users (\n  id integer primary key,\n  name text not null,\n  active boolean not null\n);\ninsert into users values\n  (1, 'Mona', true), (2, 'Ali', false), (3, 'Sara', true);\nselect id, name from users where active = true order by name asc;\nselect id, name from users where name like 'S%' order by id desc;\nselect id, name from users order by active desc, id asc;",
-  "expected": "id | name\n---+-----\n1  | Mona\n3  | Sara\n\nid | name\n---+-----\n3  | Sara\n\nid | name\n---+-----\n1  | Mona\n3  | Sara\n2  | Ali",
-  "exercise": "اعمل ترتيب بـ `name desc` مع فلتر `active = false` و شوف النتيجة.",
-  "passCheck": [
-   "الفلتر على `active` رجع صفين",
-   "الترتيب بأكتر من عمود اتطبق"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06"
- },
- {
-  "key": "backend/6/0/0",
-  "trackSlug": "backend",
-  "phaseOrder": 6,
   "topic": "Laravel Application Lifecycle",
   "sourceSlug": "laravel-lifecycle",
   "lang": "php",
@@ -4741,9 +4323,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/1",
+  "key": "backend/5/0/1",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Service Container",
   "sourceSlug": "laravel-container",
   "lang": "php",
@@ -4760,9 +4342,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/10",
+  "key": "backend/5/0/10",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Query Builder",
   "sourceSlug": "laravel-queries",
   "lang": "php",
@@ -4779,9 +4361,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/11",
+  "key": "backend/5/0/11",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "API Resources",
   "sourceSlug": "laravel-eloquent-resources",
   "lang": "php",
@@ -4798,9 +4380,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/12",
+  "key": "backend/5/0/12",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Authentication",
   "sourceSlug": "laravel-authentication",
   "lang": "php",
@@ -4817,9 +4399,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/13",
+  "key": "backend/5/0/13",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Authorization",
   "sourceSlug": "laravel-authorization",
   "lang": "php",
@@ -4836,9 +4418,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/14",
+  "key": "backend/5/0/14",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Policies & Gates",
   "sourceSlug": "laravel-authorization",
   "lang": "php",
@@ -4855,9 +4437,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/15",
+  "key": "backend/5/0/15",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Events & Listeners",
   "sourceSlug": "laravel-events",
   "lang": "php",
@@ -4874,9 +4456,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/16",
+  "key": "backend/5/0/16",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Notifications",
   "sourceSlug": "laravel-notifications",
   "lang": "php",
@@ -4893,9 +4475,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/17",
+  "key": "backend/5/0/17",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Mail",
   "sourceSlug": "laravel-mail",
   "lang": "php",
@@ -4912,9 +4494,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/18",
+  "key": "backend/5/0/18",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "File Storage",
   "sourceSlug": "laravel-filesystem",
   "lang": "php",
@@ -4931,9 +4513,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/19",
+  "key": "backend/5/0/19",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Configuration",
   "sourceSlug": "laravel-configuration",
   "lang": "php",
@@ -4950,9 +4532,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/2",
+  "key": "backend/5/0/2",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Service Providers",
   "sourceSlug": "laravel-providers",
   "lang": "php",
@@ -4969,9 +4551,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/20",
+  "key": "backend/5/0/20",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Environment Variables",
   "sourceSlug": "laravel-configuration",
   "lang": "php",
@@ -4988,9 +4570,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/21",
+  "key": "backend/5/0/21",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Logging",
   "sourceSlug": "laravel-logging",
   "lang": "php",
@@ -5007,9 +4589,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/22",
+  "key": "backend/5/0/22",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Exception Handling",
   "sourceSlug": "laravel-errors",
   "lang": "php",
@@ -5026,9 +4608,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/23",
+  "key": "backend/5/0/23",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Queues & Jobs",
   "sourceSlug": "laravel-queues",
   "lang": "php",
@@ -5045,9 +4627,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/24",
+  "key": "backend/5/0/24",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Events Architecture",
   "sourceSlug": "laravel-events",
   "lang": "php",
@@ -5064,9 +4646,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/25",
+  "key": "backend/5/0/25",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Database Transactions",
   "sourceSlug": "laravel-database",
   "lang": "sql",
@@ -5083,9 +4665,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/26",
+  "key": "backend/5/0/26",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Job Batching",
   "sourceSlug": "laravel-queues",
   "lang": "php",
@@ -5102,9 +4684,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/27",
+  "key": "backend/5/0/27",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Scheduling",
   "sourceSlug": "laravel-scheduling",
   "lang": "php",
@@ -5121,9 +4703,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/28",
+  "key": "backend/5/0/28",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Cache",
   "sourceSlug": "laravel-cache",
   "lang": "php",
@@ -5140,9 +4722,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/29",
+  "key": "backend/5/0/29",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Redis",
   "sourceSlug": "laravel-redis",
   "lang": "php",
@@ -5159,9 +4741,9 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/6/0/3",
+  "key": "backend/5/0/3",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Routing",
   "sourceSlug": "laravel-routing",
   "lang": "php",
@@ -5178,9 +4760,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/30",
+  "key": "backend/5/0/30",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Locks",
   "sourceSlug": "laravel-cache",
   "lang": "php",
@@ -5197,9 +4779,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/31",
+  "key": "backend/5/0/31",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Rate Limiting",
   "sourceSlug": "laravel-rate-limiting",
   "lang": "php",
@@ -5216,9 +4798,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/32",
+  "key": "backend/5/0/32",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Custom Artisan Commands",
   "sourceSlug": "laravel-artisan",
   "lang": "php",
@@ -5235,9 +4817,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/33",
+  "key": "backend/5/0/33",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Service Classes",
   "sourceSlug": "laravel-container",
   "lang": "php",
@@ -5254,9 +4836,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/34",
+  "key": "backend/5/0/34",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Repository Pattern عند وجود مبرر",
   "sourceSlug": "ms-repo-pattern",
   "lang": "php",
@@ -5273,9 +4855,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/35",
+  "key": "backend/5/0/35",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Testing",
   "sourceSlug": "laravel-testing",
   "lang": "php",
@@ -5292,9 +4874,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/36",
+  "key": "backend/5/0/36",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Laravel Performance Optimization",
   "sourceSlug": "laravel-deployment",
   "lang": "php",
@@ -5311,9 +4893,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/4",
+  "key": "backend/5/0/4",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Middleware",
   "sourceSlug": "laravel-middleware",
   "lang": "php",
@@ -5330,9 +4912,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/5",
+  "key": "backend/5/0/5",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Controllers",
   "sourceSlug": "laravel-controllers",
   "lang": "php",
@@ -5349,9 +4931,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/6",
+  "key": "backend/5/0/6",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Form Requests",
   "sourceSlug": "laravel-validation",
   "lang": "php",
@@ -5368,9 +4950,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/7",
+  "key": "backend/5/0/7",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Validation",
   "sourceSlug": "laravel-validation",
   "lang": "php",
@@ -5387,9 +4969,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/8",
+  "key": "backend/5/0/8",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Eloquent ORM",
   "sourceSlug": "laravel-eloquent",
   "lang": "php",
@@ -5406,9 +4988,9 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/6/0/9",
+  "key": "backend/5/0/9",
   "trackSlug": "backend",
-  "phaseOrder": 6,
+  "phaseOrder": 5,
   "topic": "Relationships",
   "sourceSlug": "laravel-eloquent-relationships",
   "lang": "php",
@@ -5425,444 +5007,425 @@
   "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/0",
+  "key": "backend/6/0/0",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "ES Modules",
-  "sourceSlug": "esm",
-  "lang": "js",
-  "explanation": "في Node.js الحديث الملف .mjs بيشتغل كـ ES module بـ import و export. مفيش require جوه الـ ES module، و بتستخدم import.meta بدل __dirname.",
-  "code": "import { basename } from 'node:path'\nconsole.log(typeof require)\nconsole.log(typeof import.meta.dirname)\nconsole.log(basename('/srv/app/main.mjs'))",
-  "expected": "undefined\nstring\nmain.mjs\n",
-  "exercise": "غيّر آخر سطر عشان يطبع امتداد الملف بدل اسمه باستخدام extname.",
+  "phaseOrder": 6,
+  "topic": "Backend Architecture",
+  "sourceSlug": "ms-arch-styles",
+  "lang": "php",
+  "explanation": "الـ Backend Architecture هي تقسيم التطبيق لطبقات كل واحدة ليها مسؤولية، و كل طبقة بتتكلم مع اللي جنبها بس. المثال ده محاكاة مصغّرة للفكرة: Controller بيسأل Service، و الـ Service بيسأل Repository عن طريق interface، و ده نفس مبدأ الـ Service Container في Laravel.",
+  "code": "<?php\ndeclare(strict_types=1);\ninterface UserRepository { public function find(int $id): array; }\nfinal class ArrayUserRepository implements UserRepository\n{\n    public function find(int $id): array\n    {\n        return ['id' => $id, 'name' => 'Mona'];\n    }\n}\nfinal class UserService\n{\n    public function __construct(private UserRepository $repo) {}\n    public function profile(int $id): string\n    {\n        $user = $this->repo->find($id);\n        return $user['name'] . ' (#' . $user['id'] . ')';\n    }\n}\nfinal class UserController\n{\n    public function __construct(private UserService $service) {}\n    public function show(int $id): string\n    {\n        return $this->service->profile($id);\n    }\n}\n$controller = new UserController(new UserService(new ArrayUserRepository()));\necho $controller->show(7), \"\\n\";",
+  "expected": "Mona (#7)\n",
+  "exercise": "اعمل implementation تاني للـ `UserRepository` بيرجع اسم مختلف، و شوف الـ output اتغير من غير ما تلمس الـ Controller.",
   "passCheck": [
-   "الـ output فيه سطر بيطبع .mjs",
-   "مفيش خطأ ReferenceError"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/1",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Timers & Event Loop",
-  "sourceSlug": "path",
-  "lang": "js",
-  "explanation": "الكود المتزامن بيخلص الأول، بعده nextTick، بعده الـ Promises، وبعدهم الـ timers. فهم الترتيب ده بيمنعك من bugs غريبة في async code.",
-  "code": "console.log('sync 1')\nsetTimeout(() => console.log('timeout'), 10)\nPromise.resolve().then(() => console.log('promise'))\nprocess.nextTick(() => console.log('tick'))\nconsole.log('sync 2')",
-  "expected": "sync 1\nsync 2\npromise\ntick\ntimeout\n",
-  "exercise": "ضيف setTimeout بـ 0 و توقّع مكانه قبل ما تشغّل.",
-  "passCheck": [
-   "timeout 0 لسه بعد promise",
-   "توقعك طابق الـ output"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/10",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Process",
-  "sourceSlug": "crypto",
-  "lang": "js",
-  "explanation": "الـ process object بيديك معلومات عن العملية الشغالة: argv و env و exitCode. استخدم process.exitCode بدل process.exit عشان العمليات المعلّقة تخلص.",
-  "code": "process.env.MODE = 'dev'\nconsole.log(process.env.MODE)\nconsole.log(process.argv.length)\nconsole.log(typeof process.pid)\nconsole.log(process.env.NOPE ?? 'unset')\nprocess.exitCode = 0",
-  "expected": "dev\n2\nnumber\nunset\n",
-  "exercise": "اقرا متغير PORT من الـ env و اطبع 3000 لو مش موجود.",
-  "passCheck": [
-   "بيطبع 3000 لما PORT مش متعيّن",
-   "استخدمت ?? أو ||"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/11",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Crypto",
-  "sourceSlug": "worker_threads",
-  "lang": "js",
-  "explanation": "الـ crypto module فيه hash و HMAC و random آمن. الـ hash عادي مش مناسب لكلمات السر، دي بتحتاج scrypt أو bcrypt.",
-  "code": "import { createHash, createHmac } from 'node:crypto'\nimport { randomBytes, timingSafeEqual } from 'node:crypto'\nconsole.log(createHash('sha256').update('masar').digest('hex'))\nconst h = createHmac('sha256', 'k').update('data')\nconst sig = h.digest('hex')\nconsole.log(sig.length)\nconsole.log(randomBytes(16).length)\nconst a = Buffer.from(sig)\nconsole.log(timingSafeEqual(a, Buffer.from(sig)))",
-  "expected": "8fdcd86698a147bc647c836b3e0a655df2574d685ecae300e7e629741136df86\n64\n16\ntrue\n",
-  "exercise": "اعمل hash لكلمتين مختلفتين و اتأكد إن الـ output مختلف.",
-  "passCheck": [
-   "الـ hash طوله 64 حرف",
-   "الـ hash لنفس المدخل نفسه كل مرة"
+   "الـ Controller مابيعرفش الـ repository خالص",
+   "تغيير الـ implementation غيّر الـ output"
   ],
   "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/12",
+  "key": "backend/6/0/1",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Worker Threads",
-  "sourceSlug": "child_process",
-  "lang": "js",
-  "explanation": "الـ Worker بيشغّل CPU شغل تقيل في thread منفصل من غير ما يوقف الـ main thread. التواصل بيتم بـ postMessage.",
-  "code": "import { Worker } from 'node:worker_threads'\nconst code = `\n  const { parentPort } = require('node:worker_threads')\n  let s = 0\n  for (let i = 1; i <= 1000; i++) s += i\n  parentPort.postMessage(s)`\nconst w = new Worker(code, { eval: true })\nw.on('message', m => { console.log('sum', m); w.terminate() })",
-  "expected": "sum 500500\n",
-  "exercise": "خلي الـ worker يحسب مجموع لحد 100 بدل 1000.",
+  "phaseOrder": 6,
+  "topic": "Monolithic Architecture",
+  "sourceSlug": "ms-common-web-app",
+  "lang": "php",
+  "explanation": "الـ Monolith معناه كل الوحدات (users، orders، billing) في تطبيق واحد و deploy واحد، و بتنادي بعض في نفس العملية. المثال بيحاكي الـ front controller: كل الوحدات مسجّلة في مكان واحد، و ده اللي بيخلي النشر بسيط بس الربط بينهم قوي.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class Modules\n{\n    public array $loaded = [];\n    public function register(string $name, callable $handler): void\n    {\n        $this->loaded[$name] = $handler;\n    }\n    public function handle(string $name, array $input): string\n    {\n        return ($this->loaded[$name])($input);\n    }\n}\n$app = new Modules();\n$app->register('users', fn (array $in) => 'user ' . $in['id']);\n$app->register('orders', fn (array $in) => 'order ' . $in['id']);\n$app->register('billing', fn (array $in) => 'invoice ' . $in['id']);\necho 'modules: ', implode(',', array_keys($app->loaded)), \"\\n\";\necho $app->handle('users', ['id' => 1]), \"\\n\";\necho $app->handle('orders', ['id' => 2]), \"\\n\";\necho $app->handle('billing', ['id' => 3]), \"\\n\";",
+  "expected": "modules: users,orders,billing\nuser 1\norder 2\ninvoice 3\n",
+  "exercise": "شيل وحدة `billing` من الـ register و شوف اللي يحصل لما تستدعيها.",
   "passCheck": [
-   "الـ output فيه sum 5050",
-   "الـ process بتخلص من غير ما تتعلق"
+   "التلات وحدات ظهرت في قائمة الوحدات",
+   "كل وحدة رجعت ردها"
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/13",
+  "key": "backend/6/0/10",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Child Process",
-  "sourceSlug": "test",
-  "lang": "js",
-  "explanation": "الـ child_process بيشغّل برنامج تاني و بيرجّعلك output بتاعه. استخدم execFile مع array arguments عشان تتفادى command injection.",
-  "code": "import { execFileSync } from 'node:child_process'\nconst args = ['-p', '6 * 7']\nconst opts = { encoding: 'utf8' }\nconst out = execFileSync(process.execPath, args, opts)\nconsole.log(out.trim())",
-  "expected": "42\n",
-  "exercise": "شغّل node بـ -p و عبارة نصية تطبع Hello.",
+  "phaseOrder": 6,
+  "topic": "File Uploads",
+  "sourceSlug": "rfc7578",
+  "lang": "php",
+  "explanation": "الـ file upload بيتبعت كـ `multipart/form-data`، و كل جزء فيه headers و body مفصولين بسطر فاضي. المثال بيقرا الـ body بنفسه زي ما السيرفر بيعمل، و بيطلع اسم الملف و حجمه.",
+  "code": "<?php\ndeclare(strict_types=1);\n$boundary = 'X-BOUNDARY';\n$raw = \"--$boundary\\r\\n\"\n    . \"Content-Disposition: form-data; name=\\\"avatar\\\"; filename=\\\"me.txt\\\"\\r\\n\"\n    . \"Content-Type: text/plain\\r\\n\\r\\n\"\n    . \"hello upload\\r\\n\"\n    . \"--$boundary--\\r\\n\";\n$parts = explode(\"--$boundary\", $raw);\nforeach ($parts as $part) {\n    if (!str_contains($part, 'filename=')) {\n        continue;\n    }\n    [$head, $body] = explode(\"\\r\\n\\r\\n\", $part, 2);\n    preg_match('/filename=\"([^\"]+)\"/', $head, $m);\n    echo 'filename: ', $m[1], \"\\n\";\n    echo 'size: ', strlen(trim($body)), \"\\n\";\n    echo 'body: ', trim($body), \"\\n\";\n}",
+  "expected": "filename: me.txt\nsize: 12\nbody: hello upload\n",
+  "exercise": "غيّر اسم الملف في الـ body و شوف الـ output.",
   "passCheck": [
-   "الـ output فيه Hello",
-   "استخدمت execFile مش exec"
+   "اسم الملف اتقرا من الـ header",
+   "الحجم مطابق لطول المحتوى"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/11",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "API Documentation",
+  "sourceSlug": "openapi",
+  "lang": "php",
+  "explanation": "الـ OpenAPI وصف للـ API بيتكتب مرة و يتولد منه docs و clients و tests. المثال بيبني وصف صغير من قائمة routes و بيتأكد إن الحقول الأساسية موجودة.",
+  "code": "<?php\ndeclare(strict_types=1);\n$routes = [\n    ['get', '/users', 'List users'],\n    ['post', '/users', 'Create user'],\n    ['get', '/users/{id}', 'Show user']\n];\n$doc = [\n    'openapi' => '3.2.1',\n    'info' => ['title' => 'Users API', 'version' => '1.0.0'],\n    'paths' => []\n];\nforeach ($routes as [$method, $path, $summary]) {\n    $doc['paths'][$path][$method] = ['summary' => $summary];\n}\necho 'openapi: ', $doc['openapi'], \"\\n\";\necho 'paths: ', count($doc['paths']), \"\\n\";\nforeach ($doc['paths'] as $path => $ops) {\n    echo $path, ' -> ', implode(',', array_keys($ops)), \"\\n\";\n}\n$ok = isset($doc['info']['title'], $doc['paths']);\necho 'valid: ', $ok ? 'yes' : 'no', \"\\n\";",
+  "expected": "openapi: 3.2.1\npaths: 2\n/users -> get,post\n/users/{id} -> get\nvalid: yes\n",
+  "exercise": "ضيف route بـ `delete` على `/users/{id}` و شوف عدد الـ paths.",
+  "passCheck": [
+   "الـ paths اتحسبت صح",
+   "الـ document فيه `openapi` و `info`"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/12",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Authentication",
+  "sourceSlug": "owasp-authn",
+  "lang": "php",
+  "explanation": "الـ password بيتخزن hash بـ bcrypt مش نص، و المقارنة بتتم بـ `password_verify` اللي بتقارن بأمان. المثال بيوري الفرق بين كلمة صح و غلط، و بيولّد token عشوائي للجلسة.",
+  "code": "<?php\ndeclare(strict_types=1);\n$stored = password_hash('secret123', PASSWORD_BCRYPT);\necho 'hash prefix: ', substr($stored, 0, 7), \"\\n\";\n$right = password_verify('secret123', $stored);\necho 'right password: ', var_export($right, true), \"\\n\";\n$wrong = password_verify('secret124', $stored);\necho 'wrong password: ', var_export($wrong, true), \"\\n\";\necho 'token length: ', strlen(bin2hex(random_bytes(4))), \"\\n\";",
+  "expected": "hash prefix: $2y$12$\nright password: true\nwrong password: false\ntoken length: 8\n",
+  "exercise": "شغّل المثال مرتين و شوف هل الـ hash اتغير و الـ verify فضل true.",
+  "passCheck": [
+   "الكلمة الصح عدّت",
+   "الكلمة الغلط اترفضت"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/13",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Session-Based Authentication",
+  "sourceSlug": "owasp-session",
+  "lang": "php",
+  "explanation": "الـ session id لازم يبقى عشوائي و طويل، و الـ cookie بتاعته لازم تكون `HttpOnly` و `Secure` و `SameSite`. المثال بيوري دورة كاملة: إنشاء session، قراءتها، و تدميرها عند الـ logout.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class SessionStore\n{\n    private array $data = [];\n    public function start(): string\n    {\n        $id = bin2hex(random_bytes(8));\n        $this->data[$id] = ['user_id' => 7];\n        return $id;\n    }\n    public function read(string $id): ?array\n    {\n        return $this->data[$id] ?? null;\n    }\n    public function destroy(string $id): void\n    {\n        unset($this->data[$id]);\n    }\n}\n$store = new SessionStore();\n$id = $store->start();\necho 'session id length: ', strlen($id), \"\\n\";\necho 'cookie flags: HttpOnly; Secure; SameSite=Lax', \"\\n\";\necho 'user: ', $store->read($id)['user_id'], \"\\n\";\n$store->destroy($id);\necho 'after logout: ', var_export($store->read($id), true), \"\\n\";",
+  "expected": "session id length: 16\ncookie flags: HttpOnly; Secure; SameSite=Lax\nuser: 7\nafter logout: NULL\n",
+  "exercise": "شيل `destroy` و شوف الـ output بعد الـ logout.",
+  "passCheck": [
+   "الـ session id طوله 16 حرف hex",
+   "بعد الـ logout الـ session بقت NULL"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/14",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "JWT",
+  "sourceSlug": "rfc7519",
+  "lang": "php",
+  "explanation": "الـ JWT تلات أجزاء: header و payload و signature، و التوقيع بيتحسب على أول جزئين بـ secret. المثال بيبني token بـ HS256 و بيتأكد إن أي تعديل في الـ payload بيكسر التوقيع.",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction b64url(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');\n}\n$secret = 'jwt-secret';\n$head = ['alg' => 'HS256', 'typ' => 'JWT'];\n$body = ['sub' => '7', 'exp' => 1765000000];\n$header = b64url(json_encode($head));\n$payload = b64url(json_encode($body));\n$signing = $header . '.' . $payload;\n$sig = b64url(hash_hmac('sha256', $signing, $secret, true));\n$parts = explode('.', $signing . '.' . $sig);\necho 'parts: ', count($parts), \"\\n\";\n$head = json_decode(base64_decode(strtr($parts[0], '-_', '+/')), true);\necho 'alg: ', $head['alg'], \"\\n\";\n$signing = $parts[0] . '.' . $parts[1];\n$expected = b64url(hash_hmac('sha256', $signing, $secret, true));\n$ok = hash_equals($expected, $parts[2]);\necho 'signature valid: ', var_export($ok, true), \"\\n\";\n$bad = b64url(hash_hmac('sha256', $parts[0] . '.x', $secret, true));\necho 'tampered valid: ', var_export(hash_equals($expected, $bad), true), \"\\n\";",
+  "expected": "parts: 3\nalg: HS256\nsignature valid: true\ntampered valid: false\n",
+  "exercise": "غيّر `sub` في الـ payload بعد التوقيع و شوف التحقق.",
+  "passCheck": [
+   "التوقيع الأصلي عدّى",
+   "الـ token المعدّل اترفض"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/15",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "OAuth 2.0",
+  "sourceSlug": "rfc6749",
+  "lang": "php",
+  "explanation": "في authorization code flow الـ client بياخد code و بيحوله لـ token، و PKCE بيضيف challenge عشان الكود مايتسرقش. المثال بيوري التحقق من الـ `code_verifier` قبل إصدار الـ token.",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction b64url(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');\n}\n$verifier = 'verifier-abc';\n$challenge = b64url(hash('sha256', $verifier, true));\necho 'challenge prefix: ', substr($challenge, 0, 12), \"...\\n\";\n$store = ['auth-code-1' => ['client' => 'app', 'challenge' => $challenge]];\n$req = [\n    'grant_type' => 'authorization_code',\n    'code' => 'auth-code-1',\n    'code_verifier' => $verifier\n];\n$entry = $store[$req['code']] ?? null;\necho 'code found: ', var_export($entry !== null, true), \"\\n\";\n$calc = b64url(hash('sha256', $req['code_verifier'], true));\necho 'pkce ok: ', var_export($calc === $entry['challenge'], true), \"\\n\";\necho 'token: access-', substr(hash('sha256', $req['code']), 0, 8), \"\\n\";",
+  "expected": "challenge prefix: K5x6-41mFxTv...\ncode found: true\npkce ok: true\ntoken: access-34972770\n",
+  "exercise": "غيّر الـ verifier و شوف الـ pkce ok بقيت إيه.",
+  "passCheck": [
+   "الـ challenge اتحسب من الـ verifier",
+   "الـ verifier الغلط اترفض"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/16",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "OpenID Connect",
+  "sourceSlug": "oidc-core",
+  "lang": "php",
+  "explanation": "الـ OIDC بيضيف طبقة هوية فوق OAuth، و الـ ID token فيه claims زي `iss` و `aud` و `exp` لازم تتأكد منهم. المثال بيفحص التلاتة بساعة ثابتة، و بيرفض أي token منتهي أو جمهور مختلف.",
+  "code": "<?php\ndeclare(strict_types=1);\n$claims = [\n    'iss' => 'https://auth.example.com',\n    'aud' => 'app-1',\n    'exp' => 1765000000,\n    'sub' => '7'\n];\n$now = 1764000000;\n$checks = [\n    'iss' => $claims['iss'] === 'https://auth.example.com',\n    'aud' => $claims['aud'] === 'app-1',\n    'exp' => $claims['exp'] > $now\n];\nforeach ($checks as $name => $ok) {\n    echo $name, ': ', $ok ? 'ok' : 'reject', \"\\n\";\n}\necho 'all valid: ', var_export(!in_array(false, $checks, true), true), \"\\n\";\n$expired = ['exp' => 1763000000];\necho 'expired ok: ', var_export($expired['exp'] > $now, true), \"\\n\";",
+  "expected": "iss: ok\naud: ok\nexp: ok\nall valid: true\nexpired ok: false\n",
+  "exercise": "غيّر `aud` لـ `app-2` و شوف الفحص.",
+  "passCheck": [
+   "الـ token الصح عدّى",
+   "الـ token المنتهي اترفض"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/17",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Authorization",
+  "sourceSlug": "owasp-authz",
+  "lang": "php",
+  "explanation": "الـ authentication بتقول مين انت، و الـ authorization بتقول مسموحلك تعمل إيه على الـ resource ده. المثال بيوري policy على عملية `update` و `delete` بترجع allowed أو 403 حسب المستخدم.",
+  "code": "<?php\ndeclare(strict_types=1);\n$post = ['owner_id' => 5];\n$policy = [\n    'update' => fn (array $u) => $u['id'] === $post['owner_id']\n        || $u['role'] === 'admin',\n    'delete' => fn (array $u) => $u['role'] === 'admin'\n];\n$checks = [\n    ['owner', ['id' => 5, 'role' => 'user']],\n    ['other', ['id' => 9, 'role' => 'user']],\n    ['admin', ['id' => 9, 'role' => 'admin']]\n];\nforeach ($checks as [$label, $user]) {\n    foreach (['update', 'delete'] as $ability) {\n        $ok = $policy[$ability]($user);\n        echo $label, ' ', $ability, ': ', $ok ? 'allowed' : '403', \"\\n\";\n    }\n}",
+  "expected": "owner update: allowed\nowner delete: 403\nother update: 403\nother delete: 403\nadmin update: allowed\nadmin delete: allowed\n",
+  "exercise": "خلي `delete` مسموحة لصاحب البوست كمان و شوف النتيجة.",
+  "passCheck": [
+   "صاحب البوست قدر يعدّل",
+   "غير صاحب البوست أخد 403"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/18",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "RBAC & Permissions",
+  "sourceSlug": "nist-rbac",
+  "lang": "php",
+  "explanation": "في RBAC المستخدم بياخد roles، و كل role ليها permissions، و الكود بيسأل عن الـ permission مش عن الـ role. المثال بيجمع permissions من الأدوار و بيمنع اللي مش موجود.",
+  "code": "<?php\ndeclare(strict_types=1);\n$roles = [\n    'admin' => ['users.read', 'users.write', 'orders.write'],\n    'editor' => ['users.read', 'orders.write'],\n    'viewer' => ['users.read']\n];\n$permissions = [];\nforeach (['editor'] as $role) {\n    $permissions = array_merge($permissions, $roles[$role]);\n}\n$permissions = array_values(array_unique($permissions));\nsort($permissions);\necho 'permissions: ', implode(',', $permissions), \"\\n\";\nforeach (['users.read', 'users.write'] as $need) {\n    $ok = in_array($need, $permissions, true);\n    echo $need, ': ', $ok ? 'allowed' : 'denied', \"\\n\";\n}",
+  "expected": "permissions: orders.write,users.read\nusers.read: allowed\nusers.write: denied\n",
+  "exercise": "ضيف role `viewer` للمستخدم و شوف الـ permissions.",
+  "passCheck": [
+   "الـ permissions متجمعة من الأدوار",
+   "الـ permission الغلط اترفض"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/19",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Rate Limiting",
+  "sourceSlug": "rfc6585",
+  "lang": "php",
+  "explanation": "الـ rate limiting بيحدد عدد الطلبات في نافذة وقت، و لما تتعدى بيرجع 429 مع `Retry-After`. المثال بيمشي على نافذة ثابتة بساعة مزروعة (clock ثابت) عشان النتيجة تبقى قابلة للتكرار.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class RateLimiter\n{\n    private array $hits = [];\n    public function __construct(\n        private int $limit,\n        private int $window,\n        private int $now\n    ) {}\n    public function attempt(string $key): array\n    {\n        $start = $this->now - $this->window;\n        $this->hits[$key] = array_values(array_filter(\n            $this->hits[$key] ?? [],\n            fn (int $t) => $t > $start\n        ));\n        if (count($this->hits[$key]) >= $this->limit) {\n            $retry = $this->hits[$key][0] + $this->window - $this->now;\n            return [\n                'allowed' => false,\n                'retry_after' => $retry,\n                'status' => 429\n            ];\n        }\n        $this->hits[$key][] = $this->now;\n        $left = $this->limit - count($this->hits[$key]);\n        return ['allowed' => true, 'remaining' => $left];\n    }\n}\n$limiter = new RateLimiter(2, 60, 1000);\nforeach ([1, 2, 3] as $i) {\n    echo 'request ', $i, ': ', json_encode($limiter->attempt('user-1')), \"\\n\";\n}",
+  "expected": "request 1: {\"allowed\":true,\"remaining\":1}\nrequest 2: {\"allowed\":true,\"remaining\":0}\nrequest 3: {\"allowed\":false,\"retry_after\":60,\"status\":429}\n",
+  "exercise": "غيّر الـ limit لـ 1 و شوف الطلب التاني.",
+  "passCheck": [
+   "الطلب الزيادة رجع 429",
+   "`retry_after` محسوب من النافذة"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/2",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Layered Architecture",
+  "sourceSlug": "ms-n-tier",
+  "lang": "php",
+  "explanation": "قاعدة الطبقات إن كل طبقة تتكلم مع اللي تحتها بس، و الـ Controller ممنوع يلمس الـ database مباشرة. المثال بيفحص الكود نفسه بـ `token_get_all` و بيدوّر على أسماء ممنوعة في كل طبقة، و ده نفس فكرة الـ architecture tests في المشاريع الكبيرة.",
+  "code": "<?php\ndeclare(strict_types=1);\n$controller = '<?php class C { public function show() {'\n    . ' $db = new PDO(\"sqlite::memory:\"); } }';\n$service = '<?php class S { public function show(Repo $r) {'\n    . ' return $r->all(); } }';\n$check = function (string $code, array $forbidden): array\n{\n    $found = [];\n    foreach (token_get_all($code) as $token) {\n        if (is_array($token) && in_array($token[1], $forbidden, true)) {\n            $found[] = $token[1];\n        }\n    }\n    return $found;\n};\necho 'controller touches db: ', json_encode($check($controller, ['PDO'])), \"\\n\";\necho 'service touches db: ', json_encode($check($service, ['PDO'])), \"\\n\";",
+  "expected": "controller touches db: [\"PDO\"]\nservice touches db: []\n",
+  "exercise": "خلي الـ service يستخدم `PDO` كمان و شوف الفحص التاني بقى إيه.",
+  "passCheck": [
+   "الـ controller اتكشف فيه PDO",
+   "الـ service فضل نضيف"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/20",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Idempotency",
+  "sourceSlug": "rfc9110",
+  "lang": "php",
+  "explanation": "الـ idempotency معناها إن نفس الطلب لو اتبعت مرتين النتيجة تبقى نفسها، و ده مهم في الدفع و الإنشاء. المثال بيحفظ نتيجة كل `Idempotency-Key` و بيرجع نفس الرد لو المفتاح اتكرر.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class IdempotencyStore\n{\n    private array $done = [];\n    public function handle(string $key, callable $work): array\n    {\n        if (isset($this->done[$key])) {\n            return ['replayed' => true, 'body' => $this->done[$key]];\n        }\n        $this->done[$key] = $work();\n        return ['replayed' => false, 'body' => $this->done[$key]];\n    }\n}\n$store = new IdempotencyStore();\n$charge = fn () => 'charged-77';\nforeach (['key-a', 'key-a', 'key-b'] as $key) {\n    $r = $store->handle($key, $charge);\n    $flag = var_export($r['replayed'], true);\n    echo $key, ' replayed=', $flag, ' body=', $r['body'], \"\\n\";\n}",
+  "expected": "key-a replayed=false body=charged-77\nkey-a replayed=true body=charged-77\nkey-b replayed=false body=charged-77\n",
+  "exercise": "امسح المخزن بين الطلبين و شوف الـ replay بقى إيه.",
+  "passCheck": [
+   "نفس المفتاح رجع `replayed=true`",
+   "مفتاح جديد رجع `replayed=false`"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/21",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "Webhooks",
+  "sourceSlug": "github-webhooks",
+  "lang": "php",
+  "explanation": "الـ webhook طلب بيتبعت لك من خدمة تانية، و لازم تتأكد إنه جاي منها عن طريق توقيع HMAC في header. المثال بيحسب التوقيع بنفس الطريقة (`sha256` على الـ body) و بيقارن بـ `hash_equals` عشان يمنع timing attacks.",
+  "code": "<?php\ndeclare(strict_types=1);\n$secret = 'whsec_test';\n$body = '{\"event\":\"push\"}';\n$good = 'sha256=' . hash_hmac('sha256', $body, $secret);\n$bad = 'sha256=' . hash_hmac('sha256', $body . 'x', $secret);\nforeach (['good' => $good, 'bad' => $bad] as $label => $sig) {\n    $ok = hash_equals($good, $sig);\n    echo $label, ' signature valid: ', var_export($ok, true), \"\\n\";\n}\necho 'header: X-Hub-Signature-256=', substr($good, 0, 20), \"...\\n\";",
+  "expected": "good signature valid: true\nbad signature valid: false\nheader: X-Hub-Signature-256=sha256=b6bf2aefa4e5e...\n",
+  "exercise": "غيّر الـ body بعد حساب التوقيع و شوف التحقق.",
+  "passCheck": [
+   "التوقيع الصح عدّى",
+   "التوقيع الغلط اترفض"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/3",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "MVC",
+  "sourceSlug": "mdn-mvc",
+  "lang": "php",
+  "explanation": "في MVC: الـ Model بيمسك البيانات، الـ View بيرسمها، و الـ Controller بيربط بينهم و بيستقبل الطلب. المثال محاكاة مصغّرة لنفس التقسيم، و في Laravel الـ Controller هو نفسه و الـ View هي Blade.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class Model\n{\n    public function __construct(public array $rows = []) {}\n    public function all(): array\n    {\n        return $this->rows;\n    }\n}\nfinal class View\n{\n    public function render(array $rows): string\n    {\n        $out = '';\n        foreach ($rows as $row) {\n            $out .= '<li>' . $row . '</li>';\n        }\n        return '<ul>' . $out . '</ul>';\n    }\n}\nfinal class Controller\n{\n    public function __construct(private Model $model, private View $view) {}\n    public function index(): string\n    {\n        return $this->view->render($this->model->all());\n    }\n}\n$controller = new Controller(new Model(['Mona', 'Ali']), new View());\necho $controller->index(), \"\\n\";",
+  "expected": "<ul><li>Mona</li><li>Ali</li></ul>\n",
+  "exercise": "ضيف صف تالت للـ Model و شوف الـ View رسمه إزاي.",
+  "passCheck": [
+   "الـ Controller مابيعملش HTML بنفسه",
+   "الـ View رجع HTML فيه كل الصفوف"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/4",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "RESTful API Design",
+  "sourceSlug": "ms-api-guidelines",
+  "lang": "js",
+  "explanation": "تصميم الـ REST بيبدأ من الـ resources و الأفعال، و كل عملية ليها status code متوقع. المثال بيفحص تصميم API مكتوب كـ data، و بيطلع أي عملية status بتاعها غلط.",
+  "code": "const design = [\n  { resource: '/users', methods: { GET: 200, POST: 201 } },\n  { resource: '/users/{id}', methods: { GET: 200, PATCH: 200, DELETE: 204 } }\n]\nconst want = { POST: 201, DELETE: 204, GET: 200, PATCH: 200 }\nconst problems = []\nfor (const item of design) {\n  for (const [method, code] of Object.entries(item.methods)) {\n    if (want[method] !== code) problems.push(method + ' ' + item.resource)\n  }\n}\nconst ops = design.reduce((n, d) => n + Object.keys(d.methods).length, 0)\nconsole.log('resources:', design.length)\nconsole.log('operations:', ops)\nconsole.log('design problems:', problems.length)\nfor (const item of design) {\n  console.log(item.resource, Object.keys(item.methods).join(','))\n}",
+  "expected": "resources: 2\noperations: 5\ndesign problems: 0\n/users GET,POST\n/users/{id} GET,PATCH,DELETE\n",
+  "exercise": "ضيف resource جديد بـ `DELETE` بيرجع 200 و شوف الـ design problems بقيت كام.",
+  "passCheck": [
+   "الـ operations محسوبة صح",
+   "الـ problems بتزيد لما الـ status يبقى غلط"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/5",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "API Versioning",
+  "sourceSlug": "aip-185",
+  "lang": "js",
+  "explanation": "الـ versioning بيخليك تغيّر شكل الرد من غير ما تكسر الـ clients القديمة، و أشهر طريقة هي الـ path prefix زي `/v1`. المثال بيخدم نفس الـ resource بشكلين مختلفين، و الـ client القديم بيفضل شغال.",
+  "code": "import http from 'node:http'\nconst server = http.createServer((req, res) => {\n  if (req.url.startsWith('/v1/')) {\n    res.writeHead(200, { 'Content-Type': 'application/json' })\n    res.end('{\"id\":1,\"name\":\"Mona\"}')\n    return\n  }\n  if (req.url.startsWith('/v2/')) {\n    res.writeHead(200, { 'Content-Type': 'application/json' })\n    res.end('{\"id\":1,\"full_name\":\"Mona\"}')\n    return\n  }\n  res.writeHead(404)\n  res.end('{}')\n})\nawait new Promise((r) => server.listen(0, '127.0.0.1', r))\nconst port = server.address().port\nconst get = (path) => new Promise((resolve) => {\n  http.get({ host: '127.0.0.1', port, path }, (res) => {\n    let d = ''\n    res.on('data', (c) => { d += c })\n    res.on('end', () => resolve(res.statusCode + ' ' + d))\n  })\n})\nfor (const p of ['/v1/users/1', '/v2/users/1', '/users/1']) {\n  console.log(p, '->', await get(p))\n}\nserver.close()",
+  "expected": "/v1/users/1 -> 200 {\"id\":1,\"name\":\"Mona\"}\n/v2/users/1 -> 200 {\"id\":1,\"full_name\":\"Mona\"}\n/users/1 -> 404 {}\n",
+  "exercise": "ضيف `/v3/users/1` بشكل تالت و شوف الرد.",
+  "passCheck": [
+   "`/v1` و `/v2` رجعوا 200",
+   "المسار من غير version رجع 404"
   ],
   "estMinutes": 25,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/14",
+  "key": "backend/6/0/6",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Test Runner",
-  "sourceSlug": "assert",
-  "lang": "js",
-  "explanation": "node:test بيجي مع Node و بيعمل tests من غير أي library. بنقدر نسمع أحداث الـ run و نعرف كل test نجح ولا فشل.",
-  "code": "import { run } from 'node:test'\nimport fs from 'node:fs/promises'\nimport os from 'node:os'\nimport path from 'node:path'\nconst dir = await fs.mkdtemp(path.join(os.tmpdir(), 't-'))\nconst f = path.join(dir, 'a.test.mjs')\nawait fs.writeFile(f, `import test from 'node:test'\nimport assert from 'node:assert'\ntest('adds', () => assert.equal(1 + 1, 2))\ntest('fails', () => assert.equal(1 + 1, 3))`)\nfor await (const ev of run({ files: [f] })) {\n  const t = ev.type\n  if (t === 'test:pass' || t === 'test:fail') console.log(t, ev.data.name)\n}\nawait fs.rm(dir, { recursive: true })",
-  "expected": "test:pass adds\ntest:fail fails\n",
-  "exercise": "عدّل test التاني عشان ينجح و اتأكد إن مفيش test:fail.",
+  "phaseOrder": 6,
+  "topic": "Request Validation",
+  "sourceSlug": "laravel-validation",
+  "lang": "php",
+  "explanation": "الـ validation بتمنع البيانات الغلط تدخل التطبيق، و بتطلع errors لكل حقل بدل ما ترمي exception عام. المثال محاكاة مصغّرة لشكل rules في Laravel (`required|min:3`)، و نفس الفكرة موجودة في `FormRequest`.",
+  "code": "<?php\ndeclare(strict_types=1);\n$rules = [\n    'name' => 'required|min:3',\n    'email' => 'required|email',\n    'age' => 'required|int|min:18'\n];\n$input = ['name' => 'Mo', 'email' => 'not-an-email', 'age' => '17'];\n$errors = [];\nforeach ($rules as $field => $rule) {\n    $value = $input[$field] ?? null;\n    foreach (explode('|', $rule) as $one) {\n        [$name, $arg] = array_pad(explode(':', $one), 2, null);\n        $empty = $value === null || $value === '';\n        $text = (string) $value;\n        $badEmail = $name === 'email'\n            && !filter_var($value, FILTER_VALIDATE_EMAIL);\n        $badInt = $name === 'int'\n            && filter_var($value, FILTER_VALIDATE_INT) === false;\n        if ($name === 'required' && $empty) {\n            $errors[$field][] = 'required';\n        } elseif ($name === 'min' && !$empty && strlen($text) < (int) $arg) {\n            $errors[$field][] = 'min:' . $arg;\n        } elseif ($badEmail) {\n            $errors[$field][] = 'email';\n        } elseif ($badInt) {\n            $errors[$field][] = 'int';\n        }\n    }\n}\necho json_encode($errors, JSON_UNESCAPED_SLASHES), \"\\n\";",
+  "expected": "{\"name\":[\"min:3\"],\"email\":[\"email\"],\"age\":[\"min:18\"]}\n",
+  "exercise": "زوّد قاعدة `max:5` على `name` و شوف الـ errors.",
   "passCheck": [
-   "الـ output فيه test:pass للاتنين",
-   "مفيش سطر test:fail"
+   "كل حقل غلط طلع error بتاعه",
+   "الـ output JSON فيه أسماء الحقول"
   ],
-  "estMinutes": 25,
+  "estMinutes": 35,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/15",
+  "key": "backend/6/0/7",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Assert",
-  "sourceSlug": "util",
-  "lang": "js",
-  "explanation": "الـ assert/strict بيقارن القيم و بيرمي AssertionError لو مش متطابقة. deepStrictEqual بيقارن الـ objects بمحتواها مش بمكانها في الميموري.",
-  "code": "import assert from 'node:assert/strict'\nassert.deepEqual({ a: [1, 2] }, { a: [1, 2] })\nconsole.log('deep ok')\ntry {\n  assert.equal(1, \"1\")\n} catch (e) {\n  console.log(e.name, e.code)\n}",
-  "expected": "deep ok\nAssertionError ERR_ASSERTION\n",
-  "exercise": "اكتب assert.throws يتأكد إن JSON.parse(\"x\") بيرمي SyntaxError.",
+  "phaseOrder": 6,
+  "topic": "Error Handling",
+  "sourceSlug": "rfc9457",
+  "lang": "php",
+  "explanation": "الـ RFC 9457 بيعرّف شكل موحد لأخطاء الـ API: `type` و `title` و `status` و `detail`، و ده اللي بيخلي الـ client يفهم الغلطة. المثال بيحوّل exceptions لشكل problem+json بدل ما يرجع HTML أو رسالة عامة.",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class ValidationException extends RuntimeException\n{\n    public function __construct(public array $errors)\n    {\n        parent::__construct('validation failed');\n    }\n}\nfunction problem(Throwable $e): array\n{\n    if ($e instanceof ValidationException) {\n        return [\n            'type' => 'about:blank',\n            'title' => 'Unprocessable Content',\n            'status' => 422,\n            'detail' => 'invalid input',\n            'errors' => $e->errors\n        ];\n    }\n    return [\n        'type' => 'about:blank',\n        'title' => 'Server Error',\n        'status' => 500\n    ];\n}\n$cases = [\n    new ValidationException(['email' => ['email']]),\n    new RuntimeException('x')\n];\nforeach ($cases as $e) {\n    echo json_encode(problem($e), JSON_UNESCAPED_SLASHES), \"\\n\";\n}",
+  "expected": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"detail\":\"invalid input\",\"errors\":{\"email\":[\"email\"]}}\n{\"type\":\"about:blank\",\"title\":\"Server Error\",\"status\":500}\n",
+  "exercise": "ضيف exception نوع تالت بيرجع 404 و شوف الشكل.",
   "passCheck": [
-   "الـ output فيه AssertionError",
-   "assert.throws اشتغل من غير error"
+   "كل exception طلع status صح",
+   "الشكل فيه الحقول الأربعة الأساسية"
   ],
-  "estMinutes": 25,
+  "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/16",
+  "key": "backend/6/0/8",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Util",
-  "sourceSlug": "os",
-  "lang": "js",
-  "explanation": "util.promisify بيحوّل callback API لـ Promise، و util.format و inspect بيظبطوا الطباعة. ده مفيد لما تتعامل مع كود قديم.",
-  "code": "import { promisify, format, inspect } from 'node:util'\nconst wait = promisify((ms, cb) => setTimeout(() => cb(null, ms), ms))\nconsole.log(await wait(5))\nconsole.log(format('%s has %d items', 'cart', 3))\nconsole.log(inspect({ a: { b: { c: { d: 1 } } } }, { depth: 0 }))",
-  "expected": "5\ncart has 3 items\n{ a: [Object] }\n",
-  "exercise": "اعمل promisify لـ fs.readFile و اقرا ملف مؤقت.",
+  "phaseOrder": 6,
+  "topic": "Pagination",
+  "sourceSlug": "aip-158",
+  "lang": "sql",
+  "explanation": "الـ offset pagination سهلة بس بتبطأ و بتكرر صفوف لو البيانات بتتغير، عشان كده في keyset pagination على عمود مرتب. المثال بيوريك الاتنين على نفس الجدول و الفرق في الشرط.",
+  "code": "create table events (id integer primary key, created_at text not null);\ninsert into events values\n  (1, '2026-01-01'), (2, '2026-01-02'),\n  (3, '2026-01-03'), (4, '2026-01-04');\nselect id, created_at from events order by id limit 2 offset 0;\nselect id, created_at from events order by id limit 2 offset 2;\nselect id, created_at from events where id > 2 order by id limit 2;",
+  "expected": "id | created_at\n---+-----------\n1  | 2026-01-01\n2  | 2026-01-02\n\nid | created_at\n---+-----------\n3  | 2026-01-03\n4  | 2026-01-04\n\nid | created_at\n---+-----------\n3  | 2026-01-03\n4  | 2026-01-04",
+  "exercise": "جرّب keyset على `created_at` بدل `id` و شوف النتيجة.",
   "passCheck": [
-   "الـ output فيه محتوى الملف",
-   "استخدمت await"
+   "الـ offset رجع صفحتين مختلفتين",
+   "الـ keyset رجع نفس صفوف الصفحة التانية"
   ],
-  "estMinutes": 25,
+  "estMinutes": 35,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/17",
+  "key": "backend/6/0/9",
   "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "OS",
-  "sourceSlug": "async_context",
-  "lang": "js",
-  "explanation": "الـ os module بيديك معلومات عن الجهاز زي EOL و عدد الـ cores. بتستخدمها في الـ logging أو لضبط عدد الـ workers.",
-  "code": "import os from 'node:os'\nconsole.log(JSON.stringify(os.EOL))\nconsole.log(os.cpus().length > 0)\nconsole.log(typeof os.totalmem())\nconsole.log(['linux', 'darwin', 'win32'].includes(os.platform()))",
-  "expected": "\"\\n\"\ntrue\nnumber\ntrue\n",
-  "exercise": "اطبع الـ memory الحر بالـ MB مقرّب لأقرب رقم صحيح.",
+  "phaseOrder": 6,
+  "topic": "Filtering & Sorting",
+  "sourceSlug": "aip-160",
+  "lang": "sql",
+  "explanation": "الـ filtering و الـ sorting بيتنفذوا في الـ database مش في الكود، عشان البيانات الكبيرة ماتتحملش كلها في الذاكرة. المثال بيوري فلتر على boolean، فلتر على نص، و ترتيب بأكتر من عمود.",
+  "code": "create table users (\n  id integer primary key,\n  name text not null,\n  active boolean not null\n);\ninsert into users values\n  (1, 'Mona', true), (2, 'Ali', false), (3, 'Sara', true);\nselect id, name from users where active = true order by name asc;\nselect id, name from users where name like 'S%' order by id desc;\nselect id, name from users order by active desc, id asc;",
+  "expected": "id | name\n---+-----\n1  | Mona\n3  | Sara\n\nid | name\n---+-----\n3  | Sara\n\nid | name\n---+-----\n1  | Mona\n3  | Sara\n2  | Ali",
+  "exercise": "اعمل ترتيب بـ `name desc` مع فلتر `active = false` و شوف النتيجة.",
   "passCheck": [
-   "القيمة رقم موجب",
-   "استخدمت Math.round"
+   "الفلتر على `active` رجع صفين",
+   "الترتيب بأكتر من عمود اتطبق"
   ],
-  "estMinutes": 25,
+  "estMinutes": 30,
   "status": "published",
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-06"
  },
  {
-  "key": "backend/7/0/18",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "AsyncLocalStorage",
-  "sourceSlug": "zlib",
-  "lang": "js",
-  "explanation": "AsyncLocalStorage بيحفظ بيانات الـ request الحالي (زي request id) على طول سلسلة async calls. من غير ما تمرّرها كـ argument في كل function.",
-  "code": "import { AsyncLocalStorage } from 'node:async_hooks'\nconst als = new AsyncLocalStorage()\nconst log = m => console.log(als.getStore()?.id ?? \"none\", m)\nconst work = async id => als.run({ id }, async () => {\n  await new Promise(r => setTimeout(r, id === 1 ? 10 : 1))\n  log(\"done\")\n})\nawait Promise.all([work(1), work(2)])\nlog(\"outside\")",
-  "expected": "2 done\n1 done\nnone outside\n",
-  "exercise": "ضيف حقل user جوه الـ store و اطبعه.",
-  "passCheck": [
-   "كل request بيطبع الـ id بتاعه",
-   "برّه الـ run بيطبع none"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/19",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Zlib",
-  "sourceSlug": "errors",
-  "lang": "js",
-  "explanation": "الـ zlib بيضغط و يفك ضغط البيانات بـ gzip. بيقلل حجم الـ responses في الشبكة.",
-  "code": "import { gzipSync, gunzipSync } from 'node:zlib'\nconst text = 'masar '.repeat(100)\nconst z = gzipSync(text)\nconsole.log(z.length < text.length)\nconsole.log(gunzipSync(z).toString() === text)\nconsole.log(text.length)",
-  "expected": "true\ntrue\n600\n",
-  "exercise": "جرب نص عشوائي قصير و شوف هل الضغط بيصغّره.",
-  "passCheck": [
-   "النص التكراري اتضغط",
-   "فك الضغط رجّع النص الأصلي"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/2",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Path",
-  "sourceSlug": "fs",
-  "lang": "js",
-  "explanation": "الـ path module بيبني و بيحلل مسارات الملفات من غير ما تكتبها بإيدك. استخدم path.posix عشان النتيجة تبقى واحدة على أي نظام تشغيل.",
-  "code": "import path from 'node:path'\nconst p = path.posix.join('/app', 'src', '..', 'data', 'a.json')\nconsole.log(p)\nconsole.log(path.posix.extname(p))\nconsole.log(path.posix.basename(p, \".json\"))\nconsole.log(path.posix.dirname(p))",
-  "expected": "/app/data/a.json\n.json\na\n/app/data\n",
-  "exercise": "اطبع المسار النسبي من /app/src لـ /app/data/a.json باستخدام path.posix.relative.",
-  "passCheck": [
-   "الـ output فيه ../data/a.json",
-   "استخدمت relative مش join"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/20",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Cluster",
-  "sourceSlug": "cluster",
-  "lang": "js",
-  "explanation": "الـ cluster module بيخلي الـ primary process يفتح الـ port و يوزّع الاتصالات على workers. كل worker عملية مستقلة ليها event loop خاص، فالاستفادة من أنوية المعالج بتبقى كاملة.",
-  "code": "import cluster from \"node:cluster\"\nif (cluster.isPrimary) {\n  const pids = []\n  cluster.on(\"online\", w => {\n    pids.push(w.process.pid)\n    if (pids.length < 2) return\n    console.log(\"workers\", pids.length, \"distinct\", new Set(pids).size)\n    console.log(\"primary among them?\", pids.includes(process.pid))\n    for (const id in cluster.workers) cluster.workers[id].kill()\n  })\n  cluster.fork(); cluster.fork()\n} else {\n  setInterval(() => {}, 1000)\n}",
-  "expected": "workers 2 distinct 2\nprimary among them? false\n",
-  "exercise": "خلي الـ primary يعمل fork لـ 3 workers و اطبع العدد الجديد.",
-  "passCheck": [
-   "اطبع سطر فيه عدد الـ workers",
-   "مفيش worker بيطبع pid الـ primary"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/21",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Net (TCP)",
-  "sourceSlug": "net",
-  "lang": "js",
-  "explanation": "الـ net module بيفتح TCP server على socket خام، من غير HTTP. البيانات بتوصل كـ chunks من Buffer، فبتجمعها بنفسك قبل ما تفسّرها.",
-  "code": "import net from \"node:net\"\nconst srv = net.createServer(sock => {\n  sock.once(\"data\", d => sock.end(d.toString().trim().toUpperCase() + \"\\n\"))\n})\nsrv.listen(0, \"127.0.0.1\", () => {\n  const c = net.connect(srv.address().port, \"127.0.0.1\", () => {\n    c.write(\"hello tcp\\n\")\n  })\n  let buf = \"\"\n  c.on(\"data\", d => { buf += d })\n  c.on(\"end\", () => {\n    console.log(\"reply\", JSON.stringify(buf.trim()))\n    console.log(\"bytes\", buf.length)\n    srv.close()\n  })\n})",
-  "expected": "reply \"HELLO TCP\"\nbytes 10\n",
-  "exercise": "خلي الـ server يرجّع طول الرسالة بدل ما يكبّر الحروف.",
-  "passCheck": [
-   "الـ reply بيتغيّر في الـ output",
-   "الـ server بيتقفل و البرنامج بيخلص"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/22",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "DNS",
-  "sourceSlug": "dns",
-  "lang": "js",
-  "explanation": "استعلام DNS عبارة عن header 12 بايت بعديه الاسم مقسّم labels و كل label بيبدأ بطوله. الـ dns.lookup في Node.js بيقرا /etc/hosts و resolv.conf و بيكلّم السيرفر بنفس الفورمات ده.",
-  "code": "const header = Buffer.alloc(12)\nheader.writeUInt16BE(0x1a2b, 0)\nheader.writeUInt16BE(0x0100, 2)\nheader.writeUInt16BE(1, 4)\nconst labels = \"api.example.com\".split(\".\").map(l => {\n  const b = Buffer.alloc(l.length + 1)\n  b[0] = l.length\n  b.write(l, 1)\n  return b\n})\nconst qname = Buffer.concat([...labels, Buffer.from([0])])\nconst q = Buffer.concat([header, qname, Buffer.from([0, 1, 0, 1])])\nconsole.log(\"id\", q.readUInt16BE(0).toString(16))\nconsole.log(\"flags RD\", (q.readUInt16BE(2) & 0x0100) !== 0)\nconsole.log(\"qname bytes\", qname.length)\nconsole.log(\"qtype\", q.readUInt16BE(12 + qname.length))",
-  "expected": "id 1a2b\nflags RD true\nqname bytes 17\nqtype 1\n",
-  "exercise": "ابني استعلام لـ a.b.io و اطبع طول الاسم بالبايت.",
-  "passCheck": [
-   "qname bytes بتزيد 4 عن المثال",
-   "الـ id لسه نفسه"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/3",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "File System",
-  "sourceSlug": "events",
-  "lang": "js",
-  "explanation": "الـ fs/promises بيقرا و يكتب الملفات بدون ما يوقف الـ event loop. دايما نظّف الملفات المؤقتة بعد الاستخدام.",
-  "code": "import fs from 'node:fs/promises'\nimport os from 'node:os'\nimport path from 'node:path'\nconst dir = await fs.mkdtemp(path.join(os.tmpdir(), 'm-'))\nconst f = path.join(dir, 'a.txt')\nawait fs.writeFile(f, 'مسار')\nconsole.log(await fs.readFile(f, 'utf8'))\nconsole.log((await fs.stat(f)).size)\nawait fs.rm(dir, { recursive: true })",
-  "expected": "مسار\n8\n",
-  "exercise": "ضيف سطر appendFile بكلمة جديدة و اطبع الحجم تاني.",
-  "passCheck": [
-   "الحجم بعد الإضافة أكبر من 8",
-   "الملف اتمسح في الآخر"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/4",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Events",
-  "sourceSlug": "buffer",
-  "lang": "js",
-  "explanation": "الـ EventEmitter بيخليك تسجّل listeners و تنادي عليهم بـ emit. مع once الـ listener بيشتغل مرة واحدة بس.",
-  "code": "import { EventEmitter } from 'node:events'\nconst e = new EventEmitter()\ne.on('order', id => console.log('on', id))\ne.once('order', id => console.log('once', id))\ne.emit('order', 1)\ne.emit('order', 2)\nconsole.log(e.listenerCount('order'))",
-  "expected": "on 1\nonce 1\non 2\n1\n",
-  "exercise": "ضيف event اسمه paid و listener ليه و اطبع عدد الـ listeners.",
-  "passCheck": [
-   "ظهر سطر once مرة واحدة",
-   "عدد الـ listeners 1 بعد الـ emit التاني"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/5",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Buffer",
-  "sourceSlug": "stream",
-  "lang": "js",
-  "explanation": "الـ Buffer بيمثل bytes خام، و النص الـ UTF-8 العربي بياخد أكتر من byte للحرف. بتحوّله لـ hex أو base64 لما تبعته أو تخزّنه.",
-  "code": "const b = Buffer.from('é', 'utf8')\nconsole.log(b.length)\nconsole.log(b.toString('hex'))\nconsole.log(Buffer.from('masar').toString('base64'))\nconsole.log(Buffer.byteLength('مسار'))",
-  "expected": "2\nc3a9\nbWFzYXI=\n8\n",
-  "exercise": "اطبع طول كلمة \"مسار\" بالـ length العادي و بالـ byteLength و قارنهم.",
-  "passCheck": [
-   "الـ length 4 و byteLength 8",
-   "فهمت إن الـ bytes مش حروف"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/6",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Streams",
-  "sourceSlug": "http",
-  "lang": "js",
-  "explanation": "الـ Streams بتعالج الداتا على أجزاء بدل ما تحمّل كل حاجة في الميموري. pipeline بيربط المراحل و بيقفل كل حاجة صح لو حصل error.",
-  "code": "import { Readable, Transform } from 'node:stream'\nimport { pipeline } from 'node:stream/promises'\nconst up = new Transform({\n  transform(c, _e, cb) { cb(null, c.toString().toUpperCase()) },\n})\nconst out = []\nawait pipeline(Readable.from(['a', 'b', 'c']), up, async src => {\n  for await (const x of src) out.push(x.toString())\n})\nconsole.log(out.join('-'))",
-  "expected": "ABC\n",
-  "exercise": "غيّر الـ Transform عشان يكرر كل حرف مرتين.",
-  "passCheck": [
-   "الـ output فيه AABBCC أو ما يشبهه",
-   "استخدمت pipeline"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/7",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "URL",
-  "sourceSlug": "url",
-  "lang": "js",
-  "explanation": "الـ URL class بيفصل الـ url لأجزاء: host و pathname و searchParams. متبنيش query string بإيدك، استخدم searchParams عشان الـ encoding يتظبط.",
-  "code": "const u = new URL('https://api.masar.dev/v1/users?page=2&q=a b')\nconsole.log(u.hostname)\nconsole.log(u.pathname)\nconsole.log(u.searchParams.get('page'))\nu.searchParams.set('sort', 'name')\nconsole.log(u.search)",
-  "expected": "api.masar.dev\n/v1/users\n2\n?page=2&q=a+b&sort=name\n",
-  "exercise": "ضيف limit=10 و اطبع الـ url كامل بـ u.href.",
-  "passCheck": [
-   "الـ href فيه limit=10",
-   "الـ space اتحول لـ + أو %20"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/8",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "HTTP Server",
-  "sourceSlug": "process",
-  "lang": "js",
-  "explanation": "الـ http module بيعمل server بسيط بـ createServer و بيسمع على port. استخدم port 0 في الاختبار عشان النظام يختار port فاضي.",
-  "code": "import http from 'node:http'\nconst s = http.createServer((req, res) => {\n  res.writeHead(200, { 'content-type': 'application/json' })\n  res.end(JSON.stringify({ path: req.url, method: req.method }))\n})\nawait new Promise(r => s.listen(0, r))\nconst r = await fetch(`http://localhost:${s.address().port}/ping`)\nconsole.log(r.status, await r.text())\ns.close()",
-  "expected": "200 {\"path\":\"/ping\",\"method\":\"GET\"}\n",
-  "exercise": "ارجّع status 404 لو الـ url مش /ping.",
-  "passCheck": [
-   "/ping بيرجّع 200",
-   "أي مسار تاني بيرجّع 404"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/0/9",
-  "trackSlug": "backend",
-  "phaseOrder": 7,
-  "topic": "Errors",
-  "sourceSlug": "timers",
-  "lang": "js",
-  "explanation": "الـ errors في Node بيكون عليها code زي ENOENT و ممكن تضيف cause. اتحقق من الـ code مش من رسالة الخطأ.",
-  "code": "import fs from 'node:fs/promises'\ntry {\n  await fs.readFile('/no/such/file')\n} catch (e) {\n  console.log(e.code)\n  const w = new Error('config failed', { cause: e })\n  console.log(w.cause.code)\n}",
-  "expected": "ENOENT\nENOENT\n",
-  "exercise": "اعمل switch على e.code و اطبع رسالة مناسبة لـ ENOENT.",
-  "passCheck": [
-   "بيطبع ENOENT مرتين",
-   "الـ cause متحفوظ"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-09"
- },
- {
-  "key": "backend/7/1/0",
+  "key": "backend/7/0/0",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Everyday Types",
@@ -5881,7 +5444,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/1",
+  "key": "backend/7/0/1",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Narrowing",
@@ -5900,7 +5463,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/2",
+  "key": "backend/7/0/2",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Object Types",
@@ -5919,7 +5482,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/3",
+  "key": "backend/7/0/3",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Generics",
@@ -5938,7 +5501,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/4",
+  "key": "backend/7/0/4",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Utility Types",
@@ -5957,7 +5520,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/5",
+  "key": "backend/7/0/5",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Modules",
@@ -5976,7 +5539,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/6",
+  "key": "backend/7/0/6",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "tsconfig.json",
@@ -5995,7 +5558,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/7",
+  "key": "backend/7/0/7",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Declaration Files",
@@ -6014,7 +5577,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/8",
+  "key": "backend/7/0/8",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Decorators",
@@ -6033,7 +5596,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/7/1/9",
+  "key": "backend/7/0/9",
   "trackSlug": "backend",
   "phaseOrder": 7,
   "topic": "Running TypeScript in Node.js",
@@ -6046,6 +5609,443 @@
   "passCheck": [
    "الملف اللي فيه types بس بيشتغل",
    "الـ enum بيرجّع exit غير صفر"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/0",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "ES Modules",
+  "sourceSlug": "esm",
+  "lang": "js",
+  "explanation": "في Node.js الحديث الملف .mjs بيشتغل كـ ES module بـ import و export. مفيش require جوه الـ ES module، و بتستخدم import.meta بدل __dirname.",
+  "code": "import { basename } from 'node:path'\nconsole.log(typeof require)\nconsole.log(typeof import.meta.dirname)\nconsole.log(basename('/srv/app/main.mjs'))",
+  "expected": "undefined\nstring\nmain.mjs\n",
+  "exercise": "غيّر آخر سطر عشان يطبع امتداد الملف بدل اسمه باستخدام extname.",
+  "passCheck": [
+   "الـ output فيه سطر بيطبع .mjs",
+   "مفيش خطأ ReferenceError"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/1",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Timers & Event Loop",
+  "sourceSlug": "path",
+  "lang": "js",
+  "explanation": "الكود المتزامن بيخلص الأول، بعده nextTick، بعده الـ Promises، وبعدهم الـ timers. فهم الترتيب ده بيمنعك من bugs غريبة في async code.",
+  "code": "console.log('sync 1')\nsetTimeout(() => console.log('timeout'), 10)\nPromise.resolve().then(() => console.log('promise'))\nprocess.nextTick(() => console.log('tick'))\nconsole.log('sync 2')",
+  "expected": "sync 1\nsync 2\npromise\ntick\ntimeout\n",
+  "exercise": "ضيف setTimeout بـ 0 و توقّع مكانه قبل ما تشغّل.",
+  "passCheck": [
+   "timeout 0 لسه بعد promise",
+   "توقعك طابق الـ output"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/10",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Process",
+  "sourceSlug": "crypto",
+  "lang": "js",
+  "explanation": "الـ process object بيديك معلومات عن العملية الشغالة: argv و env و exitCode. استخدم process.exitCode بدل process.exit عشان العمليات المعلّقة تخلص.",
+  "code": "process.env.MODE = 'dev'\nconsole.log(process.env.MODE)\nconsole.log(process.argv.length)\nconsole.log(typeof process.pid)\nconsole.log(process.env.NOPE ?? 'unset')\nprocess.exitCode = 0",
+  "expected": "dev\n2\nnumber\nunset\n",
+  "exercise": "اقرا متغير PORT من الـ env و اطبع 3000 لو مش موجود.",
+  "passCheck": [
+   "بيطبع 3000 لما PORT مش متعيّن",
+   "استخدمت ?? أو ||"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/11",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Crypto",
+  "sourceSlug": "worker_threads",
+  "lang": "js",
+  "explanation": "الـ crypto module فيه hash و HMAC و random آمن. الـ hash عادي مش مناسب لكلمات السر، دي بتحتاج scrypt أو bcrypt.",
+  "code": "import { createHash, createHmac } from 'node:crypto'\nimport { randomBytes, timingSafeEqual } from 'node:crypto'\nconsole.log(createHash('sha256').update('masar').digest('hex'))\nconst h = createHmac('sha256', 'k').update('data')\nconst sig = h.digest('hex')\nconsole.log(sig.length)\nconsole.log(randomBytes(16).length)\nconst a = Buffer.from(sig)\nconsole.log(timingSafeEqual(a, Buffer.from(sig)))",
+  "expected": "8fdcd86698a147bc647c836b3e0a655df2574d685ecae300e7e629741136df86\n64\n16\ntrue\n",
+  "exercise": "اعمل hash لكلمتين مختلفتين و اتأكد إن الـ output مختلف.",
+  "passCheck": [
+   "الـ hash طوله 64 حرف",
+   "الـ hash لنفس المدخل نفسه كل مرة"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/12",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Worker Threads",
+  "sourceSlug": "child_process",
+  "lang": "js",
+  "explanation": "الـ Worker بيشغّل CPU شغل تقيل في thread منفصل من غير ما يوقف الـ main thread. التواصل بيتم بـ postMessage.",
+  "code": "import { Worker } from 'node:worker_threads'\nconst code = `\n  const { parentPort } = require('node:worker_threads')\n  let s = 0\n  for (let i = 1; i <= 1000; i++) s += i\n  parentPort.postMessage(s)`\nconst w = new Worker(code, { eval: true })\nw.on('message', m => { console.log('sum', m); w.terminate() })",
+  "expected": "sum 500500\n",
+  "exercise": "خلي الـ worker يحسب مجموع لحد 100 بدل 1000.",
+  "passCheck": [
+   "الـ output فيه sum 5050",
+   "الـ process بتخلص من غير ما تتعلق"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/13",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Child Process",
+  "sourceSlug": "test",
+  "lang": "js",
+  "explanation": "الـ child_process بيشغّل برنامج تاني و بيرجّعلك output بتاعه. استخدم execFile مع array arguments عشان تتفادى command injection.",
+  "code": "import { execFileSync } from 'node:child_process'\nconst args = ['-p', '6 * 7']\nconst opts = { encoding: 'utf8' }\nconst out = execFileSync(process.execPath, args, opts)\nconsole.log(out.trim())",
+  "expected": "42\n",
+  "exercise": "شغّل node بـ -p و عبارة نصية تطبع Hello.",
+  "passCheck": [
+   "الـ output فيه Hello",
+   "استخدمت execFile مش exec"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/14",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Test Runner",
+  "sourceSlug": "assert",
+  "lang": "js",
+  "explanation": "node:test بيجي مع Node و بيعمل tests من غير أي library. بنقدر نسمع أحداث الـ run و نعرف كل test نجح ولا فشل.",
+  "code": "import { run } from 'node:test'\nimport fs from 'node:fs/promises'\nimport os from 'node:os'\nimport path from 'node:path'\nconst dir = await fs.mkdtemp(path.join(os.tmpdir(), 't-'))\nconst f = path.join(dir, 'a.test.mjs')\nawait fs.writeFile(f, `import test from 'node:test'\nimport assert from 'node:assert'\ntest('adds', () => assert.equal(1 + 1, 2))\ntest('fails', () => assert.equal(1 + 1, 3))`)\nfor await (const ev of run({ files: [f] })) {\n  const t = ev.type\n  if (t === 'test:pass' || t === 'test:fail') console.log(t, ev.data.name)\n}\nawait fs.rm(dir, { recursive: true })",
+  "expected": "test:pass adds\ntest:fail fails\n",
+  "exercise": "عدّل test التاني عشان ينجح و اتأكد إن مفيش test:fail.",
+  "passCheck": [
+   "الـ output فيه test:pass للاتنين",
+   "مفيش سطر test:fail"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/15",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Assert",
+  "sourceSlug": "util",
+  "lang": "js",
+  "explanation": "الـ assert/strict بيقارن القيم و بيرمي AssertionError لو مش متطابقة. deepStrictEqual بيقارن الـ objects بمحتواها مش بمكانها في الميموري.",
+  "code": "import assert from 'node:assert/strict'\nassert.deepEqual({ a: [1, 2] }, { a: [1, 2] })\nconsole.log('deep ok')\ntry {\n  assert.equal(1, \"1\")\n} catch (e) {\n  console.log(e.name, e.code)\n}",
+  "expected": "deep ok\nAssertionError ERR_ASSERTION\n",
+  "exercise": "اكتب assert.throws يتأكد إن JSON.parse(\"x\") بيرمي SyntaxError.",
+  "passCheck": [
+   "الـ output فيه AssertionError",
+   "assert.throws اشتغل من غير error"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/16",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Util",
+  "sourceSlug": "os",
+  "lang": "js",
+  "explanation": "util.promisify بيحوّل callback API لـ Promise، و util.format و inspect بيظبطوا الطباعة. ده مفيد لما تتعامل مع كود قديم.",
+  "code": "import { promisify, format, inspect } from 'node:util'\nconst wait = promisify((ms, cb) => setTimeout(() => cb(null, ms), ms))\nconsole.log(await wait(5))\nconsole.log(format('%s has %d items', 'cart', 3))\nconsole.log(inspect({ a: { b: { c: { d: 1 } } } }, { depth: 0 }))",
+  "expected": "5\ncart has 3 items\n{ a: [Object] }\n",
+  "exercise": "اعمل promisify لـ fs.readFile و اقرا ملف مؤقت.",
+  "passCheck": [
+   "الـ output فيه محتوى الملف",
+   "استخدمت await"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/17",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "OS",
+  "sourceSlug": "async_context",
+  "lang": "js",
+  "explanation": "الـ os module بيديك معلومات عن الجهاز زي EOL و عدد الـ cores. بتستخدمها في الـ logging أو لضبط عدد الـ workers.",
+  "code": "import os from 'node:os'\nconsole.log(JSON.stringify(os.EOL))\nconsole.log(os.cpus().length > 0)\nconsole.log(typeof os.totalmem())\nconsole.log(['linux', 'darwin', 'win32'].includes(os.platform()))",
+  "expected": "\"\\n\"\ntrue\nnumber\ntrue\n",
+  "exercise": "اطبع الـ memory الحر بالـ MB مقرّب لأقرب رقم صحيح.",
+  "passCheck": [
+   "القيمة رقم موجب",
+   "استخدمت Math.round"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/18",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "AsyncLocalStorage",
+  "sourceSlug": "zlib",
+  "lang": "js",
+  "explanation": "AsyncLocalStorage بيحفظ بيانات الـ request الحالي (زي request id) على طول سلسلة async calls. من غير ما تمرّرها كـ argument في كل function.",
+  "code": "import { AsyncLocalStorage } from 'node:async_hooks'\nconst als = new AsyncLocalStorage()\nconst log = m => console.log(als.getStore()?.id ?? \"none\", m)\nconst work = async id => als.run({ id }, async () => {\n  await new Promise(r => setTimeout(r, id === 1 ? 10 : 1))\n  log(\"done\")\n})\nawait Promise.all([work(1), work(2)])\nlog(\"outside\")",
+  "expected": "2 done\n1 done\nnone outside\n",
+  "exercise": "ضيف حقل user جوه الـ store و اطبعه.",
+  "passCheck": [
+   "كل request بيطبع الـ id بتاعه",
+   "برّه الـ run بيطبع none"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/19",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Zlib",
+  "sourceSlug": "errors",
+  "lang": "js",
+  "explanation": "الـ zlib بيضغط و يفك ضغط البيانات بـ gzip. بيقلل حجم الـ responses في الشبكة.",
+  "code": "import { gzipSync, gunzipSync } from 'node:zlib'\nconst text = 'masar '.repeat(100)\nconst z = gzipSync(text)\nconsole.log(z.length < text.length)\nconsole.log(gunzipSync(z).toString() === text)\nconsole.log(text.length)",
+  "expected": "true\ntrue\n600\n",
+  "exercise": "جرب نص عشوائي قصير و شوف هل الضغط بيصغّره.",
+  "passCheck": [
+   "النص التكراري اتضغط",
+   "فك الضغط رجّع النص الأصلي"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/2",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Path",
+  "sourceSlug": "fs",
+  "lang": "js",
+  "explanation": "الـ path module بيبني و بيحلل مسارات الملفات من غير ما تكتبها بإيدك. استخدم path.posix عشان النتيجة تبقى واحدة على أي نظام تشغيل.",
+  "code": "import path from 'node:path'\nconst p = path.posix.join('/app', 'src', '..', 'data', 'a.json')\nconsole.log(p)\nconsole.log(path.posix.extname(p))\nconsole.log(path.posix.basename(p, \".json\"))\nconsole.log(path.posix.dirname(p))",
+  "expected": "/app/data/a.json\n.json\na\n/app/data\n",
+  "exercise": "اطبع المسار النسبي من /app/src لـ /app/data/a.json باستخدام path.posix.relative.",
+  "passCheck": [
+   "الـ output فيه ../data/a.json",
+   "استخدمت relative مش join"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/20",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Cluster",
+  "sourceSlug": "cluster",
+  "lang": "js",
+  "explanation": "الـ cluster module بيخلي الـ primary process يفتح الـ port و يوزّع الاتصالات على workers. كل worker عملية مستقلة ليها event loop خاص، فالاستفادة من أنوية المعالج بتبقى كاملة.",
+  "code": "import cluster from \"node:cluster\"\nif (cluster.isPrimary) {\n  const pids = []\n  cluster.on(\"online\", w => {\n    pids.push(w.process.pid)\n    if (pids.length < 2) return\n    console.log(\"workers\", pids.length, \"distinct\", new Set(pids).size)\n    console.log(\"primary among them?\", pids.includes(process.pid))\n    for (const id in cluster.workers) cluster.workers[id].kill()\n  })\n  cluster.fork(); cluster.fork()\n} else {\n  setInterval(() => {}, 1000)\n}",
+  "expected": "workers 2 distinct 2\nprimary among them? false\n",
+  "exercise": "خلي الـ primary يعمل fork لـ 3 workers و اطبع العدد الجديد.",
+  "passCheck": [
+   "اطبع سطر فيه عدد الـ workers",
+   "مفيش worker بيطبع pid الـ primary"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/21",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Net (TCP)",
+  "sourceSlug": "net",
+  "lang": "js",
+  "explanation": "الـ net module بيفتح TCP server على socket خام، من غير HTTP. البيانات بتوصل كـ chunks من Buffer، فبتجمعها بنفسك قبل ما تفسّرها.",
+  "code": "import net from \"node:net\"\nconst srv = net.createServer(sock => {\n  sock.once(\"data\", d => sock.end(d.toString().trim().toUpperCase() + \"\\n\"))\n})\nsrv.listen(0, \"127.0.0.1\", () => {\n  const c = net.connect(srv.address().port, \"127.0.0.1\", () => {\n    c.write(\"hello tcp\\n\")\n  })\n  let buf = \"\"\n  c.on(\"data\", d => { buf += d })\n  c.on(\"end\", () => {\n    console.log(\"reply\", JSON.stringify(buf.trim()))\n    console.log(\"bytes\", buf.length)\n    srv.close()\n  })\n})",
+  "expected": "reply \"HELLO TCP\"\nbytes 10\n",
+  "exercise": "خلي الـ server يرجّع طول الرسالة بدل ما يكبّر الحروف.",
+  "passCheck": [
+   "الـ reply بيتغيّر في الـ output",
+   "الـ server بيتقفل و البرنامج بيخلص"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/22",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "DNS",
+  "sourceSlug": "dns",
+  "lang": "js",
+  "explanation": "استعلام DNS عبارة عن header 12 بايت بعديه الاسم مقسّم labels و كل label بيبدأ بطوله. الـ dns.lookup في Node.js بيقرا /etc/hosts و resolv.conf و بيكلّم السيرفر بنفس الفورمات ده.",
+  "code": "const header = Buffer.alloc(12)\nheader.writeUInt16BE(0x1a2b, 0)\nheader.writeUInt16BE(0x0100, 2)\nheader.writeUInt16BE(1, 4)\nconst labels = \"api.example.com\".split(\".\").map(l => {\n  const b = Buffer.alloc(l.length + 1)\n  b[0] = l.length\n  b.write(l, 1)\n  return b\n})\nconst qname = Buffer.concat([...labels, Buffer.from([0])])\nconst q = Buffer.concat([header, qname, Buffer.from([0, 1, 0, 1])])\nconsole.log(\"id\", q.readUInt16BE(0).toString(16))\nconsole.log(\"flags RD\", (q.readUInt16BE(2) & 0x0100) !== 0)\nconsole.log(\"qname bytes\", qname.length)\nconsole.log(\"qtype\", q.readUInt16BE(12 + qname.length))",
+  "expected": "id 1a2b\nflags RD true\nqname bytes 17\nqtype 1\n",
+  "exercise": "ابني استعلام لـ a.b.io و اطبع طول الاسم بالبايت.",
+  "passCheck": [
+   "qname bytes بتزيد 4 عن المثال",
+   "الـ id لسه نفسه"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/3",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "File System",
+  "sourceSlug": "events",
+  "lang": "js",
+  "explanation": "الـ fs/promises بيقرا و يكتب الملفات بدون ما يوقف الـ event loop. دايما نظّف الملفات المؤقتة بعد الاستخدام.",
+  "code": "import fs from 'node:fs/promises'\nimport os from 'node:os'\nimport path from 'node:path'\nconst dir = await fs.mkdtemp(path.join(os.tmpdir(), 'm-'))\nconst f = path.join(dir, 'a.txt')\nawait fs.writeFile(f, 'مسار')\nconsole.log(await fs.readFile(f, 'utf8'))\nconsole.log((await fs.stat(f)).size)\nawait fs.rm(dir, { recursive: true })",
+  "expected": "مسار\n8\n",
+  "exercise": "ضيف سطر appendFile بكلمة جديدة و اطبع الحجم تاني.",
+  "passCheck": [
+   "الحجم بعد الإضافة أكبر من 8",
+   "الملف اتمسح في الآخر"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/4",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Events",
+  "sourceSlug": "buffer",
+  "lang": "js",
+  "explanation": "الـ EventEmitter بيخليك تسجّل listeners و تنادي عليهم بـ emit. مع once الـ listener بيشتغل مرة واحدة بس.",
+  "code": "import { EventEmitter } from 'node:events'\nconst e = new EventEmitter()\ne.on('order', id => console.log('on', id))\ne.once('order', id => console.log('once', id))\ne.emit('order', 1)\ne.emit('order', 2)\nconsole.log(e.listenerCount('order'))",
+  "expected": "on 1\nonce 1\non 2\n1\n",
+  "exercise": "ضيف event اسمه paid و listener ليه و اطبع عدد الـ listeners.",
+  "passCheck": [
+   "ظهر سطر once مرة واحدة",
+   "عدد الـ listeners 1 بعد الـ emit التاني"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/5",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Buffer",
+  "sourceSlug": "stream",
+  "lang": "js",
+  "explanation": "الـ Buffer بيمثل bytes خام، و النص الـ UTF-8 العربي بياخد أكتر من byte للحرف. بتحوّله لـ hex أو base64 لما تبعته أو تخزّنه.",
+  "code": "const b = Buffer.from('é', 'utf8')\nconsole.log(b.length)\nconsole.log(b.toString('hex'))\nconsole.log(Buffer.from('masar').toString('base64'))\nconsole.log(Buffer.byteLength('مسار'))",
+  "expected": "2\nc3a9\nbWFzYXI=\n8\n",
+  "exercise": "اطبع طول كلمة \"مسار\" بالـ length العادي و بالـ byteLength و قارنهم.",
+  "passCheck": [
+   "الـ length 4 و byteLength 8",
+   "فهمت إن الـ bytes مش حروف"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/6",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Streams",
+  "sourceSlug": "http",
+  "lang": "js",
+  "explanation": "الـ Streams بتعالج الداتا على أجزاء بدل ما تحمّل كل حاجة في الميموري. pipeline بيربط المراحل و بيقفل كل حاجة صح لو حصل error.",
+  "code": "import { Readable, Transform } from 'node:stream'\nimport { pipeline } from 'node:stream/promises'\nconst up = new Transform({\n  transform(c, _e, cb) { cb(null, c.toString().toUpperCase()) },\n})\nconst out = []\nawait pipeline(Readable.from(['a', 'b', 'c']), up, async src => {\n  for await (const x of src) out.push(x.toString())\n})\nconsole.log(out.join('-'))",
+  "expected": "ABC\n",
+  "exercise": "غيّر الـ Transform عشان يكرر كل حرف مرتين.",
+  "passCheck": [
+   "الـ output فيه AABBCC أو ما يشبهه",
+   "استخدمت pipeline"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/7",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "URL",
+  "sourceSlug": "url",
+  "lang": "js",
+  "explanation": "الـ URL class بيفصل الـ url لأجزاء: host و pathname و searchParams. متبنيش query string بإيدك، استخدم searchParams عشان الـ encoding يتظبط.",
+  "code": "const u = new URL('https://api.masar.dev/v1/users?page=2&q=a b')\nconsole.log(u.hostname)\nconsole.log(u.pathname)\nconsole.log(u.searchParams.get('page'))\nu.searchParams.set('sort', 'name')\nconsole.log(u.search)",
+  "expected": "api.masar.dev\n/v1/users\n2\n?page=2&q=a+b&sort=name\n",
+  "exercise": "ضيف limit=10 و اطبع الـ url كامل بـ u.href.",
+  "passCheck": [
+   "الـ href فيه limit=10",
+   "الـ space اتحول لـ + أو %20"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/8",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "HTTP Server",
+  "sourceSlug": "process",
+  "lang": "js",
+  "explanation": "الـ http module بيعمل server بسيط بـ createServer و بيسمع على port. استخدم port 0 في الاختبار عشان النظام يختار port فاضي.",
+  "code": "import http from 'node:http'\nconst s = http.createServer((req, res) => {\n  res.writeHead(200, { 'content-type': 'application/json' })\n  res.end(JSON.stringify({ path: req.url, method: req.method }))\n})\nawait new Promise(r => s.listen(0, r))\nconst r = await fetch(`http://localhost:${s.address().port}/ping`)\nconsole.log(r.status, await r.text())\ns.close()",
+  "expected": "200 {\"path\":\"/ping\",\"method\":\"GET\"}\n",
+  "exercise": "ارجّع status 404 لو الـ url مش /ping.",
+  "passCheck": [
+   "/ping بيرجّع 200",
+   "أي مسار تاني بيرجّع 404"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/7/1/9",
+  "trackSlug": "backend",
+  "phaseOrder": 7,
+  "topic": "Errors",
+  "sourceSlug": "timers",
+  "lang": "js",
+  "explanation": "الـ errors في Node بيكون عليها code زي ENOENT و ممكن تضيف cause. اتحقق من الـ code مش من رسالة الخطأ.",
+  "code": "import fs from 'node:fs/promises'\ntry {\n  await fs.readFile('/no/such/file')\n} catch (e) {\n  console.log(e.code)\n  const w = new Error('config failed', { cause: e })\n  console.log(w.cause.code)\n}",
+  "expected": "ENOENT\nENOENT\n",
+  "exercise": "اعمل switch على e.code و اطبع رسالة مناسبة لـ ENOENT.",
+  "passCheck": [
+   "بيطبع ENOENT مرتين",
+   "الـ cause متحفوظ"
   ],
   "estMinutes": 25,
   "status": "published",

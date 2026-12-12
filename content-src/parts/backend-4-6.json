@@ -755,7 +755,7 @@
   },
   {
    "track": "backend",
-   "order": 5,
+   "order": 6,
    "topics": [
     {
      "title": "Backend Architecture & API Development",
@@ -854,7 +854,7 @@
   },
   {
    "track": "backend",
-   "order": 6,
+   "order": 5,
    "topics": [
     {
      "title": "Laravel Professional Engineering",
@@ -1434,9 +1434,9 @@
    "executedAt": "2026-12-11"
   },
   {
-   "key": "backend/5/0/0",
+   "key": "backend/6/0/0",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Backend Architecture",
    "sourceSlug": "ms-arch-styles",
    "lang": "php",
@@ -1453,9 +1453,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/1",
+   "key": "backend/6/0/1",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Monolithic Architecture",
    "sourceSlug": "ms-common-web-app",
    "lang": "php",
@@ -1472,9 +1472,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/2",
+   "key": "backend/6/0/2",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Layered Architecture",
    "sourceSlug": "ms-n-tier",
    "lang": "php",
@@ -1491,9 +1491,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/3",
+   "key": "backend/6/0/3",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "MVC",
    "sourceSlug": "mdn-mvc",
    "lang": "php",
@@ -1510,9 +1510,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/4",
+   "key": "backend/6/0/4",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "RESTful API Design",
    "sourceSlug": "ms-api-guidelines",
    "lang": "js",
@@ -1529,9 +1529,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/5",
+   "key": "backend/6/0/5",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "API Versioning",
    "sourceSlug": "aip-185",
    "lang": "js",
@@ -1548,9 +1548,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/6",
+   "key": "backend/6/0/6",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Request Validation",
    "sourceSlug": "laravel-validation",
    "lang": "php",
@@ -1567,9 +1567,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/7",
+   "key": "backend/6/0/7",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Error Handling",
    "sourceSlug": "rfc9457",
    "lang": "php",
@@ -1586,9 +1586,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/8",
+   "key": "backend/6/0/8",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Pagination",
    "sourceSlug": "aip-158",
    "lang": "sql",
@@ -1605,9 +1605,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/9",
+   "key": "backend/6/0/9",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Filtering & Sorting",
    "sourceSlug": "aip-160",
    "lang": "sql",
@@ -1624,9 +1624,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/10",
+   "key": "backend/6/0/10",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "File Uploads",
    "sourceSlug": "rfc7578",
    "lang": "php",
@@ -1643,9 +1643,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/11",
+   "key": "backend/6/0/11",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "API Documentation",
    "sourceSlug": "openapi",
    "lang": "php",
@@ -1662,9 +1662,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/19",
+   "key": "backend/6/0/19",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Rate Limiting",
    "sourceSlug": "rfc6585",
    "lang": "php",
@@ -1681,9 +1681,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/20",
+   "key": "backend/6/0/20",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Idempotency",
    "sourceSlug": "rfc9110",
    "lang": "php",
@@ -1700,9 +1700,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/21",
+   "key": "backend/6/0/21",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Webhooks",
    "sourceSlug": "github-webhooks",
    "lang": "php",
@@ -1719,9 +1719,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/12",
+   "key": "backend/6/0/12",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Authentication",
    "sourceSlug": "owasp-authn",
    "lang": "php",
@@ -1738,9 +1738,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/17",
+   "key": "backend/6/0/17",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Authorization",
    "sourceSlug": "owasp-authz",
    "lang": "php",
@@ -1757,9 +1757,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/18",
+   "key": "backend/6/0/18",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "RBAC & Permissions",
    "sourceSlug": "nist-rbac",
    "lang": "php",
@@ -1776,9 +1776,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/13",
+   "key": "backend/6/0/13",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "Session-Based Authentication",
    "sourceSlug": "owasp-session",
    "lang": "php",
@@ -1795,9 +1795,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/14",
+   "key": "backend/6/0/14",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "JWT",
    "sourceSlug": "rfc7519",
    "lang": "php",
@@ -1814,9 +1814,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/15",
+   "key": "backend/6/0/15",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "OAuth 2.0",
    "sourceSlug": "rfc6749",
    "lang": "php",
@@ -1833,9 +1833,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/5/0/16",
+   "key": "backend/6/0/16",
    "trackSlug": "backend",
-   "phaseOrder": 5,
+   "phaseOrder": 6,
    "topic": "OpenID Connect",
    "sourceSlug": "oidc-core",
    "lang": "php",
@@ -1852,9 +1852,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/0",
+   "key": "backend/5/0/0",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Laravel Application Lifecycle",
    "sourceSlug": "laravel-lifecycle",
    "lang": "php",
@@ -1871,9 +1871,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/1",
+   "key": "backend/5/0/1",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Service Container",
    "sourceSlug": "laravel-container",
    "lang": "php",
@@ -1890,9 +1890,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/2",
+   "key": "backend/5/0/2",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Service Providers",
    "sourceSlug": "laravel-providers",
    "lang": "php",
@@ -1909,9 +1909,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/3",
+   "key": "backend/5/0/3",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Routing",
    "sourceSlug": "laravel-routing",
    "lang": "php",
@@ -1928,9 +1928,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/4",
+   "key": "backend/5/0/4",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Middleware",
    "sourceSlug": "laravel-middleware",
    "lang": "php",
@@ -1947,9 +1947,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/5",
+   "key": "backend/5/0/5",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Controllers",
    "sourceSlug": "laravel-controllers",
    "lang": "php",
@@ -1966,9 +1966,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/6",
+   "key": "backend/5/0/6",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Form Requests",
    "sourceSlug": "laravel-validation",
    "lang": "php",
@@ -1985,9 +1985,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/7",
+   "key": "backend/5/0/7",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Validation",
    "sourceSlug": "laravel-validation",
    "lang": "php",
@@ -2004,9 +2004,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/8",
+   "key": "backend/5/0/8",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Eloquent ORM",
    "sourceSlug": "laravel-eloquent",
    "lang": "php",
@@ -2023,9 +2023,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/9",
+   "key": "backend/5/0/9",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Relationships",
    "sourceSlug": "laravel-eloquent-relationships",
    "lang": "php",
@@ -2042,9 +2042,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/10",
+   "key": "backend/5/0/10",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Query Builder",
    "sourceSlug": "laravel-queries",
    "lang": "php",
@@ -2061,9 +2061,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/11",
+   "key": "backend/5/0/11",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "API Resources",
    "sourceSlug": "laravel-eloquent-resources",
    "lang": "php",
@@ -2080,9 +2080,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/14",
+   "key": "backend/5/0/14",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Policies & Gates",
    "sourceSlug": "laravel-authorization",
    "lang": "php",
@@ -2099,9 +2099,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/12",
+   "key": "backend/5/0/12",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Authentication",
    "sourceSlug": "laravel-authentication",
    "lang": "php",
@@ -2118,9 +2118,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/13",
+   "key": "backend/5/0/13",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Authorization",
    "sourceSlug": "laravel-authorization",
    "lang": "php",
@@ -2137,9 +2137,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/15",
+   "key": "backend/5/0/15",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Events & Listeners",
    "sourceSlug": "laravel-events",
    "lang": "php",
@@ -2156,9 +2156,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/16",
+   "key": "backend/5/0/16",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Notifications",
    "sourceSlug": "laravel-notifications",
    "lang": "php",
@@ -2175,9 +2175,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/17",
+   "key": "backend/5/0/17",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Mail",
    "sourceSlug": "laravel-mail",
    "lang": "php",
@@ -2194,9 +2194,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/18",
+   "key": "backend/5/0/18",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "File Storage",
    "sourceSlug": "laravel-filesystem",
    "lang": "php",
@@ -2213,9 +2213,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/19",
+   "key": "backend/5/0/19",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Configuration",
    "sourceSlug": "laravel-configuration",
    "lang": "php",
@@ -2232,9 +2232,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/20",
+   "key": "backend/5/0/20",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Environment Variables",
    "sourceSlug": "laravel-configuration",
    "lang": "php",
@@ -2251,9 +2251,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/21",
+   "key": "backend/5/0/21",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Logging",
    "sourceSlug": "laravel-logging",
    "lang": "php",
@@ -2270,9 +2270,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/22",
+   "key": "backend/5/0/22",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Exception Handling",
    "sourceSlug": "laravel-errors",
    "lang": "php",
@@ -2289,9 +2289,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/23",
+   "key": "backend/5/0/23",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Queues & Jobs",
    "sourceSlug": "laravel-queues",
    "lang": "php",
@@ -2308,9 +2308,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/24",
+   "key": "backend/5/0/24",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Events Architecture",
    "sourceSlug": "laravel-events",
    "lang": "php",
@@ -2327,9 +2327,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/25",
+   "key": "backend/5/0/25",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Database Transactions",
    "sourceSlug": "laravel-database",
    "lang": "sql",
@@ -2346,9 +2346,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/26",
+   "key": "backend/5/0/26",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Job Batching",
    "sourceSlug": "laravel-queues",
    "lang": "php",
@@ -2365,9 +2365,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/27",
+   "key": "backend/5/0/27",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Scheduling",
    "sourceSlug": "laravel-scheduling",
    "lang": "php",
@@ -2384,9 +2384,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/28",
+   "key": "backend/5/0/28",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Cache",
    "sourceSlug": "laravel-cache",
    "lang": "php",
@@ -2403,9 +2403,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/30",
+   "key": "backend/5/0/30",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Locks",
    "sourceSlug": "laravel-cache",
    "lang": "php",
@@ -2422,9 +2422,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/31",
+   "key": "backend/5/0/31",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Rate Limiting",
    "sourceSlug": "laravel-rate-limiting",
    "lang": "php",
@@ -2441,9 +2441,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/32",
+   "key": "backend/5/0/32",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Custom Artisan Commands",
    "sourceSlug": "laravel-artisan",
    "lang": "php",
@@ -2460,9 +2460,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/33",
+   "key": "backend/5/0/33",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Service Classes",
    "sourceSlug": "laravel-container",
    "lang": "php",
@@ -2479,9 +2479,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/34",
+   "key": "backend/5/0/34",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Repository Pattern عند وجود مبرر",
    "sourceSlug": "ms-repo-pattern",
    "lang": "php",
@@ -2498,9 +2498,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/35",
+   "key": "backend/5/0/35",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Testing",
    "sourceSlug": "laravel-testing",
    "lang": "php",
@@ -2517,9 +2517,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/36",
+   "key": "backend/5/0/36",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Laravel Performance Optimization",
    "sourceSlug": "laravel-deployment",
    "lang": "php",
@@ -2536,9 +2536,9 @@
    "checkedAt": "2026-12-06"
   },
   {
-   "key": "backend/6/0/29",
+   "key": "backend/5/0/29",
    "trackSlug": "backend",
-   "phaseOrder": 6,
+   "phaseOrder": 5,
    "topic": "Redis",
    "sourceSlug": "laravel-redis",
    "lang": "php",
@@ -3457,8 +3457,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/0#q1",
-   "lessonKey": "backend/5/0/0",
+   "id": "backend/6/0/0#q1",
+   "lessonKey": "backend/6/0/0",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ Controller في الـ layered architecture بيعمل إيه؟",
@@ -3472,8 +3472,8 @@
    "why": "الـ Controller بيمسك الطلب بس و بيسلم الشغل للـ service."
   },
   {
-   "id": "backend/5/0/0#q2",
-   "lessonKey": "backend/5/0/0",
+   "id": "backend/6/0/0#q2",
+   "lessonKey": "backend/6/0/0",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه الـ Service بيعتمد على interface مش على class جاهز؟",
@@ -3487,8 +3487,8 @@
    "why": "ده أساس dependency inversion، و Laravel بيربطها في الـ container."
   },
   {
-   "id": "backend/5/0/0#q3",
-   "lessonKey": "backend/5/0/0",
+   "id": "backend/6/0/0#q3",
+   "lessonKey": "backend/6/0/0",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3502,8 +3502,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/1#q1",
-   "lessonKey": "backend/5/0/1",
+   "id": "backend/6/0/1#q1",
+   "lessonKey": "backend/6/0/1",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ Monolith معناه إيه؟",
@@ -3517,8 +3517,8 @@
    "why": "الوحدات بتشتغل في نفس العملية و بتتنشر مع بعض."
   },
   {
-   "id": "backend/5/0/1#q2",
-   "lessonKey": "backend/5/0/1",
+   "id": "backend/6/0/1#q2",
+   "lessonKey": "backend/6/0/1",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إيه أشهر مشكلة في الـ Monolith الكبير؟",
@@ -3532,8 +3532,8 @@
    "why": "الترابط القوي هو اللي بيخلي التغيير مكلف."
   },
   {
-   "id": "backend/5/0/1#q3",
-   "lessonKey": "backend/5/0/1",
+   "id": "backend/6/0/1#q3",
+   "lessonKey": "backend/6/0/1",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3547,8 +3547,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/2#q1",
-   "lessonKey": "backend/5/0/2",
+   "id": "backend/6/0/2#q1",
+   "lessonKey": "backend/6/0/2",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "قاعدة الطبقات بتمنع إيه؟",
@@ -3562,8 +3562,8 @@
    "why": "كل طبقة تتكلم مع اللي تحتها بس، و إلا التقسيم مالوش معنى."
   },
   {
-   "id": "backend/5/0/2#q2",
-   "lessonKey": "backend/5/0/2",
+   "id": "backend/6/0/2#q2",
+   "lessonKey": "backend/6/0/2",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "المثال بيفحص الكود إزاي؟",
@@ -3577,8 +3577,8 @@
    "why": "الـ tokenizer بيقرا الكود كـ tokens، فبيكشف الاستخدام الحقيقي."
   },
   {
-   "id": "backend/5/0/2#q3",
-   "lessonKey": "backend/5/0/2",
+   "id": "backend/6/0/2#q3",
+   "lessonKey": "backend/6/0/2",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3592,8 +3592,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/3#q1",
-   "lessonKey": "backend/5/0/3",
+   "id": "backend/6/0/3#q1",
+   "lessonKey": "backend/6/0/3",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "في MVC، مين اللي بيرسم الـ HTML؟",
@@ -3607,8 +3607,8 @@
    "why": "الـ View مسؤولة عن العرض بس."
   },
   {
-   "id": "backend/5/0/3#q2",
-   "lessonKey": "backend/5/0/3",
+   "id": "backend/6/0/3#q2",
+   "lessonKey": "backend/6/0/3",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ Controller دوره إيه؟",
@@ -3622,8 +3622,8 @@
    "why": "هو الوسيط اللي بيجيب البيانات و يبعتها للعرض."
   },
   {
-   "id": "backend/5/0/3#q3",
-   "lessonKey": "backend/5/0/3",
+   "id": "backend/6/0/3#q3",
+   "lessonKey": "backend/6/0/3",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3637,8 +3637,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/4#q1",
-   "lessonKey": "backend/5/0/4",
+   "id": "backend/6/0/4#q1",
+   "lessonKey": "backend/6/0/4",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ `POST` على `/users` بيرجع status إيه عادة؟",
@@ -3652,8 +3652,8 @@
    "why": "الإنشاء الناجح بيرجع 201."
   },
   {
-   "id": "backend/5/0/4#q2",
-   "lessonKey": "backend/5/0/4",
+   "id": "backend/6/0/4#q2",
+   "lessonKey": "backend/6/0/4",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنراجع تصميم الـ API كـ data قبل ما نكتبه؟",
@@ -3667,8 +3667,8 @@
    "why": "المراجعة على التصميم أرخص من اكتشاف الغلط في الإنتاج."
   },
   {
-   "id": "backend/5/0/4#q3",
-   "lessonKey": "backend/5/0/4",
+   "id": "backend/6/0/4#q3",
+   "lessonKey": "backend/6/0/4",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3682,8 +3682,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/5#q1",
-   "lessonKey": "backend/5/0/5",
+   "id": "backend/6/0/5#q1",
+   "lessonKey": "backend/6/0/5",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ API versioning بيمنع إيه؟",
@@ -3697,8 +3697,8 @@
    "why": "النسخة القديمة بتفضل شغالة و الجديدة بتتضاف جنبها."
   },
   {
-   "id": "backend/5/0/5#q2",
-   "lessonKey": "backend/5/0/5",
+   "id": "backend/6/0/5#q2",
+   "lessonKey": "backend/6/0/5",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إيه أشهر شكل للـ versioning في الـ path؟",
@@ -3712,8 +3712,8 @@
    "why": "النسخة بتبقى جزء من المسار، و ده اللي AIP-185 بتقوله."
   },
   {
-   "id": "backend/5/0/5#q3",
-   "lessonKey": "backend/5/0/5",
+   "id": "backend/6/0/5#q3",
+   "lessonKey": "backend/6/0/5",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3727,8 +3727,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/6#q1",
-   "lessonKey": "backend/5/0/6",
+   "id": "backend/6/0/6#q1",
+   "lessonKey": "backend/6/0/6",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ validation بترجع إيه لما البيانات غلط؟",
@@ -3742,8 +3742,8 @@
    "why": "الـ client محتاج يعرف أنهي حقل غلط و ليه."
   },
   {
-   "id": "backend/5/0/6#q2",
-   "lessonKey": "backend/5/0/6",
+   "id": "backend/6/0/6#q2",
+   "lessonKey": "backend/6/0/6",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "في Laravel، الـ rules شكلها إيه؟",
@@ -3757,8 +3757,8 @@
    "why": "الـ rules بتتكتب كنص مفصول بـ `|` زي `required|email`."
   },
   {
-   "id": "backend/5/0/6#q3",
-   "lessonKey": "backend/5/0/6",
+   "id": "backend/6/0/6#q3",
+   "lessonKey": "backend/6/0/6",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3772,8 +3772,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/7#q1",
-   "lessonKey": "backend/5/0/7",
+   "id": "backend/6/0/7#q1",
+   "lessonKey": "backend/6/0/7",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ problem+json فيه إيه؟",
@@ -3787,8 +3787,8 @@
    "why": "دي الحقول الأساسية في RFC 9457."
   },
   {
-   "id": "backend/5/0/7#q2",
-   "lessonKey": "backend/5/0/7",
+   "id": "backend/6/0/7#q2",
+   "lessonKey": "backend/6/0/7",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنحوّل الـ exception لشكل موحد؟",
@@ -3802,8 +3802,8 @@
    "why": "شكل واحد بيخلي أي client يفهم الغلطة من غير تخمين."
   },
   {
-   "id": "backend/5/0/7#q3",
-   "lessonKey": "backend/5/0/7",
+   "id": "backend/6/0/7#q3",
+   "lessonKey": "backend/6/0/7",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3817,8 +3817,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/8#q1",
-   "lessonKey": "backend/5/0/8",
+   "id": "backend/6/0/8#q1",
+   "lessonKey": "backend/6/0/8",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إيه عيب الـ offset pagination؟",
@@ -3832,8 +3832,8 @@
    "why": "الـ offset بيعيد عدّ الصفوف من الأول كل مرة."
   },
   {
-   "id": "backend/5/0/8#q2",
-   "lessonKey": "backend/5/0/8",
+   "id": "backend/6/0/8#q2",
+   "lessonKey": "backend/6/0/8",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ keyset pagination بتشتغل إزاي؟",
@@ -3847,8 +3847,8 @@
    "why": "بتكمل من آخر قيمة، فمش بتحتاج تعدّ من الأول."
   },
   {
-   "id": "backend/5/0/8#q3",
-   "lessonKey": "backend/5/0/8",
+   "id": "backend/6/0/8#q3",
+   "lessonKey": "backend/6/0/8",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3862,8 +3862,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/9#q1",
-   "lessonKey": "backend/5/0/9",
+   "id": "backend/6/0/9#q1",
+   "lessonKey": "backend/6/0/9",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الفلترة و الترتيب بيتنفذوا فين؟",
@@ -3877,8 +3877,8 @@
    "why": "الـ database أسرع في الفلترة من تحميل كل الصفوف."
   },
   {
-   "id": "backend/5/0/9#q2",
-   "lessonKey": "backend/5/0/9",
+   "id": "backend/6/0/9#q2",
+   "lessonKey": "backend/6/0/9",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه الترتيب بأكتر من عمود مفيد؟",
@@ -3892,8 +3892,8 @@
    "why": "لو العمود الأول مكرر، العمود التاني بيحسم الترتيب."
   },
   {
-   "id": "backend/5/0/9#q3",
-   "lessonKey": "backend/5/0/9",
+   "id": "backend/6/0/9#q3",
+   "lessonKey": "backend/6/0/9",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3907,8 +3907,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/10#q1",
-   "lessonKey": "backend/5/0/10",
+   "id": "backend/6/0/10#q1",
+   "lessonKey": "backend/6/0/10",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ file upload بيتبعت بأي content type؟",
@@ -3922,8 +3922,8 @@
    "why": "الـ multipart بيسمح بأجزاء متعددة، منها الملفات."
   },
   {
-   "id": "backend/5/0/10#q2",
-   "lessonKey": "backend/5/0/10",
+   "id": "backend/6/0/10#q2",
+   "lessonKey": "backend/6/0/10",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "كل جزء في الـ multipart بيتفصل إزاي؟",
@@ -3937,8 +3937,8 @@
    "why": "الـ boundary هو اللي بيحدد بداية و نهاية كل جزء."
   },
   {
-   "id": "backend/5/0/10#q3",
-   "lessonKey": "backend/5/0/10",
+   "id": "backend/6/0/10#q3",
+   "lessonKey": "backend/6/0/10",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3952,8 +3952,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/11#q1",
-   "lessonKey": "backend/5/0/11",
+   "id": "backend/6/0/11#q1",
+   "lessonKey": "backend/6/0/11",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ OpenAPI document بيوصف إيه؟",
@@ -3967,8 +3967,8 @@
    "why": "هو وصف للـ API نفسه، منه بتتولد docs و clients."
   },
   {
-   "id": "backend/5/0/11#q2",
-   "lessonKey": "backend/5/0/11",
+   "id": "backend/6/0/11#q2",
+   "lessonKey": "backend/6/0/11",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إيه أقل حقول لازم تكون في أي OpenAPI document؟",
@@ -3982,8 +3982,8 @@
    "why": "من غيرهم الملف مش وصف صالح للـ API."
   },
   {
-   "id": "backend/5/0/11#q3",
-   "lessonKey": "backend/5/0/11",
+   "id": "backend/6/0/11#q3",
+   "lessonKey": "backend/6/0/11",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -3997,8 +3997,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/19#q1",
-   "lessonKey": "backend/5/0/19",
+   "id": "backend/6/0/19#q1",
+   "lessonKey": "backend/6/0/19",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ rate limiting بيرجع إيه لما تتعدى الحد؟",
@@ -4012,8 +4012,8 @@
    "why": "429 معناها الطلبات كتير، و ده اللي RFC 6585 بتعرّفه."
   },
   {
-   "id": "backend/5/0/19#q2",
-   "lessonKey": "backend/5/0/19",
+   "id": "backend/6/0/19#q2",
+   "lessonKey": "backend/6/0/19",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه المثال بياخد الوقت كـ parameter؟",
@@ -4027,8 +4027,8 @@
    "why": "ساعة ثابتة بتخلي الاختبار محدد و مش معتمد على الوقت الحقيقي."
   },
   {
-   "id": "backend/5/0/19#q3",
-   "lessonKey": "backend/5/0/19",
+   "id": "backend/6/0/19#q3",
+   "lessonKey": "backend/6/0/19",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4042,8 +4042,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/20#q1",
-   "lessonKey": "backend/5/0/20",
+   "id": "backend/6/0/20#q1",
+   "lessonKey": "backend/6/0/20",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ idempotency معناها إيه؟",
@@ -4057,8 +4057,8 @@
    "why": "التكرار مابيعملش عملية جديدة، بيرجع نفس الرد."
   },
   {
-   "id": "backend/5/0/20#q2",
-   "lessonKey": "backend/5/0/20",
+   "id": "backend/6/0/20#q2",
+   "lessonKey": "backend/6/0/20",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ client بيعرّف الطلب المتكرر إزاي؟",
@@ -4072,8 +4072,8 @@
    "why": "المفتاح هو اللي بيربط المحاولتين بنفس العملية."
   },
   {
-   "id": "backend/5/0/20#q3",
-   "lessonKey": "backend/5/0/20",
+   "id": "backend/6/0/20#q3",
+   "lessonKey": "backend/6/0/20",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4087,8 +4087,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/21#q1",
-   "lessonKey": "backend/5/0/21",
+   "id": "backend/6/0/21#q1",
+   "lessonKey": "backend/6/0/21",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنتحقق من توقيع الـ webhook؟",
@@ -4102,8 +4102,8 @@
    "why": "من غير التوقيع أي حد يقدر يبعت طلب مزيّف."
   },
   {
-   "id": "backend/5/0/21#q2",
-   "lessonKey": "backend/5/0/21",
+   "id": "backend/6/0/21#q2",
+   "lessonKey": "backend/6/0/21",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنقارن التوقيع بـ `hash_equals` مش `===`؟",
@@ -4117,8 +4117,8 @@
    "why": "المقارنة العادية بتفصل بسرعة عند أول اختلاف، و ده بيلمّح للتوقيع."
   },
   {
-   "id": "backend/5/0/21#q3",
-   "lessonKey": "backend/5/0/21",
+   "id": "backend/6/0/21#q3",
+   "lessonKey": "backend/6/0/21",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4132,8 +4132,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/12#q1",
-   "lessonKey": "backend/5/0/12",
+   "id": "backend/6/0/12#q1",
+   "lessonKey": "backend/6/0/12",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ password بيتخزن إزاي؟",
@@ -4147,8 +4147,8 @@
    "why": "الـ hash مش رجوعي، و bcrypt بيبقى بطيء عن قصد."
   },
   {
-   "id": "backend/5/0/12#q2",
-   "lessonKey": "backend/5/0/12",
+   "id": "backend/6/0/12#q2",
+   "lessonKey": "backend/6/0/12",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إيه اللي بيحصل لو شغّلت `password_hash` مرتين لنفس الكلمة؟",
@@ -4162,8 +4162,8 @@
    "why": "كل hash فيه salt عشوائي، و `password_verify` بتتعامل مع ده."
   },
   {
-   "id": "backend/5/0/12#q3",
-   "lessonKey": "backend/5/0/12",
+   "id": "backend/6/0/12#q3",
+   "lessonKey": "backend/6/0/12",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4177,8 +4177,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/17#q1",
-   "lessonKey": "backend/5/0/17",
+   "id": "backend/6/0/17#q1",
+   "lessonKey": "backend/6/0/17",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الفرق بين authentication و authorization؟",
@@ -4192,8 +4192,8 @@
    "why": "الهوية الأول، بعدها الصلاحية على الـ resource."
   },
   {
-   "id": "backend/5/0/17#q2",
-   "lessonKey": "backend/5/0/17",
+   "id": "backend/6/0/17#q2",
+   "lessonKey": "backend/6/0/17",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ policy بتقرر على أساس إيه؟",
@@ -4207,8 +4207,8 @@
    "why": "الصلاحية بتتحدد لكل resource، مش بشكل عام."
   },
   {
-   "id": "backend/5/0/17#q3",
-   "lessonKey": "backend/5/0/17",
+   "id": "backend/6/0/17#q3",
+   "lessonKey": "backend/6/0/17",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4222,8 +4222,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/18#q1",
-   "lessonKey": "backend/5/0/18",
+   "id": "backend/6/0/18#q1",
+   "lessonKey": "backend/6/0/18",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "في RBAC، الكود بيسأل عن إيه؟",
@@ -4237,8 +4237,8 @@
    "why": "لو سألت عن الـ role هتتكسر أول ما الأدوار تتغير."
   },
   {
-   "id": "backend/5/0/18#q2",
-   "lessonKey": "backend/5/0/18",
+   "id": "backend/6/0/18#q2",
+   "lessonKey": "backend/6/0/18",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "المستخدم اللي عنده أكتر من role بيتعامل إزاي؟",
@@ -4252,8 +4252,8 @@
    "why": "الاتحاد (union) هو السلوك المتوقع، و `array_unique` بيمنع التكرار."
   },
   {
-   "id": "backend/5/0/18#q3",
-   "lessonKey": "backend/5/0/18",
+   "id": "backend/6/0/18#q3",
+   "lessonKey": "backend/6/0/18",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4267,8 +4267,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/13#q1",
-   "lessonKey": "backend/5/0/13",
+   "id": "backend/6/0/13#q1",
+   "lessonKey": "backend/6/0/13",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ session cookie لازم تكون فيها إيه؟",
@@ -4282,8 +4282,8 @@
    "why": "التلاتة بيمنعوا سرقة الـ cookie و استخدامها من موقع تاني."
   },
   {
-   "id": "backend/5/0/13#q2",
-   "lessonKey": "backend/5/0/13",
+   "id": "backend/6/0/13#q2",
+   "lessonKey": "backend/6/0/13",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "إمتى الـ session id بيتولّد؟",
@@ -4297,8 +4297,8 @@
    "why": "الجلسة بتتبرد و تتولد من جديد بعد الـ login."
   },
   {
-   "id": "backend/5/0/13#q3",
-   "lessonKey": "backend/5/0/13",
+   "id": "backend/6/0/13#q3",
+   "lessonKey": "backend/6/0/13",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4312,8 +4312,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/14#q1",
-   "lessonKey": "backend/5/0/14",
+   "id": "backend/6/0/14#q1",
+   "lessonKey": "backend/6/0/14",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ JWT بيتكون من كام جزء؟",
@@ -4327,8 +4327,8 @@
    "why": "التلاتة مفصولين بنقطة، و التوقيع على أول جزئين."
   },
   {
-   "id": "backend/5/0/14#q2",
-   "lessonKey": "backend/5/0/14",
+   "id": "backend/6/0/14#q2",
+   "lessonKey": "backend/6/0/14",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "لو غيّرت في الـ payload بعد التوقيع، بيحصل إيه؟",
@@ -4342,8 +4342,8 @@
    "why": "التوقيع محسوب على المحتوى، فأي تغيير بيكسره."
   },
   {
-   "id": "backend/5/0/14#q3",
-   "lessonKey": "backend/5/0/14",
+   "id": "backend/6/0/14#q3",
+   "lessonKey": "backend/6/0/14",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4357,8 +4357,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/15#q1",
-   "lessonKey": "backend/5/0/15",
+   "id": "backend/6/0/15#q1",
+   "lessonKey": "backend/6/0/15",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "في authorization code flow، الـ client بياخد إيه الأول؟",
@@ -4372,8 +4372,8 @@
    "why": "الكود بيتبدل بـ token على الـ token endpoint."
   },
   {
-   "id": "backend/5/0/15#q2",
-   "lessonKey": "backend/5/0/15",
+   "id": "backend/6/0/15#q2",
+   "lessonKey": "backend/6/0/15",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "PKCE بيحمي من إيه؟",
@@ -4387,8 +4387,8 @@
    "why": "الـ verifier لازم يطابق الـ challenge، فالكود المسروق مابيفيدش."
   },
   {
-   "id": "backend/5/0/15#q3",
-   "lessonKey": "backend/5/0/15",
+   "id": "backend/6/0/15#q3",
+   "lessonKey": "backend/6/0/15",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4402,8 +4402,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/5/0/16#q1",
-   "lessonKey": "backend/5/0/16",
+   "id": "backend/6/0/16#q1",
+   "lessonKey": "backend/6/0/16",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "الـ ID token بيفرق عن access token في إيه؟",
@@ -4417,8 +4417,8 @@
    "why": "الـ ID token بيوصف المستخدم نفسه، و هو اللي OIDC بيضيفه."
   },
   {
-   "id": "backend/5/0/16#q2",
-   "lessonKey": "backend/5/0/16",
+   "id": "backend/6/0/16#q2",
+   "lessonKey": "backend/6/0/16",
    "phaseKey": "backend/5",
    "kind": "concept",
    "prompt": "ليه بنفحص `aud` في الـ token؟",
@@ -4432,8 +4432,8 @@
    "why": "token معمول لتطبيق تاني مينفعش يشتغل عندنا."
   },
   {
-   "id": "backend/5/0/16#q3",
-   "lessonKey": "backend/5/0/16",
+   "id": "backend/6/0/16#q3",
+   "lessonKey": "backend/6/0/16",
    "phaseKey": "backend/5",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4447,8 +4447,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/0#q1",
-   "lessonKey": "backend/6/0/0",
+   "id": "backend/5/0/0#q1",
+   "lessonKey": "backend/5/0/0",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "دورة الطلب في Laravel بتبدأ من فين؟",
@@ -4462,8 +4462,8 @@
    "why": "كل الطلبات بتعدي على `public/index.php` الأول."
   },
   {
-   "id": "backend/6/0/0#q2",
-   "lessonKey": "backend/6/0/0",
+   "id": "backend/5/0/0#q2",
+   "lessonKey": "backend/5/0/0",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "مين اللي بيختار الـ handler للطلب؟",
@@ -4477,8 +4477,8 @@
    "why": "الـ Router بيطابق الـ path مع الـ route المسجلة."
   },
   {
-   "id": "backend/6/0/0#q3",
-   "lessonKey": "backend/6/0/0",
+   "id": "backend/5/0/0#q3",
+   "lessonKey": "backend/5/0/0",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4492,8 +4492,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/1#q1",
-   "lessonKey": "backend/6/0/1",
+   "id": "backend/5/0/1#q1",
+   "lessonKey": "backend/5/0/1",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Service Container بيحل الـ dependencies إزاي؟",
@@ -4507,8 +4507,8 @@
    "why": "الـ Reflection بيقرا نوع كل parameter و يجيب الـ instance."
   },
   {
-   "id": "backend/6/0/1#q2",
-   "lessonKey": "backend/6/0/1",
+   "id": "backend/5/0/1#q2",
+   "lessonKey": "backend/5/0/1",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ `bind` في الـ container بيعمل إيه؟",
@@ -4522,8 +4522,8 @@
    "why": "الربط هو اللي بيخلي `make` يعرف يجيب أنهي class."
   },
   {
-   "id": "backend/6/0/1#q3",
-   "lessonKey": "backend/6/0/1",
+   "id": "backend/5/0/1#q3",
+   "lessonKey": "backend/5/0/1",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4537,8 +4537,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/2#q1",
-   "lessonKey": "backend/6/0/2",
+   "id": "backend/5/0/2#q1",
+   "lessonKey": "backend/5/0/2",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الفرق بين `register` و `boot` في الـ Provider؟",
@@ -4552,8 +4552,8 @@
    "why": "الـ boot محتاج الـ bindings تكون كلها جاهزة."
   },
   {
-   "id": "backend/6/0/2#q2",
-   "lessonKey": "backend/6/0/2",
+   "id": "backend/5/0/2#q2",
+   "lessonKey": "backend/5/0/2",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "كل الـ register بتتنفذ إمتى بالنسبة للـ boot؟",
@@ -4567,8 +4567,8 @@
    "why": "الترتيب: register كله الأول، بعدها boot كله."
   },
   {
-   "id": "backend/6/0/2#q3",
-   "lessonKey": "backend/6/0/2",
+   "id": "backend/5/0/2#q3",
+   "lessonKey": "backend/5/0/2",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4582,8 +4582,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/3#q1",
-   "lessonKey": "backend/6/0/3",
+   "id": "backend/5/0/3#q1",
+   "lessonKey": "backend/5/0/3",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Router بيطابق على أساس إيه؟",
@@ -4597,8 +4597,8 @@
    "why": "نفس المسار ممكن يكون له GET و POST مختلفين."
   },
   {
-   "id": "backend/6/0/3#q2",
-   "lessonKey": "backend/6/0/3",
+   "id": "backend/5/0/3#q2",
+   "lessonKey": "backend/5/0/3",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "`{id}` في الـ route بيتحول لإيه؟",
@@ -4612,8 +4612,8 @@
    "why": "الـ placeholder بيتحول لـ named group في الـ regex."
   },
   {
-   "id": "backend/6/0/3#q3",
-   "lessonKey": "backend/6/0/3",
+   "id": "backend/5/0/3#q3",
+   "lessonKey": "backend/5/0/3",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4627,8 +4627,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/4#q1",
-   "lessonKey": "backend/6/0/4",
+   "id": "backend/5/0/4#q1",
+   "lessonKey": "backend/5/0/4",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Middleware بتشتغل بأي ترتيب في الرجوع؟",
@@ -4642,8 +4642,8 @@
    "why": "كل طبقة بتغلف اللي بعدها، فالرجوع بيعدي عليها بالعكس."
   },
   {
-   "id": "backend/6/0/4#q2",
-   "lessonKey": "backend/6/0/4",
+   "id": "backend/5/0/4#q2",
+   "lessonKey": "backend/5/0/4",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ pipeline بيتبني إزاي؟",
@@ -4657,8 +4657,8 @@
    "why": "اللف من الآخر للاول هو اللي بيعمل شكل البصلة."
   },
   {
-   "id": "backend/6/0/4#q3",
-   "lessonKey": "backend/6/0/4",
+   "id": "backend/5/0/4#q3",
+   "lessonKey": "backend/5/0/4",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4672,8 +4672,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/5#q1",
-   "lessonKey": "backend/6/0/5",
+   "id": "backend/5/0/5#q1",
+   "lessonKey": "backend/5/0/5",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Controller بياخد الـ dependencies إزاي؟",
@@ -4687,8 +4687,8 @@
    "why": "الـ container هو اللي بيبني الـ controller و يمرر الـ dependencies."
   },
   {
-   "id": "backend/6/0/5#q2",
-   "lessonKey": "backend/6/0/5",
+   "id": "backend/5/0/5#q2",
+   "lessonKey": "backend/5/0/5",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه بنرجّع JSON من الـ controller؟",
@@ -4702,8 +4702,8 @@
    "why": "الـ API بيرجع data مش صفحات."
   },
   {
-   "id": "backend/6/0/5#q3",
-   "lessonKey": "backend/6/0/5",
+   "id": "backend/5/0/5#q3",
+   "lessonKey": "backend/5/0/5",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4717,8 +4717,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/6#q1",
-   "lessonKey": "backend/6/0/6",
+   "id": "backend/5/0/6#q1",
+   "lessonKey": "backend/5/0/6",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ FormRequest بيرجع إيه لو الـ validation فشلت؟",
@@ -4732,8 +4732,8 @@
    "why": "الـ client محتاج يعرف الحقول الغلط."
   },
   {
-   "id": "backend/6/0/6#q2",
-   "lessonKey": "backend/6/0/6",
+   "id": "backend/5/0/6#q2",
+   "lessonKey": "backend/5/0/6",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "إيه فايدة `validated()`؟",
@@ -4747,8 +4747,8 @@
    "why": "كده الحقول الزيادة ماتوصلش للكود."
   },
   {
-   "id": "backend/6/0/6#q3",
-   "lessonKey": "backend/6/0/6",
+   "id": "backend/5/0/6#q3",
+   "lessonKey": "backend/5/0/6",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4762,8 +4762,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/7#q1",
-   "lessonKey": "backend/6/0/7",
+   "id": "backend/5/0/7#q1",
+   "lessonKey": "backend/5/0/7",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Validator بيوقف عند أول خطأ ولا بيكمل؟",
@@ -4777,8 +4777,8 @@
    "why": "المستخدم محتاج يشوف كل الأخطاء مرة واحدة."
   },
   {
-   "id": "backend/6/0/7#q2",
-   "lessonKey": "backend/6/0/7",
+   "id": "backend/5/0/7#q2",
+   "lessonKey": "backend/5/0/7",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "`in:admin,editor` معناها إيه؟",
@@ -4792,8 +4792,8 @@
    "why": "قائمة القيم المسموحة بتتفصل بفاصلة."
   },
   {
-   "id": "backend/6/0/7#q3",
-   "lessonKey": "backend/6/0/7",
+   "id": "backend/5/0/7#q3",
+   "lessonKey": "backend/5/0/7",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4807,8 +4807,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/8#q1",
-   "lessonKey": "backend/6/0/8",
+   "id": "backend/5/0/8#q1",
+   "lessonKey": "backend/5/0/8",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Model بيحفظ القيم الأصلية ليه؟",
@@ -4822,8 +4822,8 @@
    "why": "الـ dirty check بيقارن الحالي بالأصلي."
   },
   {
-   "id": "backend/6/0/8#q2",
-   "lessonKey": "backend/6/0/8",
+   "id": "backend/5/0/8#q2",
+   "lessonKey": "backend/5/0/8",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "`toArray` بتعمل إيه؟",
@@ -4837,8 +4837,8 @@
    "why": "دي اللي بتستخدمها الـ resources بعد كده."
   },
   {
-   "id": "backend/6/0/8#q3",
-   "lessonKey": "backend/6/0/8",
+   "id": "backend/5/0/8#q3",
+   "lessonKey": "backend/5/0/8",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4852,8 +4852,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/9#q1",
-   "lessonKey": "backend/6/0/9",
+   "id": "backend/5/0/9#q1",
+   "lessonKey": "backend/5/0/9",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "مشكلة N+1 بتحصل إمتى؟",
@@ -4867,8 +4867,8 @@
    "why": "كل عنصر بيعمل query لوحده، فبتزيد مع العدد."
   },
   {
-   "id": "backend/6/0/9#q2",
-   "lessonKey": "backend/6/0/9",
+   "id": "backend/5/0/9#q2",
+   "lessonKey": "backend/5/0/9",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ eager loading بيقلل عدد الـ queries إزاي؟",
@@ -4882,8 +4882,8 @@
    "why": "بدل query لكل مستخدم، query واحد لكل الـ ids."
   },
   {
-   "id": "backend/6/0/9#q3",
-   "lessonKey": "backend/6/0/9",
+   "id": "backend/5/0/9#q3",
+   "lessonKey": "backend/5/0/9",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4897,8 +4897,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/10#q1",
-   "lessonKey": "backend/6/0/10",
+   "id": "backend/5/0/10#q1",
+   "lessonKey": "backend/5/0/10",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه الـ Query Builder بيستخدم `?` بدل القيم؟",
@@ -4912,8 +4912,8 @@
    "why": "القيم بتتبعت لوحدها، فمش بتتحول لجزء من الـ SQL."
   },
   {
-   "id": "backend/6/0/10#q2",
-   "lessonKey": "backend/6/0/10",
+   "id": "backend/5/0/10#q2",
+   "lessonKey": "backend/5/0/10",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ترتيب الـ clauses في الـ SQL الناتج؟",
@@ -4927,8 +4927,8 @@
    "why": "ده ترتيب SQL الصحيح."
   },
   {
-   "id": "backend/6/0/10#q3",
-   "lessonKey": "backend/6/0/10",
+   "id": "backend/5/0/10#q3",
+   "lessonKey": "backend/5/0/10",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4942,8 +4942,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/11#q1",
-   "lessonKey": "backend/6/0/11",
+   "id": "backend/5/0/11#q1",
+   "lessonKey": "backend/5/0/11",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ API Resource بتحمي إيه؟",
@@ -4957,8 +4957,8 @@
    "why": "شكل الرد بيتحدد صراحة، فمفيش تسريب."
   },
   {
-   "id": "backend/6/0/11#q2",
-   "lessonKey": "backend/6/0/11",
+   "id": "backend/5/0/11#q2",
+   "lessonKey": "backend/5/0/11",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "`ResourceCollection` بتعمل إيه؟",
@@ -4972,8 +4972,8 @@
    "why": "بتلف على العناصر و تطبق الـ resource على كل واحد."
   },
   {
-   "id": "backend/6/0/11#q3",
-   "lessonKey": "backend/6/0/11",
+   "id": "backend/5/0/11#q3",
+   "lessonKey": "backend/5/0/11",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -4987,8 +4987,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/14#q1",
-   "lessonKey": "backend/6/0/14",
+   "id": "backend/5/0/14#q1",
+   "lessonKey": "backend/5/0/14",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Policy بتنظم إيه؟",
@@ -5002,8 +5002,8 @@
    "why": "الـ Gate تعريف بسيط، الـ Policy بتنظم مجموعة صلاحيات لموديل."
   },
   {
-   "id": "backend/6/0/14#q2",
-   "lessonKey": "backend/6/0/14",
+   "id": "backend/5/0/14#q2",
+   "lessonKey": "backend/5/0/14",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ ability المجهولة بترجع إيه؟",
@@ -5017,8 +5017,8 @@
    "why": "مفيش تعريف معناها مفيش صلاحية."
   },
   {
-   "id": "backend/6/0/14#q3",
-   "lessonKey": "backend/6/0/14",
+   "id": "backend/5/0/14#q3",
+   "lessonKey": "backend/5/0/14",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5032,8 +5032,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/12#q1",
-   "lessonKey": "backend/6/0/12",
+   "id": "backend/5/0/12#q1",
+   "lessonKey": "backend/5/0/12",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ guard بيتأكد من الـ password إزاي؟",
@@ -5047,8 +5047,8 @@
    "why": "الـ hash مش رجوعي، فالمقارنة بتتم بالـ verify."
   },
   {
-   "id": "backend/6/0/12#q2",
-   "lessonKey": "backend/6/0/12",
+   "id": "backend/5/0/12#q2",
+   "lessonKey": "backend/5/0/12",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ logout بيعمل إيه في الـ guard؟",
@@ -5062,8 +5062,8 @@
    "why": "الجلسة بترجع guest بعد الـ logout."
   },
   {
-   "id": "backend/6/0/12#q3",
-   "lessonKey": "backend/6/0/12",
+   "id": "backend/5/0/12#q3",
+   "lessonKey": "backend/5/0/12",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5077,8 +5077,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/13#q1",
-   "lessonKey": "backend/6/0/13",
+   "id": "backend/5/0/13#q1",
+   "lessonKey": "backend/5/0/13",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ authorization middleware بترجع إيه لو ممنوع؟",
@@ -5092,8 +5092,8 @@
    "why": "403 Forbidden معناها معروف بس مش مسموح."
   },
   {
-   "id": "backend/6/0/13#q2",
-   "lessonKey": "backend/6/0/13",
+   "id": "backend/5/0/13#q2",
+   "lessonKey": "backend/5/0/13",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الفحص بيحصل إمتى بالنسبة للـ controller؟",
@@ -5107,8 +5107,8 @@
    "why": "الـ middleware بتحمي الـ controller من التنفيذ."
   },
   {
-   "id": "backend/6/0/13#q3",
-   "lessonKey": "backend/6/0/13",
+   "id": "backend/5/0/13#q3",
+   "lessonKey": "backend/5/0/13",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5122,8 +5122,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/15#q1",
-   "lessonKey": "backend/6/0/15",
+   "id": "backend/5/0/15#q1",
+   "lessonKey": "backend/5/0/15",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Event و الـ Listener بيربطوا إزاي؟",
@@ -5137,8 +5137,8 @@
    "why": "الاسم هو المفتاح اللي بيوصل الحدث بالمستمعين."
   },
   {
-   "id": "backend/6/0/15#q2",
-   "lessonKey": "backend/6/0/15",
+   "id": "backend/5/0/15#q2",
+   "lessonKey": "backend/5/0/15",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه بنستخدم events بدل كود مباشر؟",
@@ -5152,8 +5152,8 @@
    "why": "الإرسال و الإعدادات بيتنفذوا من غير ما يتلخبطوا في الـ controller."
   },
   {
-   "id": "backend/6/0/15#q3",
-   "lessonKey": "backend/6/0/15",
+   "id": "backend/5/0/15#q3",
+   "lessonKey": "backend/5/0/15",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5167,8 +5167,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/16#q1",
-   "lessonKey": "backend/6/0/16",
+   "id": "backend/5/0/16#q1",
+   "lessonKey": "backend/5/0/16",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Notification بتتبعت إزاي على أكتر من channel؟",
@@ -5182,8 +5182,8 @@
    "why": "كل channel ليه implementation بيتبعت عليه."
   },
   {
-   "id": "backend/6/0/16#q2",
-   "lessonKey": "backend/6/0/16",
+   "id": "backend/5/0/16#q2",
+   "lessonKey": "backend/5/0/16",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ database channel بيعمل إيه؟",
@@ -5197,8 +5197,8 @@
    "why": "ده اللي بيخلي الإشعارات تظهر جوه التطبيق."
   },
   {
-   "id": "backend/6/0/16#q3",
-   "lessonKey": "backend/6/0/16",
+   "id": "backend/5/0/16#q3",
+   "lessonKey": "backend/5/0/16",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5212,8 +5212,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/17#q1",
-   "lessonKey": "backend/6/0/17",
+   "id": "backend/5/0/17#q1",
+   "lessonKey": "backend/5/0/17",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Mailable بتجمع إيه؟",
@@ -5227,8 +5227,8 @@
    "why": "كل حاجة محتاجة الرسالة بتتحدد في الـ class."
   },
   {
-   "id": "backend/6/0/17#q2",
-   "lessonKey": "backend/6/0/17",
+   "id": "backend/5/0/17#q2",
+   "lessonKey": "backend/5/0/17",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه بنرندر الرسالة قبل الإرسال؟",
@@ -5242,8 +5242,8 @@
    "why": "لو الـ view غلط، أحسن نعرف قبل ما تتبعت."
   },
   {
-   "id": "backend/6/0/17#q3",
-   "lessonKey": "backend/6/0/17",
+   "id": "backend/5/0/17#q3",
+   "lessonKey": "backend/5/0/17",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5257,8 +5257,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/18#q1",
-   "lessonKey": "backend/6/0/18",
+   "id": "backend/5/0/18#q1",
+   "lessonKey": "backend/5/0/18",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Storage abstraction بيفيد في إيه؟",
@@ -5272,8 +5272,8 @@
    "why": "التبديل بين disk محلي و S3 مابيغيرش الكود."
   },
   {
-   "id": "backend/6/0/18#q2",
-   "lessonKey": "backend/6/0/18",
+   "id": "backend/5/0/18#q2",
+   "lessonKey": "backend/5/0/18",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "مين بيشتغل تحت `Storage` في Laravel؟",
@@ -5287,8 +5287,8 @@
    "why": "Laravel بيلف Flysystem بواجهة واحدة."
   },
   {
-   "id": "backend/6/0/18#q3",
-   "lessonKey": "backend/6/0/18",
+   "id": "backend/5/0/18#q3",
+   "lessonKey": "backend/5/0/18",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5302,8 +5302,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/19#q1",
-   "lessonKey": "backend/6/0/19",
+   "id": "backend/5/0/19#q1",
+   "lessonKey": "backend/5/0/19",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "dot notation في الـ config زي `app.name` بتقرا إيه؟",
@@ -5317,8 +5317,8 @@
    "why": "كل نقطة بتنزل مستوى في الشجرة."
   },
   {
-   "id": "backend/6/0/19#q2",
-   "lessonKey": "backend/6/0/19",
+   "id": "backend/5/0/19#q2",
+   "lessonKey": "backend/5/0/19",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه بنبعت default مع `config()`؟",
@@ -5332,8 +5332,8 @@
    "why": "قيمة افتراضية معناها سلوك محدد حتى لو الإعداد ناقص."
   },
   {
-   "id": "backend/6/0/19#q3",
-   "lessonKey": "backend/6/0/19",
+   "id": "backend/5/0/19#q3",
+   "lessonKey": "backend/5/0/19",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5347,8 +5347,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/20#q1",
-   "lessonKey": "backend/6/0/20",
+   "id": "backend/5/0/20#q1",
+   "lessonKey": "backend/5/0/20",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الأسطر المعلّقة في `.env` بتبدأ بإيه؟",
@@ -5362,8 +5362,8 @@
    "why": "أي سطر بيبدأ بـ `#` بيتجاهل."
   },
   {
-   "id": "backend/6/0/20#q2",
-   "lessonKey": "backend/6/0/20",
+   "id": "backend/5/0/20#q2",
+   "lessonKey": "backend/5/0/20",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "القيمة اللي فيها مسافة بتتكتب إزاي؟",
@@ -5377,8 +5377,8 @@
    "why": "التنصيص بيمنع الـ parser من قطع القيمة."
   },
   {
-   "id": "backend/6/0/20#q3",
-   "lessonKey": "backend/6/0/20",
+   "id": "backend/5/0/20#q3",
+   "lessonKey": "backend/5/0/20",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5392,8 +5392,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/21#q1",
-   "lessonKey": "backend/6/0/21",
+   "id": "backend/5/0/21#q1",
+   "lessonKey": "backend/5/0/21",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ context في الـ log بيفيد في إيه؟",
@@ -5407,8 +5407,8 @@
    "why": "من غيره السطر مش هتعرف هو عن أنهي عملية."
   },
   {
-   "id": "backend/6/0/21#q2",
-   "lessonKey": "backend/6/0/21",
+   "id": "backend/5/0/21#q2",
+   "lessonKey": "backend/5/0/21",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "مستويات PSR-3 بتبدأ من الأقل خطورة إزاي؟",
@@ -5422,8 +5422,8 @@
    "why": "الترتيب بيحدد إيه اللي يظهر حسب الإعداد."
   },
   {
-   "id": "backend/6/0/21#q3",
-   "lessonKey": "backend/6/0/21",
+   "id": "backend/5/0/21#q3",
+   "lessonKey": "backend/5/0/21",
    "phaseKey": "backend/6",
    "kind": "output",
    "options": [
@@ -5437,8 +5437,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/22#q1",
-   "lessonKey": "backend/6/0/22",
+   "id": "backend/5/0/22#q1",
+   "lessonKey": "backend/5/0/22",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Handler بيعمل إيه قبل ما يرد؟",
@@ -5452,8 +5452,8 @@
    "why": "التسجيل هو اللي بيخليك تتبع المشكلة بعدين."
   },
   {
-   "id": "backend/6/0/22#q2",
-   "lessonKey": "backend/6/0/22",
+   "id": "backend/5/0/22#q2",
+   "lessonKey": "backend/5/0/22",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه مابنكشفش تفاصيل الـ exception للمستخدم؟",
@@ -5467,8 +5467,8 @@
    "why": "رسالة عامة 500 أأمن من نص الـ error الحقيقي."
   },
   {
-   "id": "backend/6/0/22#q3",
-   "lessonKey": "backend/6/0/22",
+   "id": "backend/5/0/22#q3",
+   "lessonKey": "backend/5/0/22",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5482,8 +5482,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/23#q1",
-   "lessonKey": "backend/6/0/23",
+   "id": "backend/5/0/23#q1",
+   "lessonKey": "backend/5/0/23",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Queue بتأجل إيه؟",
@@ -5497,8 +5497,8 @@
    "why": "الـ worker بينفذ الشغل بعدين."
   },
   {
-   "id": "backend/6/0/23#q2",
-   "lessonKey": "backend/6/0/23",
+   "id": "backend/5/0/23#q2",
+   "lessonKey": "backend/5/0/23",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ job اللي فشل بيعمل إيه؟",
@@ -5512,8 +5512,8 @@
    "why": "الـ retries بتحل المشاكل المؤقتة زي timeout الشبكة."
   },
   {
-   "id": "backend/6/0/23#q3",
-   "lessonKey": "backend/6/0/23",
+   "id": "backend/5/0/23#q3",
+   "lessonKey": "backend/5/0/23",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5527,8 +5527,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/24#q1",
-   "lessonKey": "backend/6/0/24",
+   "id": "backend/5/0/24#q1",
+   "lessonKey": "backend/5/0/24",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Domain Event بيعبر عن إيه؟",
@@ -5542,8 +5542,8 @@
    "why": "زي `OrderPlaced`، و اسمه بصيغة اللي حصل."
   },
   {
-   "id": "backend/6/0/24#q2",
-   "lessonKey": "backend/6/0/24",
+   "id": "backend/5/0/24#q2",
+   "lessonKey": "backend/5/0/24",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ subscribers بتعرف الـ event إزاي؟",
@@ -5557,8 +5557,8 @@
    "why": "الـ bus بيجمّع الـ subscribers بمفتاح اسم الـ class."
   },
   {
-   "id": "backend/6/0/24#q3",
-   "lessonKey": "backend/6/0/24",
+   "id": "backend/5/0/24#q3",
+   "lessonKey": "backend/5/0/24",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5572,8 +5572,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/25#q1",
-   "lessonKey": "backend/6/0/25",
+   "id": "backend/5/0/25#q1",
+   "lessonKey": "backend/5/0/25",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ transaction بتضمن إيه؟",
@@ -5587,8 +5587,8 @@
    "why": "الـ atomicity هي اللي بتمنع التحويل النصفي."
   },
   {
-   "id": "backend/6/0/25#q2",
-   "lessonKey": "backend/6/0/25",
+   "id": "backend/5/0/25#q2",
+   "lessonKey": "backend/5/0/25",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "`rollback` بتعمل إيه؟",
@@ -5602,8 +5602,8 @@
    "why": "دي طريقة الإلغاء الآمن لو حاجة غلطت."
   },
   {
-   "id": "backend/6/0/25#q3",
-   "lessonKey": "backend/6/0/25",
+   "id": "backend/5/0/25#q3",
+   "lessonKey": "backend/5/0/25",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5617,8 +5617,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/26#q1",
-   "lessonKey": "backend/6/0/26",
+   "id": "backend/5/0/26#q1",
+   "lessonKey": "backend/5/0/26",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Job Batching بيحسب إيه؟",
@@ -5632,8 +5632,8 @@
    "why": "المجموعة ليها حالة واحدة بتجمع النتايج."
   },
   {
-   "id": "backend/6/0/26#q2",
-   "lessonKey": "backend/6/0/26",
+   "id": "backend/5/0/26#q2",
+   "lessonKey": "backend/5/0/26",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "لو job واحد فشل في الـ batch، الباقي بيعمل إيه؟",
@@ -5647,8 +5647,8 @@
    "why": "الـ batch بيستدعي `catch` في النهاية لو فيه فشل."
   },
   {
-   "id": "backend/6/0/26#q3",
-   "lessonKey": "backend/6/0/26",
+   "id": "backend/5/0/26#q3",
+   "lessonKey": "backend/5/0/26",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5662,8 +5662,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما الـ مثال اتشغل."
   },
   {
-   "id": "backend/6/0/27#q1",
-   "lessonKey": "backend/6/0/27",
+   "id": "backend/5/0/27#q1",
+   "lessonKey": "backend/5/0/27",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Scheduler بيقارن إيه؟",
@@ -5677,8 +5677,8 @@
    "why": "المهمة بتتنفذ بس لما التعبير يطابق."
   },
   {
-   "id": "backend/6/0/27#q2",
-   "lessonKey": "backend/6/0/27",
+   "id": "backend/5/0/27#q2",
+   "lessonKey": "backend/5/0/27",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ `*` في تعبير cron معناها إيه؟",
@@ -5692,8 +5692,8 @@
    "why": "النجمة بتخلي الحقل يقبل أي قيمة."
   },
   {
-   "id": "backend/6/0/27#q3",
-   "lessonKey": "backend/6/0/27",
+   "id": "backend/5/0/27#q3",
+   "lessonKey": "backend/5/0/27",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5707,8 +5707,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/28#q1",
-   "lessonKey": "backend/6/0/28",
+   "id": "backend/5/0/28#q1",
+   "lessonKey": "backend/5/0/28",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ TTL بيمثل إيه؟",
@@ -5722,8 +5722,8 @@
    "why": "بعد الـ TTL القيمة بتعتبر منتهية."
   },
   {
-   "id": "backend/6/0/28#q2",
-   "lessonKey": "backend/6/0/28",
+   "id": "backend/5/0/28#q2",
+   "lessonKey": "backend/5/0/28",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "`remember` بتعمل إيه؟",
@@ -5737,8 +5737,8 @@
    "why": "دي أشهر دالة cache في Laravel."
   },
   {
-   "id": "backend/6/0/28#q3",
-   "lessonKey": "backend/6/0/28",
+   "id": "backend/5/0/28#q3",
+   "lessonKey": "backend/5/0/28",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5752,8 +5752,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/30#q1",
-   "lessonKey": "backend/6/0/30",
+   "id": "backend/5/0/30#q1",
+   "lessonKey": "backend/5/0/30",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Lock بيمنع إيه؟",
@@ -5767,8 +5767,8 @@
    "why": "ده اللي بيمنع تكرار العملية زي الخصم مرتين."
   },
   {
-   "id": "backend/6/0/30#q2",
-   "lessonKey": "backend/6/0/30",
+   "id": "backend/5/0/30#q2",
+   "lessonKey": "backend/5/0/30",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "مين اللي يقدر يفك القفل؟",
@@ -5782,8 +5782,8 @@
    "why": "الملكية بتمنع حد تاني يفك قفل مش بتاعه."
   },
   {
-   "id": "backend/6/0/30#q3",
-   "lessonKey": "backend/6/0/30",
+   "id": "backend/5/0/30#q3",
+   "lessonKey": "backend/5/0/30",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5797,8 +5797,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/31#q1",
-   "lessonKey": "backend/6/0/31",
+   "id": "backend/5/0/31#q1",
+   "lessonKey": "backend/5/0/31",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ `X-RateLimit-Remaining` بتبين إيه؟",
@@ -5812,8 +5812,8 @@
    "why": "الـ client بيستخدمها عشان يبطّأ قبل 429."
   },
   {
-   "id": "backend/6/0/31#q2",
-   "lessonKey": "backend/6/0/31",
+   "id": "backend/5/0/31#q2",
+   "lessonKey": "backend/5/0/31",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ limiter بيحسب المحاولات على أساس إيه؟",
@@ -5827,8 +5827,8 @@
    "why": "المفتاح هو اللي بيحدد مين بيتحاسب على الطلبات."
   },
   {
-   "id": "backend/6/0/31#q3",
-   "lessonKey": "backend/6/0/31",
+   "id": "backend/5/0/31#q3",
+   "lessonKey": "backend/5/0/31",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5842,8 +5842,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/32#q1",
-   "lessonKey": "backend/6/0/32",
+   "id": "backend/5/0/32#q1",
+   "lessonKey": "backend/5/0/32",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ signature في الـ command بتحدد إيه؟",
@@ -5857,8 +5857,8 @@
    "why": "زي `user:promote {id}`."
   },
   {
-   "id": "backend/6/0/32#q2",
-   "lessonKey": "backend/6/0/32",
+   "id": "backend/5/0/32#q2",
+   "lessonKey": "backend/5/0/32",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الأمر المجهول بيرجع إيه؟",
@@ -5872,8 +5872,8 @@
    "why": "الـ kernel بيدوّر على الاسم و بيقول لو مش موجود."
   },
   {
-   "id": "backend/6/0/32#q3",
-   "lessonKey": "backend/6/0/32",
+   "id": "backend/5/0/32#q3",
+   "lessonKey": "backend/5/0/32",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5887,8 +5887,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/33#q1",
-   "lessonKey": "backend/6/0/33",
+   "id": "backend/5/0/33#q1",
+   "lessonKey": "backend/5/0/33",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "ليه بنطلع منطق البزنس من الـ controller؟",
@@ -5902,8 +5902,8 @@
    "why": "الـ controller يفضل رفيع و بينادي service."
   },
   {
-   "id": "backend/6/0/33#q2",
-   "lessonKey": "backend/6/0/33",
+   "id": "backend/5/0/33#q2",
+   "lessonKey": "backend/5/0/33",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ service بتتحقن إزاي؟",
@@ -5917,8 +5917,8 @@
    "why": "نفس فكرة الـ dependency injection."
   },
   {
-   "id": "backend/6/0/33#q3",
-   "lessonKey": "backend/6/0/33",
+   "id": "backend/5/0/33#q3",
+   "lessonKey": "backend/5/0/33",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5932,8 +5932,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/34#q1",
-   "lessonKey": "backend/6/0/34",
+   "id": "backend/5/0/34#q1",
+   "lessonKey": "backend/5/0/34",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Repository Pattern بيستحق إمتى؟",
@@ -5947,8 +5947,8 @@
    "why": "لو مالوش مبرر، بيبقى طبقة زيادة على الفاضي."
   },
   {
-   "id": "backend/6/0/34#q2",
-   "lessonKey": "backend/6/0/34",
+   "id": "backend/5/0/34#q2",
+   "lessonKey": "backend/5/0/34",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الكود بيستخدم إيه عشان يعزل الـ repository؟",
@@ -5962,8 +5962,8 @@
    "why": "الـ interface بيسمح بأكتر من implementation."
   },
   {
-   "id": "backend/6/0/34#q3",
-   "lessonKey": "backend/6/0/34",
+   "id": "backend/5/0/34#q3",
+   "lessonKey": "backend/5/0/34",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -5977,8 +5977,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/35#q1",
-   "lessonKey": "backend/6/0/35",
+   "id": "backend/5/0/35#q1",
+   "lessonKey": "backend/5/0/35",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ assertion بتعمل إيه؟",
@@ -5992,8 +5992,8 @@
    "why": "الفشل بيقولك الفرق بالظبط."
   },
   {
-   "id": "backend/6/0/35#q2",
-   "lessonKey": "backend/6/0/35",
+   "id": "backend/5/0/35#q2",
+   "lessonKey": "backend/5/0/35",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ test runner بيلف على الاختبارات إزاي؟",
@@ -6007,8 +6007,8 @@
    "why": "الملخص في الآخر هو اللي بيقول النتيجة."
   },
   {
-   "id": "backend/6/0/35#q3",
-   "lessonKey": "backend/6/0/35",
+   "id": "backend/5/0/35#q3",
+   "lessonKey": "backend/5/0/35",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -6022,8 +6022,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/36#q1",
-   "lessonKey": "backend/6/0/36",
+   "id": "backend/5/0/36#q1",
+   "lessonKey": "backend/5/0/36",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "أكبر مكسب أداء في Laravel بييجي من إيه؟",
@@ -6037,8 +6037,8 @@
    "why": "الـ N+1 هو السبب الأول لبطء الصفحات."
   },
   {
-   "id": "backend/6/0/36#q2",
-   "lessonKey": "backend/6/0/36",
+   "id": "backend/5/0/36#q2",
+   "lessonKey": "backend/5/0/36",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ `with()` بتعمل إيه؟",
@@ -6052,8 +6052,8 @@
    "why": "ده الـ eager loading اللي بيمنع N+1."
   },
   {
-   "id": "backend/6/0/36#q3",
-   "lessonKey": "backend/6/0/36",
+   "id": "backend/5/0/36#q3",
+   "lessonKey": "backend/5/0/36",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -6067,8 +6067,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/6/0/29#q1",
-   "lessonKey": "backend/6/0/29",
+   "id": "backend/5/0/29#q1",
+   "lessonKey": "backend/5/0/29",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ Redis بيخزن البيانات فين؟",
@@ -6082,8 +6082,8 @@
    "why": "الذاكرة هي سبب سرعته، و عشان كده البيانات مش دائمة بطبيعتها."
   },
   {
-   "id": "backend/6/0/29#q2",
-   "lessonKey": "backend/6/0/29",
+   "id": "backend/5/0/29#q2",
+   "lessonKey": "backend/5/0/29",
    "phaseKey": "backend/6",
    "kind": "concept",
    "prompt": "الـ TTL على مفتاح في Redis بيعمل إيه؟",
@@ -6097,8 +6097,8 @@
    "why": "الـ TTL هو اللي بيمنع المفاتيح المؤقتة تتراكم."
   },
   {
-   "id": "backend/6/0/29#q3",
-   "lessonKey": "backend/6/0/29",
+   "id": "backend/5/0/29#q3",
+   "lessonKey": "backend/5/0/29",
    "phaseKey": "backend/6",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
