@@ -50,3 +50,10 @@ source or position changes), then merge.
 This cost real time once: sentence fixes applied to `content/lessons.json` kept disappearing after
 each merge, so the readability count kept climbing back to where it started. After moving the same
 fixes into the part files the count held (147 to 29 flags).
+
+## Curriculum standard
+
+The governing document for any curriculum review is `docs/CURRICULUM-AUDIT.md`. It holds the
+framework in the user's own words plus the version 1.1 data correction and the operative rules
+(Backend first through all 14 stations as the reference model; other fields inventory-only until
+then; one verdict per lesson). Do not work from an older summary of it.
