@@ -1375,7 +1375,7 @@
   "topic": "Nginx",
   "sourceSlug": "d-nginx",
   "lang": "js",
-  "explanation": "الـ location في Nginx بيتطابق بترتيب محدد: المطابقة التامة الأول، بعدين أطول prefix. المثال بيطبق نفس القاعدة على URI و بيطلع أي location هيتنفذ. ده اللي بيحدد هل الطلب يروح لـ upstream و لا لملفات ثابتة.",
+  "explanation": "الـ location في Nginx بيتطابق بترتيب محدد: المطابقة التامة الأول، بعدين أطول prefix. المثال بيطبق نفس القاعدة على URI و بيطلع أي location هيتنفذ، و ده اللي بيحدد هل الطلب يروح لـ upstream و لا لملفات ثابتة.",
   "code": "const locations = [\n  { mod: \"exact\", path: \"/api/health\" },\n  { mod: \"prefix\", path: \"/api/\" },\n  { mod: \"prefix\", path: \"/\" },\n]\nconst match = uri => {\n  const exact = locations.find(l => l.mod === \"exact\" && l.path === uri)\n  if (exact) return exact\n  return locations\n    .filter(l => l.mod === \"prefix\" && uri.startsWith(l.path))\n    .sort((a, b) => b.path.length - a.path.length)[0]\n}\nfor (const uri of [\"/api/health\", \"/api/orders\", \"/img/logo.png\"]) {\n  console.log(uri, \"->\", match(uri).path)\n}",
   "expected": "/api/health -> /api/health\n/api/orders -> /api/\n/img/logo.png -> /\n",
   "exercise": "ضيف location تانية بـ prefix /img/ و شوف النتيجة اتغيرت إزاي.",
@@ -1850,7 +1850,7 @@
   "topic": "Event-Driven Architecture",
   "sourceSlug": "p-eda",
   "lang": "js",
-  "explanation": "في الـ event-driven architecture الجزء اللي بيحصل فيه حدث بينشره. أكتر من consumer بيسمعوا و يتصرفوا من غير ما الـ producer يعرفهم. المثال ده in-process بـ EventEmitter عشان يوضح الفكرة بس، مش message broker حقيقي.",
+  "explanation": "في الـ event-driven architecture الجزء اللي بيحصل فيه حدث بينشره، و أكتر من consumer بيسمعوا و يتصرفوا من غير ما الـ producer يعرفهم. المثال ده in-process بـ EventEmitter عشان يوضح الفكرة بس، مش message broker حقيقي.",
   "code": "import { EventEmitter } from 'node:events'\nconst bus = new EventEmitter()\nconst log = []\nbus.on('order.created', o => log.push('email:' + o.id))\nbus.on('order.created', o => log.push('stock:' + o.id))\nbus.emit('order.created', { id: 7 })\nconsole.log(log.join(' '))\nconsole.log(bus.listenerCount('order.created'))",
   "expected": "email:7 stock:7\n2\n",
   "exercise": "ضيف consumer تالت بيعمل push لـ invoice.",
@@ -2059,7 +2059,7 @@
   "topic": "Race Conditions",
   "sourceSlug": "p-pg-iso",
   "lang": "js",
-  "explanation": "الـ race condition بتحصل لما عمليتين تقروا نفس القيمة و بعدين كل واحدة تكتب فوق التانية فيضيع تحديث (lost update). المثال ده in-process في JavaScript بيوري نفس نوع المشكلة اللي الـ transaction isolation في قواعد البيانات بتحلها. الحل هنا طابور بيرتّب العمليات.",
+  "explanation": "الـ race condition بتحصل لما عمليتين تقروا نفس القيمة و بعدين كل واحدة تكتب فوق التانية فيضيع تحديث (lost update). المثال ده in-process في JavaScript بيوري نفس نوع المشكلة اللي الـ transaction isolation في قواعد البيانات بتحلها، و الحل هنا طابور بيرتّب العمليات.",
   "code": "let balance = 100\nconst sleep = ms => new Promise(r => setTimeout(r, ms))\nasync function withdraw(n) {\n  const seen = balance\n  await sleep(5)\n  balance = seen - n\n}\nawait Promise.all([withdraw(30), withdraw(50)])\nconsole.log('unsafe', balance)\nbalance = 100\nlet lock = Promise.resolve()\nconst safe = fn => (lock = lock.then(fn))\nawait Promise.all([safe(() => withdraw(30)), safe(() => withdraw(50))])\nconsole.log('safe', balance)",
   "expected": "unsafe 50\nsafe 20\n",
   "exercise": "ضيف سحب تالت بقيمة 10 في الحالتين.",
@@ -2344,7 +2344,7 @@
   "topic": "Low-Level Design",
   "sourceSlug": "refactoring-guru-patterns",
   "lang": "js",
-  "explanation": "الـ Low-Level Design هو تفصيل الكود جوه المكوّن الواحد: الكلاسات، المسؤوليات، و إزاي الأجزاء بتتكلم مع بعض. المثال هنا rate limiter بـ token bucket: كل عميل عنده رصيد توكنز بيتملى بمعدل ثابت. الطلب بياخد توكن. لو الرصيد خلص بيترفض. لاحظ إن كل المنطق في كلاس واحد مسؤول عن حاجة واحدة، و إن الوقت بيدخل كـ parameter عشان الاختبار يبقى محدد.",
+  "explanation": "الـ Low-Level Design هو تفصيل الكود جوه المكوّن الواحد: الكلاسات، المسؤوليات، و إزاي الأجزاء بتتكلم مع بعض. المثال هنا rate limiter بـ token bucket: كل عميل عنده رصيد توكنز بيتملى بمعدل ثابت، و الطلب بياخد توكن، و لو الرصيد خلص بيترفض. لاحظ إن كل المنطق في كلاس واحد مسؤول عن حاجة واحدة، و إن الوقت بيدخل كـ parameter عشان الاختبار يبقى محدد.",
   "code": "class TokenBucket {\n  constructor(capacity, refillPerSecond) {\n    this.capacity = capacity\n    this.refillPerSecond = refillPerSecond\n    this.tokens = capacity\n    this.last = 0\n  }\n  allow(nowMs) {\n    const elapsed = (nowMs - this.last) / 1000\n    this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.refillPerSecond)\n    this.last = nowMs\n    if (this.tokens >= 1) { this.tokens -= 1; return true }\n    return false\n  }\n}\n\nconst bucket = new TokenBucket(2, 1)\nconst calls = [0, 100, 200, 1200, 1300, 1400]\nfor (const t of calls) console.log(t + 'ms ->', bucket.allow(t) ? 'allowed' : 'rejected')\nconsole.log('tokens left:', bucket.tokens.toFixed(2))",
   "expected": "0ms -> allowed\n100ms -> allowed\n200ms -> rejected\n1200ms -> allowed\n1300ms -> rejected\n1400ms -> rejected\ntokens left: 0.40\n",
   "exercise": "خلّي الـ capacity 3 و شوف أي طلبات هتتغير.",
@@ -2537,7 +2537,7 @@
   "topic": "Inventory Management System",
   "sourceSlug": "odoo-18-inventory",
   "lang": "sql",
-  "explanation": "المخزون بيتحجز بـ conditional update واحد، مش read ثم write. الشرط `on_hand - reserved >= 3` جوه الـ update معناه: احجز بس لو المتاح فعلاً يكفي. لو ماكفاش الـ update بيمس 0 صفوف. كده مفيش حالة إن اتنين طلبوا نفس آخر قطعة في نفس اللحظة و الاتنين نجحوا.",
+  "explanation": "المخزون بيتحجز بـ conditional update واحد، مش read ثم write. الشرط `on_hand - reserved >= 3` جوه الـ update معناه: احجز بس لو المتاح فعلاً يكفي، و لو ماكفاش الـ update بيمس 0 صفوف. كده مفيش حالة إن اتنين طلبوا نفس آخر قطعة في نفس اللحظة و الاتنين نجحوا.",
   "code": "create table stock (sku text primary key, on_hand int not null, reserved int not null default 0);\ninsert into stock values ('A-1', 5, 0), ('B-2', 1, 0);\n\n-- محاولة حجز 3 من A-1، و المتاح 5\nupdate stock set reserved = reserved + 3\nwhere sku = 'A-1' and on_hand - reserved >= 3\nreturning sku, reserved;\n\n-- محاولة حجز 5 من B-2، و المتاح 1 بس\nupdate stock set reserved = reserved + 5\nwhere sku = 'B-2' and on_hand - reserved >= 5\nreturning sku, reserved;\n\nselect sku, on_hand, reserved, on_hand - reserved as available\nfrom stock order by sku;",
   "expected": "sku | reserved\n----+---------\nA-1 | 3\n\n(0 rows)\n\nsku | on_hand | reserved | available\n----+---------+----------+----------\nA-1 | 5       | 3        | 2\nB-2 | 1       | 0        | 1",
   "exercise": "زوّد عمود `damaged` و اطرحه من المتاح جوه نفس الشرط.",
@@ -5348,6 +5348,49 @@
   "estMinutes": 35,
   "status": "published",
   "checkedAt": "2026-12-06"
+ },
+ {
+  "key": "backend/6/0/22",
+  "trackSlug": "backend",
+  "phaseOrder": 6,
+  "topic": "async/await: أول دالة غير متزامنة",
+  "sourceSlug": "mdn-async-function",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 8,
+  "sections": [
+   {
+    "heading": "الـ async function بترجّع Promise",
+    "body": "لما بتكتب async قبل تعريف الدالة، الدالة دي بترجّع Promise دايماً. الصفحة الرسمية بتقول إن كل نداء بيرجّع Promise جديد، و القيمة اللي بترجّعها الدالة بتبقى قيمة الـ Promise.",
+    "quotes": [
+     "An async function declaration creates an AsyncFunction object.",
+     "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function"
+    ]
+   },
+   {
+    "heading": "الـ await بيستنى الـ Promise",
+    "body": "جوه الدالة الـ async تقدر تستخدم await قبل أي حاجة بترجّع Promise. الـ await بيوقف تنفيذ الدالة لحد ما الـ Promise تتحل أو ترفض، من غير ما يوقف باقي البرنامج.",
+    "quotes": [
+     "The await keyword is permitted within the function body, enabling asynchronous, promise-based behavior to be written in a cleaner style",
+     "Await expressions make promise-returning functions behave as though they're synchronous by suspending execution until the returned promise is fulfilled or rejected"
+    ]
+   },
+   {
+    "heading": "الغلط بيتقبض بـ try/catch",
+    "body": "لو الـ Promise اترفضت، الـ await بيرمي الغلط جوه الدالة. عشان كده بتحط الكود جوه try، و بتقبض الغلط في catch زي أي كود متزامن.",
+    "quotes": [
+     "Use of async and await enables the use of ordinary try / catch blocks around asynchronous code.",
+     "or rejected with an exception uncaught within the async function"
+    ]
+   }
+  ],
+  "exercise": "اكتب دالة async بتقرا بيانات من API وهمي بترجّع Promise، و استخدم await و try/catch، و اشرح إيه اللي بيحصل لو الـ Promise اترفضت.",
+  "passCheck": [
+   "الـ async function و إنها بترجّع Promise مذكورين",
+   "الـ await و إنه بيوقف الدالة لحد ما الـ Promise تتحل مذكورين",
+   "الـ try/catch للغلط مذكورين"
+  ]
  },
  {
   "key": "backend/6/0/3",
@@ -14038,7 +14081,7 @@
   "topic": "Page Cache & Buffered I/O",
   "sourceSlug": "cf-ostep",
   "lang": "python",
-  "explanation": "الكتابة على الملف بتمر بالـ page cache الأول، فالبيانات بتتجمع في الذاكرة قبل ما تنزل للقرص. عشان كده حجم الملف على القرص ممكن يفضل صفر لحد ما تعمل flush أو تقفل الملف. ده مش معناه إن الكتابة ضاعت.",
+  "explanation": "الكتابة على الملف بتمر بالـ page cache الأول، فالبيانات بتتجمع في الذاكرة قبل ما تنزل للقرص. عشان كده حجم الملف على القرص ممكن يفضل صفر لحد ما تعمل flush أو تقفل الملف، و ده مش معناه إن الكتابة ضاعت.",
   "code": "import os\nf = open('log.txt', 'w')\nf.write('first line\\n')\nbefore = os.path.getsize('log.txt')\nf.flush()\nafter = os.path.getsize('log.txt')\nf.close()\nprint('before flush', before, '| after flush', after)",
   "expected": "before flush 0 | after flush 11\n",
   "exercise": "غيّر النص لسطرين و شغّل تاني، و شوف الرقمين قبل و بعد الـ flush و اشرح الفرق.",
@@ -15045,6 +15088,46 @@
   "checkedAt": "2026-12-09"
  },
  {
+  "key": "devops/2/0/14",
+  "trackSlug": "devops",
+  "phaseOrder": 2,
+  "topic": "class في Python: أول تعريف",
+  "sourceSlug": "python-classes",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 7,
+  "sections": [
+   {
+    "heading": "الـ class بتعمل نوع جديد",
+    "body": "الـ class في Python بتعرّف نوع جديد من الـ objects، و كل نسخة (instance) بتتعمل منه ليها بياناتها لوحدها. الصفحة الرسمية بتقول إن تعريف class جديد بيعمل نوع جديد يسمح بعمل instances منه.",
+    "quotes": [
+     "Creating a new class creates a new type of object, allowing new instances of that type to be made."
+    ]
+   },
+   {
+    "heading": "الـ attributes بتحفظ الحالة",
+    "body": "كل instance بتقدر تحط عليها attributes بتحفظ حالتها، و دي الحاجة اللي بتفرّق instance عن التانية.",
+    "quotes": [
+     "Each class instance can have attributes attached to it for maintaining its state."
+    ]
+   },
+   {
+    "heading": "الـ method بتبقى مربوطة بالـ instance",
+    "body": "لما تحط دالة جوه الـ class، بتبقى method على الـ instance. الـ method بتشتغل زي أي دالة عادية في نطاق الـ module، و الـ instance بتوصلها كأول argument.",
+    "quotes": [
+     "Methods may reference global names in the same way as ordinary functions."
+    ]
+   }
+  ],
+  "exercise": "اكتب class بسيط اسمه Server فيه host و port، و method بترجّع string فيه الاتنين، و اعمل منه instance و اطبع الناتج.",
+  "passCheck": [
+   "الـ class كنوع جديد و الـ instance مذكورين",
+   "الـ attributes و حفظ الحالة مذكورين",
+   "الـ method و ربطها بالـ instance مذكورين"
+  ]
+ },
+ {
   "key": "devops/2/0/2",
   "trackSlug": "devops",
   "phaseOrder": 2,
@@ -15900,7 +15983,7 @@
   "topic": "Rebase vs Merge",
   "sourceSlug": "git-book",
   "lang": "bash",
-  "explanation": "الدمج بيحافظ على التاريخ المتفرع و بيعمل commit بوالدين. الـ rebase بيعيد كتابة الـ commits فوق الفرع الهدف فالتاريخ يبقى خط واحد. الاختيار بيعتمد على هل التاريخ المتفرع مهم للفريق ولا عايزين تاريخ نظيف خطي.",
+  "explanation": "الدمج بيحافظ على التاريخ المتفرع و بيعمل commit بوالدين، و الـ rebase بيعيد كتابة الـ commits فوق الفرع الهدف فالتاريخ يبقى خط واحد. الاختيار بيعتمد على هل التاريخ المتفرع مهم للفريق ولا عايزين تاريخ نظيف خطي.",
   "code": "git init -q -b main r && cd r\ngit config user.email a@b && git config user.name a\necho a > f.txt && git add . && git commit -qm a\ngit checkout -qb feat\necho b >> f.txt && git commit -qam b\ngit checkout -q main\necho c > g.txt && git add . && git commit -qm c\ngit merge -q --no-ff feat -m m\nmp=$(git cat-file -p HEAD | grep -c '^parent')\ncd .. && git init -q -b main r2 && cd r2\ngit config user.email a@b && git config user.name a\necho a > f.txt && git add . && git commit -qm a\ngit checkout -qb feat\necho b >> f.txt && git commit -qam b\ngit checkout -q main\necho c > g.txt && git add . && git commit -qm c\ngit checkout -q feat && git rebase -q main\nrp=$(git cat-file -p HEAD | grep -c '^parent')\necho \"merge parents $mp | rebase parents $rp\"",
   "expected": "merge parents 2 | rebase parents 1\n",
   "exercise": "قارن git log --graph --oneline في الحالتين، و شوف شكل التاريخ اختلف إزاي.",
@@ -17366,7 +17449,7 @@
    },
    {
     "heading": "ليه JSON بالذات",
-    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب. تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
+    "body": "لأنه نص. تقدر تقراه بعينك، و تقدر تبعته لخدمة على الويب، و تقدر ترجع تحمّله في اللعبة من غير ما تعتمد على صيغة ثنائية خاصة.",
     "quotes": [
      "you can use JSON Serialization to interact with web services, or to easily pack and unpack data to a text-based format"
     ]
@@ -17376,8 +17459,7 @@
   "passCheck": [
    "الـ class فيه التلات حقول بعلامة Serializable",
    "مكتوب إن الحقل غير المتعلّم مش بيتحفظ"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/10/0/11",
@@ -17392,7 +17474,7 @@
   "sections": [
    {
     "heading": "الملف النصي بيتحول asset",
-    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset. الصيغ المدعومة بتشمل json و csv و xml و yaml. ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
+    "body": "لما تحط ملف نصي في مجلد المشروع. Unity بتحوله لـ Text Asset، و الصيغ المدعومة بتشمل json و csv و xml و yaml، و ده اللي يخلي المحتوى و الإعدادات تبقى ملفات تقدر تعدلها من غير ما تلمس الكود.",
     "quotes": [
      "Text assets are a format for imported text files.",
      "When you drop a text file into your Project folder, Unity converts it to a Text Asset.",
@@ -17411,8 +17493,7 @@
   "passCheck": [
    "الملف بصيغة من الصيغ المدعومة",
    "مكان القراءة في الكود مكتوب باسم السكربت"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "lang": "csharp",
@@ -17514,7 +17595,7 @@
   "sections": [
    {
     "heading": "البول بيقلل تكلفة الإنشاء",
-    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني. الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر. ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
+    "body": "الـ ObjectPool class بتعمل بول من الكائنات بتترجع تستخدم تاني، و الهدف إنك تقلل تكلفة الإنشاء و التدمير المتكرر، و ده أهم في الرصاص و الأعداء اللي بيتكرروا كل لحظة.",
     "quotes": [
      "A stack-based pool of object instances of type T, which implements the IObjectPool interface.",
      "Use this class to create a pool of object instances that can be reused to reduce the overhead of instantiating and destroying objects frequently."
@@ -17522,7 +17603,7 @@
    },
    {
     "heading": "الـ Get و الـ Release",
-    "body": "الـ Get بتجيب نسخة من البول. لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor. الـ Release بترجع النسخة للبول تاني.",
+    "body": "الـ Get بتجيب نسخة من البول، و لو البول فاضي بتتعمل نسخة جديدة بالدالة اللي بتبعتها في الـ constructor، و الـ Release بترجع النسخة للبول تاني.",
     "quotes": [
      "If the pool is empty then a new instance is created using the method passed as the createFunc parameter to the constructor."
     ]
@@ -17532,8 +17613,7 @@
   "passCheck": [
    "البول متعمل بأقصى حجم محدد",
    "سلوك النسخة عند أقصى حجم مكتوب من الصفحة"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "lang": "csharp",
@@ -17656,14 +17736,14 @@
   "sections": [
    {
     "heading": "الـ assembly ملف JSON",
-    "body": "في Unity تقدر تقسّم الكود لـ assemblies. ملف الـ Assembly Definition نفسه ملف JSON. فيه الـ references اللي بتحدد مين يشوف مين.",
+    "body": "في Unity تقدر تقسّم الكود لـ assemblies، و ملف الـ Assembly Definition نفسه ملف JSON، و فيه الـ references اللي بتحدد مين يشوف مين.",
     "quotes": [
      "Assembly Definition and Assembly Definition Reference assets are JSON files."
     ]
    },
    {
     "heading": "تعدله من بره المحرر",
-    "body": "تقدر تعدل الملف من الـ Inspector. تقدر كمان تعدل الـ JSON نفسه بأداة خارجية. ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
+    "body": "تقدر تعدل الملف من الـ Inspector، و تقدر كمان تعدل الـ JSON نفسه بأداة خارجية، و ده اللي يخلي اتجاه الاعتماديات حاجة تقدر تراجعها في الـ diff.",
     "quotes": [
      "You can edit the asset files inside the Unity Editor using the Inspector window, but you can also modify the JSON content directly with an external tool."
     ]
@@ -17673,8 +17753,7 @@
   "passCheck": [
    "كل reference مكتوب باسمه",
    "كل reference ليه حكم واضح بالشيل أو الإبقاء و السبب"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/11/0/0",
@@ -17808,8 +17887,7 @@
   "passCheck": [
    "الحساب مكتوب بالأرقام (20 و 10)",
    "الأثر على الاستجابة مكتوب من نص الصفحة"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/11/0/3",
@@ -17864,7 +17942,7 @@
    },
    {
     "heading": "أساس لكل حاجة",
-    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي. الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
+    "body": "أنظمة الـ RPC و إنشاء الكائنات و الـ NetworkVariables كلها متعتمدة على وجود المكونات دي، و الكائن بيشتغل في client-server و في distributed authority بنفس الشكل.",
     "quotes": [
      "NetworkObjects are session-mode agnostic and used in both client-server and distributed authority contexts."
     ]
@@ -17874,8 +17952,7 @@
   "passCheck": [
    "المكونين المطلوبين مكتوبين بالاسم",
    "مكون الحالة المتزامنة متحدد"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/11/0/5",
@@ -17890,7 +17967,7 @@
   "sections": [
    {
     "heading": "تزامن مستمر مش رسالة",
-    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر. ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
+    "body": "الـ NetworkVariables طريقة لتزامن خصائص بين السيرفر و العملاء بشكل مستمر، و ده اللي بيفرقها عن الـ RPC و الرسائل المخصصة اللي بتبقى لحظية و مش بتوصل لحد مش متصل وقت الإرسال.",
     "quotes": [
      "are a way of synchronizing properties between servers and clients in a persistent manner",
      "New clients joining the game (also referred to as late-joining clients)"
@@ -17908,8 +17985,7 @@
   "passCheck": [
    "المتغير متحوّل لـ NetworkVariable",
    "حالة اللاعب المتأخر مكتوبة من نص الصفحة"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/11/0/6",
@@ -17989,7 +18065,7 @@
   "sections": [
    {
     "heading": "المشكلة",
-    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب. من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال. يستقبل الحالة و يرسمها.",
+    "body": "الـ latency و الـ jitter بيأثروا على تجربة اللاعب، و من غير أي تعويض العميل بيعمل حاجتين بس: يبعت الإدخال، و يستقبل الحالة و يرسمها.",
     "quotes": [
      "latency and jitter can negatively affect gameplay experience for users",
      "Without any kind of compensation for latency, the client performs two simple operations: Sends inputs from the client to the server Receives states from the server and renders them"
@@ -18008,8 +18084,7 @@
   "passCheck": [
    "طريقة الرسم بين حالتين مكتوبة",
    "المقارنة بين السلاسة و القفز مبررة"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/11/0/9",
@@ -19422,7 +19497,7 @@
    },
    {
     "heading": "ليه ترتيب التنفيذ يهمك",
-    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم. أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
+    "body": "معرفة الترتيب بتخليك تظبط و تعمل optimize: مثلاً عايز شغل تحضيري يحصل قبل أول فريم، أو سكربت بيدير محرك عربية يشتغل قبل اللي بيدير الستيرنج.",
     "quotes": [
      "For example, you might need to ensure some setup work always happens before the first frame update, or that scripts controlling the engine of a vehicle always run before those that control its steering."
     ]
@@ -19433,8 +19508,7 @@
    "الـ loop و مكوناتها مذكورة",
    "الـ event functions كطريقة للوصول للحلقة مذكورة",
    "مثال ترتيب تنفيذ مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/1",
@@ -19503,7 +19577,7 @@
    },
    {
     "heading": "الفايدة على الأداء",
-    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة. كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
+    "body": "الصفحة بتعدّ الفوايد: حمل أقل في الـ broad phase لأن النظام بيتخطى مجموعات كاملة، و كفاءة أعلى في الـ narrow phase لأنه بيركز على التصادمات اللي ليها معنى.",
     "quotes": [
      "Reduced broad phase workload: The physics system skips entire groups of objects when calculating potential collisions."
     ]
@@ -19513,8 +19587,7 @@
   "passCheck": [
    "دور المصفوفة مذكور",
    "أثر الـ layer-based filtering على الأداء مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/11",
@@ -19544,7 +19617,7 @@
    },
    {
     "heading": "ليه أكتر من profile",
-    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل. بتتقدر تحدد scenes معينة لكل profile. بتتحفظ كـ asset جاهز للـ version control.",
+    "body": "الـ build profiles بتخليك تحفظ أكتر من إعداد بناء مستقل، و بتتقدر تحدد scenes معينة لكل profile، و بتتحفظ كـ asset جاهز للـ version control.",
     "quotes": [
      "Build profiles allow you to save multiple independent build configurations."
     ]
@@ -19554,8 +19627,7 @@
   "passCheck": [
    "تعريف الـ build profile مذكور",
    "مكان النافذة مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/12",
@@ -19611,7 +19683,7 @@
   "sections": [
    {
     "heading": "الـ GameObject هو الوحدة الأساسية",
-    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject. من الشخصيات و البيئة للكاميرات و الأضواء.",
+    "body": "الـ GameObjects هي البلوكات الأساسية في أي مشروع Unity: كل حاجة بتتعامل معاها في الـ scene هي GameObject، من الشخصيات و البيئة للكاميرات و الأضواء.",
     "quotes": [
      "GameObjects are the essential building blocks of any Unity project.",
      "Everything you interact with in a Unity scene is a GameObject, from characters and environments, to cameras and lights."
@@ -19626,7 +19698,7 @@
    },
    {
     "heading": "السلوك جاي من الـ components",
-    "body": "السلوك و الشكل مش جوه الـ GameObject. لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
+    "body": "السلوك و الشكل مش جوه الـ GameObject، لكن في الـ components اللي بتضيفها: صفحة الصفحة بتقول إنك تضيف و تدير components اللي بتحدد سلوك و وظيفة الـ GameObject.",
     "quotes": [
      "Add components to GameObjects Add, create, and manage components that define GameObject behavior and functionality."
     ]
@@ -19636,8 +19708,7 @@
   "passCheck": [
    "الـ GameObject كبلوك أساسي مذكور",
    "إن السلوك من الـ components مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/3",
@@ -19699,7 +19770,7 @@
    },
    {
     "heading": "السكربت ملف عادي",
-    "body": "بتعمل سكربت MonoBehaviour من المحرر. الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
+    "body": "بتعمل سكربت MonoBehaviour من المحرر، و الملف بيتفتح في محرر كود (Visual Studio افتراضيًا) و انت بتكتب فيه الكلاس اللي بيورث من MonoBehaviour.",
     "quotes": [
      "You can create new MonoBehaviour scripts in the Editor as described in Create scripts."
     ]
@@ -19716,8 +19787,7 @@
   "passCheck": [
    "ربط السكربت بالـ GameObject مذكور",
    "Start و Update كـ hooks مذكورين"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/5",
@@ -19772,7 +19842,7 @@
   "sections": [
    {
     "heading": "الـ prefab بيعمل إيه",
-    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة. النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
+    "body": "الـ prefab بيخليك تعيد استخدام إعداد GameObject في أكتر من مكان في نفس الـ scene أو بين scenes مختلفة، و النظام بيخلي كل النسخ متزامنة: لو غيّرت الـ prefab asset. Unity بتحدّث كل الـ instances.",
     "quotes": [
      "You can use prefabs to reuse GameObject configurations in multiple places in a scene or across different scenes in your project.",
      "The prefab system keeps all copies of a GameObject in sync, so when you make changes to a prefab asset, Unity updates all instances of that prefab automatically."
@@ -19798,8 +19868,7 @@
   "passCheck": [
    "فكرة التزامن بين النسخ مذكورة",
    "الـ instantiation وقت التشغيل مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/7",
@@ -19821,7 +19890,7 @@
    },
    {
     "heading": "المحور بيديك رقم",
-    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح. لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
+    "body": "المحور الافتراضي (virtual axis) مربوط بكنترول زي زرار أو مفتاح، و لما المستخدم يفعّله المحور بياخد قيمة بين -1 و 1 تقدر تستخدمها في السكربت.",
     "quotes": [
      "A virtual axis (plural: axes) is mapped to a control, such as a button or a key. When the user activates the control, the axis receives a value in the range of [-1..1]."
     ]
@@ -19838,8 +19907,7 @@
   "passCheck": [
    "Input Manager كتعريف محاور مذكور",
    "تحذير الـ legacy مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/8",
@@ -19854,7 +19922,7 @@
   "sections": [
    {
     "heading": "الاستيراد بيعمل metadata",
-    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع. بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
+    "body": "أثناء الاستيراد Unity بتعمل metadata عن كل asset: إعدادات الاستيراد و مكان استخدامه في المشروع، و بتدي الـ asset معرّف فريد و بتعمل ملف .meta و بعدين تعالج الـ asset.",
     "quotes": [
      "As part of the importing process, Unity creates metadata about any assets you import into your project.",
      "Assigns the asset a unique ID."
@@ -19869,7 +19937,7 @@
    },
    {
     "heading": "ملف الـ .meta",
-    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد. لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
+    "body": "Unity بتعمل ملف .meta لكل فولدر و ملف في Assets و بتخزنه في نفس المكان؛ الملف فيه الـ ID و قيم إعدادات الاستيراد، و لو غيّرت الإعدادات بتتكتب فيه و الـ asset بيتعاد استيراده.",
     "quotes": [
      "The.meta files contain the unique ID assigned to the asset, and values for all the asset's import settings."
     ]
@@ -19879,8 +19947,7 @@
   "passCheck": [
    "الـ ID الفريد مذكور",
    "دور ملف الـ .meta مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/5/0/9",
@@ -19902,7 +19969,7 @@
    },
    {
     "heading": "الوقت في اللعبة مقابل الوقت الحقيقي",
-    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها. بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
+    "body": "الصفحة بتفصل بين وقت اللعبة و الوقت الحقيقي و العلاقة القابلة للضبط بينهم و أثرها، و بين تقنيات المحرك للتعويض عن تغيّر الوقت و الـ frame rate.",
     "quotes": [
      "In-game time and real time The configurable relationship between in-game time and real time and the potential effects."
     ]
@@ -19920,8 +19987,7 @@
    "كلاس Time مذكور",
    "العلاقة بين وقت اللعبة و الوقت الحقيقي مذكورة",
    "أثر تجاهل تغيّر الوقت مذكور"
-  ],
-  "explanation": ""
+  ]
  },
  {
   "key": "game-dev/6/0/0",

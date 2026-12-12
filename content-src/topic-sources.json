@@ -105,5 +105,7 @@
  "game-dev/12/0/8": "unity-ads-sdk",
  "game-dev/12/0/9": "unity-analytics",
  "game-dev/12/0/10": "gplay-app-content",
- "game-dev/11/0/9": "unity-multiplayer-services"
+ "game-dev/11/0/9": "unity-multiplayer-services",
+ "backend/6/0/22": "mdn-async-function",
+ "devops/2/0/14": "python-classes"
 }

@@ -12510,6 +12510,51 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
+  "id": "backend/6/0/22#q1",
+  "lessonKey": "backend/6/0/22",
+  "phaseKey": "backend/6",
+  "kind": "concept",
+  "prompt": "الدالة اللي قبلها async بترجّع إيه؟",
+  "options": [
+   "Promise",
+   "string",
+   "undefined دايماً",
+   "array"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة الرسمية بتقول إن كل نداء بترجّع Promise."
+ },
+ {
+  "id": "backend/6/0/22#q2",
+  "lessonKey": "backend/6/0/22",
+  "phaseKey": "backend/6",
+  "kind": "concept",
+  "prompt": "الـ await بيعمل إيه جوه الدالة؟",
+  "options": [
+   "بيوقف تنفيذ الدالة لحد ما الـ Promise تتحل أو ترفض",
+   "بيوقف البرنامج كله",
+   "بيشغّل الدالة تاني",
+   "بيحوّل الـ Promise لـ string"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة الرسمية بتوصف الـ await إنه بيعلّق التنفيذ لحد ما الـ Promise تتحل أو ترفض."
+ },
+ {
+  "id": "backend/6/0/22#q3",
+  "lessonKey": "backend/6/0/22",
+  "phaseKey": "backend/6",
+  "kind": "concept",
+  "prompt": "لو الـ Promise اترفضت جوه دالة async، الغلط بيتقبض إزاي؟",
+  "options": [
+   "بـ try/catch حوالين الـ await",
+   "بـ console.log",
+   "بـ return false",
+   "مش بيتقبض خالص"
+  ],
+  "correctIndex": 0,
+  "why": "الـ await بيرمي الغلط، فبتقبضه بـ try/catch."
+ },
+ {
   "id": "backend/6/0/3#q1",
   "lessonKey": "backend/6/0/3",
   "phaseKey": "backend/6",
@@ -33298,6 +33343,51 @@
   ],
   "correctIndex": 0,
   "why": "100000 بايت = 100 كيلو محجوزة، و 5000 بايت بتاخد بلوكين 4 كيلو = 8."
+ },
+ {
+  "id": "devops/2/0/14#q1",
+  "lessonKey": "devops/2/0/14",
+  "phaseKey": "devops/2",
+  "kind": "concept",
+  "prompt": "تعريف class جديد بيعمل إيه؟",
+  "options": [
+   "نوع جديد من الـ objects تقدر تعمل منه instances",
+   "ملف جديد",
+   "متغير عام",
+   "module جديد"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة الرسمية بتقول إنه بيعمل نوع جديد يسمح بعمل instances."
+ },
+ {
+  "id": "devops/2/0/14#q2",
+  "lessonKey": "devops/2/0/14",
+  "phaseKey": "devops/2",
+  "kind": "concept",
+  "prompt": "الـ attributes على الـ instance بتعمل إيه؟",
+  "options": [
+   "بتحفظ حالة الـ instance",
+   "بتمسح الـ class",
+   "بتعرّف module",
+   "بتعمل import"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة الرسمية بتقول إن الـ attributes بتحفظ الحالة."
+ },
+ {
+  "id": "devops/2/0/14#q3",
+  "lessonKey": "devops/2/0/14",
+  "phaseKey": "devops/2",
+  "kind": "concept",
+  "prompt": "لما تستدعي method من instance، بيتبعت إيه مع الدالة؟",
+  "options": [
+   "الـ instance نفسها",
+   "نسخة من الـ class",
+   "لاشيء",
+   "الـ module"
+  ],
+  "correctIndex": 0,
+  "why": "الصفحة الرسمية بتشرح إن الـ instance و الدالة بيتبقوا method object مع بعض."
  },
  {
   "id": "devops/2/0/2#q1",

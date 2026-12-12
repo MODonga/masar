@@ -1,0 +1,203 @@
+{
+ "sources": [
+  {
+   "slug": "mdn-async-function",
+   "name": "MDN: async function",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+   "version": "MDN Web Docs (accessed 2026-12-12)",
+   "kind": "official-docs",
+   "pageTitle": "async function - JavaScript | MDN",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  },
+  {
+   "slug": "python-classes",
+   "name": "Python Tutorial: Classes",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "version": "Python 3 documentation (accessed 2026-12-12)",
+   "kind": "official-docs",
+   "pageTitle": "9. Classes — Python 3 documentation",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12",
+   "humanUrl": ""
+  }
+ ],
+ "lessons": [
+  {
+   "key": "backend/6/0/22",
+   "trackSlug": "backend",
+   "phaseOrder": 6,
+   "topic": "async/await: أول دالة غير متزامنة",
+   "sourceSlug": "mdn-async-function",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 8,
+   "sections": [
+    {
+     "heading": "الـ async function بترجّع Promise",
+     "body": "لما بتكتب async قبل تعريف الدالة، الدالة دي بترجّع Promise دايماً. الصفحة الرسمية بتقول إن كل نداء بيرجّع Promise جديد، و القيمة اللي بترجّعها الدالة بتبقى قيمة الـ Promise.",
+     "quotes": [
+      "An async function declaration creates an AsyncFunction object.",
+      "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function"
+     ]
+    },
+    {
+     "heading": "الـ await بيستنى الـ Promise",
+     "body": "جوه الدالة الـ async تقدر تستخدم await قبل أي حاجة بترجّع Promise. الـ await بيوقف تنفيذ الدالة لحد ما الـ Promise تتحل أو ترفض، من غير ما يوقف باقي البرنامج.",
+     "quotes": [
+      "The await keyword is permitted within the function body, enabling asynchronous, promise-based behavior to be written in a cleaner style",
+      "Await expressions make promise-returning functions behave as though they're synchronous by suspending execution until the returned promise is fulfilled or rejected"
+     ]
+    },
+    {
+     "heading": "الغلط بيتقبض بـ try/catch",
+     "body": "لو الـ Promise اترفضت، الـ await بيرمي الغلط جوه الدالة. عشان كده بتحط الكود جوه try، و بتقبض الغلط في catch زي أي كود متزامن.",
+     "quotes": [
+      "Use of async and await enables the use of ordinary try / catch blocks around asynchronous code.",
+      "or rejected with an exception uncaught within the async function"
+     ]
+    }
+   ],
+   "exercise": "اكتب دالة async بتقرا بيانات من API وهمي بترجّع Promise، و استخدم await و try/catch، و اشرح إيه اللي بيحصل لو الـ Promise اترفضت.",
+   "passCheck": [
+    "الـ async function و إنها بترجّع Promise مذكورين",
+    "الـ await و إنه بيوقف الدالة لحد ما الـ Promise تتحل مذكورين",
+    "الـ try/catch للغلط مذكورين"
+   ]
+  },
+  {
+   "key": "devops/2/0/14",
+   "trackSlug": "devops",
+   "phaseOrder": 2,
+   "topic": "class في Python: أول تعريف",
+   "sourceSlug": "python-classes",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 7,
+   "sections": [
+    {
+     "heading": "الـ class بتعمل نوع جديد",
+     "body": "الـ class في Python بتعرّف نوع جديد من الـ objects، و كل نسخة (instance) بتتعمل منه ليها بياناتها لوحدها. الصفحة الرسمية بتقول إن تعريف class جديد بيعمل نوع جديد يسمح بعمل instances منه.",
+     "quotes": [
+      "Creating a new class creates a new type of object, allowing new instances of that type to be made."
+     ]
+    },
+    {
+     "heading": "الـ attributes بتحفظ الحالة",
+     "body": "كل instance بتقدر تحط عليها attributes بتحفظ حالتها، و دي الحاجة اللي بتفرّق instance عن التانية.",
+     "quotes": [
+      "Each class instance can have attributes attached to it for maintaining its state."
+     ]
+    },
+    {
+     "heading": "الـ method بتبقى مربوطة بالـ instance",
+     "body": "لما تحط دالة جوه الـ class، بتبقى method على الـ instance. الـ method بتشتغل زي أي دالة عادية في نطاق الـ module، و الـ instance بتوصلها كأول argument.",
+     "quotes": [
+      "Methods may reference global names in the same way as ordinary functions."
+     ]
+    }
+   ],
+   "exercise": "اكتب class بسيط اسمه Server فيه host و port، و method بترجّع string فيه الاتنين، و اعمل منه instance و اطبع الناتج.",
+   "passCheck": [
+    "الـ class كنوع جديد و الـ instance مذكورين",
+    "الـ attributes و حفظ الحالة مذكورين",
+    "الـ method و ربطها بالـ instance مذكورين"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "backend/6/0/22#q1",
+   "lessonKey": "backend/6/0/22",
+   "phaseKey": "backend/6",
+   "kind": "concept",
+   "prompt": "الدالة اللي قبلها async بترجّع إيه؟",
+   "options": [
+    "Promise",
+    "string",
+    "undefined دايماً",
+    "array"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتقول إن كل نداء بترجّع Promise."
+  },
+  {
+   "id": "backend/6/0/22#q2",
+   "lessonKey": "backend/6/0/22",
+   "phaseKey": "backend/6",
+   "kind": "concept",
+   "prompt": "الـ await بيعمل إيه جوه الدالة؟",
+   "options": [
+    "بيوقف تنفيذ الدالة لحد ما الـ Promise تتحل أو ترفض",
+    "بيوقف البرنامج كله",
+    "بيشغّل الدالة تاني",
+    "بيحوّل الـ Promise لـ string"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتوصف الـ await إنه بيعلّق التنفيذ لحد ما الـ Promise تتحل أو ترفض."
+  },
+  {
+   "id": "backend/6/0/22#q3",
+   "lessonKey": "backend/6/0/22",
+   "phaseKey": "backend/6",
+   "kind": "concept",
+   "prompt": "لو الـ Promise اترفضت جوه دالة async، الغلط بيتقبض إزاي؟",
+   "options": [
+    "بـ try/catch حوالين الـ await",
+    "بـ console.log",
+    "بـ return false",
+    "مش بيتقبض خالص"
+   ],
+   "correctIndex": 0,
+   "why": "الـ await بيرمي الغلط، فبتقبضه بـ try/catch."
+  },
+  {
+   "id": "devops/2/0/14#q1",
+   "lessonKey": "devops/2/0/14",
+   "phaseKey": "devops/2",
+   "kind": "concept",
+   "prompt": "تعريف class جديد بيعمل إيه؟",
+   "options": [
+    "نوع جديد من الـ objects تقدر تعمل منه instances",
+    "ملف جديد",
+    "متغير عام",
+    "module جديد"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتقول إنه بيعمل نوع جديد يسمح بعمل instances."
+  },
+  {
+   "id": "devops/2/0/14#q2",
+   "lessonKey": "devops/2/0/14",
+   "phaseKey": "devops/2",
+   "kind": "concept",
+   "prompt": "الـ attributes على الـ instance بتعمل إيه؟",
+   "options": [
+    "بتحفظ حالة الـ instance",
+    "بتمسح الـ class",
+    "بتعرّف module",
+    "بتعمل import"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتقول إن الـ attributes بتحفظ الحالة."
+  },
+  {
+   "id": "devops/2/0/14#q3",
+   "lessonKey": "devops/2/0/14",
+   "phaseKey": "devops/2",
+   "kind": "concept",
+   "prompt": "لما تستدعي method من instance، بيتبعت إيه مع الدالة؟",
+   "options": [
+    "الـ instance نفسها",
+    "نسخة من الـ class",
+    "لاشيء",
+    "الـ module"
+   ],
+   "correctIndex": 0,
+   "why": "الصفحة الرسمية بتشرح إن الـ instance و الدالة بيتبقوا method object مع بعض."
+  }
+ ]
+}

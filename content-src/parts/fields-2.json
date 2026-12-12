@@ -1771,6 +1771,10 @@
       {
        "name": "Storage & Filesystem Administration",
        "source": "lnx-kernel-admin"
+      },
+      {
+       "name": "class في Python: أول تعريف",
+       "source": "python-classes"
       }
      ]
     }

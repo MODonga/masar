@@ -3177,6 +3177,17 @@
   "humanUrl": ""
  },
  {
+  "slug": "mdn-async-function",
+  "name": "MDN: async function",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+  "version": "MDN Web Docs (accessed 2026-12-12)",
+  "kind": "official-docs",
+  "pageTitle": "async function - JavaScript | MDN",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
+  "humanUrl": ""
+ },
+ {
   "slug": "mdn-box-model",
   "name": "MDN: CSS box model",
   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model",
@@ -7034,6 +7045,17 @@
   "pageTitle": "The Python Tutorial — Python 3.10.20 documentation",
   "httpStatus": 200,
   "checkedAt": "2026-12-06",
+  "humanUrl": ""
+ },
+ {
+  "slug": "python-classes",
+  "name": "Python Tutorial: Classes",
+  "url": "https://docs.python.org/3/tutorial/classes.html",
+  "version": "Python 3 documentation (accessed 2026-12-12)",
+  "kind": "official-docs",
+  "pageTitle": "9. Classes — Python 3 documentation",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12",
   "humanUrl": ""
  },
  {
