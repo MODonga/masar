@@ -6523,6 +6523,17 @@
   "checkedAt": "2026-12-06"
  },
  {
+  "slug": "php-variables",
+  "name": "PHP Manual: Variables — Basics",
+  "url": "https://www.php.net/manual/en/language.variables.basics.php",
+  "humanUrl": "",
+  "version": "PHP 8",
+  "kind": "official-docs",
+  "pageTitle": "PHP: Variables - Basics - Manual",
+  "httpStatus": 200,
+  "checkedAt": "2026-12-12"
+ },
+ {
   "slug": "php-visibility",
   "name": "PHP Manual: Visibility",
   "url": "https://www.php.net/manual/en/language.oop5.visibility.php",

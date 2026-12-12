@@ -35,6 +35,12 @@ describe('the Backend track order', () => {
     expect(orders).toEqual(Array.from({ length: APPROVED.length }, (_, i) => i + 1))
   })
 
+  it('opens the Backend track with what a variable is, before syntax that uses one', () => {
+    const first = backend.find((p) => p.order === 1)!
+    expect(first.topics[0].items[0].name).toBe('المتغيرات: أول قيمة')
+    expect(first.topics[0].items[1].name).toBe('Programming Fundamentals')
+  })
+
   it('teaches TypeScript before the Node.js station uses it', () => {
     const node = backend.find((p) => p.order === 7)!
     expect(node.topics[0].title).toBe('TypeScript')

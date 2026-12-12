@@ -13,6 +13,10 @@
     "title": "Programming & Computer Science Fundamentals",
     "items": [
      {
+      "name": "المتغيرات: أول قيمة",
+      "source": "php-variables"
+     },
+     {
       "name": "Programming Fundamentals",
       "source": "php-basic-syntax"
      },

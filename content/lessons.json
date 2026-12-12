@@ -3,6 +3,45 @@
   "key": "backend/1/0/0",
   "trackSlug": "backend",
   "phaseOrder": 1,
+  "topic": "المتغيرات: أول قيمة",
+  "sourceSlug": "php-variables",
+  "lang": "reading",
+  "status": "published",
+  "checkedAt": "2026-12-12",
+  "estMinutes": 6,
+  "sections": [
+   {
+    "heading": "المتغير اسم لقيمة",
+    "body": "المتغير في PHP علامة $ و بعدها اسم، و الاسم ده بتحط فيه قيمة عشان تستخدمها بعدين بدل ما تكررها كل مرة. زي إنك تكتب على درج اسمه speed و تحط جواه 5، و بعد كده تقول speed بدل ما تقول 5.",
+    "quotes": [
+     "Variables in PHP are represented by a dollar sign followed by the name of the variable."
+    ]
+   },
+   {
+    "heading": "الاسم بيفرق بين الحروف",
+    "body": "الحرف الكبير و الصغير مش نفس الحاجة في الاسم، فـ Speed و speed متغيرين مختلفين.",
+    "quotes": [
+     "The variable name is case-sensitive."
+    ]
+   },
+   {
+    "heading": "الاسم الصالح شكله إيه",
+    "body": "الاسم لازم يبدأ بحرف (A-Z أو a-z) أو underscore، و بعده أي عدد من الحروف أو الأرقام أو underscore. يعني $speed و $player_1 صالحين، و $1speed مش صالح لأنه بيبدأ برقم.",
+    "quotes": [
+     "A valid variable name starts with a letter ( A-Z, a-z, or the bytes from 128 through 255) or underscore, followed by any number of letters, numbers, or underscores."
+    ]
+   }
+  ],
+  "exercise": "اكتب على ورقة 3 أسماء متغيرات صالحة في PHP و 3 مش صالحة، و حدد لكل واحد ليه صالح أو لأ.",
+  "passCheck": [
+   "تقدر تقول المتغير إيه و ليه بنستخدمه",
+   "تعرف الشروط اللي الاسم الصالح لازم يحققها"
+  ]
+ },
+ {
+  "key": "backend/1/0/1",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
   "topic": "Programming Fundamentals",
   "sourceSlug": "php-basic-syntax",
   "explanation": "الـ PHP بيتكتب جوه tag اسمه `<?php`، و كل statement بينتهي بـ `;`، و الكود بيتنفذ من فوق لتحت بالترتيب. أي حاجة برة الـ tag بتطلع نص زي ما هي، فخلي بالك من المسافات و السطور.",
@@ -19,26 +58,26 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/1",
+  "key": "backend/1/0/10",
   "trackSlug": "backend",
   "phaseOrder": 1,
-  "topic": "Variables & Data Types",
-  "sourceSlug": "php-types",
-  "explanation": "المتغير في PHP بيبدأ بـ `$` و مش محتاج تعرّف نوعه، بس النوع الحقيقي موجود و بيبان بـ `gettype()` أو `var_dump()`. `declare(strict_types=1)` بتجبر الأنواع في parameters و return values بس؛ التحويل العادي جوه اللغة (زي دمج نص برقم) بيفضل شغال.",
-  "code": "<?php\ndeclare(strict_types=1);\n$age = 24;\n$price = 99.5;\n$name = \"Mohamed\";\n$active = true;\nvar_dump($age, $price, $name, $active);\necho gettype($age), \" \", gettype($price), \"\\n\";",
-  "expected": "int(24)\nfloat(99.5)\nstring(7) \"Mohamed\"\nbool(true)\ninteger double\n",
-  "exercise": "اعمل 4 متغيرات (عدد صحيح، عدد عشري، نص، true/false) و اطبع نوع كل واحد بـ `gettype()` في سطر واحد.",
+  "topic": "Encapsulation",
+  "sourceSlug": "php-visibility",
+  "explanation": "الـ encapsulation معناه تخلي البيانات جوه الـ object و تمنع التعديل المباشر عليها من برة، و تسمح بس من خلال methods بتتحقق من القيمة. ده اللي بيمنع حالة زي رصيد سالب أو كمية مخزون تحت الصفر.",
+  "code": "<?php\ndeclare(strict_types=1);\nclass Wallet\n{\n    private float $balance = 0.0;\n    public function deposit(float $amount): void\n    {\n        if ($amount <= 0) {\n            throw new InvalidArgumentException('amount must be positive');\n        }\n        $this->balance += $amount;\n    }\n    public function balance(): float\n    {\n        return $this->balance;\n    }\n}\n$wallet = new Wallet();\n$wallet->deposit(50);\necho $wallet->balance(), \"\\n\";\ntry {\n    $wallet->deposit(-10);\n} catch (InvalidArgumentException $e) {\n    echo \"rejected: \", $e->getMessage(), \"\\n\";\n}",
+  "expected": "50\nrejected: amount must be positive\n",
+  "exercise": "اعمل class `Stock` فيها `private int $quantity`، و method `remove(int $n)` بترفض السحب لو الكمية مش كافية.",
   "passCheck": [
-   "الأربعة أنواع ظاهرة صح في الـ output",
-   "الملف فيه `declare(strict_types=1);`"
+   "الـ property مش بتتعدل من برة (private)",
+   "محاولة سحب أكبر من المخزون بترمي exception"
   ],
-  "estMinutes": 25,
+  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06",
   "lang": "php"
  },
  {
-  "key": "backend/1/0/10",
+  "key": "backend/1/0/11",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Inheritance",
@@ -57,7 +96,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/11",
+  "key": "backend/1/0/12",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Abstraction",
@@ -76,7 +115,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/12",
+  "key": "backend/1/0/13",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Interfaces",
@@ -95,7 +134,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/13",
+  "key": "backend/1/0/14",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Polymorphism",
@@ -114,7 +153,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/14",
+  "key": "backend/1/0/15",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Composition",
@@ -133,7 +172,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/15",
+  "key": "backend/1/0/16",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Data Structures",
@@ -152,7 +191,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/16",
+  "key": "backend/1/0/17",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Arrays & Linked Lists",
@@ -171,7 +210,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/17",
+  "key": "backend/1/0/18",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Stacks & Queues",
@@ -190,7 +229,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/18",
+  "key": "backend/1/0/19",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Hash Tables",
@@ -209,7 +248,26 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/19",
+  "key": "backend/1/0/2",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Variables & Data Types",
+  "sourceSlug": "php-types",
+  "explanation": "المتغير في PHP بيبدأ بـ `$` و مش محتاج تعرّف نوعه، بس النوع الحقيقي موجود و بيبان بـ `gettype()` أو `var_dump()`. `declare(strict_types=1)` بتجبر الأنواع في parameters و return values بس؛ التحويل العادي جوه اللغة (زي دمج نص برقم) بيفضل شغال.",
+  "code": "<?php\ndeclare(strict_types=1);\n$age = 24;\n$price = 99.5;\n$name = \"Mohamed\";\n$active = true;\nvar_dump($age, $price, $name, $active);\necho gettype($age), \" \", gettype($price), \"\\n\";",
+  "expected": "int(24)\nfloat(99.5)\nstring(7) \"Mohamed\"\nbool(true)\ninteger double\n",
+  "exercise": "اعمل 4 متغيرات (عدد صحيح، عدد عشري، نص، true/false) و اطبع نوع كل واحد بـ `gettype()` في سطر واحد.",
+  "passCheck": [
+   "الأربعة أنواع ظاهرة صح في الـ output",
+   "الملف فيه `declare(strict_types=1);`"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "lang": "php"
+ },
+ {
+  "key": "backend/1/0/20",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Recursion",
@@ -228,26 +286,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/2",
-  "trackSlug": "backend",
-  "phaseOrder": 1,
-  "topic": "Operators & Expressions",
-  "sourceSlug": "php-operators",
-  "explanation": "الـ operators بتنفذ حسابات و مقارنات، و الأولوية بتحدد مين بيتنفذ الأول: `*` قبل `+`، و الأقواس بتغيّر الترتيب. `==` بيقارن القيمة بعد التحويل، و `===` بيقارن القيمة و النوع، فاستخدم `===` دايماً.",
-  "code": "<?php\ndeclare(strict_types=1);\n$a = 7;\n$b = 2;\necho $a + $b, \" \", $a - $b, \" \", $a * $b, \" \", intdiv($a, $b), \" \", $a % $b, \"\\n\";\necho 2 + 3 * 4, \"\\n\";\necho (2 + 3) * 4, \"\\n\";\nvar_dump($a > $b, $a === 7, $a === \"7\");",
-  "expected": "9 5 14 3 1\n14\n20\nbool(true)\nbool(true)\nbool(false)\n",
-  "exercise": "اطبع ناتج 2 + 3 * 4 و ناتج (2 + 3) * 4، و اشرح في كومنت ليه النتيجتين مختلفين.",
-  "passCheck": [
-   "النتيجتين 14 و 20 ظاهرين",
-   "في كومنت سطر واحد يشرح الأولوية"
-  ],
-  "estMinutes": 25,
-  "status": "published",
-  "checkedAt": "2026-12-06",
-  "lang": "php"
- },
- {
-  "key": "backend/1/0/20",
+  "key": "backend/1/0/21",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Trees & Graphs",
@@ -266,7 +305,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/21",
+  "key": "backend/1/0/22",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Sets & Maps",
@@ -285,7 +324,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/22",
+  "key": "backend/1/0/23",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Algorithms",
@@ -304,7 +343,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/23",
+  "key": "backend/1/0/24",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Searching & Sorting",
@@ -323,7 +362,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/24",
+  "key": "backend/1/0/25",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Big O Notation",
@@ -342,7 +381,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/25",
+  "key": "backend/1/0/26",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Time & Space Complexity",
@@ -361,7 +400,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/26",
+  "key": "backend/1/0/27",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Problem Solving",
@@ -380,7 +419,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/27",
+  "key": "backend/1/0/28",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "تحليل المشكلة",
@@ -399,7 +438,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/28",
+  "key": "backend/1/0/29",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "تقسيمها إلى خطوات",
@@ -418,7 +457,26 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/29",
+  "key": "backend/1/0/3",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Operators & Expressions",
+  "sourceSlug": "php-operators",
+  "explanation": "الـ operators بتنفذ حسابات و مقارنات، و الأولوية بتحدد مين بيتنفذ الأول: `*` قبل `+`، و الأقواس بتغيّر الترتيب. `==` بيقارن القيمة بعد التحويل، و `===` بيقارن القيمة و النوع، فاستخدم `===` دايماً.",
+  "code": "<?php\ndeclare(strict_types=1);\n$a = 7;\n$b = 2;\necho $a + $b, \" \", $a - $b, \" \", $a * $b, \" \", intdiv($a, $b), \" \", $a % $b, \"\\n\";\necho 2 + 3 * 4, \"\\n\";\necho (2 + 3) * 4, \"\\n\";\nvar_dump($a > $b, $a === 7, $a === \"7\");",
+  "expected": "9 5 14 3 1\n14\n20\nbool(true)\nbool(true)\nbool(false)\n",
+  "exercise": "اطبع ناتج 2 + 3 * 4 و ناتج (2 + 3) * 4، و اشرح في كومنت ليه النتيجتين مختلفين.",
+  "passCheck": [
+   "النتيجتين 14 و 20 ظاهرين",
+   "في كومنت سطر واحد يشرح الأولوية"
+  ],
+  "estMinutes": 25,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "lang": "php"
+ },
+ {
+  "key": "backend/1/0/30",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "اختيار الحل المناسب",
@@ -437,26 +495,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/3",
-  "trackSlug": "backend",
-  "phaseOrder": 1,
-  "topic": "Conditions & Loops",
-  "sourceSlug": "php-control-structures",
-  "explanation": "الـ `if` بيختار طريق، و الـ loops (`for`، `foreach`، `while`) بتكرر شغل على مجموعة بيانات. `foreach` هو اللي هتستخدمه أكتر حاجة مع الـ arrays، و `break` بيوقف اللف و `continue` بينط للي بعده.",
-  "code": "<?php\ndeclare(strict_types=1);\nforeach ([3, 8, 12] as $n) {\n    echo $n, $n % 2 === 0 ? \" even\" : \" odd\", \"\\n\";\n}\n$sum = 0;\nfor ($i = 1; $i <= 5; $i++) {\n    $sum += $i;\n}\necho \"sum=\", $sum, \"\\n\";",
-  "expected": "3 odd\n8 even\n12 even\nsum=15\n",
-  "exercise": "اكتب loop بتطبع الأرقام من 1 لـ 10، بس تتخطى مضاعفات 3 بـ `continue`.",
-  "passCheck": [
-   "الأرقام 3 و 6 و 9 مش ظاهرين",
-   "الـ loop بتستخدم `continue` مش `if` متداخل"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-06",
-  "lang": "php"
- },
- {
-  "key": "backend/1/0/30",
+  "key": "backend/1/0/31",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "تحليل كفاءة الحل",
@@ -478,6 +517,25 @@
   "key": "backend/1/0/4",
   "trackSlug": "backend",
   "phaseOrder": 1,
+  "topic": "Conditions & Loops",
+  "sourceSlug": "php-control-structures",
+  "explanation": "الـ `if` بيختار طريق، و الـ loops (`for`، `foreach`، `while`) بتكرر شغل على مجموعة بيانات. `foreach` هو اللي هتستخدمه أكتر حاجة مع الـ arrays، و `break` بيوقف اللف و `continue` بينط للي بعده.",
+  "code": "<?php\ndeclare(strict_types=1);\nforeach ([3, 8, 12] as $n) {\n    echo $n, $n % 2 === 0 ? \" even\" : \" odd\", \"\\n\";\n}\n$sum = 0;\nfor ($i = 1; $i <= 5; $i++) {\n    $sum += $i;\n}\necho \"sum=\", $sum, \"\\n\";",
+  "expected": "3 odd\n8 even\n12 even\nsum=15\n",
+  "exercise": "اكتب loop بتطبع الأرقام من 1 لـ 10، بس تتخطى مضاعفات 3 بـ `continue`.",
+  "passCheck": [
+   "الأرقام 3 و 6 و 9 مش ظاهرين",
+   "الـ loop بتستخدم `continue` مش `if` متداخل"
+  ],
+  "estMinutes": 30,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "lang": "php"
+ },
+ {
+  "key": "backend/1/0/5",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
   "topic": "Functions & Scope",
   "sourceSlug": "php-functions",
   "explanation": "الـ function بتغلّف منطق و تاخد parameters و ترجّع قيمة، و `declare(strict_types=1)` بتخلي الأنواع إجبارية. المتغير اللي جوه الـ function مبيشوفش اللي برة (scope)، فلو محتاج تعدّل متغير خارجي مرّره بـ reference أو استخدم `global`.",
@@ -494,7 +552,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/5",
+  "key": "backend/1/0/6",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Arrays & Strings",
@@ -513,7 +571,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/6",
+  "key": "backend/1/0/7",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Error Handling",
@@ -532,7 +590,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/7",
+  "key": "backend/1/0/8",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Object-Oriented Programming",
@@ -551,7 +609,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/8",
+  "key": "backend/1/0/9",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Classes & Objects",
@@ -565,25 +623,6 @@
    "الـ properties معرّفة في الـ constructor"
   ],
   "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06",
-  "lang": "php"
- },
- {
-  "key": "backend/1/0/9",
-  "trackSlug": "backend",
-  "phaseOrder": 1,
-  "topic": "Encapsulation",
-  "sourceSlug": "php-visibility",
-  "explanation": "الـ encapsulation معناه تخلي البيانات جوه الـ object و تمنع التعديل المباشر عليها من برة، و تسمح بس من خلال methods بتتحقق من القيمة. ده اللي بيمنع حالة زي رصيد سالب أو كمية مخزون تحت الصفر.",
-  "code": "<?php\ndeclare(strict_types=1);\nclass Wallet\n{\n    private float $balance = 0.0;\n    public function deposit(float $amount): void\n    {\n        if ($amount <= 0) {\n            throw new InvalidArgumentException('amount must be positive');\n        }\n        $this->balance += $amount;\n    }\n    public function balance(): float\n    {\n        return $this->balance;\n    }\n}\n$wallet = new Wallet();\n$wallet->deposit(50);\necho $wallet->balance(), \"\\n\";\ntry {\n    $wallet->deposit(-10);\n} catch (InvalidArgumentException $e) {\n    echo \"rejected: \", $e->getMessage(), \"\\n\";\n}",
-  "expected": "50\nrejected: amount must be positive\n",
-  "exercise": "اعمل class `Stock` فيها `private int $quantity`، و method `remove(int $n)` بترفض السحب لو الكمية مش كافية.",
-  "passCheck": [
-   "الـ property مش بتتعدل من برة (private)",
-   "محاولة سحب أكبر من المخزون بترمي exception"
-  ],
-  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-06",
   "lang": "php"

@@ -129,11 +129,22 @@
    "pageTitle": "PostgreSQL: Documentation: 19: Chapter 26. High Availability, Load Balancing, and Replication",
    "httpStatus": 200,
    "checkedAt": "2026-12-09"
+  },
+  {
+   "slug": "php-variables",
+   "name": "PHP Manual: Variables — Basics",
+   "url": "https://www.php.net/manual/en/language.variables.basics.php",
+   "humanUrl": "",
+   "version": "PHP 8",
+   "kind": "official-docs",
+   "pageTitle": "PHP: Variables - Basics - Manual",
+   "httpStatus": 200,
+   "checkedAt": "2026-12-12"
   }
  ],
  "lessons": [
   {
-   "key": "backend/1/0/14",
+   "key": "backend/1/0/15",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Composition",
@@ -152,7 +163,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/20",
+   "key": "backend/1/0/21",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Trees & Graphs",
@@ -171,7 +182,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/22",
+   "key": "backend/1/0/23",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Algorithms",
@@ -190,7 +201,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/19",
+   "key": "backend/1/0/20",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Recursion",
@@ -209,7 +220,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/24",
+   "key": "backend/1/0/25",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Big O Notation",
@@ -228,7 +239,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/25",
+   "key": "backend/1/0/26",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Time & Space Complexity",
@@ -247,7 +258,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/26",
+   "key": "backend/1/0/27",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Problem Solving",
@@ -266,7 +277,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/27",
+   "key": "backend/1/0/28",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "تحليل المشكلة",
@@ -285,7 +296,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/28",
+   "key": "backend/1/0/29",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "تقسيمها إلى خطوات",
@@ -304,7 +315,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/29",
+   "key": "backend/1/0/30",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "اختيار الحل المناسب",
@@ -323,7 +334,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/30",
+   "key": "backend/1/0/31",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "تحليل كفاءة الحل",
@@ -473,12 +484,51 @@
    "estMinutes": 40,
    "status": "published",
    "checkedAt": "2026-12-09"
+  },
+  {
+   "key": "backend/1/0/0",
+   "trackSlug": "backend",
+   "phaseOrder": 1,
+   "topic": "المتغيرات: أول قيمة",
+   "sourceSlug": "php-variables",
+   "lang": "reading",
+   "status": "published",
+   "checkedAt": "2026-12-12",
+   "estMinutes": 6,
+   "sections": [
+    {
+     "heading": "المتغير اسم لقيمة",
+     "body": "المتغير في PHP علامة $ و بعدها اسم، و الاسم ده بتحط فيه قيمة عشان تستخدمها بعدين بدل ما تكررها كل مرة. زي إنك تكتب على درج اسمه speed و تحط جواه 5، و بعد كده تقول speed بدل ما تقول 5.",
+     "quotes": [
+      "Variables in PHP are represented by a dollar sign followed by the name of the variable."
+     ]
+    },
+    {
+     "heading": "الاسم بيفرق بين الحروف",
+     "body": "الحرف الكبير و الصغير مش نفس الحاجة في الاسم، فـ Speed و speed متغيرين مختلفين.",
+     "quotes": [
+      "The variable name is case-sensitive."
+     ]
+    },
+    {
+     "heading": "الاسم الصالح شكله إيه",
+     "body": "الاسم لازم يبدأ بحرف (A-Z أو a-z) أو underscore، و بعده أي عدد من الحروف أو الأرقام أو underscore. يعني $speed و $player_1 صالحين، و $1speed مش صالح لأنه بيبدأ برقم.",
+     "quotes": [
+      "A valid variable name starts with a letter ( A-Z, a-z, or the bytes from 128 through 255) or underscore, followed by any number of letters, numbers, or underscores."
+     ]
+    }
+   ],
+   "exercise": "اكتب على ورقة 3 أسماء متغيرات صالحة في PHP و 3 مش صالحة، و حدد لكل واحد ليه صالح أو لأ.",
+   "passCheck": [
+    "تقدر تقول المتغير إيه و ليه بنستخدمه",
+    "تعرف الشروط اللي الاسم الصالح لازم يحققها"
+   ]
   }
  ],
  "questions": [
   {
-   "id": "backend/1/0/14#q1",
-   "lessonKey": "backend/1/0/14",
+   "id": "backend/1/0/15#q1",
+   "lessonKey": "backend/1/0/15",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Composition بيختلف عن الـ Inheritance في إيه؟",
@@ -492,8 +542,8 @@
    "why": "الـ composition بيربط الكلاس بالسلوك اللي محتاجه بس، مش بكل تفاصيل الأب."
   },
   {
-   "id": "backend/1/0/14#q2",
-   "lessonKey": "backend/1/0/14",
+   "id": "backend/1/0/15#q2",
+   "lessonKey": "backend/1/0/15",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "لو عايز تبدّل نوع الـ Engine في المثال، تعمل إيه؟",
@@ -507,8 +557,8 @@
    "why": "`Car` بتستقبل أي `Engine`، فالتغيير بيحصل من برة."
   },
   {
-   "id": "backend/1/0/14#q3",
-   "lessonKey": "backend/1/0/14",
+   "id": "backend/1/0/15#q3",
+   "lessonKey": "backend/1/0/15",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -522,8 +572,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/20#q1",
-   "lessonKey": "backend/1/0/20",
+   "id": "backend/1/0/21#q1",
+   "lessonKey": "backend/1/0/21",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ in-order traversal على BST بيطلع القيم إزاي؟",
@@ -537,8 +587,8 @@
    "why": "شمال ثم الجذر ثم يمين بيعطي ترتيب تصاعدي."
   },
   {
-   "id": "backend/1/0/20#q2",
-   "lessonKey": "backend/1/0/20",
+   "id": "backend/1/0/21#q2",
+   "lessonKey": "backend/1/0/21",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ BFS بيمشي على الـ graph إزاي؟",
@@ -552,8 +602,8 @@
    "why": "الـ queue هي اللي بتخلي الزيارة بالمستويات."
   },
   {
-   "id": "backend/1/0/20#q3",
-   "lessonKey": "backend/1/0/20",
+   "id": "backend/1/0/21#q3",
+   "lessonKey": "backend/1/0/21",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -567,8 +617,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/22#q1",
-   "lessonKey": "backend/1/0/22",
+   "id": "backend/1/0/23#q1",
+   "lessonKey": "backend/1/0/23",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Binary Search بيشتغل صح على أنهي مصفوفة؟",
@@ -582,8 +632,8 @@
    "why": "من غير ترتيب مفيش طريقة تعرف تدور في النص إزاي."
   },
   {
-   "id": "backend/1/0/22#q2",
-   "lessonKey": "backend/1/0/22",
+   "id": "backend/1/0/23#q2",
+   "lessonKey": "backend/1/0/23",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Insertion Sort بيرتب إزاي؟",
@@ -597,8 +647,8 @@
    "why": "ده اللي بيخليه O(n²) في أسوأ حالة و سريع على بيانات شبه مرتبة."
   },
   {
-   "id": "backend/1/0/22#q3",
-   "lessonKey": "backend/1/0/22",
+   "id": "backend/1/0/23#q3",
+   "lessonKey": "backend/1/0/23",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -612,8 +662,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/19#q1",
-   "lessonKey": "backend/1/0/19",
+   "id": "backend/1/0/20#q1",
+   "lessonKey": "backend/1/0/20",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ base case في الـ recursion بيعمل إيه؟",
@@ -627,8 +677,8 @@
    "why": "من غيره الدالة بتفضل تنادي نفسها لحد ما الـ stack يتملي."
   },
   {
-   "id": "backend/1/0/19#q2",
-   "lessonKey": "backend/1/0/19",
+   "id": "backend/1/0/20#q2",
+   "lessonKey": "backend/1/0/20",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "لو شلت الـ base case، بيحصل إيه؟",
@@ -642,8 +692,8 @@
    "why": "الـ base case هو شرط الخروج الوحيد."
   },
   {
-   "id": "backend/1/0/19#q3",
-   "lessonKey": "backend/1/0/19",
+   "id": "backend/1/0/20#q3",
+   "lessonKey": "backend/1/0/20",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -657,8 +707,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/24#q1",
-   "lessonKey": "backend/1/0/24",
+   "id": "backend/1/0/25#q1",
+   "lessonKey": "backend/1/0/25",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Big O بيوصف إيه؟",
@@ -672,8 +722,8 @@
    "why": "الوصف بيتكلم عن النمو، مش عن سرعة جهاز معين."
   },
   {
-   "id": "backend/1/0/24#q2",
-   "lessonKey": "backend/1/0/24",
+   "id": "backend/1/0/25#q2",
+   "lessonKey": "backend/1/0/25",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "تعقيد الـ Binary Search على مصفوفة مرتبة إيه؟",
@@ -687,8 +737,8 @@
    "why": "كل خطوة بتشيل نص المصفوفة."
   },
   {
-   "id": "backend/1/0/24#q3",
-   "lessonKey": "backend/1/0/24",
+   "id": "backend/1/0/25#q3",
+   "lessonKey": "backend/1/0/25",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -702,8 +752,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/25#q1",
-   "lessonKey": "backend/1/0/25",
+   "id": "backend/1/0/26#q1",
+   "lessonKey": "backend/1/0/26",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Space complexity بيسأل عن إيه؟",
@@ -717,8 +767,8 @@
    "why": "الذاكرة الزيادة بتتحسب لوحدها عن عدد الخطوات."
   },
   {
-   "id": "backend/1/0/25#q2",
-   "lessonKey": "backend/1/0/25",
+   "id": "backend/1/0/26#q2",
+   "lessonKey": "backend/1/0/26",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ hash set في المثال كسب إيه و خسر إيه؟",
@@ -732,8 +782,8 @@
    "why": "ده المقايضة الكلاسيكية بين الوقت و المساحة."
   },
   {
-   "id": "backend/1/0/25#q3",
-   "lessonKey": "backend/1/0/25",
+   "id": "backend/1/0/26#q3",
+   "lessonKey": "backend/1/0/26",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -747,8 +797,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/26#q1",
-   "lessonKey": "backend/1/0/26",
+   "id": "backend/1/0/27#q1",
+   "lessonKey": "backend/1/0/27",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "أول خطوة في حل مشكلة إيه؟",
@@ -762,8 +812,8 @@
    "why": "من غير فهم المطلوب الحل بيبقى تخمين."
   },
   {
-   "id": "backend/1/0/26#q2",
-   "lessonKey": "backend/1/0/26",
+   "id": "backend/1/0/27#q2",
+   "lessonKey": "backend/1/0/27",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "تقييم الحل بيعني إيه؟",
@@ -777,8 +827,8 @@
    "why": "التقييم بيرجع للنتيجة و التكلفة، مش لشكل الكود."
   },
   {
-   "id": "backend/1/0/26#q3",
-   "lessonKey": "backend/1/0/26",
+   "id": "backend/1/0/27#q3",
+   "lessonKey": "backend/1/0/27",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -792,8 +842,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/27#q1",
-   "lessonKey": "backend/1/0/27",
+   "id": "backend/1/0/28#q1",
+   "lessonKey": "backend/1/0/28",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "تحليل المشكلة بيبدأ بإيه؟",
@@ -807,8 +857,8 @@
    "why": "التحليل بيوصف المشكلة قبل أي كود."
   },
   {
-   "id": "backend/1/0/27#q2",
-   "lessonKey": "backend/1/0/27",
+   "id": "backend/1/0/28#q2",
+   "lessonKey": "backend/1/0/28",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "ليه بنحدد الشروط قبل ما نكتب الحل؟",
@@ -822,8 +872,8 @@
    "why": "الشرط هو اللي بيحدد القيم الصالحة قبل الحساب."
   },
   {
-   "id": "backend/1/0/27#q3",
-   "lessonKey": "backend/1/0/27",
+   "id": "backend/1/0/28#q3",
+   "lessonKey": "backend/1/0/28",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -837,8 +887,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/28#q1",
-   "lessonKey": "backend/1/0/28",
+   "id": "backend/1/0/29#q1",
+   "lessonKey": "backend/1/0/29",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الخطوة الكويسة في تقسيم المشكلة بتكون إيه؟",
@@ -852,8 +902,8 @@
    "why": "الخطوة الواضحة بتسهل الاختبار و تتبع الأخطاء."
   },
   {
-   "id": "backend/1/0/28#q2",
-   "lessonKey": "backend/1/0/28",
+   "id": "backend/1/0/29#q2",
+   "lessonKey": "backend/1/0/29",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "ترتيب الخطوات في المثال إيه؟",
@@ -867,8 +917,8 @@
    "why": "كل خطوة بتاخد مخرج اللي قبلها."
   },
   {
-   "id": "backend/1/0/28#q3",
-   "lessonKey": "backend/1/0/28",
+   "id": "backend/1/0/29#q3",
+   "lessonKey": "backend/1/0/29",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -882,8 +932,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/29#q1",
-   "lessonKey": "backend/1/0/29",
+   "id": "backend/1/0/30#q1",
+   "lessonKey": "backend/1/0/30",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "على أساس إيه بنختار بين حلين؟",
@@ -897,8 +947,8 @@
    "why": "الاختيار بيتحسب على كلفة الحل عند حجم البيانات المتوقع."
   },
   {
-   "id": "backend/1/0/29#q2",
-   "lessonKey": "backend/1/0/29",
+   "id": "backend/1/0/30#q2",
+   "lessonKey": "backend/1/0/30",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "إمتى الـ nested loops تبقى اختيار مقبول؟",
@@ -912,8 +962,8 @@
    "why": "على بيانات صغيرة الفرق مش محسوس و البساطة بتكسب."
   },
   {
-   "id": "backend/1/0/29#q3",
-   "lessonKey": "backend/1/0/29",
+   "id": "backend/1/0/30#q3",
+   "lessonKey": "backend/1/0/30",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -927,8 +977,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/30#q1",
-   "lessonKey": "backend/1/0/30",
+   "id": "backend/1/0/31#q1",
+   "lessonKey": "backend/1/0/31",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "O(n²) معناها إيه؟",
@@ -942,8 +992,8 @@
    "why": "n=100 معناها حوالي 10000 خطوة."
   },
   {
-   "id": "backend/1/0/30#q2",
-   "lessonKey": "backend/1/0/30",
+   "id": "backend/1/0/31#q2",
+   "lessonKey": "backend/1/0/31",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "لو n اتضاعف في حل O(n²)، الخطوات بتكبر كام مرة؟",
@@ -957,8 +1007,8 @@
    "why": "مربع 2 بيساوي 4."
   },
   {
-   "id": "backend/1/0/30#q3",
-   "lessonKey": "backend/1/0/30",
+   "id": "backend/1/0/31#q3",
+   "lessonKey": "backend/1/0/31",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1285,6 +1335,51 @@
    ],
    "correctIndex": 0,
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+  },
+  {
+   "id": "backend/1/0/0#q1",
+   "lessonKey": "backend/1/0/0",
+   "phaseKey": "backend/1",
+   "kind": "concept",
+   "prompt": "المتغير في PHP بيبدأ بإيه؟",
+   "options": [
+    "علامة $ و بعدها اسم",
+    "رقم و بعده اسم",
+    "كلمة var",
+    "علامة @"
+   ],
+   "correctIndex": 0,
+   "why": "صفحة المتغيرات في دوكيومنتيشن PHP بتقول كده."
+  },
+  {
+   "id": "backend/1/0/0#q2",
+   "lessonKey": "backend/1/0/0",
+   "phaseKey": "backend/1",
+   "kind": "concept",
+   "prompt": "الاسم الصالح للمتغير لازم يبدأ بإيه؟",
+   "options": [
+    "حرف أو underscore",
+    "رقم",
+    "علامة $",
+    "مسافة"
+   ],
+   "correctIndex": 0,
+   "why": "صفحة المتغيرات في دوكيومنتيشن PHP بتقول كده."
+  },
+  {
+   "id": "backend/1/0/0#q3",
+   "lessonKey": "backend/1/0/0",
+   "phaseKey": "backend/1",
+   "kind": "concept",
+   "prompt": "الحروف الكبيرة و الصغيرة في اسم المتغير؟",
+   "options": [
+    "بتفرق",
+    "مش بتفرق",
+    "بتفرق في الأرقام بس",
+    "بتفرق في الـ functions بس"
+   ],
+   "correctIndex": 0,
+   "why": "صفحة المتغيرات في دوكيومنتيشن PHP بتقول كده."
   }
  ]
 }

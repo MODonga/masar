@@ -4,6 +4,51 @@
   "lessonKey": "backend/1/0/0",
   "phaseKey": "backend/1",
   "kind": "concept",
+  "prompt": "المتغير في PHP بيبدأ بإيه؟",
+  "options": [
+   "علامة $ و بعدها اسم",
+   "رقم و بعده اسم",
+   "كلمة var",
+   "علامة @"
+  ],
+  "correctIndex": 0,
+  "why": "صفحة المتغيرات في دوكيومنتيشن PHP بتقول كده."
+ },
+ {
+  "id": "backend/1/0/0#q2",
+  "lessonKey": "backend/1/0/0",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الاسم الصالح للمتغير لازم يبدأ بإيه؟",
+  "options": [
+   "حرف أو underscore",
+   "رقم",
+   "علامة $",
+   "مسافة"
+  ],
+  "correctIndex": 0,
+  "why": "صفحة المتغيرات في دوكيومنتيشن PHP بتقول كده."
+ },
+ {
+  "id": "backend/1/0/0#q3",
+  "lessonKey": "backend/1/0/0",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الحروف الكبيرة و الصغيرة في اسم المتغير؟",
+  "options": [
+   "بتفرق",
+   "مش بتفرق",
+   "بتفرق في الأرقام بس",
+   "بتفرق في الـ functions بس"
+  ],
+  "correctIndex": 0,
+  "why": "صفحة المتغيرات في دوكيومنتيشن PHP بتقول كده."
+ },
+ {
+  "id": "backend/1/0/1#q1",
+  "lessonKey": "backend/1/0/1",
+  "phaseKey": "backend/1",
+  "kind": "concept",
   "prompt": "إيه اللي لازم يكون موجود في أي ملف PHP قبل ما تكتب كود؟",
   "options": [
    "tag فتح `<?php`",
@@ -15,8 +60,8 @@
   "why": "الكود بيتكتب جوه tag الفتح `<?php`، و اللي براه بيتطبع كنص."
  },
  {
-  "id": "backend/1/0/0#q2",
-  "lessonKey": "backend/1/0/0",
+  "id": "backend/1/0/1#q2",
+  "lessonKey": "backend/1/0/1",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه اللي بيحصل للنص اللي مكتوب برة الـ tag؟",
@@ -30,8 +75,8 @@
   "why": "أي حاجة برة الـ tag بتطلع نص زي ما هي."
  },
  {
-  "id": "backend/1/0/0#q3",
-  "lessonKey": "backend/1/0/0",
+  "id": "backend/1/0/1#q3",
+  "lessonKey": "backend/1/0/1",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -45,53 +90,53 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/1#q1",
-  "lessonKey": "backend/1/0/1",
+  "id": "backend/1/0/10#q1",
+  "lessonKey": "backend/1/0/10",
   "phaseKey": "backend/1",
   "kind": "concept",
-  "prompt": "إزاي تعرف النوع الحقيقي لقيمة في PHP؟",
+  "prompt": "الـ encapsulation بتمنع إيه؟",
   "options": [
-   "`gettype()`",
-   "`type()`",
-   "`typeof`",
-   "`kind()`"
+   "التعديل المباشر على البيانات من برة",
+   "الوراثة",
+   "الـ namespaces",
+   "الـ autoload"
   ],
   "correctIndex": 0,
-  "why": "`gettype()` و `var_dump()` بيبينوا النوع الحقيقي."
+  "why": "البيانات بتتعدل من خلال methods بتحقق."
  },
  {
-  "id": "backend/1/0/1#q2",
-  "lessonKey": "backend/1/0/1",
+  "id": "backend/1/0/10#q2",
+  "lessonKey": "backend/1/0/10",
   "phaseKey": "backend/1",
   "kind": "concept",
-  "prompt": "`declare(strict_types=1)` بتأثر على إيه بالظبط؟",
+  "prompt": "property `private` بتتقرا من برة الـ class؟",
   "options": [
-   "parameters و return values",
-   "كل تحويل في اللغة",
-   "المتغيرات بس",
-   "الـ arrays بس"
+   "لأ",
+   "أيوه",
+   "أيوه لو protected",
+   "أيوه بـ `->`"
   ],
   "correctIndex": 0,
-  "why": "التحويل العادي جوه اللغة بيفضل شغال؛ الـ strict بيمنع التحويل في التوقيعات."
+  "why": "`private` مقصورة على الـ class نفسها."
  },
  {
-  "id": "backend/1/0/1#q3",
-  "lessonKey": "backend/1/0/1",
+  "id": "backend/1/0/10#q3",
+  "lessonKey": "backend/1/0/10",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "int(24)\nfloat(99.5)\nstring(7) \"Mohamed\"\nbool(true)\ninteger double",
-   "int(24)\nfloat(99.5)\nstring(7) \"Mohamed\"\nbool(true)",
-   "float(99.5)\nint(24)\nstring(7) \"Mohamed\"\nbool(true)\ninteger double",
-   "int(25)\nfloat(100.6)\nstring(8) \"Mohamed\"\nbool(true)\ninteger double"
+   "50\nrejected: amount must be positive",
+   "50",
+   "rejected: amount must be positive\n50",
+   "51\nrejected: amount must be positive"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/10#q1",
-  "lessonKey": "backend/1/0/10",
+  "id": "backend/1/0/11#q1",
+  "lessonKey": "backend/1/0/11",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ inheritance بتخلي class تعمل إيه؟",
@@ -105,8 +150,8 @@
   "why": "الابن بيورث من الأب و يقدر يعمل override."
  },
  {
-  "id": "backend/1/0/10#q2",
-  "lessonKey": "backend/1/0/10",
+  "id": "backend/1/0/11#q2",
+  "lessonKey": "backend/1/0/11",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إزاي تنادي نسخة الأب من method؟",
@@ -120,8 +165,8 @@
   "why": "`parent::` بتوصل لنسخة الأب."
  },
  {
-  "id": "backend/1/0/10#q3",
-  "lessonKey": "backend/1/0/10",
+  "id": "backend/1/0/11#q3",
+  "lessonKey": "backend/1/0/11",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -135,8 +180,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/11#q1",
-  "lessonKey": "backend/1/0/11",
+  "id": "backend/1/0/12#q1",
+  "lessonKey": "backend/1/0/12",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ abstract class بتسمح بإيه؟",
@@ -150,8 +195,8 @@
   "why": "مينفعش تعمل object من abstract؛ الابن بينفذ التفاصيل."
  },
  {
-  "id": "backend/1/0/11#q2",
-  "lessonKey": "backend/1/0/11",
+  "id": "backend/1/0/12#q2",
+  "lessonKey": "backend/1/0/12",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "method في abstract class من غير تنفيذ اسمها إيه؟",
@@ -165,8 +210,8 @@
   "why": "الـ abstract method بيتنفذ في الابن."
  },
  {
-  "id": "backend/1/0/11#q3",
-  "lessonKey": "backend/1/0/11",
+  "id": "backend/1/0/12#q3",
+  "lessonKey": "backend/1/0/12",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -180,8 +225,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/12#q1",
-  "lessonKey": "backend/1/0/12",
+  "id": "backend/1/0/13#q1",
+  "lessonKey": "backend/1/0/13",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ interface فيه إيه؟",
@@ -195,8 +240,8 @@
   "why": "الـ interface عقد: أسماء و توقيعات بس."
  },
  {
-  "id": "backend/1/0/12#q2",
-  "lessonKey": "backend/1/0/12",
+  "id": "backend/1/0/13#q2",
+  "lessonKey": "backend/1/0/13",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه فايدة `Repository $repo` في parameter؟",
@@ -210,8 +255,8 @@
   "why": "بتحقن تنفيذ حقيقي أو fake في الاختبار."
  },
  {
-  "id": "backend/1/0/12#q3",
-  "lessonKey": "backend/1/0/12",
+  "id": "backend/1/0/13#q3",
+  "lessonKey": "backend/1/0/13",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -225,8 +270,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/13#q1",
-  "lessonKey": "backend/1/0/13",
+  "id": "backend/1/0/14#q1",
+  "lessonKey": "backend/1/0/14",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ polymorphism معناه إيه؟",
@@ -240,8 +285,8 @@
   "why": "نفس الاستدعاء بيشتغل مع تنفيذات مختلفة."
  },
  {
-  "id": "backend/1/0/13#q2",
-  "lessonKey": "backend/1/0/13",
+  "id": "backend/1/0/14#q2",
+  "lessonKey": "backend/1/0/14",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه اللي بيسمح بتبديل التنفيذ من غير تعديل الكود المستدعي؟",
@@ -255,8 +300,8 @@
   "why": "الكود بيعتمد على العقد مش على class معينة."
  },
  {
-  "id": "backend/1/0/13#q3",
-  "lessonKey": "backend/1/0/13",
+  "id": "backend/1/0/14#q3",
+  "lessonKey": "backend/1/0/14",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -270,8 +315,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/14#q1",
-  "lessonKey": "backend/1/0/14",
+  "id": "backend/1/0/15#q1",
+  "lessonKey": "backend/1/0/15",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Composition بيختلف عن الـ Inheritance في إيه؟",
@@ -285,8 +330,8 @@
   "why": "الـ composition بيربط الكلاس بالسلوك اللي محتاجه بس، مش بكل تفاصيل الأب."
  },
  {
-  "id": "backend/1/0/14#q2",
-  "lessonKey": "backend/1/0/14",
+  "id": "backend/1/0/15#q2",
+  "lessonKey": "backend/1/0/15",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "لو عايز تبدّل نوع الـ Engine في المثال، تعمل إيه؟",
@@ -300,8 +345,8 @@
   "why": "`Car` بتستقبل أي `Engine`، فالتغيير بيحصل من برة."
  },
  {
-  "id": "backend/1/0/14#q3",
-  "lessonKey": "backend/1/0/14",
+  "id": "backend/1/0/15#q3",
+  "lessonKey": "backend/1/0/15",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -315,8 +360,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/15#q1",
-  "lessonKey": "backend/1/0/15",
+  "id": "backend/1/0/16#q1",
+  "lessonKey": "backend/1/0/16",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه اللي بيميز `SplStack`؟",
@@ -330,8 +375,8 @@
   "why": "الـ stack LIFO: من الآخر."
  },
  {
-  "id": "backend/1/0/15#q2",
-  "lessonKey": "backend/1/0/15",
+  "id": "backend/1/0/16#q2",
+  "lessonKey": "backend/1/0/16",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إمتى تختار structure معينة؟",
@@ -345,8 +390,8 @@
   "why": "الاختيار بيعتمد على العمليات المتكررة."
  },
  {
-  "id": "backend/1/0/15#q3",
-  "lessonKey": "backend/1/0/15",
+  "id": "backend/1/0/16#q3",
+  "lessonKey": "backend/1/0/16",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -360,8 +405,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/16#q1",
-  "lessonKey": "backend/1/0/16",
+  "id": "backend/1/0/17#q1",
+  "lessonKey": "backend/1/0/17",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه عيب الـ linked list؟",
@@ -375,8 +420,8 @@
   "why": "الوصول O(n) لأنك بتمشي من البداية."
  },
  {
-  "id": "backend/1/0/16#q2",
-  "lessonKey": "backend/1/0/16",
+  "id": "backend/1/0/17#q2",
+  "lessonKey": "backend/1/0/17",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه ميزتها؟",
@@ -390,8 +435,8 @@
   "why": "لو عندك مكان العنصر، الحذف مش محتاج إعادة بناء."
  },
  {
-  "id": "backend/1/0/16#q3",
-  "lessonKey": "backend/1/0/16",
+  "id": "backend/1/0/17#q3",
+  "lessonKey": "backend/1/0/17",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -405,8 +450,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/17#q1",
-  "lessonKey": "backend/1/0/17",
+  "id": "backend/1/0/18#q1",
+  "lessonKey": "backend/1/0/18",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ queue بتطلع مين الأول؟",
@@ -420,8 +465,8 @@
   "why": "FIFO: أول واحد دخل أول واحد يخرج."
  },
  {
-  "id": "backend/1/0/17#q2",
-  "lessonKey": "backend/1/0/17",
+  "id": "backend/1/0/18#q2",
+  "lessonKey": "backend/1/0/18",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "فين بتستخدم queue في الأنظمة الحقيقية؟",
@@ -435,8 +480,8 @@
   "why": "الـ jobs بتتنفذ بالترتيب اللي وصلت بيه."
  },
  {
-  "id": "backend/1/0/17#q3",
-  "lessonKey": "backend/1/0/17",
+  "id": "backend/1/0/18#q3",
+  "lessonKey": "backend/1/0/18",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -450,8 +495,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/18#q1",
-  "lessonKey": "backend/1/0/18",
+  "id": "backend/1/0/19#q1",
+  "lessonKey": "backend/1/0/19",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ array في PHP بتحول المفتاح لإيه؟",
@@ -465,8 +510,8 @@
   "why": "الوصول بالمفتاح تقريباً ثابت السرعة."
  },
  {
-  "id": "backend/1/0/18#q2",
-  "lessonKey": "backend/1/0/18",
+  "id": "backend/1/0/19#q2",
+  "lessonKey": "backend/1/0/19",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إمتى الـ hash table مش مناسبة؟",
@@ -480,8 +525,8 @@
   "why": "الترتيب مش مضمون بالترتيب اللي تدخله."
  },
  {
-  "id": "backend/1/0/18#q3",
-  "lessonKey": "backend/1/0/18",
+  "id": "backend/1/0/19#q3",
+  "lessonKey": "backend/1/0/19",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -495,8 +540,53 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/19#q1",
-  "lessonKey": "backend/1/0/19",
+  "id": "backend/1/0/2#q1",
+  "lessonKey": "backend/1/0/2",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "إزاي تعرف النوع الحقيقي لقيمة في PHP؟",
+  "options": [
+   "`gettype()`",
+   "`type()`",
+   "`typeof`",
+   "`kind()`"
+  ],
+  "correctIndex": 0,
+  "why": "`gettype()` و `var_dump()` بيبينوا النوع الحقيقي."
+ },
+ {
+  "id": "backend/1/0/2#q2",
+  "lessonKey": "backend/1/0/2",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "`declare(strict_types=1)` بتأثر على إيه بالظبط؟",
+  "options": [
+   "parameters و return values",
+   "كل تحويل في اللغة",
+   "المتغيرات بس",
+   "الـ arrays بس"
+  ],
+  "correctIndex": 0,
+  "why": "التحويل العادي جوه اللغة بيفضل شغال؛ الـ strict بيمنع التحويل في التوقيعات."
+ },
+ {
+  "id": "backend/1/0/2#q3",
+  "lessonKey": "backend/1/0/2",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "int(24)\nfloat(99.5)\nstring(7) \"Mohamed\"\nbool(true)\ninteger double",
+   "int(24)\nfloat(99.5)\nstring(7) \"Mohamed\"\nbool(true)",
+   "float(99.5)\nint(24)\nstring(7) \"Mohamed\"\nbool(true)\ninteger double",
+   "int(25)\nfloat(100.6)\nstring(8) \"Mohamed\"\nbool(true)\ninteger double"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/20#q1",
+  "lessonKey": "backend/1/0/20",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ base case في الـ recursion بيعمل إيه؟",
@@ -510,8 +600,8 @@
   "why": "من غيره الدالة بتفضل تنادي نفسها لحد ما الـ stack يتملي."
  },
  {
-  "id": "backend/1/0/19#q2",
-  "lessonKey": "backend/1/0/19",
+  "id": "backend/1/0/20#q2",
+  "lessonKey": "backend/1/0/20",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "لو شلت الـ base case، بيحصل إيه؟",
@@ -525,8 +615,8 @@
   "why": "الـ base case هو شرط الخروج الوحيد."
  },
  {
-  "id": "backend/1/0/19#q3",
-  "lessonKey": "backend/1/0/19",
+  "id": "backend/1/0/20#q3",
+  "lessonKey": "backend/1/0/20",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -540,53 +630,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/2#q1",
-  "lessonKey": "backend/1/0/2",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "ناتج `2 + 3 * 4` في PHP؟",
-  "options": [
-   "14",
-   "20",
-   "24",
-   "9"
-  ],
-  "correctIndex": 0,
-  "why": "الضرب بيتنفذ قبل الجمع."
- },
- {
-  "id": "backend/1/0/2#q2",
-  "lessonKey": "backend/1/0/2",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "إيه الفرق بين `==` و `===`؟",
-  "options": [
-   "`===` بيقارن القيمة و النوع",
-   "مفيش فرق",
-   "`==` بيقارن النوع بس",
-   "`===` بيقارن الطول"
-  ],
-  "correctIndex": 0,
-  "why": "`==` بيحوّل النوع قبل المقارنة، `===` بيقارن النوع و القيمة."
- },
- {
-  "id": "backend/1/0/2#q3",
-  "lessonKey": "backend/1/0/2",
-  "phaseKey": "backend/1",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "9 5 14 3 1\n14\n20\nbool(true)\nbool(true)\nbool(false)",
-   "9 5 14 3 1\n14\n20\nbool(true)\nbool(true)",
-   "14\n9 5 14 3 1\n20\nbool(true)\nbool(true)\nbool(false)",
-   "10 6 15 4 2\n15\n21\nbool(true)\nbool(true)\nbool(false)"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/1/0/20#q1",
-  "lessonKey": "backend/1/0/20",
+  "id": "backend/1/0/21#q1",
+  "lessonKey": "backend/1/0/21",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ in-order traversal على BST بيطلع القيم إزاي؟",
@@ -600,8 +645,8 @@
   "why": "شمال ثم الجذر ثم يمين بيعطي ترتيب تصاعدي."
  },
  {
-  "id": "backend/1/0/20#q2",
-  "lessonKey": "backend/1/0/20",
+  "id": "backend/1/0/21#q2",
+  "lessonKey": "backend/1/0/21",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ BFS بيمشي على الـ graph إزاي؟",
@@ -615,8 +660,8 @@
   "why": "الـ queue هي اللي بتخلي الزيارة بالمستويات."
  },
  {
-  "id": "backend/1/0/20#q3",
-  "lessonKey": "backend/1/0/20",
+  "id": "backend/1/0/21#q3",
+  "lessonKey": "backend/1/0/21",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -630,8 +675,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/21#q1",
-  "lessonKey": "backend/1/0/21",
+  "id": "backend/1/0/22#q1",
+  "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ set بتضمن إيه؟",
@@ -645,8 +690,8 @@
   "why": "الـ set عناصر من غير تكرار."
  },
  {
-  "id": "backend/1/0/21#q2",
-  "lessonKey": "backend/1/0/21",
+  "id": "backend/1/0/22#q2",
+  "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "`SplObjectStorage` بتعمل إيه؟",
@@ -660,8 +705,8 @@
   "why": "بتخزن objects مرة واحدة و تربط بيهم قيم."
  },
  {
-  "id": "backend/1/0/21#q3",
-  "lessonKey": "backend/1/0/21",
+  "id": "backend/1/0/22#q3",
+  "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -675,8 +720,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/22#q1",
-  "lessonKey": "backend/1/0/22",
+  "id": "backend/1/0/23#q1",
+  "lessonKey": "backend/1/0/23",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Binary Search بيشتغل صح على أنهي مصفوفة؟",
@@ -690,8 +735,8 @@
   "why": "من غير ترتيب مفيش طريقة تعرف تدور في النص إزاي."
  },
  {
-  "id": "backend/1/0/22#q2",
-  "lessonKey": "backend/1/0/22",
+  "id": "backend/1/0/23#q2",
+  "lessonKey": "backend/1/0/23",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Insertion Sort بيرتب إزاي؟",
@@ -705,8 +750,8 @@
   "why": "ده اللي بيخليه O(n²) في أسوأ حالة و سريع على بيانات شبه مرتبة."
  },
  {
-  "id": "backend/1/0/22#q3",
-  "lessonKey": "backend/1/0/22",
+  "id": "backend/1/0/23#q3",
+  "lessonKey": "backend/1/0/23",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -720,8 +765,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/23#q1",
-  "lessonKey": "backend/1/0/23",
+  "id": "backend/1/0/24#q1",
+  "lessonKey": "backend/1/0/24",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه اللي بيفرق `usort` عن `sort`؟",
@@ -735,8 +780,8 @@
   "why": "`usort` بتاخد callback للمقارنة."
  },
  {
-  "id": "backend/1/0/23#q2",
-  "lessonKey": "backend/1/0/23",
+  "id": "backend/1/0/24#q2",
+  "lessonKey": "backend/1/0/24",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "`array_search` بترجّع إيه؟",
@@ -750,8 +795,8 @@
   "why": "بترجّع المفتاح أو false لو مش موجودة."
  },
  {
-  "id": "backend/1/0/23#q3",
-  "lessonKey": "backend/1/0/23",
+  "id": "backend/1/0/24#q3",
+  "lessonKey": "backend/1/0/24",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -765,8 +810,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/24#q1",
-  "lessonKey": "backend/1/0/24",
+  "id": "backend/1/0/25#q1",
+  "lessonKey": "backend/1/0/25",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Big O بيوصف إيه؟",
@@ -780,8 +825,8 @@
   "why": "الوصف بيتكلم عن النمو، مش عن سرعة جهاز معين."
  },
  {
-  "id": "backend/1/0/24#q2",
-  "lessonKey": "backend/1/0/24",
+  "id": "backend/1/0/25#q2",
+  "lessonKey": "backend/1/0/25",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "تعقيد الـ Binary Search على مصفوفة مرتبة إيه؟",
@@ -795,8 +840,8 @@
   "why": "كل خطوة بتشيل نص المصفوفة."
  },
  {
-  "id": "backend/1/0/24#q3",
-  "lessonKey": "backend/1/0/24",
+  "id": "backend/1/0/25#q3",
+  "lessonKey": "backend/1/0/25",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -810,8 +855,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/25#q1",
-  "lessonKey": "backend/1/0/25",
+  "id": "backend/1/0/26#q1",
+  "lessonKey": "backend/1/0/26",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Space complexity بيسأل عن إيه؟",
@@ -825,8 +870,8 @@
   "why": "الذاكرة الزيادة بتتحسب لوحدها عن عدد الخطوات."
  },
  {
-  "id": "backend/1/0/25#q2",
-  "lessonKey": "backend/1/0/25",
+  "id": "backend/1/0/26#q2",
+  "lessonKey": "backend/1/0/26",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ hash set في المثال كسب إيه و خسر إيه؟",
@@ -840,8 +885,8 @@
   "why": "ده المقايضة الكلاسيكية بين الوقت و المساحة."
  },
  {
-  "id": "backend/1/0/25#q3",
-  "lessonKey": "backend/1/0/25",
+  "id": "backend/1/0/26#q3",
+  "lessonKey": "backend/1/0/26",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -855,8 +900,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/26#q1",
-  "lessonKey": "backend/1/0/26",
+  "id": "backend/1/0/27#q1",
+  "lessonKey": "backend/1/0/27",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "أول خطوة في حل مشكلة إيه؟",
@@ -870,8 +915,8 @@
   "why": "من غير فهم المطلوب الحل بيبقى تخمين."
  },
  {
-  "id": "backend/1/0/26#q2",
-  "lessonKey": "backend/1/0/26",
+  "id": "backend/1/0/27#q2",
+  "lessonKey": "backend/1/0/27",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "تقييم الحل بيعني إيه؟",
@@ -885,8 +930,8 @@
   "why": "التقييم بيرجع للنتيجة و التكلفة، مش لشكل الكود."
  },
  {
-  "id": "backend/1/0/26#q3",
-  "lessonKey": "backend/1/0/26",
+  "id": "backend/1/0/27#q3",
+  "lessonKey": "backend/1/0/27",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -900,8 +945,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/27#q1",
-  "lessonKey": "backend/1/0/27",
+  "id": "backend/1/0/28#q1",
+  "lessonKey": "backend/1/0/28",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "تحليل المشكلة بيبدأ بإيه؟",
@@ -915,8 +960,8 @@
   "why": "التحليل بيوصف المشكلة قبل أي كود."
  },
  {
-  "id": "backend/1/0/27#q2",
-  "lessonKey": "backend/1/0/27",
+  "id": "backend/1/0/28#q2",
+  "lessonKey": "backend/1/0/28",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "ليه بنحدد الشروط قبل ما نكتب الحل؟",
@@ -930,8 +975,8 @@
   "why": "الشرط هو اللي بيحدد القيم الصالحة قبل الحساب."
  },
  {
-  "id": "backend/1/0/27#q3",
-  "lessonKey": "backend/1/0/27",
+  "id": "backend/1/0/28#q3",
+  "lessonKey": "backend/1/0/28",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -945,8 +990,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/28#q1",
-  "lessonKey": "backend/1/0/28",
+  "id": "backend/1/0/29#q1",
+  "lessonKey": "backend/1/0/29",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الخطوة الكويسة في تقسيم المشكلة بتكون إيه؟",
@@ -960,8 +1005,8 @@
   "why": "الخطوة الواضحة بتسهل الاختبار و تتبع الأخطاء."
  },
  {
-  "id": "backend/1/0/28#q2",
-  "lessonKey": "backend/1/0/28",
+  "id": "backend/1/0/29#q2",
+  "lessonKey": "backend/1/0/29",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "ترتيب الخطوات في المثال إيه؟",
@@ -975,8 +1020,8 @@
   "why": "كل خطوة بتاخد مخرج اللي قبلها."
  },
  {
-  "id": "backend/1/0/28#q3",
-  "lessonKey": "backend/1/0/28",
+  "id": "backend/1/0/29#q3",
+  "lessonKey": "backend/1/0/29",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -990,8 +1035,53 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/29#q1",
-  "lessonKey": "backend/1/0/29",
+  "id": "backend/1/0/3#q1",
+  "lessonKey": "backend/1/0/3",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "ناتج `2 + 3 * 4` في PHP؟",
+  "options": [
+   "14",
+   "20",
+   "24",
+   "9"
+  ],
+  "correctIndex": 0,
+  "why": "الضرب بيتنفذ قبل الجمع."
+ },
+ {
+  "id": "backend/1/0/3#q2",
+  "lessonKey": "backend/1/0/3",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "إيه الفرق بين `==` و `===`؟",
+  "options": [
+   "`===` بيقارن القيمة و النوع",
+   "مفيش فرق",
+   "`==` بيقارن النوع بس",
+   "`===` بيقارن الطول"
+  ],
+  "correctIndex": 0,
+  "why": "`==` بيحوّل النوع قبل المقارنة، `===` بيقارن النوع و القيمة."
+ },
+ {
+  "id": "backend/1/0/3#q3",
+  "lessonKey": "backend/1/0/3",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "9 5 14 3 1\n14\n20\nbool(true)\nbool(true)\nbool(false)",
+   "9 5 14 3 1\n14\n20\nbool(true)\nbool(true)",
+   "14\n9 5 14 3 1\n20\nbool(true)\nbool(true)\nbool(false)",
+   "10 6 15 4 2\n15\n21\nbool(true)\nbool(true)\nbool(false)"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/30#q1",
+  "lessonKey": "backend/1/0/30",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "على أساس إيه بنختار بين حلين؟",
@@ -1005,8 +1095,8 @@
   "why": "الاختيار بيتحسب على كلفة الحل عند حجم البيانات المتوقع."
  },
  {
-  "id": "backend/1/0/29#q2",
-  "lessonKey": "backend/1/0/29",
+  "id": "backend/1/0/30#q2",
+  "lessonKey": "backend/1/0/30",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إمتى الـ nested loops تبقى اختيار مقبول؟",
@@ -1020,8 +1110,8 @@
   "why": "على بيانات صغيرة الفرق مش محسوس و البساطة بتكسب."
  },
  {
-  "id": "backend/1/0/29#q3",
-  "lessonKey": "backend/1/0/29",
+  "id": "backend/1/0/30#q3",
+  "lessonKey": "backend/1/0/30",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1035,53 +1125,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/3#q1",
-  "lessonKey": "backend/1/0/3",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "إيه اللي بيوقّف الـ loop فوراً؟",
-  "options": [
-   "`break`",
-   "`continue`",
-   "`return` جوه if",
-   "`skip`"
-  ],
-  "correctIndex": 0,
-  "why": "`break` بيخرج من الـ loop، `continue` بينط للتكرار اللي بعده."
- },
- {
-  "id": "backend/1/0/3#q2",
-  "lessonKey": "backend/1/0/3",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "أنسب loop للف على array؟",
-  "options": [
-   "`foreach`",
-   "`for` بعدّاد",
-   "`while`",
-   "`do while`"
-  ],
-  "correctIndex": 0,
-  "why": "`foreach` هو الأنسب للـ arrays."
- },
- {
-  "id": "backend/1/0/3#q3",
-  "lessonKey": "backend/1/0/3",
-  "phaseKey": "backend/1",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "3 odd\n8 even\n12 even\nsum=15",
-   "3 odd\n8 even\n12 even",
-   "8 even\n3 odd\n12 even\nsum=15",
-   "4 odd\n9 even\n13 even\nsum=16"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/1/0/30#q1",
-  "lessonKey": "backend/1/0/30",
+  "id": "backend/1/0/31#q1",
+  "lessonKey": "backend/1/0/31",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "O(n²) معناها إيه؟",
@@ -1095,8 +1140,8 @@
   "why": "n=100 معناها حوالي 10000 خطوة."
  },
  {
-  "id": "backend/1/0/30#q2",
-  "lessonKey": "backend/1/0/30",
+  "id": "backend/1/0/31#q2",
+  "lessonKey": "backend/1/0/31",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "لو n اتضاعف في حل O(n²)، الخطوات بتكبر كام مرة؟",
@@ -1110,8 +1155,8 @@
   "why": "مربع 2 بيساوي 4."
  },
  {
-  "id": "backend/1/0/30#q3",
-  "lessonKey": "backend/1/0/30",
+  "id": "backend/1/0/31#q3",
+  "lessonKey": "backend/1/0/31",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1129,6 +1174,51 @@
   "lessonKey": "backend/1/0/4",
   "phaseKey": "backend/1",
   "kind": "concept",
+  "prompt": "إيه اللي بيوقّف الـ loop فوراً؟",
+  "options": [
+   "`break`",
+   "`continue`",
+   "`return` جوه if",
+   "`skip`"
+  ],
+  "correctIndex": 0,
+  "why": "`break` بيخرج من الـ loop، `continue` بينط للتكرار اللي بعده."
+ },
+ {
+  "id": "backend/1/0/4#q2",
+  "lessonKey": "backend/1/0/4",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "أنسب loop للف على array؟",
+  "options": [
+   "`foreach`",
+   "`for` بعدّاد",
+   "`while`",
+   "`do while`"
+  ],
+  "correctIndex": 0,
+  "why": "`foreach` هو الأنسب للـ arrays."
+ },
+ {
+  "id": "backend/1/0/4#q3",
+  "lessonKey": "backend/1/0/4",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "3 odd\n8 even\n12 even\nsum=15",
+   "3 odd\n8 even\n12 even",
+   "8 even\n3 odd\n12 even\nsum=15",
+   "4 odd\n9 even\n13 even\nsum=16"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/5#q1",
+  "lessonKey": "backend/1/0/5",
+  "phaseKey": "backend/1",
+  "kind": "concept",
   "prompt": "متغير معرّف جوه function، بيتشاف من برة؟",
   "options": [
    "لأ، الـ scope محلي",
@@ -1140,8 +1230,8 @@
   "why": "المتغير جوه الـ function ليه scope محلي."
  },
  {
-  "id": "backend/1/0/4#q2",
-  "lessonKey": "backend/1/0/4",
+  "id": "backend/1/0/5#q2",
+  "lessonKey": "backend/1/0/5",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إزاي ترجّع قيمة من function؟",
@@ -1155,8 +1245,8 @@
   "why": "`return` بيرجّع القيمة؛ `echo` بيطبع بس."
  },
  {
-  "id": "backend/1/0/4#q3",
-  "lessonKey": "backend/1/0/4",
+  "id": "backend/1/0/5#q3",
+  "lessonKey": "backend/1/0/5",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1170,8 +1260,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/5#q1",
-  "lessonKey": "backend/1/0/5",
+  "id": "backend/1/0/6#q1",
+  "lessonKey": "backend/1/0/6",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ array في PHP عبارة عن إيه؟",
@@ -1185,8 +1275,8 @@
   "why": "الـ array في PHP هي map مرتبة تقبل مفاتيح أرقام أو نصوص."
  },
  {
-  "id": "backend/1/0/5#q2",
-  "lessonKey": "backend/1/0/5",
+  "id": "backend/1/0/6#q2",
+  "lessonKey": "backend/1/0/6",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إزاي ترتّب array من غير ما تعدّل الأصل؟",
@@ -1200,8 +1290,8 @@
   "why": "`sort` بتعدل الأصل، فالنسخ قبل الترتيب بيحفظ الأصل."
  },
  {
-  "id": "backend/1/0/5#q3",
-  "lessonKey": "backend/1/0/5",
+  "id": "backend/1/0/6#q3",
+  "lessonKey": "backend/1/0/6",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1215,8 +1305,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/6#q1",
-  "lessonKey": "backend/1/0/6",
+  "id": "backend/1/0/7#q1",
+  "lessonKey": "backend/1/0/7",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه اللي بيمسك الـ exception؟",
@@ -1230,8 +1320,8 @@
   "why": "`catch` هو اللي بيمسك، و `finally` بيتنفذ في كل الحالات."
  },
  {
-  "id": "backend/1/0/6#q2",
-  "lessonKey": "backend/1/0/6",
+  "id": "backend/1/0/7#q2",
+  "lessonKey": "backend/1/0/7",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "`finally` بيتنفذ إمتى؟",
@@ -1245,8 +1335,8 @@
   "why": "`finally` بيتنفذ سواء حصل استثناء أو لأ."
  },
  {
-  "id": "backend/1/0/6#q3",
-  "lessonKey": "backend/1/0/6",
+  "id": "backend/1/0/7#q3",
+  "lessonKey": "backend/1/0/7",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1260,8 +1350,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/7#q1",
-  "lessonKey": "backend/1/0/7",
+  "id": "backend/1/0/8#q1",
+  "lessonKey": "backend/1/0/8",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ class بتوصف إيه؟",
@@ -1275,8 +1365,8 @@
   "why": "الـ class وصف، و الـ object نسخة منها."
  },
  {
-  "id": "backend/1/0/7#q2",
-  "lessonKey": "backend/1/0/7",
+  "id": "backend/1/0/8#q2",
+  "lessonKey": "backend/1/0/8",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "objectين من نفس الـ class، بياناتهم مشتركة؟",
@@ -1290,8 +1380,8 @@
   "why": "كل object ليه نسخته من الـ properties."
  },
  {
-  "id": "backend/1/0/7#q3",
-  "lessonKey": "backend/1/0/7",
+  "id": "backend/1/0/8#q3",
+  "lessonKey": "backend/1/0/8",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1305,8 +1395,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/8#q1",
-  "lessonKey": "backend/1/0/8",
+  "id": "backend/1/0/9#q1",
+  "lessonKey": "backend/1/0/9",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ constructor بيشتغل إمتى؟",
@@ -1320,8 +1410,8 @@
   "why": "الـ constructor بيجهّز الـ object وقت إنشائه."
  },
  {
-  "id": "backend/1/0/8#q2",
-  "lessonKey": "backend/1/0/8",
+  "id": "backend/1/0/9#q2",
+  "lessonKey": "backend/1/0/9",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "`public readonly int $id` معناها إيه؟",
@@ -1335,8 +1425,8 @@
   "why": "`readonly` بتمنع التعديل بعد التهيئة."
  },
  {
-  "id": "backend/1/0/8#q3",
-  "lessonKey": "backend/1/0/8",
+  "id": "backend/1/0/9#q3",
+  "lessonKey": "backend/1/0/9",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -1345,51 +1435,6 @@
    "13 151.6",
    "11 149.4",
    "12 150.5\n0"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/1/0/9#q1",
-  "lessonKey": "backend/1/0/9",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "الـ encapsulation بتمنع إيه؟",
-  "options": [
-   "التعديل المباشر على البيانات من برة",
-   "الوراثة",
-   "الـ namespaces",
-   "الـ autoload"
-  ],
-  "correctIndex": 0,
-  "why": "البيانات بتتعدل من خلال methods بتحقق."
- },
- {
-  "id": "backend/1/0/9#q2",
-  "lessonKey": "backend/1/0/9",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "property `private` بتتقرا من برة الـ class؟",
-  "options": [
-   "لأ",
-   "أيوه",
-   "أيوه لو protected",
-   "أيوه بـ `->`"
-  ],
-  "correctIndex": 0,
-  "why": "`private` مقصورة على الـ class نفسها."
- },
- {
-  "id": "backend/1/0/9#q3",
-  "lessonKey": "backend/1/0/9",
-  "phaseKey": "backend/1",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "50\nrejected: amount must be positive",
-   "50",
-   "rejected: amount must be positive\n50",
-   "51\nrejected: amount must be positive"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
