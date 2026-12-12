@@ -77,7 +77,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
         <h1 className="m-page-title"><bdi>{p.title}</bdi></h1>
         {p.intro && <p className="m-lede">{mixed(p.intro)}</p>}
       </div>
-      <div className="m-row"><StateBadge state={state} />{bestScore != null && <Badge tone="neutral">أحسن محاولة <span className="m-num">{bestScore}%</span></Badge>}</div>
+      <div className="m-row"><StateBadge state={state} />{bestScore != null && <p className="m-fine">أحسن محاولة <span className="m-num">{bestScore}%</span></p>}</div>
     </div>
 
     {!enrolled && <div className="m-note m-note--info">
@@ -93,7 +93,7 @@ export default async function PhasePage({ params, searchParams }: { params: Prom
     <div className="m-split">
       <div className="m-stack">
         {groups.length > 0 ? (<Card>
-          <CardHead title="مواضيع المحطة" hint={`${items.length} موضوع، ${withSource} منهم بمصدر رسمي متأكد منه`} action={<Badge tone="primary"><span className="m-num">{doneCount}/{all.length}</span> خلصتهم</Badge>} />
+          <CardHead title="مواضيع المحطة" hint={`${items.length} موضوع، ${withSource} منهم بمصدر رسمي متأكد منه`} action={<span className="m-fine"><span className="m-num">{doneCount}/{all.length}</span> خلصتهم</span>} />
           {noLesson > 0 && <p className="m-fine m-mb-2">
             <span className="m-num">{noLesson}</span> من <span className="m-num">{items.length}</span> موضوع لسه من غير درس. الدرس بيتنشر لما يتجرب على محرك حقيقي، و مش بنكتب شرح من غير مصدر رسمي.
           </p>}

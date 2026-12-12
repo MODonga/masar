@@ -66,12 +66,9 @@ export default async function TestPage({ params }: { params: Promise<{ slug: str
         <h1 className="m-page-title"><bdi>{p.title}</bdi></h1>
         <p className="m-lede">اختبار المحطة: <span className="m-num">{questions.length}</span> سؤال من بنك المحطة، و التصحيح على السيرفر.</p>
       </div>
-      <div className="m-row">
-        {best != null
-          ? <Badge tone="success" icon={<Icon name="check" size={12} />}>أعلى نتيجة <span className="m-num">{best}%</span></Badge>
-          : <Badge tone="neutral">مفيش محاولة لسه</Badge>}
-        <Badge tone="outline">الاجتياز <span className="m-num">{PASS_PERCENT}%</span></Badge>
-      </div>
+      <p className="m-counts">
+        {best != null ? <>أعلى نتيجة <span className="m-num">{best}%</span></> : 'مفيش محاولة لسه'} · الاجتياز <span className="m-num">{PASS_PERCENT}%</span>
+      </p>
     </div>
 
     <div className="m-note m-note--info">

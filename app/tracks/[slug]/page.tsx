@@ -7,7 +7,7 @@ import { requireUser } from '@/lib/session'
 import { trackState } from '@/lib/progress'
 import { PASS_PERCENT, passed } from '@/lib/grading'
 import { mixed, duration } from '@/lib/bidi'
-import { ButtonLink, Card, CardHead, Badge, Ring, Station, Icon, StateBadge, Railway } from '@/app/ds'
+import { ButtonLink, Card, CardHead, Bar, Station, Icon, StateBadge, Railway } from '@/app/ds'
 import type { StationState, RailStop } from '@/app/ds'
 import { enroll } from '../../actions'
 export const dynamic = 'force-dynamic'
@@ -31,11 +31,10 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
         <h1 className="m-page-title">{t.title}</h1>
         <p className="m-lede">{mixed(t.goal)}</p>
       </div>
-      <div className="m-row">
-        <Badge tone="neutral">{t.phases.length} محطة</Badge>
-        <Badge tone="outline">المدة: {duration(t.duration)}</Badge>
-        {enrolled && <Badge tone="primary" icon={<Icon name="train" size={12} />}>المحطة {st.current}</Badge>}
-      </div>
+      <p className="m-counts">
+        <span className="m-num">{t.phases.length}</span> محطة · المدة {duration(t.duration)}
+        {enrolled && <> · القطار في المحطة <span className="m-num">{st.current}</span></>}
+      </p>
     </div>
 
     {!enrolled && <div className="m-note m-note--info">
@@ -43,20 +42,19 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
       <span>انت لسه مسجلتش في الرحلة دي. المحطات بتتقرا، بس التقدم و الاختبار بيتحسبوا بعد ما تبدأ. <Link href={`#start`}>ابدأ الرحلة</Link></span>
     </div>}
 
-    <Card tone="featured">
-      <div className="m-journey">
-        <div className="m-journey__text">
+    <article className="m-hero">
+      <div className="m-hero__top">
+        <span className="m-mark"><Icon name="map" size={22} /></span>
+        <div className="m-hero__head">
           <p className="m-eyebrow">التقدم في الرحلة</p>
-          <p className="m-figure m-figure--md">
-            <span className="m-num">{st.passedOrders.length}</span> من <span className="m-num">{t.phases.length}</span> محطة
+          <p className="m-hero__sub">
+            <span className="m-num">{st.passedOrders.length}</span> محطة عديتها من <span className="m-num">{t.phases.length}</span>
+            {enrolled ? <> · القطار في المحطة <span className="m-num">{current.order}</span> · <bdi>{current.title}</bdi></> : null}
           </p>
-          {enrolled
-            ? <><p className="m-muted">القطار واقف في المحطة <span className="m-num">{current.order}</span></p>
-              <h3><bdi>{current.title}</bdi></h3></>
-            : <p className="m-muted">أول محطة مفتوحة، و الباقي بيتفتح محطة ورا محطة.</p>}
         </div>
-        <Ring percent={st.percent} size={96} />
+        <p className="m-hero__pct m-num">{st.percent}<span>%</span></p>
       </div>
+      <Bar percent={st.percent} tall />
 
       <Railway
         stops={t.phases.map((ph): RailStop =>
@@ -64,16 +62,18 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
             : enrolled && ph.order === st.current ? 'current'
               : st.open.includes(ph.order) ? 'ahead' : 'locked')}
         label={enrolled ? `القطار واقف في المحطة ${st.current} من ${t.phases.length}` : `${t.phases.length} محطة، أول واحدة مفتوحة`}
-        className="m-journey__rail"
       />
 
-      <div className="m-journey__actions">
+      <div className="m-hero__foot">
+        <p className="m-fine">{enrolled ? <>القطار واقف في المحطة <span className="m-num">{st.current}</span></> : 'أول محطة مفتوحة، و الباقي بيتفتح محطة ورا محطة.'}</p>
+        <div className="m-row">
         {enrolled
           ? <ButtonLink variant="primary" href={`/tracks/${slug}/${current.order}`} icon={<Icon name="train" size={17} />}>كمّل من المحطة {current.order}</ButtonLink>
           : <ButtonLink variant="primary" href="#start" icon={<Icon name="flag" size={17} />}>ابدأ الرحلة</ButtonLink>}
-        <ButtonLink variant="secondary" href="/">رجوع للوحة</ButtonLink>
+        <ButtonLink variant="ghost" href="/">رجوع للوحة</ButtonLink>
+        </div>
       </div>
-    </Card>
+    </article>
 
     <div className="m-split">
       <section aria-labelledby="rail-title" className="m-stack">
@@ -122,9 +122,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
             </div>
             {!!tools.length && <div>
               <p className="m-eyebrow">الأدوات</p>
-              <div className="m-row m-gap-2">
-                {tools.map(x => <Badge key={x} tone="neutral">{x}</Badge>)}
-              </div>
+              <p className="m-muted">{tools.map(x => <span key={x}><bdi>{x}</bdi>{' · '}</span>)}</p>
             </div>}
             {!!projects.length && <div>
               <p className="m-eyebrow">المشاريع</p>

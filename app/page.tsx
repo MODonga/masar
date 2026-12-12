@@ -6,7 +6,7 @@ import { trackState } from '@/lib/progress'
 import { duration } from '@/lib/bidi'
 import { firstName } from '@/lib/name'
 import Welcome from './welcome'
-import { ButtonLink, Card, CardHead, Badge, Ring, Bar, Stat, Icon, Railway } from './ds'
+import { ButtonLink, Card, CardHead, Bar, Stat, Icon, Railway } from './ds'
 import type { RailStop } from './ds'
 export const dynamic = 'force-dynamic'
 
@@ -96,42 +96,40 @@ export default async function Home() {
         <h1>أهلاً بيك، {hello}</h1>
         <p className="m-lede">جاهز تكمل رحلتك النهارده؟ المحطة اللي وقفت عندها مستنياك.</p>
       </div>
-      <Badge tone="primary" icon={<Icon name="target" size={13} />}>
-        هدفك اليومي: <span className="m-num">{enr[0].dailyHours}</span> ساعات
-      </Badge>
+      <p className="m-fine">هدفك اليومي <span className="m-num">{enr[0].dailyHours}</span> ساعات</p>
     </div>
 
-    <Card tone="featured">
-      <div className="m-journey">
-        <div className="m-journey__text">
+    <article className="m-hero" data-track={active.e.track.slug}>
+      <div className="m-hero__top">
+        <span className="m-mark"><Icon name="train" size={22} /></span>
+        <div className="m-hero__head">
           <p className="m-eyebrow">رحلتك النشطة</p>
-          <h2>{active.e.track.title}</h2>
-          <p className="m-muted">
-            المحطة <span className="m-num">{current.order}</span> من <span className="m-num">{active.e.track.phases.length}</span>
-          </p>
-          <h3><bdi>{current.title}</bdi></h3>
+          <h2 className="m-hero__title">{active.e.track.title}</h2>
+          <p className="m-hero__sub">المحطة <span className="m-num">{current.order}</span> من <span className="m-num">{active.e.track.phases.length}</span> · <bdi>{current.title}</bdi></p>
         </div>
-        <Ring percent={active.st.percent} size={104} label={`${active.st.percent}% من رحلة ${active.e.track.title}`} />
+        <p className="m-hero__pct m-num">{active.st.percent}<span>%</span></p>
       </div>
+      <Bar percent={active.st.percent} tall />
 
       <Railway
         stops={active.e.track.phases.map((ph): RailStop =>
           active.st.passedOrders.includes(ph.order) ? 'done' : ph.order === active.st.current ? 'current' : 'locked')}
         label={`القطار واقف في المحطة ${active.st.current} من ${active.e.track.phases.length}`}
-        className="m-journey__rail"
       />
 
-      <div className="m-journey__actions">
-        <ButtonLink href={`/tracks/${active.e.track.slug}/${current.order}`} variant="primary" icon={<Icon name="train" size={17} />}>
-          استكمل الرحلة
-        </ButtonLink>
-        <ButtonLink href={`/tracks/${active.e.track.slug}`} variant="secondary">خريطة المحطات</ButtonLink>
+      <div className="m-hero__foot">
+        <p className="m-fine">
+          <span className="m-num">{active.st.passedOrders.length}</span> محطة مكتملة من <span className="m-num">{active.e.track.phases.length}</span>،
+          و القطار واقف في المحطة <span className="m-num">{active.st.current}</span>.
+        </p>
+        <div className="m-row">
+          <ButtonLink href={`/tracks/${active.e.track.slug}/${current.order}`} variant="primary" icon={<Icon name="train" size={17} />}>
+            استكمل الرحلة
+          </ButtonLink>
+          <ButtonLink href={`/tracks/${active.e.track.slug}`} variant="secondary">خريطة المحطات</ButtonLink>
+        </div>
       </div>
-      <p className="m-fine m-mt-4">
-        <span className="m-num">{active.st.passedOrders.length}</span> محطة مكتملة من <span className="m-num">{active.e.track.phases.length}</span>،
-        و القطار واقف في المحطة <span className="m-num">{active.st.current}</span>.
-      </p>
-    </Card>
+    </article>
 
     <div className="m-grid-3">
       <Stat value={String(doneStations).padStart(2, '0')} label="محطة مكتملة" />
@@ -181,13 +179,11 @@ export default async function Home() {
             ))}
           </div>
         </Card>
-        <Card tone="quiet">
+        <div>
           <p className="m-eyebrow">هدفك اليومي</p>
-          <p className="m-figure m-num">
-            {enr[0].dailyHours} ساعات
-          </p>
+          <p className="m-figure m-num">{enr[0].dailyHours} ساعات</p>
           <p className="m-fine">التقدّم بيتحسب على المحطات اللي عديتها، مش على الوقت. الهدف ده تذكير لنفسك.</p>
-        </Card>
+        </div>
       </aside>
     </div>
   </div>)
