@@ -152,7 +152,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/19",
+   "key": "backend/1/0/20",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Trees & Graphs",
@@ -171,7 +171,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/21",
+   "key": "backend/1/0/22",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Algorithms",
@@ -190,7 +190,7 @@
    "checkedAt": "2026-12-09"
   },
   {
-   "key": "backend/1/0/23",
+   "key": "backend/1/0/19",
    "trackSlug": "backend",
    "phaseOrder": 1,
    "topic": "Recursion",
@@ -522,8 +522,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/19#q1",
-   "lessonKey": "backend/1/0/19",
+   "id": "backend/1/0/20#q1",
+   "lessonKey": "backend/1/0/20",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ in-order traversal على BST بيطلع القيم إزاي؟",
@@ -537,8 +537,8 @@
    "why": "شمال ثم الجذر ثم يمين بيعطي ترتيب تصاعدي."
   },
   {
-   "id": "backend/1/0/19#q2",
-   "lessonKey": "backend/1/0/19",
+   "id": "backend/1/0/20#q2",
+   "lessonKey": "backend/1/0/20",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ BFS بيمشي على الـ graph إزاي؟",
@@ -552,8 +552,8 @@
    "why": "الـ queue هي اللي بتخلي الزيارة بالمستويات."
   },
   {
-   "id": "backend/1/0/19#q3",
-   "lessonKey": "backend/1/0/19",
+   "id": "backend/1/0/20#q3",
+   "lessonKey": "backend/1/0/20",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -567,8 +567,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/21#q1",
-   "lessonKey": "backend/1/0/21",
+   "id": "backend/1/0/22#q1",
+   "lessonKey": "backend/1/0/22",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Binary Search بيشتغل صح على أنهي مصفوفة؟",
@@ -582,8 +582,8 @@
    "why": "من غير ترتيب مفيش طريقة تعرف تدور في النص إزاي."
   },
   {
-   "id": "backend/1/0/21#q2",
-   "lessonKey": "backend/1/0/21",
+   "id": "backend/1/0/22#q2",
+   "lessonKey": "backend/1/0/22",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ Insertion Sort بيرتب إزاي؟",
@@ -597,8 +597,8 @@
    "why": "ده اللي بيخليه O(n²) في أسوأ حالة و سريع على بيانات شبه مرتبة."
   },
   {
-   "id": "backend/1/0/21#q3",
-   "lessonKey": "backend/1/0/21",
+   "id": "backend/1/0/22#q3",
+   "lessonKey": "backend/1/0/22",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -612,8 +612,8 @@
    "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
   },
   {
-   "id": "backend/1/0/23#q1",
-   "lessonKey": "backend/1/0/23",
+   "id": "backend/1/0/19#q1",
+   "lessonKey": "backend/1/0/19",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "الـ base case في الـ recursion بيعمل إيه؟",
@@ -627,8 +627,8 @@
    "why": "من غيره الدالة بتفضل تنادي نفسها لحد ما الـ stack يتملي."
   },
   {
-   "id": "backend/1/0/23#q2",
-   "lessonKey": "backend/1/0/23",
+   "id": "backend/1/0/19#q2",
+   "lessonKey": "backend/1/0/19",
    "phaseKey": "backend/1",
    "kind": "concept",
    "prompt": "لو شلت الـ base case، بيحصل إيه؟",
@@ -642,8 +642,8 @@
    "why": "الـ base case هو شرط الخروج الوحيد."
   },
   {
-   "id": "backend/1/0/23#q3",
-   "lessonKey": "backend/1/0/23",
+   "id": "backend/1/0/19#q3",
+   "lessonKey": "backend/1/0/19",
    "phaseKey": "backend/1",
    "kind": "output",
    "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",

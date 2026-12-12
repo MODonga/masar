@@ -139,51 +139,6 @@
   "lessonKey": "backend/1/0/11",
   "phaseKey": "backend/1",
   "kind": "concept",
-  "prompt": "الـ polymorphism معناه إيه؟",
-  "options": [
-   "كود واحد بينادي نفس الاسم و كل class بتنفذ بطريقتها",
-   "class واحدة بس",
-   "نسخ كود",
-   "وراثة متعددة"
-  ],
-  "correctIndex": 0,
-  "why": "نفس الاستدعاء بيشتغل مع تنفيذات مختلفة."
- },
- {
-  "id": "backend/1/0/11#q2",
-  "lessonKey": "backend/1/0/11",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "إيه اللي بيسمح بتبديل التنفيذ من غير تعديل الكود المستدعي؟",
-  "options": [
-   "interface مشترك",
-   "نسخ و لصق",
-   "`global`",
-   "ملف config"
-  ],
-  "correctIndex": 0,
-  "why": "الكود بيعتمد على العقد مش على class معينة."
- },
- {
-  "id": "backend/1/0/11#q3",
-  "lessonKey": "backend/1/0/11",
-  "phaseKey": "backend/1",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "email to +201000000000: order shipped\nsms to +201000000000: order ship",
-   "email to +201000000000: order shipped",
-   "sms to +201000000000: order ship\nemail to +201000000000: order shipped",
-   "email to +201000000001: order shipped\nsms to +201000000001: order ship"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/1/0/12#q1",
-  "lessonKey": "backend/1/0/12",
-  "phaseKey": "backend/1",
-  "kind": "concept",
   "prompt": "الـ abstract class بتسمح بإيه؟",
   "options": [
    "تحديد هيكل و خطوات مع تفاصيل مؤجلة",
@@ -195,8 +150,8 @@
   "why": "مينفعش تعمل object من abstract؛ الابن بينفذ التفاصيل."
  },
  {
-  "id": "backend/1/0/12#q2",
-  "lessonKey": "backend/1/0/12",
+  "id": "backend/1/0/11#q2",
+  "lessonKey": "backend/1/0/11",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "method في abstract class من غير تنفيذ اسمها إيه؟",
@@ -210,8 +165,8 @@
   "why": "الـ abstract method بيتنفذ في الابن."
  },
  {
-  "id": "backend/1/0/12#q3",
-  "lessonKey": "backend/1/0/12",
+  "id": "backend/1/0/11#q3",
+  "lessonKey": "backend/1/0/11",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -225,8 +180,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/13#q1",
-  "lessonKey": "backend/1/0/13",
+  "id": "backend/1/0/12#q1",
+  "lessonKey": "backend/1/0/12",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ interface فيه إيه؟",
@@ -240,8 +195,8 @@
   "why": "الـ interface عقد: أسماء و توقيعات بس."
  },
  {
-  "id": "backend/1/0/13#q2",
-  "lessonKey": "backend/1/0/13",
+  "id": "backend/1/0/12#q2",
+  "lessonKey": "backend/1/0/12",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه فايدة `Repository $repo` في parameter؟",
@@ -255,8 +210,8 @@
   "why": "بتحقن تنفيذ حقيقي أو fake في الاختبار."
  },
  {
-  "id": "backend/1/0/13#q3",
-  "lessonKey": "backend/1/0/13",
+  "id": "backend/1/0/12#q3",
+  "lessonKey": "backend/1/0/12",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -265,6 +220,51 @@
    "2 rows, find(2)=Sara",
    "bool(true)\n2 rows, find(2)=Sara",
    "3 rows, find(3)=Sara\nbool(true)"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/13#q1",
+  "lessonKey": "backend/1/0/13",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ polymorphism معناه إيه؟",
+  "options": [
+   "كود واحد بينادي نفس الاسم و كل class بتنفذ بطريقتها",
+   "class واحدة بس",
+   "نسخ كود",
+   "وراثة متعددة"
+  ],
+  "correctIndex": 0,
+  "why": "نفس الاستدعاء بيشتغل مع تنفيذات مختلفة."
+ },
+ {
+  "id": "backend/1/0/13#q2",
+  "lessonKey": "backend/1/0/13",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "إيه اللي بيسمح بتبديل التنفيذ من غير تعديل الكود المستدعي؟",
+  "options": [
+   "interface مشترك",
+   "نسخ و لصق",
+   "`global`",
+   "ملف config"
+  ],
+  "correctIndex": 0,
+  "why": "الكود بيعتمد على العقد مش على class معينة."
+ },
+ {
+  "id": "backend/1/0/13#q3",
+  "lessonKey": "backend/1/0/13",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "email to +201000000000: order shipped\nsms to +201000000000: order ship",
+   "email to +201000000000: order shipped",
+   "sms to +201000000000: order ship\nemail to +201000000000: order shipped",
+   "email to +201000000001: order shipped\nsms to +201000000001: order ship"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -499,30 +499,30 @@
   "lessonKey": "backend/1/0/19",
   "phaseKey": "backend/1",
   "kind": "concept",
-  "prompt": "الـ in-order traversal على BST بيطلع القيم إزاي؟",
+  "prompt": "الـ base case في الـ recursion بيعمل إيه؟",
   "options": [
-   "مرتبة تصاعدي",
-   "مرتبة تنازلي",
-   "بترتيب الإدخال",
-   "بعمق عشوائي"
+   "بيوقف سلسلة النداء",
+   "بيبطّأ الدالة",
+   "بيحذف الـ call stack",
+   "بيطبع النتيجة"
   ],
   "correctIndex": 0,
-  "why": "شمال ثم الجذر ثم يمين بيعطي ترتيب تصاعدي."
+  "why": "من غيره الدالة بتفضل تنادي نفسها لحد ما الـ stack يتملي."
  },
  {
   "id": "backend/1/0/19#q2",
   "lessonKey": "backend/1/0/19",
   "phaseKey": "backend/1",
   "kind": "concept",
-  "prompt": "الـ BFS بيمشي على الـ graph إزاي؟",
+  "prompt": "لو شلت الـ base case، بيحصل إيه؟",
   "options": [
-   "مستوى مستوى باستخدام queue",
-   "لأعمق نقطة الأول باستخدام stack",
-   "بترتيب أبجدي دايماً",
-   "بيزور العقدة أكتر من مرة"
+   "نداء مالهوش نهاية لحد ما الـ stack يتملي",
+   "الكود بيشتغل أسرع",
+   "الدالة بترجع صفر",
+   "مفيش أي فرق"
   ],
   "correctIndex": 0,
-  "why": "الـ queue هي اللي بتخلي الزيارة بالمستويات."
+  "why": "الـ base case هو شرط الخروج الوحيد."
  },
  {
   "id": "backend/1/0/19#q3",
@@ -531,10 +531,10 @@
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
   "options": [
-   "tree inorder: 2 3 4 5 8\ngraph bfs: A B C D",
-   "tree inorder: 5 3 2 4 8\ngraph bfs: A B C D",
-   "tree inorder: 2 3 4 5 8\ngraph bfs: A B D C",
-   "tree inorder: 2 4 3 5 8\ngraph bfs: A B C D"
+   "factorial(5): 120\nsum list: 15",
+   "factorial(5): 120\nsum list: 10",
+   "factorial(5): 24\nsum list: 15",
+   "factorial(5): 120\nsum list: 21"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
@@ -589,6 +589,51 @@
   "lessonKey": "backend/1/0/20",
   "phaseKey": "backend/1",
   "kind": "concept",
+  "prompt": "الـ in-order traversal على BST بيطلع القيم إزاي؟",
+  "options": [
+   "مرتبة تصاعدي",
+   "مرتبة تنازلي",
+   "بترتيب الإدخال",
+   "بعمق عشوائي"
+  ],
+  "correctIndex": 0,
+  "why": "شمال ثم الجذر ثم يمين بيعطي ترتيب تصاعدي."
+ },
+ {
+  "id": "backend/1/0/20#q2",
+  "lessonKey": "backend/1/0/20",
+  "phaseKey": "backend/1",
+  "kind": "concept",
+  "prompt": "الـ BFS بيمشي على الـ graph إزاي؟",
+  "options": [
+   "مستوى مستوى باستخدام queue",
+   "لأعمق نقطة الأول باستخدام stack",
+   "بترتيب أبجدي دايماً",
+   "بيزور العقدة أكتر من مرة"
+  ],
+  "correctIndex": 0,
+  "why": "الـ queue هي اللي بتخلي الزيارة بالمستويات."
+ },
+ {
+  "id": "backend/1/0/20#q3",
+  "lessonKey": "backend/1/0/20",
+  "phaseKey": "backend/1",
+  "kind": "output",
+  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
+  "options": [
+   "tree inorder: 2 3 4 5 8\ngraph bfs: A B C D",
+   "tree inorder: 5 3 2 4 8\ngraph bfs: A B C D",
+   "tree inorder: 2 3 4 5 8\ngraph bfs: A B D C",
+   "tree inorder: 2 4 3 5 8\ngraph bfs: A B C D"
+  ],
+  "correctIndex": 0,
+  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
+ },
+ {
+  "id": "backend/1/0/21#q1",
+  "lessonKey": "backend/1/0/21",
+  "phaseKey": "backend/1",
+  "kind": "concept",
   "prompt": "الـ set بتضمن إيه؟",
   "options": [
    "مفيش تكرار",
@@ -600,8 +645,8 @@
   "why": "الـ set عناصر من غير تكرار."
  },
  {
-  "id": "backend/1/0/20#q2",
-  "lessonKey": "backend/1/0/20",
+  "id": "backend/1/0/21#q2",
+  "lessonKey": "backend/1/0/21",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "`SplObjectStorage` بتعمل إيه؟",
@@ -615,8 +660,8 @@
   "why": "بتخزن objects مرة واحدة و تربط بيهم قيم."
  },
  {
-  "id": "backend/1/0/20#q3",
-  "lessonKey": "backend/1/0/20",
+  "id": "backend/1/0/21#q3",
+  "lessonKey": "backend/1/0/21",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -630,8 +675,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/21#q1",
-  "lessonKey": "backend/1/0/21",
+  "id": "backend/1/0/22#q1",
+  "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Binary Search بيشتغل صح على أنهي مصفوفة؟",
@@ -645,8 +690,8 @@
   "why": "من غير ترتيب مفيش طريقة تعرف تدور في النص إزاي."
  },
  {
-  "id": "backend/1/0/21#q2",
-  "lessonKey": "backend/1/0/21",
+  "id": "backend/1/0/22#q2",
+  "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "الـ Insertion Sort بيرتب إزاي؟",
@@ -660,8 +705,8 @@
   "why": "ده اللي بيخليه O(n²) في أسوأ حالة و سريع على بيانات شبه مرتبة."
  },
  {
-  "id": "backend/1/0/21#q3",
-  "lessonKey": "backend/1/0/21",
+  "id": "backend/1/0/22#q3",
+  "lessonKey": "backend/1/0/22",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -675,8 +720,8 @@
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
  },
  {
-  "id": "backend/1/0/22#q1",
-  "lessonKey": "backend/1/0/22",
+  "id": "backend/1/0/23#q1",
+  "lessonKey": "backend/1/0/23",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "إيه اللي بيفرق `usort` عن `sort`؟",
@@ -690,8 +735,8 @@
   "why": "`usort` بتاخد callback للمقارنة."
  },
  {
-  "id": "backend/1/0/22#q2",
-  "lessonKey": "backend/1/0/22",
+  "id": "backend/1/0/23#q2",
+  "lessonKey": "backend/1/0/23",
   "phaseKey": "backend/1",
   "kind": "concept",
   "prompt": "`array_search` بترجّع إيه؟",
@@ -705,8 +750,8 @@
   "why": "بترجّع المفتاح أو false لو مش موجودة."
  },
  {
-  "id": "backend/1/0/22#q3",
-  "lessonKey": "backend/1/0/22",
+  "id": "backend/1/0/23#q3",
+  "lessonKey": "backend/1/0/23",
   "phaseKey": "backend/1",
   "kind": "output",
   "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
@@ -715,51 +760,6 @@
    "12,99.5,250,400\n1 300\nbool(true)",
    "1 300\n12,99.5,250,400\nbool(true)\nfound at 1",
    "13,100.6,251,401\n2 301\nbool(true)\nfound at 2"
-  ],
-  "correctIndex": 0,
-  "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."
- },
- {
-  "id": "backend/1/0/23#q1",
-  "lessonKey": "backend/1/0/23",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "الـ base case في الـ recursion بيعمل إيه؟",
-  "options": [
-   "بيوقف سلسلة النداء",
-   "بيبطّأ الدالة",
-   "بيحذف الـ call stack",
-   "بيطبع النتيجة"
-  ],
-  "correctIndex": 0,
-  "why": "من غيره الدالة بتفضل تنادي نفسها لحد ما الـ stack يتملي."
- },
- {
-  "id": "backend/1/0/23#q2",
-  "lessonKey": "backend/1/0/23",
-  "phaseKey": "backend/1",
-  "kind": "concept",
-  "prompt": "لو شلت الـ base case، بيحصل إيه؟",
-  "options": [
-   "نداء مالهوش نهاية لحد ما الـ stack يتملي",
-   "الكود بيشتغل أسرع",
-   "الدالة بترجع صفر",
-   "مفيش أي فرق"
-  ],
-  "correctIndex": 0,
-  "why": "الـ base case هو شرط الخروج الوحيد."
- },
- {
-  "id": "backend/1/0/23#q3",
-  "lessonKey": "backend/1/0/23",
-  "phaseKey": "backend/1",
-  "kind": "output",
-  "prompt": "لو شغّلت مثال الدرس ده زي ما هو، الـ output هيبقى إيه؟",
-  "options": [
-   "factorial(5): 120\nsum list: 15",
-   "factorial(5): 120\nsum list: 10",
-   "factorial(5): 24\nsum list: 15",
-   "factorial(5): 120\nsum list: 21"
   ],
   "correctIndex": 0,
   "why": "ده الـ output اللي طلع فعلاً لما المثال اتشغل."

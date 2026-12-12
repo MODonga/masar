@@ -18,15 +18,9 @@
   "detail": "24 words"
  },
  {
-  "rule": "term-before-taught",
-  "track": "backend",
-  "key": "backend/1/0/11",
-  "detail": "interface"
- },
- {
   "rule": "long-sentence",
   "track": "backend",
-  "key": "backend/1/0/20",
+  "key": "backend/1/0/21",
   "detail": "27 words"
  },
  {

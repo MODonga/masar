@@ -57,15 +57,15 @@
       "source": "php-inheritance"
      },
      {
-      "name": "Polymorphism",
-      "source": "php-interfaces"
-     },
-     {
       "name": "Abstraction",
       "source": "php-abstract"
      },
      {
       "name": "Interfaces",
+      "source": "php-interfaces"
+     },
+     {
+      "name": "Polymorphism",
       "source": "php-interfaces"
      },
      {
@@ -89,6 +89,10 @@
       "source": "php-array"
      },
      {
+      "name": "Recursion",
+      "source": "mdn-recursion"
+     },
+     {
       "name": "Trees & Graphs",
       "source": "algs4-graphs"
      },
@@ -103,10 +107,6 @@
      {
       "name": "Searching & Sorting",
       "source": "php-sort"
-     },
-     {
-      "name": "Recursion",
-      "source": "mdn-recursion"
      },
      {
       "name": "Big O Notation",

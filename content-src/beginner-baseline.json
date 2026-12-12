@@ -1,116 +1,680 @@
 [
- "long-sentence|backend/1/0/20",
- "long-sentence|backend/1/0/5",
- "long-sentence|backend/1/0/7",
- "long-sentence|backend/1/0/9",
- "long-sentence|backend/11/2/0",
- "long-sentence|backend/11/2/1",
- "long-sentence|backend/12/0/17",
- "long-sentence|backend/12/0/8",
- "long-sentence|backend/13/0/3",
- "long-sentence|backend/13/1/6",
- "long-sentence|backend/3/0/25",
- "long-sentence|backend/3/0/31",
- "long-sentence|backend/3/0/5",
- "long-sentence|backend/5/0/0",
- "long-sentence|backend/5/0/2",
- "long-sentence|backend/5/0/7",
- "long-sentence|backend/6/0/29",
- "long-sentence|backend/6/0/29",
- "long-sentence|devops/1/0/11",
- "long-sentence|devops/5/0/4",
- "long-sentence|game-dev/5/0/0",
- "long-sentence|game-dev/5/0/10",
- "long-sentence|game-dev/5/0/10",
- "long-sentence|game-dev/5/0/11",
- "long-sentence|game-dev/5/0/2",
- "long-sentence|game-dev/5/0/2",
- "long-sentence|game-dev/5/0/4",
- "long-sentence|game-dev/5/0/6",
- "long-sentence|game-dev/5/0/7",
- "long-sentence|game-dev/5/0/8",
- "long-sentence|game-dev/5/0/8",
- "long-sentence|game-dev/5/0/9",
- "long-sentence|mobile/1/0/2",
- "long-sentence|mobile/10/0/10",
- "long-sentence|mobile/10/0/2",
- "long-sentence|mobile/11/0/0",
- "long-sentence|mobile/11/0/3",
- "long-sentence|mobile/12/0/0",
- "long-sentence|mobile/3/0/3",
- "long-sentence|mobile/3/0/8",
- "long-sentence|mobile/3/0/9",
- "long-sentence|mobile/4/0/0",
- "long-sentence|mobile/4/0/10",
- "long-sentence|mobile/7/0/4",
- "long-sentence|mobile/8/0/0",
- "long-sentence|mobile/8/0/1",
- "long-sentence|mobile/8/0/1",
- "long-sentence|mobile/9/0/5",
- "long-sentence|ui-design/1/0/0",
- "long-sentence|ui-design/1/0/4",
- "long-sentence|ui-design/1/0/6",
- "long-sentence|ui-design/10/0/0",
- "long-sentence|ui-design/10/0/5",
- "long-sentence|ui-design/10/0/5",
- "long-sentence|ui-design/11/0/1",
- "long-sentence|ui-design/11/0/2",
- "long-sentence|ui-design/11/0/4",
- "long-sentence|ui-design/12/0/0",
- "long-sentence|ui-design/12/0/1",
- "long-sentence|ui-design/12/0/1",
- "long-sentence|ui-design/12/0/3",
- "long-sentence|ui-design/2/0/0",
- "long-sentence|ui-design/3/0/5",
- "long-sentence|ui-design/3/0/6",
- "long-sentence|ui-design/3/0/6",
- "long-sentence|ui-design/3/0/7",
- "long-sentence|ui-design/3/0/7",
- "long-sentence|ui-design/4/0/0",
- "long-sentence|ui-design/4/0/0",
- "long-sentence|ui-design/4/0/0",
- "long-sentence|ui-design/4/0/1",
- "long-sentence|ui-design/4/0/10",
- "long-sentence|ui-design/4/0/2",
- "long-sentence|ui-design/4/0/2",
- "long-sentence|ui-design/4/0/2",
- "long-sentence|ui-design/4/0/3",
- "long-sentence|ui-design/4/0/4",
- "long-sentence|ui-design/4/0/5",
- "long-sentence|ui-design/4/0/6",
- "long-sentence|ui-design/4/0/7",
- "long-sentence|ui-design/4/0/7",
- "long-sentence|ui-design/4/0/8",
- "long-sentence|ui-design/4/0/9",
- "long-sentence|ui-design/5/0/11",
- "long-sentence|ui-design/5/0/11",
- "long-sentence|ui-design/5/0/2",
- "long-sentence|ui-design/5/0/2",
- "long-sentence|ui-design/5/0/6",
- "long-sentence|ui-design/5/0/7",
- "long-sentence|ui-design/5/0/9",
- "long-sentence|ui-design/5/0/9",
- "long-sentence|ui-design/7/0/4",
- "long-sentence|ui-design/7/0/5",
- "long-sentence|ui-design/8/0/0",
- "long-sentence|ui-design/8/0/1",
- "long-sentence|ui-design/8/0/5",
- "long-sentence|ui-design/9/0/7",
- "long-sentence|ui-design/9/0/7",
- "long-sentence|web/10/0/4",
- "long-sentence|web/5/0/19",
- "term-before-taught|backend/1/0/11|interface",
- "term-before-taught|backend/5/0/5|async/await",
- "term-before-taught|backend/7/0/6|async/await",
- "term-before-taught|desktop/1/0/7|async/await",
- "term-before-taught|devops/3/0/9|class",
- "term-before-taught|mobile/1/0/4|async/await",
- "term-before-taught|mobile/8/0/3|interface",
- "term-before-taught|pentesting/3/0/7|generics",
- "term-before-taught|pentesting/6/0/9|class",
- "term-before-taught|pentesting/7/0/1|class",
- "term-before-taught|qa-automation/4/0/2|try/catch",
- "term-before-taught|qa-automation/4/0/5|try/catch",
- "term-before-taught|web/2/0/18|async/await",
- "term-before-taught|web/2/0/20|try/catch"
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/1/0/5",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/1/0/7",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/1/0/9",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/1/0/21",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/3/0/5",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/3/0/25",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/3/0/31",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/5/0/0",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/5/0/2",
+  "detail": "24 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "backend",
+  "key": "backend/5/0/5",
+  "detail": "async/await"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/5/0/7",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/6/0/29",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/6/0/29",
+  "detail": "25 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "backend",
+  "key": "backend/7/0/6",
+  "detail": "async/await"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/11/2/0",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/11/2/1",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/12/0/8",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/12/0/17",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/13/0/3",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "backend",
+  "key": "backend/13/1/6",
+  "detail": "24 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "desktop",
+  "key": "desktop/1/0/7",
+  "detail": "async/await"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "devops",
+  "key": "devops/1/0/11",
+  "detail": "23 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "devops",
+  "key": "devops/3/0/9",
+  "detail": "class"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "devops",
+  "key": "devops/5/0/4",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/0",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/2",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/2",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/4",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/6",
+  "detail": "30 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/7",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/8",
+  "detail": "30 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/8",
+  "detail": "34 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/9",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/10",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/10",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "game-dev",
+  "key": "game-dev/5/0/11",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/1/0/2",
+  "detail": "29 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "mobile",
+  "key": "mobile/1/0/4",
+  "detail": "async/await"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/3/0/3",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/3/0/8",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/3/0/9",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/4/0/0",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/4/0/10",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/7/0/4",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/8/0/0",
+  "detail": "31 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/8/0/1",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/8/0/1",
+  "detail": "24 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "mobile",
+  "key": "mobile/8/0/3",
+  "detail": "interface"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/9/0/5",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/10/0/2",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/10/0/10",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/11/0/0",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/11/0/3",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "mobile",
+  "key": "mobile/12/0/0",
+  "detail": "23 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "pentesting",
+  "key": "pentesting/3/0/7",
+  "detail": "generics"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "pentesting",
+  "key": "pentesting/6/0/9",
+  "detail": "class"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "pentesting",
+  "key": "pentesting/7/0/1",
+  "detail": "class"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/2",
+  "detail": "try/catch"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "qa-automation",
+  "key": "qa-automation/4/0/5",
+  "detail": "try/catch"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/1/0/0",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/1/0/4",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/1/0/6",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/2/0/0",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/3/0/5",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/3/0/6",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/3/0/6",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/3/0/7",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/3/0/7",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/0",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/0",
+  "detail": "29 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/0",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/1",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/2",
+  "detail": "35 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/2",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/2",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/3",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/4",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/5",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/6",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/7",
+  "detail": "31 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/7",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/8",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/9",
+  "detail": "29 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/4/0/10",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/2",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/2",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/6",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/7",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/9",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/9",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/11",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/5/0/11",
+  "detail": "29 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/7/0/4",
+  "detail": "29 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/7/0/5",
+  "detail": "32 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/8/0/0",
+  "detail": "25 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/8/0/1",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/8/0/5",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/9/0/7",
+  "detail": "28 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/9/0/7",
+  "detail": "24 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/10/0/0",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/10/0/5",
+  "detail": "30 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/10/0/5",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/11/0/1",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/11/0/2",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/11/0/4",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/12/0/0",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/12/0/1",
+  "detail": "23 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/12/0/1",
+  "detail": "27 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "ui-design",
+  "key": "ui-design/12/0/3",
+  "detail": "24 words"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "web",
+  "key": "web/2/0/18",
+  "detail": "async/await"
+ },
+ {
+  "rule": "term-before-taught",
+  "track": "web",
+  "key": "web/2/0/20",
+  "detail": "try/catch"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "web",
+  "key": "web/5/0/19",
+  "detail": "26 words"
+ },
+ {
+  "rule": "long-sentence",
+  "track": "web",
+  "key": "web/10/0/4",
+  "detail": "26 words"
+ }
 ]

@@ -60,25 +60,6 @@
   "key": "backend/1/0/11",
   "trackSlug": "backend",
   "phaseOrder": 1,
-  "topic": "Polymorphism",
-  "sourceSlug": "php-interfaces",
-  "explanation": "الـ polymorphism معناه: كود واحد بينادي method بنفس الاسم، و كل class بتنفذها بطريقتها. ده اللي بيخليك تضيف طريقة دفع أو إشعار جديدة من غير ما تلمس الكود اللي بينادي.",
-  "code": "<?php\ndeclare(strict_types=1);\ninterface Notifier\n{\n    public function send(string $to, string $body): string;\n}\nclass EmailNotifier implements Notifier\n{\n    public function send(string $to, string $body): string\n    {\n        return \"email to {$to}: {$body}\";\n    }\n}\nclass SmsNotifier implements Notifier\n{\n    public function send(string $to, string $body): string\n    {\n        return \"sms to {$to}: \" . substr($body, 0, 10);\n    }\n}\nfunction notifyAll(array $notifiers, string $to, string $body): void\n{\n    foreach ($notifiers as $notifier) {\n        echo $notifier->send($to, $body), \"\\n\";\n    }\n}\nnotifyAll([new EmailNotifier(), new SmsNotifier()], \"+201000000000\", \"order shipped\");",
-  "expected": "email to +201000000000: order shipped\nsms to +201000000000: order ship\n",
-  "exercise": "ضيف class تالت `PushNotifier` بنفس الـ interface، و مرّره في نفس الـ function من غير ما تعدّل `notifyAll`.",
-  "passCheck": [
-   "الـ function ما اتعدلتش و بتشتغل مع الـ class الجديد",
-   "التلاتة بيتنادوا بنفس الاسم `send`"
-  ],
-  "estMinutes": 35,
-  "status": "published",
-  "checkedAt": "2026-12-06",
-  "lang": "php"
- },
- {
-  "key": "backend/1/0/12",
-  "trackSlug": "backend",
-  "phaseOrder": 1,
   "topic": "Abstraction",
   "sourceSlug": "php-abstract",
   "explanation": "الـ abstract class بتحدد الهيكل و الخطوات المشتركة، و تسيب التفاصيل اللي بتختلف لكل class تنفذها بنفسها. اللي بيستخدم الـ class بيشوف method واحدة واضحة، مش كل التفاصيل الداخلية.",
@@ -95,7 +76,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/13",
+  "key": "backend/1/0/12",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Interfaces",
@@ -107,6 +88,25 @@
   "passCheck": [
    "الـ interface فيه 3 methods و الـ class منفذهم كلهم",
    "الكود اللي بياخد `Repository` ما اتغيرش"
+  ],
+  "estMinutes": 35,
+  "status": "published",
+  "checkedAt": "2026-12-06",
+  "lang": "php"
+ },
+ {
+  "key": "backend/1/0/13",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
+  "topic": "Polymorphism",
+  "sourceSlug": "php-interfaces",
+  "explanation": "الـ polymorphism معناه: كود واحد بينادي method بنفس الاسم، و كل class بتنفذها بطريقتها. ده اللي بيخليك تضيف طريقة دفع أو إشعار جديدة من غير ما تلمس الكود اللي بينادي.",
+  "code": "<?php\ndeclare(strict_types=1);\ninterface Notifier\n{\n    public function send(string $to, string $body): string;\n}\nclass EmailNotifier implements Notifier\n{\n    public function send(string $to, string $body): string\n    {\n        return \"email to {$to}: {$body}\";\n    }\n}\nclass SmsNotifier implements Notifier\n{\n    public function send(string $to, string $body): string\n    {\n        return \"sms to {$to}: \" . substr($body, 0, 10);\n    }\n}\nfunction notifyAll(array $notifiers, string $to, string $body): void\n{\n    foreach ($notifiers as $notifier) {\n        echo $notifier->send($to, $body), \"\\n\";\n    }\n}\nnotifyAll([new EmailNotifier(), new SmsNotifier()], \"+201000000000\", \"order shipped\");",
+  "expected": "email to +201000000000: order shipped\nsms to +201000000000: order ship\n",
+  "exercise": "ضيف class تالت `PushNotifier` بنفس الـ interface، و مرّره في نفس الـ function من غير ما تعدّل `notifyAll`.",
+  "passCheck": [
+   "الـ function ما اتعدلتش و بتشتغل مع الـ class الجديد",
+   "التلاتة بيتنادوا بنفس الاسم `send`"
   ],
   "estMinutes": 35,
   "status": "published",
@@ -212,18 +212,18 @@
   "key": "backend/1/0/19",
   "trackSlug": "backend",
   "phaseOrder": 1,
-  "topic": "Trees & Graphs",
-  "sourceSlug": "algs4-graphs",
+  "topic": "Recursion",
+  "sourceSlug": "mdn-recursion",
   "lang": "php",
-  "code": "<?php\ndeclare(strict_types=1);\nfinal class Node\n{\n    public ?Node $left = null;\n    public ?Node $right = null;\n    public function __construct(public int $value)\n    {\n    }\n}\nfunction insert(?Node $root, int $value): Node\n{\n    if ($root === null) {\n        return new Node($value);\n    }\n    if ($value < $root->value) {\n        $root->left = insert($root->left, $value);\n    } elseif ($value > $root->value) {\n        $root->right = insert($root->right, $value);\n    }\n    return $root;\n}\nfunction inorder(?Node $node, array &$out): void\n{\n    if ($node === null) {\n        return;\n    }\n    inorder($node->left, $out);\n    $out[] = $node->value;\n    inorder($node->right, $out);\n}\n$root = null;\nforeach ([5, 3, 8, 2, 4] as $value) {\n    $root = insert($root, $value);\n}\n$out = [];\ninorder($root, $out);\necho 'tree inorder: ', implode(' ', $out), \"\\n\";\n$graph = ['A' => ['B', 'C'], 'B' => ['D'], 'C' => [], 'D' => []];\n$queue = ['A'];\n$seen = ['A' => true];\n$order = [];\nwhile ($queue !== []) {\n    $node = array_shift($queue);\n    $order[] = $node;\n    foreach ($graph[$node] as $next) {\n        if (!isset($seen[$next])) {\n            $seen[$next] = true;\n            $queue[] = $next;\n        }\n    }\n}\necho 'graph bfs: ', implode(' ', $order), \"\\n\";",
-  "expected": "tree inorder: 2 3 4 5 8\ngraph bfs: A B C D\n",
-  "explanation": "الـ Binary Search Tree بيحط الأصغر شمال و الأكبر يمين، فالـ in-order traversal بيطلع القيم مرتبة. الـ Graph هنا adjacency list، و الـ BFS بيمشي مستوى مستوى بـ queue عشان يزور كل عقدة مرة واحدة.",
-  "exercise": "ضيف القيمة 6 للشجرة و شوف الـ inorder، و ضيف الحافة C → D و شوف الـ bfs.",
+  "code": "<?php\ndeclare(strict_types=1);\nfunction factorial(int $n): int\n{\n    if ($n <= 1) {\n        return 1;\n    }\n    return $n * factorial($n - 1);\n}\nfunction sumList(array $items): int\n{\n    if ($items === []) {\n        return 0;\n    }\n    return $items[0] + sumList(array_slice($items, 1));\n}\necho 'factorial(5): ', factorial(5), \"\\n\";\necho 'sum list: ', sumList([1, 2, 3, 4, 5]), \"\\n\";",
+  "expected": "factorial(5): 120\nsum list: 15\n",
+  "explanation": "الـ Recursion دالة بتنادي نفسها على نسخة أصغر من المشكلة، و لازم يكون فيه base case بيوقف النداء. المثال بيحسب factorial و مجموع list بالـ recursion، و الـ base case هو أول شرط بيتفحص في الدالة.",
+  "exercise": "احسب `factorial(0)`، و بعدها علّق الـ base case و شوف إيه اللي بيحصل.",
   "passCheck": [
-   "الـ inorder طلع مرتب تصاعدي",
-   "الـ BFS زار كل عقدة مرة واحدة"
+   "النتيجة صح للـ factorial و للمجموع",
+   "الـ base case هو اللي وقف النداء"
   ],
-  "estMinutes": 40,
+  "estMinutes": 30,
   "status": "published",
   "checkedAt": "2026-12-09"
  },
@@ -250,6 +250,25 @@
   "key": "backend/1/0/20",
   "trackSlug": "backend",
   "phaseOrder": 1,
+  "topic": "Trees & Graphs",
+  "sourceSlug": "algs4-graphs",
+  "lang": "php",
+  "code": "<?php\ndeclare(strict_types=1);\nfinal class Node\n{\n    public ?Node $left = null;\n    public ?Node $right = null;\n    public function __construct(public int $value)\n    {\n    }\n}\nfunction insert(?Node $root, int $value): Node\n{\n    if ($root === null) {\n        return new Node($value);\n    }\n    if ($value < $root->value) {\n        $root->left = insert($root->left, $value);\n    } elseif ($value > $root->value) {\n        $root->right = insert($root->right, $value);\n    }\n    return $root;\n}\nfunction inorder(?Node $node, array &$out): void\n{\n    if ($node === null) {\n        return;\n    }\n    inorder($node->left, $out);\n    $out[] = $node->value;\n    inorder($node->right, $out);\n}\n$root = null;\nforeach ([5, 3, 8, 2, 4] as $value) {\n    $root = insert($root, $value);\n}\n$out = [];\ninorder($root, $out);\necho 'tree inorder: ', implode(' ', $out), \"\\n\";\n$graph = ['A' => ['B', 'C'], 'B' => ['D'], 'C' => [], 'D' => []];\n$queue = ['A'];\n$seen = ['A' => true];\n$order = [];\nwhile ($queue !== []) {\n    $node = array_shift($queue);\n    $order[] = $node;\n    foreach ($graph[$node] as $next) {\n        if (!isset($seen[$next])) {\n            $seen[$next] = true;\n            $queue[] = $next;\n        }\n    }\n}\necho 'graph bfs: ', implode(' ', $order), \"\\n\";",
+  "expected": "tree inorder: 2 3 4 5 8\ngraph bfs: A B C D\n",
+  "explanation": "الـ Binary Search Tree بيحط الأصغر شمال و الأكبر يمين، فالـ in-order traversal بيطلع القيم مرتبة. الـ Graph هنا adjacency list، و الـ BFS بيمشي مستوى مستوى بـ queue عشان يزور كل عقدة مرة واحدة.",
+  "exercise": "ضيف القيمة 6 للشجرة و شوف الـ inorder، و ضيف الحافة C → D و شوف الـ bfs.",
+  "passCheck": [
+   "الـ inorder طلع مرتب تصاعدي",
+   "الـ BFS زار كل عقدة مرة واحدة"
+  ],
+  "estMinutes": 40,
+  "status": "published",
+  "checkedAt": "2026-12-09"
+ },
+ {
+  "key": "backend/1/0/21",
+  "trackSlug": "backend",
+  "phaseOrder": 1,
   "topic": "Sets & Maps",
   "sourceSlug": "php-splobjectstorage",
   "explanation": "الـ set بتخزن عناصر من غير تكرار، و الـ map بتربط مفتاح بقيمة، و في PHP الاتنين بيتعملوا بـ array أو بـ `SplObjectStorage` لما المفاتيح تكون objects. `SplObjectStorage` بتعرف تعمل set للـ objects (كل object مرة واحدة) و في نفس الوقت map لقيمة مع كل object.",
@@ -266,7 +285,7 @@
   "lang": "php"
  },
  {
-  "key": "backend/1/0/21",
+  "key": "backend/1/0/22",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Algorithms",
@@ -285,7 +304,7 @@
   "checkedAt": "2026-12-09"
  },
  {
-  "key": "backend/1/0/22",
+  "key": "backend/1/0/23",
   "trackSlug": "backend",
   "phaseOrder": 1,
   "topic": "Searching & Sorting",
@@ -302,25 +321,6 @@
   "status": "published",
   "checkedAt": "2026-12-06",
   "lang": "php"
- },
- {
-  "key": "backend/1/0/23",
-  "trackSlug": "backend",
-  "phaseOrder": 1,
-  "topic": "Recursion",
-  "sourceSlug": "mdn-recursion",
-  "lang": "php",
-  "code": "<?php\ndeclare(strict_types=1);\nfunction factorial(int $n): int\n{\n    if ($n <= 1) {\n        return 1;\n    }\n    return $n * factorial($n - 1);\n}\nfunction sumList(array $items): int\n{\n    if ($items === []) {\n        return 0;\n    }\n    return $items[0] + sumList(array_slice($items, 1));\n}\necho 'factorial(5): ', factorial(5), \"\\n\";\necho 'sum list: ', sumList([1, 2, 3, 4, 5]), \"\\n\";",
-  "expected": "factorial(5): 120\nsum list: 15\n",
-  "explanation": "الـ Recursion دالة بتنادي نفسها على نسخة أصغر من المشكلة، و لازم يكون فيه base case بيوقف النداء. المثال بيحسب factorial و مجموع list بالـ recursion، و الـ base case هو أول شرط بيتفحص في الدالة.",
-  "exercise": "احسب `factorial(0)`، و بعدها علّق الـ base case و شوف إيه اللي بيحصل.",
-  "passCheck": [
-   "النتيجة صح للـ factorial و للمجموع",
-   "الـ base case هو اللي وقف النداء"
-  ],
-  "estMinutes": 30,
-  "status": "published",
-  "checkedAt": "2026-12-09"
  },
  {
   "key": "backend/1/0/24",
