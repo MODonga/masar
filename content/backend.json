@@ -848,27 +848,27 @@
      },
      {
       "name": "Timers & Event Loop",
-      "source": "path"
+      "source": "timers"
      },
      {
       "name": "Path",
-      "source": "fs"
+      "source": "path"
      },
      {
       "name": "File System",
-      "source": "events"
+      "source": "fs"
      },
      {
       "name": "Events",
-      "source": "buffer"
+      "source": "events"
      },
      {
       "name": "Buffer",
-      "source": "stream"
+      "source": "buffer"
      },
      {
       "name": "Streams",
-      "source": "http"
+      "source": "stream"
      },
      {
       "name": "URL",
@@ -876,51 +876,51 @@
      },
      {
       "name": "HTTP Server",
-      "source": "process"
+      "source": "http"
      },
      {
       "name": "Errors",
-      "source": "timers"
+      "source": "errors"
      },
      {
       "name": "Process",
-      "source": "crypto"
+      "source": "process"
      },
      {
       "name": "Crypto",
-      "source": "worker_threads"
+      "source": "crypto"
      },
      {
       "name": "Worker Threads",
-      "source": "child_process"
+      "source": "worker_threads"
      },
      {
       "name": "Child Process",
-      "source": "test"
+      "source": "child_process"
      },
      {
       "name": "Test Runner",
-      "source": "assert"
+      "source": "test"
      },
      {
       "name": "Assert",
-      "source": "util"
+      "source": "assert"
      },
      {
       "name": "Util",
-      "source": "os"
+      "source": "util"
      },
      {
       "name": "OS",
-      "source": "async_context"
+      "source": "os"
      },
      {
       "name": "AsyncLocalStorage",
-      "source": "zlib"
+      "source": "async_context"
      },
      {
       "name": "Zlib",
-      "source": "errors"
+      "source": "zlib"
      },
      {
       "name": "Cluster",
