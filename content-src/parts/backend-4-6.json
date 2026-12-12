@@ -2863,9 +2863,9 @@
    "kind": "output",
    "prompt": "الطلب الخام بيبدأ بإيه؟",
    "options": [
-    "GET /lessons/php HTTP/1.1 | Host: example.com | Accept: text/html\nhttps adds a TLS layer before this text is sent",
-    "Host: example.com | GET /lessons/php HTTP/1.1",
-    "Accept: text/html | Host: example.com",
+    "GET /lessons/php HTTP/1.1\nHost: example.com\nAccept: text/html",
+    "Host: example.com\nGET /lessons/php HTTP/1.1",
+    "Accept: text/html\nHost: example.com",
     "مفيش سطر بيتطبع"
    ],
    "correctIndex": 0,

@@ -5,7 +5,6 @@ export default function ProgressRing({ percent, size = 64 }: { percent: number; 
   const r = (size - 8) / 2, c = 2 * Math.PI * r, off = c * (1 - p / 100)
   return (<svg className="ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${p}%`}>
     <circle className="ring-track" cx={size / 2} cy={size / 2} r={r} />
-    <circle className="ring-fill" cx={size / 2} cy={size / 2} r={r} strokeDasharray={c} strokeDashoffset={off}
-      style={{ '--c': `${c}`, '--off': `${off}` } as React.CSSProperties} />
+    <circle className="ring-fill" cx={size / 2} cy={size / 2} r={r} strokeDasharray={c} strokeDashoffset={off} />
   </svg>)
 }

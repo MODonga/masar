@@ -22,6 +22,11 @@ export async function clearSession() {
   if (ref) await db.session.deleteMany({ where: { id: ref.sid, userId: ref.userId } })
   jar.delete(NAME)
 }
+// The id of this browser's session row: a password change keeps this one and ends the others.
+export async function currentSid() {
+  const ref = await readSession((await cookies()).get(NAME)?.value)
+  return ref?.sid ?? null
+}
 export async function currentUser() {
   const ref = await readSession((await cookies()).get(NAME)?.value)
   if (!ref) return null
